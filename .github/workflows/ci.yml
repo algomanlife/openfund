@@ -99,6 +99,9 @@ jobs:
       - name: Install repository documentation tooling
         working-directory: .
         run: npm ci
+      - name: Generated files are current (fix locally with npm run generate; docs/development/TESTING.md)
+        working-directory: .
+        run: npm run generate -- --check
       - name: Documentation gates (README structure, retired registry, fonts) plus language, links, images, Markdown and Mermaid
         working-directory: .
         run: npm run docs:check

@@ -2,6 +2,39 @@
 
 Use Node 26 and the per-app lockfiles. [Local setup](LOCAL_DEVELOPMENT.md) describes installation. Run checks against the current branch and report their actual outcomes.
 
+## Before you push
+
+```bash
+npm run generate   # regenerate every derived file CI compares with its source
+npm run verify     # the fast, database-free CI gates, in parallel (about two minutes)
+```
+
+`generate` runs these writers in order:
+
+- the i18n source list;
+- the site-search sources;
+- the runtime status pages;
+- the retired register;
+- the README blocks and graphics.
+
+It also runs the content-registry check. That check is never written by the generator: writing it would accept new untranslated copy and hide the finding. `npm run generate -- --check` writes nothing and fails when a generated file is stale.
+
+`verify` runs these in one command, using `scripts/ci/run-parallel.mjs` (no retries):
+
+- the generated-file check;
+- `docs:check` and the type check;
+- the web unit tests and the i18n check;
+- the backend lint and static tests;
+- the CI-script, release, chart and footprint tests;
+- Blueprint validation.
+
+Flags:
+
+- `--build` also runs the production build.
+- `--pr-body <file> --pr-title "<title>"` also checks the pull request description and docs impact against `origin/main`.
+
+It does not replace the backend integration and browser suites below. Those need a disposable database and a browser. The [technical-debt register](TECHNICAL_DEBT.md) tracks the test-system improvements under way.
+
 ## Frontend and documentation
 
 ```bash

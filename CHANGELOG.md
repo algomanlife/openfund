@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Engineering Modernization Program (ADR 0068).** The program starts with a measured baseline and a technical-debt register (`docs/development/TECHNICAL_DEBT.md`). `npm run generate` regenerates every derived file that CI compares with its source; stale generated files were the most common cause of failed pull requests. `npm run verify` runs the fast, database-free CI gates locally in about two minutes, and can also check the pull request description and docs impact. No change to the application.
 - **Black hole on the gateway.** A fixed black hole sits between the hero line and the actions, its accretion disc in the plane of the solar system (same roll, viewing angle and turning direction as the orbits), with the lensed arc over the shadow, a photon ring, the brighter approaching side and a throat that fades into depth with the Openfund mark dimly at its bottom. Rocks, pebbles and spacecraft that stray within reach leave their orbits, spiral in faster, stretch and heat up, then return later elsewhere; planets never fall in, their paths bend around it. Spacecraft cross the system at its scale (outbound deep-space probes, transfer ships, satellites and a station around planets), and rocks on crossing paths now and then collide and break into pebbles. An opt-in round sound button beside the actions plays NASA's Perseus black hole sonification on this page only (credited in THIRD_PARTY_NOTICES.md).
 
 ## v0.9.2 — 2026-11-28
