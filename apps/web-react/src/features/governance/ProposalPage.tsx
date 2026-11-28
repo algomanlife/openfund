@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import InformationShell, { Hero, useInformationLocale, useUiLocale } from '../information/InformationShell'
+import InformationShell, { useInformationLocale, useUiLocale } from '../information/InformationShell'
 import { text, number } from '../information/content'
 import { useOpenfundSession } from '../../session/useOpenfundSession'
 import { governanceFetch, useGovernance, type ProposalDetail } from './api'

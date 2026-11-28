@@ -529,7 +529,6 @@ export interface CmsFaqHub { categories: FaqCategoryContent[]; items: FaqItemCon
 
 async function fetchCmsFaqHubRaw(): Promise<CmsFaqHub | null> {
   interface RawCat extends TranslatedRow { id: number | string; slug: string; sort: number; icon?: string }
-  interface RawLink { target?: { kind?: string; slug?: string }; label?: Partial<Bi> }
   interface RawFaq extends TranslatedRow { slug: string | null; sort: number; category?: number | string | null }
   const [cats, rows] = await Promise.all([
     getJson<RawCat[]>('/items/faq_categories?fields=id,slug,sort,icon,translations.language_code,translations.label,translations.description&filter[status][_eq]=published&sort=sort&limit=-1'),

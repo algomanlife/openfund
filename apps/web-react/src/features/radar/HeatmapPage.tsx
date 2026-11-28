@@ -170,7 +170,7 @@ export default function HeatmapPage() {
     setSeek(m.coin)
   }
 
-  const crumbs = path.map((step, i) => step === OTHERS ? t('بازارهای کوچک‌تر', 'Smaller markets') : step).map((label, i) => ({ label, depth: i + 1 }))
+  const crumbs = path.map(step => step === OTHERS ? t('بازارهای کوچک‌تر', 'Smaller markets') : step).map((label, i) => ({ label, depth: i + 1 }))
   return <div className="of-radar of-heatmap">
     <header className="of-radar-head">
       <p>{t('هر کاشی یک بازار دائمی Hyperliquid است؛ اندازه بر اساس شاخص انتخاب‌شده و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.',

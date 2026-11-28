@@ -98,7 +98,7 @@ export function ProductDashboard() {
   </div>;
 }
 export function CapabilityPage() {
-  const { t, message } = useTerminal();
+  const { message } = useTerminal();
   return (
     <div className="of-empty">
       <p>{message("unsupported")}</p>

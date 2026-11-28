@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
-import { labels, number, text } from '../information/content'
+import { number, text } from '../information/content'
 import { backendUrl, useOpenfundSession } from '../../session/useOpenfundSession'
 import { targetHref, useSiteLibrary } from '../../cms/siteContent'
 import type { ReferralBenefit } from '../../cms/contentTypes'

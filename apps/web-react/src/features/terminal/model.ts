@@ -3,7 +3,8 @@ import { useSession, backendUrl } from "../../session/useOpenfundSession";
 export type Product = "prop" | "perpetual";
 import type { AppLocale } from "../../i18n/locales";
 export type Locale = AppLocale;
-export const primary = {
+/** Terminal sections per product: [route id, Persian label, English label]. */
+export const primary: Readonly<Record<Product, ReadonlyArray<readonly [id: string, fa: string, en: string]>>> = {
   prop: [
     ["dashboard", "داشبورد", "Dashboard"],
     ["trade", "ترمینال پراپ", "Prop Terminal"],
