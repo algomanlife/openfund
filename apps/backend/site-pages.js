@@ -70,6 +70,22 @@ export function pageText(route, locale) {
 
 /* ---- routing ------------------------------------------------------------ */
 const LOCALE_BY_LOWER = new Map(SITE_LOCALES.map(l => [l.toLowerCase(), l]))
+
+/** The visitor's explicit language choice (ADR 0043), mirrored from the
+ *  client's saved choice into the `of_language` cookie so an address without
+ *  a locale (`/`, `/markets`, `/terminal`) is redirected to it by the server.
+ *  Only an exact supported locale is accepted; anything else is ignored. */
+export const LANGUAGE_COOKIE = 'of_language'
+export function choiceLocale(cookieHeader) {
+  for (const part of String(cookieHeader || '').split(';')) {
+    const [name, ...value] = part.trim().split('=')
+    if (name !== LANGUAGE_COOKIE) continue
+    let raw = value.join('=')
+    try { raw = decodeURIComponent(raw) } catch { return null }
+    return SITE_LOCALES.includes(raw) ? raw : null
+  }
+  return null
+}
 const PUBLIC = new Set(PUBLIC_SITE_ROUTES)
 /* every other document route the React router serves (main.tsx): the
    application and per-item pages. Indexable content pages that are not in
@@ -259,7 +275,7 @@ export async function documentResponse(facts, { shell, publicOrigin = null, veri
     const query = queryAt >= 0 ? facts.url.slice(queryAt) : ''
     const [base, hash = ''] = doc.location.split('#')
     headers['Cache-Control'] = doc.status === 301 ? 'public, max-age=3600' : 'private, no-store'
-    if (doc.status === 302) headers.Vary = 'Accept-Language'
+    if (doc.status === 302) headers.Vary = 'Accept-Language, Cookie'
     headers.Location = safeLocation(`${base}${query}${hash ? `#${hash}` : ''}`)
     return { status: doc.status, headers, body: '' }
   }
@@ -315,7 +331,7 @@ export function siteDocuments({ templatePath, publicOrigin = null, defaultLocale
   const context = { shell, publicOrigin, verification, loadOffers, csp }
   return (req, res, next) => {
     if ((req.method !== 'GET' && req.method !== 'HEAD') || !/text\/html/.test(req.headers.accept || '')) return next()
-    const facts = { path: req.path, url: req.originalUrl, host: req.headers.host, protocol: req.protocol, locale: defaultLocale(req) }
+    const facts = { path: req.path, url: req.originalUrl, host: req.headers.host, protocol: req.protocol, locale: choiceLocale(req.headers.cookie) || defaultLocale(req) }
     documentResponse(facts, context).then(plan => writeResponse(res, plan), next)
   }
 }

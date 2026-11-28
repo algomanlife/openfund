@@ -143,3 +143,13 @@ test('no open redirect: protocol-relative and backslash paths are 404s, and a Lo
   const forged = await documentResponse({ path: '/en/faq', url: '/en/faq', host: 'evil"><x', protocol: 'https', locale: 'en' }, ctx)
   assert.equal(forged.status, 400, 'a forged Host header never yields a document')
 })
+
+test('a saved language choice in the of_language cookie decides addresses without a locale', async () => {
+  const { choiceLocale, documentResponse } = await import('../site-pages.js')
+  assert.equal(choiceLocale('a=1; of_language=zh-CN; b=2'), 'zh-CN')
+  assert.equal(choiceLocale('of_language=zh-CN'), 'zh-CN')
+  for (const bad of ['of_language=xx', 'of_language=zh-cn', 'of_language=%E0', 'other=fa', '', undefined]) assert.equal(choiceLocale(bad), null, String(bad))
+  const ctx = { shell: () => template, csp: "default-src 'self'" }
+  const plan = await documentResponse({ path: '/', url: '/', host: 'openfi.cloud', protocol: 'https', locale: choiceLocale('of_language=ru') || 'fa' }, ctx)
+  assert.equal(plan.status, 302); assert.equal(plan.headers.Location, '/ru/home'); assert.match(plan.headers.Vary, /Cookie/)
+})

@@ -67,7 +67,7 @@ import { WalletProvider } from './wallet/WalletProvider'
 import { SessionProvider } from './session/useOpenfundSession'
 import AppFrame from './features/loading/AppFrame'
 import { startThemeSync } from './theme'
-import { LOCALES, storedLocale, type AppLocale } from './i18n/locales'
+import { LOCALES, storedLocale, syncLocaleCookie, type AppLocale } from './i18n/locales'
 import { translateSource } from './i18n/messages'
 
 startThemeSync()
@@ -266,6 +266,7 @@ installSeasonalLogo()
 /* the legacy terminal and landing scripts draw arrows with the same primitive */
 ;(window as Window & { ofArrowSvg?: typeof arrowSvg }).ofArrowSvg = arrowSvg
 
+syncLocaleCookie()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <WalletProvider>
