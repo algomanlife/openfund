@@ -133,6 +133,7 @@ jobs:
           npm run test:depth
           npm run test:website
           npm run test:typography
+          npm run test:components
           npm run test:whitepaper
           npm run test:terminal
           npm run test:governance

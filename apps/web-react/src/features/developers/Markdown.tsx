@@ -14,7 +14,8 @@ function inline(text: string, key = 0): ReactNode[] {
     else if (m[2] != null) out.push(<strong key={i++}>{m[2]}</strong>)
     else {
       const href = m[4]
-      const safe = /^https:\/\//.test(href) || /^\/[\w/.-]*$/.test(href)
+      /* a site-relative path, never a protocol-relative one (`//host` leaves the site) */
+      const safe = /^https:\/\//.test(href) || /^\/(?!\/)[\w/.-]*$/.test(href)
       out.push(safe ? <a key={i++} href={href} {...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{m[3]}</a> : m[3])
     }
     last = re.lastIndex
