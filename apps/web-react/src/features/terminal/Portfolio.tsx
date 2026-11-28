@@ -6,7 +6,7 @@ import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
 import { api, csvCell, download, money, route, routeQuery, useResource } from "./model";
-import { Metric } from "./Dashboard";
+import { Metric } from "./Metric";
 import GainsPortfolio from "./GainsPortfolio";
 import DirArrow from '../../ui/DirArrow'
 export default function ProductPortfolio() {
