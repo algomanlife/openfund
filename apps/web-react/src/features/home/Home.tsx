@@ -25,7 +25,7 @@ export default function Home() {
   }, [])
   const seo = content?.translations[locale]
   return <InformationShell page="home" footer={false}
-      title={seo?.seoTitle || 'Openfund'}
+      title={seo?.seoTitle || pick(locale, 'اوپن‌فاند | پراپ تریدینگ، چلنج معاملاتی و ترمینال معاملات', 'Openfund | Prop Trading Challenges and Trading Terminal')}
       description={seo?.seoDescription || pick(locale, 'اوپن‌فاند: چلنج‌های معاملاتی شفاف در محیط شبیه‌سازی‌شده.', 'Openfund: transparent trading challenges in a simulated environment.')}>
     <SolarGateway locale={locale} />
   </InformationShell>

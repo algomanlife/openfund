@@ -86,7 +86,7 @@ export default function Block({ block, locale, paper, bibliography = false }: { 
     </aside>
     case 'features': return <ul className="wp-features">{block.items.map((item, i) => <li key={i}>
       {item.status && <StatusChip status={item.status} locale={locale} />}
-      <h4>{item.title[locale]}</h4>
+      <h3>{item.title[locale]}</h3>
       <p>{item.text[locale]}</p>
     </li>)}</ul>
     case 'stats': return <dl className="wp-stats">{block.items.map((item, i) => <div key={i}>
@@ -112,7 +112,7 @@ export default function Block({ block, locale, paper, bibliography = false }: { 
     case 'architecture': return <figure className="wp-arch">
       <figcaption>{block.label[locale]}</figcaption>
       <div className="wp-arch-layers">{block.layers.map((layer, i) => <section key={i} className="wp-arch-layer" aria-label={layer.title[locale]}>
-        <h4>{layer.title[locale]}</h4>
+        <h3>{layer.title[locale]}</h3>
         <ul>{layer.nodes.map((node, j) => <li key={j} className={node.status ? `has-${node.status}` : undefined}>
           <strong>{node.title[locale]}</strong>
           {node.text && <span>{node.text[locale]}</span>}
@@ -127,7 +127,7 @@ export default function Block({ block, locale, paper, bibliography = false }: { 
     case 'timeline': return <ol className="wp-timeline">{block.items.map((item, i) => <li key={i} className={item.status}>
       <span className="wp-tl-dot" aria-hidden="true" />
       <div className="wp-tl-head"><span className="wp-tl-phase">{item.phase[locale]}</span><span className={`wp-milestone ${item.status}`}>{MILESTONE_LABEL[item.status][locale]}</span></div>
-      <h4>{item.title[locale]}</h4>
+      <h3>{item.title[locale]}</h3>
       <p>{item.text[locale]}</p>
     </li>)}</ol>
     case 'chart': {

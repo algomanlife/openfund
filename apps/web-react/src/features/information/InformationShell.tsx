@@ -180,22 +180,23 @@ export default function InformationShell({ page, description, footer = true, nav
     }
     try { localStorage.setItem('of-language', locale) } catch { /* Storage is optional. */ }
     document.title = title || `${pickRecord(locale, labels[page])} | Openfund`
-    const tags: HTMLElement[] = []
-    const meta = document.createElement('meta')
-    meta.name = 'description'; meta.content = description
-    tags.push(meta)
-    const url = (lang: Locale) => new URL(`/${lang}/${page}`, window.location.origin).href
-    /* social sharing metadata mirrors the CMS-edited title/description */
-    const og = (property: string, content: string) => {
-      const tag = document.createElement('meta')
-      tag.setAttribute('property', property); tag.content = content
-      tags.push(tag)
+    /* one tag of each kind: the server writes the page's own head
+       (site-pages.js); update those tags in place and put them back on
+       leave, never append duplicates (a second description was ignored) */
+    const restore: (() => void)[] = []
+    const upsert = (attr: 'name' | 'property', key: string, content: string) => {
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+      if (tag) { const before = tag.content; restore.push(() => { tag!.content = before }) }
+      else { tag = document.createElement('meta'); tag.setAttribute(attr, key); document.head.appendChild(tag); restore.push(() => tag!.remove()) }
+      tag.content = content
     }
-    og('og:title', document.title)
-    og('og:description', description)
-    og('og:url', url(locale))
-    tags.forEach(tag => document.head.appendChild(tag))
-    return () => { tags.forEach(tag => tag.remove()); document.title = previousTitle }
+    const url = (lang: Locale) => new URL(`/${lang}/${page}`, window.location.origin).href
+    upsert('name', 'description', description)
+    /* social sharing metadata mirrors the CMS-edited title/description */
+    upsert('property', 'og:title', document.title)
+    upsert('property', 'og:description', description)
+    upsert('property', 'og:url', url(locale))
+    return () => { restore.forEach(undo => undo()); document.title = previousTitle }
   }, [locale, page, description, title])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [page])
   const [mainEl, setMainEl] = useState<HTMLElement | null>(null)

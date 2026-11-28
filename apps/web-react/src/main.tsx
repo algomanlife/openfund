@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, Suspense, lazy, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, Navigate, useParams } from 'react-router-dom'
 import Landing from './pages/Landing'
@@ -12,7 +12,8 @@ import Ambassador from './features/partners/Ambassador'
 import Coach from './features/partners/Coach'
 /* the long-form Whitepaper (content + charts) loads only when visited */
 const Whitepaper = lazy(() => import('./features/whitepaper/Whitepaper'))
-import Faq from './features/faq/Faq'
+/* split out with the bundled CMS seeds it renders (not on every page) */
+const Faq = lazy(() => import('./features/faq/Faq'))
 const Roadmap = lazy(() => import('./features/roadmap/Roadmap'))
 const TournamentPage = lazy(() => import('./features/tournament/TournamentPage'))
 const TradingObjectivesPage = lazy(() => import('./features/objectives/TradingObjectivesPage'))
@@ -35,14 +36,14 @@ import Governance from './features/governance/Governance'
 import ProposalPage from './features/governance/ProposalPage'
 import NewProposal from './features/governance/NewProposal'
 import CouncilWorkspace from './features/governance/CouncilWorkspace'
-import Tools from './features/tools/Tools'
+const Tools = lazy(() => import('./features/tools/Tools'))
 import Developers from './features/developers/Developers'
-import ToolPage from './features/tools/ToolPage'
-import Learn from './features/learn/Learn'
-import PathPage from './features/learn/PathPage'
-import LessonPage from './features/learn/LessonPage'
-import Glossary from './features/learn/Glossary'
-import Referral from './features/referral/Referral'
+const ToolPage = lazy(() => import('./features/tools/ToolPage'))
+const Learn = lazy(() => import('./features/learn/Learn'))
+const PathPage = lazy(() => import('./features/learn/PathPage'))
+const LessonPage = lazy(() => import('./features/learn/LessonPage'))
+const Glossary = lazy(() => import('./features/learn/Glossary'))
+const Referral = lazy(() => import('./features/referral/Referral'))
 import ReferralEntry from './features/referral/ReferralEntry'
 import TerminalShell from './features/terminal/TerminalShell'
 import './theme-toggle.css'
@@ -99,6 +100,16 @@ function preferredLocale(): AppLocale {
 /* '/' — the landing no longer lives at the root; the product gateway does.
    The saved language preference decides, else the Geo-IP default, else
    English (ADR 0043). */
+function ServerNotFound() {
+  /* once per address: where no server answers (a static preview) the app
+     shell comes back, so fall through to the gateway instead of looping */
+  const key = `of-404:${window.location.pathname}`
+  let tried = false
+  try { tried = sessionStorage.getItem(key) === '1'; if (!tried) sessionStorage.setItem(key, '1') } catch { tried = true }
+  useEffect(() => { if (!tried) window.location.replace(window.location.href) }, [tried])
+  return tried ? <RootRedirect /> : null
+}
+
 function RootRedirect() {
   return <Navigate to={`/${preferredLocale()}/home`} replace />
 }
@@ -107,7 +118,7 @@ function RootRedirect() {
    ('#markets', '#accounts', '#how', '#team', '#rules') and bare locale
    hashes ('#fa') arrive as single-segment paths — send them to the page
    that now owns that content instead of dropping them on Home. */
-const LEGACY_SECTIONS: Record<string, { page: 'markets' | 'challenges' | 'about' | 'contact'; scroll?: string }> = {
+const LEGACY_SECTIONS: Record<string, { page: 'markets' | 'challenges' | 'about' | 'contact' | 'home'; scroll?: string }> = {
   markets: { page: 'markets' },
   accounts: { page: 'challenges', scroll: 'accounts' },
   how: { page: 'challenges', scroll: 'how' },
@@ -127,7 +138,7 @@ function LegacyAnchor() {
   const raw = useParams().section || '', segment = raw.toLowerCase()
   /* a bare locale ('/en', '/zh-CN') keeps that language instead of the stored one */
   const locale = LOCALES.find(l => l.toLowerCase() === segment)
-  const known = LEGACY_SECTIONS[segment] ?? (locale ? { page: 'challenges' as const } : undefined)
+  const known = LEGACY_SECTIONS[segment] ?? (locale ? { page: 'home' as const } : undefined)
   if (known?.scroll) { try { sessionStorage.setItem('ofScrollTo', known.scroll) } catch { /* optional */ } }
   const lang = locale ?? preferredLocale()
   const target = known ? `/${lang}/${known.page}` : `/${lang}/home`
@@ -194,17 +205,17 @@ const routes = [
   { path: '/:locale/search', element: <Suspense fallback={null}><SearchPage /></Suspense> },
   { path: '/:locale/about', element: <About /> },
   { path: '/:locale/contact', element: <Contact /> },
-  { path: '/:locale/faq', element: <Faq /> },
-  { path: '/:locale/faq/q/:key', element: <Faq /> },
-  { path: '/:locale/tools', element: <Tools /> },
+  { path: '/:locale/faq', element: <Suspense fallback={null}><Faq /></Suspense> },
+  { path: '/:locale/faq/q/:key', element: <Suspense fallback={null}><Faq /></Suspense> },
+  { path: '/:locale/tools', element: <Suspense fallback={null}><Tools /></Suspense> },
   { path: '/:locale/developers', element: <Developers /> },
-  { path: '/:locale/tools/:slug', element: <ToolPage /> },
-  { path: '/:locale/learn', element: <Learn /> },
-  { path: '/:locale/learn/paths/:slug', element: <PathPage /> },
-  { path: '/:locale/learn/lessons/:slug', element: <LessonPage /> },
-  { path: '/:locale/learn/glossary', element: <Glossary /> },
-  { path: '/:locale/learn/glossary/:slug', element: <Glossary /> },
-  { path: '/:locale/referral', element: <Referral /> },
+  { path: '/:locale/tools/:slug', element: <Suspense fallback={null}><ToolPage /></Suspense> },
+  { path: '/:locale/learn', element: <Suspense fallback={null}><Learn /></Suspense> },
+  { path: '/:locale/learn/paths/:slug', element: <Suspense fallback={null}><PathPage /></Suspense> },
+  { path: '/:locale/learn/lessons/:slug', element: <Suspense fallback={null}><LessonPage /></Suspense> },
+  { path: '/:locale/learn/glossary', element: <Suspense fallback={null}><Glossary /></Suspense> },
+  { path: '/:locale/learn/glossary/:slug', element: <Suspense fallback={null}><Glossary /></Suspense> },
+  { path: '/:locale/referral', element: <Suspense fallback={null}><Referral /></Suspense> },
   { path: '/:locale/ref/:code', element: <ReferralEntry /> },
   ...(['prop', 'perpetual'] as const).map(product => ({
     path: `/:locale/${product}`, element: <ProductGate product={product} />, children: [
@@ -236,7 +247,9 @@ const routes = [
      recovered as clean '/markets'-style paths by the pre-paint normalizer */
   { path: '/:section', element: <LegacyAnchor /> },
   /* unknown paths still fall back to the gateway instead of a blank screen */
-  { path: '*', element: <RootRedirect /> }
+  /* an unknown address: load it from the server, which answers a real 404
+     page (site-pages.js) instead of a soft redirect to the home page */
+  { path: '*', element: <ServerNotFound /> }
 ]
 
 const router = createBrowserRouter([

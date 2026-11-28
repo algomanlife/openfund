@@ -4239,7 +4239,7 @@
   "No. Your account keeps the rules it was bought with, even if a later drop uses different ones.": "Нет. Ваш счёт сохраняет правила на момент покупки, даже если следующий дроп использует другие.",
   "Not on sale yet": "Ещё не в продаже",
   "Now and then we publish a small batch of challenges with unusual rules. Each drop has a fixed number of accounts, a sale window and a limit per wallet.": "Время от времени мы публикуем небольшую партию челленджей с необычными правилами. У каждого дропа фиксированное число счетов, окно продаж и лимит на кошелёк.",
-  "Openfund Labs": "Openfund Labs",
+  "Openfund Labs": "Лаборатория Openfund",
   "Opens in ${t}": "Откроется через ${t}",
   "Previous drops": "Прошлые дропы",
   "Rules of this drop": "Правила этого дропа",
@@ -4620,5 +4620,10 @@
   "Trading challenges": "Торговые челленджи",
   "Your trading story starts here…": "Ваша история в трейдинге начинается здесь…",
   "Mute the black hole": "Выключить звук чёрной дыры",
-  "Play the sound of the black hole": "Включить звук чёрной дыры"
+  "Play the sound of the black hole": "Включить звук чёрной дыры",
+  "Openfund | Prop Trading Challenges and Trading Terminal": "Openfund | Проп-трейдинг: челленджи и торговый терминал",
+  "Buy a Prop Trading Challenge with Transparent Rules | Openfund": "Купить проп-челлендж с прозрачными правилами | Openfund",
+  "Why Openfund challenges": "Почему челленджи Openfund",
+  "Compare and buy Openfund prop trading challenges with published prices, rules and objectives: a simulated evaluation account and rewards for traders who pass.": "Сравните и купите проп-челленджи Openfund с опубликованными ценами, правилами и целями: симулированный оценочный счёт и вознаграждения для прошедших трейдеров.",
+  "FAQ": "Частые вопросы"
 }

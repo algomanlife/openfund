@@ -6,7 +6,8 @@
  *    in a new tab, close persists for the session, no overflow on mobile;
  *  - Backstage edits and publishes a bar and a popup; the site updates with
  *    no deploy (and through the /cms snapshot used by IRAN);
- *  - the popup: delay, hidden-tab pause, focus, Escape, backdrop, focus
+ *  - the popup: delay, hidden-tab pause, a non-blocking corner card (no
+ *    backdrop, no scroll lock, no focus theft), Escape and close button, focus
  *    return, session cap, not on checkout, coupon CTA into checkout;
  *  - counters, deactivation, and a refused publication for an invalid coupon;
  *  - a non-dismissible warning bar targeted at the terminal shows on the
@@ -191,16 +192,17 @@ try {
     const popup = page.getByRole('dialog')
     await popup.waitFor({ timeout: 15000 })
     ok('popup opens after its delay (≥ 3 s of visible time)', Date.now() - t0 >= 1400, `${Date.now() - t0} ms after load+1.5 s`)
-    ok('popup is a labelled modal with the coupon', await popup.getAttribute('aria-modal') === 'true' && (await popup.innerText()).includes(code))
-    ok('focus moves into the popup (close button)', await page.evaluate(() => document.activeElement?.classList.contains('of-promo-close')))
-    ok('background scroll is locked', await page.evaluate(() => getComputedStyle(document.body).overflow === 'hidden'))
-    await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab')
-    ok('Tab stays inside the popup', await page.evaluate(() => Boolean(document.activeElement?.closest('.of-promo'))))
+    ok('popup is a labelled non-modal card with the coupon', await popup.getAttribute('aria-modal') === 'false' && (await popup.innerText()).includes(code))
+    ok('it does not take focus or lock scrolling', await page.evaluate(() => !document.activeElement?.closest('.of-promo') && getComputedStyle(document.body).overflow !== 'hidden'))
+    ok('never a full-screen interstitial: no backdrop, the card covers under a third of the viewport', await page.evaluate(() => {
+      const r = document.querySelector('.of-promo').getBoundingClientRect()
+      return !document.querySelector('.of-promo-backdrop') && (r.width * r.height) / (innerWidth * innerHeight) < 0.34
+    }))
     await page.waitForFunction(() => document.querySelector('.of-promo img')?.complete, null, { timeout: 15000 })
     ok('the campaign image loads from the public media folder', await page.evaluate(() => document.querySelector('.of-promo img').naturalWidth > 0))
     await shot(page, 'popup-en-desktop')
     await page.keyboard.press('Escape')
-    ok('Escape closes it and unlocks scroll', await popup.count() === 0 && await page.evaluate(() => getComputedStyle(document.body).overflow !== 'hidden'))
+    ok('Escape closes it', await popup.count() === 0)
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(5000)
     ok('not shown again in the same session (also on another route)', await page.getByRole('dialog').count() === 0)
     await openSite(page, '/en/challenges'); await page.waitForTimeout(4000)
@@ -215,8 +217,8 @@ try {
     await page.evaluate(() => { window.__hidden = false; document.dispatchEvent(new Event('visibilitychange')) })
     await page.getByRole('dialog').waitFor({ timeout: 8000 })
     ok('it resumes when the tab is visible again', true)
-    await page.locator('.of-promo-backdrop').click({ position: { x: 5, y: 5 } })
-    ok('backdrop click closes it', await page.getByRole('dialog').count() === 0)
+    await page.locator('.of-promo-close').click()
+    ok('the close button closes it', await page.getByRole('dialog').count() === 0)
     await context.close()
   }
   {
