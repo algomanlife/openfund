@@ -35716,26 +35716,6 @@
       ]
     },
     {
-      "key": "react.4fc2e6776aae1635",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند (نشست ورود و محافظت از آن). ترجیحاتی مانند زبان، تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.",
-      "en": "Openfund uses only the cookies the service needs (the sign-in session and its protection). Preferences such as language, theme and chart layout stay in your browser storage. There are no tracking cookies.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/legal/content.ts",
-          "line": 147,
-          "page": "legal",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.4fd3de487e969f04",
       "namespace": "react",
       "area": "Website",
@@ -57429,7 +57409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 112,
+          "line": 135,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61028,7 +61008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 116,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107091,6 +107071,26 @@
           "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
           "line": 121,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.fa6969c5513abd15",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند: نشست ورود و محافظت از آن، و پس از انتخاب زبان، یک کوکی ترجیح که آن را به خاطر می‌سپارد تا نشانی‌های بدون زبان به همان زبان باز شوند. ترجیحات دیگر مانند تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.",
+      "en": "Openfund uses only the cookies the service needs: the sign-in session and its protection, and, once you choose a language, a preference cookie that remembers it so addresses without a language open in that language. Other preferences such as theme and chart layout stay in your browser storage. There are no tracking cookies.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/legal/content.ts",
+          "line": 147,
+          "page": "legal",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
