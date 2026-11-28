@@ -13,6 +13,10 @@ separate: merging never deploys ([Releases](../deployment/RELEASES.md)).
    conventional. It checks structure only, never the quality of the answers.
    Dependabot pull requests are exempt.
 4. Keep generated output out of the diff (`react/` is not tracked).
+5. Before pushing, run `npm run generate` and commit what it changes, then run
+   `npm run verify -- --pr-body <file> --pr-title "<title>"`. A pull request
+   opened by a tool or an app must still use the template; the same command
+   checks it before it is opened ([Testing](TESTING.md#before-you-push)).
 
 ## Conventional Commit types and scopes
 
@@ -78,6 +82,7 @@ For several open pull requests:
 - [ ] Up to date with `main`; no unresolved conflicts or foreign commits
 - [ ] All six required checks pass on the head commit (`Web (React + Vite)`, `Backend (API + engine)`, `Render Blueprint`, `Secret scan`, `Release package gates`, `Release secret scan`)
 - [ ] `PR description` check passes and the template is truthfully filled in
+- [ ] `npm run generate` leaves no diff and `npm run verify` passes on the head commit
 - [ ] Docs contract met: `npm run docs:check`, Feature Status, roadmap, ADR, `CHANGELOG.md`
 - [ ] Schema changes are additive and go through `schema.sql` + `migrate.js`
 - [ ] New env vars are in `render.yaml`, `docs/deployment/ENVIRONMENT.md` and `.env.example`
