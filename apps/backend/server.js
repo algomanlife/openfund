@@ -1062,15 +1062,17 @@ const reactDir = fileURLToPath(new URL('../../react', import.meta.url))
 const reactStaticHeaders = (res, file) => {
   res.set('Cache-Control', staticCacheControl(file))
   if (file.endsWith('.html') || file.endsWith('openfund-pine-worker.min.js')) res.setHeader('Content-Security-Policy', buildCsp(true))
+  /* static HTML files are app shells or legacy documents, never search results */
+  if (file.endsWith('.html')) res.setHeader('X-Robots-Tag', 'noindex')
 }
 app.get(['/react', '/react/', '/react/index.html'], (req, res) => {
   const queryAt = req.url.indexOf('?')
   res.redirect(308, '/' + (queryAt >= 0 ? req.url.slice(queryAt) : ''))
 })
 /* `index: false`: the root document is the site-document router's (a 302 to
-   the visitor's language), never the bare app shell; /index.html, a
-   duplicate of every page, goes to the root */
-app.get('/index.html', (req, res) => res.redirect(301, '/'))
+   the visitor's language), never the bare app shell. /index.html stays the
+   static shell (no-cache, so a release is picked up at once) and carries
+   X-Robots-Tag: noindex, so it is never a duplicate in search results */
 app.use('/react', express.static(reactDir, { setHeaders: reactStaticHeaders, index: false }))
 app.use(express.static(reactDir, { setHeaders: reactStaticHeaders, index: false }))
 /* Document navigations (GET/HEAD that accept HTML) are answered by the
