@@ -48,7 +48,7 @@ import { D, accountMetrics } from './trading-math.js'
 import { mountPayoutThreads } from './payout-threads.js'
 import { financialAudit } from './financial-audit.js'
 import { ChallengeService, normalizeRules, DAY_UTC3_OFFSET_MS } from './evaluation.js'
-import { adminAuth, adminActor } from './admin.js'
+import { adminAuth, adminActor } from './admin-auth.js'
 import { strikeAdjustedSplit, tradeIdeas, newsDeductions } from './model-rules.js'
 import { calendarCovered, restrictedEvents, positionNets, isFundedStage } from './conduct.js'
 

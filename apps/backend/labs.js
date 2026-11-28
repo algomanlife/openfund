@@ -17,7 +17,7 @@
  */
 import { Router } from 'express'
 import { labStatus } from '../../packages/plan-validation/index.mjs'
-import { publicPlanRules } from './purchases.js'
+import { publicPlanRules } from './plan-rules.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
