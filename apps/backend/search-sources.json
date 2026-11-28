@@ -340,7 +340,7 @@
         "fa": "آزمایشگاه اوپن‌فاند",
         "en": "Openfund Labs",
         "ar": "مختبر أوبن‌فاند",
-        "ru": "Openfund Labs",
+        "ru": "Лаборатория Openfund",
         "zh-CN": "Openfund 实验室"
       },
       "description": {
@@ -498,9 +498,9 @@
       "title": {
         "fa": "پرسش‌های متداول",
         "en": "FAQ",
-        "ar": "FAQ",
-        "ru": "FAQ",
-        "zh-CN": "FAQ"
+        "ar": "الأسئلة الشائعة",
+        "ru": "Частые вопросы",
+        "zh-CN": "常见问题"
       },
       "description": {
         "fa": "پاسخ کوتاه به پرسش‌های رایج.",
@@ -694,8 +694,8 @@
         "fa": "تغییرات برای توسعه‌دهندگان"
       },
       "text": {
-        "en": "2026 11 28 — airdrop API (ADR 0067) GET /airdrop/missions (public), GET /airdrop/me and POST /airdrop/claims ({ mission, links }, signed in), admin GET /admin/airdrop/claims?status= and POST /admin/airdrop/claims/:id/decide (approve / reject / paid with txHash). New table airdrop claims in apps/backend/schema.sql; npm prefix apps/backend run test:airdrop. 2026 11 28 — Terms of Use, Privacy Policy and no KYC (ADR 0065, ADR 0066) New public routes /:locale/terms and /:locale/privacy (features/legal/), in the sitemap (apps/backend/seo.js), the editorial route registry and every footer. A publishe",
-        "fa": "۱۴۰۵/۰۹/۰۷ — رابط برنامه‌نویسی ایردراپ (ADR 0067) GET /airdrop/missions (عمومی)، GET /airdrop/me و POST /airdrop/claims ({ mission, links }، با ورود)، و برای مدیر GET /admin/airdrop/claims?status= و POST /admin/airdrop/claims/:id/decide (approve / reject / paid همراه txHash). جدول تازهٔ airdrop claims در apps/backend/schema.sql؛ npm prefix apps/backend run test:airdrop. ۱۴۰۵/۰۹/۰۷ — شرایط استفاده، سیاست حریم خصوصی و حذف KYC (ADR 0065 و ADR 0066) مسیرهای عمومی تازه /:locale/terms و /:locale/privacy (features/legal/)، در نقشهٔ سایت (apps/backend/seo.js)، فهرست مسیرهای محتوایی و فوتر همهٔ صفحه‌ها"
+        "en": "2026 11 29 — server rendered pages, real status codes, link previews HTML navigations are answered by apps/backend/site pages.js instead of a blind SPA fallback. Public pages (PUBLIC SITE ROUTES in seo.js, now also tournament, tournament/terms, trading objectives, labs, migrate and certificate verification; coach left the list) get their title, description, canonical, hreflang, Open Graph/Twitter card, link preview banner (/assets/og/<route <fa en .jpg) and JSON LD (Organization, WebSite, BreadcrumbList, Product, Article) in the HTML, plus the H1, lead text and a page map inside root before Ja",
+        "fa": "۱۴۰۵/۰۹/۰۸ — صفحه‌های رندرشده در سرور، کدهای وضعیت واقعی، پیش‌نمایش لینک درخواست‌های HTML را apps/backend/site pages.js پاسخ می‌دهد، نه بازگشت کور به SPA. صفحه‌های عمومی (PUBLIC SITE ROUTES در seo.js، اکنون همراه tournament، tournament/terms، trading objectives، labs، migrate و certificate verification؛ coach از فهرست خارج شد) عنوان، توضیح، canonical، hreflang، کارت Open Graph/Twitter، بنر پیش‌نمایش (/assets/og/<route <fa en .jpg) و JSON LD (Organization، WebSite، BreadcrumbList، Product، Article) را در HTML دارند و H1، متن اصلی و فهرست صفحه‌ها پیش از اجرای جاوااسکریپت درون root نوشته می‌شود. "
       }
     }
   ]

@@ -35,8 +35,10 @@ const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0])
   if (url === '/__og') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.end(template) }
   if (url.endsWith('runtime-config.js')) { res.setHeader('content-type', 'text/javascript'); return res.end('window.__OPENFUND_RUNTIME_CONFIG__={cmsUrl:"http://127.0.0.1:9"}') }
-  let file = path.join(ROOT, url)
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+  /* resolved inside the build folder only (no ../ escapes) */
+  let file = path.resolve(ROOT, `.${path.posix.normalize(`/${url}`)}`)
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.statusCode = 404; return res.end() }
+  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     if (path.extname(url)) { res.statusCode = 404; return res.end() }
     if (!/^\/(?:fa|en|ar|ru|zh-CN)\//.test(url)) { res.statusCode = 404; res.setHeader('content-type', 'application/json'); return res.end('{}') }
     file = path.join(ROOT, 'index.html')

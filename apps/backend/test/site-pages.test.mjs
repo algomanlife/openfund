@@ -126,3 +126,20 @@ test('the catalog covers exactly the public routes and locales', () => {
   for (const route of PUBLIC_SITE_ROUTES) assert.deepEqual(Object.keys(catalog[route]).sort(), [...localesFor(route)].sort(), route)
   assert.deepEqual(SITE_LOCALES.length, 5)
 })
+
+test('no open redirect: protocol-relative and backslash paths are 404s, and a Location never leaves the site', async () => {
+  for (const p of ['//evil.example/', '//evil.example', '/\\evil.example/', '/fa//evil.example/'])
+    assert.equal(resolveDocument(p).kind, 'notfound', p)
+  /* an encoded slash stays inside the path: a same-site redirect */
+  assert.equal(resolveDocument('/%2F%2Fevil.example/').location, '/%2F%2Fevil.example')
+  const { documentResponse } = await import('../site-pages.js')
+  const ctx = { shell: () => template, csp: "default-src 'self'" }
+  const plan = await documentResponse({ path: '/fa/home/', url: '/fa/home/?a=1', host: 'openfi.cloud', protocol: 'https', locale: 'fa' }, ctx)
+  assert.equal(plan.status, 301); assert.equal(plan.headers.Location, '/fa/home?a=1')
+  const evil = await documentResponse({ path: '//evil.example/', url: '//evil.example/', host: 'openfi.cloud', protocol: 'https', locale: 'en' }, ctx)
+  assert.equal(evil.status, 404); assert.equal(evil.headers.Location, undefined)
+  const page = await documentResponse({ path: '/en/faq', url: '/en/faq', host: 'openfi.cloud', protocol: 'https', locale: 'en' }, ctx)
+  assert.equal(page.status, 200); assert.match(page.body, /<link rel="canonical" href="https:\/\/openfi\.cloud\/en\/faq">/)
+  const forged = await documentResponse({ path: '/en/faq', url: '/en/faq', host: 'evil"><x', protocol: 'https', locale: 'en' }, ctx)
+  assert.equal(forged.status, 400, 'a forged Host header never yields a document')
+})

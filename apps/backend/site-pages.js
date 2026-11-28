@@ -93,6 +93,9 @@ const APP_ENTRY = { terminal: 'prop/trade', portfolio: 'prop/portfolio', journal
 export function resolveDocument(pathname, defaultLocale = 'en') {
   let path = pathname
   try { path = decodeURI(pathname) } catch { return { kind: 'notfound' } }
+  /* '//host' or '/\\host' would become a protocol-relative redirect to
+     another site: such paths are never pages */
+  if (/\/\/|\\/.test(path)) return { kind: 'notfound' }
   if (path !== '/' && path.endsWith('/')) return { kind: 'redirect', status: 301, location: path.replace(/\/+$/, '') || '/' }
   if (path === '/') return { kind: 'redirect', status: 302, location: `/${defaultLocale}/home` }
   const parts = path.slice(1).split('/')
@@ -241,6 +244,57 @@ export function offersFromPlans(rows) {
   return prices.length ? { low: Math.min(...prices), high: Math.max(...prices), count: prices.length } : null
 }
 
+/** a same-site path only: never protocol-relative or absolute */
+const safeLocation = location =>
+  (location.startsWith('/') && !location.startsWith('//') && !location.startsWith('/\\') ? location : '/')
+
+/** Pure: what to answer for a document request (facts copied from the
+ *  request, never the request itself). Returns { status, headers, body }. */
+export async function documentResponse(facts, { shell, publicOrigin = null, verification = {}, loadOffers = async () => null, csp }) {
+  const origin = publicOrigin || siteOrigin(facts.host, facts.protocol)
+  const doc = resolveDocument(facts.path, facts.locale)
+  const headers = { 'Content-Security-Policy': csp }
+  if (doc.kind === 'redirect') {
+    const queryAt = facts.url.indexOf('?')
+    const query = queryAt >= 0 ? facts.url.slice(queryAt) : ''
+    const [base, hash = ''] = doc.location.split('#')
+    headers['Cache-Control'] = doc.status === 301 ? 'public, max-age=3600' : 'private, no-store'
+    if (doc.status === 302) headers.Vary = 'Accept-Language'
+    headers.Location = safeLocation(`${base}${query}${hash ? `#${hash}` : ''}`)
+    return { status: doc.status, headers, body: '' }
+  }
+  if (doc.kind === 'notfound') return errorResponse(404, doc.locale || facts.locale)
+  headers['Content-Type'] = 'text/html; charset=utf-8'
+  headers['Cache-Control'] = 'no-cache, must-revalidate'
+  if (doc.kind === 'app') {
+    if (!doc.indexable) headers['X-Robots-Tag'] = 'noindex'
+    return { status: 200, headers, body: renderApp(shell(), { locale: doc.locale, indexable: doc.indexable, verification }) }
+  }
+  if (!origin) return errorResponse(400, doc.locale)
+  const offers = doc.route === 'challenges' ? await loadOffers() : null
+  return { status: 200, headers, body: renderPage(shell(), { origin, route: doc.route, locale: doc.locale, offers, verification }) }
+}
+
+/** the themed error document with its real status code, as a response plan */
+export function errorResponse(status, locale = 'en') {
+  return {
+    status,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
+      /* error pages carry no script: the strictest policy applies */
+      'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    },
+    body: errorPage(status, locale),
+  }
+}
+
+/** write a response plan (status, headers, escaped body) to the response */
+export function writeResponse(out, plan) {
+  out.status(plan.status)
+  for (const [name, value] of Object.entries(plan.headers)) out.setHeader(name, value)
+  return out.end(plan.body)
+}
+
 /** Express handler for HTML navigations; mounted after the static assets. */
 export function siteDocuments({ templatePath, publicOrigin = null, defaultLocale = () => 'en', pool = null, csp, env = process.env }) {
   let template = null, templateAt = 0
@@ -258,37 +312,15 @@ export function siteDocuments({ templatePath, publicOrigin = null, defaultLocale
     try { offers = offersFromPlans((await pool.query(`SELECT configuration FROM challenge_plans WHERE status='active'`)).rows) } catch { /* the schema is optional */ }
     return offers
   }
-  return async (req, res, next) => {
+  const context = { shell, publicOrigin, verification, loadOffers, csp }
+  return (req, res, next) => {
     if ((req.method !== 'GET' && req.method !== 'HEAD') || !/text\/html/.test(req.headers.accept || '')) return next()
-    try {
-      const origin = publicOrigin || siteOrigin(req.headers.host, req.protocol)
-      const fallback = defaultLocale(req)
-      const doc = resolveDocument(req.path, fallback)
-      res.setHeader('Content-Security-Policy', csp)
-      if (doc.kind === 'redirect') {
-        const queryAt = req.originalUrl.indexOf('?')
-        const query = queryAt >= 0 ? req.originalUrl.slice(queryAt) : ''
-        const [base, hash = ''] = doc.location.split('#')
-        res.set('Cache-Control', doc.status === 301 ? 'public, max-age=3600' : 'private, no-store')
-        if (doc.status === 302) res.vary('Accept-Language')
-        return res.redirect(doc.status, `${base}${query}${hash ? `#${hash}` : ''}`)
-      }
-      if (doc.kind === 'notfound') return sendError(res, 404, doc.locale || fallback)
-      res.set('Cache-Control', 'no-cache, must-revalidate').type('html')
-      if (doc.kind === 'app') {
-        if (!doc.indexable) res.set('X-Robots-Tag', 'noindex')
-        return res.send(renderApp(shell(), { locale: doc.locale, indexable: doc.indexable, verification }))
-      }
-      if (!origin) return sendError(res, 400, doc.locale)
-      return res.send(renderPage(shell(), { origin, route: doc.route, locale: doc.locale, offers: doc.route === 'challenges' ? await loadOffers() : null, verification }))
-    } catch (err) { next(err) }
+    const facts = { path: req.path, url: req.originalUrl, host: req.headers.host, protocol: req.protocol, locale: defaultLocale(req) }
+    documentResponse(facts, context).then(plan => writeResponse(res, plan), next)
   }
 }
 
 /** the themed error document with its real status code */
-export function sendError(res, status, locale = 'en') {
-  res.status(status).set('Cache-Control', 'no-store').set('X-Robots-Tag', 'noindex').type('html')
-  /* error pages carry no script: the strictest policy applies */
-  res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-  return res.send(errorPage(status, locale))
+export function sendError(out, status, locale = 'en') {
+  return writeResponse(out, errorResponse(status, locale))
 }
