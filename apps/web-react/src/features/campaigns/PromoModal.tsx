@@ -14,9 +14,12 @@ const SESSION_KEY = 'of-campaign:modal:session'
  *  Opens after the campaign's delay (default 12 s) of VISIBLE time on a
  *  public page — the timer pauses while the tab is hidden and restarts per
  *  route — and never on checkout, purchases, sign-in or trading routes.
- *  Accessible modal: labelled dialog, focus moved in and trapped, Escape and
- *  backdrop close it, focus returns to the element that had it, background
- *  scroll is locked, and motion is skipped for prefers-reduced-motion. */
+ *  A non-blocking card in the corner (a short sheet at the bottom on phones),
+ *  never a full-screen interstitial: the page stays readable, scrollable and
+ *  usable behind it (owner request; search engines penalize intrusive
+ *  interstitials). A labelled non-modal dialog: it does not take focus or
+ *  lock scrolling; Escape and the close button dismiss it, and motion is
+ *  skipped for prefers-reduced-motion. */
 export default function PromoModal({ locale }: { locale: AppLocale }) {
   const { pathname } = useLocation()
   const page = campaignPage(pathname, 'modal')
@@ -61,29 +64,9 @@ export default function PromoModal({ locale }: { locale: AppLocale }) {
   useEffect(() => {
     if (!campaign) return
     report(campaign, 'impression')
-    const { body, documentElement } = document
-    const previous = { overflow: body.style.overflow, padding: body.style.paddingInlineEnd }
-    const gap = window.innerWidth - documentElement.clientWidth
-    body.style.overflow = 'hidden'
-    if (gap > 0) body.style.paddingInlineEnd = `${gap}px`
-    const node = dialog.current
-    node?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true })
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); close('close'); return }
-      if (e.key !== 'Tab' || !node) return
-      const items = [...node.querySelectorAll<HTMLElement>('a[href],button:not([disabled])')]
-      if (!items.length) return
-      const first = items[0], last = items[items.length - 1]
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-      else if (!node.contains(document.activeElement)) { e.preventDefault(); first.focus() }
-    }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); close('close') } }
     document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      body.style.overflow = previous.overflow
-      body.style.paddingInlineEnd = previous.padding
-    }
+    return () => document.removeEventListener('keydown', onKey)
   }, [campaign, close])
 
   useEffect(() => () => { if (openCampaign && campaign && openCampaign === campaign.id) openCampaign = null }, [campaign])
@@ -97,10 +80,10 @@ export default function PromoModal({ locale }: { locale: AppLocale }) {
     </picture>
   )
   return createPortal(
-    <div className="of-promo-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) close('close') }}>
-      <div ref={dialog} className={`of-promo of-promo-${campaign.template}${image ? '' : ' of-promo-noimage'}`} role="dialog" aria-modal="true"
+    <div className="of-promo-dock">
+      <div ref={dialog} className={`of-promo of-promo-${campaign.template}${image ? '' : ' of-promo-noimage'}`} role="dialog" aria-modal="false"
         aria-labelledby={titleId} dir={dirOf(locale)} lang={locale} data-campaign={campaign.id}>
-        <button type="button" className="of-promo-close" onClick={() => close('close')} aria-label={pick(locale, 'بستن', 'Close')} data-autofocus>
+        <button type="button" className="of-promo-close" onClick={() => close('close')} aria-label={pick(locale, 'بستن', 'Close')}>
           <span aria-hidden="true">×</span>
         </button>
         {image}

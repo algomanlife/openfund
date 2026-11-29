@@ -113,7 +113,7 @@ export default function Chart({ dataset, locale, interactive, sourceLabel }: { d
   const sources = (dataset.sources || []).map(k => sourceLabel?.(k)).filter(Boolean)
   return <figure className={`wp-chart wp-chart-${dataset.kind}`}>
     <div className="wp-chart-head">
-      <h4>{dataset.title[locale]}</h4>
+      <h3>{dataset.title[locale]}</h3>
       <p>{dataset.caption[locale]}</p>
     </div>
     {dataset.kind === 'waterfall' && <Waterfall dataset={dataset} locale={locale} interactive={interactive} />}

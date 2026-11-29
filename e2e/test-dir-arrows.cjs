@@ -26,6 +26,7 @@ const RTL = new Set(['fa', 'ar'])
 const WIDTHS = (process.env.DIR_ARROWS_WIDTHS || '1366').split(',').map(Number)
 const THEMES = (process.env.DIR_ARROWS_THEMES || 'dark').split(',')
 const HEIGHT = { 360: 740, 390: 844, 768: 1024, 1024: 768, 1280: 800, 1440: 900, 1920: 1080 }
+const FA_EN_ONLY = new Set(['whitepaper', 'campaign'])
 const ROUTES = (process.env.DIR_ARROWS_ROUTES || [
   'home', 'challenges', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access', 'economy',
   'ambassador', 'coach', 'referral', 'faq', 'tools', 'tools/position-size', 'learn', 'learn/glossary',
@@ -94,10 +95,12 @@ function inspect() {
         await page.waitForFunction(() => document.querySelector('main, #root > *')?.textContent?.trim().length > 40, null, { timeout: 20000 }).catch(() => {})
         await page.waitForTimeout(900)
         const r = await page.evaluate(inspect)
-        /* some pages are published in fewer locales and redirect (campaign: fa/en) */
+        /* the whitepaper and the campaign are fa/en publications
+           (ROUTE_LOCALES in apps/backend/seo.js): ar, ru and zh-CN
+           addresses are permanently redirected to the English edition */
         const landed = new URL(page.url()).pathname.split('/')[1]
         const expectDir = RTL.has(landed) ? 'rtl' : 'ltr'
-        if (landed !== locale && !(route === 'campaign' && landed === 'en')) failures.push(`${locale}/${route}: redirected to /${landed}/`)
+        if (landed !== locale && !(FA_EN_ONLY.has(route) && landed === 'en')) failures.push(`${locale}/${route}: redirected to /${landed}/`)
         if (r.dir !== expectDir) failures.push(`${locale}/${route}: html dir ${r.dir}, expected ${expectDir}`)
         for (const a of r.arrows.filter(x => !x.ok)) failures.push(`${locale}/${route}${tag}: ${a.kind} arrow in ${a.dir} context ${a.mirrored ? 'mirrored' : 'not mirrored'} (${a.where})`)
         for (const g of r.glyphs) failures.push(`${locale}/${route}: arrow glyph in visible text: "${g}"`)

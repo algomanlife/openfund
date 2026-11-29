@@ -52,7 +52,7 @@ export default function Developers() {
   const index = <nav className="dd-index" aria-label={t('بخش‌های مستندات', 'Documentation sections')}>
     {GROUPS.map(([g, fa, en]) => {
       const items = visible.filter(s => s.section === g)
-      return items.length ? <div key={g}><h3>{t(fa, en)}</h3><ul>{items.map(s => <li key={s.slug}>
+      return items.length ? <div key={g}><h2>{t(fa, en)}</h2><ul>{items.map(s => <li key={s.slug}>
         <a href={`#doc-${s.slug}`} aria-current={active === s.slug ? 'location' : undefined}>{text(s).title}</a></li>)}</ul></div> : null
     })}
   </nav>

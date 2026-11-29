@@ -4575,7 +4575,7 @@
   "Openfund publishes every new version on this page with its date. Using Openfund after that date means you accept the new version. A change never applies retroactively to a challenge that is already running.": "Openfund 会在本页面发布每个新版本并注明日期。在该日期之后继续使用 Openfund 即表示您接受新版本。任何变更都不会追溯适用于已在进行中的挑战。",
   "Openfund runs no KYC and never asks for identity documents: the wallet that signs in owns the account, and rewards go only to that wallet. The age limit (18+) and the laws of your country still apply, as the Terms of Use describe. Never send identity documents to anyone claiming to be Openfund.": "Openfund 不进行 KYC，也从不索取身份证件：登录所用的钱包即账户所有者，奖励只发放到该钱包。年龄限制（18 岁以上）和您所在国家的法律依然适用，详见《使用条款》。切勿向任何自称 Openfund 的人发送身份证件。",
   "Openfund runs trading evaluations (challenges) on demo accounts in a simulated trading environment. Demo balances have no cash value and cannot be withdrawn. No trade placed on a demo account reaches a live financial market.": "Openfund 在模拟交易环境中通过模拟账户进行交易评估（挑战）。模拟账户余额没有现金价值，不能提取。在模拟账户上下的任何交易都不会进入真实金融市场。",
-  "Openfund uses only the cookies the service needs (the sign-in session and its protection). Preferences such as language, theme and chart layout stay in your browser storage. There are no tracking cookies.": "Openfund 只使用服务所需的 Cookie（登录会话及其保护）。语言、主题和图表布局等偏好保存在您的浏览器存储中。没有追踪 Cookie。",
+  "Openfund uses only the cookies the service needs: the sign-in session and its protection, and, once you choose a language, a preference cookie that remembers it so addresses without a language open in that language. Other preferences such as theme and chart layout stay in your browser storage. There are no tracking cookies.": "Openfund 只使用服务所需的 Cookie：登录会话及其保护；在您选择语言后，还有一个记住该语言的偏好 Cookie，使不含语言的地址以该语言打开。主题和图表布局等其他偏好保存在您的浏览器存储中。没有追踪 Cookie。",
   "Openfund’s source code and documentation are open source under the Apache License 2.0. The three Openfund chart indicators (Open Algo V5, Price Action Concepts and Smart Money Concepts) and their libraries are owned by Openfund and published as open source under the licence stated in the repository.": "Openfund 的源代码和文档依据 Apache License 2.0 开源。Openfund 图表的三个指标（Open Algo V5、Price Action Concepts 和 Smart Money Concepts）及其库归 Openfund 所有，并按代码仓库中注明的许可证开源发布。",
   "Openfund’s total liability for any claim is limited to the fees you paid Openfund in the 12 months before the claim. Nothing in these terms limits a liability that the law does not allow to be limited.": "Openfund 对任何索赔承担的全部责任，以索赔前 12 个月内您向 Openfund 支付的费用为限。本条款中的任何内容均不限制法律不允许限制的责任。",
   "Payments are made on-chain in the tokens and networks listed at checkout, and you pay the network fees. A payment counts once it is confirmed on-chain and matched to your order. If a confirmed payment does not start the challenge you bought, Openfund either starts it or refunds the amount paid to the paying wallet.": "付款通过链上方式，使用结账页面列出的代币和网络进行，网络手续费由您承担。付款在链上确认并与您的订单匹配后才算有效。若已确认的付款未能开启您购买的挑战，Openfund 将开启该挑战，或将所付金额退还至付款钱包。",
@@ -4620,5 +4620,10 @@
   "Trading challenges": "交易挑战",
   "Your trading story starts here…": "你的交易故事从这里开始……",
   "Mute the black hole": "关闭黑洞的声音",
-  "Play the sound of the black hole": "播放黑洞的声音"
+  "Play the sound of the black hole": "播放黑洞的声音",
+  "Openfund | Prop Trading Challenges and Trading Terminal": "Openfund | 自营交易挑战与交易终端",
+  "Buy a Prop Trading Challenge with Transparent Rules | Openfund": "购买规则透明的自营交易挑战 | Openfund",
+  "Why Openfund challenges": "为什么选择 Openfund 挑战",
+  "Compare and buy Openfund prop trading challenges with published prices, rules and objectives: a simulated evaluation account and rewards for traders who pass.": "比较并购买 Openfund 自营交易挑战，价格、规则和目标全部公开：模拟评估账户，通过的交易者可获得奖励。",
+  "FAQ": "常见问题"
 }

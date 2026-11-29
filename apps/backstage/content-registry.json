@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5123,
-    "mappedCalls": 2388,
+    "uniqueRecords": 5127,
+    "mappedCalls": 2391,
     "exceptions": 64,
     "validationFindings": 0,
     "reviewedExclusions": 51
@@ -9043,14 +9043,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 34,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 41,
+          "line": 42,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -21559,7 +21559,7 @@
         },
         {
           "component": "apps/web-react/src/features/campaigns/PromoModal.tsx",
-          "line": 103,
+          "line": 86,
           "page": "campaigns",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24659,7 +24659,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 49,
+          "line": 50,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -34738,7 +34738,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 105,
+          "line": 108,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -35710,26 +35710,6 @@
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 89,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.4fc2e6776aae1635",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند (نشست ورود و محافظت از آن). ترجیحاتی مانند زبان، تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.",
-      "en": "Openfund uses only the cookies the service needs (the sign-in session and its protection). Preferences such as language, theme and chart layout stay in your browser storage. There are no tracking cookies.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/legal/content.ts",
-          "line": 147,
-          "page": "legal",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -41627,7 +41607,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/home/Home.tsx",
-          "line": 182,
+          "line": 203,
           "page": "home",
           "route": "/:locale/home",
           "method": "pick-pipeline"
@@ -43238,7 +43218,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 38,
+          "line": 39,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -48942,6 +48922,26 @@
       ]
     },
     {
+      "key": "react.6ef3865a75468ba8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند | پراپ تریدینگ، چلنج معاملاتی و ترمینال معاملات",
+      "en": "Openfund | Prop Trading Challenges and Trading Terminal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/home/Home.tsx",
+          "line": 28,
+          "page": "home",
+          "route": "/:locale/home",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6ef89296046fe59c",
       "namespace": "react",
       "area": "Global Content",
@@ -53410,7 +53410,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 44,
+          "line": 45,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -55816,7 +55816,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 37,
+          "line": 38,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -57409,7 +57409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 112,
+          "line": 135,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61008,7 +61008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 116,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64830,6 +64830,26 @@
           "line": 119,
           "page": "rulebook",
           "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.963dbaff028416a9",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "چلنج‌های پراپ تریدینگ اوپن‌فاند را با قیمت، قوانین و اهداف منتشرشده مقایسه و خرید کن: ارزیابی روی حساب شبیه‌سازی‌شده و پاداش برای معامله‌گرانی که قبول می‌شوند.",
+      "en": "Compare and buy Openfund prop trading challenges with published prices, rules and objectives: a simulated evaluation account and rewards for traders who pass.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/pages/Landing.tsx",
+          "line": 167,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -75138,14 +75158,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 34,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 42,
+          "line": 43,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -76070,7 +76090,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 47,
+          "line": 48,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -78989,7 +79009,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 39,
+          "line": 40,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -79270,7 +79290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaigns/PromoModal.tsx",
-          "line": 111,
+          "line": 94,
           "page": "campaigns",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79652,7 +79672,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/home/Home.tsx",
-          "line": 181,
+          "line": 202,
           "page": "home",
           "route": "/:locale/home",
           "method": "pick-pipeline"
@@ -80188,6 +80208,26 @@
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
           "line": 96,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.b9a3364f1cd98adf",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند",
+      "en": "Buy a Prop Trading Challenge with Transparent Rules | Openfund",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/pages/Landing.tsx",
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81598,7 +81638,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 43,
+          "line": 44,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -89682,14 +89722,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 34,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 40,
+          "line": 41,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -96394,6 +96434,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.e110c982a33c60d8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چرا چلنج‌های اوپن‌فاند",
+      "en": "Why Openfund challenges",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 34,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -107017,6 +107077,26 @@
       ]
     },
     {
+      "key": "react.fa6969c5513abd15",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند: نشست ورود و محافظت از آن، و پس از انتخاب زبان، یک کوکی ترجیح که آن را به خاطر می‌سپارد تا نشانی‌های بدون زبان به همان زبان باز شوند. ترجیحات دیگر مانند تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.",
+      "en": "Openfund uses only the cookies the service needs: the sign-in session and its protection, and, once you choose a language, a preference cookie that remembers it so addresses without a language open in that language. Other preferences such as theme and chart layout stay in your browser storage. There are no tracking cookies.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/legal/content.ts",
+          "line": 147,
+          "page": "legal",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.fa778eccfc552efe",
       "namespace": "react",
       "area": "Global Content",
@@ -109852,7 +109932,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/navigation.ts",
-      "line": 91,
+      "line": 94,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -110399,7 +110479,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 227,
+      "line": 228,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "language-neutral-brand-or-identifier",
