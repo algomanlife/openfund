@@ -24,7 +24,7 @@ import { fetchCmsNavigation, fetchCmsTranslations, fetchCmsLegacyPlans, fetchCms
 import { loadingGate } from '../features/loading/BrandedLoading'
 import { chooseTheme, currentTheme, decorateThemeToggle } from '../theme'
 import LanguageSelect from '../i18n/LanguageSelect'
-import { dirOf, isLocale, switchLocalePath, untranslatedNotice, type AppLocale } from '../i18n/locales'
+import { dirOf, isLocale, pick, switchLocalePath, untranslatedNotice, type AppLocale } from '../i18n/locales'
 import { missesFor, translateSource } from '../i18n/messages'
 
 /**
@@ -157,6 +157,16 @@ export default function Landing() {
   const routerLocation = useLocation()
   const isHome = routerLocation.pathname.endsWith("/home")
   const [searchParams] = useSearchParams()
+  /* a distinct, keyword-bearing title (the server writes the same one) */
+  useEffect(() => {
+    if (!isLocale(routeLocale)) return
+    const previous = document.title
+    document.title = pick(routeLocale, 'خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند', 'Buy a Prop Trading Challenge with Transparent Rules | Openfund')
+    const meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')
+    const before = meta?.content
+    if (meta) meta.content = pick(routeLocale, 'چلنج‌های پراپ تریدینگ اوپن‌فاند را با قیمت، قوانین و اهداف منتشرشده مقایسه و خرید کن: ارزیابی روی حساب شبیه‌سازی‌شده و پاداش برای معامله‌گرانی که قبول می‌شوند.', 'Compare and buy Openfund prop trading challenges with published prices, rules and objectives: a simulated evaluation account and rewards for traders who pass.')
+    return () => { document.title = previous; if (meta && before !== undefined) meta.content = before }
+  }, [routeLocale])
   useEffect(() => {
     closeNavigation(document) /* an in-page route change closes an open mega-menu panel */
     const section = searchParams.get('section')

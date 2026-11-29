@@ -18,7 +18,7 @@ function PathCard({ path, locale }: { path: LearningPathContent; locale: Locale 
   const minutes = path.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0)
   return <Link to={`/${locale}/learn/paths/${path.slug}`} className="learn-path-card">
     <span className="learn-path-eyebrow">{path.eyebrow[locale]}</span>
-    <h3>{path.title[locale]}</h3>
+    <h2>{path.title[locale]}</h2>
     <p>{path.summary[locale]}</p>
     <div className="learn-path-meta">
       <span className="pill">{LEVEL_LABELS[path.level][locale]}</span>

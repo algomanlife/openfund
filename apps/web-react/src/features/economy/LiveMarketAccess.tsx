@@ -65,7 +65,7 @@ function TraderPanel({ locale }: { locale: Locale }) {
         {!d.approval || ['rejected', 'revoked'].includes(d.approval.status)
           ? <button className="button" disabled={!d.eligibility.eligible || busy} onClick={() => act(() => apiFetch('/live/apply', { method: 'POST', body: '{}' }), t('Request submitted for management review.', 'درخواست برای بررسی مدیریت ثبت شد.')[locale])}>{t('Request Live Market Access', 'درخواست اتصال به بازار')[locale]}</button>
           : <Status kind={d.approval.status === 'approved' ? 'ok' : 'info'}>{d.approval.status}{d.approval.tier ? ` · ${d.approval.tier} ${d.approval.trader_pct}/${d.approval.coach_pct}/${d.approval.openfund_pct}` : ''}</Status>}
-        <Link className="text-link" to={`/${locale}/coach`}>{t('Link a verified coach', 'اتصال به کوچ تأییدشده')[locale]} <DirArrow kind="external" /></Link>
+        <Link className="text-link" to={`/${locale}/ambassador#verified-coach`}>{t('Link a verified coach', 'اتصال به کوچ تأییدشده')[locale]} <DirArrow kind="external" /></Link>
       </div>
       {msg && <p className={`econ-msg ${msg.kind}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
     </div>
@@ -142,7 +142,7 @@ export default function LiveMarketAccess() {
           ].map(([a, b], i) => <div className="econ-panel" key={i}><h3>{a[locale]}</h3><p className="econ-msg">{b[locale]}</p></div>)}
         </div>
       </section>
-      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('No real order or transfer happens without explicit management activation.', 'هیچ سفارش یا انتقال واقعی بدون فعال‌سازی صریح مدیریت انجام نمی‌شود.')[locale]}</p><Link className="button" to={`/${locale}/coach`}>{labels.coach[locale]} <DirArrow kind="external" /></Link></div>
+      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('No real order or transfer happens without explicit management activation.', 'هیچ سفارش یا انتقال واقعی بدون فعال‌سازی صریح مدیریت انجام نمی‌شود.')[locale]}</p><Link className="button" to={`/${locale}/ambassador#verified-coach`}>{labels.coach[locale]} <DirArrow kind="external" /></Link></div>
     </div>
   </InformationShell>
 }

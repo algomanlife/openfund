@@ -18,7 +18,7 @@ const economy = ['governance', 'ambassador', 'transparency', 'revenue-model', 'l
 const resources = ['faq', 'learn', 'tools', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact', 'bug-bounty', 'smart-contracts'] as const
 /** footer columns (headings and destinations); the order follows the menu */
 const FOOTER_COLUMNS: ReadonlyArray<readonly [string, { fa: string; en: string }, readonly string[]]> = [
-  ['challenges', text('Trading challenges', 'چلنج‌های معاملاتی'), [...challengeGroup]],
+  ['challenges', text('Trading challenges', 'چلنج‌های معاملاتی'), [...challengeGroup, 'campaign']],
   ['markets', text('Markets and economy', 'بازارها و اقتصاد'), [...primary, ...economy]],
   ['resources', text('Resources', 'منابع'), [...resources.filter(r => !['about', 'contact'].includes(r)), 'glossary']],
   ['company', text('Openfund', 'اوپن‌فاند'), ['about', 'contact', 'terms', 'privacy']],
@@ -31,6 +31,7 @@ const documentLabels = { whitepaper: text('Read the whitepaper', 'مطالعهٔ
  *  footer row naming one is skipped instead of producing a dead link. */
 const RETIRED_DESTINATIONS = new Set(['team', 'team-section'])
 const navigationLabels = { ...labels, glossary: text('Glossary', 'واژه‌نامه'),
+  campaign: text('Why Openfund challenges', 'چرا چلنج‌های اوپن‌فاند'),
   migrate: text('Migration to Openfund', 'مهاجرت به اوپن‌فاند'), tournament: text('Openfund Premium League', 'لیگ برتر اوپن‌فاند'), labs: text('Openfund Labs', 'آزمایشگاه اوپن‌فاند') }
 /** tile titles inside the Challenges group (the header keeps the page names) */
 const challengeTileLabels: Record<string, { en: string; fa: string }> = {
@@ -52,6 +53,8 @@ export function navigationHref(route: string, locale: Locale): string {
   if (route === 'accounts-section') return `/${locale}/challenges?section=accounts`
   if (route === 'faq-section') return `/${locale}/faq`
   if (route === 'glossary') return `/${locale}/learn/glossary`
+  /* the sales landing and the whitepaper are Persian and English publications */
+  if (route === 'campaign' || route === 'whitepaper') return `/${locale === 'fa' ? 'fa' : 'en'}/${route}`
   if (route === 'github') return 'https://github.com/algomanlife/openfund'
   return `/${locale}/${route}`
 }
@@ -282,9 +285,10 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
   root.querySelector('a[href$="downloads/Openfund-brandbook.zip"]')?.setAttribute('href', brandbookUrl)
   /* Footer document link: the official Whitepaper (one link, locale-aware, no '/react' prefix) */
   root.querySelectorAll<HTMLAnchorElement>('a[data-doc-link="whitepaper"]').forEach(a => {
-    a.setAttribute('href', `/${locale}/whitepaper`)
+    /* the whitepaper is a Persian and English publication */
+    a.setAttribute('href', `/${locale === 'fa' ? 'fa' : 'en'}/whitepaper`)
     a.textContent = pickRecord(locale, documentLabels.whitepaper)
-    if (pathname === `/${locale}/whitepaper`) a.setAttribute('aria-current', 'page')
+    if (pathname === `/${locale === 'fa' ? 'fa' : 'en'}/whitepaper`) a.setAttribute('aria-current', 'page')
     else a.removeAttribute('aria-current')
   })
   root.querySelector('.nav-cta')?.setAttribute('href', `/${locale}/prop/trade`)

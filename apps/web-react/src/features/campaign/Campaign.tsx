@@ -69,7 +69,7 @@ function CampaignPage({ lang }: { lang: Lang }) {
     <div className="cmp" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
 
       {/* Hero */}
-      <section className="cmp-hero container" aria-labelledby="cmp-title">
+      <section id="top" className="cmp-hero container" aria-labelledby="cmp-title">
         <div className="cmp-hero-copy">
           <span className="eyebrow cmp-reveal">{t('اوپن‌فاند · چالش‌های پراپ', 'OPENFUND · PROP CHALLENGES')}</span>
           <h1 id="cmp-title" className="cmp-reveal">{t('مهارت معاملاتی‌ات را با قوانین روشن بسنج.', 'Prove your trading with rules you can read first.')}</h1>

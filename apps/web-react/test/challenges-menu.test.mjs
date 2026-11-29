@@ -102,7 +102,8 @@ test('Economy shows two featured banners: council and the animated whitepaper (o
     const economy = navigationModel(locale, `/${locale}/home`, null).groups.find(g => g.id === 'website-economy')
     assert.deepEqual(economy.banners.map(b => b.kind), ['council', 'whitepaper'])
     const wp = economy.banners[1]
-    assert.equal(wp.href, `/${locale}/whitepaper`)
+    /* the whitepaper is a Persian and English publication */
+    assert.equal(wp.href, `/${locale === 'fa' ? 'fa' : 'en'}/whitepaper`)
     assert.ok(wp.title && wp.body && wp.cta, `${locale} copy`)
     assert.equal(economy.banner.kind, 'council', 'the first banner stays the group banner')
   }

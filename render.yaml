@@ -130,6 +130,10 @@ services:
         value: "https://openfi.cloud"   # GLOBAL canonical website origin (ADR 0043): sitemap/robots
       - key: CANONICAL_ALIAS_HOSTS
         value: "openfund.cloud,www.openfund.cloud,www.openfi.cloud"
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false   # Search Console HTML-tag token (public); written as a meta tag on every page
+      - key: BING_SITE_VERIFICATION
+        sync: false   # Bing Webmaster Tools msvalidate.01 token (public, optional)
         # Browser navigation on these hosts → 301 to PUBLIC_ORIGIN (Cloudflare's
         # redirect rule does the same first). POST, API, sync and probes are served.
       - key: CORS_ORIGINS

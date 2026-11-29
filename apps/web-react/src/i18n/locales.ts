@@ -98,6 +98,29 @@ export function saveLocaleChoice(locale: AppLocale): void {
     localStorage.setItem(LANGUAGE_CHOICE_KEY, locale)
     localStorage.setItem('of-language', locale)
   } catch { /* Storage unavailable: the URL locale still applies. */ }
+  writeLocaleCookie(locale)
+}
+
+/** Cookie the server reads to send an address without a locale (`/`,
+ *  `/markets`) to the saved choice (apps/backend/site-pages.js
+ *  `choiceLocale`). A preference only: no identifier, one year, first party. */
+export const LANGUAGE_COOKIE = 'of_language'
+function writeLocaleCookie(locale: AppLocale): void {
+  try {
+    const secure = typeof location !== 'undefined' && location.protocol === 'https:' ? ';secure' : ''
+    document.cookie = `${LANGUAGE_COOKIE}=${encodeURIComponent(locale)};max-age=31536000;path=/;samesite=lax${secure}`
+  } catch { /* cookies blocked: the client-side choice still applies */ }
+}
+
+/** A choice saved before the cookie existed is mirrored once, so the next
+ *  visit to `/` is redirected by the server to that language. */
+export function syncLocaleCookie(): void {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_CHOICE_KEY)
+    if (!saved || new RegExp(`(?:^|; )${LANGUAGE_COOKIE}=`).test(document.cookie)) return
+    const locale = normalizeLocale(saved, 'en')
+    if (locale === saved) writeLocaleCookie(locale)
+  } catch { /* storage or cookies unavailable */ }
 }
 
 /** Locale for a route without one. Priority (ADR 0043): the URL locale (the

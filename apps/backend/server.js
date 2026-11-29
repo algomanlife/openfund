@@ -21,6 +21,7 @@ import { loadIpDatabase } from './geo-ipdb.js'
 import { defaultLocale, fallbackLocale } from './geo-locale.js'
 import { staticCacheControl, NO_STORE } from './static-cache.js'
 import { seoRoutes } from './seo.js'
+import { siteDocuments, sendError } from './site-pages.js'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 import { createClient, isHex, http, recoverMessageAddress } from 'viem'
@@ -1061,26 +1062,31 @@ const reactDir = fileURLToPath(new URL('../../react', import.meta.url))
 const reactStaticHeaders = (res, file) => {
   res.set('Cache-Control', staticCacheControl(file))
   if (file.endsWith('.html') || file.endsWith('openfund-pine-worker.min.js')) res.setHeader('Content-Security-Policy', buildCsp(true))
+  /* static HTML files are app shells or legacy documents, never search results */
+  if (file.endsWith('.html')) res.setHeader('X-Robots-Tag', 'noindex')
 }
 app.get(['/react', '/react/', '/react/index.html'], (req, res) => {
   const queryAt = req.url.indexOf('?')
   res.redirect(308, '/' + (queryAt >= 0 ? req.url.slice(queryAt) : ''))
 })
-app.use('/react', express.static(reactDir, { setHeaders: reactStaticHeaders }))
-app.use(express.static(reactDir, { setHeaders: reactStaticHeaders }))
-/* SPA fallback for browser-history deep routes: only document navigations
-   (GET/HEAD that accept HTML). APIs, websockets and asset requests are all
-   matched earlier and never fall through here; non-HTML clients keep the
-   strict JSON 404. */
-app.use((req, res, next) => {
-  if ((req.method !== 'GET' && req.method !== 'HEAD') || !/text\/html/.test(req.headers.accept || '')) return next()
-  res.set('Cache-Control', 'no-cache, must-revalidate')
-  res.setHeader('Content-Security-Policy', buildCsp(true))
-  /* `root` keeps the dot-file guard on the served name only: an absolute path
-     inside a dot-directory (for example a `.claude/worktrees/…` checkout)
-     was refused with 404 for every deep route */
-  res.sendFile('index.html', { root: reactDir })
-})
+/* `index: false`: the root document is the site-document router's (a 302 to
+   the visitor's language), never the bare app shell. /index.html stays the
+   static shell (no-cache, so a release is picked up at once) and carries
+   X-Robots-Tag: noindex, so it is never a duplicate in search results */
+app.use('/react', express.static(reactDir, { setHeaders: reactStaticHeaders, index: false }))
+app.use(express.static(reactDir, { setHeaders: reactStaticHeaders, index: false }))
+/* Document navigations (GET/HEAD that accept HTML) are answered by the
+   site-document router (site-pages.js): public pages with their own
+   server-written head and main text, application routes as the app shell
+   with noindex, duplicate addresses as redirects and anything else as a real
+   404 in the solar-system theme. APIs, websockets and assets are matched
+   earlier; non-HTML clients keep the strict JSON 404 below. */
+app.use(siteDocuments({
+  templatePath: path.join(reactDir, 'index.html'),
+  publicOrigin: canonicalConfig(process.env)?.origin ?? null,
+  defaultLocale: req => defaultLocale(req.trustedCountry, geoFallback),
+  pool, csp: buildCsp(true),
+}))
 
 /* 404 + error safety (no stack leaks) */
 /* no-store: a miss (e.g. a new asset hash requested from the old instance
@@ -1099,6 +1105,10 @@ app.use((err, req, res, next) => {
     err.status = 400; err.message = "invalid_request";
   }
   if (!err.status) console.error(err);
+  /* a browser navigation gets the themed error page with the same status */
+  if (!res.headersSent && (req.method === 'GET' || req.method === 'HEAD') && /text\/html/.test(req.headers.accept || '')) {
+    return sendError(res, err.status || 500, req.path.split('/')[1] || 'en');
+  }
   res
     .status(err.status || 500)
     .json({ error: err.status ? err.message : "internal", ...(err.status && Array.isArray(err.reasons) ? { reasons: err.reasons } : {}) });
