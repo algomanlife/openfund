@@ -42,7 +42,7 @@ export function installDom(url = 'http://localhost/en/home') {
   const expose = ['window', 'document', 'navigator', 'location', 'history', 'localStorage', 'sessionStorage',
     'HTMLElement', 'HTMLInputElement', 'HTMLAnchorElement', 'HTMLButtonElement', 'Element', 'Node', 'Text', 'DocumentFragment',
     'Event', 'KeyboardEvent', 'MouseEvent', 'FocusEvent', 'InputEvent', 'CustomEvent', 'MutationObserver', 'getComputedStyle',
-    'DOMParser', 'Blob', 'SVGElement']
+    'DOMParser', 'Blob', 'SVGElement', 'FormData', 'File', 'FileReader', 'FileList']
   /* every DOM interface jsdom provides (NodeFilter, Range, HTMLSelectElement…) that Node lacks */
   /* and every window property a module reads as a bare global (innerHeight, scrollY, getSelection…) */
   for (const key of Object.getOwnPropertyNames(window)) if (!(key in globalThis) && !key.startsWith('_')) expose.push(key)
