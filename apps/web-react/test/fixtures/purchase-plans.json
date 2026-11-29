@@ -1,0 +1,377 @@
+{
+ "plans": [
+  {
+   "slug": "standard",
+   "name": "استاندارد — Standard",
+   "names": null,
+   "accountSizesUsd": [
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+   ],
+   "priceUsd": {
+    "5000": 44,
+    "10000": 80,
+    "25000": 216,
+    "50000": 349,
+    "100000": 652
+   },
+   "free": false,
+   "available": true,
+   "unavailableReasons": [],
+   "dailyLossVariant": {
+    "dailyLossPct": 3,
+    "priceUsd": null,
+    "available": false
+   },
+   "rules": {
+    "rulesVersion": 3,
+    "catalogVersion": 3,
+    "model": "standard",
+    "phases": 2,
+    "phaseTargetsPct": [
+     8,
+     5
+    ],
+    "dailyLossPct": 5,
+    "maxTotalLossPct": 10,
+    "drawdownMode": "static",
+    "trailingLockAtProfitPct": null,
+    "minTradingDays": 3,
+    "consistencyPct": 35,
+    "profitableDaysPer30": null,
+    "profitSplitPct": 80,
+    "rewardCycles": [
+     {
+      "key": "weekly",
+      "splitPct": 60,
+      "firstAfterDays": 7,
+      "everyDays": 7,
+      "consistencyPct": null,
+      "profitableDays": null,
+      "profitableDayPct": null,
+      "strikeLossPct": null
+     },
+     {
+      "key": "biweekly",
+      "splitPct": 80,
+      "firstAfterDays": 14,
+      "everyDays": 14,
+      "consistencyPct": null,
+      "profitableDays": null,
+      "profitableDayPct": null,
+      "strikeLossPct": null
+     },
+     {
+      "key": "on_demand",
+      "splitPct": 100,
+      "firstAfterDays": null,
+      "everyDays": null,
+      "consistencyPct": 35,
+      "profitableDays": 7,
+      "profitableDayPct": 0.5,
+      "strikeLossPct": 1
+     }
+    ],
+    "inactivityDays": 30,
+    "timeLimitDays": null,
+    "trialDaysPerPhase": null,
+    "refundPolicy": "fourth-reward",
+    "referenceLeverageX": null,
+    "payoutCapPct": 0,
+    "conduct": {
+     "news": {
+      "mode": "deduct",
+      "stage": "funded",
+      "windowMin": 5,
+      "exemptHours": 5
+     },
+     "holding": {
+      "mode": "auto_close_daily",
+      "stage": "funded"
+     },
+     "maxOpenRiskPct": null,
+     "tradeIdea": null,
+     "profitableDayRule": null
+    },
+    "dailyLossVariant": {
+     "dailyLossPct": 3,
+     "minTradingDays": 0
+    }
+   }
+  },
+  {
+   "slug": "one-phase",
+   "name": "تک‌مرحله‌ای — One-phase",
+   "names": null,
+   "accountSizesUsd": [
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+   ],
+   "priceUsd": {
+    "5000": 74,
+    "10000": 111,
+    "25000": 255,
+    "50000": 353,
+    "100000": 666
+   },
+   "free": false,
+   "available": true,
+   "unavailableReasons": [],
+   "dailyLossVariant": {
+    "dailyLossPct": 2,
+    "priceUsd": null,
+    "available": false
+   },
+   "rules": {
+    "rulesVersion": 3,
+    "catalogVersion": 3,
+    "model": "one-step",
+    "phases": 1,
+    "phaseTargetsPct": [
+     12
+    ],
+    "dailyLossPct": 3,
+    "maxTotalLossPct": 12,
+    "drawdownMode": "static",
+    "trailingLockAtProfitPct": null,
+    "minTradingDays": 0,
+    "consistencyPct": 35,
+    "profitableDaysPer30": null,
+    "profitSplitPct": 80,
+    "rewardCycles": [
+     {
+      "key": "biweekly",
+      "splitPct": 80,
+      "firstAfterDays": 14,
+      "everyDays": 14,
+      "consistencyPct": null,
+      "profitableDays": null,
+      "profitableDayPct": null,
+      "strikeLossPct": null
+     },
+     {
+      "key": "on_demand",
+      "splitPct": 100,
+      "firstAfterDays": null,
+      "everyDays": null,
+      "consistencyPct": 35,
+      "profitableDays": 7,
+      "profitableDayPct": 0.5,
+      "strikeLossPct": 1
+     }
+    ],
+    "inactivityDays": 30,
+    "timeLimitDays": null,
+    "trialDaysPerPhase": null,
+    "refundPolicy": "none",
+    "referenceLeverageX": null,
+    "payoutCapPct": 0,
+    "conduct": {
+     "news": {
+      "mode": "deduct",
+      "stage": "funded",
+      "windowMin": 5,
+      "exemptHours": 5
+     },
+     "holding": {
+      "mode": "auto_close_daily",
+      "stage": "funded"
+     },
+     "maxOpenRiskPct": null,
+     "tradeIdea": null,
+     "profitableDayRule": null
+    },
+    "dailyLossVariant": {
+     "dailyLossPct": 2,
+     "minTradingDays": 0
+    }
+   }
+  },
+  {
+   "slug": "instant",
+   "name": "آنی — Instant",
+   "names": null,
+   "accountSizesUsd": [
+    5000,
+    10000,
+    25000,
+    50000,
+    100000,
+    200000
+   ],
+   "priceUsd": {
+    "5000": 60,
+    "10000": 88,
+    "25000": 188,
+    "50000": 244,
+    "100000": 444,
+    "200000": 888
+   },
+   "free": false,
+   "available": true,
+   "unavailableReasons": [],
+   "dailyLossVariant": null,
+   "rules": {
+    "rulesVersion": 3,
+    "catalogVersion": 3,
+    "model": "instant",
+    "phases": 0,
+    "phaseTargetsPct": [],
+    "dailyLossPct": 3,
+    "maxTotalLossPct": 5,
+    "drawdownMode": "trailing",
+    "trailingLockAtProfitPct": 5,
+    "minTradingDays": 0,
+    "consistencyPct": 15,
+    "profitableDaysPer30": 7,
+    "profitSplitPct": 95,
+    "rewardCycles": [
+     {
+      "key": "biweekly",
+      "splitPct": 95,
+      "firstAfterDays": 14,
+      "everyDays": 14,
+      "consistencyPct": 15,
+      "profitableDays": null,
+      "profitableDayPct": null,
+      "strikeLossPct": null
+     }
+    ],
+    "inactivityDays": 30,
+    "timeLimitDays": null,
+    "trialDaysPerPhase": null,
+    "refundPolicy": "none",
+    "referenceLeverageX": null,
+    "payoutCapPct": 0,
+    "conduct": {
+     "news": {
+      "mode": "prohibit",
+      "stage": "all",
+      "windowMin": 10,
+      "exemptHours": null
+     },
+     "holding": {
+      "mode": "prohibit_weekend",
+      "stage": "all"
+     },
+     "maxOpenRiskPct": 1,
+     "tradeIdea": {
+      "thresholdUsd": 50000,
+      "belowPct": 3,
+      "atOrAbovePct": 2,
+      "reentryMin": 10
+     },
+     "profitableDayRule": {
+      "days": 7,
+      "windowDays": 30,
+      "minPct": 0.25
+     }
+    },
+    "dailyLossVariant": null
+   }
+  },
+  {
+   "slug": "free-trial",
+   "name": "تست رایگان — Free Trial",
+   "names": null,
+   "accountSizesUsd": [
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+   ],
+   "priceUsd": {
+    "5000": 0,
+    "10000": 0,
+    "25000": 0,
+    "50000": 0,
+    "100000": 0
+   },
+   "free": true,
+   "available": true,
+   "unavailableReasons": [],
+   "dailyLossVariant": null,
+   "rules": {
+    "rulesVersion": 3,
+    "catalogVersion": 3,
+    "model": "trial",
+    "phases": 2,
+    "phaseTargetsPct": [
+     8,
+     5
+    ],
+    "dailyLossPct": 5,
+    "maxTotalLossPct": 10,
+    "drawdownMode": "static",
+    "trailingLockAtProfitPct": null,
+    "minTradingDays": 3,
+    "consistencyPct": null,
+    "profitableDaysPer30": null,
+    "profitSplitPct": 0,
+    "rewardCycles": [],
+    "inactivityDays": null,
+    "timeLimitDays": 14,
+    "trialDaysPerPhase": 14,
+    "refundPolicy": "none",
+    "referenceLeverageX": null,
+    "payoutCapPct": 0,
+    "conduct": {
+     "news": null,
+     "holding": null,
+     "maxOpenRiskPct": null,
+     "tradeIdea": null,
+     "profitableDayRule": null
+    },
+    "dailyLossVariant": null
+   }
+  }
+ ],
+ "paymentsEnabled": true,
+ "payment": {
+  "chainId": 42161,
+  "blockchain": "arbitrum",
+  "receiver": "0x000000000000000000000000000000000000c1a1",
+  "token": null,
+  "tokenDecimals": null,
+  "routers": [],
+  "chains": [
+   {
+    "chainId": 42161,
+    "blockchain": "arbitrum",
+    "receiver": "0x000000000000000000000000000000000000c1a1",
+    "token": null,
+    "tokenDecimals": null,
+    "routers": []
+   }
+  ],
+  "manualChains": [
+   {
+    "chainId": 42161,
+    "blockchain": "arbitrum",
+    "network": "Arbitrum One",
+    "family": "evm",
+    "receiver": "0x000000000000000000000000000000000000c1a1",
+    "receiverExplorerUrl": "https://arbiscan.io/address/0x000000000000000000000000000000000000c1a1",
+    "token": null,
+    "tokenSymbol": null,
+    "tokenDecimals": null,
+    "tokenExplorerUrl": null,
+    "minConfirmations": 0,
+    "correlation": "sender"
+   }
+  ],
+  "walletChains": [],
+  "methods": {
+   "wallet": false,
+   "manual": true,
+   "depay": false
+  }
+ }
+}
