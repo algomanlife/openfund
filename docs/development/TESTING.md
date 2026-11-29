@@ -55,14 +55,21 @@ npm run validate:blueprint
 - **Queries.** Elements are found by role and accessible name, by label or by text. Events are user events: `click`, `type` and `key`. `mockFetch()` replaces the network, and an unmatched request fails visibly.
 - **Teardown.** It stops animation frames, timeouts and intervals and clears storage, so every test file exits on its own.
 - **Assertions.** Never pass a DOM node to `assert.equal` or `deepEqual`. Node's assertion message walks the whole jsdom object graph. Assert on text, attributes or booleans instead.
+- **What it cannot test.** CSS is not a jsdom concern. Layout, sizes and the cascade belong to the browser suites (`test:browser:*`). For example, jsdom resolves a nested `rtl`/`ltr`/`rtl` arrow rule with the wrong specificity for `:is()`, while `test:browser:arrows` checks it in Chromium.
 
 Current suites cover:
 
-- the developer-docs Markdown renderer, including link and HTML safety;
-- the announcement bar: language, pages, closing and the offline fallback;
-- the site search palette: keyboard, focus and the bundled index;
-- the position-size tool page: numbers, validation, reset and Persian rendering;
-- the terminal account figures.
+- the developer-docs Markdown renderer;
+- the announcement bar;
+- the site search palette;
+- the position-size tool page;
+- certificate verification;
+- the terminal account figures;
+- the Terms and Privacy pages;
+- checkout, against a real plan catalog in `test/fixtures/purchase-plans.json`;
+- the sales-campaign landing;
+- the airdrop page;
+- trading objectives and Labs. These suites prove that every number follows the data by changing it.
 
 ## Backend integration
 

@@ -9,37 +9,20 @@ const read = f => readFileSync(new URL(f, import.meta.url), 'utf8')
 /* code only: block and line comments removed (explanatory comments may name what the code avoids) */
 const code = src => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 const page = read('../src/features/campaign/Campaign.tsx')
-const main = read('../src/main.tsx')
 const home = read('../src/features/home/Home.tsx')
 const wallet = read('../src/wallet/ChallengeWalletPanel.tsx')
 
-test('campaign route: Persian (RTL) and English (LTR) only; other locales go to /en/campaign', () => {
-  assert.match(main, /path: '\/:locale\/campaign', element: <Campaign \/>/)
-  assert.doesNotMatch(code(main), /'\/react\/[^']*campaign/)
-  assert.match(page, /if \(raw !== 'fa' && raw !== 'en'\) return <Navigate to="\/en\/campaign" replace \/>/)
-  assert.match(page, /dir=\{lang === 'fa' \? 'rtl' : 'ltr'\} lang=\{lang\}/)
+/* Route, direction, sections in order, the onboarding steps, every purchase
+   call to action into the shared checkout, catalog prices and the risk
+   statements are checked by rendering the page: components-campaign.test.mjs
+   (ADR 0068, TD-04). The checks below are source policies. */
+test('campaign route: one React route, no legacy /react/ copy', () => {
+  assert.doesNotMatch(code(read('../src/main.tsx')), /'\/react\/[^']*campaign/)
 })
 
-test('campaign sections and CTAs: hero, advantages, terminal, challenges, steps, transparency, FAQ, final CTA', () => {
-  for (const id of ['cmp-title', 'cmp-why', 'cmp-terminal', 'cmp-plans', 'cmp-steps', 'cmp-trust', 'cmp-faq', 'cmp-final']) assert.ok(page.includes(`id="${id}"`), id)
-  assert.match(page, /t\('مشاهده و خرید چالش', 'View & buy a challenge'\)/)
-  assert.match(page, /t\('آشنایی با ترمینال', 'Explore the terminal'\)/)
-  /* every purchase CTA goes to the shared checkout helper, never a parallel checkout */
-  assert.equal((page.match(/to=\{checkout\(/g) || []).length, 3)
-  assert.match(page, /checkoutHref\(lang, utm, plan, size\)/)
-  /* the five onboarding steps, in order */
-  const steps = ['Choose a challenge', 'Connect your wallet', 'Create the order', 'Choose how to pay', 'Receive your challenge account']
-  const at = steps.map(s => page.indexOf(`'${s}'`))
-  assert.ok(at.every((v, i) => v > 0 && (i === 0 || v > at[i - 1])), JSON.stringify(at))
-})
-
-test('campaign content: real prices from the server catalog, rules from the plan catalog, no profit promises', () => {
-  assert.match(page, /apiFetch\('\/purchases\/plans'\)/)
-  assert.match(page, /publishedPlans\(\)/)
+test('campaign content: no hard-coded price and no profit promises in the source', () => {
   assert.doesNotMatch(page, /\$\d{2,}|\d+ دلار'/)                     /* no hard-coded price */
   assert.doesNotMatch(code(page).replace(/Profits are not guaranteed/g, ''), /guarantee(d)? (profit|return|payout)|risk[- ]free|success rate|win rate|تضمین سود|بدون ریسک/i)
-  assert.match(page, /Profits are not guaranteed/)
-  assert.match(page, /Challenge accounts are simulated/)
   /* genuine screenshots referenced by the page exist and are listed in the screenshot manifest */
   const manifest = read('../../../docs/assets/screenshots/manifest.json')
   for (const f of [...new Set([...page.matchAll(/IMG\(`([a-z]+)-\$\{lang\}\.jpg`\)/g)].map(m => m[1]))].flatMap(n => [`${n}-fa.jpg`, `${n}-en.jpg`])) {
