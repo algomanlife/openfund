@@ -144,8 +144,8 @@ export const privacy: LegalDocument = {
         'ترافیک رمزنگاری می‌شود، کدهای یک‌بارمصرف فقط به‌صورت هش ذخیره می‌شوند، دسترسی پایگاه داده به نقش‌هایی با کمترین سطح دسترسی لازم تقسیم شده و هر اقدام مدیریتی در گزارش ممیزی ثبت می‌شود.'),
     ] },
     { id: 'cookies', heading: text('9. Cookies and browser storage', '۹. کوکی و حافظهٔ مرورگر'), paragraphs: [
-      text('Openfund uses only the cookies the service needs (the sign-in session and its protection). Preferences such as language, theme and chart layout stay in your browser storage. There are no tracking cookies.',
-        'اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند (نشست ورود و محافظت از آن). ترجیحاتی مانند زبان، تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.'),
+      text('Openfund uses only the cookies the service needs: the sign-in session and its protection, and, once you choose a language, a preference cookie that remembers it so addresses without a language open in that language. Other preferences such as theme and chart layout stay in your browser storage. There are no tracking cookies.',
+        'اوپن‌فاند فقط از کوکی‌های ضروری سرویس استفاده می‌کند: نشست ورود و محافظت از آن، و پس از انتخاب زبان، یک کوکی ترجیح که آن را به خاطر می‌سپارد تا نشانی‌های بدون زبان به همان زبان باز شوند. ترجیحات دیگر مانند تم و چیدمان نمودار در حافظهٔ مرورگر خودتان می‌ماند. هیچ کوکی ردیابی وجود ندارد.'),
     ] },
     { id: 'transfers', heading: text('10. Where data is processed', '۱۰. محل پردازش داده'), paragraphs: [
       text('Data is processed in the countries where Openfund’s servers run, which may differ from your own. Openfund applies this policy wherever the data is.',

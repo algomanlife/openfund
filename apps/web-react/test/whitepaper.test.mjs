@@ -189,9 +189,11 @@ test('the footer Whitepaper link is active, locale-aware and has no /react prefi
   for (const [locale, label] of [['fa', 'مطالعهٔ وایت‌پیپر'], ['en', 'Read the whitepaper'], ['ar', 'اقرأ الورقة البيضاء']]) {
     const dom = new JSDOM(`<footer>${html.match(/<div class="document-links">[\s\S]*?<\/div>/)[0]}</footer>`)
     globalThis.document = dom.window.document
-    renderNavigation(dom.window.document, locale, `/${locale}/whitepaper`, null, null)
+    /* a Persian and English publication: other locales link to the English page */
+    const target = `/${locale === 'fa' ? 'fa' : 'en'}/whitepaper`
+    renderNavigation(dom.window.document, locale, target, null, null)
     const link = dom.window.document.querySelector('a[data-doc-link="whitepaper"]')
-    assert.equal(link.getAttribute('href'), `/${locale}/whitepaper`)
+    assert.equal(link.getAttribute('href'), target)
     assert.equal(link.textContent, label)
     assert.equal(link.getAttribute('aria-current'), 'page')
     /* no disabled "coming soon" placeholder documents are published */
@@ -204,5 +206,5 @@ test('the whitepaper route is registered, indexable and public', () => {
   const main = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
   assert.match(main, /path: '\/:locale\/whitepaper', element: <Suspense fallback=\{null\}><Whitepaper \/><\/Suspense>/)
   const seo = readFileSync(new URL('../src/features/loading/seoHead.ts', import.meta.url), 'utf8')
-  assert.match(seo, /\|whitepaper\)/)
+  assert.match(seo, /\|whitepaper[|)]/)
 })

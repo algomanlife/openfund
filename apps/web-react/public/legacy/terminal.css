@@ -5,8 +5,8 @@
    Terminal White #F4F5EF · Positive #82E7BD · Negative #E89483 ·
    Info #86A8FF · Ubuntu
    ============================================================ */
-@font-face{font-family:'Ubuntu';src:url(../assets/ubuntu-400.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Ubuntu';src:url(../assets/ubuntu-700.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Ubuntu';src:url(../assets/ubuntu-400.woff2) format('woff2'),url(../assets/ubuntu-400.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Ubuntu';src:url(../assets/ubuntu-700.woff2) format('woff2'),url(../assets/ubuntu-700.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
 
 :root{--ds-font-persian:'Dastkhat','Ubuntu',Tahoma,system-ui,sans-serif;--ds-font-arabic:'Ubuntu','Dastkhat Arabic','Dastkhat',Tahoma,system-ui,sans-serif;--ds-font-latin:'Ubuntu','Dastkhat',system-ui,sans-serif;--ds-font-cjk:'Ubuntu',system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC','Dastkhat',sans-serif;--ds-font-numeric:'Ubuntu','Dastkhat',system-ui,sans-serif;
   --obsidian:#060808;        /* app background */

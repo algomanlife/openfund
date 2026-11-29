@@ -6,7 +6,7 @@
 .information-page .learn-path-card:hover{transform:translateY(-7px);border-color:#82e7bd55;box-shadow:0 16px 50px #0006}
 .information-page .learn-path-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .information-page .learn-path-eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}
-.information-page .learn-path-card h3{font-size:22px;font-weight:500;line-height:1.6;margin:0}
+.information-page .learn-path-card h2{font-size:22px;font-weight:500;line-height:1.6;letter-spacing:normal;margin:0}
 .information-page .learn-path-card p{font-size:12.5px;line-height:2.1;color:var(--body);margin:0;flex:1}
 .information-page .learn-path-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 .information-page .learn-glossary-teaser{margin-top:60px;border-top:1px solid var(--line);padding-top:44px}
