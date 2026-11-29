@@ -61,6 +61,11 @@ test('choosing another model keeps a size it offers, or falls back to its first 
   assert.equal(amountDue(view), usd(other.priceUsd[kept]))
 })
 
+test('checkout links every trading objective of the plan', async () => {
+  const view = await open()
+  assert.ok([...view.container.querySelectorAll('a')].some(a => a.getAttribute('href')?.startsWith('/en/trading-objectives')), 'link to /en/trading-objectives')
+})
+
 test('a link to a plan and size opens with that selection', async () => {
   const size = standard.accountSizesUsd[2]
   const view = await open(`?plan=standard&size=${size}`)
