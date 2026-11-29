@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **One global region (ADR 0071, stage A).** Openfund runs as one region on Render. The second runtime's deploy workflows, infrastructure, provisioning and check scripts, `npm run infra:check` and the geographic-redirect readiness script are removed, and the release identity report covers the Web/API service and Backstage. ADRs 0031, 0032, 0033, 0042 and 0044 are superseded, and the second-region part of ADR 0043. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow.
+- **One global region in the backend (ADR 0071, stage B).** The backend accepts only `OPENFUND_REGION=GLOBAL` and no longer contains the regional synchronization, account handoff, regional operator API, runtime mode switch, IRAN request guard or edge client-IP path; payout transaction claims are local. `/runtime/status` reports GLOBAL with its process roles. The retired tables stay in the schema and are no longer written; the account ownership fence is unchanged. Removed variables: `REGION_SYNC_*`, `EDGE_CLIENT_IP_KEY`.
 
 ## v0.9.3 — 2026-11-29
 
