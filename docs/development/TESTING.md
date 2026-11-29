@@ -59,11 +59,17 @@ npm run validate:blueprint
 
 Current suites cover:
 
-- the developer-docs Markdown renderer, including link and HTML safety;
-- the announcement bar: language, pages, closing and the offline fallback;
-- the site search palette: keyboard, focus and the bundled index;
-- the position-size tool page: numbers, validation, reset and Persian rendering;
-- the terminal account figures.
+- the developer-docs Markdown renderer;
+- the announcement bar;
+- the site search palette;
+- the position-size tool page;
+- certificate verification;
+- the terminal account figures;
+- the Terms and Privacy pages;
+- checkout, against a real plan catalog in `test/fixtures/purchase-plans.json`;
+- the sales-campaign landing;
+- the airdrop page;
+- trading objectives and Labs. These suites prove that every number follows the data by changing it.
 
 ## Backend integration
 
