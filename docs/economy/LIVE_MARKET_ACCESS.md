@@ -2,6 +2,20 @@
 
 Live Market Access is separate from simulated funded accounts. It allocates Openfund-owned capital to selected traders for execution on real markets. The code is the control plane. **Real execution and real transfers are not enabled.**
 
+Live Market Access is the **core of the Openfund business**
+([ADR 0069](../decisions/0069-trader-performance-business-model.md)). Evaluation
+exists to find traders and strategies that are consistently profitable. This
+program connects them to larger, real capital, so that trader and company share
+the profit.
+
+On real-capital accounts the execution guarantee applies:
+
+- the trader is credited at the Open Oracle price, with no spread and no slippage;
+- a stop-loss or take-profit is credited at its level;
+- any difference from the venue's actual fill is an execution cost borne by
+  Openfund, recorded on its own line. That line must exist before any capital is
+  allocated.
+
 ## Capital threshold
 
 The program has capacity only when **Available Allocatable Capital ≥ $500,000** and the financial position is `verified` (see [Treasury](TREASURY.md)). It never uses the gross wallet balance. When the inputs are incomplete, capacity is `unknown`. Reaching the threshold makes allocation possible but activates nothing. Each allocation is a management action, and its amount must also fit within the available capital at that moment. Allocations are serialized by an advisory lock.
