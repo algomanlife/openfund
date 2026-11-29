@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5127,
-    "mappedCalls": 2391,
+    "uniqueRecords": 5164,
+    "mappedCalls": 2431,
     "exceptions": 64,
     "validationFindings": 0,
     "reviewedExclusions": 51
@@ -1081,7 +1081,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 69,
+          "line": 70,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1101,7 +1101,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 39,
+          "line": 64,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1315,7 +1315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 150,
+          "line": 183,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1355,7 +1355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 175,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1656,7 +1656,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 137,
+          "line": 170,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1676,7 +1676,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 25,
+          "line": 49,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2010,7 +2010,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 108,
+          "line": 116,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2951,7 +2951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 90,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3185,7 +3185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 179,
+          "line": 187,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3292,7 +3292,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 65,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4073,7 +4073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4233,7 +4233,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4749,14 +4749,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 60,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 88,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4883,6 +4883,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 44,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
           "line": 26,
           "page": "transparency",
@@ -4964,7 +4971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 89,
+          "line": 93,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5498,7 +5505,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 182,
+          "line": 190,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5725,7 +5732,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 121,
+          "line": 154,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5785,7 +5792,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 100,
+          "line": 125,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6032,7 +6039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 103,
+          "line": 128,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6059,7 +6066,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 51,
+          "line": 52,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6320,7 +6327,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 56,
+          "line": 57,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6808,14 +6815,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 128,
+          "line": 127,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 68,
+          "line": 67,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7004,26 +7011,6 @@
       ]
     },
     {
-      "key": "react.0dbea5ba33af10ec",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فروش تأییدشدهٔ چلنج منهای بازپرداخت و برگشتی، به‌علاوهٔ سهم اوپن‌فاند از سود واقعی.",
-      "en": "Confirmed challenge sales minus refunds and chargebacks, plus the Openfund share of live profit.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 31,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.0de05755bd18a69f",
       "namespace": "react",
       "area": "Website",
@@ -7163,7 +7150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 155,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7245,14 +7232,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 59,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 87,
+          "line": 81,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -7373,7 +7360,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 115,
+          "line": 140,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7914,7 +7901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 117,
+          "line": 116,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -8384,6 +8371,26 @@
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
           "line": 138,
           "page": "campaign",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.11547d0a95a0f920",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "شرایط در انتظار تصمیم: رضایت، انتساب، ناشناس‌سازی، سهم معامله‌گر",
+      "en": "Terms pending: consent, attribution, anonymization, trader share",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 105,
+          "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -9032,8 +9039,15 @@
       "en": "Migration to Openfund",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 42,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/information/content.ts",
           "line": 44,
@@ -9125,28 +9139,28 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 57,
+          "line": 51,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 59,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 70,
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 87,
+          "line": 81,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9193,7 +9207,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9273,7 +9287,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 75,
+          "line": 100,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9320,7 +9334,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 140,
+          "line": 173,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9947,7 +9961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 88,
+          "line": 92,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10276,7 +10290,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 52,
+          "line": 53,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10416,7 +10430,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 187,
+          "line": 195,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10523,7 +10537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 31,
+          "line": 55,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10663,28 +10677,8 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 157,
+          "line": 156,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.1675f45e2cc533ee",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مشتری ارزیابی را با قیمت تعیین‌شده در سرور می‌خرد.",
-      "en": "A customer buys an evaluation at a server-set catalog price.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 14,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -10725,6 +10719,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/datasets.ts",
           "line": 10,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.168a0cc2c1d6b33a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شامل سرمایهٔ واقعی",
+      "en": "Real capital included",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 36,
+          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -10787,6 +10801,26 @@
           "line": 396,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.16b8977d8323b5c9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اجرای بدون اصطکاک",
+      "en": "Execution without friction",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 15,
+          "page": "economy",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -11142,6 +11176,26 @@
           "page": "bounty",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.17c8b16e2845903c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کارمزد ارزیابی و کمیسیون معاملاتی ثابت و منتشرشده، هزینهٔ سنجش، عملیات، پاداش‌ها و ذخایر را تأمین می‌کنند. قیمت آن‌ها برای آزمونی منصفانه تعیین شده است، نه برای شکست.",
+      "en": "Evaluation fees and a fixed, published trading commission fund the measurement, operations, rewards and reserves. They are priced for a fair test, not for failure.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 27,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -11587,7 +11641,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 206,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12054,7 +12108,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 95,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12322,7 +12376,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 87,
+          "line": 91,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12342,7 +12396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 80,
+          "line": 74,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12542,7 +12596,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 194,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13063,7 +13117,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 38,
+          "line": 39,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13083,7 +13137,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 167,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13571,7 +13625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 127,
+          "line": 160,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13652,7 +13706,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 195,
+          "line": 203,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14219,7 +14273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 176,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14239,7 +14293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 25,
+          "line": 26,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14261,6 +14315,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
           "line": 147,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.1f0bdd68752fa51e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برای حساب‌های واردشده، سرور سفارش، اجرا، حد ضرر، حد سود و لیکوییدشدن را با قیمت مرجع شبیه‌سازی می‌کند. کمیسیون و اسپرد مستند است؛ اسپرد صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح مصوب و در حال پیاده‌سازی است. سرمایهٔ واقعی معامله نمی‌شود.",
+      "en": "For signed-in accounts, the backend simulates orders, fills, SL/TP and liquidation using server marks. Commission and spread are documented; zero spread and stop-loss and take-profit at their exact levels are approved and being built in. No real capital is traded.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/content.ts",
+          "line": 6,
+          "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -14379,7 +14453,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 66,
+          "line": 65,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14633,7 +14707,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 125,
+          "line": 158,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14807,7 +14881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 29,
+          "line": 53,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15287,7 +15361,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 134,
+          "line": 142,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15842,6 +15916,26 @@
       ]
     },
     {
+      "key": "react.22d108a5b403f6b5",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "بازاریابی: هزینهٔ جذب",
+      "en": "Marketing: acquisition cost",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 107,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.22d991d4be74be5e",
       "namespace": "react",
       "area": "Website",
@@ -16082,6 +16176,26 @@
       ]
     },
     {
+      "key": "react.2364e499744e8265",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هنگام باز و بسته شدن پوزیشن با نرخ منتشرشدهٔ هر گروه بازار",
+      "en": "Charged on open and close at the published rate per market group",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 104,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.2369ef30a1d2b5e2",
       "namespace": "react",
       "area": "Website",
@@ -16274,7 +16388,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 51,
+          "line": 52,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16734,7 +16848,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 41,
+          "line": 42,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16754,7 +16868,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 151,
+          "line": 150,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16814,7 +16928,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 160,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17062,7 +17176,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 52,
+          "line": 53,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17311,6 +17425,26 @@
       ]
     },
     {
+      "key": "react.2646ec1700624d49",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل — مصوب و در حال پیاده‌سازی در موتور.",
+      "en": "Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle — approved and being built into the engine.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 15,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.265d9e4ca6a84314",
       "namespace": "react",
       "area": "Global Content",
@@ -17423,7 +17557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 94,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17446,6 +17580,26 @@
           "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.26aad3841254f592",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "لیگ پریمیوم اوپن‌فاند",
+      "en": "Openfund Premium League",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 41,
+          "page": "economy",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -17523,7 +17677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 165,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17543,7 +17697,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 32,
+          "line": 57,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17807,26 +17961,6 @@
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.27895cfc0a0c287c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "کارمزدها سامانه را تأمین می‌کنند و مازاد تأییدشده، معامله‌گران را.",
-      "en": "Fees fund the system; verified surplus funds traders.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 79,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -18103,7 +18237,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 96,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -18530,7 +18664,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 50,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18890,7 +19024,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 86,
+          "line": 85,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19111,14 +19245,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 88,
+          "line": 92,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 124,
+          "line": 157,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19305,7 +19439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 47,
+          "line": 48,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19345,7 +19479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 39,
+          "line": 64,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19705,7 +19839,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 117,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19846,7 +19980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 164,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20026,7 +20160,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 49,
+          "line": 50,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20708,7 +20842,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 69,
+          "line": 70,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20748,7 +20882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 101,
+          "line": 100,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20788,7 +20922,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 131,
+          "line": 164,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20828,7 +20962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 194,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21070,6 +21204,26 @@
       ]
     },
     {
+      "key": "react.2ef791a0392e0fb0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرمایهٔ واقعی",
+      "en": "Real capital",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 21,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.2f0d2b36d7df7c14",
       "namespace": "react",
       "area": "Global Content",
@@ -21082,7 +21236,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 207,
+          "line": 215,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21110,7 +21264,7 @@
         },
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 135,
+          "line": 168,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21238,7 +21392,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 40,
+          "line": 65,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21425,7 +21579,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 134,
+          "line": 167,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22604,7 +22758,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 66,
+          "line": 65,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22960,7 +23114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 70,
+          "line": 71,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23388,7 +23542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 77,
+          "line": 71,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23530,6 +23684,26 @@
           "component": "apps/web-react/src/wallet/WalletPicker.tsx",
           "line": 99,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.334dda49e80e3699",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "منابع درآمد",
+      "en": "REVENUE STREAMS",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 143,
+          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -24419,7 +24593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 65,
+          "line": 66,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24599,7 +24773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 187,
+          "line": 195,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24719,7 +24893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 71,
+          "line": 72,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24799,7 +24973,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 116,
+          "line": 124,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25179,7 +25353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 157,
+          "line": 190,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25199,7 +25373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 82,
+          "line": 107,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25219,7 +25393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 188,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25481,7 +25655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 49,
+          "line": 50,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25505,26 +25679,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.37ac8f4d85c51155",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد و چه چیزی را باید کنار بگذارد.",
-      "en": "How Openfund earns revenue, what it owes and what it must hold back.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 80,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -26078,7 +26232,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 46,
+          "line": 45,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -26218,7 +26372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 89,
+          "line": 93,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26258,7 +26412,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 51,
+          "line": 52,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26586,6 +26740,26 @@
       ]
     },
     {
+      "key": "react.3a2f0058a910c830",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حد ضرر و حد سود دقیق",
+      "en": "Exact stop-loss and take-profit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 35,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3a3303240fbc7ecc",
       "namespace": "react",
       "area": "Website",
@@ -26813,14 +26987,14 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 50,
+          "line": 51,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 50,
+          "line": 51,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26840,7 +27014,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 134,
+          "line": 142,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27215,7 +27389,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 91,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27224,13 +27398,6 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
           "line": 11,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 21,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
@@ -27256,7 +27423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 199,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27376,7 +27543,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 123,
+          "line": 156,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27463,7 +27630,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 74,
+          "line": 99,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27765,7 +27932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 120,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28273,7 +28440,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 145,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28293,7 +28460,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 101,
+          "line": 109,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28381,6 +28548,26 @@
       ]
     },
     {
+      "key": "react.3f203b3fd6d68103",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تست رایگان، یا چلنجی که با قیمت تعیین‌شده در سرور خریده و پرداختش روی زنجیره تأیید می‌شود.",
+      "en": "A Free Trial, or a challenge bought at a server-set catalog price and verified on-chain.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 14,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3f29fd0d159e18f7",
       "namespace": "react",
       "area": "Website",
@@ -28393,7 +28580,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 26,
+          "line": 50,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28433,7 +28620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 97,
+          "line": 122,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28553,7 +28740,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 208,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28714,7 +28901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -29168,7 +29355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 88,
+          "line": 113,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29722,7 +29909,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 136,
+          "line": 169,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29882,7 +30069,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 166,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29922,7 +30109,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 109,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29962,7 +30149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 117,
+          "line": 116,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30103,7 +30290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 64,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -30450,7 +30637,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 199,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30657,7 +30844,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 192,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30737,7 +30924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 89,
+          "line": 88,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30757,7 +30944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 150,
+          "line": 149,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30857,7 +31044,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 122,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31652,7 +31839,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 163,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31672,7 +31859,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 55,
+          "line": 54,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31892,7 +32079,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 99,
+          "line": 124,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32019,7 +32206,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 197,
+          "line": 205,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32393,7 +32580,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 90,
+          "line": 89,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32413,7 +32600,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 102,
+          "line": 127,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32633,7 +32820,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 91,
+          "line": 90,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32677,6 +32864,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.48de869d04e96f1d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سفارش‌ها با قیمت اوپن اوراکل داخل اوپن‌فاند اجرا می‌شوند؛ هیچ پوزیشنی روی صرافی وجود ندارد و ریسک بازاری متوجه کسی نیست.",
+      "en": "Orders fill at the Open Oracle price inside Openfund. No position exists on any exchange and no market risk is taken by anyone.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 49,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -33160,7 +33367,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 76,
+          "line": 101,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33467,7 +33674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 30,
+          "line": 54,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33948,7 +34155,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 43,
+          "line": 44,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34088,7 +34295,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 209,
+          "line": 217,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34168,7 +34375,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 56,
+          "line": 55,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34718,7 +34925,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 96,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34758,7 +34965,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 57,
+          "line": 58,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35374,7 +35581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35494,7 +35701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 86,
+          "line": 90,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35728,7 +35935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 107,
+          "line": 106,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35828,7 +36035,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 95,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36223,7 +36430,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 69,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -36490,7 +36697,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 146,
+          "line": 145,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36650,7 +36857,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 60,
+          "line": 61,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36952,7 +37159,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 80,
+          "line": 105,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37420,7 +37627,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 78,
+          "line": 77,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37667,7 +37874,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 81,
+          "line": 106,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37887,7 +38094,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 94,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38476,6 +38683,26 @@
       ]
     },
     {
+      "key": "react.562bc9f25358b2b2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در سرمایهٔ واقعی، اختلاف قیمت تضمین‌شده با اجرای بازار. این هزینه را اوپن‌فاند می‌پردازد، نه معامله‌گر.",
+      "en": "On real capital, the difference between the guaranteed price and the market fill. Openfund bears it; the trader never does.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 56,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.564022f17799c2e1",
       "namespace": "react",
       "area": "Website",
@@ -38896,6 +39123,26 @@
       ]
     },
     {
+      "key": "react.578c62b1e08ec949",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "تضمین اجرا",
+      "en": "Execution guarantee",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 23,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.578dc63f4900c233",
       "namespace": "react",
       "area": "Website",
@@ -38988,7 +39235,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 38,
+          "line": 63,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39028,7 +39275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 44,
+          "line": 45,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39052,6 +39299,26 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.57cbd7864a7f86e4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هستهٔ اصلی اوپن‌فاند: معامله‌گران اثبات‌شده با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network در بازار واقعی معامله می‌کنند و سود تقسیم می‌شود. فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت باز می‌شود و تضمین اجرا اینجا هم برقرار است.",
+      "en": "The core of Openfund: proven traders trade capital owned by Openfund on real markets through Gains Network, and the profit is shared. It opens only when verified free capital exists and management approves, and the execution guarantee applies here too.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
+          "line": 11,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -39108,7 +39375,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39740,7 +40007,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 49,
+          "line": 50,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39785,6 +40052,26 @@
           "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5924b70a250840b4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سفارش‌های بازار با قیمت اوپن اوراکل باز و بسته می‌شوند؛ بدون اسپرد در هیچ سو.",
+      "en": "Market orders open and close at the Open Oracle price. No spread on either side.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 33,
+          "page": "economy",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -40111,6 +40398,26 @@
       ]
     },
     {
+      "key": "react.597def6c3a30f558",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن حتی وقتی قیمت از سطح عبور کند، دقیقاً روی همان سطح بسته می‌شود؛ حتی در زمان خبرهای مهم.",
+      "en": "A position closes at its level even when the price jumps through it, including around high-impact news.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 35,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.59888659edbe6681",
       "namespace": "react",
       "area": "Global Content",
@@ -40257,7 +40564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 27,
+          "line": 51,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -40866,7 +41173,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 72,
+          "line": 97,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -40906,7 +41213,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 185,
+          "line": 193,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41647,7 +41954,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 17,
+          "line": 16,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42054,7 +42361,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 48,
+          "line": 42,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42718,26 +43025,6 @@
       ]
     },
     {
-      "key": "react.5f7d2d7cac7413a8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "پرداخت‌های تأییدشدهٔ چلنج به کیف پول خزانه؛ در آینده، سهم اوپن‌فاند از سود تحقق‌یافتهٔ بازار واقعی.",
-      "en": "Verified challenge payments to the treasury wallet; later, the Openfund share of realized live profit.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 123,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.5f82ac43c4802775",
       "namespace": "react",
       "area": "Global Content",
@@ -42750,7 +43037,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 70,
+          "line": 71,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43044,7 +43331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 127,
+          "line": 126,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43278,7 +43565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 49,
+          "line": 48,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43585,7 +43872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 117,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43665,7 +43952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 42,
+          "line": 41,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43705,7 +43992,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 141,
+          "line": 174,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43960,6 +44247,26 @@
       ]
     },
     {
+      "key": "react.62a9a5bf05b6c885",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "لغزش صفر",
+      "en": "Zero slippage",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 34,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.62cc492eb23127ee",
       "namespace": "react",
       "area": "Global Content",
@@ -44032,7 +44339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 79,
+          "line": 104,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44312,7 +44619,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 36,
+          "line": 35,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44499,7 +44806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 189,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44815,7 +45122,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 28,
+          "line": 52,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44935,7 +45242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 94,
+          "line": 119,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -45190,7 +45497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 178,
+          "line": 186,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -45314,6 +45621,26 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6640a191ba447369",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تضمین اجرا",
+      "en": "EXECUTION GUARANTEE",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 147,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -45494,6 +45821,26 @@
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.66c6a1aef5339806",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در حساب‌های با سرمایهٔ واقعی، معامله‌گر با قیمت تضمین‌شده تسویه می‌شود و هر اختلاف با اجرای بازار، هزینه‌ای است که اوپن‌فاند می‌پردازد.",
+      "en": "On real-capital accounts the trader is credited at the guaranteed price; any difference from the market fill is a cost borne by Openfund.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 36,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -45858,7 +46205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 90,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -45978,7 +46325,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 34,
+          "line": 35,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46058,7 +46405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 37,
+          "line": 38,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46078,7 +46425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 48,
+          "line": 49,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46979,7 +47326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 33,
+          "line": 32,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47006,7 +47353,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 86,
+          "line": 80,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47207,7 +47554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 141,
+          "line": 174,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47454,7 +47801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 67,
+          "line": 92,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47661,7 +48008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 203,
+          "line": 211,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47721,7 +48068,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 49,
+          "line": 50,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47901,7 +48248,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 209,
+          "line": 217,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47997,7 +48344,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 89,
+          "line": 83,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48405,7 +48752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 33,
+          "line": 34,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48592,7 +48939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 154,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48692,7 +49039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 91,
+          "line": 116,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48800,7 +49147,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 84,
+          "line": 109,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49669,14 +50016,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 52,
+          "line": 53,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 52,
+          "line": 53,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50050,14 +50397,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 49,
+          "line": 48,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 19,
+          "line": 18,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50742,6 +51089,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7488ffc7c96ebbb3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "استراتژی‌ها، سیگنال‌ها یا دادهٔ تجمیعی تأییدشده برای شرکت‌ها و نهادها، فقط با رضایت معامله‌گر. برنامه‌ریزی‌شده؛ شرایط آن هنوز تعیین نشده است.",
+      "en": "Verified strategies, signals or aggregate data for firms and institutions, only with the trader’s consent. Planned; terms are pending.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 28,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -51627,7 +51994,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 128,
+          "line": 136,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -51908,7 +52275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 144,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52008,7 +52375,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 62,
+          "line": 61,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52489,7 +52856,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 102,
+          "line": 96,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -52749,7 +53116,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 23,
+          "line": 24,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52877,6 +53244,26 @@
       ]
     },
     {
+      "key": "react.797321b129926237",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "لیگ پریمیوم، مهاجرت، پاداش دستاوردهای گواهی، تست رایگان",
+      "en": "Premium League, migration, certificate achievement rewards, Free Trial",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 107,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.797387fada3580de",
       "namespace": "react",
       "area": "Website",
@@ -52909,7 +53296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 146,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53029,7 +53416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 148,
+          "line": 147,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53524,7 +53911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 155,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53651,7 +54038,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 121,
+          "line": 154,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53671,7 +54058,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 17,
+          "line": 16,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53751,7 +54138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 82,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53791,7 +54178,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
+          "line": 103,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54052,7 +54439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 168,
+          "line": 176,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54295,26 +54682,6 @@
       ]
     },
     {
-      "key": "react.7c617dc460b49890",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "بک‌اند پیش از ایجاد حساب، پرداخت آن‌چین را تأیید می‌کند.",
-      "en": "The backend verifies the on-chain payment before anything is provisioned.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 15,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.7c712652631e2694",
       "namespace": "react",
       "area": "Global Content",
@@ -54434,7 +54801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 38,
+          "line": 63,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54494,7 +54861,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 26,
+          "line": 50,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54981,7 +55348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 85,
+          "line": 89,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55198,6 +55565,26 @@
           "line": 637,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7e673e852128cea5",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، حتی در گپ قیمتی و زمان خبر، با قیمت اوپن اوراکل در همهٔ حساب‌ها. سیاست مصوب است؛ تا انتشار تغییر موتور، اسپرد ثابت هنوز اعمال می‌شود و حد ضرر با قیمت مرجع لحظهٔ عبور از سطح بسته می‌شود.",
+      "en": "Zero spread, zero slippage and stop-loss and take-profit filled exactly at their levels, including through price gaps and news, priced by Open Oracle on every account. Approved policy; until the engine change ships, a fixed spread still applies and stops close at the mark observed when the level is crossed.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 23,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -55749,7 +56136,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 135,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55820,6 +56207,26 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8061e10c2f08f490",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هدف: معامله‌گران اثبات‌شده با سرمایهٔ شرکت در بازار واقعی معامله می‌کنند و سود را با اوپن‌فاند تقسیم می‌کنند. سرمایهٔ آزاد تأییدشدهٔ بالای ۵۰۰٬۰۰۰ دلار لازم است.",
+      "en": "The goal: proven traders trade company capital on real markets and share the profit with Openfund. Verified free capital above $500,000 is required.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 21,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -56238,7 +56645,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 50,
+          "line": 51,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56375,6 +56782,26 @@
           "line": 119,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.81f9c3833c9670c7",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هزینهٔ اجرا در سرمایهٔ واقعی",
+      "en": "Execution cost on real capital",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 106,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -56700,14 +57127,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 55,
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 67,
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57277,26 +57704,6 @@
       ]
     },
     {
-      "key": "react.848faaadcd813ee3",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سفارش‌ها با قیمت مرجع سرور داخل اوپن‌فاند اجرا می‌شوند؛ هیچ پوزیشنی روی صرافی وجود ندارد و ریسک بازاری متوجه کسی نیست.",
-      "en": "Orders fill against server marks inside Openfund. No position exists on any exchange and no market risk is taken by anyone.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 25,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.849f91208da9ba70",
       "namespace": "react",
       "area": "Global Content",
@@ -57696,7 +58103,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 211,
+          "line": 219,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57823,7 +58230,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 209,
+          "line": 217,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58183,7 +58590,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 151,
+          "line": 184,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58203,7 +58610,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 37,
+          "line": 62,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58230,7 +58637,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 48,
+          "line": 49,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58530,7 +58937,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 140,
+          "line": 173,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58610,7 +59017,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 136,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58765,6 +59172,26 @@
       ]
     },
     {
+      "key": "react.88bbc5b387b11c9f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سهم از سود سرمایهٔ واقعی",
+      "en": "Share of real-capital profit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 26,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.88bc42579b097e17",
       "namespace": "react",
       "area": "Website",
@@ -58844,7 +59271,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 153,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58904,7 +59331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 159,
+          "line": 158,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58958,30 +59385,10 @@
         },
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 72,
+          "line": 71,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.890a6092ca93862c",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد، چه مقدار ذخیره نگه می‌دارد و سرمایهٔ آزاد چگونه می‌تواند به بازار واقعی برسد؛ با تفکیک صریح معاملات شبیه‌سازی‌شده و واقعی.",
-      "en": "How Openfund earns, what it owes, what it keeps in reserve and how free capital may reach live markets — with the difference between simulated and real trading made explicit.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 11,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -58998,7 +59405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 59,
+          "line": 60,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59018,7 +59425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 96,
+          "line": 121,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60172,7 +60579,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 84,
+          "line": 83,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60294,26 +60701,6 @@
       ]
     },
     {
-      "key": "react.8bc3952d86fa4b0f",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "نخستین ویرایش رسمی. برچسب‌های وضعیت در ۱۸ آبان ۱۴۰۵ با مخزن کد، نسخهٔ رسمی v0.4.4 و نقطهٔ پایانی /version محیط اصلی تطبیق داده شدند.",
-      "en": "First official edition. Status labels were verified against the repository, the official v0.4.4 release and the production /version endpoint on 9 November 2026.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/document.ts",
-          "line": 15,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.8bcd6c33f8d0a1f3",
       "namespace": "react",
       "area": "Global Content",
@@ -60406,7 +60793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 156,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61155,7 +61542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 87,
+          "line": 91,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61509,7 +61896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 78,
+          "line": 103,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61943,7 +62330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 155,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62005,6 +62392,26 @@
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
           "line": 58,
           "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.8f5c4747db51025f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "در همهٔ حساب‌ها — تست رایگان، چلنج، فاندد و سرمایهٔ واقعی — سفارش‌ها با قیمت اوپن اوراکل، اسپرد صفر و لغزش صفر باز و بسته می‌شوند و حد ضرر و حد سود دقیقاً روی سطح اجرا می‌شوند؛ حتی در گپ قیمتی و زمان خبر. در سرمایهٔ واقعی، معامله‌گر با قیمت تضمین‌شده تسویه می‌شود و هر اختلاف با اجرای بازار بر عهدهٔ اوپن‌فاند است. معامله‌گری که چیزی به خاطر اصطکاک از دست نمی‌دهد بهتر معامله می‌کند و زیان کمتری می‌بیند و ارزیابی مهارت را می‌سنجد. این سیاست مصوب است و تغییر موتور در حال ساخت است.",
+      "en": "On every account — Free Trial, challenge, funded and real capital — orders open and close at the Open Oracle price with zero spread and zero slippage, and stop-loss and take-profit fill exactly at their levels, even through price gaps and news. On real capital the trader is credited at the guaranteed price and Openfund bears any difference from the market fill. A trader who loses nothing to friction trades better and loses less, and the evaluation measures skill. This is approved policy; the engine change is being built.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 86,
+          "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -62150,7 +62557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 40,
+          "line": 41,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62558,7 +62965,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 188,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63653,7 +64060,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 208,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64188,26 +64595,6 @@
       ]
     },
     {
-      "key": "react.94a0fe546a1bfa4c",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فقط سرمایهٔ آزاد تأییدشدهٔ بالای ۵۰۰٬۰۰۰ دلار می‌تواند به معامله‌گران منتخب در بازار واقعی تخصیص یابد.",
-      "en": "Only verified free capital above $500,000 may be allocated to selected traders on real markets.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 21,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.94b739584781cfbc",
       "namespace": "react",
       "area": "Website",
@@ -64340,7 +64727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 23,
+          "line": 24,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64527,7 +64914,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 121,
+          "line": 129,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64955,6 +65342,26 @@
       ]
     },
     {
+      "key": "react.969ae0129915fa90",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "تضمین اجرا",
+      "en": "The execution guarantee",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 86,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.96b9cb9651669fa0",
       "namespace": "react",
       "area": "Website",
@@ -65031,6 +65438,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.96e7d257241a6dd1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سهم اوپن‌فاند از سود سرمایهٔ واقعی، فروش تأییدشدهٔ چلنج منهای بازپرداخت و برگشتی، کمیسیون معاملات و در آینده درآمد لایسنس.",
+      "en": "The Openfund share of real-capital profit, confirmed challenge sales minus refunds and chargebacks, trading commission and, later, licensing income.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 55,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -65163,26 +65590,6 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
           "line": 148,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.9729fea13d19ebd3",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "خرید چلنج",
-      "en": "Challenge purchase",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 14,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -65448,7 +65855,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 202,
+          "line": 210,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66037,7 +66444,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 120,
+          "line": 119,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66077,7 +66484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 138,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67659,7 +68066,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 45,
+          "line": 70,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67733,7 +68140,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 93,
+          "line": 92,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67811,6 +68218,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9de9231fb3b40a05",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هزینهٔ بر عهدهٔ اوپن‌فاند",
+      "en": "Cost borne by Openfund",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 106,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -67949,6 +68376,26 @@
           "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
           "line": 86,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9e29274de2968da7",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اجرای بازار با قیمت تضمین‌شده تفاوت دارد",
+      "en": "The market fill differs from the guaranteed price",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 106,
+          "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -68228,7 +68675,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 162,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68756,7 +69203,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 54,
+          "line": 55,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68963,7 +69410,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69312,6 +69759,26 @@
       ]
     },
     {
+      "key": "react.a0ae701dfcccf2ad",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اسپرد صفر",
+      "en": "Zero spread",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 33,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a0bc97a79b19a11d",
       "namespace": "react",
       "area": "Website",
@@ -69332,6 +69799,26 @@
       ]
     },
     {
+      "key": "react.a0be501fbd958ea7",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "کمیسیون معاملات",
+      "en": "Trading commission",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 104,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a0c1bb5d422b39ed",
       "namespace": "react",
       "area": "Website",
@@ -69344,7 +69831,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 85,
+          "line": 84,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69364,7 +69851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 78,
+          "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70026,7 +70513,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 136,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70106,7 +70593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 170,
+          "line": 178,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70573,7 +71060,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 124,
+          "line": 157,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70633,14 +71120,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 90,
+          "line": 84,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 102,
+          "line": 96,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70807,7 +71294,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 58,
+          "line": 59,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70869,6 +71356,26 @@
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
           "line": 186,
           "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a3a6f696f3ac7ce4",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درآمد برنامه‌ریزی‌شده، با رضایت معامله‌گر",
+      "en": "Planned revenue, with trader consent",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 105,
+          "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -71147,7 +71654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 209,
+          "line": 217,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71187,7 +71694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 193,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71267,7 +71774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 80,
+          "line": 79,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71629,7 +72136,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 48,
+          "line": 49,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71772,6 +72279,26 @@
       ]
     },
     {
+      "key": "react.a5bf04158b9f82c9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کارمزد چلنج و کمیسیون",
+      "en": "Challenge fees and commission",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 27,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a5ce81f38f26111d",
       "namespace": "react",
       "area": "User Dashboard",
@@ -71804,7 +72331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 95,
+          "line": 120,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71884,7 +72411,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 44,
+          "line": 69,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71924,7 +72451,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 116,
+          "line": 115,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72004,7 +72531,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 196,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72867,7 +73394,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 48,
+          "line": 49,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73002,7 +73529,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 122,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73156,7 +73683,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 165,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73224,6 +73751,26 @@
       ]
     },
     {
+      "key": "react.a9385eca506cd4ea",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "فراهم‌کردن محیطی روشن و پیوسته برای معامله‌گران تا بازار را مطالعه کنند، انضباط اجرایی بسازند، مهارت خود را تحت قوانین منتشرشده اثبات کنند و دقیقاً بدانند عملکردشان چگونه سنجیده و پاداش داده می‌شود — با اجرایی که جز کمیسیون منتشرشده هزینه‌ای برایشان ندارد. سپس یافتن معامله‌گران و استراتژی‌هایی که پایدار کار می‌کنند و اتصال آن‌ها به سرمایهٔ واقعی تا معامله‌گر و شرکت با هم سود کنند. اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند.",
+      "en": "Give traders a clear, connected environment to study markets, develop execution discipline, prove their skill under published rules and understand exactly how their performance is measured and rewarded — with execution that costs them nothing beyond a published commission. Then find the traders and strategies that keep working and connect them to real capital, so that trader and company profit together. Openfund is not a prop firm that earns when traders fail.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
+          "line": 64,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a9475849a4bde8e3",
       "namespace": "react",
       "area": "Global Content",
@@ -73236,7 +73783,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 174,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73598,7 +74145,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 122,
+          "line": 121,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74588,7 +75135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 173,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74837,7 +75384,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 147,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74861,6 +75408,26 @@
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ad39c88fc8cda8a7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هزینهٔ اجرا",
+      "en": "Execution Cost",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 56,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -74917,7 +75484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 197,
+          "line": 205,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74991,7 +75558,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 71,
+          "line": 72,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75071,7 +75638,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 39,
+          "line": 40,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75506,7 +76073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 81,
+          "line": 80,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75706,7 +76273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 191,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75726,7 +76293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 112,
+          "line": 120,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76022,7 +76589,7 @@
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 51,
+          "line": 52,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76270,7 +76837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76530,7 +77097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 41,
+          "line": 42,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76550,7 +77117,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 115,
+          "line": 140,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76730,7 +77297,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 62,
+          "line": 63,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76817,7 +77384,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 159,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76897,7 +77464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 78,
+          "line": 79,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76957,7 +77524,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 81,
+          "line": 75,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77337,7 +77904,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 37,
+          "line": 62,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77605,7 +78172,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 123,
+          "line": 122,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77732,7 +78299,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 161,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77832,7 +78399,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 163,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77852,7 +78419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 154,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77912,7 +78479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 87,
+          "line": 86,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78052,7 +78619,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 125,
+          "line": 158,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78239,7 +78806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 119,
+          "line": 118,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78319,7 +78886,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 195,
+          "line": 203,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78473,7 +79040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 116,
+          "line": 124,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78533,7 +79100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 118,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78553,7 +79120,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 156,
+          "line": 155,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78928,7 +79495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 73,
+          "line": 72,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78982,7 +79549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 154,
+          "line": 153,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79270,7 +79837,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 31,
+          "line": 30,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80207,7 +80774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 96,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80255,26 +80822,6 @@
       ]
     },
     {
-      "key": "react.b9e18b5f7862ac73",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "برای حساب‌های واردشده، سرور سفارش، اجرا، حد ضرر، حد سود و لیکوییدشدن را با قیمت مرجع شبیه‌سازی می‌کند. فرض کارمزد و اسپرد مستند است. سرمایهٔ واقعی معامله نمی‌شود.",
-      "en": "For signed-in accounts, the backend simulates orders, fills, SL/TP and liquidation using server marks. Fee and spread assumptions are documented. No real capital is traded.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/transparency/content.ts",
-          "line": 6,
-          "page": "transparency",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.b9ed629bf77361c9",
       "namespace": "react",
       "area": "Global Content",
@@ -80287,7 +80834,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 196,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80468,7 +81015,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80689,7 +81236,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 138,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80809,7 +81356,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 147,
+          "line": 155,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80849,7 +81396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 162,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81049,7 +81596,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 150,
+          "line": 158,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81189,7 +81736,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 111,
+          "line": 136,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81229,7 +81776,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 208,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81364,7 +81911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 119,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81404,7 +81951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81627,8 +82174,15 @@
       "en": "Airdrop",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 43,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/information/content.ts",
           "line": 49,
@@ -81662,6 +82216,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.bcb8d3e6796b5868",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ورود منصفانه",
+      "en": "Fair entry",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 14,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -82306,7 +82880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 62,
+          "line": 63,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82366,7 +82940,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 121,
+          "line": 129,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83320,7 +83894,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 103,
+          "line": 128,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83642,6 +84216,26 @@
       ]
     },
     {
+      "key": "react.c22e113e528cc546",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت‌های تأییدشدهٔ چلنج و کمیسیون به کیف پول خزانه؛ با اتصال به بازار، سهم اوپن‌فاند از سود تحقق‌یافتهٔ سرمایهٔ واقعی که درآمد اصلی آن است.",
+      "en": "Verified challenge payments and commission to the treasury wallet; with Live Market Access, the Openfund share of realized real-capital profit, its main income.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 156,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.c24d5b02721c5b12",
       "namespace": "react",
       "area": "Global Content",
@@ -83714,7 +84308,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 148,
+          "line": 181,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83754,7 +84348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 120,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83774,7 +84368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 150,
+          "line": 183,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83894,7 +84488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 207,
+          "line": 215,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84061,7 +84655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 83,
+          "line": 108,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84264,7 +84858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 193,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84291,7 +84885,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 74,
+          "line": 99,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84311,7 +84905,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 77,
+          "line": 102,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84334,6 +84928,26 @@
           "line": 384,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c3ef5090487de8bc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند. معامله‌گران را منصفانه می‌سنجد، استراتژی‌هایی را که پایدار کار می‌کنند پیدا می‌کند و آن‌ها را به سرمایهٔ واقعی وصل می‌کند تا معامله‌گر و شرکت با هم سود کنند. این صفحه نشان می‌دهد اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد و چه مقدار ذخیره نگه می‌دارد.",
+      "en": "Openfund is not a prop firm that earns when traders fail. It measures traders fairly, finds the strategies that keep working and connects them to real capital, so that trader and company profit together. This page shows how it earns, what it owes and what it keeps in reserve.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 11,
+          "page": "economy",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -84511,7 +85125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 86,
+          "line": 90,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84865,7 +85479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85367,7 +85981,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 40,
+          "line": 41,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85447,7 +86061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 25,
+          "line": 26,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85941,7 +86555,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 118,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86041,7 +86655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86208,7 +86822,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 91,
+          "line": 116,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86839,7 +87453,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 82,
+          "line": 81,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87000,21 +87614,21 @@
         },
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 65,
+          "line": 64,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 32,
+          "line": 31,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 58,
+          "line": 57,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87328,7 +87942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 91,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87348,7 +87962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 47,
+          "line": 46,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87496,7 +88110,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 154,
+          "line": 187,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87576,30 +88190,10 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 114,
+          "line": 113,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.cc8d25d8ea7c771c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "درآمد اصلی اوپن‌فاند کارمزد یک‌باره‌ای است که معامله‌گر برای ارزیابی می‌پردازد. این درآمد تعهداتی به همراه دارد: پاداش معامله‌گران موفق، کمیسیون سفیران، هزینه‌های زیرساخت و عملیات و ذخایری که مدیریت کنار می‌گذارد. فقط آنچه پس از همهٔ این‌ها باقی می‌ماند سرمایه‌ای است که شرکت می‌تواند به بازار واقعی تخصیص دهد — جایی که در بلندمدت اوپن‌فاند سهمی از سود تحقق‌یافتهٔ تأییدشده خواهد داشت.",
-      "en": "Openfund’s primary revenue is the one-time fee a trader pays for an evaluation. That revenue carries obligations: rewards owed to successful traders, commissions owed to ambassadors, infrastructure and operating costs, and the reserves management sets aside. Only what remains after all of them is capital the company could allocate to real markets — where, in the long term, Openfund would earn a share of verified realized profit.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 82,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -87850,7 +88444,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 29,
+          "line": 53,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87971,7 +88565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 79,
+          "line": 73,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87991,7 +88585,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 125,
+          "line": 133,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88031,7 +88625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 89,
+          "line": 83,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -88452,7 +89046,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 158,
+          "line": 157,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88592,7 +89186,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 110,
+          "line": 118,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89073,7 +89667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 16,
+          "line": 15,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89113,7 +89707,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 168,
+          "line": 176,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89207,7 +89801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 32,
+          "line": 57,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89655,7 +90249,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 35,
+          "line": 36,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90150,7 +90744,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 30,
+          "line": 54,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90172,6 +90766,26 @@
           "component": "apps/web-react/src/wallet/RainbowConnect.tsx",
           "line": 272,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d20288a4ffe8248e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هیچ چیز به خاطر اصطکاک از دست نمی‌رود.",
+      "en": "Nothing lost to friction.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 147,
+          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -90230,7 +90844,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 189,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90357,7 +90971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 129,
+          "line": 137,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90844,7 +91458,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 98,
+          "line": 123,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91172,6 +91786,26 @@
       ]
     },
     {
+      "key": "react.d47da91f42bbe3f5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برای همهٔ حساب‌ها مصوب است: تست رایگان، چلنج، فاندد و سرمایهٔ واقعی. در حال پیاده‌سازی در موتور معاملات و چارت است و تا انتشار آن، موتور همچنان اسپرد ثابت قبلی را اعمال می‌کند. کمیسیون منتشرشده باقی می‌ماند و تنها هزینهٔ معامله است.",
+      "en": "Approved for every account: Free Trial, challenge, funded and real capital. It is being built into the trading engine and the chart; until it ships, the engine still applies its former fixed spread. The published commission stays and is the only trading charge.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 149,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d483edead3bf36ca",
       "namespace": "react",
       "area": "Website",
@@ -91184,7 +91818,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 69,
+          "line": 68,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91472,6 +92106,33 @@
       ]
     },
     {
+      "key": "react.d54ef3b0ad947dc6",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "لایسنس استراتژی و داده",
+      "en": "Strategy and data licensing",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 105,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 28,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d54f906aa30ec73c",
       "namespace": "react",
       "area": "Global Content",
@@ -91504,7 +92165,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 74,
+          "line": 68,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91593,7 +92254,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 97,
+          "line": 91,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91748,7 +92409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 121,
+          "line": 120,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92202,7 +92863,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 46,
+          "line": 71,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92243,14 +92904,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 59,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 87,
+          "line": 81,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92538,14 +93199,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 56,
+          "line": 50,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 68,
+          "line": 62,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92953,7 +93614,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 27,
+          "line": 51,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92973,7 +93634,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 71,
+          "line": 96,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93061,6 +93722,26 @@
       ]
     },
     {
+      "key": "react.d85baa3debbae713",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "جوایز، پاداش‌ها و هزینه‌ها هنگام پرداخت ثبت می‌شوند",
+      "en": "Prizes, rewards and costs are recorded when paid",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 107,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d871ed4c54bd0c4e",
       "namespace": "react",
       "area": "Website",
@@ -93093,7 +93774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 88,
+          "line": 87,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93645,7 +94326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 118,
+          "line": 151,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93925,7 +94606,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 123,
+          "line": 131,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94065,7 +94746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 135,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94159,7 +94840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 47,
+          "line": 41,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94213,7 +94894,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 39,
+          "line": 40,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94293,7 +94974,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 118,
+          "line": 151,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95129,6 +95810,26 @@
       ]
     },
     {
+      "key": "react.dd94efe2a4767940",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درآمد اصلی (هنوز فعال نیست)",
+      "en": "Core revenue (not active yet)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 103,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.dd9667bcc3f6df5e",
       "namespace": "react",
       "area": "Website",
@@ -95209,7 +95910,7 @@
         },
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 51,
+          "line": 50,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95416,7 +96117,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 167,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96697,7 +97398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 152,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96737,7 +97438,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 192,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96761,6 +97462,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e19e23096bbf8997",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برنامه‌های بازاریابی هزینهٔ جذب‌اند، نه درآمد:",
+      "en": "Marketing programs are acquisition costs, not revenue:",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 145,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -96801,6 +97522,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e1c78b5c761dd092",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سفارش بازار با قیمتی اجرا می‌شود که سرور هنگام پذیرش سفارش در اختیار دارد؛ سفارش در انتظار با قیمت هدف خودش.",
+      "en": "A market order fills at the price the server holds when it accepts the order; a pending order at its target.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 34,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -97297,7 +98038,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 170,
+          "line": 178,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97644,7 +98385,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 208,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97704,7 +98445,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 40,
+          "line": 65,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97874,26 +98615,6 @@
           "line": 445,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.e412bcf787d8c097",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "فراهم‌کردن محیطی روشن و پیوسته برای معامله‌گران تا بازار را مطالعه کنند، انضباط اجرایی بسازند، مهارت خود را تحت قوانین منتشرشده اثبات کنند و دقیقاً بدانند عملکردشان چگونه سنجیده و پاداش داده می‌شود.",
-      "en": "Give traders a clear, connected environment to study markets, develop execution discipline, prove their skill under published rules and understand exactly how their performance is measured and rewarded.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
-          "line": 64,
-          "page": "global",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -98738,7 +99459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 83,
+          "line": 82,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98938,7 +99659,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
+          "line": 103,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98958,7 +99679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 111,
+          "line": 136,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99372,7 +100093,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 123,
+          "line": 131,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99630,6 +100351,26 @@
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e7f85feadf69aff6",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "شرکتی بر پایهٔ عملکرد معامله‌گر: سنجش منصفانه، اجرای بدون اصطکاک و سرمایهٔ واقعی برای معامله‌گران اثبات‌شده.",
+      "en": "A trader-performance firm: fair measurement, frictionless execution and real capital for proven traders.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 81,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -100163,8 +100904,15 @@
       "en": "Ambassador (IB)",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 45,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/information/content.ts",
           "line": 29,
@@ -100208,14 +100956,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 60,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 88,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -100262,7 +101010,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 156,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100442,7 +101190,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 50,
+          "line": 51,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100522,7 +101270,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 38,
+          "line": 39,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100630,6 +101378,26 @@
       ]
     },
     {
+      "key": "react.ea7666b9d3c9e47f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ویرایش ۱٫۱ (۸ آذر ۱۴۰۵): مدل کسب‌وکار به‌عنوان شرکتی بر پایهٔ عملکرد معامله‌گر بازنویسی شد (ADR 0069) — سهم از سود سرمایهٔ واقعی به‌عنوان درآمد اصلی، تأمین هزینهٔ سنجش از کارمزد چلنج و کمیسیون و لایسنس به‌عنوان برنامهٔ آینده — و تضمین اجرا (اسپرد صفر، لغزش صفر، حد ضرر و حد سود دقیق) به‌عنوان سیاست مصوب ثبت شد. برچسب‌های وضعیت ویرایش ۱٫۰ در ۱۸ آبان ۱۴۰۵ تطبیق داده شده بودند.",
+      "en": "Edition 1.1 (29 November 2026): the business model is restated as a trader-performance firm (ADR 0069) — real-capital profit share as the core revenue, challenge fees and commission funding the measurement, licensing planned — and the execution guarantee (zero spread, zero slippage, exact stop-loss and take-profit) is recorded as approved policy. Edition 1.0 status labels were verified on 9 November 2026.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/document.ts",
+          "line": 15,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.ea7fc73c916671dc",
       "namespace": "react",
       "area": "Website",
@@ -100669,7 +101437,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 73,
+          "line": 98,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100909,7 +101677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 164,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100969,7 +101737,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101069,7 +101837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 47,
+          "line": 46,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101129,7 +101897,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 164,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101483,7 +102251,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 94,
+          "line": 98,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101737,7 +102512,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 119,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101857,7 +102632,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 149,
+          "line": 148,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102218,7 +102993,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 95,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102322,7 +103097,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 76,
+          "line": 70,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102970,7 +103745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 166,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103150,7 +103925,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 154,
+          "line": 187,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103467,26 +104242,6 @@
           "line": 112,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.f117a1049128e388",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "پرداخت با کیف پول",
-      "en": "Wallet payment",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 15,
-          "page": "economy",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -103964,7 +104719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 79,
+          "line": 78,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104054,26 +104809,6 @@
           "line": 30,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.f2fe9cd246f44cc6",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "درآمد آینده",
-      "en": "Future revenue",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
-          "page": "global",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -104673,7 +105408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 101,
+          "line": 109,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106208,7 +106943,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 180,
+          "line": 188,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106528,7 +107263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 130,
+          "line": 163,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106991,26 +107726,6 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
           "line": 38,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.fa49ea12cd008b90",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "برنامه‌ای مستقل که معامله‌گران منتخب را با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network به بازار واقعی متصل می‌کند؛ فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت.",
-      "en": "A separate program that connects selected traders to real markets through Gains Network, using capital owned by Openfund — only when verified free capital exists and management approves.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
-          "line": 11,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -107882,6 +108597,33 @@
       ]
     },
     {
+      "key": "react.fb6c14d2d9472f00",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ما وقتی سود می‌کنیم که معامله‌گر ببرد.",
+      "en": "We earn when traders win.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 80,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 143,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.fb7d924c62e2d1a0",
       "namespace": "react",
       "area": "Website",
@@ -108054,7 +108796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 148,
+          "line": 156,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108234,7 +108976,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 48,
+          "line": 49,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108462,6 +109204,26 @@
       ]
     },
     {
+      "key": "react.fd12ccfc43e35f5c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کسب‌وکار اصلی. اوپن‌فاند سرمایهٔ خود را به معامله‌گران و استراتژی‌های اثبات‌شده می‌سپارد و سهمی از سود تحقق‌یافته را برمی‌دارد. هنوز فعال نیست و با اتصال به بازار آغاز می‌شود.",
+      "en": "The core business. Openfund allocates its own capital to proven traders and strategies and keeps a share of the realized profit. Not active yet: it starts with Live Market Access.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 26,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.fd1997fb7a0f1a53",
       "namespace": "react",
       "area": "User Dashboard",
@@ -108494,7 +109256,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 207,
+          "line": 215,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109016,7 +109778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 211,
+          "line": 219,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109196,7 +109958,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/ui.tsx",
-          "line": 94,
+          "line": 93,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109223,7 +109985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 36,
+          "line": 30,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109407,6 +110169,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ff1688bcf416e49e",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند. هدفش سنجش منصفانهٔ معامله‌گران، یافتن استراتژی‌هایی که پایدار کار می‌کنند و اتصال آن‌ها به سرمایهٔ واقعی و بزرگ‌تر است تا معامله‌گر و شرکت در سود شریک باشند. بنابراین کسب‌وکار اصلی، سهم اوپن‌فاند از سود تحقق‌یافتهٔ معاملات با سرمایهٔ واقعی است. کارمزد چلنج و کمیسیون معاملاتی ثابت و منتشرشده هزینهٔ خود سنجش را تأمین می‌کنند: زیرساخت، عملیات، پاداش معامله‌گران و ذخایر. لایسنس استراتژی‌ها و داده‌های تأییدشده به شرکت‌ها و نهادها، فقط با رضایت معامله‌گر، جریان سوم و برنامه‌ریزی‌شده است.",
+      "en": "Openfund is not a prop firm that earns when traders fail. Its purpose is to measure traders fairly, find the strategies that keep working and connect them to larger, real capital, so that trader and company share the profit. The core business is therefore Openfund’s share of realized profit from real-capital trading. Challenge fees and a fixed, published trading commission fund the measurement itself: infrastructure, operations, trader rewards and reserves. Licensing verified strategies and data to firms and institutions, only with the trader’s consent, is a planned third stream.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 83,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -109737,7 +110519,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 28,
+          "line": 52,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109908,7 +110690,7 @@
     },
     {
       "component": "apps/web-react/src/features/economy/ui.tsx",
-      "line": 48,
+      "line": 47,
       "page": "economy",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -110487,7 +111269,7 @@
     },
     {
       "component": "apps/web-react/src/features/markets/MarketIcon.tsx",
-      "line": 19,
+      "line": 18,
       "page": "markets",
       "route": "/:locale/markets",
       "reason": "language-neutral-brand-or-identifier",
@@ -110495,7 +111277,7 @@
     },
     {
       "component": "apps/web-react/src/features/markets/MarketIcon.tsx",
-      "line": 20,
+      "line": 19,
       "page": "markets",
       "route": "/:locale/markets",
       "reason": "language-neutral-brand-or-identifier",
@@ -110583,7 +111365,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-      "line": 97,
+      "line": 91,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

@@ -171,65 +171,65 @@
     "revenue-model": {
       "fa": {
         "title": "مدل درآمدی | Openfund",
-        "description": "اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد، چه مقدار ذخیره نگه می‌دارد و سرمایهٔ آزاد چگونه می‌تواند به بازار واقعی برسد؛ با تفکیک صریح معاملات شبیه‌سازی‌شده و واقعی.",
+        "description": "اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند. معامله‌گران را منصفانه می‌سنجد، استراتژی‌هایی را که پایدار کار می‌کنند پیدا می‌کند و آن‌ها را به سرمایهٔ واقعی وصل می‌کند تا معامله‌گر و شرکت با هم سود کنند. این صفحه نشان می‌دهد اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد و چه مقدار ذخیره نگه می‌دارد.",
         "h1": "اقتصاد اوپن‌فاند چگونه کار می‌کند.",
-        "lead": "اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد، چه مقدار ذخیره نگه می‌دارد و سرمایهٔ آزاد چگونه می‌تواند به بازار واقعی برسد؛ با تفکیک صریح معاملات شبیه‌سازی‌شده و واقعی."
+        "lead": "اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند. معامله‌گران را منصفانه می‌سنجد، استراتژی‌هایی را که پایدار کار می‌کنند پیدا می‌کند و آن‌ها را به سرمایهٔ واقعی وصل می‌کند تا معامله‌گر و شرکت با هم سود کنند. این صفحه نشان می‌دهد اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد و چه مقدار ذخیره نگه می‌دارد."
       },
       "en": {
         "title": "Revenue Model | Openfund",
-        "description": "How Openfund earns, what it owes, what it keeps in reserve and how free capital may reach live markets — with the difference between simulated and real trading made explicit.",
+        "description": "Openfund is not a prop firm that earns when traders fail. It measures traders fairly, finds the strategies that keep working and connects them to real capital, so that trader and company profit together. This page shows how it earns, what it owes and what it keeps in reserve.",
         "h1": "How the Openfund economy works.",
-        "lead": "How Openfund earns, what it owes, what it keeps in reserve and how free capital may reach live markets — with the difference between simulated and real trading made explicit."
+        "lead": "Openfund is not a prop firm that earns when traders fail. It measures traders fairly, finds the strategies that keep working and connects them to real capital, so that trader and company profit together. This page shows how it earns, what it owes and what it keeps in reserve."
       },
       "ar": {
         "title": "نموذج الإيرادات | Openfund",
-        "description": "كيف يكسب Openfund، وما يدين به، وما يحتفظ به في الاحتياطي، وكيف يمكن لرأس المال الحر أن يصل إلى الأسواق الحية - مع توضيح الفرق بين التداول المحاكى والحقيقي.",
+        "description": "Openfund ليست شركة تمويل تربح عندما يفشل المتداولون. إنها تقيس المتداولين بعدل، وتجد الاستراتيجيات التي تستمر في النجاح، وتربطها برأس مال حقيقي ليربح المتداول والشركة معًا. تبيّن هذه الصفحة كيف تكسب، وما عليها من التزامات، وما تحتفظ به احتياطيًا.",
         "h1": "اقتصاد Openfund كيف يعمل.",
-        "lead": "كيف يكسب Openfund، وما يدين به، وما يحتفظ به في الاحتياطي، وكيف يمكن لرأس المال الحر أن يصل إلى الأسواق الحية - مع توضيح الفرق بين التداول المحاكى والحقيقي."
+        "lead": "Openfund ليست شركة تمويل تربح عندما يفشل المتداولون. إنها تقيس المتداولين بعدل، وتجد الاستراتيجيات التي تستمر في النجاح، وتربطها برأس مال حقيقي ليربح المتداول والشركة معًا. تبيّن هذه الصفحة كيف تكسب، وما عليها من التزامات، وما تحتفظ به احتياطيًا."
       },
       "ru": {
         "title": "Модель дохода | Openfund",
-        "description": "Как Openfund зарабатывает, что он должен, что он хранит в резерве и как свободный капитал может попасть на реальные рынки — с четкой разницей между симулированной и реальной торговлей.",
+        "description": "Openfund — не проп-компания, которая зарабатывает на неудачах трейдеров. Она честно оценивает трейдеров, находит стратегии, которые продолжают работать, и подключает их к реальному капиталу, чтобы трейдер и компания зарабатывали вместе. Здесь показано, как она зарабатывает, что должна и что держит в резерве.",
         "h1": "Экономика Openfund как она работает.",
-        "lead": "Как Openfund зарабатывает, что он должен, что он хранит в резерве и как свободный капитал может попасть на реальные рынки — с четкой разницей между симулированной и реальной торговлей."
+        "lead": "Openfund — не проп-компания, которая зарабатывает на неудачах трейдеров. Она честно оценивает трейдеров, находит стратегии, которые продолжают работать, и подключает их к реальному капиталу, чтобы трейдер и компания зарабатывали вместе. Здесь показано, как она зарабатывает, что должна и что держит в резерве."
       },
       "zh-CN": {
         "title": "盈利模式 | Openfund",
-        "description": "Openfund 如何盈利、欠什么、储备什么，以及自由资本如何进入真实市场——模拟交易和真实交易之间的区别变得显而易见。",
+        "description": "Openfund 不是靠交易者失败赚钱的自营交易公司。它公平地评估交易者，找出持续有效的策略，并将其连接到真实资本，让交易者和公司共同获利。本页说明它如何获得收入、承担哪些义务以及保留哪些储备。",
         "h1": "Openfund 经济 运作方式。",
-        "lead": "Openfund 如何盈利、欠什么、储备什么，以及自由资本如何进入真实市场——模拟交易和真实交易之间的区别变得显而易见。"
+        "lead": "Openfund 不是靠交易者失败赚钱的自营交易公司。它公平地评估交易者，找出持续有效的策略，并将其连接到真实资本，让交易者和公司共同获利。本页说明它如何获得收入、承担哪些义务以及保留哪些储备。"
       }
     },
     "live-market-access": {
       "fa": {
         "title": "اتصال به بازار | Openfund",
-        "description": "برنامه‌ای مستقل که معامله‌گران منتخب را با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network به بازار واقعی متصل می‌کند؛ فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت.",
+        "description": "هستهٔ اصلی اوپن‌فاند: معامله‌گران اثبات‌شده با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network در بازار واقعی معامله می‌کنند و سود تقسیم می‌شود. فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت باز می‌شود و تضمین اجرا اینجا هم برقرار است.",
         "h1": "بازار واقعی، سرمایهٔ واقعی، کنترل واقعی.",
-        "lead": "برنامه‌ای مستقل که معامله‌گران منتخب را با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network به بازار واقعی متصل می‌کند؛ فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت."
+        "lead": "هستهٔ اصلی اوپن‌فاند: معامله‌گران اثبات‌شده با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network در بازار واقعی معامله می‌کنند و سود تقسیم می‌شود. فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت باز می‌شود و تضمین اجرا اینجا هم برقرار است."
       },
       "en": {
         "title": "Live Market Access | Openfund",
-        "description": "A separate program that connects selected traders to real markets through Gains Network, using capital owned by Openfund — only when verified free capital exists and management approves.",
+        "description": "The core of Openfund: proven traders trade capital owned by Openfund on real markets through Gains Network, and the profit is shared. It opens only when verified free capital exists and management approves, and the execution guarantee applies here too.",
         "h1": "Real markets, real capital, real controls.",
-        "lead": "A separate program that connects selected traders to real markets through Gains Network, using capital owned by Openfund — only when verified free capital exists and management approves."
+        "lead": "The core of Openfund: proven traders trade capital owned by Openfund on real markets through Gains Network, and the profit is shared. It opens only when verified free capital exists and management approves, and the execution guarantee applies here too."
       },
       "ar": {
         "title": "الوصول المباشر إلى الأسواق | Openfund",
-        "description": "برنامج منفصل يربط المتداولين المختارين بالأسواق الحقيقية من خلال شبكة Gains Network، باستخدام رأس المال المملوك لشركة Openfund - فقط عند وجود رأس مال مجاني تم التحقق منه وموافقة الإدارة.",
+        "description": "جوهر Openfund: يتداول المتداولون المثبتون برأس مال تملكه Openfund في الأسواق الحقيقية عبر Gains Network، ويُقتسم الربح. لا يُفتح إلا عند وجود رأس مال حر موثق وموافقة الإدارة، وضمان التنفيذ يسري هنا أيضًا.",
         "h1": "الأسواق الحقيقية رأس المال الحقيقي، والضوابط الحقيقية.",
-        "lead": "برنامج منفصل يربط المتداولين المختارين بالأسواق الحقيقية من خلال شبكة Gains Network، باستخدام رأس المال المملوك لشركة Openfund - فقط عند وجود رأس مال مجاني تم التحقق منه وموافقة الإدارة."
+        "lead": "جوهر Openfund: يتداول المتداولون المثبتون برأس مال تملكه Openfund في الأسواق الحقيقية عبر Gains Network، ويُقتسم الربح. لا يُفتح إلا عند وجود رأس مال حر موثق وموافقة الإدارة، وضمان التنفيذ يسري هنا أيضًا."
       },
       "ru": {
         "title": "Доступ к реальному рынку | Openfund",
-        "description": "Отдельная программа, которая соединяет избранных трейдеров с реальными рынками через Gains Network с использованием капитала, принадлежащего Openfund, — только при наличии подтвержденного свободного капитала и одобрения руководства.",
+        "description": "Ядро Openfund: проверенные трейдеры торгуют капиталом Openfund на реальных рынках через Gains Network, и прибыль делится. Программа открывается только при наличии подтверждённого свободного капитала и одобрении руководства; гарантия исполнения действует и здесь.",
         "h1": "Реальные рынки, реальный капитал, реальный контроль.",
-        "lead": "Отдельная программа, которая соединяет избранных трейдеров с реальными рынками через Gains Network с использованием капитала, принадлежащего Openfund, — только при наличии подтвержденного свободного капитала и одобрения руководства."
+        "lead": "Ядро Openfund: проверенные трейдеры торгуют капиталом Openfund на реальных рынках через Gains Network, и прибыль делится. Программа открывается только при наличии подтверждённого свободного капитала и одобрении руководства; гарантия исполнения действует и здесь."
       },
       "zh-CN": {
         "title": "实时市场准入 | Openfund",
-        "description": "一个单独的计划，通过 Gains Network 将选定的交易者连接到真实市场，使用 Openfund 拥有的资本——只有在经过验证的自由资本存在且管理层批准的情况下。",
+        "description": "Openfund 的核心：经过验证的交易者通过 Gains Network 在真实市场中使用 Openfund 自有资本交易，并分享利润。仅在存在经验证的可用资本且管理层批准时开放，执行保证同样适用。",
         "h1": "真实的市场， 真正的资本，真正的控制。",
-        "lead": "一个单独的计划，通过 Gains Network 将选定的交易者连接到真实市场，使用 Openfund 拥有的资本——只有在经过验证的自由资本存在且管理层批准的情况下。"
+        "lead": "Openfund 的核心：经过验证的交易者通过 Gains Network 在真实市场中使用 Openfund 自有资本交易，并分享利润。仅在存在经验证的可用资本且管理层批准时开放，执行保证同样适用。"
       }
     },
     "ambassador": {
@@ -460,13 +460,13 @@
       "fa": {
         "title": "وایت‌پیپر اوپن‌فاند نسخهٔ ۱٫۰ — زیرساخت معاملاتی باز و اقتصاد شفاف",
         "description": "وایت‌پیپر رسمی اوپن‌فاند: اکوسیستم، معماری، ارزیابی پراپ، مدل کسب‌وکار، شفافیت خزانه، برنامه‌های سفیر و کوچ، اتصال به بازار، نقشهٔ راه و افشاها.",
-        "h1": "وایت‌پیپر اوپن‌فاند v1.0",
+        "h1": "وایت‌پیپر اوپن‌فاند v1.1",
         "lead": "زیرساخت معاملاتی باز، اقتصاد شفاف و تأمین سرمایهٔ مبتنی بر جامعه"
       },
       "en": {
         "title": "Openfund Whitepaper v1.0 — Open trading infrastructure and transparent economics",
         "description": "The official Openfund whitepaper: ecosystem, architecture, prop evaluation, business model, treasury transparency, ambassador and coach programs, Live Market Access, roadmap and disclosures.",
-        "h1": "Openfund Whitepaper v1.0",
+        "h1": "Openfund Whitepaper v1.1",
         "lead": "Open Trading Infrastructure, Transparent Economics & Community-Powered Funding"
       }
     },
@@ -920,7 +920,7 @@
         "lead": "ننشر من حين لآخر دفعة صغيرة من التحديات بقواعد غير معتادة. لكل إصدار عدد ثابت من الحسابات ونافذة بيع وحد لكل محفظة."
       },
       "ru": {
-        "title": "Openfund Labs | Openfund",
+        "title": "Лаборатория Openfund | Openfund",
         "description": "Время от времени мы публикуем небольшую партию челленджей с необычными правилами. У каждого дропа фиксированное число счетов, окно продаж и лимит на кошелёк.",
         "h1": "Ограниченные дропы с экспериментальными правилами",
         "lead": "Время от времени мы публикуем небольшую партию челленджей с необычными правилами. У каждого дропа фиксированное число счетов, окно продаж и лимит на кошелёк."
