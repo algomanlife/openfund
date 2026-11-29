@@ -281,11 +281,13 @@ export const screen = () => queries(document.body)
  *  connected, no session. */
 export async function loadPage(path, exportName = 'default') {
   const [page, wallet, session] = await load(path, '../src/wallet/WalletProvider.tsx', '../src/session/useOpenfundSession.tsx')
-  const { MemoryRouter, Routes, Route } = await importApp('react-router-dom')
+  const { MemoryRouter, Routes, Route, useLocation } = await importApp('react-router-dom')
   const Page = page[exportName]
-  const mount = (url, routePath, props = null) => render(
+  /* `where: true` adds <output data-where> holding the router's current path */
+  const Where = () => h('output', { 'data-where': '' }, useLocation().pathname)
+  const mount = (url, routePath, props = null, { where = false } = {}) => render(
     h(wallet.WalletProvider, null, h(session.SessionProvider, null,
-      h(MemoryRouter, { initialEntries: [url] }, h(Routes, null, h(Route, { path: routePath, element: h(Page, props) }))))),
+      h(MemoryRouter, { initialEntries: [url] }, h(Routes, null, h(Route, { path: routePath, element: h(Page, props) })), where ? h(Where) : null))),
     { url: `http://localhost${url}` })
   return { Page, mount }
 }
