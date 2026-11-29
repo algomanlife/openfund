@@ -66,6 +66,12 @@ const check = (name, condition) => { assert.ok(condition, name); results.push(na
     await page.reload(); await page.locator('.of-certificate-preview').nth(2).waitFor({ timeout: 20000 })
     check('Confirmed certificates survive reload', true)
     const data = (await api('/certificates', null, cookie)).body.certificates
+    /* The public verification route allows 30 requests a minute per client
+       (certificates.public). Backend suites that run just before on the same
+       server and test database (security-pentest, certificates) also call it,
+       so this journey starts its 20 page loads from an empty counter instead of
+       inheriting another suite's quota. Test database only (guarded above). */
+    await pool.query(`DELETE FROM rate_limit_hits WHERE key LIKE 'certificates.public:%'`)
     const publicPage = await (await browser.newContext()).newPage()
     for (const locale of ['en', 'fa']) for (const theme of ['light', 'dark']) {
       await publicPage.addInitScript(theme => { localStorage.setItem('of-theme', theme); localStorage.setItem('of-theme-choice', theme) }, theme)
