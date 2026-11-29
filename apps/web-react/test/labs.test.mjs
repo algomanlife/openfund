@@ -17,15 +17,9 @@ function load(path) {
   return module.exports
 }
 
-test('every drop figure comes from GET /labs; no drop is defined in code', () => {
-  const page = read('../src/features/labs/LabsPage.tsx')
-  assert.match(page, /apiFetch\('\/labs'\)/)
-  const logic = page.replace(/text\('(?:[^'\\]|\\.)*', '(?:[^'\\]|\\.)*'\)/g, '')
-  assert.ok(!/\b(?:priceUsd|inventory|perWalletCap)\s*:\s*\d/.test(logic), 'no literal drop prices, inventory or caps')
-  assert.ok(!/\$\d/.test(logic), 'no literal dollar amounts')
-  assert.match(page, /No drop is published yet/, 'an honest coming-soon state')
-  assert.match(page, /simulated demo accounts/i, 'the FAQ carries the disclaimer')
-})
+/* every drop figure comes from GET /labs, and the coming-soon state and the
+   disclaimer are honest: components-labs.test.mjs renders the page with
+   unusual values (ADR 0068, TD-04) */
 
 test('Labs motion animates only transform and opacity, gated and stopped under reduced motion', () => {
   const css = read('../src/features/labs/labs.css')

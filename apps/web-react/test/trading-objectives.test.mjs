@@ -24,12 +24,8 @@ test('the progression adapts to the plan: two-phase, one-phase and instant', () 
   assert.deepEqual(progression({ phases: 0 }), ['wallet', 'agreement', 'funded'], 'Instant starts at wallet verification')
 })
 
-test('numbers come only from the published catalog', () => {
-  const page = read('../src/features/objectives/TradingObjectivesPage.tsx')
-  assert.match(page, /apiFetch\('\/purchases\/plans'\)/)
-  /* no hard-coded percentages or prices in the page logic (copy uses ${pct} placeholders) */
-  assert.ok(!/\b(?:8|5|10|80|35)%/.test(page.replace(/text\([^)]*\)/g, '')), 'no literal rule percentages outside copy templates')
-})
+/* numbers come only from the published catalog: components-objectives.test.mjs
+   changes the catalog and checks the page follows it (ADR 0068, TD-04) */
 
 test('objective motion animates only transform and opacity, and stops under reduced motion', () => {
   const css = read('../src/features/objectives/objectives.css')
@@ -44,7 +40,7 @@ test('the page is routed, in the Challenges menu, and linked from the challenges
   assert.match(read('../src/main.tsx'), /'\/:locale\/trading-objectives'/)
   assert.match(read('../src/cms/editorialRoutes.ts'), /'\/:locale\/trading-objectives'/)
   assert.match(read('../src/pages/landing-body.html'), /data-info-page="trading-objectives"/)
-  assert.match(read('../src/features/purchase/CheckoutPage.tsx'), /\/trading-objectives`/)
+  /* checkout's link: components-checkout.test.mjs */
   const { navigationModel } = load('../src/features/information/navigation.ts')
   for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN']) {
     const tile = navigationModel(locale, `/${locale}/home`, null).groups[0].links.find(l => l.route === 'trading-objectives')

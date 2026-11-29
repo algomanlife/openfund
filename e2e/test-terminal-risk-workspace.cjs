@@ -252,7 +252,16 @@ async function liveMark(symbol) {
     /* ---------- chart UX: compact markers, immutable entry, SL/TP-only drag, right-hand labels ---------- */
     const mk = await fw(() => window.OpenfundTerminalInspect.executionMarkers().map(m => m.drawing))
     check('BUY/SELL markers use the compact Openfund marker types with a 10px label', mk.length >= 2 && mk.every(d => d && ['of-exec-buy', 'of-exec-sell'].includes(d.type) && d.text?.size === 'tiny' && d.locked === true), JSON.stringify(mk.map(d => d && [d.type, d.text?.value, d.text?.size])))
-    check('several fills in one candle aggregate (BUY ×n / SELL ×n)', mk.every(d => /^(BUY|SELL)( ×\d+)?$/.test(d.text.value)) && mk.some(d => /×2/.test(d.text.value)), JSON.stringify(mk.map(d => d.text.value)))
+    /* one marker per candle and side; fills on one candle aggregate (×n). The two
+       short fills above share a candle unless a candle boundary falls between
+       them (seen on main 2026-11-29: ["BUY","SELL","SELL"]); then two markers on
+       two different candles are correct, and the same candle twice is the bug */
+    const perCandle = mk.map(d => `${d.anchors?.[0]?.time}|${/^SELL/.test(d.text.value) ? 'sell' : 'buy'}`)
+    const sells = mk.filter(d => /^SELL/.test(d.text.value))
+    check('several fills in one candle aggregate (BUY ×n / SELL ×n)', mk.every(d => /^(BUY|SELL)( ×\d+)?$/.test(d.text.value))
+      && new Set(perCandle).size === perCandle.length
+      && (mk.some(d => /×2/.test(d.text.value)) || (sells.length === 2 && sells[0].anchors[0].time !== sells[1].anchors[0].time)),
+      JSON.stringify(mk.map(d => [d.text.value, d.anchors?.[0]?.time])))
     /* the Openfund position type itself (as the renderer rebuilds it): entry fixed, body fixed, time fixed */
     const tool = await fw(() => {
       const c = window.OpenfundTerminalInspect.chart()
