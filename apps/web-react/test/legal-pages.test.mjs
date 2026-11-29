@@ -34,12 +34,13 @@ test('no KYC: the wallet owner is the account owner, no identity documents are a
   assert.match(terms.sections.find(s => s.id === 'ip').paragraphs[0].en, /owned by Openfund and published as open source/)
 })
 
-test('routes are registered in the router, the editorial registry, the SEO head, the sitemap and the footer', () => {
+/* The footer links, the contents and the sections as a reader meets them are
+   checked by rendering the page: components-legal.test.mjs (ADR 0068, TD-04). */
+test('routes are registered in the router, the editorial registry, the SEO head and the sitemap', () => {
   for (const route of ['terms', 'privacy']) {
     assert.ok(read('src/main.tsx').includes(`path: '/:locale/${route}'`), route)
     assert.ok(read('src/cms/editorialRoutes.ts').includes(`'/:locale/${route}'`), route)
     assert.ok(read('../backend/seo.js').includes(`'${route}'`), route)
   }
   assert.match(read('src/features/loading/seoHead.ts'), /\|terms\|privacy/)
-  assert.match(read('src/features/information/navigation.ts'), /\['company', text\('Openfund', 'اوپن‌فاند'\), \['about', 'contact', 'terms', 'privacy'\]\]/)
 })

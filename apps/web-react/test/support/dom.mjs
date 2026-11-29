@@ -276,16 +276,16 @@ export const screen = () => queries(document.body)
 /* ---------- whole pages ---------- */
 /** Load a page module together with the app's real providers (wallet,
  *  query client, session) in one bundle, so the page and the providers share
- *  their contexts. Returns { Page, mount } where mount(path, routePath)
+ *  their contexts. Returns { Page, mount } where mount(path, routePath, props)
  *  renders the page at that address the way main.tsx does: no wallet
  *  connected, no session. */
 export async function loadPage(path, exportName = 'default') {
   const [page, wallet, session] = await load(path, '../src/wallet/WalletProvider.tsx', '../src/session/useOpenfundSession.tsx')
   const { MemoryRouter, Routes, Route } = await importApp('react-router-dom')
   const Page = page[exportName]
-  const mount = (url, routePath) => render(
+  const mount = (url, routePath, props = null) => render(
     h(wallet.WalletProvider, null, h(session.SessionProvider, null,
-      h(MemoryRouter, { initialEntries: [url] }, h(Routes, null, h(Route, { path: routePath, element: h(Page) }))))),
+      h(MemoryRouter, { initialEntries: [url] }, h(Routes, null, h(Route, { path: routePath, element: h(Page, props) }))))),
     { url: `http://localhost${url}` })
   return { Page, mount }
 }
