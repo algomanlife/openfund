@@ -36,7 +36,7 @@ test('the README is generated last, after the status register it reads', () => {
 
 test('verify mirrors the CI unit gates and only builds on request', () => {
   const labels = jobs().map(job => job.label);
-  for (const label of ['docs', 'typecheck', 'web units', 'backend lint', 'backend static', 'release', 'blueprint']) assert.ok(labels.includes(label), label);
+  for (const label of ['docs', 'typecheck', 'web units', 'import cycles', 'backend lint', 'backend static', 'release', 'blueprint']) assert.ok(labels.includes(label), label);
   assert.ok(!labels.includes('build'));
   assert.ok(jobs({ build: true }).some(job => job.label === 'build'));
   const pkg = JSON.parse(fs.readFileSync(new URL('package.json', root), 'utf8'));
