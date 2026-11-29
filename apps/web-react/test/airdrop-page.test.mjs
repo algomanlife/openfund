@@ -4,8 +4,6 @@ import { readFileSync } from 'node:fs'
 
 /* /:locale/airdrop (owner decision 2026-11-28) and the contracts hero motion */
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
-const page = read('src/features/airdrop/AirdropPage.tsx')
-
 const board = read('src/features/airdrop/Achievements.tsx')
 
 test('five achievements pay $1,000 to $5,000; cash or prizes for challenge buyers, never a token', () => {
@@ -16,11 +14,8 @@ test('five achievements pay $1,000 to $5,000; cash or prizes for challenge buyer
   assert.deepEqual([...backend.matchAll(/rewardUsd: (\d+)/g)].map(m => Number(m[1])), amounts)
   assert.match(board, /apiFetch\('\/airdrop\/me'\)/)
   assert.match(board, /apiFetch\('\/airdrop\/claims', \{ method: 'POST'/)
-  for (const id of ['buy-share', 'pass-share', 'payout-share', 'three-buys-pass', 'ten-payouts']) assert.ok(board.includes(`'${id}': 'M`), `badge glyph for ${id}`)
-  assert.match(page, /never a token/)
-  assert.match(page, /separate from the Openfund Premium League/)
-  assert.match(page, /Only the connected wallet that bought the challenge can claim/)
-  assert.match(page, /to=\{`\/\$\{locale\}\/checkout`\}/)
+  /* badges, missions in order, the rules and the checkout link as a visitor
+     sees them: components-airdrop.test.mjs (ADR 0068, TD-04) */
 })
 
 test('both heroes are original SVG with CSS motion that stops under reduced motion', () => {
