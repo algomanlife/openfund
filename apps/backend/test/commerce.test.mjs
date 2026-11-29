@@ -15,6 +15,9 @@ import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import express from 'express'
 import pg from 'pg'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { PLAN_SEEDS } from '../plan-catalog.js'
 import { purchaseRoutes, recoverPendingPayments, paymentsReady, cfg, DEPAY_SIGNED_PATHS, paymentReadinessReport } from '../purchases.js'
 import { couponAdminRoutes, applyCoupon } from '../coupons.js'
 
@@ -951,4 +954,40 @@ test('controlled checkout and both Prop lineages use the real evaluation, review
   assert.equal(report.data.controlledTests.length, 2)
   assert.ok(report.data.controlledTests.every(t => t.uses_consumed === 1 && t.simulated_payouts.some(p => p.status === 'simulated_settled')))
   assert.equal((await operator('/coupons/controlled/instant/revoke', {})).data.status, 'revoked')
+})
+
+/* ================= seed-plans (ADR 0061) =================
+   A row still at an older catalog version (production kept the retired 5×
+   referenceLeverageX at v3) is replaced by the catalog; an owner edit
+   published at a higher version is left alone. */
+const seedPlans = () => execFileSync(process.execPath, [fileURLToPath(new URL('../seed-plans.js', import.meta.url))], { env: process.env, encoding: 'utf8' })
+const stored = async slug => (await pool.query(`SELECT configuration FROM challenge_plans WHERE slug=$1`, [slug])).rows[0].configuration
+const store = (slug, configuration) => pool.query(`UPDATE challenge_plans SET configuration=$2 WHERE slug=$1`, [slug, JSON.stringify(configuration)])
+
+test('every catalog plan is at catalog v4 with no plan leverage cap', () => {
+  for (const { slug, configuration } of PLAN_SEEDS) {
+    assert.equal(configuration.catalogVersion, 4, slug)
+    assert.equal(configuration.referenceLeverageX, null, slug)
+  }
+})
+
+test('a row still holding the retired 5× at v3 is replaced; a newer owner edit is kept', async () => {
+  seedPlans()
+  const catalog = PLAN_SEEDS.find(p => p.slug === 'standard').configuration
+  try {
+    await store('standard', { ...catalog, catalogVersion: 3, referenceLeverageX: 5 })
+    seedPlans()
+    const replaced = await stored('standard')
+    assert.equal(replaced.referenceLeverageX, null)
+    assert.equal(replaced.catalogVersion, 4)
+
+    await store('standard', { ...catalog, catalogVersion: 5, referenceLeverageX: 10 })
+    seedPlans()
+    const kept = await stored('standard')
+    assert.equal(kept.referenceLeverageX, 10, 'an owner edit at a higher version stays')
+    assert.equal(kept.catalogVersion, 5)
+  } finally {
+    await store('standard', { ...catalog, catalogVersion: 3 }); seedPlans()
+  }
+  assert.deepEqual(await stored('standard'), catalog)
 })

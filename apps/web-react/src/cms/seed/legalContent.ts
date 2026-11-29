@@ -39,7 +39,7 @@ export const legalSeed: LegalSeed[] = [
     docType: 'corporate',
     title: text('Corporate information & availability', 'اطلاعات شرکتی و دسترسی به خدمات'),
     paragraphs: [
-      text('Openfund’s registration details, service entity, verification requirements and geographic restrictions are not finalized and will be announced before launch. No other company’s license, registration number or address is attributed to Openfund.', 'اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده، شرایط احراز هویت و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.'),
+      text('Openfund’s registration details, service entity and geographic restrictions are not finalized and will be announced before launch. Openfund runs no KYC and never asks for identity documents. No other company’s license, registration number or address is attributed to Openfund.', 'اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.'),
     ],
   },
 ]

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { text, tx } from '../information/content'
 import { intlLocale, pickFormat } from '../../i18n/locales'
@@ -87,17 +87,29 @@ const SCOPE: { text: L; inScope: boolean }[] = [
 ]
 
 /** counts up once the cards are visible; reduced motion shows the value */
+/* Counts up to the published amount once the card is on screen. The clock
+   starts at the first frame's own timestamp (a frame timestamp can be earlier
+   than performance.now(), which once produced large negative amounts), the
+   progress is clamped to 0..1, and an interrupted animation (scrolled away,
+   tab hidden) settles on the real amount instead of a partial value. */
 function useCountUp(target: number, live: boolean) {
-  const [value, setValue] = useState(() => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? target : 0))
+  const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [value, setValue] = useState(() => (reduced() ? target : 0))
+  const done = useRef(false)
   useEffect(() => {
-    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return }
+    if (reduced() || done.current) { setValue(target); return }
     if (!live) return
-    let raf = 0; const start = performance.now()
-    const step = (now: number) => { const p = Math.min(1, (now - start) / 900); setValue(Math.round(target * (1 - (1 - p) ** 3))); if (p < 1) raf = requestAnimationFrame(step) }
+    let raf = 0, start: number | null = null
+    const step = (now: number) => {
+      if (start === null) start = now
+      const p = Math.max(0, Math.min(1, (now - start) / 900))
+      setValue(Math.round(target * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(step); else done.current = true
+    }
     raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
+    return () => { cancelAnimationFrame(raf); done.current = true; setValue(target) }
   }, [target, live])
-  return value
+  return Math.max(0, Math.min(target, value))
 }
 
 function TierCard({ tier, live, t, f, usd }: { tier: Tier; live: boolean; t: (v: L) => string; f: (v: L, x: Record<string, string>) => string; usd: (n: number) => string }) {

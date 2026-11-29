@@ -24,6 +24,21 @@ test('no source ships a retired default and every replacement is a current defau
   const stale = [...RETIRED_COPY.keys()].filter(old => sources.includes(old))
   assert.deepEqual(stale, [])
   const flat = sources.replace(/\\'/g, "'")
-  const missing = [...RETIRED_COPY.values()].filter(current => !flat.includes(current))
+  /* a current default built from a template (the Rulebook leverage paragraph
+     with the ceilings filled in) is checked against the rendered seed */
+  const strings = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []
+  const rendered = new Set(strings(load('../src/features/rulebook/content.ts').ruleSections))
+  const missing = [...RETIRED_COPY.values()].filter(current => !flat.includes(current) && !rendered.has(current))
   assert.deepEqual(missing, [])
+})
+
+test('ADR 0061: a Rulebook row still holding the first-seeded 5× leverage paragraph shows the final ceilings', () => {
+  const rows = [...RETIRED_COPY.keys()].filter(old => /up to 5×|تا ۵ برابر/.test(old))
+  assert.equal(rows.length, 2, 'the English and Persian first-seeded paragraphs')
+  const section = load('../src/features/rulebook/content.ts').ruleSections.find(s => s.id === 'leverage')
+  for (const [i, old] of rows.entries()) {
+    const shown = supersedeRetired({ translations: [{ paragraphs: [old] }] }).translations[0].paragraphs[0]
+    assert.equal(shown, section.paragraphs[0][i === 0 ? 'en' : 'fa'])
+    assert.doesNotMatch(shown, /(?<![\d۰-۹])(5×|۵ برابر)/)
+  }
 })

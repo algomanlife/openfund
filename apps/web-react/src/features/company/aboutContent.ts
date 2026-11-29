@@ -118,8 +118,8 @@ export const aboutSections = {
         'Openfund is built around self-custody: you keep your keys, you sign in with your wallet, and you pay from it. Market data comes from decentralized infrastructure. At the same time, your challenge account is a simulated account on Openfund’s servers, and we say so plainly.',
         'اوپن‌فاند حول نگهداری شخصی دارایی ساخته شده است: کلیدها نزد خودت می‌ماند، با کیف پولت وارد می‌شوی و از همان پرداخت می‌کنی. دادهٔ بازار از زیرساخت غیرمتمرکز می‌آید. در عین حال، حساب چلنج تو یک حساب شبیه‌سازی‌شده روی سرورهای اوپن‌فاند است و این را صریح می‌گوییم.'),
       text(
-        'Availability can depend on the law where you live and on the requirements of the services we rely on. Where verification of identity is required before a reward is paid, we will ask for it and explain why.',
-        'دسترسی ممکن است به قوانین محل زندگی تو و الزامات سرویس‌هایی که به آن‌ها متکی هستیم بستگی داشته باشد. هرجا پیش از پرداخت پاداش احراز هویت لازم باشد، آن را درخواست و دلیلش را توضیح می‌دهیم.'),
+        'Availability can depend on the law where you live and on the requirements of the services we rely on. Openfund runs no KYC and never asks for identity documents; rewards are paid only to the wallet that owns the account.',
+        'دسترسی ممکن است به قوانین محل زندگی تو و الزامات سرویس‌هایی که به آن‌ها متکی هستیم بستگی داشته باشد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد؛ پاداش فقط به کیف پولی پرداخت می‌شود که مالک حساب است.'),
     ],
     today: text('Available today', 'در دسترس امروز'),
     planned: text('Planned, not available', 'برنامه‌ریزی‌شده، در دسترس نیست'),

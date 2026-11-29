@@ -28,7 +28,7 @@
    },
    "rules": {
     "rulesVersion": 3,
-    "catalogVersion": 3,
+    "catalogVersion": 4,
     "model": "standard",
     "phases": 2,
     "phaseTargetsPct": [
@@ -130,7 +130,7 @@
    },
    "rules": {
     "rulesVersion": 3,
-    "catalogVersion": 3,
+    "catalogVersion": 4,
     "model": "one-step",
     "phases": 1,
     "phaseTargetsPct": [
@@ -219,7 +219,7 @@
    "dailyLossVariant": null,
    "rules": {
     "rulesVersion": 3,
-    "catalogVersion": 3,
+    "catalogVersion": 4,
     "model": "instant",
     "phases": 0,
     "phaseTargetsPct": [],
@@ -300,7 +300,7 @@
    "dailyLossVariant": null,
    "rules": {
     "rulesVersion": 3,
-    "catalogVersion": 3,
+    "catalogVersion": 4,
     "model": "trial",
     "phases": 2,
     "phaseTargetsPct": [
