@@ -1,5 +1,8 @@
 # Pull requests, branches and merge readiness
 
+The stage order from a change to a release, and what to do when a check fails,
+is in [Delivery pipeline](DELIVERY_PIPELINE.md).
+
 Rules for opening, stacking, updating and merging pull requests. Releases are
 separate: merging never deploys ([Releases](../deployment/RELEASES.md)).
 

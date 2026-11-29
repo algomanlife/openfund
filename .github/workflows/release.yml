@@ -110,7 +110,7 @@ jobs:
       - name: Install browser runtime
         run: |
           npm ci --include=dev
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx --no-install playwright install --with-deps chromium
       - name: Start isolated Directus and seed bilingual content
         run: |
           npm ci --include=dev --prefix apps/web-react
@@ -137,6 +137,10 @@ jobs:
         env:
           RELEASE_SKIP_BACKEND_SUITE: ${{ github.event_name == 'pull_request' && needs.changes.outputs.run_backend_suite == 'false' && '1' || '' }}
           RELEASE_SKIP_PRESENTATION: ${{ github.event_name == 'pull_request' && needs.changes.outputs.run_presentation_matrices == 'false' && '1' || '' }}
+          # Suites the required CI Backend job already runs on this commit are not
+          # repeated on pull requests (scripts/release/pr-coverage.mjs); main pushes
+          # and dispatched releases run every gate.
+          RELEASE_PR_COVERED_BY_CI: ${{ github.event_name == 'pull_request' && '1' || '' }}
           RELEASE_CANDIDATE: ${{ github.event_name != 'workflow_dispatch' || !inputs.publish }}
         run: |
           if [ "$RELEASE_CANDIDATE" = true ]; then npm run release:build -- --candidate; else npm run release:build; fi

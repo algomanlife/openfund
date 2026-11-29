@@ -8,8 +8,8 @@ not changed here (see [Required checks](#required-checks)).
 
 | Workflow | Trigger | Purpose | Measured duration (typical) |
 | --- | --- | --- | --- |
-| `ci.yml` | pull request, push to `main`, manual, nightly | Generated-file freshness (`npm run generate -- --check`), docs contract, typecheck, unit tests, production build (`Web`); migrations, backend suites, core browser journeys (`Backend`); Blueprint validation; responsive matrix over the built web app in three shards (`Responsive matrix`, [Testing](TESTING.md#responsive-matrix)); secret scan; dependency audit report; blocking production dependency gate for the backend and Backstage (`audit-production`) | Web ≈ 1.6 min, Backend ≈ 21 min (before sharding), Responsive matrix not yet measured in CI (≈ 6-9 min per shard locally), Blueprint and Secret scan < 1 min |
-| `release.yml` | pull request, push to `main`, manual dispatch | `Release package gates` (every gate plus candidate packaging), `Release secret scan`, Directus bootstrap; dispatch with `publish=true` publishes, deploys and builds the image | ≈ 42 min before sharding (median of successful runs) |
+| `ci.yml` | pull request, push to `main`, manual, nightly | Generated-file freshness (`npm run generate -- --check`), docs contract, typecheck, unit tests, production build (`Web`); migrations, backend suites and browser journeys in five parallel `Backend part (…)` jobs, aggregated into the required `Backend`; Blueprint validation; responsive matrix over the built web app in three shards (`Responsive matrix`, [Testing](TESTING.md#responsive-matrix)); secret scan; dependency audit report; blocking production dependency gate for the backend and Backstage (`audit-production`) | Web ≈ 1.6 min, Backend ≈ 39 min as one job (2026-11-29) before the split into parts of ≈ 8–11 min plus setup, Responsive matrix not yet measured in CI (≈ 6-9 min per shard locally), Blueprint and Secret scan < 1 min |
+| `release.yml` | pull request, push to `main`, manual dispatch | `Release package gates` (every gate plus candidate packaging; on a pull request the suites `Backend` already ran on the same commit are not repeated, see [One test run per pull request](#one-test-run-per-pull-request)), `Release secret scan`, Directus bootstrap; dispatch with `publish=true` publishes, deploys and builds the image | ≈ 42 min before sharding (median of successful runs) |
 | `deploy-release.yml`, `deploy-candidate.yml` | called by `release.yml` / manual | Deploy a verified release or gated candidate to Render and verify live identity | not part of PR validation |
 | `package-image.yml` | called by `release.yml` / manual | Versioned GHCR image from the verified archive | not part of PR validation |
 
@@ -48,6 +48,51 @@ Retries: `scripts/release/build.mjs` still retries a failing sequential browser
 journey once, but every retry is annotated and recorded as `attempts: 2` in the
 verification evidence. A journey that passes only on retry is a flaky test to be
 fixed, not a pass to ignore. Sharded matrices are never retried.
+
+## Backend parts
+
+The `Backend` job used to run every backend suite and about forty browser
+journeys one after another (≈ 39 min on 2026-11-29). It is now one matrix job,
+`Backend part (<part>)`, with the same setup and the same steps, each step
+assigned to exactly one part:
+
+| Part | Contents | Measured step time |
+| --- | --- | --- |
+| `api` | backend `test:all`, regional suites, purchase, coupon, controlled challenges, DePay, Backstage, typography, certificates, journeys, session security, direction-aware arrows | ≈ 10.7 min |
+| `terminal` | browser integration audit, terminal lifecycle, SL/TP workspace, Perpetual, terminal guide, Funding and Details, layout (both passes), charts, footprint, Heatmap and Radar | ≈ 7.7 min |
+| `pages-1`, `pages-2` | the public page acceptances (contact, language, showcase, objectives, labs, bug bounty, migration, Premium League, site search, header controls, hero, mega menu, banners, developers, council, checkout rules, applications, Persian landing) | ≈ 7.6 and 7.1 min |
+| `presentation` | the sharded UI polish matrix | ≈ 10.3 min |
+
+Each part boots its own server and database, so parts cannot interfere. The
+required check keeps its name: `Backend (API + engine)` is a small aggregate job
+that passes only when every part passed (or the parts were skipped for a
+documentation-only change). A failure names its part, and **Re-run failed jobs**
+repeats only that part.
+
+## One test run per pull request
+
+On a pull request, `Release package gates` used to repeat the backend suite and
+most browser journeys that `Backend` had just run on the same commit, doubling
+both the time and the exposure to a flaky journey. On pull requests only
+(`RELEASE_PR_COVERED_BY_CI=1`), the release build now records those suites as
+`skipped-covered-by-ci` and still runs:
+
+- every install, docs, typecheck, unit, build and reproducibility gate;
+- the release-only browser suites: wallet connect, payout operations, release
+  identity, public routes, challenge lifecycle and the locale matrix;
+- packaging, checksums, the SBOM and the secret scan.
+
+The list lives in `scripts/release/pr-coverage.mjs`.
+`scripts/ci/release-pr-coverage.test.mjs` fails if a listed suite is not run by
+`ci.yml`, or if a release-only suite is ever listed. An official build refuses
+the flag, so pushes to `main` and dispatched releases always run every gate.
+
+## Install retries
+
+Network-bound installs (the Playwright browser download and the Foundry
+installer) go through `scripts/ci/retry.sh`: three attempts with a growing
+pause, and a warning annotation for every retry. Test commands are never wrapped,
+so a failing test still fails at once.
 
 ## Tiers
 

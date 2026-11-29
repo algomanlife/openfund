@@ -5,6 +5,7 @@ import { root, git, run, validateEnv, healthy, json, writeJson, sha256, filesIn,
 import { manifest } from './manifest.mjs';
 import { verify } from './verify.mjs';
 import { runParallel, parseJobs } from '../ci/run-parallel.mjs';
+import { coveredByCiOnPr } from './pr-coverage.mjs';
 import { runtimeCmsUrl } from '../../apps/backend/runtime-config.js';
 const candidate = process.argv.includes('--candidate');
 if (Number(process.versions.node.split('.')[0]) !== 26) throw Error('Release builds require Node.js 26.');
@@ -28,6 +29,7 @@ for (const route of [
   }
 }
 const commit = git('rev-parse','HEAD');
+coveredByCiOnPr('', process.env, {candidate});
 if (!candidate) {
   if (git('status','--porcelain','--untracked-files=normal')) throw Error('Official builds require a clean checkout. Use --candidate for an explicitly unofficial preview.');
   if (!process.env.GITHUB_ACTIONS || process.env.GITHUB_REF !== 'refs/heads/main' || process.env.GITHUB_SHA !== commit) throw Error('Official releases are built by the main-branch GitHub release workflow only.');
@@ -86,6 +88,7 @@ const parallelGate = async (name,jobs) => {
   stages.push({name,status:failed.length?'failed':'passed',attempts:1,shards:results.map(({label,seconds,ok})=>({label,seconds,ok})),startedAt,finishedAt:new Date().toISOString()});
   if(failed.length)throw Error(`${name} failed in shard(s): ${failed.map(result=>`${result.label} (${result.detail})`).join(', ')}`);
 };
+const coveredByCi=name=>coveredByCiOnPr(name,process.env,{candidate});
 const shardJobs=(prefix,count,script,shardEnv,outEnv,outDir,extra=[])=>Array.from({length:count},(_,index)=>[`${prefix}-${index+1}/${count}`,`${shardEnv}=${index+1}/${count}`,`${outEnv}=${outDir}/shard-${index+1}`,...extra,'node',script]);
 try {
   await gate('root-lockfile-install','npm',['ci','--include=dev','--no-audit','--no-fund']);
@@ -108,9 +111,11 @@ try {
   // dispatches): suites that cannot depend on the changed component are skipped
   // and recorded as skipped-by-tier so the evidence is explicit.
   const skipStage=(name,reason)=>{console.log(`::notice::${name} skipped by CI tier: ${reason}`);stages.push({name,status:'skipped-by-tier',reason,startedAt:new Date().toISOString()});};
+  const coveredStage=name=>{console.log(`::notice::${name} skipped: already run by the required CI Backend job on this pull request`);stages.push({name,status:'skipped-covered-by-ci',startedAt:new Date().toISOString()});};
   if(process.env.RELEASE_SKIP_BACKEND_SUITE==='1')skipStage('test:backend','no backend or shared input changed');
+  else if(coveredByCi('test:backend'))coveredStage('test:backend');
   else await gate('test:backend','npm',['run','test:backend']);
-  for(const task of ['test:browser:website','test:browser:audit','test:browser:wallet','test:browser:payout-operations']) await gate(task,'npm',['run',task]);
+  for(const task of ['test:browser:website','test:browser:audit','test:browser:wallet','test:browser:payout-operations']) if(coveredByCi(task))coveredStage(task); else await gate(task,'npm',['run',task]);
   // The two long presentation matrices (previously ~17 + ~15 min, sequential)
   // are read-only and independent, so they run as concurrent shards. The union
   // of the shards equals the unsharded run (see e2e/test-locale-matrix.cjs and
@@ -118,15 +123,22 @@ try {
   // the split.
   const localeShards=Number(process.env.RELEASE_LOCALE_SHARDS||5),polishShards=Number(process.env.RELEASE_POLISH_SHARDS||4);
   if(process.env.RELEASE_SKIP_PRESENTATION==='1')skipStage('test:browser:locale+polish','no web, CMS or shared input changed');
+  else if(coveredByCi('polish')){
+    coveredStage('test:browser:polish');
+    await parallelGate('test:browser:locale',shardJobs('locale',localeShards,'e2e/test-locale-matrix.cjs','LOCALE_MATRIX_SHARD','LOCALE_MATRIX_OUT','output/playwright/locale-matrix'));
+  }
   else await parallelGate('test:browser:locale+polish',[
     ...shardJobs('locale',localeShards,'e2e/test-locale-matrix.cjs','LOCALE_MATRIX_SHARD','LOCALE_MATRIX_OUT','output/playwright/locale-matrix'),
     ...shardJobs('polish',polishShards,'e2e/test-ui-polish.cjs','POLISH_SHARD','POLISH_OUTPUT','output/playwright/ui-polish',['POLISH_PART=matrix']),
     ['polish-tail','POLISH_PART=tail','POLISH_OUTPUT=output/playwright/ui-polish/tail','AUTO_DARK_OUTPUT=output/playwright/auto-dark','node','e2e/test-ui-polish.cjs'],
   ]);
-  for(const task of ['test:browser:completion','test:browser:risk','test:browser:layout','test:browser:charts','test:browser:release','test:browser:routes','test:browser:challenge','test:browser:journeys']) await gate(task,'npm',['run',task]);
+  for(const task of ['test:browser:completion','test:browser:risk','test:browser:layout','test:browser:charts','test:browser:release','test:browser:routes','test:browser:challenge','test:browser:journeys']) if(coveredByCi(task))coveredStage(task); else await gate(task,'npm',['run',task]);
   // A second run explicitly covers the authenticated geometry matrix.
-  await run('npm',['run','test:browser:layout'],{env:{...env,TEST_LAYOUT_AUTH:'1'}});
-  stages.push({name:'authenticated-layout',status:'passed'});
+  if(coveredByCi('test:browser:layout'))coveredStage('authenticated-layout');
+  else {
+    await run('npm',['run','test:browser:layout'],{env:{...env,TEST_LAYOUT_AUTH:'1'}});
+    stages.push({name:'authenticated-layout',status:'passed'});
+  }
   const verification={status:'passed',source:process.env.GITHUB_ACTIONS?'github-actions':'local-candidate',runUrl:process.env.GITHUB_RUN_ID?`https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`:null,stages};
   const m=manifest({version,commit,official:!candidate,verification});
   const payload=path.join(output,'payload');
