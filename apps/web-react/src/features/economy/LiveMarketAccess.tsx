@@ -8,7 +8,7 @@ import { Field, Kpi, StateBlock, Status, errorCopy, usd, when, useRemote } from 
 import type { Capacity, EligibilityCheck } from './types'
 import DirArrow from '../../ui/DirArrow'
 
-const intro = t('A separate program that connects selected traders to real markets through Gains Network, using capital owned by Openfund — only when verified free capital exists and management approves.', 'برنامه‌ای مستقل که معامله‌گران منتخب را با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network به بازار واقعی متصل می‌کند؛ فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت.')
+const intro = t('The core of Openfund: proven traders trade capital owned by Openfund on real markets through Gains Network, and the profit is shared. It opens only when verified free capital exists and management approves, and the execution guarantee applies here too.', 'هستهٔ اصلی اوپن‌فاند: معامله‌گران اثبات‌شده با سرمایهٔ متعلق به اوپن‌فاند و از طریق Gains Network در بازار واقعی معامله می‌کنند و سود تقسیم می‌شود. فقط در صورت وجود سرمایهٔ آزاد تأییدشده و تأیید مدیریت باز می‌شود و تضمین اجرا اینجا هم برقرار است.')
 
 export const CHECK_COPY: Record<string, Localized> = {
   first_account_purchased: t('First challenge purchased', 'خرید اولین چلنج'),

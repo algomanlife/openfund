@@ -17,6 +17,23 @@ treasury allocation and partner programs are in
 It contains no revenue figures, market share, forecasts or legal-entity
 details. None have been published, and none may be invented.
 
+## What Openfund is
+
+Openfund is a **trader-performance firm** ([ADR 0069](../decisions/0069-trader-performance-business-model.md)).
+It measures traders fairly, finds consistently profitable strategies and connects
+them to larger, real capital, so that trader and company share the profit. It is not
+a prop firm that earns from traders failing. Challenges, the Free Trial, the terminal
+and the tools all lead to that path, and execution is built so that a trader loses
+nothing to friction:
+
+- zero spread;
+- zero slippage;
+- stop-loss and take-profit filled exactly at their levels, including around news;
+- Open Oracle as the single price authority.
+
+This guarantee is approved policy. Its implementation in the trading engine is
+planned (see [ECONOMY.md](../../ECONOMY.md#execution-guarantee)).
+
 ## Company and product
 
 Openfund is an early-stage trading-technology project. It offers a bilingual
@@ -29,9 +46,23 @@ challenge evaluation, and read-only Perpetual account review on Gains Network
 
 | Stream | Category | Notes |
 | --- | --- | --- |
-| Prop challenge sales (evaluation fees) | Implemented; **enabled on GLOBAL** (verified 2026-11-18), not offered in IRAN; no genuine production purchase recorded yet | Server-priced orders, coupons, multi-chain DePay checkout with on-chain verification ([lifecycle](../payments/ORDER_LIFECYCLE.md)). GLOBAL reports `paymentsEnabled: true` with DePay on seven chains and manual transfer ([status](../status/README.md)) |
-| Openfund share of distributable live-trading profit | Implemented control plane, **not active** | Requires Live Market Access, verified capital and a real execution adapter (none enabled) |
-| Anything else (subscriptions, data, protocol fees) | Proposed or not planned | Not implemented |
+| Openfund share of distributable live-trading profit (**core business**) | Implemented control plane, **not active** | Real capital allocated to the strongest traders and strategies. Requires Live Market Access, verified capital above the $500,000 threshold and a real execution adapter (none enabled). Profit-share tiers are pending decision |
+| Prop challenge sales (evaluation fees) | Implemented; **enabled on GLOBAL** (verified 2026-11-18), not offered in IRAN; no genuine production purchase recorded yet | Funds fair measurement, operations, rewards and reserves; not designed to profit from failure. Server-priced orders, coupons, multi-chain DePay checkout with on-chain verification ([lifecycle](../payments/ORDER_LIFECYCLE.md)). GLOBAL reports `paymentsEnabled: true` with DePay on seven chains and manual transfer ([status](../status/README.md)) |
+| Trading commission | Implemented on simulated accounts | Fixed and published per market group, charged on open and close; the only trading charge once the execution guarantee ships |
+| Strategy and data licensing (B2B) | Approved direction; **not implemented** | Verified strategies, signals or aggregate data for firms and institutions. Only with the trader's consent. Attribution, anonymization and the trader's share are pending decision |
+| Subscriptions, protocol fees | Not planned | Not implemented |
+
+## Marketing programs (acquisition costs)
+
+| Program | Purpose | State |
+| --- | --- | --- |
+| Openfund Premium League | 30-day competition in analysis and risk | [ADR 0050](../decisions/0050-openfund-premium-league.md) |
+| Migration to Openfund | Funded elsewhere: start at the funded stage | [ADR 0051](../decisions/0051-migration-to-openfund.md) |
+| Airdrop | Cash rewards for certificate achievements, for challenge buyers | [ADR 0067](../decisions/0067-airdrop-achievements.md) |
+| Free Trial | Free request-based evaluation, no rewards | Released ([ADR 0062](../decisions/0062-request-based-free-trial.md)) |
+| Ambassador (IB) commissions | 10% of a referred first purchase | Approved ([partner programs](PARTNER_PROGRAMS.md)) |
+
+Their cost is an acquisition cost. None is revenue.
 
 ## Costs and obligations
 
@@ -41,6 +72,7 @@ challenge evaluation, and read-only Perpetual account review on Gains Network
 | Coach compensation | Approved: 10% of distributable realized net profit from eligible live trades, after trading fees and execution costs; never unrealized or simulated PnL | `profit_share_allocations` (`economy-math.js distributeProfit`) |
 | Trader rewards on simulated funded accounts | Per published plan rules | Withdrawal requests are records only; no automatic payout |
 | Trader/firm profit-sharing tiers for real capital | **Pending decision** | Code holds placeholder tiers that are not approved policy ([ECONOMY.md](../../ECONOMY.md#decisions-pending)) |
+| Execution cost on real capital | Approved policy, not active | The difference between the guaranteed price and the venue's actual fill, borne by Openfund ([ADR 0069](../decisions/0069-trader-performance-business-model.md)) |
 | Refunds and chargebacks | Implemented recording | `payment_adjustments` (append-only); order moves to `partially_refunded`/`refunded` |
 | Infrastructure (Render, PostgreSQL, Directus, RPC providers) | Operational expense | Recorded as `verified_expenses` by operators; no figures published |
 | Discounts (coupons) | Implemented engine, **no coupon active** | [Coupons](../payments/COUPONS.md) |

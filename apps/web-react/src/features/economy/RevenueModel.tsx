@@ -8,27 +8,52 @@ import { Field, Kpi, usd } from './ui'
 import { SIZES, runScenario, type Inputs } from './scenario'
 import DirArrow from '../../ui/DirArrow'
 
-const intro = t('How Openfund earns, what it owes, what it keeps in reserve and how free capital may reach live markets — with the difference between simulated and real trading made explicit.', 'اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد، چه مقدار ذخیره نگه می‌دارد و سرمایهٔ آزاد چگونه می‌تواند به بازار واقعی برسد؛ با تفکیک صریح معاملات شبیه‌سازی‌شده و واقعی.')
+const intro = t('Openfund is not a prop firm that earns when traders fail. It measures traders fairly, finds the strategies that keep working and connects them to real capital, so that trader and company profit together. This page shows how it earns, what it owes and what it keeps in reserve.', 'اوپن‌فاند پراپی نیست که از شکست معامله‌گران سود کند. معامله‌گران را منصفانه می‌سنجد، استراتژی‌هایی را که پایدار کار می‌کنند پیدا می‌کند و آن‌ها را به سرمایهٔ واقعی وصل می‌کند تا معامله‌گر و شرکت با هم سود کنند. این صفحه نشان می‌دهد اوپن‌فاند چگونه درآمد کسب می‌کند، چه تعهداتی دارد و چه مقدار ذخیره نگه می‌دارد.')
 
 const FLOW = [
-  [t('Challenge purchase', 'خرید چلنج'), t('A customer buys an evaluation at a server-set catalog price.', 'مشتری ارزیابی را با قیمت تعیین‌شده در سرور می‌خرد.')],
-  [t('Wallet payment', 'پرداخت با کیف پول'), t('The backend verifies the on-chain payment before anything is provisioned.', 'بک‌اند پیش از ایجاد حساب، پرداخت آن‌چین را تأیید می‌کند.')],
+  [t('Fair entry', 'ورود منصفانه'), t('A Free Trial, or a challenge bought at a server-set catalog price and verified on-chain.', 'تست رایگان، یا چلنجی که با قیمت تعیین‌شده در سرور خریده و پرداختش روی زنجیره تأیید می‌شود.')],
+  [t('Execution without friction', 'اجرای بدون اصطکاک'), t('Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle — approved and being built into the engine.', 'اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل — مصوب و در حال پیاده‌سازی در موتور.')],
   [t('Evaluation', 'ارزیابی'), t('The trader trades a simulated account under the published rule version.', 'معامله‌گر روی حساب شبیه‌سازی‌شده و طبق نسخهٔ منتشرشدهٔ قوانین معامله می‌کند.')],
   [t('Pass or fail', 'قبولی یا مردودی'), t('The evaluation engine decides from closed results and loss limits.', 'موتور ارزیابی بر اساس نتایج بسته‌شده و حدود زیان تصمیم می‌گیرد.')],
   [t('Funded simulation', 'حساب فاندد شبیه‌سازی‌شده'), t('Qualified traders continue on a simulated account that can earn rewards.', 'معامله‌گران واجد شرایط روی حساب شبیه‌سازی‌شدهٔ دارای پاداش ادامه می‌دهند.')],
   [t('Rewards', 'پاداش'), t('Withdrawals are reviewed, approved and transferred; each step is recorded separately.', 'برداشت‌ها بررسی، تأیید و منتقل می‌شوند و هر گام جداگانه ثبت می‌شود.')],
   [t('Obligations & reserves', 'تعهدات و ذخایر'), t('Revenue first covers rewards owed, commissions, expenses and management-set reserves.', 'درآمد ابتدا پاداش‌های بدهکار، کمیسیون‌ها، هزینه‌ها و ذخایر تعیین‌شده توسط مدیریت را پوشش می‌دهد.')],
-  [t('Live Market Access', 'اتصال به بازار'), t('Only verified free capital above $500,000 may be allocated to selected traders on real markets.', 'فقط سرمایهٔ آزاد تأییدشدهٔ بالای ۵۰۰٬۰۰۰ دلار می‌تواند به معامله‌گران منتخب در بازار واقعی تخصیص یابد.')],
+  [t('Real capital', 'سرمایهٔ واقعی'), t('The goal: proven traders trade company capital on real markets and share the profit with Openfund. Verified free capital above $500,000 is required.', 'هدف: معامله‌گران اثبات‌شده با سرمایهٔ شرکت در بازار واقعی معامله می‌کنند و سود را با اوپن‌فاند تقسیم می‌کنند. سرمایهٔ آزاد تأییدشدهٔ بالای ۵۰۰٬۰۰۰ دلار لازم است.')],
+] as const
+
+/* ADR 0069: the revenue streams, in order of importance, each with its state */
+const STREAMS = [
+  [t('Share of real-capital profit', 'سهم از سود سرمایهٔ واقعی'), t('The core business. Openfund allocates its own capital to proven traders and strategies and keeps a share of the realized profit. Not active yet: it starts with Live Market Access.', 'کسب‌وکار اصلی. اوپن‌فاند سرمایهٔ خود را به معامله‌گران و استراتژی‌های اثبات‌شده می‌سپارد و سهمی از سود تحقق‌یافته را برمی‌دارد. هنوز فعال نیست و با اتصال به بازار آغاز می‌شود.')],
+  [t('Challenge fees and commission', 'کارمزد چلنج و کمیسیون'), t('Evaluation fees and a fixed, published trading commission fund the measurement, operations, rewards and reserves. They are priced for a fair test, not for failure.', 'کارمزد ارزیابی و کمیسیون معاملاتی ثابت و منتشرشده، هزینهٔ سنجش، عملیات، پاداش‌ها و ذخایر را تأمین می‌کنند. قیمت آن‌ها برای آزمونی منصفانه تعیین شده است، نه برای شکست.')],
+  [t('Strategy and data licensing', 'لایسنس استراتژی و داده'), t('Verified strategies, signals or aggregate data for firms and institutions, only with the trader’s consent. Planned; terms are pending.', 'استراتژی‌ها، سیگنال‌ها یا دادهٔ تجمیعی تأییدشده برای شرکت‌ها و نهادها، فقط با رضایت معامله‌گر. برنامه‌ریزی‌شده؛ شرایط آن هنوز تعیین نشده است.')],
+] as const
+
+/* ADR 0069: approved for every account; the engine change is planned */
+const GUARANTEE = [
+  [t('Zero spread', 'اسپرد صفر'), t('Market orders open and close at the Open Oracle price. No spread on either side.', 'سفارش‌های بازار با قیمت اوپن اوراکل باز و بسته می‌شوند؛ بدون اسپرد در هیچ سو.')],
+  [t('Zero slippage', 'لغزش صفر'), t('A market order fills at the price the server holds when it accepts the order; a pending order at its target.', 'سفارش بازار با قیمتی اجرا می‌شود که سرور هنگام پذیرش سفارش در اختیار دارد؛ سفارش در انتظار با قیمت هدف خودش.')],
+  [t('Exact stop-loss and take-profit', 'حد ضرر و حد سود دقیق'), t('A position closes at its level even when the price jumps through it, including around high-impact news.', 'پوزیشن حتی وقتی قیمت از سطح عبور کند، دقیقاً روی همان سطح بسته می‌شود؛ حتی در زمان خبرهای مهم.')],
+  [t('Real capital included', 'شامل سرمایهٔ واقعی'), t('On real-capital accounts the trader is credited at the guaranteed price; any difference from the market fill is a cost borne by Openfund.', 'در حساب‌های با سرمایهٔ واقعی، معامله‌گر با قیمت تضمین‌شده تسویه می‌شود و هر اختلاف با اجرای بازار، هزینه‌ای است که اوپن‌فاند می‌پردازد.')],
+] as const
+
+/* ADR 0069: marketing programs are acquisition costs, not revenue */
+const PROGRAMS = [
+  [t('Openfund Premium League', 'لیگ پریمیوم اوپن‌فاند'), 'tournament'],
+  [t('Migration to Openfund', 'مهاجرت به اوپن‌فاند'), 'migrate'],
+  [t('Airdrop', 'ایردراپ'), 'airdrop'],
+  [t('Free Trial', 'تست رایگان'), 'challenges'],
+  [t('Ambassador (IB)', 'سفیر (IB)'), 'ambassador'],
 ] as const
 
 const TERMS = [
-  [t('Simulated Trading', 'معاملات شبیه‌سازی‌شده'), t('Orders fill against server marks inside Openfund. No position exists on any exchange and no market risk is taken by anyone.', 'سفارش‌ها با قیمت مرجع سرور داخل اوپن‌فاند اجرا می‌شوند؛ هیچ پوزیشنی روی صرافی وجود ندارد و ریسک بازاری متوجه کسی نیست.')],
+  [t('Simulated Trading', 'معاملات شبیه‌سازی‌شده'), t('Orders fill at the Open Oracle price inside Openfund. No position exists on any exchange and no market risk is taken by anyone.', 'سفارش‌ها با قیمت اوپن اوراکل داخل اوپن‌فاند اجرا می‌شوند؛ هیچ پوزیشنی روی صرافی وجود ندارد و ریسک بازاری متوجه کسی نیست.')],
   [t('Evaluation Accounts', 'حساب‌های ارزیابی'), t('Simulated accounts used to measure a trader against published targets and loss limits.', 'حساب‌های شبیه‌سازی‌شده برای سنجش معامله‌گر در برابر اهداف و حدود زیان منتشرشده.')],
   [t('Simulated Funded Accounts', 'حساب‌های فاندد شبیه‌سازی‌شده'), t('Still simulated. Rewards are paid by Openfund from its own funds according to the rules — not from market profits.', 'همچنان شبیه‌سازی‌شده‌اند. پاداش را اوپن‌فاند طبق قوانین از منابع خود می‌پردازد، نه از سود بازار.')],
   [t('Real Market Execution', 'اجرا در بازار واقعی'), t('Orders placed with Openfund-owned capital on a real venue (Gains Network). Only in Live Market Access, only after approvals and only when enabled.', 'سفارش با سرمایهٔ متعلق به اوپن‌فاند در بازار واقعی (Gains Network)؛ فقط در اتصال به بازار، پس از تأییدها و تنها در صورت فعال‌سازی.')],
   [t('Realized Trading PnL', 'سود و زیان معاملاتی تحقق‌یافته'), t('Profit or loss of a closed real position, verified from the venue, before costs.', 'سود یا زیان پوزیشن واقعی بسته‌شده، تأییدشده از بازار، پیش از هزینه‌ها.')],
   [t('Trader Reward', 'پاداش معامله‌گر'), t('A payment to a trader: simulated-account rewards, or the trader share of distributable live profit.', 'پرداخت به معامله‌گر: پاداش حساب شبیه‌سازی‌شده یا سهم او از سود قابل‌توزیع واقعی.')],
-  [t('Company Revenue', 'درآمد شرکت'), t('Confirmed challenge sales minus refunds and chargebacks, plus the Openfund share of live profit.', 'فروش تأییدشدهٔ چلنج منهای بازپرداخت و برگشتی، به‌علاوهٔ سهم اوپن‌فاند از سود واقعی.')],
+  [t('Company Revenue', 'درآمد شرکت'), t('The Openfund share of real-capital profit, confirmed challenge sales minus refunds and chargebacks, trading commission and, later, licensing income.', 'سهم اوپن‌فاند از سود سرمایهٔ واقعی، فروش تأییدشدهٔ چلنج منهای بازپرداخت و برگشتی، کمیسیون معاملات و در آینده درآمد لایسنس.')],
+  [t('Execution Cost', 'هزینهٔ اجرا'), t('On real capital, the difference between the guaranteed price and the market fill. Openfund bears it; the trader never does.', 'در سرمایهٔ واقعی، اختلاف قیمت تضمین‌شده با اجرای بازار. این هزینه را اوپن‌فاند می‌پردازد، نه معامله‌گر.')],
   [t('Available Capital', 'سرمایهٔ در دسترس'), t('Treasury balance minus every obligation, reserve and existing allocation. Unknown whenever any input is missing.', 'موجودی خزانه منهای همهٔ تعهدات، ذخایر و تخصیص‌های موجود؛ در صورت نبود هر ورودی، نامعلوم.')],
 ] as const
 
@@ -115,12 +140,20 @@ export default function RevenueModel() {
       <section className="econ-section" id="model"><div className="section-top"><div><span className="eyebrow">01 / {t('BUSINESS MODEL', 'مدل کسب‌وکار')[locale]}</span><h2>{t('From purchase to capital.', 'از خرید تا سرمایه.')[locale]}</h2></div></div>
         <div className="econ-flow" role="list">{FLOW.map(([title, body], i) => <div role="listitem" key={i}><strong>{title[locale]}</strong>{body[locale]}</div>)}</div>
       </section>
-      <section className="econ-section" id="terms"><div className="section-top"><div><span className="eyebrow">02 / {t('DEFINITIONS', 'تعاریف')[locale]}</span><h2>{t('Simulated is not real.', 'شبیه‌سازی، واقعی نیست.')[locale]}</h2></div></div>
+      <section className="econ-section" id="streams"><div className="section-top"><div><span className="eyebrow">02 / {t('REVENUE STREAMS', 'منابع درآمد')[locale]}</span><h2>{t('We earn when traders win.', 'ما وقتی سود می‌کنیم که معامله‌گر ببرد.')[locale]}</h2></div></div>
+        <div className="econ-grid three">{STREAMS.map(([title, body]) => <div className="econ-panel" key={title.en}><h3>{title[locale]}</h3><p className="econ-msg">{body[locale]}</p></div>)}</div>
+        <p className="econ-source">{t('Marketing programs are acquisition costs, not revenue:', 'برنامه‌های بازاریابی هزینهٔ جذب‌اند، نه درآمد:')[locale]} {PROGRAMS.map(([name, route], i) => <span key={route + i}>{i ? ' · ' : ''}<Link className="text-link" to={`/${locale}/${route}`}>{name[locale]}</Link></span>)}</p>
+      </section>
+      <section className="econ-section" id="execution"><div className="section-top"><div><span className="eyebrow">03 / {t('EXECUTION GUARANTEE', 'تضمین اجرا')[locale]}</span><h2>{t('Nothing lost to friction.', 'هیچ چیز به خاطر اصطکاک از دست نمی‌رود.')[locale]}</h2></div></div>
+        <div className="info-table-wrap"><table><tbody>{GUARANTEE.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
+        <p className="econ-source">{t('Approved for every account: Free Trial, challenge, funded and real capital. It is being built into the trading engine and the chart; until it ships, the engine still applies its former fixed spread. The published commission stays and is the only trading charge.', 'برای همهٔ حساب‌ها مصوب است: تست رایگان، چلنج، فاندد و سرمایهٔ واقعی. در حال پیاده‌سازی در موتور معاملات و چارت است و تا انتشار آن، موتور همچنان اسپرد ثابت قبلی را اعمال می‌کند. کمیسیون منتشرشده باقی می‌ماند و تنها هزینهٔ معامله است.')[locale]}</p>
+      </section>
+      <section className="econ-section" id="terms"><div className="section-top"><div><span className="eyebrow">04 / {t('DEFINITIONS', 'تعاریف')[locale]}</span><h2>{t('Simulated is not real.', 'شبیه‌سازی، واقعی نیست.')[locale]}</h2></div></div>
         <div className="info-table-wrap"><table><tbody>{TERMS.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
       </section>
-      <section className="econ-section" id="flows"><div className="section-top"><div><span className="eyebrow">03 / {t('REVENUE, COSTS & RESERVES', 'درآمد، هزینه و ذخایر')[locale]}</span><h2>{t('Where each dollar goes.', 'هر دلار کجا می‌رود.')[locale]}</h2></div></div>
+      <section className="econ-section" id="flows"><div className="section-top"><div><span className="eyebrow">05 / {t('REVENUE, COSTS & RESERVES', 'درآمد، هزینه و ذخایر')[locale]}</span><h2>{t('Where each dollar goes.', 'هر دلار کجا می‌رود.')[locale]}</h2></div></div>
         <div className="econ-grid three">
-          <div className="econ-panel"><h3>{t('Inflows', 'ورودی‌ها')[locale]}</h3><p className="econ-msg">{t('Verified challenge payments to the treasury wallet; later, the Openfund share of realized live profit.', 'پرداخت‌های تأییدشدهٔ چلنج به کیف پول خزانه؛ در آینده، سهم اوپن‌فاند از سود تحقق‌یافتهٔ بازار واقعی.')[locale]}</p></div>
+          <div className="econ-panel"><h3>{t('Inflows', 'ورودی‌ها')[locale]}</h3><p className="econ-msg">{t('Verified challenge payments and commission to the treasury wallet; with Live Market Access, the Openfund share of realized real-capital profit, its main income.', 'پرداخت‌های تأییدشدهٔ چلنج و کمیسیون به کیف پول خزانه؛ با اتصال به بازار، سهم اوپن‌فاند از سود تحقق‌یافتهٔ سرمایهٔ واقعی که درآمد اصلی آن است.')[locale]}</p></div>
           <div className="econ-panel"><h3>{t('Obligations', 'تعهدات')[locale]}</h3><p className="econ-msg">{t('Approved trader rewards, recognized ambassador commissions, unsettled live profit shares, verified expenses payable and recorded liabilities.', 'پاداش‌های تأییدشده، کمیسیون‌های شناسایی‌شدهٔ سفیران، سهم‌های تسویه‌نشدهٔ سود واقعی، هزینه‌های تأییدشدهٔ پرداخت‌نشده و بدهی‌های ثبت‌شده.')[locale]}</p></div>
           <div className="econ-panel"><h3>{t('Reserves & allocation', 'ذخایر و تخصیص')[locale]}</h3><p className="econ-msg">{t('Operational and risk reserves set explicitly by management, then capital already allocated to live traders. What remains is allocatable.', 'ذخایر عملیاتی و ریسک که مدیریت صریحاً تعیین می‌کند و سپس سرمایهٔ قبلاً تخصیص‌یافته به معامله‌گران واقعی. باقی‌مانده قابل تخصیص است.')[locale]}</p></div>
         </div>
@@ -147,11 +180,11 @@ export default function RevenueModel() {
         </table></div>
         <p>{t('On 1,000 DAI of eligible profit in a 7-day cycle, the trader receives 750 DAI and the eligible IB receives 250 DAI. If there is no eligible IB, Openfund retains 250 DAI. An ordinary referral may earn a purchase commission under its own terms. An IB may qualify separately for funded payout participation after the trader payment is verified.', 'از ۱٬۰۰۰ دای سود واجد شرایط در چرخهٔ ۷روزه، تریدر ۷۵۰ دای و IB واجد شرایط ۲۵۰ دای دریافت می‌کنند. اگر IB واجد شرایط وجود نداشته باشد، ۲۵۰ دای سهم اوپن‌فاند است. معرفی عادی می‌تواند طبق شرایط خودش کمیسیون خرید داشته باشد. سهم IB از پرداخت فاندد تنها پس از تأیید پرداخت تریدر واجد شرایط تسویه می‌شود.')[locale]}</p>
       </section>
-      <section className="econ-section" id="research"><div className="section-top"><div><span className="eyebrow">04 / {t('INDUSTRY RESEARCH', 'پژوهش صنعت')[locale]}</span><h2>{t('Single firms, not averages.', 'آمار یک شرکت، نه میانگین صنعت.')[locale]}</h2></div></div>
+      <section className="econ-section" id="research"><div className="section-top"><div><span className="eyebrow">06 / {t('INDUSTRY RESEARCH', 'پژوهش صنعت')[locale]}</span><h2>{t('Single firms, not averages.', 'آمار یک شرکت، نه میانگین صنعت.')[locale]}</h2></div></div>
         <p className="econ-msg">{t('Prop-trading firms rarely publish audited outcome data. Each figure below belongs to one publisher, scope and definition, and must not be read as an industry average.', 'شرکت‌های پراپ به‌ندرت دادهٔ حسابرسی‌شدهٔ نتایج منتشر می‌کنند. هر عدد زیر متعلق به یک ناشر، دامنه و تعریف مشخص است و نباید میانگین صنعت تلقی شود.')[locale]}</p>
         <ol className="econ-sources">{SOURCES.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name[locale]}</a><br />{s.note[locale]}</li>)}</ol>
       </section>
-      <section className="econ-section" id="scenarios"><div className="section-top"><div><span className="eyebrow">05 / {t('ECONOMIC SCENARIOS', 'سناریوهای اقتصادی')[locale]}</span><h2>{t('Change the assumptions.', 'فرض‌ها را تغییر بده.')[locale]}</h2></div></div>
+      <section className="econ-section" id="scenarios"><div className="section-top"><div><span className="eyebrow">07 / {t('ECONOMIC SCENARIOS', 'سناریوهای اقتصادی')[locale]}</span><h2>{t('Change the assumptions.', 'فرض‌ها را تغییر بده.')[locale]}</h2></div></div>
         <Scenario locale={locale} />
       </section>
       <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Capital reaches live markets only when it is verifiably free.', 'سرمایه فقط وقتی به بازار واقعی می‌رسد که آزاد بودنش قابل اثبات باشد.')[locale]}</p><Link className="button" to={`/${locale}/live-market-access`}>{labels['live-market-access'][locale]} <DirArrow kind="external" /></Link></div>

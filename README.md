@@ -227,12 +227,13 @@ verification of token, receiver, sender, amount and finality.
 
 <!-- business -->
 
-<img src="docs/assets/readme/lifecycle.svg" width="100%" alt="Challenge lifecycle: Choose a plan, Pay on-chain, Simulated evaluation, Pass and certify, Funded rewards" />
+<img src="docs/assets/readme/lifecycle.svg" width="100%" alt="Challenge lifecycle: Choose a plan, Pay on-chain, Simulated evaluation, Pass and certify, Funded rewards, Real capital" />
 
 | Revenue | Costs |
 | --- | --- |
-| One-time evaluation fees for simulated challenge accounts | Trader rewards under published plan rules |
-|  | Ambassador commissions |
+| Openfund share of profit from real-capital trading (core business; not active yet) | Trader rewards under published plan rules |
+| Evaluation fees and a fixed, published trading commission | Execution cost on real capital under the zero-spread, zero-slippage guarantee |
+| Strategy and data licensing (B2B), only with trader consent (planned) | Marketing: Premium League, migration, airdrop, Free Trial, ambassador commissions |
 |  | Coach compensation once live trading exists |
 |  | Refunds and infrastructure |
 

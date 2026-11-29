@@ -20,15 +20,73 @@ company management. See [Governance authority](#governance-authority) and
 
 ## Business model
 
-**Definition.** Openfund sells challenges: paid, simulated evaluations in which a
-trader trades a simulated account under published rules. A trader who passes may
-enter simulated funded trading and earn rewards defined by the rules. Rewards are
-obligations of the company measured on simulated results. Potential real-market
-capital allocation is a separate, gated program (see
-[Real Capital Program](#real-capital-program)).
+**Approved** (owner decision 2026-11-29, [ADR 0069](docs/decisions/0069-trader-performance-business-model.md)).
+Openfund is a **trader-performance firm**, not a prop firm that earns from traders
+failing. Its purpose is to measure traders fairly, find consistently profitable
+strategies and connect them to larger, real capital through the
+[Real Capital Program](#real-capital-program), so that trader and company both
+profit. Challenge sales and failed evaluations are not the business.
+
+**Definition.** A challenge is a paid, simulated evaluation in which a trader trades
+a simulated account under published rules. A trader who passes may enter simulated
+funded trading and earn rewards defined by the rules. Rewards are obligations of the
+company measured on simulated results. The Free Trial is a free, request-based
+evaluation without rewards.
 
 Simulated trader reward obligations and actual realized market profit are different
 things and are never added together.
+
+## Execution guarantee
+
+**Approved policy; implementation planned** ([ADR 0069](docs/decisions/0069-trader-performance-business-model.md)).
+The guarantee covers every account: Free Trial, challenge, simulated funded and real capital.
+
+| Guarantee | Meaning |
+|---|---|
+| Zero spread | Market orders open and close at the Open Oracle composite price, with no spread on either leg. |
+| Zero slippage | A market order fills at the composite price the server holds when it accepts the order. A pending order fills at its target price. |
+| Exact stop-loss and take-profit | A position closes at its stop-loss or take-profit level, even when the price gaps through it, including around high-impact news. |
+
+On real-capital accounts the trader is credited at the guaranteed price. Any
+difference from the venue's actual fill is an execution cost borne by Openfund and
+reported on its own line.
+
+The guarantee covers price only. It does not apply to:
+
+- markets Open Oracle marks closed or blocked, where orders are refused;
+- the published trading commission;
+- funding or rollover fees;
+- plan conduct rules, which decide whether a trade is allowed or counts.
+
+Until the engine change is released, the engine still applies its former fixed
+spread and closes stops at the mark observed when the level is crossed. Feature
+state is in [FEATURE_STATUS](docs/product/FEATURE_STATUS.md).
+
+**Approved.** The trading commission stays fixed, published per market group and
+charged on open and close. It is the only trading charge:
+
+- BTC and ETH: 0.035%;
+- crypto: 0.05%;
+- forex: 0.012%;
+- other markets: 0.06%.
+
+## Revenue streams
+
+**Approved direction.** No figure, forecast or partner is implied.
+
+| Stream | State |
+|---|---|
+| Openfund share of realized profit from real-capital trading: the core business | Not active. Requires the Real Capital Program. Trader and company profit-share tiers are pending decision. |
+| Challenge fees and trading commission: they fund fair measurement, operations, rewards and reserves | Challenge fees are enabled on GLOBAL. Commission is implemented on simulated accounts. |
+| Strategy and data licensing (B2B) | Not implemented. Requires trader consent. Attribution, anonymization and the trader's share of licensing income are pending decision. |
+
+Marketing programs are acquisition costs, not revenue:
+
+- the Openfund Premium League;
+- Migration to Openfund;
+- the airdrop;
+- the Free Trial;
+- ambassador commissions.
 
 ## Revenue
 
@@ -134,6 +192,8 @@ No assumption is a forecast, a commitment or a statement of results.
 |---|---|
 | 20% customer referral discount | Proposed, not active |
 | Trader profit-share tiers for real-capital trading | Not approved in this document |
+| Strategy and data licensing terms (consent, attribution, anonymization, trader share) | Pending decision ([ADR 0069](docs/decisions/0069-trader-performance-business-model.md)) |
+| Execution-cost reporting line for real capital | To be recorded before any real capital is allocated |
 | Whether a 100%-coupon order counts as a customer's "first eligible purchase" for ambassador commission | Pending decision; current behavior: any earlier paid order (including a free one) makes later purchases non-first |
 | Treasury wallet, operational reserves and risk reserves | Management configuration still required |
 
@@ -156,3 +216,4 @@ Each future economic policy amendment adds a row with every column filled.
 | 2026-11-09 | 0.1 | Openfund company management | Records coach share 10% of distributable realized net profit from eligible live trades | Not recorded in source; management to set | [GOVERNANCE.md](GOVERNANCE.md) |
 | 2026-11-09 | 0.1 | Openfund company management | Records Real Capital Program threshold of $500,000 Available Allocatable Company Capital | Not recorded in source; management to set | [GOVERNANCE.md](GOVERNANCE.md) |
 | 2026-11-09 | 0.1 | Openfund company management | Records that the 20% referral discount is proposed and not active | Not applicable | [GOVERNANCE.md](GOVERNANCE.md) |
+| 2026-11-29 | 0.2 | Owner | Trader-performance business model; execution guarantee (zero spread, zero slippage, exact stop-loss and take-profit, all accounts); fixed commission; revenue streams (real-capital profit share, challenge fees and commission, B2B licensing); marketing programs are acquisition costs | Execution guarantee: when the engine change is released | [ADR 0069](docs/decisions/0069-trader-performance-business-model.md) |
