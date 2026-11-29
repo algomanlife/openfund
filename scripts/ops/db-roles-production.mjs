@@ -45,7 +45,15 @@ async function render(method, route, body) {
     signal: AbortSignal.timeout(20_000),
   });
   if (!r.ok) throw Error(`Render API ${method} ${route.split('?')[0]}: HTTP ${r.status}`);
-  return r.status === 204 ? null : r.json();
+  return parseRenderBody(await r.text());
+}
+
+/* Render answers some calls (for example POST /services/{id}/restart) with a
+   success status and an empty body. Parsing that as JSON threw after the
+   restart had been requested (2026-11-29 apply run 46284398630), ending the
+   run before its health check and restore path. An empty body is null. */
+export function parseRenderBody(text) {
+  return text && text.trim() ? JSON.parse(text) : null;
 }
 
 /** one resource by exact name; the list endpoints wrap each item */

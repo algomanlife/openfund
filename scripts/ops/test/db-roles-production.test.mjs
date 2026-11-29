@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { tlsUrl, withCredentials } from '../db-roles-production.mjs'
+import { tlsUrl, withCredentials, parseRenderBody } from '../db-roles-production.mjs'
 
 /* OF-2026-11-12 production switch: connection strings are rebuilt, never logged */
 const owner = 'postgresql://openfund_app:0wner%2Fpw@dpg-x.frankfurt-postgres.render.com/openfund'
@@ -28,4 +28,11 @@ test('every credential is masked before use, and the workflow gates apply behind
   assert.match(wf, /environment: production/)
   assert.match(wf, /switch openfund-cms to openfund_directus/)
   assert.ok(!/run:.*\$\{\{\s*inputs\./.test(wf), 'inputs reach the shell only through env')
+})
+
+test('an empty Render response body (restart answers 202 with no body) is null, not a JSON error', () => {
+  assert.equal(parseRenderBody(''), null)
+  assert.equal(parseRenderBody('  \n'), null)
+  assert.deepEqual(parseRenderBody('{"key":"DB_CONNECTION_STRING"}'), { key: 'DB_CONNECTION_STRING' })
+  assert.throws(() => parseRenderBody('<html>'), SyntaxError)
 })
