@@ -35,8 +35,8 @@ const w2 = privateKeyToAccount(generatePrivateKey())
 const pool = new pg.Pool(process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : { host: '/tmp', user: 'openfund_cms', password: 'openfund_local_dev', database: 'openfund_cms' })
 const near = (a, b, tol = 0.02) => Math.abs(Number(a) - b) < tol
 
-/* deterministic trades: BTC/USD, fee 0.035%/side, spread 0.005%/side */
-const FEE = 0.035, SPR = 0.005
+/* deterministic trades: BTC/USD, fee 0.035%/side, zero spread (ADR 0069) */
+const FEE = 0.035, SPR = 0
 const fx = (mark, side, dir) => (side === 'long') === (dir === 'open') ? mark * (1 + SPR / 100) : mark * (1 - SPR / 100)
 
 {

@@ -18,7 +18,7 @@ stop and fees.
 
 For symbol size and lots the collateral is quantity × entry / leverage,
 rounded up: estimated at the expected entry for the margin checks
-(market: mark with spread; limit and stop: the target) and recalculated at
+(market: the mark, zero spread; limit and stop: the target) and recalculated at
 the actual fill price.
 
 ## What one lot is

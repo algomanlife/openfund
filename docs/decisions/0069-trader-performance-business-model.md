@@ -1,7 +1,8 @@
 # ADR 0069 — Business model: a trader-performance firm with guaranteed execution
 
-- Status: Accepted (owner decision, 2026-11-29). Execution guarantee: approved
-  policy; implementation in the trading engine is planned (see *Delivery*).
+- Status: Accepted (owner decision, 2026-11-29). Execution guarantee:
+  implemented in the trading engine (step 2 of *Delivery*, 2026-11-29); public
+  copy changes to active with the next official release.
 - Supersedes: the business-model framing in [ECONOMY.md](../../ECONOMY.md) and
   [Business model](../economy/BUSINESS_MODEL.md) that named challenge sales as
   the primary revenue.
@@ -135,6 +136,13 @@ These existing rules are unchanged:
    whose rule version was frozen at purchase keep their evaluation rules. The
    price-only change applies to all accounts once released, because it can
    only reduce what a trader pays.
+
+   Implemented: `spreadPct` returns zero on every market; limit and stop
+   orders fill at their target; stop-loss and take-profit close at their
+   level, including gaps. Liquidation and plan-rule breaches still close at
+   the mark, because they are risk events rather than trader-set levels. There
+   is no news-specific path in the engine, so news-time gaps follow the same
+   tested gap rule.
 3. **Live Market Access.** Record the execution-cost line before any real
    capital is allocated.
 

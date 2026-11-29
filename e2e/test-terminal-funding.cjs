@@ -60,6 +60,8 @@ const open = async (page, locale) => {
       await frame.locator('.det-card').nth(1).waitFor({ timeout: 20000 })
       const d = await frame.locator('body').evaluate(() => ({ cards: [...document.querySelectorAll('.det-card h3')].map(h => h.textContent), rows: document.querySelectorAll('.det-card .det-row').length }))
       ok(`${locale}: Details has the Gains specification and the account limits as two cards`, d.cards.length === 2 && d.rows >= 10, JSON.stringify(d))
+      const g = await frame.locator('body').evaluate(() => { const card = document.querySelectorAll('.det-card')[1]; return { note: !!card?.querySelector('[data-execution-guarantee]')?.textContent.trim(), zeros: [...(card?.querySelectorAll('.det-row dd') || [])].filter(dd => dd.textContent.trim() === '0').length } })
+      ok(`${locale}: the Prop limits card shows the execution guarantee (zero spread, zero slippage, exact stops)`, g.note && g.zeros === 2, JSON.stringify(g))
       if (locale === 'en') await page.screenshot({ path: path.join(OUT, 'terminal-details-en-1440.png') })
       if (locale === 'fa') await page.screenshot({ path: path.join(OUT, 'terminal-details-fa-1440-light.png') })
       await page.close()

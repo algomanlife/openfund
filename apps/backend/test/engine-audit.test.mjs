@@ -8,7 +8,8 @@
  *
  * Policy constants used by the hand calculations (trading-math.js):
  *   XSOL/USD, XAVAX/USD (crypto, non BTC/ETH): fee 0.05% per side, spread 0%
- *   XBTC/USD (base BTC): fee 0.035% per side, spread 0.005%
+ *   XBTC/USD (base BTC): fee 0.035% per side, spread 0%
+ *   Every market: zero spread; stop-loss and take-profit fill at their level (ADR 0069)
  *
  * Run: DATABASE_URL=<isolated test db> node --test test/engine-audit.test.mjs
  */
@@ -163,26 +164,24 @@ test('long open/close: balance, used margin, equity and realized PnL match hand 
   await assertReconciled(accountId, 5000)
 })
 
-test('short with spread (BTC): entry/exit spread and losing close match hand values', async () => {
+test('short at zero spread (BTC): entry and exit at the mark, losing close match hand values', async () => {
   const md = new FakeMarket(); const engine = new Engine(pool, md)
   const uid = await makeUser()
   const { accountId } = await makeChallengeAccount(uid, { phase1TargetPct: 90 })
   md.set('XBTC/USD', 50000)
   await open(engine, uid, accountId, { market: 'XBTC/USD', side: 'short', margin: '1000', leverage: 2 })
   const [p] = await openPositions(accountId)
-  /* short opens selling below mark: 50000 × (1 − 0.00005) = 49997.5
-     qty = 2000 / 49997.5 = 0.0400020001 (10 dp, round down); fee 2000 × 0.035% = 0.7 */
-  assert.equal(D(p.entry_price).toFixed(4), '49997.5000')
-  assert.equal(D(p.quantity).toFixed(10), '0.0400020001')
+  /* zero spread (ADR 0069): the short opens at the mark 50000
+     qty = 2000 / 50000 = 0.04; fee 2000 × 0.035% = 0.7 */
+  assert.equal(D(p.entry_price).toFixed(4), '50000.0000')
+  assert.equal(D(p.quantity).toFixed(10), '0.0400000000')
   assert.equal(D(p.open_fee).toFixed(4), '0.7000')
   md.set('XBTC/USD', 51000)
   await engine.closePosition(uid, p.id)
   const closed = (await pool.query('SELECT * FROM trading_positions WHERE id=$1', [p.id])).rows[0]
-  /* short closes buying above mark: 51000 × 1.00005 = 51002.55
-     gross = 0.0400020001 × (49997.5 − 51002.55) × 1 = −40.2040101... ; net = gross − 0.7 */
-  const gross = D('0.0400020001').times(D('49997.5').minus('51002.55'))
-  assert.equal(D(closed.exit_price).toFixed(4), '51002.5500')
-  assert.equal(D(closed.realized_pnl).toFixed(8), gross.minus('0.7').toFixed(8))
+  /* the short closes at the mark 51000: gross = 0.04 × (50000 − 51000) = −40; net = −40.7 */
+  assert.equal(D(closed.exit_price).toFixed(4), '51000.0000')
+  assert.equal(D(closed.realized_pnl).toFixed(8), '-40.70000000')
   assert.equal(closed.exit_reason, 'manual')
   await assertReconciled(accountId, 5000)
 })
@@ -504,9 +503,11 @@ test('SL/TP execute server-side for long and short, including price gaps', async
   await engine.loop()   /* a second pass must not execute anything twice */
   const rows = (await pool.query('SELECT * FROM trading_positions WHERE account_id=$1 ORDER BY market', [accountId])).rows
   const avax = rows.find(p => p.market === 'XAVAX/USD'), sol = rows.find(p => p.market === 'XSOL/USD')
-  assert.equal(sol.exit_reason, 'sl'); assert.equal(D(sol.exit_price).toFixed(2), '90.00', 'gap fills at the mark, not the stop')
-  assert.equal(D(sol.realized_pnl).toFixed(4), '-502.5000')   /* 50 × −10 − 2.5 */
-  assert.equal(avax.exit_reason, 'tp'); assert.equal(D(avax.realized_pnl).toFixed(4), '297.5000') /* 500 × 0.6 − 2.5 */
+  /* execution guarantee (ADR 0069): a gap fills at the level, not at the mark */
+  assert.equal(sol.exit_reason, 'sl'); assert.equal(D(sol.exit_price).toFixed(2), '95.00', 'gap fills at the stop')
+  assert.equal(D(sol.realized_pnl).toFixed(4), '-252.5000')   /* 50 × −5 − 2.5 */
+  assert.equal(avax.exit_reason, 'tp'); assert.equal(D(avax.exit_price).toFixed(2), '9.50', 'fills at the target')
+  assert.equal(D(avax.realized_pnl).toFixed(4), '247.5000') /* 500 × 0.5 − 2.5 */
   assert.equal((await pool.query("SELECT count(*)::int n FROM trading_ledger WHERE account_id=$1 AND event='close'", [accountId])).rows[0].n, 2)
   await assertReconciled(accountId, 5000)
 })

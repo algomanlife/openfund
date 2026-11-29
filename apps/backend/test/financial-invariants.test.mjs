@@ -19,7 +19,7 @@
  *  E7  funded / stage-0 accounts never pass; plans without loss limits are inert
  *  E8  an expired challenge always fails (time_limit)
  *  T1  pnl is antisymmetric in side and zero at entry
- *  T2  spread always works against the trader (open and close)
+ *  T2  zero spread: every fill is exactly the mark (ADR 0069)
  *  T3  liquidation price is on the losing side of entry and never negative
  *  T4  stale or invalid marks are rejected (freshMark)
  *  T5  account equity is unknown (null) whenever any position is unpriced
@@ -137,14 +137,14 @@ test('E7/E8: inert plans, funded stages and expired challenges', () => {
 
 const md = (mark, at = Date.now(), meta = { base: 'BTC', group: 'crypto' }) => ({ mark: () => (mark == null ? null : { mark, at }), marketMeta: () => meta })
 
-test('T1/T2: pnl antisymmetry and spread always against the trader', () => {
+test('T1/T2: pnl antisymmetry and fills exactly at the mark', () => {
   for (let i = 0; i < CASES; i++) {
     const qty = between(0.0001, 50, 6), entry = between(1, 100000, 4), mark = between(1, 100000, 4)
     assert.ok(pnl(qty, entry, mark, 'long').plus(pnl(qty, entry, mark, 'short')).isZero(), `T1 case ${i}`)
     assert.ok(pnl(qty, entry, entry, pick(['long', 'short'])).isZero())
     const meta = pick([{ base: 'BTC' }, { base: 'XAU', group: 'commodities' }, { base: 'EUR', group: 'forex' }, { base: 'DOGE', group: 'crypto' }])
-    assert.ok(withSpread(mark, 'long', 'open', meta).gte(mark) && withSpread(mark, 'long', 'close', meta).lte(mark), `T2 long ${i}`)
-    assert.ok(withSpread(mark, 'short', 'open', meta).lte(mark) && withSpread(mark, 'short', 'close', meta).gte(mark), `T2 short ${i}`)
+    for (const side of ['long', 'short']) for (const leg of ['open', 'close'])
+      assert.ok(withSpread(mark, side, leg, meta).eq(mark), `T2 ${side} ${leg} ${i}`)
   }
 })
 

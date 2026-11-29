@@ -21,7 +21,7 @@ import { FUNDED_PAYOUT_VERSION } from './funded-policy.js'
  *    boundary in real time. Evaluation is deferred (never forced)
  *    while marks are stale: no settlement with an unavailable quote.
  *  - A pass also requires the balance after settling open positions at
- *    the mark (exit spread + closing fee) to meet the target, and every
+ *    the mark (closing fee; zero spread, ADR 0069) to meet the target, and every
  *    open position to be settleable now (fresh mark, market open).
  *  - minTradingDays: distinct UTC+3 days with at least one order fill
  *    on the challenge account (pass condition, phases ≥ 1).

@@ -114,11 +114,10 @@ test('linear PnL for long and short, including zero and fractional moves', () =>
   assert.equal(pnl('3', '0.1', '0.3', 'long').toString(), '0.6', 'decimal arithmetic avoids 0.6000000000000001')
 })
 
-test('spread and fee tiers match the documented policy', () => {
-  assert.equal(withSpread('50000', 'long', 'open', { group: 'crypto', base: 'BTC' }, 'BTC/USD').toString(), '50002.5')
-  assert.equal(withSpread('50000', 'long', 'close', { group: 'crypto', base: 'BTC' }, 'BTC/USD').toString(), '49997.5')
-  assert.equal(withSpread('50000', 'short', 'open', { group: 'crypto', base: 'BTC' }, 'BTC/USD').toString(), '49997.5')
-  assert.equal(withSpread('50000', 'short', 'close', { group: 'crypto', base: 'BTC' }, 'BTC/USD').toString(), '50002.5')
+test('zero spread on every market and the fee tiers match the documented policy (ADR 0069)', () => {
+  for (const meta of [{ group: 'crypto', base: 'BTC' }, { group: 'crypto', base: 'SOL' }, { group: 'forex', base: 'EUR' }, { group: 'commodities', base: 'XAU' }, { group: 'stocks', base: 'AAPL' }])
+    for (const side of ['long', 'short']) for (const leg of ['open', 'close'])
+      assert.equal(withSpread('50000', side, leg, meta, meta.base + '/USD').toString(), '50000', `${meta.base} ${side} ${leg}`)
   assert.equal(feePct({ group: 'crypto', base: 'ETH' }), '0.035')
   assert.equal(feePct({ group: 'crypto', base: 'SOL' }), '0.05')
   assert.equal(feePct({ group: 'forex', base: 'EUR' }), '0.012')
