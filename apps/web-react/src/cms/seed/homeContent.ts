@@ -1,4 +1,3 @@
-import { text, type Localized } from '../../features/information/content'
 
 /** Canonical Home (product gateway) content seed. Seeded into the
  *  `home_content` Directus collection by the backstage seeder.

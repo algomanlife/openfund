@@ -32,6 +32,7 @@ export function jobs({ build = false } = {}) {
     { label: 'web i18n', env: {}, command: 'npm', args: ['--prefix', 'apps/web-react', 'run', '--silent', 'test:i18n'] },
     { label: 'backend lint', env: {}, command: 'npm', args: ['--prefix', 'apps/backend', 'run', '--silent', 'lint'] },
     { label: 'backend static', env: {}, command: 'npm', args: ['--prefix', 'apps/backend', 'run', '--silent', 'test:static'] },
+    { label: 'import cycles', env: {}, command: node, args: ['scripts/ci/check-cycles.mjs'] },
     { label: 'ci scripts', env: {}, command: node, args: ['--test', 'scripts/ci/*.test.mjs'] },
     { label: 'release', env: {}, command: 'npm', args: ['run', '--silent', 'test:release'] },
     { label: 'charts', env: {}, command: 'npm', args: ['run', '--silent', 'test:charts'] },

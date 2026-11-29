@@ -16,7 +16,7 @@ import { limiter } from './rate-limit-store.js'
 import { adminAuth, adminActor } from './admin.js'
 import { financialAudit } from './financial-audit.js'
 import { reverseCommissionTx } from './partners.js'
-import { financialPosition, programCapacity, D, usd } from './economy-math.js'
+import { programCapacity, D, usd } from './economy-math.js'
 import { explorerTxUrl } from './treasury.js'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -26,37 +26,8 @@ const CACHE_MS = 5 * 60_000
 const ratio = (a, b) => (D(b).gt(0) ? D(a).div(b).toDecimalPlaces(4).toNumber() : null)
 const EXPENSE_CATEGORIES = ['render_infrastructure', 'database', 'cms', 'market_data', 'operational_services', 'marketing', 'ambassador_commissions', 'salaries_administration', 'bug_bounty', 'other']
 
-/** Obligations, reserves and allocations from their single source tables. */
-export async function financialInputs(db) {
-  const one = async (sql) => (await db.query(sql)).rows[0]
-  const o = await one(`SELECT
-      (SELECT coalesce(sum(amount_usd),0) FROM withdrawal_requests WHERE status='approved' AND NOT test_mode) AS trader_rewards,
-      (SELECT coalesce(sum(p),0) FROM (SELECT sum(amount_usd) p FROM referral_commissions GROUP BY ambassador_user_id) x WHERE p > 0) AS commissions,
-      (SELECT coalesce(sum(amount_usd),0) FROM settlement_records WHERE status <> 'completed') AS live_shares,
-      (SELECT coalesce(sum(amount_usd),0) FROM verified_expenses WHERE status='verified' AND payment_status='unpaid') AS expenses,
-      (SELECT coalesce(sum(amount_usd),0) FROM financial_obligations WHERE status='open') AS other,
-      (SELECT coalesce(sum((eligibility->'distribution'->>'ib')::numeric),0) FROM withdrawal_requests
-        WHERE status='paid' AND coalesce(ib_settlement->>'status','')<>'paid') AS funded_ib`)
-  const reserves = { operational: null, risk: null, other: null }
-  for (const r of (await db.query(`SELECT DISTINCT ON (kind) kind, amount_usd, created_at, set_by FROM capital_reserves ORDER BY kind, id DESC`)).rows)
-    reserves[r.kind] = r.amount_usd
-  const a = await one(`SELECT
-      (SELECT coalesce(sum(amount_usd),0) FROM capital_allocations WHERE status IN ('active','halted')) AS allocated,
-      (SELECT coalesce(sum(collateral_usd),0) FROM live_trades WHERE status IN ('submitted','open','closing','reconcile_required')) AS open_margin`)
-  return {
-    obligations: { traderRewardsApprovedUnpaid: o.trader_rewards, ambassadorCommissionsUnpaid: o.commissions, liveProfitSharesUnsettled: o.live_shares, expensesPayable: o.expenses, otherLiabilities: D(o.other).plus(o.funded_ib).toFixed(2) },
-    reserves,
-    allocations: { allocatedUsd: a.allocated, openMarginUsd: a.open_margin },
-  }
-}
-
-export async function computeFinancialPosition(db, treasuryView) {
-  const inputs = await financialInputs(db)
-  const t = treasuryView?.snapshot
-    ? { status: 'ok', stale: treasuryView.stale, fullyPriced: treasuryView.snapshot.fullyPriced, totalUsd: treasuryView.snapshot.totalUsd }
-    : null
-  return { ...financialPosition({ treasury: t, ...inputs }), calculatedAt: new Date().toISOString() }
-}
+import { computeFinancialPosition } from './financial-position.js'
+export { financialInputs, computeFinancialPosition } from './financial-position.js'
 
 async function transparencyReport(pool, treasury) {
   const q = async (sql, params = []) => (await pool.query(sql, params)).rows

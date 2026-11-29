@@ -17,13 +17,13 @@ This is the register of the [Engineering Modernization Program](../decisions/006
 | *PR description* failures | 18 of those runs | 0 | Same |
 | Local pre-push gate | None (CI only, about 15 min) | `npm run verify`, about 2 min | `npm run verify` timing |
 | Frontend unit-test files | 43 (352 tests) | Behavioral coverage of every product flow | `apps/web-react/test/` |
-| Frontend test files that match source text | 36 of 43 | Behavioral tests guard the same rules | Files that read sources with `readFileSync` |
-| Frontend component (render and interact) tests | 0 | Every shared component and page shell | Test inventory |
+| Frontend test files that match source text | 36 of 43 (now 36 of 49) | Behavioral tests guard the same rules | Files that read sources with `readFileSync` |
+| Frontend component (render and interact) tests | 0 (now 32 in 6 files) | Every shared component and page shell | `npm run test:components` |
 | Backend test files | 80 | Maintained | `apps/backend/test/` |
 | Browser (e2e) suites | 72 files | Stable: no timeout-only failures | `e2e/` |
-| TypeScript errors under `--strict` (web) | 1,018 | 0 | `npx tsc --noEmit --strict` in `apps/web-react` |
+| TypeScript errors under `--strict` (web) | 1,018 (8 strict-family flags now on; remaining: `noImplicitAny` 1,014, `strictNullChecks` 70, `noImplicitReturns` 82) | 0 | `npx tsc --noEmit --strict` in `apps/web-react` |
 | ESLint in the web app | Not configured | Configured, 0 errors | `npm run lint` |
-| Circular module dependencies | 7 (web 2, backend 5) | 0 | `madge --circular` |
+| Circular module dependencies | 7 (web 2, backend 5); now 0 | 0 | `node scripts/ci/check-cycles.mjs` (CI) |
 | Duplicated code | 0.25% | Below 3% | `jscpd` |
 | Backend files over 950 lines | 4 (`engine.js` 1,465; `purchases.js` 1,461; `server.js` 1,220; `governance.js` 980) | None without a reason recorded | `wc -l` |
 | Slowest local unit gate | Charts, 105 s | Below 60 s | `npm run verify` summary |
@@ -34,15 +34,15 @@ This is the register of the [Engineering Modernization Program](../decisions/006
 | --- | --- | --- | --- | --- |
 | TD-01 | CI | A generated file left stale after its source changed fails *Release package gates*. Five separate commands must be remembered. | `npm run generate` writes them all; `npm run verify` checks them first. | Completed (this pull request): generated files, docs, types, unit tests, backend static tests, release and charts in one local command (measured 108 s) |
 | TD-02 | CI | Pull requests opened by tools without the template fail *PR description*. | `npm run verify -- --pr-body` checks the description before opening. The template is documented in [Pull requests](PULL_REQUESTS.md). | Completed (local check); tool-specific templates remain Planned |
-| TD-03 | Tests | Browser suites fail on timeouts unrelated to the change: locale and polish shards, charts, navigation, integration audit. | Replace fixed waits with state-based waits; record each suite's duration; keep no-retry. | Planned |
-| TD-04 | Tests | Frontend tests match source text with regular expressions, so a refactor that keeps behavior can fail them. | A component test harness (render, interact, assert on the DOM). Each source-text test is replaced by a behavioral test for the same rule, then retired. | Planned |
-| TD-05 | Tests | No component or interaction tests for the terminal, checkout or website shells. | Cover shared components, then page shells, then terminal panels. | Planned |
-| TD-06 | Types | The web app compiles without strict mode. | Enable strict flags one at a time (`noImplicitAny`, then `strictNullChecks`), directory by directory, with no runtime change. | Planned |
+| TD-03 | Tests | Browser suites fail on timeouts unrelated to the change: locale and polish shards, charts, navigation, integration audit. | Replace fixed waits with state-based waits; record each suite's duration; keep no-retry. | In Progress: two races fixed. The Backstage operations test clicked the sidebar link before search results arrived. The locale matrix waited a fixed time for terminal content (main, 2026-11-29: ru prop/trade empty under load) and now polls until content is present |
+| TD-04 | Tests | Frontend tests match source text with regular expressions, so a refactor that keeps behavior can fail them. | A component test harness (render, interact, assert on the DOM). Each source-text test is replaced by a behavioral test for the same rule, then retired. | In Progress: harness `test/support/dom.mjs` in place; it found two real defects (a protocol-relative link in developer docs, search statistics on the database's local day). Replacing source-text tests is next |
+| TD-05 | Tests | No component or interaction tests for the terminal, checkout or website shells. | Cover shared components, then page shells, then terminal panels. | In Progress: Markdown, announcement bar, site search, position-size tool page, certificate verification, terminal figures |
+| TD-06 | Types | The web app compiles without strict mode. | Enable strict flags one at a time (`noImplicitAny`, then `strictNullChecks`), directory by directory, with no runtime change. | In Progress: stage 1 on (`noImplicitThis`, `alwaysStrict`, `strictBindCallApply`, `strictFunctionTypes`, `useUnknownInCatchVariables`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`); 17 unused names removed |
 | TD-07 | Quality | The web app has no ESLint configuration. The backend has one. | Shared base configuration; start with errors only. | Planned |
-| TD-08 | Architecture | Circular dependencies in the web app: `ChallengePanel ↔ Dashboard` and `Dashboard ↔ GainsPortfolio`. | Move shared types and helpers into a leaf module. | Planned |
-| TD-09 | Architecture | Circular dependencies in the backend: `admin ↔ payout-threads`, `admin ↔ rewards ↔ conduct`, `economy → partners → live-funding`, `labs ↔ purchases`. | Extract the shared pieces (authorization helpers, plan lookups) into leaf modules. | Planned |
+| TD-08 | Architecture | Circular dependencies in the web app: `ChallengePanel ↔ Dashboard` and `Dashboard ↔ GainsPortfolio`. | Move shared types and helpers into a leaf module. | Completed: `Metric` moved to `features/terminal/Metric.tsx`; 0 cycles |
+| TD-09 | Architecture | Circular dependencies in the backend: `admin ↔ payout-threads`, `admin ↔ rewards ↔ conduct`, `economy → partners → live-funding`, `labs ↔ purchases`. | Extract the shared pieces (authorization helpers, plan lookups) into leaf modules. | Completed: `admin-auth.js`, `financial-position.js`, `plan-rules.js` (moved verbatim, old exports kept); 0 cycles; full backend suite green on a fresh database; CI rejects new cycles |
 | TD-10 | Architecture | `engine.js`, `purchases.js` and `server.js` each combine several responsibilities. | Split by responsibility behind the same exports, with no behavior change, one file per pull request. | Planned |
-| TD-11 | Dead code | `knip` reports unused files: `cms/seed/*` (5), `cms/whitepaper/directus.ts`, `data/planRuleSupport.ts`, `features/governance/whitepaperChapter.ts`, `pages/Portfolio.tsx`, `pages/Terminal.tsx`. | Check each one against scripts, CMS seeds and dynamic imports before removal. Record removals in `RETIRED.json`. | Planned |
+| TD-11 | Dead code | `knip` reports unused files: `cms/seed/*` (5), `cms/whitepaper/directus.ts`, `data/planRuleSupport.ts`, `features/governance/whitepaperChapter.ts`, `pages/Portfolio.tsx`, `pages/Terminal.tsx`. | Check each one against scripts, CMS seeds and dynamic imports before removal. Record removals in `RETIRED.json`. | In Progress: checked. The CMS seeds and the other modules are used by seed scripts, the i18n source list and tests, so they stay. `pages/Portfolio.tsx` and `pages/Terminal.tsx` are not reached by any route and await the owner's decision |
 | TD-12 | Configuration | Environment variables are read ad hoc across the backend. | One typed configuration module, validated at startup, same names. | Planned |
 
 ## How to work an item

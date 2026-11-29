@@ -75,7 +75,12 @@ try {
   await nav('Global search')
   await page.getByRole('textbox', { name: 'Global search' }).fill(address)
   await page.getByRole('button', { name: 'Search', exact: true }).click()
-  await page.getByRole('link', { name: 'Traders', exact: true }).last().click()
+  /* wait for the result row: before it arrives, the only "Traders" link is
+     the sidebar's, and clicking it opened the trader list instead (flaky) */
+  const result = page.locator('main tr', { hasText: new RegExp(address.replace(/^0x/i, ''), 'i') })
+    .filter({ has: page.getByRole('link', { name: 'Traders', exact: true }) }).first()
+  await result.waitFor()
+  await result.getByRole('link', { name: 'Traders', exact: true }).click()
   await page.getByRole('heading', { name: 'Operations fixture' }).waitFor()
 
   /* user suspension with step-up password and recorded reason */

@@ -63,7 +63,6 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
       feeRate(market: string) { return pricingRef.current?.[market] ?? null },
       get status() { return connection !== 'ready' ? connection : state.account?.valuation_status === 'stale' ? 'stale' : state.account ? 'ready' : 'loading' },
       get state() {
-        const md = (window as any).__ofMark
         return {
           positions: state.positions.map(p => ({
             id: p.id, market: p.market, side: p.side,

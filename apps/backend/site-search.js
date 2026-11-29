@@ -146,8 +146,10 @@ export function siteSearchRoutes({ pool, cms, marketData, limit, now = () => Dat
   router.post('/search/events', limit(60), wrap(async (req, res) => {
     const e = searchEvent(req.body)
     if (!e) throw fail(400, 'invalid_event')
+    /* days are UTC, like the dashboard's date filter: CURRENT_DATE would
+       follow the database's own time zone */
     await pool.query(`INSERT INTO search_query_stats (day, locale, query, searches, results, clicks)
-      VALUES (CURRENT_DATE, $1, $2, $3, $4, $5)
+      VALUES ((now() AT TIME ZONE 'UTC')::date, $1, $2, $3, $4, $5)
       ON CONFLICT (day, locale, query) DO UPDATE SET searches = search_query_stats.searches + EXCLUDED.searches,
         results = search_query_stats.results + EXCLUDED.results, clicks = search_query_stats.clicks + EXCLUDED.clicks`,
       [e.locale, e.query, e.searches, e.results, e.clicks])
@@ -202,6 +204,6 @@ export function siteSearchAdminRoutes({ pool }) {
 
 /** twelve-month retention (aggregate counts only; no financial records) */
 export async function pruneSearchStats(pool) {
-  const { rowCount } = await pool.query(`DELETE FROM search_query_stats WHERE day < CURRENT_DATE - INTERVAL '12 months'`)
+  const { rowCount } = await pool.query(`DELETE FROM search_query_stats WHERE day < (now() AT TIME ZONE 'UTC')::date - INTERVAL '12 months'`)
   return rowCount
 }

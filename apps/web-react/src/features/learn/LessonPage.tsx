@@ -7,7 +7,6 @@ import LessonBody, { lessonToc } from './LessonBody'
 import './learn.css'
 import DirArrow from '../../ui/DirArrow'
 
-type Locale = import('../../i18n/locales').AppLocale
 
 /** a top scroll tracker, shown only on lesson pages */
 function ReadingProgress() {

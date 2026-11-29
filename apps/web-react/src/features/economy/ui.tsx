@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { number, text as t, type Localized, type Locale } from '../information/content'
-import { translateSource } from '../../i18n/messages'
 import { BACKEND_COPY } from './backendCopy'
 import { apiFetch } from '../../session/useOpenfundSession'
 import './economy.css'

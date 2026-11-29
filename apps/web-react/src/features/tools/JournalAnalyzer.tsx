@@ -10,7 +10,7 @@ import { analyzeJournal, type JournalReport } from '../../data/journalCsv'
  * the browser FileReader, analysed by the pure journalCsv module, and never
  * leaves the page — no upload, no backend call, no storage.
  */
-export default function JournalAnalyzer({ tool, locale, library }: { tool: ToolSpec; locale: Locale; library: SiteLibrary }) {
+export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; locale: Locale; library: SiteLibrary }) {
   const [csv, setCsv] = useState('')
   const [fileName, setFileName] = useState('')
   const [startingCapital, setStartingCapital] = useState('10000')

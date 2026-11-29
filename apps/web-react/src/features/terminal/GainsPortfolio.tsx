@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { useTerminal } from "./TerminalContext";
 import { useResource, download, csvCell, route, routeQuery } from "./model";
-import { Metric } from "./Dashboard";
+import { Metric } from "./Metric";
 import { arbiscanTx, feedSeverity, gainsFeedState, snapshotTime, type GainsResourceView } from "./gainsView";
 import DirArrow from '../../ui/DirArrow'
 // Native collateral can be fractional crypto; never round it to a false 0.00.

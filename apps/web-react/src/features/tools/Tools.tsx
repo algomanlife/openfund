@@ -27,7 +27,7 @@ function ToolCard({ tool, locale }: { tool: ToolSpec; locale: Locale }) {
 
 export default function Tools() {
   const locale = useInformationLocale()
-  const { loading, library } = useSiteLibrary()
+  const { library } = useSiteLibrary()
   const grouped = (['sizing', 'risk', 'analysis'] as const).map(category => ({
     category, tools: library.tools.filter(tool => tool.category === category),
   }))

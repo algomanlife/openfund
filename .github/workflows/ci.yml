@@ -127,6 +127,9 @@ jobs:
         run: node scripts/upstream/vendor-depay-widgets.mjs
       - name: TypeScript
         run: npx tsc --noEmit
+      - name: No module import cycles in the backend or the web app (ADR 0068)
+        working-directory: .
+        run: node scripts/ci/check-cycles.mjs
       - name: Unit tests (plans / rulebook seed / markets)
         run: |
           npm run test:plans
@@ -136,6 +139,7 @@ jobs:
           npm run test:depth
           npm run test:website
           npm run test:typography
+          npm run test:components
           npm run test:whitepaper
           npm run test:terminal
           npm run test:governance

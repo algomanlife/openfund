@@ -10,14 +10,8 @@ import { useTerminal } from "./TerminalContext";
 import { GainsSummary } from "./GainsPortfolio";
 import { useResource, money, route } from "./model";
 import DirArrow from '../../ui/DirArrow'
-export function Metric({ label, value, format = money }: { label: string; value: unknown; format?: (v: unknown) => string }) {
-  return (
-    <div className="of-metric">
-      <span>{label}</span>
-      <b dir="ltr">{format(value)}</b>
-    </div>
-  );
-}
+import { Metric } from "./Metric";
+export { Metric };
 export function ProductDashboard() {
   const { product, locale, context, t, message } = useTerminal(), session = useSession();
   const [params] = useSearchParams(), directory = useAccounts();
@@ -104,7 +98,7 @@ export function ProductDashboard() {
   </div>;
 }
 export function CapabilityPage() {
-  const { t, message } = useTerminal();
+  const { message } = useTerminal();
   return (
     <div className="of-empty">
       <p>{message("unsupported")}</p>

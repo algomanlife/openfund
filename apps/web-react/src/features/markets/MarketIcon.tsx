@@ -2,7 +2,6 @@
  * market table uses (12 curated brand marks + a neutral per-category letter
  * fallback). No fabricated logos: instruments without a curated mark get the
  * consistent Openfund fallback. */
-import type { CategoryKey } from './marketsData'
 
 type IconDef = { bg: string; body: React.ReactNode }
 

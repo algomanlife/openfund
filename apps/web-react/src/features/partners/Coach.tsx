@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { labels, text as t, type Locale } from '../information/content'
+import { text as t, type Locale } from '../information/content'
 import { apiFetch, useOpenfundSession } from '../../session/useOpenfundSession'
 import { Field, Kpi, StateBlock, Status, errorCopy, int, usd, when, useRemote } from '../economy/ui'
 import { Checks } from '../economy/LiveMarketAccess'

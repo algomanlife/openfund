@@ -25,7 +25,7 @@ import { Router } from 'express'
 import crypto from 'node:crypto'
 import { adminAuth, adminActor } from './admin.js'
 import { financialAudit } from './financial-audit.js'
-import { computeFinancialPosition } from './economy.js'
+import { computeFinancialPosition } from './financial-position.js'
 import { checkLiveOrder, applyRealized, distributeProfit, evaluateLiveEligibility, programCapacity, PROFIT_SHARE_TIERS, D, usd } from './economy-math.js'
 import { feePct } from './trading-math.js'
 

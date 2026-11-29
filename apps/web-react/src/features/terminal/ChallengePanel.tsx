@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { useTerminal } from "./TerminalContext";
 import { money, route } from "./model";
-import { Metric } from "./Dashboard";
+import { Metric } from "./Metric";
 import DirArrow from '../../ui/DirArrow'
 
 /** Challenge evaluation dashboard (v0.3.1): live rules-of-record metrics,

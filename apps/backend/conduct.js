@@ -218,7 +218,7 @@ export { autoCloseWindow }
 /* operator calendar import (service token + named actor)              */
 /* ------------------------------------------------------------------ */
 import { Router } from 'express'
-import { adminAuth, adminActor } from './admin.js'
+import { adminAuth, adminActor } from './admin-auth.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)

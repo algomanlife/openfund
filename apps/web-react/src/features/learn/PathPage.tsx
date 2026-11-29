@@ -4,7 +4,6 @@ import { number, text } from '../information/content'
 import { pathBySlug, useSiteLibrary } from '../../cms/siteContent'
 import DirArrow from '../../ui/DirArrow'
 
-type Locale = import('../../i18n/locales').AppLocale
 
 export default function PathPage() {
   const locale = useInformationLocale()

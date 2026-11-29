@@ -47,6 +47,23 @@ npm run validate:blueprint
 
 `docs:check` checks English documentation/explanatory comments, local links and image paths, screenshot/asset manifests, Markdown syntax and Mermaid parsing. App translations and localization fixture strings are retained. The documentation policy and precise exclusions are in [Documentation maintenance](DOCUMENTATION.md).
 
+## Component tests
+
+`npm run test:components` (part of `test:web`) renders real React components and pages into jsdom and checks what a user sees and does. It replaces assertions that match source text with assertions on behavior ([ADR 0068](../decisions/0068-engineering-modernization-program.md)). The harness is `apps/web-react/test/support/dom.mjs`.
+
+- **Loading.** `load()` bundles source modules with esbuild, as ES modules, so React, React Router and React Query load once, as in the browser build. Pass several paths to share one instance of what they have in common. `loadPage()` mounts a page inside the real wallet, query and session providers at a route.
+- **Queries.** Elements are found by role and accessible name, by label or by text. Events are user events: `click`, `type` and `key`. `mockFetch()` replaces the network, and an unmatched request fails visibly.
+- **Teardown.** It stops animation frames, timeouts and intervals and clears storage, so every test file exits on its own.
+- **Assertions.** Never pass a DOM node to `assert.equal` or `deepEqual`. Node's assertion message walks the whole jsdom object graph. Assert on text, attributes or booleans instead.
+
+Current suites cover:
+
+- the developer-docs Markdown renderer, including link and HTML safety;
+- the announcement bar: language, pages, closing and the offline fallback;
+- the site search palette: keyboard, focus and the bundled index;
+- the position-size tool page: numbers, validation, reset and Persian rendering;
+- the terminal account figures.
+
 ## Backend integration
 
 The full suite writes records and injects deterministic prices. Use a newly created database whose name includes `test`, `audit` or `_ci`, never a production/CMS database. The examples assume a local PostgreSQL role with database creation rights.

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
@@ -456,7 +456,7 @@ const sections = [
   ["settings", "تنظیمات", "Settings"],
 ];
 export default function ProductJournal() {
-  const { product, context, t } = useTerminal(),
+  const { context, t } = useTerminal(),
     session = useSession(),
     [params, setParams] = useSearchParams();
   const section =
