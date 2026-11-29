@@ -82,6 +82,23 @@ async function headerGeometry(page,terminal){
   return {clippedWalletLabel:controls.some(e=>e.matches('button.rk-chip-connect')&&e.scrollWidth>e.clientWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+1,offscreen:controls.some(e=>rect(e).left< -1||rect(e).right>innerWidth+1),overlaps};
  });
 }
+// The header is measured after it settles: a control that is still animating
+// in (for example the account menu right after a wallet connects) is not a
+// layout defect. A persistent overlap, clip or overflow still fails, with the
+// measured details in the message.
+async function settledHeaderGeometry(page,terminal){
+ let last;
+ for(let i=0;i<20;i++){
+  last=await headerGeometry(page,terminal);
+  if(Object.values(last).every(v=>Array.isArray(v)?v.length===0:!v))return {ok:true,last};
+  await page.waitForTimeout(150);
+ }
+ return {ok:false,last};
+}
+function checkGeometry(name,result){
+ if(!result.ok)console.error(name+' details: '+JSON.stringify(result.last));
+ check(name,result.ok);
+}
 // Compare actual rendered surfaces, not just the theme attribute. Transparent
 // wrappers are allowed; visible light panels must not retain dark backgrounds.
 async function nativeSurfaces(page, selector, theme){
@@ -216,7 +233,7 @@ async function walletDisclosureFits(page){
    }
    const prefix=`${locale}/${theme}/${width}/${connected?'test-wallet':'disconnected'}`;
    console.log('Checking '+prefix);
-   check(prefix+' Home geometry',Object.values(await headerGeometry(page,false)).every(v=>Array.isArray(v)?v.length===0:!v));
+   checkGeometry(prefix+' Home geometry',await settledHeaderGeometry(page,false));
    check(prefix+' Home native surfaces',await nativeSurfaces(page,'html,body,header,.home-panel,.hero-account,.account-card,.model-card,.feature-card',theme));
    await whiteCanvas(page,'html,body,#root,main,.home-gateway',theme);
    await readableText(page,PUBLIC_TEXT,theme);
@@ -271,7 +288,7 @@ async function walletDisclosureFits(page){
    for(const product of ['prop','perpetual']){
     for(const section of ['dashboard','trade','portfolio','journal','journal?section=accounts',...(product==='prop'?['purchases','withdrawals','leaderboard','certificates']:['leaderboard','rewards'])]){
      await page.goto(BASE+`/${locale}/${product}/${section}`);await page.locator('.of-terminal-top').waitFor();await page.waitForTimeout(250);await page.locator('.of-terminal-top').waitFor();
-     check(prefix+` ${product}/${section} geometry`,Object.values(await headerGeometry(page,true)).every(v=>Array.isArray(v)?v.length===0:!v));
+     checkGeometry(prefix+` ${product}/${section} geometry`,await settledHeaderGeometry(page,true));
      if(connected)check(prefix+` ${product}/${section} wallet dropdown fits`,await walletDisclosureFits(page));
      check(prefix+` ${product}/${section} theme`,await page.locator('html').getAttribute('data-theme')===theme);
      check(prefix+` ${product}/${section} native surfaces`,await nativeSurfaces(page,'html,body,.of-terminal,.of-terminal-header,.of-panel,.of-metric,.of-modal,.of-terminal-more-links',theme));
@@ -339,7 +356,7 @@ async function walletDisclosureFits(page){
     await page.goto(BASE+`/${locale}/${surface==='public'?'faq':'prop/dashboard'}`);await page.reload();await page.waitForTimeout(350);
     await page.locator('header .rk-chip-connect').click();const dialog=page.getByRole('dialog');await dialog.waitFor();
     await page.waitForTimeout(300);
-    check(`${surface}/${locale}/${theme}: wallet failure keeps header bounded`,Object.values(await headerGeometry(page,surface==='terminal')).every(v=>Array.isArray(v)?v.length===0:!v));
+    checkGeometry(`${surface}/${locale}/${theme}: wallet failure keeps header bounded`,await settledHeaderGeometry(page,surface==='terminal'));
     check(`${surface}/${locale}/${theme}: native wallet modal palette`,await dialog.evaluate(el=>getComputedStyle(el).filter)==='none');
     check(`${surface}/${locale}/${theme}: wallet modal has no filtered ancestor`,await dialog.evaluate(el=>{for(let node=el;node;node=node.parentElement)if(/invert|hue-rotate/.test(getComputedStyle(node).filter))return false;return true}));
     const file=`wallet-modal-${surface}-${locale}-${theme}.png`;await page.screenshot({animations:'disabled',path:path.join(OUT,file)});screenshots.push({file,fixture:'No installed wallet; real connection error and modal'});
