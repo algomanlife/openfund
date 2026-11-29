@@ -118,7 +118,10 @@ export interface ChallengePlan {
   refundPolicy: 'none' | 'fourth-reward'
   /** plan leverage cap; null = Openfund leverage ceilings only (D6) */
   referenceLeverageX: number | null
-  /** catalog version of these terms (rules snapshot v3 = owner decisions D1–D8) */
+  /** catalog version of these terms (rules snapshot v3 = owner decisions D1–D8).
+   *  v4 (2026-11-29) changes no term: it makes `npm run seed-plans` replace
+   *  rows still holding the retired 5× referenceLeverageX (ADR 0061), because
+   *  the seed only overwrites a row stored at a lower catalog version. */
   catalogVersion: number
   /** reference model the plan follows */
   model: PlanModel
@@ -161,7 +164,7 @@ export const challengePlans: ChallengePlan[] = [
     trialDaysPerPhase: null,
     refundPolicy: 'fourth-reward',
     referenceLeverageX: null,
-    catalogVersion: 3,
+    catalogVersion: 4,
     model: 'standard',
     rewardCycles: [
       { key: 'weekly', splitPct: 60, firstAfterDays: 7, everyDays: 7, consistencyPct: null, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -199,7 +202,7 @@ export const challengePlans: ChallengePlan[] = [
     trialDaysPerPhase: null,
     refundPolicy: 'none',
     referenceLeverageX: null,
-    catalogVersion: 3,
+    catalogVersion: 4,
     model: 'one-step',
     rewardCycles: [
       { key: 'biweekly', splitPct: 80, firstAfterDays: 14, everyDays: 14, consistencyPct: null, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -237,7 +240,7 @@ export const challengePlans: ChallengePlan[] = [
     trialDaysPerPhase: null,
     refundPolicy: 'none',
     referenceLeverageX: null,
-    catalogVersion: 3,
+    catalogVersion: 4,
     model: 'instant',
     rewardCycles: [
       { key: 'biweekly', splitPct: 95, firstAfterDays: 14, everyDays: 14, consistencyPct: 15, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -273,7 +276,7 @@ export const challengePlans: ChallengePlan[] = [
     trialDaysPerPhase: 14,
     refundPolicy: 'none',
     referenceLeverageX: null,
-    catalogVersion: 3,
+    catalogVersion: 4,
     model: 'trial',
     rewardCycles: [
     ],
