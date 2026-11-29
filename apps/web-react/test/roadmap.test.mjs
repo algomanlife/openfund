@@ -34,12 +34,20 @@ test('statuses follow the register wording and nothing is dated or quantified', 
   }
 })
 
-test('Roadmap is in the website navigation, routes and sitemap', () => {
-  assert.match(readFileSync('src/features/information/navigation.ts', 'utf8'), /'apps', 'roadmap',/)
+test('Roadmap is in the website navigation, routes and sitemap', async () => {
+  /* the navigation a visitor gets, in every locale (not a source pattern; ADR 0068, TD-04) */
+  const { build } = await import('esbuild')
+  const { outputFiles } = await build({ entryPoints: ['src/features/information/navigation.ts'], bundle: true, platform: 'node', format: 'esm', packages: 'external', write: false, logLevel: 'silent', loader: { '.css': 'empty', '.html': 'text', '.zip': 'text' }, jsx: 'automatic' })
+  const { navigationModel } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`)
+  for (const [locale, label] of [['en', 'Roadmap'], ['fa', 'نقشه راه'], ['ar', null], ['ru', null], ['zh-CN', null]]) {
+    const tile = navigationModel(locale, `/${locale}/home`, null).groups.flatMap(g => g.links).find(l => l.route === 'roadmap')
+    assert.ok(tile, `${locale}: Roadmap in the navigation`)
+    assert.equal(tile.href, `/${locale}/roadmap`)
+    if (label) assert.equal(tile.label, label); else assert.ok(tile.label)
+  }
   assert.match(readFileSync('src/main.tsx', 'utf8'), /path: '\/:locale\/roadmap'/)
   assert.match(readFileSync('src/features/loading/seoHead.ts', 'utf8'), /\|roadmap\|/)
   assert.match(readFileSync('../backend/seo.js', 'utf8'), /'apps', 'roadmap'/)
-  assert.match(readFileSync('src/features/information/content.ts', 'utf8'), /roadmap: text\('Roadmap', 'نقشه راه'\)/)
 })
 
 test('the product roadmap is dated, contiguous, and uses planned milestones', () => {
