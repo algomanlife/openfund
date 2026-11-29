@@ -1,5 +1,6 @@
 /* Retired editorial defaults (ADR 0059: prices come from Open Oracle;
- * ADR 0060: Apache-2.0 license; ADR 0061: final leverage ceilings; ADR 0062: request-based Free Trial).
+ * ADR 0060: Apache-2.0 license; ADR 0061: final leverage ceilings; ADR 0062: request-based Free Trial;
+ * ADR 0065: no KYC).
  *
  * Directus rows seeded from an earlier default keep that text until an
  * editor changes it, and seeds never overwrite editor values. A published
@@ -334,6 +335,67 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   [
     "کد در دسترس، نه مجوز فراگیر",
     "متن‌باز با مجوز Apache-2.0"
+  ],
+  /* ADR 0061: the Rulebook leverage paragraph as first seeded (2026-11-13,
+     5× plan leverage), still published on production Directus rows. */
+  [
+    "Challenge accounts publish plan leverage up to 5×. The demo validates whole-number leverage against the market metadata limit, with a configured fallback when metadata is absent — the terminal can therefore show higher per-market limits than the plan setting.",
+    "Challenge accounts use the Openfund leverage ceilings: BTC and ETH up to 20×, other crypto up to 15×, forex up to 50×, stocks up to 50×, commodities up to 50× and indices up to 50×. A lower limit of the market itself always applies. These ceilings apply to every challenge account, including challenges sold before these terms."
+  ],
+  [
+    "حساب‌های چلنج اهرمِ پلنی تا ۵ برابر منتشر می‌کنند. دمو اهرم صحیح را با سقف مشخصات بازار می‌سنجد و در نبود آن از مقدار جایگزین استفاده می‌کند — پس ترمینال می‌تواند سقف‌های بالاتری برای هر بازار نسبت به تنظیم پلن نشان دهد.",
+    "حساب‌های چلنج از سقف‌های اهرم اوپن‌فاند پیروی می‌کنند: بیت‌کوین و اتریوم تا 20 برابر، سایر رمزارزها تا 15 برابر، فارکس تا 50 برابر، سهام تا 50 برابر، کالاها تا 50 برابر و شاخص‌ها تا 50 برابر. سقفِ کمترِ خودِ بازار همیشه اعمال می‌شود. این سقف‌ها برای همهٔ حساب‌های چلنج اعمال می‌شود، از جمله چلنج‌هایی که پیش از این شرایط فروخته شده‌اند."
+  ],
+  /* ADR 0065 (no KYC): Premium League terms §10, the Rulebook identity
+     paragraph, the learning path and the "Who can join" FAQ as first seeded,
+     still published on Directus rows that predate the no-KYC decision. */
+  [
+    "10. Payment and identity. Cash and physical prizes are delivered after the winner passes identity verification (KYC) and sanctions screening, and within the law. Where delivery or payment is not possible, Openfund may offer a cash equivalent. Taxes are the winner’s responsibility.",
+    "10. Payment and delivery. Openfund runs no KYC: the wallet that holds the entry owns it. Cash prizes are paid only to that wallet; a physical prize is shipped to the address the winner gives for delivery, used for nothing else. Openfund may refuse a payment to a wallet on a public sanctions list where the law requires it. Where delivery or payment is not possible, Openfund may offer a cash equivalent. Taxes are the winner’s responsibility."
+  ],
+  [
+    "۱۰. پرداخت و احراز هویت. جوایز نقدی و فیزیکی پس از احراز هویت (KYC) و بررسی تحریم‌ها و در چارچوب قانون تحویل می‌شوند. اگر ارسال یا پرداخت ممکن نباشد، اوپن‌فاند می‌تواند معادل نقدی پیشنهاد کند. مالیات بر عهدهٔ برنده است.",
+    "۱۰. پرداخت و تحویل. اوپن‌فاند احراز هویت (KYC) ندارد: کیف پولی که شرکت‌کننده با آن ثبت‌نام کرده مالک آن است. جایزهٔ نقدی فقط به همان کیف پول پرداخت می‌شود و جایزهٔ فیزیکی به نشانی‌ای ارسال می‌شود که برنده فقط برای تحویل اعلام می‌کند. اوپن‌فاند می‌تواند هر جا قانون الزام کند، از پرداخت به کیف پولی که در فهرست‌های عمومی تحریم آمده خودداری کند. اگر ارسال یا پرداخت ممکن نباشد، اوپن‌فاند می‌تواند معادل نقدی پیشنهاد کند. مالیات بر عهدهٔ برنده است."
+  ],
+  [
+    "KYC requirements, provider, accepted documents, age, geography, deadlines and appeal paths have not been finalized. Do not send identity documents to an unannounced channel or infer eligibility from demo access.",
+    "Openfund runs no KYC and never asks for identity documents: the wallet that signs in owns the account, and rewards go only to that wallet. The age limit (18+) and the laws of your country still apply, as the Terms of Use describe. Never send identity documents to anyone claiming to be Openfund."
+  ],
+  [
+    "الزامات احراز هویت، ارائه‌دهنده، مدارک پذیرفته‌شده، سن، جغرافیا، مهلت و مسیر اعتراض نهایی نشده‌اند. مدارک هویتی را به مسیر اعلام‌نشده نفرست و از دسترسی دمو، واجدشرایط‌بودن را نتیجه نگیر.",
+    "اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد: کیف پولی که با آن وارد می‌شوی مالک حساب است و پاداش فقط به همان کیف پول می‌رود. حداقل سن (۱۸ سال) و قوانین کشور تو همچنان طبق شرایط استفاده برقرار است. مدرک هویتی را برای هیچ‌کسی که خود را اوپن‌فاند معرفی می‌کند نفرست."
+  ],
+  [
+    "Access starts with a wallet connection and an EIP-4361 signature that creates a first-party session. One wallet maps to one identity, while a single wallet can hold more than one challenge record. Signing a login message is not a transfer and never requires a token approval; it is also not identity-document verification. KYC, minimum age and geographic eligibility are not finalized in this release, so nothing about access should be read as a statement that you qualify for a funded stage.",
+    "Access starts with a wallet connection and an EIP-4361 signature that creates a first-party session. One wallet maps to one identity, while a single wallet can hold more than one challenge record. Signing a login message is not a transfer and never requires a token approval. Openfund runs no KYC: the wallet owner is the account owner, and rewards go only to that wallet. Access to a demo account is not by itself a statement that you qualify for a funded stage; the trading rules decide that."
+  ],
+  [
+    "دسترسی با اتصالِ کیف پول و امضای EIP-4361 شروع می‌شود که یک نشستِ first-party می‌سازد. هر کیف پول به یک هویت نگارش می‌شود، ولی یک کیف پول می‌تواند بیش از یک سابقهٔ چلنج داشته باشد. امضای پیامِ ورود انتقالِ دارایی نیست و هرگز به اجازهٔ برداشتِ توکن نیاز ندارد؛ احرازِ هویت با مدرکِ شناسایی هم نیست. الزامات KYC، حداقلِ سن و شرایط جغرافیایی در این نسخه نهایی نشده‌اند، پس نباید هیچ بخشی از دسترسی را به معنایِ واجدِ شرایط بودن برای مرحلهٔ فاندشده خواند.",
+    "دسترسی با اتصالِ کیف پول و امضای EIP-4361 شروع می‌شود که یک نشستِ first-party می‌سازد. هر کیف پول به یک هویت نگارش می‌شود، ولی یک کیف پول می‌تواند بیش از یک سابقهٔ چلنج داشته باشد. امضای پیامِ ورود انتقالِ دارایی نیست و هرگز به اجازهٔ برداشتِ توکن نیاز ندارد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد: مالکِ کیف پول، مالکِ حساب است و پاداش فقط به همان کیف پول می‌رود. دسترسی به حسابِ دمو به‌تنهایی به معنایِ واجدِ شرایط بودن برای مرحلهٔ فاندشده نیست؛ این را قوانینِ معاملاتی تعیین می‌کند."
+  ],
+  [
+    "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; KYC, age and geographic eligibility are not finalized.",
+    "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC."
+  ],
+  [
+    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ الزاماتِ KYC، سن و شرایطِ جغرافیایی نهایی نشده‌اند.",
+    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد."
+  ],
+  [
+    "Eligibility rules — age, geography and identity checks — are not finalized yet, so we do not state them here. Connecting a wallet proves you control it for this session; it does not confirm you meet any future requirement. Final eligibility terms will be published with the versioned agreement before launch.",
+    "You must be at least 18 and allowed by the laws of the place where you live to use Openfund; checking those laws is your responsibility. Openfund runs no KYC and never asks for identity documents: the wallet that signs in owns the account. The Terms of Use set out the full conditions."
+  ],
+  [
+    "قواعد واجدشرایط‌بودن — سن، جغرافیا و بررسی هویت — هنوز نهایی نشده‌اند، پس اینجا آن‌ها را بیان نمی‌کنیم. اتصال کیف پول فقط مالکیت آن را برای همین نشست ثابت می‌کند و تأیید نمی‌کند که شرایط آینده را داری. شرایط نهاییِ دسترسی، همراه قرارداد نسخه‌دار پیش از عرضه منتشر خواهد شد.",
+    "باید دست‌کم ۱۸ سال داشته باشی و قوانین محل زندگی‌ات استفاده از اوپن‌فاند را مجاز بداند؛ بررسی این قوانین با خودت است. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد: کیف پولی که با آن وارد می‌شوی مالک حساب است. شرایط کامل در شرایط استفاده آمده است."
+  ],
+  [
+    "Openfund’s registration details, service entity, verification requirements and geographic restrictions are not finalized and will be announced before launch. No other company’s license, registration number or address is attributed to Openfund.",
+    "Openfund’s registration details, service entity and geographic restrictions are not finalized and will be announced before launch. Openfund runs no KYC and never asks for identity documents. No other company’s license, registration number or address is attributed to Openfund."
+  ],
+  [
+    "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده، شرایط احراز هویت و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.",
+    "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود."
   ]
 ])
 

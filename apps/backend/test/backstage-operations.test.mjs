@@ -40,7 +40,10 @@ before(async () => {
   otherTrader = (await pool.query(
     `INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id, wallet_address`,
     [wallet('bbbb')])).rows[0]
-  planId = (await pool.query(`SELECT id FROM challenge_plans LIMIT 1`)).rows[0].id
+  /* a sellable plan, chosen deterministically: an unordered LIMIT 1 returned
+     whichever row PostgreSQL stored first, and that was the Free Trial plan
+     (which the coupon plan picker excludes) once another suite updated a row */
+  planId = (await pool.query(`SELECT id FROM challenge_plans WHERE NOT coalesce((configuration->>'free')::boolean, false) ORDER BY slug = 'standard' DESC, created_at, id LIMIT 1`)).rows[0].id
   challengeId = (await pool.query(
     `INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, stage, account_size_usd, rules_snapshot)
      VALUES ($1, $2, 'started', 1, 10000, '{}'::jsonb) RETURNING id`, [trader.id, planId])).rows[0].id

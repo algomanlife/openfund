@@ -4877,7 +4877,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 252,
+          "line": 255,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -8150,6 +8150,26 @@
       ]
     },
     {
+      "key": "react.10b334004bcddbc8",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "باید دست‌کم ۱۸ سال داشته باشی و قوانین محل زندگی‌ات استفاده از اوپن‌فاند را مجاز بداند؛ بررسی این قوانین با خودت است. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد: کیف پولی که با آن وارد می‌شوی مالک حساب است. شرایط کامل در شرایط استفاده آمده است.",
+      "en": "You must be at least 18 and allowed by the laws of the place where you live to use Openfund; checking those laws is your responsibility. Openfund runs no KYC and never asks for identity documents: the wallet that signs in owns the account. The Terms of Use set out the full conditions.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
+          "line": 54,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.10b718f632273ad2",
       "namespace": "react",
       "area": "Global Content",
@@ -11253,7 +11273,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 140,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12636,7 +12656,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 216,
+          "line": 219,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18884,7 +18904,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 253,
+          "line": 256,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19600,26 +19620,6 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 48,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.2b1d6be73e618d79",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده، شرایط احراز هویت و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.",
-      "en": "Openfund’s registration details, service entity, verification requirements and geographic restrictions are not finalized and will be announced before launch. No other company’s license, registration number or address is attributed to Openfund.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/legalContent.ts",
-          "line": 42,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -36825,26 +36825,6 @@
       ]
     },
     {
-      "key": "react.51caa7e1c94eb8a7",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "خیر. همهٔ حساب‌ها دمو هستند و قیمت‌ها از دادهٔ زندهٔ بازار می‌آید. جوایز واقعی‌اند و پس از احراز هویت پرداخت می‌شوند.",
-      "en": "No. Every account is a demo account priced from live market data. Prizes are real and paid after identity checks.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 82,
-          "page": "tournament",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.51cb167ecbe90028",
       "namespace": "react",
       "area": "Global Content",
@@ -39077,26 +39057,6 @@
           "component": "apps/web-react/src/features/company/contactContent.ts",
           "line": 73,
           "page": "company",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.5782093800c61f6e",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "قواعد واجدشرایط‌بودن — سن، جغرافیا و بررسی هویت — هنوز نهایی نشده‌اند، پس اینجا آن‌ها را بیان نمی‌کنیم. اتصال کیف پول فقط مالکیت آن را برای همین نشست ثابت می‌کند و تأیید نمی‌کند که شرایط آینده را داری. شرایط نهاییِ دسترسی، همراه قرارداد نسخه‌دار پیش از عرضه منتشر خواهد شد.",
-      "en": "Eligibility rules — age, geography and identity checks — are not finalized yet, so we do not state them here. Connecting a wallet proves you control it for this session; it does not confirm you meet any future requirement. Final eligibility terms will be published with the versioned agreement before launch.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
-          "line": 54,
-          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -52016,6 +51976,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 220,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.76f2750065e42de8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خیر. همهٔ حساب‌ها دمو هستند و قیمت‌ها از دادهٔ زندهٔ بازار می‌آید. جوایز واقعی‌اند و فقط به کیف پول برنده پرداخت می‌شوند؛ اوپن‌فاند احراز هویت (KYC) ندارد.",
+      "en": "No. Every account is a demo account priced from live market data. Prizes are real and are paid only to the winning wallet; Openfund runs no KYC.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
+          "line": 82,
+          "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -67899,7 +67879,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 179,
+          "line": 182,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72143,7 +72123,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 215,
+          "line": 218,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72415,6 +72395,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a61b8f1a9fec6cc2",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.",
+      "en": "Openfund’s registration details, service entity and geographic restrictions are not finalized and will be announced before launch. Openfund runs no KYC and never asks for identity documents. No other company’s license, registration number or address is attributed to Openfund.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/legalContent.ts",
+          "line": 42,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -73401,7 +73401,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 178,
+          "line": 181,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81098,26 +81098,6 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 301,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.ba72eb2a58595030",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "دسترسی ممکن است به قوانین محل زندگی تو و الزامات سرویس‌هایی که به آن‌ها متکی هستیم بستگی داشته باشد. هرجا پیش از پرداخت پاداش احراز هویت لازم باشد، آن را درخواست و دلیلش را توضیح می‌دهیم.",
-      "en": "Availability can depend on the law where you live and on the requirements of the services we rely on. Where verification of identity is required before a reward is paid, we will ask for it and explain why.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 120,
-          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -102707,6 +102687,26 @@
       ]
     },
     {
+      "key": "react.edb6c6114626149f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دسترسی ممکن است به قوانین محل زندگی تو و الزامات سرویس‌هایی که به آن‌ها متکی هستیم بستگی داشته باشد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد؛ پاداش فقط به کیف پولی پرداخت می‌شود که مالک حساب است.",
+      "en": "Availability can depend on the law where you live and on the requirements of the services we rely on. Openfund runs no KYC and never asks for identity documents; rewards are paid only to the wallet that owns the account.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 120,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.edc24189d9f792a7",
       "namespace": "react",
       "area": "Global Content",
@@ -105013,7 +105013,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 141,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110626,7 +110626,7 @@
     },
     {
       "component": "apps/web-react/src/features/bounty/BugBountyPage.tsx",
-      "line": 118,
+      "line": 130,
       "page": "bounty",
       "route": "/:locale/*",
       "reason": "dynamic-pair",

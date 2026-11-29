@@ -130,7 +130,7 @@ test('backend seed stays in sync with the catalog (contract compatibility)', () 
 
 test('owner decisions D1–D8 (catalog v3): reward cycles, leverage, variants, conduct', () => {
   const std = planBySlug('standard'), one = planBySlug('one-phase'), inst = planBySlug('instant'), trial = planBySlug('free-trial')
-  for (const p of [std, one, inst, trial]) assert.equal(p.catalogVersion, 3)
+  for (const p of [std, one, inst, trial]) assert.equal(p.catalogVersion, 4)
   const cyc = p => p.rewardCycles.map(c => `${c.key}:${c.splitPct}`)
   assert.deepEqual(cyc(std), ['weekly:60', 'biweekly:80', 'on_demand:100'])
   assert.deepEqual(cyc(one), ['biweekly:80', 'on_demand:100'])
