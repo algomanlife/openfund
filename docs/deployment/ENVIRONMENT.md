@@ -127,7 +127,7 @@ The application CSP (HTML documents only) always allows `https://widgets.trading
 The runtime apps `openfund-iran` (web) and `openfund-iran-worker` read the
 backend variables listed in [LIARA_IRAN_RUNTIME.md](LIARA_IRAN_RUNTIME.md#environment),
 with their own `DATABASE_URL` (never the Render database). Identifiers,
-roles and GitHub environments: [`stack.json`](../../infra/liara-iran-runtime/stack.json),
+roles and GitHub environments: `stack.json`,
 checked by `npm run infra:check`.
 
 Open Oracle there follows `MARKET_PRICE_SOURCE` like Render: both runtime apps

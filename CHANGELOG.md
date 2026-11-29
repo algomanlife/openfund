@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **One global region (ADR 0071, stage A).** Openfund runs as one region on Render. The second runtime's deploy workflows, infrastructure, provisioning and check scripts, `npm run infra:check` and the geographic-redirect readiness script are removed, and the release identity report covers the Web/API service and Backstage. ADRs 0031, 0032, 0033, 0042 and 0044 are superseded, and the second-region part of ADR 0043. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow.
+
 ## v0.9.3 — 2026-11-29
 
 - **Delivery pipeline: one test run per pull request (ADR 0070).** The 39-minute `Backend` job now runs as five parallel parts (api, terminal, two page groups, presentation), with the required `Backend (API + engine)` check aggregating them, so a failure names its part and only that part is re-run. On pull requests, `Release package gates` no longer repeats the suites `Backend` already ran on the same commit; it still runs its release-only suites and all packaging, and a test fails if a skipped suite ever leaves CI. Official builds still run every gate. Browser and Foundry installs retry on network errors; tests never retry automatically. The order from code to release is documented in `docs/development/DELIVERY_PIPELINE.md`.

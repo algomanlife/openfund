@@ -1,6 +1,6 @@
 # ADR 0032 — Iran sovereign regional runtime (foundations)
 
-- **Status:** Proposed. PR 1 of 5 is implemented on branch `infra/iran-sovereign-runtime`. Nothing is deployed.
+- **Status:** Superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29): Openfund runs as one global region; the second runtime is retired. Previously: Proposed. PR 1 of 5 is implemented on branch `infra/iran-sovereign-runtime`. Nothing is deployed.
 - **Date:** 2026-11-14
 - **Audited commit:** `main` @ `ec9ed77f53fcc5131ac83397583ba5aa8152cc27` (merge of PR #117)
 - **Related:** [ADR 0031](0031-iran-edge-on-liara.md) (Iran edge, reverse proxy), [ADR 0027](0027-trading-stream-fan-out-and-engine-loop-isolation.md), [ADR 0018](0018-payment-verification-and-recovery.md)

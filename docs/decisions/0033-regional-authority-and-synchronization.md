@@ -1,6 +1,6 @@
 # ADR 0033 — Regional account authority, synchronization and the independent Iran runtime
 
-- **Status:** Proposed. Implemented on branch `infra/iran-regional-authority`. Not deployed, not merged.
+- **Status:** Superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29): Openfund runs as one global region; the second runtime is retired. Previously: Proposed. Implemented on branch `infra/iran-regional-authority`. Not deployed, not merged.
 - **Date:** 2026-11-14
 - **Baseline:** `main` @ `c07ab3d7eee65005bf0e023a3c7300766cef8a98` (merge of PR #119). PR #118 (product refinement) was still open and was accounted for: this change does not touch its files, apart from shared appends to `schema.sql` and `ci.yml`.
 - **Builds on:** [ADR 0032](0032-iran-sovereign-regional-runtime.md) (regions, roles, modes, region fence). It refines ADR 0031: the edge may remain, but it is no longer the Iran execution path.
