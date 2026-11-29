@@ -121,7 +121,10 @@ function leaks(locale, texts) {
              runs) can exceed 2.5 s. Poll until the page has no wrong-language text
              or the deadline passes; a genuine leak persists and still fails below. */
           let s = await page.evaluate(collect)
-          for (const deadline = Date.now() + 20000; Date.now() < deadline && leaks(locale, s.texts).length; ) {
+          /* also wait for the content itself: under CI load the terminal can
+             paint its text after the fixed sleep (seen once: ru prop/trade with
+             no text yet). A page that stays empty still fails below. */
+          for (const deadline = Date.now() + 20000; Date.now() < deadline && (leaks(locale, s.texts).length || !(s.mainText > 12)); ) {
             await page.waitForTimeout(500)
             s = await page.evaluate(collect)
           }
