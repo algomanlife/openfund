@@ -79,13 +79,16 @@ const BENIGN = [/Failed to load resource/i, /net::ERR_/i, /status of 50\d/i, /st
   /WebSocket/i, /Load failed/i, /AbortError/i, /\b503\b/, /\/api\//, /ResizeObserver loop/i];
 const critical = text => !BENIGN.some(re => re.test(text));
 
-/* A navigation can replace the document while a script runs (the legacy landing
-   may reload itself shortly after a route change): retry once on the new one. */
+/* A navigation can replace the document while a script runs, and one click can
+   cause two in a row (an in-app route change, then the legacy landing reloading
+   itself). Wait for each new document and evaluate again, up to five documents;
+   any other error, or a page that keeps navigating, still fails the check. */
 async function evaluateSettled(page, fn, arg) {
-  try { return await page.evaluate(fn, arg); } catch (error) {
-    if (!/Execution context was destroyed|navigat/i.test(String(error && error.message))) throw error;
-    await page.waitForLoadState('domcontentloaded').catch(() => {});
-    return page.evaluate(fn, arg);
+  for (let attempt = 1; ; attempt++) {
+    try { return await page.evaluate(fn, arg); } catch (error) {
+      if (attempt >= 5 || !/Execution context was destroyed|navigat/i.test(String(error && error.message))) throw error;
+      await page.waitForLoadState('load', { timeout: 10000 }).catch(() => {});
+    }
   }
 }
 
