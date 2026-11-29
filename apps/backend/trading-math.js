@@ -14,11 +14,11 @@ export const feePct = (meta, symbol) => {
   if (['BTC', 'ETH'].includes(base)) return '0.035'
   return ({ crypto: '0.05', forex: '0.012' })[String(meta?.group).toLowerCase()] || '0.06'
 }
-export const spreadPct = (meta, symbol) => {
-  const base = String(meta?.base || symbol?.split('/')[0] || '').toUpperCase()
-  if (['BTC', 'ETH'].includes(base)) return '0.005'
-  return ({ crypto: '0', forex: '0.005', commodities: '0.02' })[String(meta?.group).toLowerCase()] ?? '0.01'
-}
+/* Execution guarantee (ADR 0069): zero spread on every account and market.
+   Orders open and close at the Open Oracle composite; the published
+   commission (feePct) is the only trading charge. The function stays so
+   every call site keeps one place that defines the spread policy. */
+export const spreadPct = () => '0'
 export const withSpread = (price, side, dir, meta, symbol) =>
   D(price).times(D(1).plus(D(spreadPct(meta, symbol)).div(100).times((side === 'long') === (dir === 'open') ? 1 : -1)))
 export const pnl = (qty, entry, mark, side) => D(qty).times(D(mark).minus(entry)).times(side === 'long' ? 1 : -1)

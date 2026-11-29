@@ -183,7 +183,9 @@
           ${row('det.collaterals', esc((s.collaterals || []).join(', ') || '—'))}${row('det.margin', esc(T(s.onlyIsolated ? 'det.isolated' : 'det.cross')))}</dl>
         <p class="fund-source">${esc(T('fund.source'))}</p></section>
       <section class="det-card" aria-labelledby="det-lim-h"><h3 id="det-lim-h">${esc(T('det.limits'))}</h3>
-        ${product === 'prop' ? `<dl>${row('det.propMax', lev(lim.maxLeverage))}${row('det.effective', lev(effective))}</dl>
+        ${product === 'prop' ? `<dl>${row('det.propMax', lev(lim.maxLeverage))}${row('det.effective', lev(effective))}
+          ${row('det.ofSpread', '0')}${row('det.ofSlippage', '0')}${row('det.ofStops', esc(T('det.ofStopsValue')))}</dl>
+          <p class="det-note" data-execution-guarantee>${esc(T('det.guarantee'))}</p>
           <p class="det-note">${esc(T('det.planNote'))}</p>` : `<p class="det-note">${esc(T('det.perpNote'))}</p>`}
       </section>`;
   }

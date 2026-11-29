@@ -13,8 +13,10 @@
  *
  * SIMULATION ASSUMPTIONS (Gains public API does not provide these —
  * documented in docs/audits/DEMO_TRADING_AUDIT.md, NOT claimed Gains parity):
- *  - execution at server mark, no slippage (no tick data exists)
- *  - fees/spread: explicit simulation asset tiers in trading-math.js
+ *  - execution guarantee (ADR 0069): market orders at the server mark (the
+ *    Open Oracle composite) with zero spread and no slippage; pending orders
+ *    at their target; stop-loss / take-profit at their levels, even through gaps
+ *  - fees: the published commission tiers in trading-math.js
  *  - liquidation when margin + unrealized ≤ maintenance level (10% of margin)
  *  - limit/stop fill at the target price when the mark crosses it
  *  - funding not simulated in v1
@@ -1056,14 +1058,14 @@ export class Engine {
   }
 
   /* fill an order at `price` — inside the caller's transaction.
-     Gains-aligned: entry gets the fixed spread applied (buy above mark for
-     a long, sell below for a short); the opening fee is the market's
+     Execution guarantee (ADR 0069): the spread is zero, so a market order
+     enters at the mark and a pending order at its target; the opening fee is the market's
      per-class tier on the initial notional; the notional itself is NOT
      shrunk by fees (v10 behaviour). */
   async #fill(c, acc, orow, price, sl, tp, applySpread = true) {
     const meta = this.md.marketMeta(orow.market)
-    /* market orders pay the fixed spread on top of the mark; limit/stop
-       orders fill AT the trader's chosen target price (no extra spread) */
+    /* withSpread is kept as the single entry point; its spread is zero on
+       every market (trading-math.js). Pending orders fill AT their target. */
     const execPrice = applySpread ? withSpread(price, orow.side, 'open', meta, orow.market) : D(price)
     const lev = Number(orow.leverage)
     /* a quantity or lots order fills its exact size; the collateral follows the fill price */
@@ -1372,11 +1374,12 @@ export class Engine {
         this.emit(acc.id)
         return
       }
-      /* fills at the target price (deterministic; documented assumption) */
+      /* Execution guarantee (ADR 0069): limit and stop orders both fill at their
+         target price, also when the market gaps through it (zero slippage). */
       const live = this.md.tradeable(cur.market)
       if (!live.ok) { await c.query('ROLLBACK'); return }
       await c.query("INSERT INTO trading_events(account_id,kind,detail) VALUES ($1,'order_triggered',$2)",[acc.id,JSON.stringify({order:cur.id,mark:live.mark})])
-      await this.#fill(c, acc, cur, cur.order_type === 'stop' ? live.mark : D(cur.target_price).toString(), cur.sl_price, cur.tp_price, cur.order_type === 'stop')
+      await this.#fill(c, acc, cur, D(cur.target_price).toString(), cur.sl_price, cur.tp_price, false)
       if (acc.account_type === 'challenge') await this.#challengeRiskTx(c, (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [acc.id])).rows[0])
       await c.query('COMMIT')
       this.emit(acc.id)
@@ -1413,7 +1416,11 @@ export class Engine {
       if (!m || !this.md.tradeable(cur.market).ok) { await c.query('ROLLBACK'); return }
       const currentReason = this.#exitReason(cur, D(m.mark), positionMetrics(cur, this.md).net, D(cur.margin))
       if (!currentReason) { await c.query('ROLLBACK'); return }
-      await this.#closeTx(c, cur, m.mark, currentReason)
+      /* Execution guarantee (ADR 0069): a stop-loss or take-profit closes AT its
+         level, even when the mark has gapped through it (news, illiquid
+         moves); liquidation and rule closes use the mark. */
+      const exitPrice = currentReason === 'sl' ? cur.sl_price : currentReason === 'tp' ? cur.tp_price : m.mark
+      await this.#closeTx(c, cur, exitPrice, currentReason)
       await this.#trialRiskTx(c,(await c.query('SELECT * FROM demo_accounts WHERE id=$1',[p.account_id])).rows[0])
       if ((await c.query('SELECT account_type FROM demo_accounts WHERE id=$1',[p.account_id])).rows[0].account_type === 'challenge')
         await this.#challengeRiskTx(c,(await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE',[p.account_id])).rows[0])

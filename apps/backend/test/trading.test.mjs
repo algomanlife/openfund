@@ -47,9 +47,9 @@ const w2 = privateKeyToAccount(generatePrivateKey())
 const MKT = 'BTC/USD'
 
 /* independent Gains-math expectations (plain JS — never the engine's code):
-   BTC/USD: fee 0.035%/side on INITIAL notional; fixed spread 0.005%/side
-   (long opens buying above mark, closes selling below mark) */
-const FEE = 0.035, SPR = 0.005
+   BTC/USD: fee 0.035%/side on INITIAL notional; zero spread on every market,
+   stop-loss and take-profit fill at their level (ADR 0069) */
+const FEE = 0.035, SPR = 0
 const fx = (mark, side, dir) => (side === 'long') === (dir === 'open')
   ? mark * (1 + SPR / 100) : mark * (1 - SPR / 100)
 const near = (a, b, tol = 0.02) => Math.abs(Number(a) - b) < tol
@@ -93,15 +93,15 @@ const clean = async (userId) => {
   const r = await j('POST', '/trading/order', order, C1, { 'Idempotency-Key': 'long-1' })
   ok('market long filled', r.status === 200 && r.data.position?.status === 'open', JSON.stringify(r.data).slice(0, 150))
   const pos = r.data.position
-  const expEntry = fx(50000, 'long', 'open'); global.EXPE = expEntry            /* 50002.5 */
-  ok('entry = mark + spread (50002.50)', near(pos?.entry_price, expEntry, 0.01), pos?.entry_price)
+  const expEntry = fx(50000, 'long', 'open'); global.EXPE = expEntry            /* 50000 (zero spread) */
+  ok('entry = mark, zero spread (50000.00)', near(pos?.entry_price, expEntry, 0.01), pos?.entry_price)
   ok('quantity = notional/entry ≈ 0.19999', near(pos?.quantity, 10000 / expEntry, 0.0001), pos?.quantity)
   ok('open fee = 0.035% of 10k notional (3.50)', near(pos?.open_fee, 3.5, 0.001), pos?.open_fee)
 
   const st = await j('GET', '/trading/state', null, C1)
   ok('balance = 100000 - 3.5 fee', near(st.data.account.balance, 99996.5, 0.01), st.data.account.balance)
   ok('used margin = 1000', st.data.account.used_margin === '1000.00')
-  ok('free margin includes open spread loss', near(st.data.account.free_margin, 98996.5 + (50000-expEntry)*(10000/expEntry), 0.01), st.data.account.free_margin)
+  ok('free margin: no spread loss at open', near(st.data.account.free_margin, 98996.5 + (50000-expEntry)*(10000/expEntry), 0.01), st.data.account.free_margin)
 
   /* live PnL at 51000: qty × (mark − entry) — presentation uses the raw mark */
   await marketDataPrice(MKT, '51000')
@@ -116,12 +116,12 @@ const clean = async (userId) => {
   const cnt = await pool.query('SELECT count(*)::int c FROM trading_positions WHERE user_id=$1', [U1])
   ok('still exactly one position', cnt.rows[0].c === 1)
 
-  /* close at 51000 → exit = mark − spread; fee on INITIAL notional (3.5) */
+  /* close at 51000 → exit = mark (zero spread); fee on INITIAL notional (3.5) */
   const expExit = fx(51000, 'long', 'close')
   const expNet = (10000 / expEntry) * (expExit - expEntry) - 10000 * FEE / 100; global.EXPN = expNet
   const close = await j('POST', `/trading/positions/${pos.id}/close`, {}, C1)
   if (!close.data?.position) console.log('CLOSE-DEBUG:', close.status, JSON.stringify(close.data).slice(0, 200))
-  ok('close: exit = mark − spread (50997.50)', near(close.data.position.exit_price, expExit, 0.01), close.data.position.exit_price)
+  ok('close: exit = mark, zero spread (51000.00)', near(close.data.position.exit_price, expExit, 0.01), close.data.position.exit_price)
   ok('close fee on INITIAL notional (3.50)', near(close.data.position.close_fee, 3.5, 0.001), close.data.position.close_fee)
   ok('realized ≈ +195.47 (Gains math)', near(close.data.position.realized_pnl, expNet, 0.01), close.data.position.realized_pnl)
   const st3 = await j('GET', '/trading/state', null, C1)
@@ -143,7 +143,7 @@ const clean = async (userId) => {
   ok('market short filled', r.data.position?.status === 'open')
   await marketDataPrice(MKT, '50200')    /* price up → short loses 0.05*200 = 10 */
   const close = await j('POST', `/trading/positions/${r.data.position.id}/close`, {}, C1)
-  /* short: entry 50000−spread, exit 50200+spread, fees 0.875/side (0.035% of 2500) */
+  /* short: entry 50000, exit 50200 (zero spread), fees 0.875/side (0.035% of 2500) */
   const sEntry = fx(50000, 'short', 'open'), sExit = fx(50200, 'short', 'close')
   const sNet = (2500 / sEntry) * (sEntry - sExit) - 2500 * FEE / 100
   const net = D(close.data.position.realized_pnl)
@@ -196,18 +196,18 @@ const clean = async (userId) => {
   await marketDataPrice(MKT, '50500')
   await new Promise(r => setTimeout(r, 2000))
   const st = await j('GET', '/trading/state', null, C1)
-  ok('stop triggered at executable mark plus spread', st.data.positions.some(p => p.entry_price === '50502.525'))
+  ok('stop triggered at the mark, zero spread', st.data.positions.some(p => Number(p.entry_price) === 50500), JSON.stringify(st.data.positions.map(p => p.entry_price)))
   if (st.data.positions[0]) await j('POST', `/trading/positions/${st.data.positions[0].id}/close`, {}, C1)
 }
 
 /* ================= 6b. QUANTITY AND LOTS ORDERS (ADR 0064) ================= */
 {
   await marketDataPrice(MKT, '50000')
-  const entry = fx(50000, 'long', 'open')                 /* 50002.5 */
+  const entry = fx(50000, 'long', 'open')                 /* 50000, zero spread */
   /* quantity: filled exactly; collateral = quantity × entry / leverage, rounded up */
   const q = await j('POST', '/trading/order', { market: MKT, side: 'long', order_type: 'market', size_mode: 'quantity', quantity: '0.2', leverage: 10 }, C1, { 'Idempotency-Key': 'qty-1' })
   ok('quantity order fills the exact quantity', q.status === 200 && Number(q.data.position?.quantity) === 0.2, JSON.stringify(q.data).slice(0, 160))
-  ok('quantity order collateral = 0.2 × 50002.5 / 10', near(q.data.position?.margin, 0.2 * entry / 10, 0.000001), q.data.position?.margin)
+  ok('quantity order collateral = 0.2 × 50000 / 10', near(q.data.position?.margin, 0.2 * entry / 10, 0.000001), q.data.position?.margin)
   const pv = await j('POST', '/trading/preview', { market: MKT, side: 'long', order_type: 'market', size_mode: 'lots', lots: '0.15', leverage: 10 }, C1)
   ok('lots preview: 0.15 lot of BTC (1 lot = 1 BTC) is 0.15 BTC', pv.status === 200 && Number(pv.data.quantity) === 0.15 && pv.data.size_mode === 'lots' && pv.data.contract_size === '1', JSON.stringify(pv.data).slice(0, 200))
   const l = await j('POST', '/trading/order', { market: MKT, side: 'long', order_type: 'market', size_mode: 'lots', lots: '0.15', leverage: 10 }, C1, { 'Idempotency-Key': 'lots-1' })
@@ -244,11 +244,11 @@ const clean = async (userId) => {
 {
   await marketDataPrice(MKT, '50000')
   const r = await j('POST', '/trading/order', { market: MKT, side: 'long', order_type: 'market', margin: 1000, leverage: 5, sl: 49500 }, C1, { 'Idempotency-Key': 'sl-1' })
-  await marketDataPrice(MKT, '49400')   /* crosses SL */
+  await marketDataPrice(MKT, '49400')   /* gaps through SL */
   await new Promise(r2 => setTimeout(r2, 2000))
   const st = await j('GET', '/trading/state', null, C1)
   ok('SL executed (exit_reason=sl)', st.data.history.some(h => h.exit_reason === 'sl'))
-  ok('SL exit = mark − spread', near(st.data.history.find(h => h.exit_reason === 'sl')?.exit_price, fx(49400, 'long', 'close'), 0.01))
+  ok('SL gap fills at the stop level (49500), not the mark', near(st.data.history.find(h => h.exit_reason === 'sl')?.exit_price, 49500, 0.000001), st.data.history.find(h => h.exit_reason === 'sl')?.exit_price)
 
   await marketDataPrice(MKT, '50000')
   const r2 = await j('POST', '/trading/order', { market: MKT, side: 'long', order_type: 'market', margin: 1000, leverage: 5, tp: 50800 }, C1, { 'Idempotency-Key': 'tp-1' })
@@ -256,6 +256,7 @@ const clean = async (userId) => {
   await new Promise(r3 => setTimeout(r3, 2000))
   const st2 = await j('GET', '/trading/state', null, C1)
   ok('TP executed (exit_reason=tp)', st2.data.history.some(h => h.exit_reason === 'tp'))
+  ok('TP fills at the target level (50800), not the mark', near(st2.data.history.find(h => h.exit_reason === 'tp')?.exit_price, 50800, 0.000001), st2.data.history.find(h => h.exit_reason === 'tp')?.exit_price)
 }
 
 /* ================= 8. LIQUIDATION ================= */

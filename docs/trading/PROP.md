@@ -12,7 +12,7 @@ The Prop wallet sign-in policy uses Arbitrum One (`42161`), like every other rou
 
 The server supplies execution marks from its own Gains feed; the browser cannot set an execution price. Requests validate market, direction, margin, leverage and protection levels. An owned idempotency key returns the recorded result on retries; a conflicting payload is rejected. Account locks and PostgreSQL transactions protect mutation ordering.
 
-Market orders fill using the documented spread policy. Pending limit/stop orders are monitored by the in-process engine, approximately once per second; crossing the trigger invokes a fresh risk check. Pending orders do not reserve margin. Cancellation, SL/TP updates and closes lock the account before the affected order or position. Monitoring continues while the Node service runs, independently of the browser.
+Market orders fill at the server's mark with zero spread ([ADR 0069](../decisions/0069-trader-performance-business-model.md)). Pending limit/stop orders are monitored by the in-process engine, approximately once per second; crossing the trigger invokes a fresh risk check. Pending orders do not reserve margin. Cancellation, SL/TP updates and closes lock the account before the affected order or position. Monitoring continues while the Node service runs, independently of the browser.
 
 Partial close allocates quantity, margin and opening fee proportionally. A closed slice references `parent_position_id`; the remaining position retains provenance and protection. Ledger settlement and close-request idempotency are atomic. A restart reloads persisted records; this design currently requires a single engine process.
 
@@ -33,9 +33,9 @@ free margin = max(0, equity − used margin)
 
 Opening validation also caps usable margin by cash balance minus used margin and includes the opening fee. Unrealized profit does not create additional reusable cash collateral. Missing or older-than-five-second marks produce unknown valuation fields and block unsafe execution. Leverage is bounded using market metadata and account checks.
 
-Fee percentages on margin × leverage are BTC/ETH **0.035%**, other crypto **0.05%**, forex **0.012%**, and fallback **0.06%**, per side. Spread percentages are BTC/ETH **0.005%**, other crypto **0%**, forex **0.005%**, commodities **0.02%**, and fallback **0.01%**. These are repository simulation policy, not current venue fees. [Source](../../apps/backend/trading-math.js).
+Fee percentages on margin × leverage are BTC/ETH **0.035%**, other crypto **0.05%**, forex **0.012%**, and fallback **0.06%**, per side. The spread is **0%** on every market (execution guarantee, ADR 0069; until 2026-11-29 it was 0.005% for BTC/ETH and forex, 0.02% for commodities and 0.01% by default). These are repository simulation policy, not current venue fees. [Source](../../apps/backend/trading-math.js).
 
-Liquidation solves the simulation's maintenance condition using executable exit spread and closing fee; default maintenance collateral is 10% of margin (`SIM_MAINT_PCT`). Limit fills retain their target-price bound; stop orders use the fresh executable mark plus spread after crossing, including gaps. There is no depth-based slippage, stop-gap execution guarantee, funding or borrowing accumulator, multi-collateral settlement, or Gains v10 contract parity.
+Liquidation solves the simulation's maintenance condition using executable exit spread and closing fee; default maintenance collateral is 10% of margin (`SIM_MAINT_PCT`). Limit and stop orders fill at their target price, also when the price gaps through it. Stop-loss and take-profit close at their own level, also on a gap (including news); liquidation and plan-rule breaches close at the mark. There is no depth-based slippage, funding or borrowing accumulator, multi-collateral settlement, or Gains v10 contract parity.
 
 ## PnL, drawdown and reporting
 
