@@ -12,7 +12,10 @@
 import pg from 'pg'
 import { PLAN_SEEDS as plans } from './plan-catalog.js'
 
-const url = process.env.DATABASE_URL || 'postgres://openfund_cms:openfund_local_dev@127.0.0.1:5432/openfund_cms'
+/* Same role as migrate.js: MIGRATION_DATABASE_URL (the owner/migration role,
+   OF-2026-11-12) when set, so the catalog is applied even when the API runs on
+   a DML-only DATABASE_URL. Unset = DATABASE_URL (unchanged). */
+const url = process.env.MIGRATION_DATABASE_URL || process.env.DATABASE_URL || 'postgres://openfund_cms:openfund_local_dev@127.0.0.1:5432/openfund_cms'
 const pool = new pg.Pool({ connectionString: url })
 for (const p of plans) {
   const { rows: [row] } = await pool.query(

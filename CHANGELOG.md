@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
+
 ## v0.9.3 — 2026-11-29
 
 - **Delivery pipeline: one test run per pull request (ADR 0070).** The 39-minute `Backend` job now runs as five parallel parts (api, terminal, two page groups, presentation), with the required `Backend (API + engine)` check aggregating them, so a failure names its part and only that part is re-run. On pull requests, `Release package gates` no longer repeats the suites `Backend` already ran on the same commit; it still runs its release-only suites and all packaging, and a test fails if a skipped suite ever leaves CI. Official builds still run every gate. Browser and Foundry installs retry on network errors; tests never retry automatically. The order from code to release is documented in `docs/development/DELIVERY_PIPELINE.md`.
