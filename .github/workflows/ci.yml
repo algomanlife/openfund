@@ -172,14 +172,22 @@ jobs:
           path: react/
           retention-days: 3
 
-  backend:
-    name: Backend (API + engine)
+  backend-part:
+    # The former single 39-minute job, split into parallel parts with the same
+    # setup and the same steps: a failure names its part, and "Re-run failed
+    # jobs" repeats only that part. The required check "Backend (API + engine)"
+    # is the aggregate job below.
+    name: Backend part (${{ matrix.part }})
     needs: changes
     # A job skipped by `if` reports as passing to required status checks; it is
     # skipped ONLY for documentation-only pull requests (see scripts/ci/changes.mjs).
     if: needs.changes.outputs.run_gates == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [api, terminal, pages-1, pages-2, presentation]
     defaults:
       run:
         working-directory: apps/backend
@@ -241,14 +249,14 @@ jobs:
           done
           curl -fsS http://localhost:8080/health > /dev/null || { echo "health check failed"; exit 1; }
       - name: Test suite (including permanent trial risk and five-category fixtures)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         env:
           TEST_BACKEND_URL: http://localhost:8080
           TEST_PRODUCTION_SIWE_ORIGINS: '1'
           ADMIN_API_TOKEN: ci-admin-token-4f2a
         run: npm run test:all
       - name: Regional runtime and synchronization suites (ADR 0032/0033, disposable databases)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         env:
           PGPASSWORD: openfund_ci
           REGION_TEST_IRAN_URL: postgres://openfund_ci:openfund_ci@localhost:5432/openfund_region_iran_test
@@ -282,8 +290,9 @@ jobs:
         working-directory: .
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
       - name: Browser integration (controlled CMS/Gains and generated test wallets)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -294,172 +303,201 @@ jobs:
             npm run test:browser:audit
           }
       - name: Terminal wallet, order lifecycle and all-tab acceptance
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           TEST_BACKEND_URL: http://localhost:8080
         run: npm run test:browser:completion
       - name: Terminal SL/TP, order review, position overlay and per-wallet chart workspace
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           TEST_BACKEND_URL: http://localhost:8080
         run: npm run test:browser:risk
       - name: Perpetual Gains read-only readiness (one session, wallet change, freshness states, five locales)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           TEST_BACKEND_URL: http://localhost:8080
         run: npm run test:browser:perpetual
       - name: Perpetual UI lifecycle in an isolated simulation (test-only adapter, no transactions)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           TEST_BACKEND_URL: http://localhost:8080
         run: npm run test:browser:perpetual-simulation
       - name: Certificate issuance, exports and public verification
+        if: matrix.part == 'api'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: npm run test:browser:certificates
       - name: Contact page layout, team selection, submission, RTL/LTR and reduced motion
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/contact
         run: npm run test:browser:contact
       - name: Footprint feature flag off (no footprint request, no style entry)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           FOOTPRINT_EXPECT_OFF: '1'
         run: npm run test:browser:footprint
       - name: Language selector (globe, listbox keyboard, bottom sheet, RTL/LTR, reduced motion)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/language-select
         run: npm run test:browser:language-select
       - name: Wallet showcase motion, placement, demo labels, RTL/LTR and reduced motion
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/wallet-showcase
         run: npm run test:browser:wallet-showcase
       - name: Footer alien-trader banner (placement, lazy, live gating, mobile crop, light band, reduced motion)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/footer-banner
         run: npm run test:browser:footer-banner
       - name: Trading objectives page (five locales, themes, catalog numbers, plan tabs, rulebook links, reduced motion)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/trading-objectives
         run: npm run test:browser:trading-objectives
       - name: Labs page (five locales, themes, no-drop state or live drop figures, catalog separation, reduced motion)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/labs
         run: npm run test:browser:labs
       - name: Bug bounty page (five locales, themes, reward cards, scope filter, menu, footer, security.txt, reduced motion)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/bug-bounty
         run: npm run test:browser:bug-bounty
       - name: Terminal guide popup (bundled guide and recorded media, steps, cookie opt-out, menu entry, focus trap, reduced motion, 390/768/1440)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: npm run test:browser:terminal-guide
       - name: Migration to Openfund page (five locales, themes, comparison, request state, reduced motion, challenges card)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/migration
         run: npm run test:browser:migration
       - name: Migration flamingo flight (heads lead in RTL and LTR, never over the copy, always alive, reduced-motion still, recordings)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/migration-flight
         run: npm run test:browser:migration-flight
       - name: Premium League page (five locales, themes, real registration count, live gating, reduced motion, terms)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/tournament
         run: npm run test:browser:tournament
       - name: Premium League neon prize wall (bento tiles, prize list, coupon, equal cards, reflow, live-only motion, reduced motion, recordings)
+        if: matrix.part == 'pages-1'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/prize-wall
         run: npm run test:browser:prize-wall
       - name: Site search (palette, shortcuts, ARIA, Arabic and Persian, five locales, themes, results page, terminal, reduced motion)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/site-search
         run: npm run test:browser:site-search
       - name: Header controls (one height and centre for search, theme, language, terminal entry and wallet; 44 px touch hit areas; seven widths, five locales, both themes, terminal)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/header-controls
         run: npm run test:browser:header-controls
       - name: Terminal Funding and Details tabs (tab order and keys, live Gains values, honest history, account limits, phone views)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/terminal-funding
         run: npm run test:browser:terminal-funding
       - name: Home hero trader journey (stages, flip, funded metal, mobile, reduced motion)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/hero-journey
         run: npm run test:browser:hero-journey
       - name: Header mega menu (hover intent, keyboard, panel, drawer accordion, terminal tiles)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/mega-menu
         run: npm run test:browser:mega-menu
       - name: Open Trade desktop banner (download button outside the window, five platform badges, /apps anchors, keyboard, drawer, pulse recordings)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/open-trade-banner
         run: npm run test:browser:open-trade-banner
       - name: Developer documentation page (sections, sources, search, index, locales)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/developers
         run: npm run test:browser:developers
       - name: Governance council chamber (vote sequence, rules, pause, reduced motion, 5 locales)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/council-chamber
         run: npm run test:browser:council-chamber
       - name: Checkout model banners and conditions (server rules x size, motion gating, RTL/LTR widths)
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/checkout-rules
         run: npm run test:browser:checkout-rules
       - name: Applications page motion, step tabs, real captures, RTL/LTR and reduced motion
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/applications
         run: npm run test:browser:applications
       - name: Market Heatmap and Trade Radar (fixed fixtures and clock; tiles, details, tape, empty states, eight widths)
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -468,12 +506,14 @@ jobs:
       # Real Hyperliquid feed through the backend cache. Informational only:
       # it depends on the network and live markets, so it never fails the job.
       - name: Market Heatmap and Trade Radar real-feed integration (not required)
+        if: matrix.part == 'terminal'
         continue-on-error: true
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: npm run test:browser:heatmap-radar:live
       - name: Terminal layout, bilingual geometry and overflow acceptance
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -481,7 +521,7 @@ jobs:
           npm run test:browser:layout
           TEST_LAYOUT_AUTH=1 npm run test:browser:layout
       - name: Locale availability, wallet header and native theme matrix (sharded)
-        if: needs.changes.outputs.run_presentation_matrices == 'true'
+        if: matrix.part == 'presentation' && (needs.changes.outputs.run_presentation_matrices == 'true')
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -497,52 +537,55 @@ jobs:
             polish-tail POLISH_PART=tail POLISH_OUTPUT=output/playwright/ui-polish/tail AUTO_DARK_OUTPUT=output/playwright/auto-dark node e2e/test-ui-polish.cjs
           npm run test:browser:website
       - name: Direction-aware arrows on every public route in five locales
+        if: matrix.part == 'api'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: npm run test:browser:arrows
       - name: Persian landing viewport, motion and navigation acceptance
+        if: matrix.part == 'pages-2'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: node e2e/test-landing-motion.cjs
       - name: Challenge purchase, invoice and withdrawal browser lifecycle
+        if: matrix.part == 'api'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           TEST_BACKEND_URL: http://localhost:8080
         run: npm run test:browser:purchase
       - name: Purchase-test readiness probe against a local boot (throw-away DePay test keys, no money)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         run: node e2e/test-purchase-readiness.mjs
       - name: Site framing policy (frame-ancestors / X-Frame-Options) against a local boot
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         run: node e2e/test-frame-ancestors.mjs
       - name: Backstage owner browser acceptance
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         env:
           TEST_BACKEND_URL: http://localhost:8080
           ADMIN_API_TOKEN: ci-admin-token-4f2a
         run: node e2e/test-backstage.mjs
       - name: Dastkhat typography (rendered font, font requests and CSP on site, terminal iframe and Backstage)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/typography
         run: npm run test:browser:typography
       - name: Backstage operations sections browser acceptance (fa/en)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         env:
           TEST_BACKEND_URL: http://localhost:8080
           ADMIN_API_TOKEN: ci-admin-token-4f2a
         run: node e2e/test-backstage-operations.mjs
       - name: Coupon campaign link, re-pricing and zero-payment checkout browser acceptance (fa/en)
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -550,7 +593,7 @@ jobs:
           OUTPUT_DIR: output/playwright/coupon-checkout
         run: node e2e/test-coupon-checkout.cjs
       - name: Controlled challenge checkout and simulated payout browser acceptance
-        if: needs.changes.outputs.run_backend_suite == 'true'
+        if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         working-directory: .
         env:
           PGPASSWORD: openfund_ci
@@ -579,19 +622,23 @@ jobs:
           done
           node e2e/test-controlled-challenges.cjs || { cat /tmp/openfund-controlled-browser.log; exit 1; }
       - name: Journey acceptance (session expiry, loss breaches, trading days, inbox, localized checkout)
+        if: matrix.part == 'api'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: npm run test:browser:journeys
       - name: Browser session security (cookie isolation, wallet switch, logout, hostile origin)
+        if: matrix.part == 'api'
         working-directory: .
         env:
           BASE_URL: http://localhost:8080
         run: npm run test:browser:security
       - name: DePay checkout browser acceptance (stub widget, mock chain, signed callbacks)
+        if: matrix.part == 'api'
         working-directory: .
         run: npm run test:browser:depay
       - name: Chart interaction and indicator browser regression
+        if: matrix.part == 'terminal'
         working-directory: .
         env:
           TEST_FRONTEND_URL: http://localhost:8080
@@ -599,7 +646,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: browser-audit
+          name: browser-audit-${{ matrix.part }}
           path: |
             output/playwright/audit/
             output/playwright/ui-polish/
@@ -637,6 +684,24 @@ jobs:
             output/playwright/contact/
           retention-days: 3
 
+  backend:
+    # Required status check. Green only when every part is green (or the parts
+    # were skipped for a documentation-only change, as before the split).
+    name: Backend (API + engine)
+    needs: [changes, backend-part]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every backend part passed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          PARTS: ${{ needs.backend-part.result }}
+        run: |
+          echo "changes=$CHANGES parts=$PARTS"
+          [ "$CHANGES" = success ] || { echo "::error::change classification failed"; exit 1; }
+          case "$PARTS" in success|skipped) ;; *) echo "::error::a backend part did not pass ($PARTS)"; exit 1;; esac
+
   responsive-matrix:
     name: Responsive matrix (shard ${{ matrix.shard }}/3)
     needs: changes
@@ -673,7 +738,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
       - name: Widths, locales, themes, drawer, console and axe matrix
         env:
           MATRIX_SHARD: ${{ matrix.shard }}/3
@@ -727,7 +792,7 @@ jobs:
           npm --prefix apps/backend run migrate
           npm --prefix apps/backend run seed-plans
           npm run build:web
-          npx --no-install playwright install --with-deps chromium
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx --no-install playwright install --with-deps chromium
       - name: Directus 11.17.4, bootstrap (twice) and the Backstage editor role
         run: |
           DIRECTUS_ADMIN_PASSWORD="$(openssl rand -hex 20)"
@@ -1025,9 +1090,9 @@ jobs:
         # follows XDG_CONFIG_HOME, which differs between runner images).
         run: |
           export FOUNDRY_DIR="$RUNNER_TEMP/foundry"
-          curl -fsSL https://foundry.paradigm.xyz -o "$RUNNER_TEMP/foundry-install.sh"
-          bash "$RUNNER_TEMP/foundry-install.sh"
-          "$FOUNDRY_DIR/bin/foundryup" --install stable
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" curl -fsSL https://foundry.paradigm.xyz -o "$RUNNER_TEMP/foundry-install.sh"
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" bash "$RUNNER_TEMP/foundry-install.sh"
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" "$FOUNDRY_DIR/bin/foundryup" --install stable
           echo "$FOUNDRY_DIR/bin" >> "$GITHUB_PATH"
       - name: Build and test
         working-directory: packages/openfund-chain-records
