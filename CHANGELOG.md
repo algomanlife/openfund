@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Smart Money Concepts indicator is Apache-2.0 (ADR 0066).** The owner confirmed Openfund wrote `indicators/smc-v1.pine` independently from scratch, so it joins the other indicator files under Apache-2.0 (previously CC BY-NC-SA 4.0). The file header, licensing records and the rebuilt chart bundle carry the new notice.
+
 ## v0.9.3 — 2026-11-29
 
 - **Delivery pipeline: one test run per pull request (ADR 0070).** The 39-minute `Backend` job now runs as five parallel parts (api, terminal, two page groups, presentation), with the required `Backend (API + engine)` check aggregating them, so a failure names its part and only that part is re-run. On pull requests, `Release package gates` no longer repeats the suites `Backend` already ran on the same commit; it still runs its release-only suites and all packaging, and a test fails if a skipped suite ever leaves CI. Official builds still run every gate. Browser and Foundry installs retry on network errors; tests never retry automatically. The order from code to release is documented in `docs/development/DELIVERY_PIPELINE.md`.
