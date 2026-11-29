@@ -2,21 +2,21 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-11-28**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-11-29**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.9.2](https://github.com/algomanlife/openfund/releases/tag/v0.9.2) — commit `9f64a3de13afff346e81aad0482f5f3d157df9a0`, published 2026-11-28.
-- **Next release:** version not yet allocated — planned; candidate commit not yet tagged. No next version is allocated yet. Open after v0.9.2: the gateway black hole, spacecraft and black hole sound (PR #252) and the items of the 2026-11-27 security assessment. ([evidence](https://github.com/algomanlife/openfund/compare/v0.9.2...main))
+- **Latest official release:** [v0.9.3](https://github.com/algomanlife/openfund/releases/tag/v0.9.3) — commit `2d511a8aa67bdbfece7dd9aeadbc207acc9ab633`, published 2026-11-29.
+- **Next release:** version not yet allocated — planned; candidate commit not yet tagged. No next version is allocated yet. Open after v0.9.3: the Directus database role switch (OF-2026-11-12; plan verified, apply pending owner backup and confirmation) and the IRAN region update. ([evidence](https://github.com/algomanlife/openfund/compare/v0.9.3...main))
 
 ## Services
 
 | Environment | Service | Role | Version | Commit | Official | Verified | Evidence | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GLOBAL — Render | `openfund` | Web/API | 0.9.2 | `9f64a3d` | yes | 2026-11-28 17:12 UTC | [evidence](https://github.com/algomanlife/openfund/actions/runs/46162134809) | The release workflow's chained deploy built the exact v0.9.2 commit on Render and its identity report read version 0.9.2 at 9f64a3d from GLOBAL /version; the live SIWE gate passed. |
-| GLOBAL — Render | `openfund-backstage` | Backstage | 0.9.2 | `9f64a3d` | yes | 2026-11-28 17:12 UTC | [evidence](https://github.com/algomanlife/openfund/actions/runs/46162134809) | The release identity report read commit 9f64a3d from Backstage /health after the v0.9.2 deploy. |
+| GLOBAL — Render | `openfund` | Web/API | 0.9.3 | `2d511a8` | yes | 2026-11-29 16:24 UTC | [evidence](https://github.com/algomanlife/openfund/actions/runs/46280367871) | The release workflow's chained deploy (Render deploy dep-dc65276i0phs73fr7g3g) built the exact v0.9.3 commit; the deployment report read status deployed at 2d511a8 for https://openfi.cloud with the CMS healthy, and the live SIWE gate passed. |
+| GLOBAL — Render | `openfund-backstage` | Backstage | 0.9.3 | `2d511a8` | yes | 2026-11-29 16:24 UTC | [evidence](https://github.com/algomanlife/openfund/actions/runs/46280367871) | The v0.9.3 deployment report verified Backstage at commit 2d511a8 (Render deploy dep-dc6535ui0phs73fra3pg). |
 | GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:11.17.4 | — | — | 2026-11-18 07:40 UTC | [evidence](https://cms.openfi.cloud/server/health) | Independent image identity; health verified, image digest not re-verified on this date. |
 | IRAN — Liara | `openfund-iran` | Web/API | 0.6.5 | `a87804a` | no | 2026-11-20 10:24 UTC | [evidence](https://openfi.live/version) | Built without RELEASE_OFFICIAL (reports official: false). Runs OPENFUND_ROLES=http, so it holds no market data (execution suspended_no_authoritative_marks). On 2026-11-28 the v0.9.2 deploy's two-region identity report got HTTP 502 from IRAN /version (release run 46162134809), so the state above is the last verified one. |
 | IRAN — Liara | `openfund-iran-worker` | Worker | — | — | — | 2026-11-18 07:40 UTC | Liara API GET /v1/projects/openfund-iran-worker | Running (Liara status ACTIVE, defaultSubdomain false). Its commit is not independently attributable: the worker exposes no public route and Liara's release listing was unavailable through the API on this date. |
