@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import express from 'express'
 import http from 'node:http'
-import { localeForCountry, defaultLocale, fallbackLocale, ARAB_LEAGUE_COUNTRIES } from '../geo-locale.js'
+import { localeForCountry, defaultLocale, fallbackLocale, ARAB_LEAGUE_COUNTRIES, SPANISH_COUNTRIES, FRENCH_COUNTRIES, GERMAN_COUNTRIES } from '../geo-locale.js'
 import { trustedCountry, isCloudflareAddress, trustedCountryMiddleware } from '../geo-trust.js'
 import { canonicalConfig, canonicalRedirect, canonicalHostMiddleware, regionChoiceMiddleware } from '../canonical-host.js'
 import { canonicalCondition, geoCondition, evaluate, PAGE_EXACT, PAGE_LOCALES } from '../redirect-policy.js'
@@ -14,7 +14,7 @@ import { runtimeConfigScript } from '../runtime-config.js'
 import { sitemapXml } from '../seo.js'
 
 test('country → default locale (owner decision 3)', () => {
-  const cases = { IR: 'fa', RU: 'ru', CN: 'zh-CN', SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', US: 'en', DE: 'en', GB: 'en',
+  const cases = { IR: 'fa', RU: 'ru', CN: 'zh-CN', SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', US: 'en', DE: 'de', AT: 'de', CH: 'de', ES: 'es', MX: 'es', AR: 'es', FR: 'fr', SN: 'fr', BE: 'en', CA: 'en', GB: 'en', DZ: 'ar', DJ: 'ar',
     TR: 'en', IL: 'en', AF: 'en', TW: 'en', HK: 'en', ir: 'fa', ' ru ': 'ru' }
   for (const [country, locale] of Object.entries(cases)) assert.equal(localeForCountry(country), locale, country)
 })
@@ -23,6 +23,14 @@ test('the Arabic list is exactly the 22 Arab League members', () => {
   assert.equal(ARAB_LEAGUE_COUNTRIES.length, 22)
   assert.equal(new Set(ARAB_LEAGUE_COUNTRIES).size, 22)
   for (const c of ARAB_LEAGUE_COUNTRIES) assert.equal(localeForCountry(c), 'ar')
+})
+
+test('Spanish, French and German country lists never overlap each other or the Arab League', () => {
+  const all = [...SPANISH_COUNTRIES, ...FRENCH_COUNTRIES, ...GERMAN_COUNTRIES, ...ARAB_LEAGUE_COUNTRIES]
+  assert.equal(new Set(all).size, all.length)
+  for (const c of SPANISH_COUNTRIES) assert.equal(localeForCountry(c), 'es', c)
+  for (const c of FRENCH_COUNTRIES) assert.equal(localeForCountry(c), 'fr', c)
+  for (const c of GERMAN_COUNTRIES) assert.equal(localeForCountry(c), 'de', c)
 })
 
 test('unknown, Tor and non-country codes are unknown, never Iran', () => {
@@ -36,7 +44,8 @@ test('unknown, Tor and non-country codes are unknown, never Iran', () => {
 test('fallback locale: English unless the region configures another supported locale', () => {
   assert.equal(fallbackLocale({}), 'en')
   assert.equal(fallbackLocale({ GEO_FALLBACK_LOCALE: 'fa' }), 'fa')
-  assert.throws(() => fallbackLocale({ GEO_FALLBACK_LOCALE: 'de' }), /GEO_FALLBACK_LOCALE/)
+  assert.equal(fallbackLocale({ GEO_FALLBACK_LOCALE: 'de' }), 'de')
+  assert.throws(() => fallbackLocale({ GEO_FALLBACK_LOCALE: 'it' }), /GEO_FALLBACK_LOCALE/)
 })
 
 test('CF-IPCountry is trusted only from a Cloudflare address', () => {
@@ -81,8 +90,8 @@ const ROUTES = routeInventory()
 
 test('route inventory covers the real API, including the authenticated reads', () => {
   assert.ok(ROUTES.length > 250, `found ${ROUTES.length} routes`)
-  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce', '/sync/v1/events',
-    '/sync/v1/hello', '/admin/regional', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
+  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce',
+    '/admin/runtime', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
     assert.ok(ROUTES.some(r => sample(r.path) === path), `${path} not in the inventory`)
 })
 
@@ -216,7 +225,7 @@ test('ip-database mode: the platform-written hop decides; forged headers and CF-
   assert.equal(r.resolve({ 'x-forwarded-for': '10.42.0.7' }, '10.42.0.7'), null, 'too few hops → unknown, never the forged entry')
   assert.equal(defaultLocale(r.resolve({ 'x-forwarded-for': '1.0.2.3, 10.42.0.7' }, ''), 'fa'), 'zh-CN')
   assert.equal(defaultLocale(r.resolve({ 'x-forwarded-for': '3.4.5.6, 10.42.0.7' }, ''), 'fa'), 'en')
-  assert.equal(defaultLocale(r.resolve({ 'x-forwarded-for': '2001:db8::1, 10.42.0.7' }, ''), 'fa'), 'en', 'IPv6 visitor: looked up (DE), not the regional fallback')
+  assert.equal(defaultLocale(r.resolve({ 'x-forwarded-for': '2001:db8::1, 10.42.0.7' }, ''), 'fa'), 'de', 'IPv6 visitor: looked up (DE), not the regional fallback')
   assert.equal(defaultLocale(r.resolve({ 'x-forwarded-for': '2001:db9::1, 10.42.0.7' }, ''), 'fa'), 'fa', 'unlisted IPv6 → regional fallback')
   assert.equal(forwardedAddress({ 'x-forwarded-for': 'a, b, c' }, 's', 1), 'c')
   assert.equal(forwardedAddress({}, 's', 1), 's')

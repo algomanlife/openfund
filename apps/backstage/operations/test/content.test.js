@@ -49,7 +49,7 @@ test('fields lists route copy with Directus state; without a token reads are pub
   assert.ok(page.fields.some(f => f.key === homeRecord.key && f.status === 'draft' && f.translationId === 70))
   assert.equal(directus.calls[0].auth, undefined, 'no token is sent when none is configured')
   await assert.rejects(readOnly.prepareSave({ kind: 'message', key: homeRecord.key, locale: 'en', value: 'x' }), /content_writes_disabled/)
-  await assert.rejects(readOnly.fields({ view: 'home', locale: 'de' }), /invalid_locale/)
+  await assert.rejects(readOnly.fields({ view: 'home', locale: 'it' }), /invalid_locale/)
   await assert.rejects(readOnly.fields({ view: 'nope', locale: 'en' }), /route_not_found/)
 })
 

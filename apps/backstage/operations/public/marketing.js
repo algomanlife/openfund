@@ -3,7 +3,7 @@
  * model. The server (campaigns.js) is the authority for every rule; this
  * module only collects input, previews it and shows exact outcomes. */
 import { arrow } from './dir-arrow.js'
-const LOCALES = [['fa', 'فارسی', 'rtl'], ['en', 'English', 'ltr'], ['ar', 'العربية', 'rtl'], ['ru', 'Русский', 'ltr'], ['zh-CN', '简体中文', 'ltr']]
+const LOCALES = [['fa', 'فارسی', 'rtl'], ['en', 'English', 'ltr'], ['ar', 'العربية', 'rtl'], ['ru', 'Русский', 'ltr'], ['zh-CN', '简体中文', 'ltr'], ['es', 'Español', 'ltr'], ['fr', 'Français', 'ltr'], ['de', 'Deutsch', 'ltr']]
 const PAGES = ['all', 'home', 'challenges', 'information', 'terminal', 'portfolio'], REGIONS = ['GLOBAL', 'IRAN']
 
 export function createMarketing({ el, t, labels, button, field, badge, technical, number, date, dialog, announce, render, csrf }) {

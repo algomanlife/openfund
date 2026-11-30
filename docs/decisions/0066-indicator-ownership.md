@@ -17,15 +17,20 @@ V5, Price Action Concepts and Smart Money Concepts) and their two libraries
 | `indicators/pac v1.pine` | Apache-2.0, "Copyright 2026 Openfund" |
 | `indicators/Overlayslibrary.pine` | Apache-2.0, "Copyright 2026 Openfund" |
 | `indicators/sdk.pine` | Apache-2.0, "Copyright 2026 Openfund" |
-| `indicators/smc-v1.pine` | CC BY-NC-SA 4.0, "© Openfund", the licence the file states |
+| `indicators/smc-v1.pine` | Apache-2.0, "Copyright 2026 Openfund" (since 2026-11-29; previously CC BY-NC-SA 4.0) |
 
 ## Consequences
 
 - Each Apache-2.0 file carries an `SPDX-License-Identifier` header;
   `indicators/LICENSE` holds the licence text. The Terms of Use state the
   ownership.
-- `smc-v1.pine` keeps the licence it was published under. Changing it is a
-  separate owner decision.
+- `smc-v1.pine` moved from CC BY-NC-SA 4.0 to Apache-2.0 on 2026-11-29 by
+  owner decision. The owner confirmed that Openfund wrote the file
+  independently, from scratch: it takes its concepts (market structure,
+  order blocks, fair value gaps, equal highs and lows, premium and discount
+  zones) from general Smart Money Concepts practice, which copyright does not
+  protect, and copies no third-party code. Concepts and names of
+  well-known trading techniques are not anyone's property; code is.
 - The Openfund name and logo stay outside the open-source grant
   ([ADR 0060](0060-open-source-license.md)).
 - The indicators remain observational: no signal feeds orders, accounts, risk

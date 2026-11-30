@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.statusCode = 404; return res.end() }
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     if (path.extname(url)) { res.statusCode = 404; return res.end() }
-    if (!/^\/(?:fa|en|ar|ru|zh-CN)\//.test(url)) { res.statusCode = 404; res.setHeader('content-type', 'application/json'); return res.end('{}') }
+    if (!/^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\//.test(url)) { res.statusCode = 404; res.setHeader('content-type', 'application/json'); return res.end('{}') }
     file = path.join(ROOT, 'index.html')
   }
   res.setHeader('content-type', TYPES[path.extname(file)] || 'application/octet-stream')
@@ -90,7 +90,7 @@ await browser.close(); server.close()
 
 /* internal links that resolve to no known page */
 const known = new Set(Object.entries(catalog).flatMap(([route, byLocale]) => Object.keys(byLocale).map(l => `/${l}/${route}`)))
-const dynamic = /^\/(?:fa|en|ar|ru|zh-CN)\/(?:prop|perpetual|checkout|tools\/|learn\/|faq\/q\/|governance\/|tournament(?:\/terms)?$|trading-objectives$|labs$|migrate$|search$|certificate-verification$|ref\/|operations\/)/
+const dynamic = /^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\/(?:prop|perpetual|checkout|tools\/|learn\/|faq\/q\/|governance\/|tournament(?:\/terms)?$|trading-objectives$|labs$|migrate$|search$|certificate-verification$|ref\/|operations\/)/
 const broken = new Map(), inbound = new Map()
 for (const a of audit) for (const l of a.links) {
   inbound.set(l.href, (inbound.get(l.href) || 0) + 1)

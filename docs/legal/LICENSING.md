@@ -37,8 +37,9 @@ It does not repeat the historical bundle or production audit below.
   documents and the brandbook were regenerated with Dastkhat; see the
   [retired registry](../development/RETIRED.md).
 - **Indicators:** the optimization merge (#170) did not relicense them.
-  Preserve the existing CC BY-NC-SA notice and file-specific provenance
-  questions. The runtime's AGPL license is a separate scope.
+  All five indicator files are Apache-2.0 since 2026-11-29 (ADR 0066;
+  `smc-v1.pine` moved from CC BY-NC-SA 4.0 after the owner confirmed it was
+  written independently). The runtime's AGPL license is a separate scope.
 - **Desktop:** #171 adds a 0.0.3 candidate and signing pipeline. CI build,
   acceptance, packaging and integrity steps passed on four targets; macOS x64
   artifact upload failed with a GitHub timeout
@@ -100,7 +101,7 @@ manifest or embedded font metadata, not inferred from neighbours.
 | Dastkhat, Dastkhat Arabic and Dastkhat FaNum variable fonts (`assets/fonts/dastkhat/`) | Dastyar (Dastkhat Project Authors), based on Vazirmatn by Saber Rastikerdar | SIL OFL 1.1, no Reserved Font Name | None (unmodified WOFF2 copies) | Ship OFL text and upstream notices; do not sell the fonts alone | Met (`assets/fonts/dastkhat/OFL.txt`, `FONTLOG.txt`, `THIRD-PARTY-NOTICES.txt`; v1.210, pinned commit `ac5b01542f36`, SHA-256 in `SOURCE.json`) |
 | Ubuntu font (`ubuntu-400/700.ttf`) | Canonical | Ubuntu Font Licence 1.0 | None | Ship licence with the fonts | **Fixed in this change**: `assets/Ubuntu-LICENSE.txt` added (text taken from the brandbook archive, where it already shipped) |
 | Irancell fonts (`irancell-*.ttf`) and renamed copies (`openfund-1…5.ttf`, `openfund-persian-*-v4.woff2`) | Irancell (MTN Irancell) per embedded metadata | "All rights reserved"; no license recorded | — | — | **Resolved by removal (2026-11-21)**: no copies remain in the tree; see [retired registry](../development/RETIRED.md) |
-| Pine indicators (`indicators/`) | Openfund (owner decision 2026-11-28, [ADR 0066](../decisions/0066-indicator-ownership.md)) | Apache-2.0 (four files, `indicators/LICENSE`); `smc-v1.pine` CC BY-NC-SA 4.0 as stated in the file | Optimized November 2026 ([ADR 0048](../decisions/0048-pine-indicator-optimization-and-provenance.md)) | Keep the file headers | Resolved ([item 3](#pine-indicator-sources)) |
+| Pine indicators (`indicators/`) | Openfund (owner decision 2026-11-28, [ADR 0066](../decisions/0066-indicator-ownership.md)) | Apache-2.0 (all five files, `indicators/LICENSE`; `smc-v1.pine` since 2026-11-29) | Optimized November 2026 ([ADR 0048](../decisions/0048-pine-indicator-optimization-and-provenance.md)) | Keep the file headers | Resolved ([item 3](#pine-indicator-sources)) |
 | Service logos (Gains, Vela, TradingView, DePay, Render, Liara, Bitpin, Hyperliquid, GMX, MetaMask, Rabby, social glyphs) | Brand owners / Simple Icons | Brand terms / CC0 | Per [Public-brand-assets.txt](../../apps/web-react/public/assets/notices/Public-brand-assets.txt) | Brand guidelines | Documented; `dist/` copy of the notice re-synced in this change |
 | Day/night toggle design | Hamzeh Ghoreyshi | MIT | Adapted | Keep notice | Met |
 | Trade Radar logic (`apps/backend/radar.js`, `features/radar/RadarPage.tsx`) | drkxbt/whales `34d5575` | MIT | Re-implemented and modified ([provenance](../../third_party/drkxbt-whales/PROVENANCE.md)) | Keep copyright and permission notice | Met: LICENSE/NOTICE in `third_party/`, shipped in `assets/notices/` |
@@ -140,7 +141,9 @@ manifest or embedded font metadata, not inferred from neighbours.
    `Open algo v5.pine`, `pac v1.pine`, `Overlayslibrary.pine` and `sdk.pine`
    are Apache-2.0 (`SPDX-License-Identifier: Apache-2.0`, "Copyright 2026
    Openfund", [indicators/LICENSE](../../indicators/LICENSE)). `smc-v1.pine`
-   keeps the licence it states, CC BY-NC-SA 4.0 with "© Openfund". The earlier
+   is Apache-2.0 too since 2026-11-29: the owner confirmed Openfund wrote it
+   independently from scratch, and its earlier CC BY-NC-SA 4.0 notice was
+   replaced. The earlier
    provenance review is kept as a
    [historical record](history/PINE_PROVENANCE_REVIEW_2026-11.md).
 4. `@metamask/eth-json-rpc-provider` declares no license.

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tokens = value => (value.match(/\$\{[^}]+\}|\{\{[^}]+\}\}|\{[A-Za-z_][\w.]*\}/g) || []).sort()
 const errors = []
-for (const locale of ['ar', 'ru', 'zh-CN']) for (const path of [`src/i18n/content/${locale}.json`, `src/i18n/messages/${locale}.ts`]) {
+for (const locale of ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) for (const path of [`src/i18n/content/${locale}.json`, `src/i18n/messages/${locale}.ts`]) {
   const source = ts.createSourceFile(path, readFileSync(join(root, path), 'utf8'), ts.ScriptTarget.Latest, true, path.endsWith('.json') ? ts.ScriptKind.JSON : ts.ScriptKind.TS)
   function visit(node) {
     if (ts.isObjectLiteralExpression(node)) {

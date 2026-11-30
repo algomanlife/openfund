@@ -6,7 +6,7 @@ import source from '../../../../../docs/developer-portal/sections.json'
 import persian from './sections.fa.json'
 import { getCmsJson } from '../../cms/client'
 
-export type DocLocale = 'fa' | 'en' | 'ar' | 'ru' | 'zh-CN'
+export type DocLocale = 'fa' | 'en' | 'ar' | 'ru' | 'zh-CN' | 'es' | 'fr' | 'de'
 export interface DevDocSection {
   slug: string; section: string; sort: number; sourcePath: string; lastVerifiedCommit: string; lastVerifiedAt: string
   title: Partial<Record<DocLocale, string>> & { en: string }; body: Partial<Record<DocLocale, string>> & { en: string }
@@ -24,7 +24,7 @@ export const bundledDeveloperDocs: DevDocSection[] = source.sections
 
 type Row = { slug: string; section?: string; sort?: number; source_path?: string; last_verified_commit?: string; last_verified_at?: string
   translations?: { language_code: string; title?: string; body?: string }[] }
-const LOCALES: DocLocale[] = ['fa', 'en', 'ar', 'ru', 'zh-CN']
+const LOCALES: DocLocale[] = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const SAFE_PATH = /^[\w./-]+$/
 
 /** Published Directus rows merged over the bundled copy (null when Directus is unreachable). */

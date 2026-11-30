@@ -35,11 +35,12 @@ field('terminal_section_translations', 'section_id', 'integer', {'interface': 's
 TERMINAL_LANGUAGES = [
     {'text': 'فارسی', 'value': 'fa'}, {'text': 'English', 'value': 'en'},
     {'text': 'العربية', 'value': 'ar'}, {'text': 'Русский', 'value': 'ru'}, {'text': '简体中文', 'value': 'zh-CN'},
+    {'text': 'Español', 'value': 'es'}, {'text': 'Français', 'value': 'fr'}, {'text': 'Deutsch', 'value': 'de'},
 ]
 field('terminal_section_translations', 'language_code', 'string', {'interface': 'select-dropdown', 'options': {'choices': TERMINAL_LANGUAGES}})
 language_field = next(x for x in call('GET', '/fields/terminal_section_translations') if x['field'] == 'language_code')
 have = {c.get('value') for c in (((language_field.get('meta') or {}).get('options') or {}).get('choices') or [])}
-if not {'fa', 'en', 'ar', 'ru', 'zh-CN'} <= have:
+if not {'fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'} <= have:
     call('PATCH', '/fields/terminal_section_translations/language_code', {'meta': {'interface': 'select-dropdown', 'options': {'choices': TERMINAL_LANGUAGES}}})
 field('terminal_section_translations', 'title', 'text')
 field('terminal_section_translations', 'body', 'text', {'interface': 'input-multiline'})

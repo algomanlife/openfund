@@ -382,7 +382,7 @@
       "official_source": "https://github.com/vitejs/vite",
       "license": "MIT",
       "installed": {
-        "version": "8.3.8",
+        "version": "8.4.0",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "vite"
       },
@@ -405,7 +405,7 @@
       },
       "compatibility": {
         "status": "candidate-unreviewed",
-        "evidence": "with @vitejs/plugin-react 6.3.0: typecheck, build:web, test:web; browser wallet, purchase, DePay, charts, layout, risk, completion, responsive; landing pixel-identical to the Vite 6 build in en, fa and 390 px"
+        "evidence": "PR #276 updates the web lockfile to Vite 8.4.0; Codex synchronized the registry; current-head web build and browser CI required before merge."
       },
       "last_upgrade": "2026-11-12 (candidate 8.3.8 with @vitejs/plugin-react 6.3.0; not yet reviewed)",
       "tests": [
@@ -543,7 +543,7 @@
       "official_source": "https://github.com/wevm/viem",
       "license": "MIT",
       "installed": {
-        "version": "2.58.2",
+        "version": "2.58.8",
         "lockfile": "apps/backend/package-lock.json",
         "package": "viem"
       },
@@ -566,8 +566,8 @@
         "never_auto_merge": true
       },
       "compatibility": {
-        "status": "current-patch-behind",
-        "evidence": "npm run test:backend"
+        "status": "candidate-unreviewed",
+        "evidence": "PR #275 updates the backend lockfile to 2.58.8; Codex synchronized the registry; current-head SIWE and purchase CI required before merge."
       },
       "last_upgrade": "see lockfile history",
       "tests": [
@@ -618,3 +618,4 @@
     }
   ]
 }
+
