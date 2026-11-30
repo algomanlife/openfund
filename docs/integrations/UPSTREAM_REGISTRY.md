@@ -228,4 +228,3 @@ The process for changing any of these is in [Dependency governance](../developme
 - **Tests:** npm --prefix packages/open-oracle test; npm --prefix packages/open-oracle run typecheck; npm --prefix packages/open-oracle run validate:live
 - **Update procedure:** Review official price semantics, timestamps, schemas and terms; rerun deterministic tests and public-data conformance before changing configuration versions.
 - **Risks:** Live provider access was unavailable during implementation. Unverified economic equivalences remain source-scoped. External redistribution is disabled until usage rights are verified.
-
