@@ -110,7 +110,11 @@ services:
     autoDeployTrigger: off
     healthCheckPath: /health
     buildCommand: node scripts/release/render-build.mjs
-    startCommand: npm run migrate --prefix apps/backend && npm start --prefix apps/backend
+    # Every start applies the additive migrations, then the versioned plan
+    # catalog (seed-plans replaces a stored plan only when the catalog carries a
+    # higher catalogVersion; owner edits at a higher version are kept), then
+    # starts the server. infra/render/validate-blueprint.mjs enforces this order.
+    startCommand: npm run migrate --prefix apps/backend && npm run seed-plans --prefix apps/backend && npm start --prefix apps/backend
     envVars:
       - key: NODE_VERSION
         value: "26"

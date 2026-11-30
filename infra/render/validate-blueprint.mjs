@@ -82,6 +82,17 @@ for (const s of services) {
     else ok(`${id}: health ${s.healthCheckPath}`)
   }
 
+  /* The API service applies the plan catalog on every start: without
+     seed-plans a catalog decision (for example ADR 0061's leverage) never
+     reaches production (found 2026-11-29). Order: migrate, seed-plans, start. */
+  if (s.name === 'openfund') {
+    const steps = String(s.startCommand || '').split('&&').map(x => x.trim())
+    const at = re => steps.findIndex(x => re.test(x))
+    const [m, p, st] = [at(/run migrate\b/), at(/run seed-plans\b/), at(/npm start\b/)]
+    if (m < 0 || p < 0 || st < 0 || !(m < p && p < st)) fail(`${id}: startCommand must run migrate, then seed-plans, then start (got ${JSON.stringify(s.startCommand)})`)
+    else ok(`${id}: start applies migrations and the plan catalog before the server`)
+  }
+
   if (s.disk) {
     if (!s.disk.name || !s.disk.mountPath) fail(`${id}: disk requires name + mountPath`)
     if (!(Number(s.disk.sizeGB) > 0)) fail(`${id}: disk sizeGB must be positive`)
