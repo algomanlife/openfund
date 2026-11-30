@@ -18,7 +18,11 @@ test('runtime CMS origin stays outside the immutable frontend and rejects unsafe
  assert.match(script,/public-id/);
  assert.doesNotMatch(script,/localhost/);
  assert.match(script,/"region":"GLOBAL"/);
- assert.match(runtimeConfigScript({CMS_PUBLIC_URL:'https://cms.openfi.live',OPENFUND_REGION:'iran'},true),/"region":"IRAN"/);
+ for(const hint of ['IRAN','iran','GLOBAL']) {
+  const legacy=runtimeConfigScript({CMS_PUBLIC_URL:'https://cms.openfi.cloud',OPENFUND_REGION:hint},true);
+  assert.match(legacy,/"region":"GLOBAL"/);
+  assert.match(legacy,/"cmsUrl":"https:\/\/cms\.openfi\.cloud"/);
+ }
 });
 test('the DePay widget is enabled by the integration id; an external bundle needs an https URL and a Subresource Integrity hash',()=>{
  const hash='sha384-'+'A'.repeat(64);

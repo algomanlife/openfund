@@ -447,15 +447,22 @@ test('D3 callback validation: unconfigured chain ignored; wrong receiver / wrong
   chain = { mode: 'wrong_receiver' }
   const wrong = callbackBody(u, o, { receiver: rndAddr() })
   assert.equal((await depayPost('/purchases/depay/callback', wrong)).data.recorded, true)
-  await settle()
+  await until(async () => {
+    const attempt = (await pool.query('SELECT status FROM payment_attempts WHERE tx_hash=$1', [wrong.transaction])).rows[0]
+    return attempt && attempt.status !== 'pending'
+  })
   assert.equal((await pool.query(`SELECT outcome FROM depay_events WHERE tx_hash=$1`, [wrong.transaction])).rows[0].outcome, 'hint_registered:wrong_receiver')
   let a = (await pool.query(`SELECT * FROM payment_attempts WHERE tx_hash=$1`, [wrong.transaction])).rows[0]
   assert.deepEqual([a.status, a.classification, a.review_status], ['rejected', 'wrong_receiver', 'open'])
   chain = { mode: 'insufficient' }
   const under = callbackBody(u, o)
-  await depayPost('/purchases/depay/callback', under); await settle()
+  await depayPost('/purchases/depay/callback', under)
+  await until(async () => {
+    const attempt = (await pool.query('SELECT status FROM payment_attempts WHERE tx_hash=$1', [under.transaction])).rows[0]
+    return attempt && attempt.status !== 'pending'
+  })
   a = (await pool.query(`SELECT * FROM payment_attempts WHERE tx_hash=$1`, [under.transaction])).rows[0]
-  assert.deepEqual([a.status, a.classification], ['rejected', 'underpayment'])
+  assert.deepEqual([a.status, a.classification, a.review_status], ['rejected', 'underpayment', 'open'])
   assert.equal((await orderRow(o.id)).status, 'pending', 'never paid by a callback alone')
   /* order identity: the signed order id decides whose order is paid — a
      payment for someone else's order credits THAT order, never the payer's */

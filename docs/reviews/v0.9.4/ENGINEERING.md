@@ -212,3 +212,23 @@ retired seed is absent, preserves RTL/mobile/link-safety/edit/publish/coupon
 and dismissal checks, and asserts that the infrastructure selector is absent
 instead of trying to uncheck IRAN. It does not restore the obsolete seed or
 increase timeouts. This change is included in the same CI correction.
+
+## Follow-up CI observations at f4e32086
+
+Run 46439647885 progressed past the corrected frontend unit step and found
+another old runtime assertion in `scripts/release/test/release.test.mjs:21`:
+it still expected an IRAN public identity. The corrected assertion exercises
+three historical/configured hints, requires GLOBAL in every case, and still
+requires the configured safe CMS origin. Unsafe-origin and immutable-build
+checks remain unchanged.
+
+The same run's backend API job failed commerce D3 at line 458: the callback
+had durably registered its attempt, but the asynchronous verifier still had
+status pending after the test's fixed 250 ms sleep. This was not an accepted
+underpayment; no paid order was observed. D3 now polls for that exact
+transaction's terminal attempt state using the suite's existing bounded
+4-second helper, then asserts the same rejected classification and additionally
+requires an open review. It also waits for the wrong-receiver attempt before
+switching the shared synthetic verifier mode. No production payment code,
+amount tolerance, classification or financial eligibility control is changed.
+The disposable-database Actions suite must verify this timing correction.
