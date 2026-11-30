@@ -33,7 +33,7 @@ rules, historical financial records, localization and disabled execution gates.
 | 02 Calendar and terminal news | IN PROGRESS | Independent informational cache and eight-locale terminal implemented; 15 offline backend tests passed. PostgreSQL and DOM regressions are required in Actions. Live provider acceptance remains external. |
 | 03 Rulebook/catalog consistency | NOT STARTED | Verify seven reference models and source dates; keep commercial prices and frozen account rules unchanged. |
 | 04 Backend/database security | NOT STARTED | Read cited assessments; reproduce eligible findings on disposable records and databases. |
-| 05 Payment/ledger integrity | NOT STARTED | Inspect incident and lifecycle records; synthetic concurrency and idempotency tests only. |
+| 05 Payment/ledger integrity | IN PROGRESS | Read November 18 incidents, current lifecycle and ledger. Corrected callback waits; implemented published R3 review retention with savepoint regression cases. Disposable DB acceptance pending Actions. |
 | 06 Payout/treasury/accounting | NOT STARTED | Inspect arithmetic, authorization, evidence and duplicate controls without settlement. |
 | 07 Backstage security/quality | NOT STARTED | Review roles, sessions, step-up and historical regional dashboard before removal. |
 | 08 Open Oracle | NOT STARTED | Review public adapters, confidence, disagreement, cache and SSE behavior. |
@@ -350,3 +350,21 @@ for generatedAt while calendarInstant permits milliseconds. The producer now
 serializes generatedAt with timespec=milliseconds and the actual parser test
 asserts that contract. The API timestamp validation and live-data gate remain
 strict. This was a source integration defect, not an environment limitation.
+
+
+## Published assessment R3 — verified evidence and ineligible provisioning
+
+The ledger previously rolled back a verified transfer when provisioning raised
+a known eligibility error. It now retains the verified transfer and audit event,
+rolls back only the new allocation/payment/provisioning subtransaction, and
+opens a precise review. The existing migration-pass unique reservation constraint
+is handled specifically; arbitrary unique or database failures retain the normal
+full rollback/retry behavior. Attempts report rejected/open review rather than
+confirmed payment. No financial gate, price, leverage or frozen rule is changed.
+
+Synthetic PostgreSQL tests cover each known eligibility code and a genuine
+PostgreSQL unique-violation subtransaction error. They assert retained verified
+value and review evidence, pending order, and no challenge, invoice, credited
+payment or allocation. Local JS syntax passed; the full disposable-database
+payment suite in Actions is required for acceptance. No actual payment, refund,
+payout, settlement or customer transaction was used.
