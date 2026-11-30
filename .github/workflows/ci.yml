@@ -255,25 +255,15 @@ jobs:
           TEST_PRODUCTION_SIWE_ORIGINS: '1'
           ADMIN_API_TOKEN: ci-admin-token-4f2a
         run: npm run test:all
-      - name: Regional runtime and synchronization suites (ADR 0032/0033, disposable databases)
+      - name: Region lock and database claim (ADR 0071, disposable database)
         if: matrix.part == 'api' && (needs.changes.outputs.run_backend_suite == 'true')
         env:
           PGPASSWORD: openfund_ci
-          REGION_TEST_IRAN_URL: postgres://openfund_ci:openfund_ci@localhost:5432/openfund_region_iran_test
           REGION_TEST_GLOBAL_URL: postgres://openfund_ci:openfund_ci@localhost:5432/openfund_region_global_test
-          REGION_SYNC_TEST_IRAN_URL: postgres://openfund_ci:openfund_ci@localhost:5432/openfund_rsync_iran_test
-          REGION_SYNC_TEST_GLOBAL_URL: postgres://openfund_ci:openfund_ci@localhost:5432/openfund_rsync_global_test
         run: |
-          for d in openfund_region_iran_test openfund_region_global_test openfund_rsync_iran_test openfund_rsync_global_test; do
-            psql -h localhost -U openfund_ci -d openfund_ci -c "CREATE DATABASE $d"
-          done
-          DATABASE_URL="$REGION_TEST_IRAN_URL" OPENFUND_REGION=IRAN npm run migrate
+          psql -h localhost -U openfund_ci -d openfund_ci -c "CREATE DATABASE openfund_region_global_test"
           DATABASE_URL="$REGION_TEST_GLOBAL_URL" npm run migrate
-          DATABASE_URL="$REGION_SYNC_TEST_IRAN_URL" OPENFUND_REGION=IRAN npm run migrate
-          DATABASE_URL="$REGION_SYNC_TEST_GLOBAL_URL" npm run migrate
           npm run test:region
-          # ADR 0033: two real regions, signed sync, fault injection, 120-day backlog, handoff
-          npm run test:regional-sync
           # ADR 0043: Cloudflare rules agree with the application's alias redirect
           node --test ../../scripts/cloudflare/test/policy.test.mjs ../../scripts/cloudflare/test/check-live.test.mjs
           # OF-2026-11-12: production role switch helpers and workflow gates

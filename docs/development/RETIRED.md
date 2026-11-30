@@ -22,6 +22,7 @@ Registry updated **2026-11-29**. Status meanings:
 | Automatic free demo account (`demo_accounts.account_type = 'free_demo'`, 100,000 virtual USD created at sign-in) | code | legacy-only pending removal | 2026-11-27 | Request-based 14-day Free Trial on the `free-trial` plan ([ADR 0062](../decisions/0062-request-based-free-trial.md)); existing rows are deleted by `npm --prefix apps/backend run retire-free-demo` | 0 files |
 | Two-card product gateway on /:locale/home (Prop and Perpetual product cards with terminal illustrations, the pointer-parallax network background and the perpetual technical-features strip) | code | retired | 2026-11-28 | One-screen Openfund gateway: an animated solar-system scene under the hero line with three actions, Start trading, Buy a challenge and Trading rules (`apps/web-react/src/features/home/solarScene.ts`) | 0 |
 | Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script | service | retired | 2026-11-29 | One global region on Render — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
+| Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role | service | retired | 2026-11-29 | One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -36,6 +37,7 @@ for other statuses it counts the files still in the tree.
 - **free-demo-account** — Sign-in no longer creates the account outside test mode. The engine keeps the account type as the fixture the backend and browser suites trade on (`SIM_TEST_MODE`); no product surface offers it.
 - **home-product-gateway** — Owner decision. The Home content row in Directus keeps only its SEO title and description in use; the product-card fields are no longer rendered.
 - **second-region-deploy** — Stage A of ADR 0071. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow in their own pull requests.
+- **regional-sync-runtime** — Stage B of ADR 0071. The synchronization, ownership and mode tables stay in the schema (additive migrations) and are no longer written.
 
 ## Historical paths
 

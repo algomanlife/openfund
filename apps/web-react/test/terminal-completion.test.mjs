@@ -85,16 +85,18 @@ test('queued account writes preserve the captured account after route selection 
 
 /* ---- added interface locales (ar, ru, zh-CN) ---- */
 const i18n = load('../src/i18n/locales.ts')
-test('locale helpers: five locales, RTL only for fa/ar, English fallback, never Persian for added locales',()=>{
-  assert.deepEqual([...i18n.LOCALES],['fa','en','ar','ru','zh-CN'])
-  assert.deepEqual(i18n.LOCALES.map(l=>i18n.dirOf(l)),['rtl','ltr','rtl','ltr','ltr'])
+test('locale helpers: eight locales, English first, RTL only for fa/ar, English fallback, never Persian for added locales',()=>{
+  assert.deepEqual([...i18n.LOCALES],['en','es','fr','de','ru','zh-CN','ar','fa'])
+  assert.deepEqual(i18n.LOCALES.map(l=>i18n.dirOf(l)),['ltr','ltr','ltr','ltr','ltr','ltr','rtl','rtl'])
   assert.equal(i18n.pick('fa','پرتفوی','Portfolio'),'پرتفوی')
   assert.equal(i18n.pick('ar','پرتفوی','Portfolio'),'المحفظة')
   assert.equal(i18n.pick('ru','پرتفوی','Portfolio'),'Портфель')
   assert.equal(i18n.pick('zh-CN','پرتفوی','Portfolio'),'投资组合')
+  for (const l of ['es','fr','de']) assert.ok(i18n.pick(l,'پرتفوی','Portfolio') && i18n.pick(l,'پرتفوی','Portfolio')!=='پرتفوی', l)
   assert.equal(i18n.pick('ar','فقط فارسی','Untranslated source'),'Untranslated source')
   assert.equal(i18n.pick('ru','x','Balance · USD'),'Баланс · USD','template keys re-insert interpolated values')
-  assert.equal(i18n.normalizeLocale('de'),'fa')
+  assert.equal(i18n.normalizeLocale('de'),'de')
+  assert.equal(i18n.normalizeLocale('it'),'fa')
   assert.equal(i18n.switchLocalePath('/fa/prop/trade','zh-CN'),'/zh-CN/prop/trade')
   /* no hidden English fallback: an untranslated string is reported as a miss */
   assert.equal(typeof i18n.contentLocale,'undefined','editorial content is no longer redirected to English')
@@ -102,7 +104,7 @@ test('locale helpers: five locales, RTL only for fa/ar, English fallback, never 
 })
 test('added locales: editorial dictionaries load on demand and untranslated text is reported',async()=>{
   const messages = load('../src/i18n/messages/index.ts')
-  for (const locale of ['ar','ru','zh-CN']) {
+  for (const locale of ['ar','ru','zh-CN','es','fr','de']) {
     assert.equal(messages.contentLoaded(locale),false)
     await messages.ensureLocaleContent(locale)
     assert.equal(messages.contentLoaded(locale),true)

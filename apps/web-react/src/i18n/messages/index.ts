@@ -3,9 +3,12 @@ import { BRAND_WORDMARK } from '../../brand/wordmark'
 import { ar } from './ar'
 import { ru } from './ru'
 import { zhCN } from './zh-CN'
+import { es } from './es'
+import { fr } from './fr'
+import { de } from './de'
 
 type Dictionary = Record<string, string>
-const DICTIONARIES: Record<'ar' | 'ru' | 'zh-CN', Dictionary> = { ar, ru, 'zh-CN': zhCN }
+const DICTIONARIES: Record<'ar' | 'ru' | 'zh-CN' | 'es' | 'fr' | 'de', Dictionary> = { ar, ru, 'zh-CN': zhCN, es, fr, de }
 
 /* Call sites that interpolate (`Balance · ${unit}`) reach the lookup with
    the value already substituted, so keys containing `${…}` are matched as
@@ -23,6 +26,9 @@ const LOADERS: Record<Added, () => Promise<{ default: Dictionary }>> = {
   ar: () => import('../content/ar.json'),
   ru: () => import('../content/ru.json'),
   'zh-CN': () => import('../content/zh-CN.json'),
+  es: () => import('../content/es.json'),
+  fr: () => import('../content/fr.json'),
+  de: () => import('../content/de.json'),
 }
 const pendingLoads: Partial<Record<Added, Promise<void>>> = {}
 export const contentLoaded = (locale: string) => locale === 'fa' || locale === 'en' || Boolean(CONTENT[locale as Added])
@@ -62,7 +68,7 @@ export function lookup(locale: Added, english: string): string | undefined {
   /* display copy set in capitals in the markup (eyebrows, taglines) */
   if (trimmed === trimmed.toUpperCase() && /[A-Z]{3}/.test(trimmed)) {
     const hit = caseless(locale).get(trimmed.toLowerCase())
-    if (hit !== undefined) return english.replace(trimmed, locale === 'ru' ? hit.toUpperCase() : hit)
+    if (hit !== undefined) return english.replace(trimmed, locale === 'ru' || locale === 'es' || locale === 'fr' || locale === 'de' ? hit.toUpperCase() : hit)
   }
   return undefined
 }

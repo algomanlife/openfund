@@ -290,7 +290,8 @@ export default function Contact() {
     </div>
 
     <div className="container co-body">
-      <section className="co-section co-location" aria-labelledby="location-title">
+      {/* the office address and map are shown in the Persian version only (owner decision, 2026-11-29) */}
+      {locale === 'fa' && <section className="co-section co-location" aria-labelledby="location-title">
         <h2 id="location-title">{tx(locale, locationCopy.title)}</h2>
         <div className="co-location-stage">
           <ShirazMap locale={locale} />
@@ -301,7 +302,7 @@ export default function Contact() {
             <p className="co-muted">{tx(locale, locationCopy.visits)}</p>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="co-section" aria-labelledby="help-title">
         <h2 id="help-title">{tx(locale, helpCopy.title)}</h2>

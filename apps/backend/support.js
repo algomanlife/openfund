@@ -25,7 +25,7 @@ import { notify } from './notifications.js'
 
 export const DEPARTMENTS = ['support', 'legal', 'technical', 'community']
 export const STATUSES = ['new', 'in_progress', 'waiting_customer', 'resolved', 'closed']
-export const SUPPORT_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN']
+export const SUPPORT_LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 /** allowed operator transitions; 'closed' is final */
 export const TRANSITIONS = {
   new: ['in_progress', 'waiting_customer', 'resolved', 'closed'],

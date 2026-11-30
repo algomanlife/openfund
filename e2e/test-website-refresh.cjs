@@ -198,7 +198,12 @@ async function realThemeClicks(browser) {
       const destinations = await page.locator('.credits-row > a').evaluateAll(links => links.map(a => a.href));
       check(`${tag} truthful service destinations`, ['https://gains.trade/', 'https://www.tradingview.com/news/', 'https://gmx.io/'].every(url => destinations.includes(url)));
       check(`${tag} GMX market-data description`, (await page.locator('.credits-row a[href="https://gmx.io/"]').innerText()).includes(locale === 'fa' ? 'داده‌های بازار' : 'Market data'));
-      check(`${tag} Shiraz preserved`, (await page.locator('footer').innerText()).includes(locale === 'fa' ? 'شیراز' : 'Shiraz'));
+      /* owner decision 2026-11-29: Shiraz and the Iran address appear in the Persian version only */
+      const creditText = await page.locator('footer .footer-love').innerText()
+      check(`${tag} footer credit`, locale === 'fa' ? creditText.includes('طراحی‌شده با عشق') && creditText.includes('شیراز') : creditText.includes('Built for freedom') && !/Shiraz|Iran/.test(creditText));
+      /* Provider descriptions legitimately mention Iran; the office address is a legal document. */
+      const legalHeadings = await page.locator('#legal h3').allTextContents()
+      if (locale !== 'fa') check(`${tag} office address hidden`, !legalHeadings.some(text => /^Address$/i.test(text.trim())));
       check(`${tag} no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       if (width === 1440 && ['dark', 'light'].includes(theme)) {
         await page.evaluate(() => scrollTo(0, 0));

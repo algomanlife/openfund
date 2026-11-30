@@ -71,10 +71,7 @@ import { economyRoutes, economyAdminRoutes } from './economy.js'
 import { liveRoutes, liveAdminRoutes, liveConfig, processSettlements, settlementAdapter } from './live-funding.js'
 import { treasuryConfig, Treasury, TreasuryNetworks, treasuryNetworksConfig } from './treasury.js'
 import { createTradingStreamHub } from './trading-stream.js'
-import { edgeClientIpMiddleware } from './edge-client-ip.js'
-import { regionConfig, hasRole, assertDatabaseRegion, RuntimeState, regionGuard, httpRoleGate, statusBody, runtimeAdminRoutes, payoutGuard } from './region.js'
-import { syncConfig, SyncWorker, syncPeerRoutes, signedHeaders, PROTOCOL_VERSION } from './regional-sync.js'
-import { regionalAdminRoutes, remoteAccountRoutes } from './regional-admin.js'
+import { regionConfig, hasRole, assertDatabaseRegion, httpRoleGate, statusBody, runtimeAdminRoutes, MODE } from './region.js'
 import { cmsSnapshotRoutes, cmsSnapshotOrigin } from './cms-snapshot.js'
 import { marketFundingRoutes, sampleFunding } from './market-funding.js'
 import { adminAuth, adminActor } from './admin.js'
@@ -96,20 +93,12 @@ const cfg = {
 const testDatabase = /(?:^|[_-])(test|audit|ci)(?:$|[_-])/.test(new URL(cfg.dbUrl).pathname.slice(1))
 const testMode = !cfg.prod && process.env.SIM_TEST_MODE === '1' && testDatabase
 
-/* Regional runtime (ADR 0032). Unset OPENFUND_REGION/OPENFUND_ROLES = GLOBAL
-   with every role: exactly the previous behaviour. */
+/* One global region (ADR 0071). Unset OPENFUND_ROLES = every role. */
 const region = regionConfig(process.env)
 const pool = new pg.Pool({ connectionString: cfg.dbUrl })
-/* fence: never serve a database that belongs to another region */
+/* fence: never serve a database claimed for another region */
 await assertDatabaseRegion(pool, region.region)
-const runtime = new RuntimeState({ pool, config: region })
-/* Regional synchronization (ADR 0033): peer endpoints answer only when
-   REGION_SYNC_KEYS is set; the worker runs only with the `sync` role and
-   REGION_SYNC_PEER_URL. Neither is needed for the region to boot or serve. */
-const sync = syncConfig(process.env, region.region)
 const releaseCommit = () => releaseDiagnostics().commit
-const syncWorker = new SyncWorker({ pool, config: sync, release: releaseCommit() })
-runtime.probes = { peer: () => sync.peerUrl ? syncWorker.hello() : Promise.resolve({ ok: false, error: 'sync_peer_not_configured' }) }
 /* dedicated connections for the engine monitoring loop (SL/TP, liquidation,
    pending orders, risk sweeps): the loop is serial, so 3 covers its deepest
    nesting; it keeps risk processing out of the API pool's queue */
@@ -142,14 +131,8 @@ app.use(regionChoiceMiddleware({ secure: cfg.prod }))
 /* GLOBAL behind Cloudflare: the visitor IP from CF-Connecting-IP, only when the
    connecting hop is a Cloudflare address (OF-2026-11-08/-19); before every limiter */
 app.use(cloudflareClientIpMiddleware())
-/* Iran edge (ADR 0031): a request carrying EDGE_CLIENT_IP_KEY may supply the
-   visitor's IP; unset key = unchanged behaviour. Runs before every limiter. */
-app.use(edgeClientIpMiddleware(process.env))
 /* worker processes (no `http` role) expose only liveness and status */
 app.use(httpRoleGate(region))
-/* region/mode policy: in IRAN every state-changing request not on the
-   allowlist is refused here, before any route runs; GLOBAL passes through */
-app.use(regionGuard(runtime))
 app.use((req,res,next) => {
   const origin = req.headers.origin
   if (origin && !['GET','HEAD','OPTIONS'].includes(req.method)) {
@@ -258,11 +241,7 @@ app.use('/admin/calendar', express.json({ limit: '2mb' })) /* operator calendar 
 /* the DePay callback is signed over its exact bytes: keep the raw body for that one route */
 /* DePay signs the exact request bytes: keep the raw body for its routes */
 /* every DePay-signed path (canonical + aliases), from purchases.js */
-/* signed region-to-region API: verified over its exact bytes, so it parses its own raw body */
-app.use('/sync/v1', syncPeerRoutes({ Router: express.Router, raw: express.raw, pool, config: sync, release: releaseCommit, mode: async () => (await runtime.current()).mode }))
 app.use(express.json({ limit: '32kb', verify: (req, res, buf) => { if (DEPAY_SIGNED_PATHS.has(req.path)) req.rawBody = buf } }))
-/* IRAN: payouts are recorded as paid only while connected (ADR 0033) */
-app.use(payoutGuard(runtime))
 
 /* ---------- CORS (credentials for session cookies) ---------- */
 app.use((req, res, next) => {
@@ -954,9 +933,7 @@ app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
-app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, runtime, adminAuth, adminActor, audit }))
-app.use('/admin/regional', regionalAdminRoutes({ Router: express.Router, pool, runtime, adminAuth, adminActor, syncWorker, audit, health: regionalHealth }))
-app.use(remoteAccountRoutes({ Router: express.Router, pool, requireAuth }))
+app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
 /* same-origin public CMS content with a last-known-good snapshot (primary on IRAN, fallback on GLOBAL) */
 const cmsSnapshot = cmsSnapshotRoutes({ pool, origin: cmsSnapshotOrigin(process.env) })
 app.use('/cms', limit(240), cmsSnapshot)
@@ -983,12 +960,10 @@ app.use('/admin/search', siteSearchAdminRoutes({ pool }))
 /* terminal Funding and Details tabs: documented Gains reads plus our own hourly funding samples */
 app.use(marketFundingRoutes({ pool, marketData, limit }))
 app.use('/admin/backstage', backstageReads({ pool }))
-app.use('/admin', adminRoutes({ pool, audit, claimPayout: createPayoutClaimClient(sync, signedHeaders) }))
+app.use('/admin', adminRoutes({ pool, audit, claimPayout: createPayoutClaimClient() }))
 
-/* Public, read-only: region, mode and which operations the backend permits. */
-app.get('/runtime/status', asyncRoute(async (req, res) => {
-  res.set('Cache-Control', 'no-store').json(await statusBody(runtime))
-}))
+/* Public, read-only: region, fixed mode and this process's roles. */
+app.get('/runtime/status', (req, res) => { res.set('Cache-Control', 'no-store').json(statusBody(region)) })
 
 /* Ingress diagnostics (ADR 0043): the caller's own forwarded hops, used once
    per platform to measure GEO_CLIENT_HOP. Never cached. */
@@ -1020,16 +995,15 @@ app.get('/runtime-config.js', sendRuntimeConfig)
 
 /* health */
 app.get('/health', asyncRoute(async (req, res) => { try { await pool.query('SELECT 1'); res.json({ ok: true, ts: Date.now() }) } catch { res.status(503).json({ ok: false }) } }))
-/* Regional readiness: database + region claim. Market data is reported, not
-   required: without fresh authoritative marks execution is suspended, which
-   is a valid serving state (ADR 0033). */
-async function regionalHealth() {
+/* Readiness: database. Market data is reported, not required: without fresh
+   authoritative marks execution is suspended, which is a valid serving state. */
+async function readiness() {
   let db = true; try { await pool.query('SELECT 1') } catch { db = false }
   const now = Date.now()
   let fresh = 0, newest = null
   for (const [, m] of marketData.marks) { if (now - m.at < 5000) fresh++; newest = Math.max(newest ?? 0, m.at) }
   return {
-    release: releaseCommit(), protocol: PROTOCOL_VERSION,
+    release: releaseCommit(),
     api: { ok: true }, database: { ok: db },
     engine: { role: hasRole(region, 'engine'), running: !!engine.running, lastPassAgeMs: engine.lastPassAt ? now - engine.lastPassAt : null },
     marketData: { role: hasRole(region, 'market-data'), markets: marketData.markets.size, freshMarks: fresh, newestMarkAgeMs: newest ? now - newest : null,
@@ -1038,9 +1012,8 @@ async function regionalHealth() {
   }
 }
 app.get('/ready', asyncRoute(async (req, res) => {
-  const h = await regionalHealth()
-  const state = await runtime.current()
-  res.set('Cache-Control', 'no-store').status(h.database.ok ? 200 : 503).json({ ok: h.database.ok, region: region.region, mode: state.mode, ...h })
+  const h = await readiness()
+  res.set('Cache-Control', 'no-store').status(h.database.ok ? 200 : 503).json({ ok: h.database.ok, region: region.region, mode: MODE, ...h })
 }))
 app.get('/trading/health', tradingAuth, async (req, res) => {
   const st = await engine.state(req.user.user_id)
@@ -1211,7 +1184,6 @@ const settlementTimer = hasRole(region, 'settlement') ? setInterval(() => {
   if (adapter) processSettlements(pool, adapter).catch(e => console.error('[settlements]', e.message))
 }, 60_000) : null
 settlementTimer?.unref()
-if (hasRole(region, 'sync') && sync.peerUrl) { syncWorker.start(); console.log(`[sync] delivering to ${sync.peerRegion}`) }
 /* replay-protection nonces older than a day can never validate again (±5 min window) */
 /* expired SIWE nonces and sessions can never validate again either (auth-hygiene.js) */
 const nonceSweep = setInterval(() => {
@@ -1225,6 +1197,6 @@ let shuttingDown=false
 /* site search analytics: twelve-month retention, checked daily */
 const searchPruneTimer = setInterval(() => { pruneSearchStats(pool).catch(e => console.error('[search] prune', e.message)) }, 86_400_000)
 searchPruneTimer.unref()
-const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{}),syncWorker.stop()]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
+const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
 process.on('SIGTERM', shutdown)
 process.on('SIGINT', shutdown)

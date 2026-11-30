@@ -27,7 +27,7 @@ export function installInterfaceContent(rows: unknown): void {
     if (!Array.isArray(row.translations)) continue
     const values: Record<string, string> = Object.create(null)
     for (const tr of row.translations) {
-      if (!['fa', 'en', 'ar', 'ru', 'zh-CN'].includes(tr?.language_code) || typeof tr.value !== 'string' || !tr.value.trim() || tr.value.length > 20000) continue
+      if (!['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].includes(tr?.language_code) || typeof tr.value !== 'string' || !tr.value.trim() || tr.value.length > 20000) continue
       values[tr.language_code] = tr.language_code === 'fa' ? normalizePersianTerms(tr.value) : tr.value
     }
     next[row.key] = values

@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.statusCode = 404; return res.end() }
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     if (path.extname(url)) { res.statusCode = 404; return res.end() }
-    if (!/^\/(?:fa|en|ar|ru|zh-CN)\//.test(url)) { res.statusCode = 404; res.setHeader('content-type', 'application/json'); return res.end('{}') }
+    if (!/^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\//.test(url)) { res.statusCode = 404; res.setHeader('content-type', 'application/json'); return res.end('{}') }
     file = path.join(ROOT, 'index.html')
   }
   res.setHeader('content-type', TYPES[path.extname(file)] || 'application/octet-stream')

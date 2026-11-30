@@ -17,7 +17,7 @@
   const product = (global.__ofTerminalConfig && global.__ofTerminalConfig.product) || 'prop';
   const T = key => (typeof global.ofT === 'function' ? global.ofT(key) : key);
   const lang = () => global.ofLang || 'en';
-  const intl = () => ({ fa: 'fa-IR', ar: 'ar', ru: 'ru-RU', 'zh-CN': 'zh-CN' })[lang()] || 'en-US';
+  const intl = () => ({ fa: 'fa-IR', ar: 'ar', ru: 'ru-RU', 'zh-CN': 'zh-CN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' })[lang()] || 'en-US';
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const symbol = () => { try { return global.OpenfundTerminalInspect && global.OpenfundTerminalInspect.symbol(); } catch (e) { return null; } };
   const dashed = s => encodeURIComponent(String(s).replace('/', '-'));

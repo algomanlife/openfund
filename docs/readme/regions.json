@@ -6,7 +6,10 @@
     { "code": "ar", "name": "Arabic", "dir": "RTL", "default": "Arab League" },
     { "code": "en", "name": "English", "dir": "LTR", "default": "Everyone else" },
     { "code": "ru", "name": "Russian", "dir": "LTR", "default": "Russia" },
-    { "code": "zh-CN", "name": "Simplified Chinese", "dir": "LTR", "default": "China" }
+    { "code": "zh-CN", "name": "Simplified Chinese", "dir": "LTR", "default": "China" },
+    { "code": "es", "name": "Spanish", "dir": "LTR", "default": "Spanish-speaking countries" },
+    { "code": "fr", "name": "French", "dir": "LTR", "default": "French-speaking countries" },
+    { "code": "de", "name": "German", "dir": "LTR", "default": "Germany, Austria, Switzerland, Liechtenstein" }
   ],
   "regions": [
     { "id": "global", "name": "GLOBAL", "provider": "Render", "domain": "openfi.cloud", "aliases": ["openfund.cloud"], "note": "Web/API, Backstage and Directus CMS" },

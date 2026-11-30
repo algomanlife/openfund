@@ -317,6 +317,8 @@ address.offices p{font-size:12px;color:#a3bbab;line-height:2.1;direction:rtl}
 .footer-credits .service-description { font-size: 11px; line-height: 1.8; color: var(--muted); }
 footer .footer-top p, footer .footer-bottom p, footer .footer-bottom > span { color: var(--muted); }
 footer .footer-credits > div:first-child p, footer .footer-bottom a { color: var(--body); }
+/* the office city is shown in the Persian version only (owner decision, 2026-11-29) */
+html:not([lang="fa"]) .footer-fa-only { display: none; }
 footer .document-links h3 { color: var(--white); }
 .desktop-section .desktop-sub, .desktop-section .desktop-note { color: var(--muted); }
 .desktop-btns .desktop-btn { color: var(--white); min-height: 64px; }

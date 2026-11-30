@@ -69,9 +69,9 @@ test('duplicate visible strings are not guessed', () => {
   assert.equal(unique.get('A unique explanation').item, '3')
 })
 
-test('missing translations are explicit for all five locales', () => {
-  assert.deepEqual(surfaces.missingLocales(['fa', 'en']), ['ar', 'ru', 'zh-CN'])
-  assert.deepEqual(surfaces.missingLocales(['fa', 'en', 'ar', 'ru', 'zh-CN']), [])
+test('missing translations are explicit for all eight locales', () => {
+  assert.deepEqual(surfaces.missingLocales(['fa', 'en']), ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de'])
+  assert.deepEqual(surfaces.missingLocales(['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']), [])
 })
 
 test('structured targets keep numbers out of dataset labels and map the real field', () => {

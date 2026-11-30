@@ -13,7 +13,7 @@
     var island = document.getElementById('of-boot-data');
     if (island) data = JSON.parse(island.textContent || '{}');
   } catch (e) { /* data stays empty; the terminal renders with defaults */ }
-  global.ofLang = ['fa', 'en', 'ar', 'ru', 'zh-CN'].indexOf(data.locale) >= 0 ? data.locale : 'en';
+  global.ofLang = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].indexOf(data.locale) >= 0 ? data.locale : 'en';
   global.ofCmsTerminal = data.translations || {};
   global.__ofTerminalConfig = { product: data.product === 'perpetual' ? 'perpetual' : 'prop', syntheticMarketData: false };
 

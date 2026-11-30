@@ -310,7 +310,7 @@ Object.assign(I18N.en, EN);
 /* added interface locales (legacy/terminal-locales.js): every key falls
    back to English, never to Persian */
 const ADDED_LOCALES = window.OpenfundTerminalLocales || {};
-for (const __l of ['ar', 'ru', 'zh-CN']) I18N[__l] = Object.assign({}, EN, ADDED_LOCALES[__l] || {});
+for (const __l of ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) I18N[__l] = Object.assign({}, EN, ADDED_LOCALES[__l] || {});
 const RTL_LOCALES = ['fa', 'ar'];
 /* CMS overrides keep the shape of the built-in entry. Directus stores every
    translation as text, so list entries (e.g. the position-details labels)
@@ -465,7 +465,7 @@ $('language-toggle').addEventListener('click', () => setLang(window.ofLang === '
    Persian is not a supported widget locale; fa falls back to English.
    ============================================================ */
 const NEWS = { state: 'idle', el: null, timer: null };
-const NEWS_LOCALES = { en: 'en', fa: 'en', ar: 'ar_AE', ru: 'ru', 'zh-CN': 'zh_CN' };
+const NEWS_LOCALES = { en: 'en', fa: 'en', ar: 'ar_AE', ru: 'ru', 'zh-CN': 'zh_CN', es: 'es', fr: 'fr', de: 'de_DE' };
 function newsTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
 function newsStatus(kind){
   const box = $('news-state');
