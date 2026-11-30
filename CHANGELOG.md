@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Operator challenge decisions can no longer deadlock against the engine.** A pass, fail or void from the admin console locked the challenge row before the account row, the reverse of every engine path, so it could fail with `deadlock detected` while the engine was ticking the same account in another process. It now takes the account lock first. A regression test reproduces the inverted order.
 - **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
 
 ## v0.9.3 — 2026-11-29
