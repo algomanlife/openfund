@@ -311,6 +311,7 @@ Object.assign(I18N.en, EN);
    back to English, never to Persian */
 const ADDED_LOCALES = window.OpenfundTerminalLocales || {};
 for (const __l of ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) I18N[__l] = Object.assign({}, EN, ADDED_LOCALES[__l] || {});
+for (const [locale, labels] of Object.entries(window.OpenfundCalendar?.labels || {})) Object.assign(I18N[locale], labels);
 const RTL_LOCALES = ['fa', 'ar'];
 /* CMS overrides keep the shape of the built-in entry. Directus stores every
    translation as text, so list entries (e.g. the position-details labels)
@@ -448,57 +449,18 @@ function setLang(lang){
   renderStatus();
   registerTradingSettings();
   velaPositionsSync();
+  if (typeof calendarPanel !== 'undefined') calendarPanel?.setLocale(lang);
 }
 $('language-toggle').addEventListener('click', () => setLang(window.ofLang === 'fa' ? 'en' : 'fa'));
 /* the React shell applies its route locale through this hook */
 /* Read-mostly diagnostics for browser acceptance tests and support: the
    live chart controller, the symbol, and which drawings are live position
    overlays (never persisted) vs user drawings (persisted per wallet). */
-/* ============================================================
-   NEWS & INFORMATION — official TradingView Economic Calendar widget
-   (Web Component <tv-economic-calendar>, ES module from
-   widgets.tradingview-widget.com; it renders its own iframe from
-   www.tradingview-widget.com with the required TradingView attribution).
-   Informational only: no prices, orders or risk rules read it. The chart
-   stays mounted underneath (this panel overlays it), so switching tabs never
-   resets the market, timeframe, drawings, indicators or account context.
-   Persian is not a supported widget locale; fa falls back to English.
-   ============================================================ */
-const NEWS = { state: 'idle', el: null, timer: null };
-const NEWS_LOCALES = { en: 'en', fa: 'en', ar: 'ar_AE', ru: 'ru', 'zh-CN': 'zh_CN', es: 'es', fr: 'fr', de: 'de_DE' };
-function newsTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
-function newsStatus(kind){
-  const box = $('news-state');
-  if (!box) return;
-  box.dataset.state = kind;
-  if (kind === 'ready'){ box.innerHTML = t('news.localeNote') ? `<small>${esc(t('news.localeNote'))}</small>` : ''; return; }
-  box.innerHTML = kind === 'loading'
-    ? `<span class="news-spinner" aria-hidden="true"></span><span>${esc(t('news.loading'))}</span>`
-    : `<span>${esc(t('news.unavailable'))}</span> <button type="button" class="ghost-btn" id="news-retry">${esc(t('news.retry'))}</button>`;
-  $('news-retry')?.addEventListener('click', () => { NEWS.state = 'idle'; loadNews(); });
-}
+/* Read-only calendar overlay: chart and account context remain mounted. */
+let calendarPanel = null;
 function loadNews(){
-  if (NEWS.state === 'loading' || NEWS.state === 'ready') return;
-  NEWS.state = 'loading'; newsStatus('loading');
-  const fail = () => { if (NEWS.state !== 'loading') return; NEWS.state = 'failed'; clearTimeout(NEWS.timer); newsStatus('failed'); };
-  NEWS.timer = setTimeout(fail, 20000);
-  if (!customElements.get('tv-economic-calendar') && !document.getElementById('tv-calendar-module')){
-    const sc = document.createElement('script');
-    sc.type = 'module'; sc.id = 'tv-calendar-module';
-    sc.src = `https://widgets.tradingview-widget.com/w/${NEWS_LOCALES[window.ofLang] || 'en'}/tv-economic-calendar.js`;
-    sc.onerror = () => { sc.remove(); fail(); };
-    document.head.appendChild(sc);
-  }
-  customElements.whenDefined('tv-economic-calendar').then(() => {
-    if (NEWS.state !== 'loading') return;
-    clearTimeout(NEWS.timer);
-    if (!NEWS.el){
-      NEWS.el = document.createElement('tv-economic-calendar');
-      NEWS.el.setAttribute('theme', newsTheme());
-      $('news-host').appendChild(NEWS.el);
-    }
-    NEWS.state = 'ready'; newsStatus('ready');
-  });
+  if (!calendarPanel) calendarPanel = window.OpenfundCalendar?.mount($('news-host'), $('news-state'), { locale: window.ofLang, t });
+  calendarPanel?.load();
 }
 /* Chart | Funding | Details | News & info: the chart stays mounted; the
    other three are panels over it (legacy/market-funding.js fills Funding
@@ -532,7 +494,7 @@ document.querySelectorAll('[data-chart-tab]').forEach(b => {
   });
 });
 /* the theme toggle and the compact "News" workspace view drive the panel */
-new MutationObserver(() => { NEWS.el?.setAttribute('theme', newsTheme()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+/* Calendar uses workspace CSS tokens and follows theme changes automatically. */
 new MutationObserver(() => {
   const v = document.body.dataset.workspaceView;
   if (CHART_TABS.includes(v)) setChartTab(v);

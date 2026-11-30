@@ -277,6 +277,11 @@
    "protected": false,
    "cms": "none"
   },
+  "informational_calendar_cache": {
+   "domain": "market-data",
+   "protected": false,
+   "cms": "none"
+  },
   "economic_events": {
    "domain": "market-data",
    "protected": false,

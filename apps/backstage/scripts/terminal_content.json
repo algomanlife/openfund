@@ -424,6 +424,1020 @@
           "value": "Export your journal or restore a saved file for this account. This does not change your trading records."
         }
       ]
+    },
+    {
+      "key": "news.loading",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Loading calendar…"
+        },
+        {
+          "language_code": "fa",
+          "value": "در حال بارگذاری تقویم…"
+        },
+        {
+          "language_code": "ar",
+          "value": "جارٍ تحميل التقويم…"
+        },
+        {
+          "language_code": "ru",
+          "value": "Загрузка календаря…"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "正在加载日历…"
+        },
+        {
+          "language_code": "es",
+          "value": "Cargando calendario…"
+        },
+        {
+          "language_code": "fr",
+          "value": "Chargement du calendrier…"
+        },
+        {
+          "language_code": "de",
+          "value": "Kalender wird geladen…"
+        }
+      ]
+    },
+    {
+      "key": "news.unavailable",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Calendar unavailable"
+        },
+        {
+          "language_code": "fa",
+          "value": "تقویم در دسترس نیست"
+        },
+        {
+          "language_code": "ar",
+          "value": "التقويم غير متاح"
+        },
+        {
+          "language_code": "ru",
+          "value": "Календарь недоступен"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "日历不可用"
+        },
+        {
+          "language_code": "es",
+          "value": "Calendario no disponible"
+        },
+        {
+          "language_code": "fr",
+          "value": "Calendrier indisponible"
+        },
+        {
+          "language_code": "de",
+          "value": "Kalender nicht verfügbar"
+        }
+      ]
+    },
+    {
+      "key": "news.retry",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Refresh"
+        },
+        {
+          "language_code": "fa",
+          "value": "تازه‌سازی"
+        },
+        {
+          "language_code": "ar",
+          "value": "تحديث"
+        },
+        {
+          "language_code": "ru",
+          "value": "Обновить"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "刷新"
+        },
+        {
+          "language_code": "es",
+          "value": "Actualizar"
+        },
+        {
+          "language_code": "fr",
+          "value": "Actualiser"
+        },
+        {
+          "language_code": "de",
+          "value": "Aktualisieren"
+        }
+      ]
+    },
+    {
+      "key": "news.from",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "From"
+        },
+        {
+          "language_code": "fa",
+          "value": "از"
+        },
+        {
+          "language_code": "ar",
+          "value": "من"
+        },
+        {
+          "language_code": "ru",
+          "value": "С"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "从"
+        },
+        {
+          "language_code": "es",
+          "value": "Desde"
+        },
+        {
+          "language_code": "fr",
+          "value": "Du"
+        },
+        {
+          "language_code": "de",
+          "value": "Von"
+        }
+      ]
+    },
+    {
+      "key": "news.to",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "To"
+        },
+        {
+          "language_code": "fa",
+          "value": "تا"
+        },
+        {
+          "language_code": "ar",
+          "value": "إلى"
+        },
+        {
+          "language_code": "ru",
+          "value": "По"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "至"
+        },
+        {
+          "language_code": "es",
+          "value": "Hasta"
+        },
+        {
+          "language_code": "fr",
+          "value": "Au"
+        },
+        {
+          "language_code": "de",
+          "value": "Bis"
+        }
+      ]
+    },
+    {
+      "key": "news.currency",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Currency"
+        },
+        {
+          "language_code": "fa",
+          "value": "ارز"
+        },
+        {
+          "language_code": "ar",
+          "value": "العملة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Валюта"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "货币"
+        },
+        {
+          "language_code": "es",
+          "value": "Divisa"
+        },
+        {
+          "language_code": "fr",
+          "value": "Devise"
+        },
+        {
+          "language_code": "de",
+          "value": "Währung"
+        }
+      ]
+    },
+    {
+      "key": "news.impact",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Impact"
+        },
+        {
+          "language_code": "fa",
+          "value": "اهمیت"
+        },
+        {
+          "language_code": "ar",
+          "value": "الأهمية"
+        },
+        {
+          "language_code": "ru",
+          "value": "Влияние"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "影响"
+        },
+        {
+          "language_code": "es",
+          "value": "Impacto"
+        },
+        {
+          "language_code": "fr",
+          "value": "Impact"
+        },
+        {
+          "language_code": "de",
+          "value": "Einfluss"
+        }
+      ]
+    },
+    {
+      "key": "news.all",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "All"
+        },
+        {
+          "language_code": "fa",
+          "value": "همه"
+        },
+        {
+          "language_code": "ar",
+          "value": "الكل"
+        },
+        {
+          "language_code": "ru",
+          "value": "Все"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "全部"
+        },
+        {
+          "language_code": "es",
+          "value": "Todos"
+        },
+        {
+          "language_code": "fr",
+          "value": "Tous"
+        },
+        {
+          "language_code": "de",
+          "value": "Alle"
+        }
+      ]
+    },
+    {
+      "key": "news.high",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "High"
+        },
+        {
+          "language_code": "fa",
+          "value": "زیاد"
+        },
+        {
+          "language_code": "ar",
+          "value": "عالية"
+        },
+        {
+          "language_code": "ru",
+          "value": "Высокое"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "高"
+        },
+        {
+          "language_code": "es",
+          "value": "Alto"
+        },
+        {
+          "language_code": "fr",
+          "value": "Élevé"
+        },
+        {
+          "language_code": "de",
+          "value": "Hoch"
+        }
+      ]
+    },
+    {
+      "key": "news.medium",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Medium"
+        },
+        {
+          "language_code": "fa",
+          "value": "متوسط"
+        },
+        {
+          "language_code": "ar",
+          "value": "متوسطة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Среднее"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "中"
+        },
+        {
+          "language_code": "es",
+          "value": "Medio"
+        },
+        {
+          "language_code": "fr",
+          "value": "Moyen"
+        },
+        {
+          "language_code": "de",
+          "value": "Mittel"
+        }
+      ]
+    },
+    {
+      "key": "news.low",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Low"
+        },
+        {
+          "language_code": "fa",
+          "value": "کم"
+        },
+        {
+          "language_code": "ar",
+          "value": "منخفضة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Низкое"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "低"
+        },
+        {
+          "language_code": "es",
+          "value": "Bajo"
+        },
+        {
+          "language_code": "fr",
+          "value": "Faible"
+        },
+        {
+          "language_code": "de",
+          "value": "Niedrig"
+        }
+      ]
+    },
+    {
+      "key": "news.holiday",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Holiday"
+        },
+        {
+          "language_code": "fa",
+          "value": "تعطیلی"
+        },
+        {
+          "language_code": "ar",
+          "value": "عطلة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Праздник"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "假日"
+        },
+        {
+          "language_code": "es",
+          "value": "Festivo"
+        },
+        {
+          "language_code": "fr",
+          "value": "Jour férié"
+        },
+        {
+          "language_code": "de",
+          "value": "Feiertag"
+        }
+      ]
+    },
+    {
+      "key": "news.unknown",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Unknown"
+        },
+        {
+          "language_code": "fa",
+          "value": "نامشخص"
+        },
+        {
+          "language_code": "ar",
+          "value": "غير معروف"
+        },
+        {
+          "language_code": "ru",
+          "value": "Неизвестно"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "未知"
+        },
+        {
+          "language_code": "es",
+          "value": "Desconocido"
+        },
+        {
+          "language_code": "fr",
+          "value": "Inconnu"
+        },
+        {
+          "language_code": "de",
+          "value": "Unbekannt"
+        }
+      ]
+    },
+    {
+      "key": "news.time",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Time"
+        },
+        {
+          "language_code": "fa",
+          "value": "زمان"
+        },
+        {
+          "language_code": "ar",
+          "value": "الوقت"
+        },
+        {
+          "language_code": "ru",
+          "value": "Время"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "时间"
+        },
+        {
+          "language_code": "es",
+          "value": "Hora"
+        },
+        {
+          "language_code": "fr",
+          "value": "Heure"
+        },
+        {
+          "language_code": "de",
+          "value": "Zeit"
+        }
+      ]
+    },
+    {
+      "key": "news.event",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Event"
+        },
+        {
+          "language_code": "fa",
+          "value": "رویداد"
+        },
+        {
+          "language_code": "ar",
+          "value": "الحدث"
+        },
+        {
+          "language_code": "ru",
+          "value": "Событие"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "事件"
+        },
+        {
+          "language_code": "es",
+          "value": "Evento"
+        },
+        {
+          "language_code": "fr",
+          "value": "Événement"
+        },
+        {
+          "language_code": "de",
+          "value": "Ereignis"
+        }
+      ]
+    },
+    {
+      "key": "news.actual",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Actual"
+        },
+        {
+          "language_code": "fa",
+          "value": "واقعی"
+        },
+        {
+          "language_code": "ar",
+          "value": "الفعلي"
+        },
+        {
+          "language_code": "ru",
+          "value": "Факт"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "实际值"
+        },
+        {
+          "language_code": "es",
+          "value": "Actual"
+        },
+        {
+          "language_code": "fr",
+          "value": "Réel"
+        },
+        {
+          "language_code": "de",
+          "value": "Ist"
+        }
+      ]
+    },
+    {
+      "key": "news.forecast",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Forecast"
+        },
+        {
+          "language_code": "fa",
+          "value": "پیش‌بینی"
+        },
+        {
+          "language_code": "ar",
+          "value": "المتوقع"
+        },
+        {
+          "language_code": "ru",
+          "value": "Прогноз"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "预测值"
+        },
+        {
+          "language_code": "es",
+          "value": "Previsión"
+        },
+        {
+          "language_code": "fr",
+          "value": "Prévision"
+        },
+        {
+          "language_code": "de",
+          "value": "Prognose"
+        }
+      ]
+    },
+    {
+      "key": "news.previous",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Previous"
+        },
+        {
+          "language_code": "fa",
+          "value": "قبلی"
+        },
+        {
+          "language_code": "ar",
+          "value": "السابق"
+        },
+        {
+          "language_code": "ru",
+          "value": "Предыдущее"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "前值"
+        },
+        {
+          "language_code": "es",
+          "value": "Anterior"
+        },
+        {
+          "language_code": "fr",
+          "value": "Précédent"
+        },
+        {
+          "language_code": "de",
+          "value": "Vorher"
+        }
+      ]
+    },
+    {
+      "key": "news.empty",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "No events in this range"
+        },
+        {
+          "language_code": "fa",
+          "value": "رویدادی در این بازه نیست"
+        },
+        {
+          "language_code": "ar",
+          "value": "لا أحداث في هذه الفترة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Нет событий за период"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "此时间范围内无事件"
+        },
+        {
+          "language_code": "es",
+          "value": "Sin eventos en este intervalo"
+        },
+        {
+          "language_code": "fr",
+          "value": "Aucun événement sur cette période"
+        },
+        {
+          "language_code": "de",
+          "value": "Keine Ereignisse im Zeitraum"
+        }
+      ]
+    },
+    {
+      "key": "news.stale",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Stale data"
+        },
+        {
+          "language_code": "fa",
+          "value": "دادهٔ قدیمی"
+        },
+        {
+          "language_code": "ar",
+          "value": "بيانات قديمة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Устаревшие данные"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "数据已过期"
+        },
+        {
+          "language_code": "es",
+          "value": "Datos antiguos"
+        },
+        {
+          "language_code": "fr",
+          "value": "Données anciennes"
+        },
+        {
+          "language_code": "de",
+          "value": "Veraltete Daten"
+        }
+      ]
+    },
+    {
+      "key": "news.source",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Source"
+        },
+        {
+          "language_code": "fa",
+          "value": "منبع"
+        },
+        {
+          "language_code": "ar",
+          "value": "المصدر"
+        },
+        {
+          "language_code": "ru",
+          "value": "Источник"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "来源"
+        },
+        {
+          "language_code": "es",
+          "value": "Fuente"
+        },
+        {
+          "language_code": "fr",
+          "value": "Source"
+        },
+        {
+          "language_code": "de",
+          "value": "Quelle"
+        }
+      ]
+    },
+    {
+      "key": "news.updated",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Last successful update"
+        },
+        {
+          "language_code": "fa",
+          "value": "آخرین به‌روزرسانی موفق"
+        },
+        {
+          "language_code": "ar",
+          "value": "آخر تحديث ناجح"
+        },
+        {
+          "language_code": "ru",
+          "value": "Последнее успешное обновление"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "上次成功更新"
+        },
+        {
+          "language_code": "es",
+          "value": "Última actualización correcta"
+        },
+        {
+          "language_code": "fr",
+          "value": "Dernière mise à jour réussie"
+        },
+        {
+          "language_code": "de",
+          "value": "Letzte erfolgreiche Aktualisierung"
+        }
+      ]
+    },
+    {
+      "key": "news.coverage",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Incomplete coverage"
+        },
+        {
+          "language_code": "fa",
+          "value": "پوشش ناقص"
+        },
+        {
+          "language_code": "ar",
+          "value": "تغطية غير مكتملة"
+        },
+        {
+          "language_code": "ru",
+          "value": "Неполное покрытие"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "覆盖不完整"
+        },
+        {
+          "language_code": "es",
+          "value": "Cobertura incompleta"
+        },
+        {
+          "language_code": "fr",
+          "value": "Couverture incomplète"
+        },
+        {
+          "language_code": "de",
+          "value": "Unvollständige Abdeckung"
+        }
+      ]
+    },
+    {
+      "key": "news.original",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Original title"
+        },
+        {
+          "language_code": "fa",
+          "value": "عنوان اصلی"
+        },
+        {
+          "language_code": "ar",
+          "value": "العنوان الأصلي"
+        },
+        {
+          "language_code": "ru",
+          "value": "Исходное название"
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "原始标题"
+        },
+        {
+          "language_code": "es",
+          "value": "Título original"
+        },
+        {
+          "language_code": "fr",
+          "value": "Titre original"
+        },
+        {
+          "language_code": "de",
+          "value": "Originaltitel"
+        }
+      ]
+    },
+    {
+      "key": "news.notice",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Informational only. Trading news rules use separately verified coverage."
+        },
+        {
+          "language_code": "fa",
+          "value": "صرفاً اطلاع‌رسانی؛ قوانین خبری معامله از پوشش جداگانهٔ تأییدشده استفاده می‌کنند."
+        },
+        {
+          "language_code": "ar",
+          "value": "للمعلومات فقط. قواعد الأخبار تعتمد تغطية منفصلة ومعتمدة."
+        },
+        {
+          "language_code": "ru",
+          "value": "Только для информации. Торговые правила используют отдельно проверенные данные."
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "仅供参考。交易新闻规则使用单独验证的数据。"
+        },
+        {
+          "language_code": "es",
+          "value": "Solo informativo. Las reglas de noticias usan cobertura verificada por separado."
+        },
+        {
+          "language_code": "fr",
+          "value": "À titre informatif. Les règles utilisent une couverture vérifiée séparément."
+        },
+        {
+          "language_code": "de",
+          "value": "Nur zur Information. Nachrichtenregeln verwenden separat geprüfte Daten."
+        }
+      ]
+    },
+    {
+      "key": "news.truncated",
+      "namespace": "terminal",
+      "status": "published",
+      "translations": [
+        {
+          "language_code": "en",
+          "value": "Narrow the range to see all events."
+        },
+        {
+          "language_code": "fa",
+          "value": "برای دیدن همهٔ رویدادها بازه را کوتاه کنید."
+        },
+        {
+          "language_code": "ar",
+          "value": "قلّص الفترة لعرض كل الأحداث."
+        },
+        {
+          "language_code": "ru",
+          "value": "Сократите период для просмотра всех событий."
+        },
+        {
+          "language_code": "zh-CN",
+          "value": "请缩小范围以查看全部事件。"
+        },
+        {
+          "language_code": "es",
+          "value": "Reduzca el intervalo para ver todos los eventos."
+        },
+        {
+          "language_code": "fr",
+          "value": "Réduisez la période pour voir tous les événements."
+        },
+        {
+          "language_code": "de",
+          "value": "Zeitraum verkürzen, um alle Ereignisse zu sehen."
+        }
+      ]
     }
   ],
   "sections": [

@@ -30,7 +30,7 @@ rules, historical financial records, localization and disabled execution gates.
 | Workstream | Status | Evidence and next action |
 | --- | --- | --- |
 | 01 Single-region architecture | IN PROGRESS | ADR 0071 stages A/B already exist in baseline. Routing slice implemented and regression-tested; frontend/CMS, Backstage, residual configuration and remaining current documentation still require retirement. |
-| 02 Calendar and terminal news | NOT STARTED | Inspect existing integration, reference scraper, licensing and cache failures before changing source. |
+| 02 Calendar and terminal news | IN PROGRESS | Independent informational cache and eight-locale terminal implemented; 15 offline backend tests passed. PostgreSQL and DOM regressions are required in Actions. Live provider acceptance remains external. |
 | 03 Rulebook/catalog consistency | NOT STARTED | Verify seven reference models and source dates; keep commercial prices and frozen account rules unchanged. |
 | 04 Backend/database security | NOT STARTED | Read cited assessments; reproduce eligible findings on disposable records and databases. |
 | 05 Payment/ledger integrity | NOT STARTED | Inspect incident and lifecycle records; synthetic concurrency and idempotency tests only. |
@@ -232,3 +232,30 @@ requires an open review. It also waits for the wrong-receiver attempt before
 switching the shared synthetic verifier mode. No production payment code,
 amount tolerance, classification or financial eligibility control is changed.
 The disposable-database Actions suite must verify this timing correction.
+
+
+## Informational calendar increment
+
+Reviewed the reference scraper at pinned commit 3fefefd14307df704629b4db85e23275c36c97e3,
+including its GPL-3.0 licence and data-rights disclaimer. No source or dependency
+was copied. Independently implemented a bounded data contract, persistent cache,
+observation updates, explicit timezone handling and attributed stale/unavailable
+responses. Added an eight-locale read-only terminal panel with CMS message seeds,
+semantic filters/table and RTL-compatible styles. The chart stays mounted.
+All provider data uses DOM text nodes. The new table is additive and classified
+as CMS-inaccessible. The existing migration already applies schema.sql with its
+ownership guard; duplicating the DDL in migrate.js would serve no purpose.
+
+Local backend calendar and environment tests: 17 passed, zero skipped. JS syntax
+passed. DOM suite attempted but could not load absent jsdom. PostgreSQL tests
+require the guarded disposable loopback CI database. Both commands are required
+in Actions. No production provider is configured, no live event is invented and
+no commercial news gate or verified-coverage table is changed. See the
+[calendar contract](../../integrations/ECONOMIC_CALENDAR.md) for assumptions,
+rescheduling limitations, retention and operational acceptance requirements.
+
+At 350978dcb64abb9befbe94134d6f6b2454de6cd3, Web passed in run 46440900412,
+including the original reported unit step and corrected release identity test.
+CMS role/hardening security, Blueprint, server dependency gate, secret scan,
+isolated Oracle and desktop IPC also passed. Other jobs were still running
+at observation time; this is not a complete-head CI acceptance claim.

@@ -197,6 +197,8 @@ services:
           name: openfund-cms
           type: web
           envVarKey: RENDER_EXTERNAL_HOSTNAME # runtime fallback; never baked into JS
+      - key: CALENDAR_INFORMATIONAL_URL
+        sync: false             # optional licensed informational JSON feed; no commercial coverage
       - key: CMS_PUBLIC_URL
         sync: false             # preferred browser origin, e.g. https://cms.openfi.cloud
       - key: VITE_WALLETCONNECT_PROJECT_ID

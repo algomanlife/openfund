@@ -59,6 +59,7 @@ import { trialRoutes } from './trials.js'
 import { ChainRecorder, chainRecordRoutes } from './chain-records.js'
 import { createRadar, radarRoutes } from './radar.js'
 import { calendarAdminRoutes, ConductService } from './conduct.js'
+import { informationalCalendarRoutes } from './economic-calendar.js'
 import { createTestClock } from './test-clock.js'
 import { createFootprintService } from './footprint/service.js'
 import { couponAdminRoutes } from './coupons.js'
@@ -926,6 +927,7 @@ app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }
 app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
+app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
