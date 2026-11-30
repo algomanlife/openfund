@@ -13,6 +13,8 @@
 - **Spanish, French and German.** The site, the product pages and the trading terminal are available in `es`, `fr` and `de` (eight languages). Visitors from Spanish-, French- and German-speaking countries get their language on the first visit; a locale in the URL or a menu choice still wins. The language menu lists English first and Persian last. The new translations are machine-assisted and not yet reviewed by native translators. Support messages and search statistics accept the new locales (the schema replaces the locale CHECK constraints idempotently).
 - **Smart Money Concepts indicator is Apache-2.0 (ADR 0066).** The owner confirmed Openfund wrote `indicators/smc-v1.pine` independently from scratch, so it joins the other indicator files under Apache-2.0 (previously CC BY-NC-SA 4.0). The file header, licensing records and the rebuilt chart bundle carry the new notice.
 
+- **Footer and contact by language.** Outside the Persian version the footer reads “Built for freedom” with the beating heart; the Persian version keeps its existing designed-with-love-in-Shiraz wording. The Iran office address (footer legal block, Contact page address and map) is shown in the Persian version only.
+
 ## v0.9.3 — 2026-11-29
 
 - **Delivery pipeline: one test run per pull request (ADR 0070).** The 39-minute `Backend` job now runs as five parallel parts (api, terminal, two page groups, presentation), with the required `Backend (API + engine)` check aggregating them, so a failure names its part and only that part is re-run. On pull requests, `Release package gates` no longer repeats the suites `Backend` already ran on the same commit; it still runs its release-only suites and all packaging, and a test fails if a skipped suite ever leaves CI. Official builds still run every gate. Browser and Foundry installs retry on network errors; tests never retry automatically. The order from code to release is documented in `docs/development/DELIVERY_PIPELINE.md`.
@@ -1598,3 +1600,4 @@ Notable changes are recorded here. Dates should use ISO 8601.
 - Restore FA-only two-product Home and Perpetual terminal availability; EN Home uses the existing Prop landing and unsupported product routes redirect.
 - Add TradingView as a labelled external market/news footer resource, without claiming a data integration or partnership.
 - Synchronize native light/dark terminal and Vela themes through the established preference and iframe lifecycle.
+
