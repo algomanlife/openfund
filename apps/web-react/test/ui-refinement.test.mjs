@@ -119,9 +119,9 @@ test('the Bitpin ticker is Persian-only; the announcement bar sits above the hea
 })
 
 /* ---------------- campaigns: selection, eligibility, coupons, frequency ---------------- */
-const IRAN_BAR = { id: 7, placement: 'announcement_bar', style: 'mint', priority: 100, locales: ['fa'], regions: ['GLOBAL'], pages: ['all'],
-  cta_url: 'https://openfi.live/', frequency: 'session',
-  translations: [{ language_code: 'fa', headline: 'نسخهٔ ایرانی', cta_label: 'ورود به اوپن‌فاند ایران' }] }
+const FA_BAR = { id: 7, placement: 'announcement_bar', style: 'mint', priority: 100, locales: ['fa'], regions: ['GLOBAL'], pages: ['all'],
+  internal_name: 'fa-informational', cta_url: 'https://example.test/calendar', frequency: 'session',
+  translations: [{ language_code: 'fa', headline: 'اطلاعیهٔ فارسی', cta_label: 'مطالعه' }] }
 const PROMO = { id: 9, placement: 'modal', template: 'split', priority: 5, locales: ['fa', 'en'], regions: ['GLOBAL', 'IRAN'], pages: ['home'],
   cta_url: '/en/checkout?plan=standard', coupon_code: 'OPENFUND20', delay_seconds: 12, frequency: 'interval', frequency_days: 7,
   translations: [{ language_code: 'en', headline: '20% off', body: 'For a limited time', cta_label: 'Buy' }, { language_code: 'fa', headline: '۲۰٪ تخفیف', cta_label: 'خرید' }] }
@@ -146,28 +146,43 @@ async function withCampaigns({ items, region = 'GLOBAL', coupons = { OPENFUND20:
 }
 
 test('locale eligibility: an fa-only bar shows in Persian and never falls back to English or another language', async () => {
-  await withCampaigns({ items: [IRAN_BAR] }, async c => {
+  await withCampaigns({ items: [FA_BAR] }, async c => {
     const fa = await c.selectCampaign('announcement_bar', 'fa', 'home')
-    assert.equal(fa.headline, 'نسخهٔ ایرانی'); assert.equal(fa.ctaUrl, 'https://openfi.live/'); assert.equal(fa.external, true)
+    assert.equal(fa.headline, 'اطلاعیهٔ فارسی'); assert.equal(fa.ctaUrl, 'https://example.test/calendar'); assert.equal(fa.external, true)
     for (const locale of ['en', 'ar', 'ru', 'zh-CN']) assert.equal(await c.selectCampaign('announcement_bar', locale, 'home'), null, locale)
   })
   /* eligible for en but with no English copy: still nothing, never the Persian text */
-  await withCampaigns({ items: [{ ...IRAN_BAR, locales: ['fa', 'en'] }] }, async c => {
+  await withCampaigns({ items: [{ ...FA_BAR, locales: ['fa', 'en'] }] }, async c => {
     assert.equal(await c.selectCampaign('announcement_bar', 'en', 'home'), null)
   })
 })
 
-test('region, page and schedule must match; the highest priority wins', async () => {
-  const later = { ...IRAN_BAR, id: 8, priority: 1, translations: [{ language_code: 'fa', headline: 'دیگر', cta_label: null }] }
-  await withCampaigns({ items: [later, IRAN_BAR], region: 'IRAN' }, async c => {
-    assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home'))?.id ?? null, null, 'GLOBAL-only bars are not shown on IRAN')
+test('global eligibility ignores retired runtime hints; page, schedule and priority still apply', async () => {
+  const later = { ...FA_BAR, id: 8, priority: 1, translations: [{ language_code: 'fa', headline: 'دیگر', cta_label: null }] }
+  await withCampaigns({ items: [later, FA_BAR], region: 'IRAN' }, async c => {
+    assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home')).id, '7', 'a stale runtime hint cannot change global content selection')
   })
-  await withCampaigns({ items: [later, IRAN_BAR] }, async c => assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home')).id, '7'))
-  const future = { ...IRAN_BAR, starts_at: new Date(Date.now() + 3600e3).toISOString() }, past = { ...IRAN_BAR, ends_at: new Date(Date.now() - 1).toISOString() }
+  await withCampaigns({ items: [later, FA_BAR] }, async c => assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home')).id, '7'))
+  const future = { ...FA_BAR, starts_at: new Date(Date.now() + 3600e3).toISOString() }, past = { ...FA_BAR, ends_at: new Date(Date.now() - 1).toISOString() }
   await withCampaigns({ items: [future, past] }, async c => assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'home'), null))
   await withCampaigns({ items: [PROMO] }, async c => assert.equal(await c.selectCampaign('modal', 'en', 'challenges'), null, 'home-only campaign'))
   assert.equal(load('features/campaigns/campaigns.ts').campaignPage('/fa/checkout'), null)
   for (const path of ['/en/prop/purchases', '/fa/profile', '/en/terminal', '/fa/prop/inbox']) assert.equal(load('features/campaigns/campaigns.ts').campaignPage(path), null, path)
+})
+
+test('retired seeds and retired-only content stay hidden regardless of stale runtime hints', async () => {
+  for (const region of ['GLOBAL', 'IRAN']) {
+    const retired = { ...FA_BAR, internal_name: 'iran-access-fa', priority: 1000 }
+    await withCampaigns({ items: [retired], region }, async c => {
+      assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'home'), null, 'a cached or published old seed stays retired')
+    })
+    await withCampaigns({ items: [{ ...FA_BAR, regions: ['IRAN'] }], region }, async c => {
+      assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'home'), null, 'retired-only content is never activated globally')
+    })
+    await withCampaigns({ items: [retired, { ...FA_BAR, id: 8, priority: 1 }], region }, async c => {
+      assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home')).id, '8', 'a retired high-priority seed cannot suppress active content')
+    })
+  }
 })
 
 test('announcement bars: tone, dismissible, and the terminal and portfolio only when named', async () => {
@@ -178,13 +193,13 @@ test('announcement bars: tone, dismissible, and the terminal and portfolio only 
   assert.equal(page('/en/prop/dashboard', 'announcement_bar'), 'portfolio')
   assert.equal(page('/en/prop/trade', 'modal'), null, 'popups never reach the trading pages')
   for (const path of ['/en/prop/purchases', '/fa/prop/withdrawals', '/fa/checkout']) assert.equal(page(path, 'announcement_bar'), null, path)
-  const urgent = { ...IRAN_BAR, id: 11, style: 'warning', dismissible: false, pages: ['terminal', 'portfolio'] }
+  const urgent = { ...FA_BAR, id: 11, style: 'warning', dismissible: false, pages: ['terminal', 'portfolio'] }
   await withCampaigns({ items: [urgent] }, async c => {
     const bar = await c.selectCampaign('announcement_bar', 'fa', 'terminal')
     assert.equal(bar.style, 'warning'); assert.equal(bar.dismissible, false)
     assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'home'), null, 'a trading-only bar stays off public pages')
   })
-  await withCampaigns({ items: [IRAN_BAR] }, async c => {
+  await withCampaigns({ items: [FA_BAR] }, async c => {
     assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'terminal'), null, "'all' means the public pages only")
     assert.equal((await c.selectCampaign('announcement_bar', 'fa', 'home')).dismissible, true, 'dismissible by default')
   })
@@ -203,9 +218,9 @@ test('a coupon campaign shows only while the backend reports the coupon as promo
   await withCampaigns({ items: [PROMO], coupons: {} }, async c => assert.equal(await c.selectCampaign('modal', 'en', 'home'), null, 'expired or disabled coupon'))
 })
 
-test('unsafe destinations are dropped; frequency caps hold per campaign; the offline fallback is used only when no source answers', async () => {
+test('unsafe destinations are dropped; frequency caps hold; an outage never resurrects a retired announcement', async () => {
   const bad = ['javascript:alert(1)', '//evil.test/x', 'http://insecure.test/', 'https://user:pw@x.test/', 'data:text/html,x']
-  await withCampaigns({ items: bad.map((u, i) => ({ ...IRAN_BAR, id: 20 + i, cta_url: u })) }, async c => {
+  await withCampaigns({ items: bad.map((u, i) => ({ ...FA_BAR, id: 20 + i, cta_url: u })) }, async c => {
     const bar = await c.selectCampaign('announcement_bar', 'fa', 'home')
     assert.equal(bar.ctaUrl, null); assert.equal(bar.ctaLabel, null)
   })
@@ -218,9 +233,8 @@ test('unsafe destinations are dropped; frequency caps hold per campaign; the off
   })
   await withCampaigns({ items: [], cmsDown: false }, async c => assert.equal(await c.selectCampaign('announcement_bar', 'fa', 'home'), null, 'editors removed it'))
   await withCampaigns({ items: [], cmsDown: true }, async c => {
-    const fallback = await c.selectCampaign('announcement_bar', 'fa', 'home')
-    assert.equal(fallback.ctaUrl, 'https://openfi.live/')
-    assert.equal(await c.selectCampaign('announcement_bar', 'en', 'home'), null, 'fallback is Persian-only too')
+    for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'])
+      assert.equal(await c.selectCampaign('announcement_bar', locale, 'home'), null, `${locale}: no invented announcement during a CMS outage`)
     assert.equal(await c.selectCampaign('modal', 'fa', 'home'), null, 'no popup without published content')
   })
 })

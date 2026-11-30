@@ -172,3 +172,43 @@ acceptance of later commits or all workstreams. Full suites continue in CI.
 The owner's clarification confirms: local dependency, network and socket
 limitations are documented per test; all workstreams continue, full installs
 and builds run in Actions, and Render deployment is manual by the owner.
+
+## CI regression correction — campaign contract migration
+
+Exact affected source: `b0429d89e6495f25db17f84b049d7c1eddecb9bf`.
+[Failing Web job](https://github.com/algomanlife/openfund/actions/runs/46437989786/job/141915329354),
+step `Unit tests (plans / rulebook seed / markets)`.
+
+The downloaded job logs show two failures in `ui-refinement.test.mjs`:
+
+1. Line 163 expected a GLOBAL campaign to disappear when the browser carried
+   an IRAN runtime hint. ADR 0071 intentionally removes that infrastructure
+   branch; it returned campaign 7 instead of null.
+2. Line 222 dereferenced `fallback.ctaUrl` after a CMS outage. The fallback
+   had correctly been removed, so the selection was null.
+
+Root cause: this second campaign regression suite had not been migrated with
+its implementation and the rendered announcement tests. This is a real CI
+regression in the incomplete test-contract migration, not an npm limitation.
+The correction preserves locale, page, schedule, priority, coupon, unsafe URL
+and frequency assertions. It adds explicit cases proving that stale runtime
+hints cannot switch the global content path, old region-only content stays
+inactive, the retired stable seed stays hidden, and it cannot suppress a
+valid lower-priority announcement. The outage assertion covers all eight
+locales. No test is deleted, skipped, or changed to a permissive assertion;
+no application or security gate is changed by this correction.
+
+Local validation: JavaScript syntax and dependency-free routing/documentation
+tests are available. The esbuild/jsdom suite is executed by Actions because
+its locked local dependencies are unavailable. Current-head CI must confirm
+this correction; a pushed commit is not a passing CI claim.
+
+The same run also failed the campaign browser job at
+[e2e/test-campaigns.mjs:75](https://github.com/algomanlife/openfund/actions/runs/46437989786/job/141915516063):
+it waited for the retired bootstrap announcement. The browser acceptance now
+creates its own clearly labelled Persian announcement through the restricted
+editor on the already-guarded disposable loopback CMS. It verifies that the
+retired seed is absent, preserves RTL/mobile/link-safety/edit/publish/coupon
+and dismissal checks, and asserts that the infrastructure selector is absent
+instead of trying to uncheck IRAN. It does not restore the obsolete seed or
+increase timeouts. This change is included in the same CI correction.
