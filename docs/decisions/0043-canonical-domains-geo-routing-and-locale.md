@@ -1,6 +1,6 @@
 # ADR 0043 — Canonical domains, geographic routing and Geo-IP language
 
-- **Status:** Accepted (owner decisions 1–3, 2026-11-17). Cloudflare part applied; application part on branch `agent/claude/geo-canonical-locale`; geographic redirect created **disabled** (gated).
+- **Status:** Accepted (owner decisions 1–3, 2026-11-17). Cloudflare part applied; application part on branch `agent/claude/geo-canonical-locale`; geographic redirect created **disabled** (gated). **Partly superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29):** the geographic redirect to the second region is retired; the canonical domains and locale rules stay.
 - **Date:** 2026-11-17
 - **Builds on:** [ADR 0033](0033-regional-authority-and-synchronization.md) (regions), [ADR 0042](0042-liara-infrastructure-source-of-truth.md) (Liara manifest).
 - **Register:** [infrastructure decisions](../deployment/INFRASTRUCTURE_DECISIONS.md).

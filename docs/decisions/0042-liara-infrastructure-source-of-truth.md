@@ -1,6 +1,6 @@
 # ADR 0042 — One manifest for Liara infrastructure and deploy environments
 
-- **Status:** Accepted for the source tree (branch `agent/claude/liara-iran-runtime-fixes`).
+- **Status:** Superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29): Openfund runs as one global region; the second runtime is retired. Previously: Accepted for the source tree (branch `agent/claude/liara-iran-runtime-fixes`).
 - **Date:** 2026-11-17
 - **Builds on:** [ADR 0031](0031-iran-edge-on-liara.md) (Iran edge), [ADR 0033](0033-regional-authority-and-synchronization.md) (regional runtime).
 

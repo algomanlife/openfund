@@ -26,8 +26,9 @@ import { canonicalRule, geoRule, DNS, CANONICAL } from '../../../infra/cloudflar
 const root = new URL('../../../', import.meta.url)
 const renderYaml = readFileSync(new URL('render.yaml', root), 'utf8')
 const renderValue = key => renderYaml.match(new RegExp(`- key: ${key}\\n\\s+value: "([^"]*)"`))?.[1]
-const stack = JSON.parse(readFileSync(new URL('infra/liara-iran-runtime/stack.json', root), 'utf8'))
-const iranWeb = stack.environments.production.apps.find(a => a.role === 'web')
+/* The second runtime is retired (ADR 0071) and its manifest removed; until its
+   routing code is removed, these are the values that manifest deployed. */
+const iranWeb = { env: { PUBLIC_ORIGIN: 'https://openfi.live', CANONICAL_ALIAS_HOSTS: 'www.openfi.live,iran.openfund.cloud,iran.openfi.cloud', GEO_FALLBACK_LOCALE: 'fa' } }
 
 const GLOBAL_ENV = { PUBLIC_ORIGIN: renderValue('PUBLIC_ORIGIN'), CANONICAL_ALIAS_HOSTS: renderValue('CANONICAL_ALIAS_HOSTS') }
 const IRAN_ENV = { PUBLIC_ORIGIN: iranWeb.env.PUBLIC_ORIGIN, CANONICAL_ALIAS_HOSTS: iranWeb.env.CANONICAL_ALIAS_HOSTS, GEO_FALLBACK_LOCALE: iranWeb.env.GEO_FALLBACK_LOCALE }
