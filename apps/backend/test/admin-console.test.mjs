@@ -125,6 +125,27 @@ test('a terminal decision is refused while an open position has no fresh mark, t
   assert.equal((await pool.query('SELECT status FROM demo_accounts WHERE id=$1', [started.demo_account_id])).rows[0].status, 'closed')
 })
 
+test('an operator decision takes the account lock before the challenge lock, like the engine (no deadlock)', async () => {
+  const plan = (await pool.query(`SELECT id FROM challenge_plans WHERE slug='standard'`)).rows[0]
+  const { rows: [c] } = await pool.query(
+    `INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, stage, account_size_usd) VALUES ($1,$2,'created',1,10000) RETURNING *`, [user.id, plan.id])
+  const started = await engine.challenges.start(user.id, c.id)
+  /* another process's engine transaction: account row first, then the challenge row */
+  const other = await pool.connect()
+  try {
+    await other.query('BEGIN')
+    await other.query('SELECT id FROM demo_accounts WHERE id=$1 FOR UPDATE', [started.demo_account_id])
+    const decision = call('POST', `/admin/console/challenges/${c.id}/action`, { action: 'fail', reason: 'manual review' })
+    await new Promise(resolve => setTimeout(resolve, 300))
+    /* with the inverted order this statement and the operator decision deadlock */
+    await other.query('SELECT id FROM openfund_challenges WHERE id=$1 FOR UPDATE', [c.id])
+    await other.query('COMMIT')
+    const r = await decision
+    assert.equal(r.data.error, undefined, JSON.stringify(r.data))
+    assert.equal(r.data.status, 'failed')
+  } finally { await other.query('ROLLBACK').catch(() => {}); other.release() }
+})
+
 test('entitlements: single-use internal coupons; a funded entitlement provisions stage 0', async () => {
   const bad = await call('POST', '/admin/console/entitlements', { walletAddress: wallet, planSlug: 'standard', accountSizeUsd: 12345, reason: 'wrong size' })
   assert.equal(bad.data.error, 'invalid_account_size')

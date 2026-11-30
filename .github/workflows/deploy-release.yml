@@ -66,9 +66,8 @@ jobs:
       # completes nonce → EIP-4361 signature → verified session against the
       # deployed service for each serving domain, and a domain outside
       # ALLOWED_DOMAINS must be rejected with invalid_domain.
-      # Evidence only: IRAN is deployed after GLOBAL (its workflow compares
-      # against GLOBAL), so a skew here is expected until that step runs.
-      - name: Release identity of every service in both regions (report)
+      # Evidence: Web/API and Backstage run the released commit (ADR 0071: one region).
+      - name: Release identity of every production service (report)
         continue-on-error: true
         run: node scripts/release/regions-status.mjs --expect-commit "$(git rev-list -n 1 "$RELEASE_TAG" 2>/dev/null || true)"
       - name: Live SIWE authentication gate

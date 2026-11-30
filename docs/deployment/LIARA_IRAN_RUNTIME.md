@@ -1,12 +1,14 @@
 # Iran regional runtime on Liara — deployment and operations
 
+> **Retired (2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** Openfund runs as one global region on Render. This page is kept as a historical record of the second runtime; its workflows, manifest, scripts and infrastructure were removed.
+
 The Iran runtime is the **same Openfund release** as Render, running independently on Liara with its own database ([ADR 0032](../decisions/0032-iran-sovereign-regional-runtime.md), [ADR 0033](../decisions/0033-regional-authority-and-synchronization.md)). It is different from the Iran edge ([LIARA_IRAN.md](LIARA_IRAN.md)), which is a proxy to Render.
 
 **Status (2026-11-17):** production is provisioned and serves v0.6.5 (`a87804a`); staging is declared but not provisioned; regional sync is not configured. Evidence and open items: [infrastructure audit](../reviews/liara-iran-infrastructure/AUDIT.md). Every production step below needs explicit owner approval.
 
 ## Naming and environments (single source of truth)
 
-[`infra/liara-iran-runtime/stack.json`](../../infra/liara-iran-runtime/stack.json) is the only place identifiers are defined ([ADR 0042](../decisions/0042-liara-infrastructure-source-of-truth.md)). Production names predate the convention and are kept, because renaming a Liara app, network or database recreates it.
+`infra/liara-iran-runtime/stack.json` is the only place identifiers are defined ([ADR 0042](../decisions/0042-liara-infrastructure-source-of-truth.md)). Production names predate the convention and are kept, because renaming a Liara app, network or database recreates it.
 
 | Scope | Web / API | Worker | PostgreSQL | CMS | Network | GitHub environment | State |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +29,7 @@ Checks (`npm run infra:check`, also in CI) fail when a workflow uses another env
 | Database | Liara PostgreSQL 17.x `openfund-iran-db` | Private network only. Claimed `IRAN` on first migration |
 | Network | `staging` (the private network's name in the production account) | Apps and the database. Apps reach each other by app id |
 
-The desired state is in [`infra/liara-iran-runtime/stack.json`](../../infra/liara-iran-runtime/stack.json). The image is [`infra/liara-iran-runtime/Dockerfile`](../../infra/liara-iran-runtime/Dockerfile): one image for web and worker. It refuses to start without `OPENFUND_REGION=IRAN`.
+The desired state is in `infra/liara-iran-runtime/stack.json`. The image is `infra/liara-iran-runtime/Dockerfile`: one image for web and worker. It refuses to start without `OPENFUND_REGION=IRAN`.
 
 ## Environment
 
@@ -89,7 +91,7 @@ Production needs the same commit's successful staging run id.
 
 **First deployment:** deploy the web app first and confirm `/ready` before starting the worker. Only the web app migrates (`MIGRATE_ON_START=1`), and the worker needs the migrated schema.
 
-**Upload filter:** the Liara CLI uploads the repository with [`.liaraignore`](../../.liaraignore), which mirrors `infra/liara-iran-runtime/Dockerfile.dockerignore`. Without it the CLI falls back to the root `.dockerignore`, whose bare `brand` pattern also drops `apps/web-react/src/brand` and breaks the web build.
+**Upload filter:** the Liara CLI uploads the repository with `.liaraignore`, which mirrors `infra/liara-iran-runtime/Dockerfile.dockerignore`. Without it the CLI falls back to the root `.dockerignore`, whose bare `brand` pattern also drops `apps/web-react/src/brand` and breaks the web build.
 
 **Rollback:** dispatch again with the previous verified commit. Liara keeps the running release if a build fails. Schema changes are additive, so the previous release runs on the newer schema.
 
