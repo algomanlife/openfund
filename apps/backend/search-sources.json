@@ -10,7 +10,10 @@
         "en": "Openfund",
         "ar": "Openfund",
         "ru": "Openfund",
-        "zh-CN": "Openfund"
+        "zh-CN": "Openfund",
+        "es": "Openfund",
+        "fr": "Openfund",
+        "de": "Openfund"
       },
       "description": null
     },
@@ -23,14 +26,20 @@
         "en": "Trading Challenges",
         "ar": "Trading Challenges",
         "ru": "Trading Challenges",
-        "zh-CN": "Trading Challenges"
+        "zh-CN": "Trading Challenges",
+        "es": "Desafíos de trading",
+        "fr": "Challenges de trading",
+        "de": "Trading-Challenges"
       },
       "description": {
         "fa": "مدل چلنج و اندازهٔ حساب را انتخاب کن.",
         "en": "Choose a challenge model and account size.",
         "ar": "اختر نموذج التحدي وحجم الحساب.",
         "ru": "Выберите модель челленджа и размер счёта.",
-        "zh-CN": "选择挑战模式和账户规模。"
+        "zh-CN": "选择挑战模式和账户规模。",
+        "es": "Elige un modelo de desafío y un tamaño de cuenta.",
+        "fr": "Choisissez un modèle de challenge et une taille de compte.",
+        "de": "Wählen Sie ein Challenge-Modell und eine Kontogröße."
       }
     },
     {
@@ -42,14 +51,20 @@
         "en": "Buy a Challenge",
         "ar": "شراء تحدٍّ",
         "ru": "Купить челлендж",
-        "zh-CN": "购买挑战"
+        "zh-CN": "购买挑战",
+        "es": "Comprar un desafío",
+        "fr": "Acheter un challenge",
+        "de": "Challenge kaufen"
       },
       "description": {
         "fa": "پرداخت روی زنجیره و شروع ارزیابی.",
         "en": "Pay on-chain and start your evaluation.",
         "ar": "ادفع على السلسلة وابدأ تقييمك.",
         "ru": "Оплатите в блокчейне и начните оценку.",
-        "zh-CN": "链上支付并开始评估。"
+        "zh-CN": "链上支付并开始评估。",
+        "es": "Paga on-chain e inicia tu evaluación.",
+        "fr": "Payez on-chain et commencez votre évaluation.",
+        "de": "Bezahlen Sie On-Chain und starten Sie Ihre Bewertung."
       }
     },
     {
@@ -61,7 +76,10 @@
         "en": "Openfund Prop Challenges",
         "ar": "تحديات Openfund للتداول الممول",
         "ru": "Проп-челленджи Openfund",
-        "zh-CN": "Openfund 自营交易挑战"
+        "zh-CN": "Openfund 自营交易挑战",
+        "es": "Desafíos Prop de Openfund",
+        "fr": "Openfund Prop Challenges",
+        "de": "Openfund Prop Challenges"
       },
       "description": null
     },
@@ -74,14 +92,20 @@
         "en": "Markets",
         "ar": "Markets",
         "ru": "Markets",
-        "zh-CN": "Markets"
+        "zh-CN": "Markets",
+        "es": "Mercados",
+        "fr": "Marchés",
+        "de": "Märkte"
       },
       "description": {
         "fa": "قیمت زندهٔ بازارهایی که می‌توانی معامله کنی.",
         "en": "Live prices for the markets you can trade.",
         "ar": "أسعار مباشرة للأسواق التي يمكنك التداول فيها.",
         "ru": "Живые цены рынков, на которых можно торговать.",
-        "zh-CN": "可交易市场的实时价格。"
+        "zh-CN": "可交易市场的实时价格。",
+        "es": "Precios en vivo de los mercados en los que puedes operar.",
+        "fr": "Prix en direct des marchés que vous pouvez trader.",
+        "de": "Live-Preise für die Märkte, die Sie handeln können."
       }
     },
     {
@@ -93,14 +117,20 @@
         "en": "Trading Rules",
         "ar": "Trading Rules",
         "ru": "Trading Rules",
-        "zh-CN": "Trading Rules"
+        "zh-CN": "Trading Rules",
+        "es": "Reglas de trading",
+        "fr": "Règles de trading",
+        "de": "Handelsregeln"
       },
       "description": {
         "fa": "همهٔ قوانین، پیش از شروع.",
         "en": "Every rule, before you start.",
         "ar": "كل القواعد، قبل أن تبدأ.",
         "ru": "Все правила — до начала.",
-        "zh-CN": "开始前了解每一条规则。"
+        "zh-CN": "开始前了解每一条规则。",
+        "es": "Todas las reglas, antes de empezar.",
+        "fr": "Toutes les règles, avant de commencer.",
+        "de": "Alle Regeln, bevor Sie beginnen."
       }
     },
     {
@@ -112,14 +142,20 @@
         "en": "Transparency",
         "ar": "Transparency",
         "ru": "Transparency",
-        "zh-CN": "Transparency"
+        "zh-CN": "Transparency",
+        "es": "Transparencia",
+        "fr": "Transparence",
+        "de": "Transparenz"
       },
       "description": {
         "fa": "ارقام منتشرشده و نحوهٔ اندازه‌گیری آن‌ها.",
         "en": "Published figures and how they are measured.",
         "ar": "الأرقام المنشورة وكيفية قياسها.",
         "ru": "Опубликованные показатели и способ их измерения.",
-        "zh-CN": "已公布的数据及其计量方式。"
+        "zh-CN": "已公布的数据及其计量方式。",
+        "es": "Cifras publicadas y cómo se miden.",
+        "fr": "Chiffres publiés et méthode de mesure.",
+        "de": "Veröffentlichte Kennzahlen und wie sie gemessen werden."
       }
     },
     {
@@ -131,14 +167,20 @@
         "en": "Governance",
         "ar": "الحوكمة",
         "ru": "Управление",
-        "zh-CN": "治理"
+        "zh-CN": "治理",
+        "es": "Gobernanza",
+        "fr": "Gouvernance",
+        "de": "Governance"
       },
       "description": {
         "fa": "شورای جامعه چگونه تصمیم می‌گیرد.",
         "en": "How the community council decides.",
         "ar": "كيف يتخذ مجلس المجتمع قراراته.",
         "ru": "Как принимает решения совет сообщества.",
-        "zh-CN": "社区理事会如何作出决定。"
+        "zh-CN": "社区理事会如何作出决定。",
+        "es": "Cómo decide el consejo de la comunidad.",
+        "fr": "Comment le conseil communautaire décide.",
+        "de": "Wie der Community-Rat entscheidet."
       }
     },
     {
@@ -150,7 +192,10 @@
         "en": "Economy",
         "ar": "اقتصاد",
         "ru": "Экономика",
-        "zh-CN": "经济"
+        "zh-CN": "经济",
+        "es": "Economía",
+        "fr": "Économie",
+        "de": "Wirtschaft"
       },
       "description": null
     },
@@ -163,14 +208,20 @@
         "en": "Revenue Model",
         "ar": "نموذج الإيرادات",
         "ru": "Модель дохода",
-        "zh-CN": "盈利模式"
+        "zh-CN": "盈利模式",
+        "es": "Modelo de ingresos",
+        "fr": "Modèle de revenus",
+        "de": "Umsatzmodell"
       },
       "description": {
         "fa": "درآمد از کجا می‌آید و کجا می‌رود.",
         "en": "Where revenue comes from and where it goes.",
         "ar": "من أين تأتي الإيرادات وإلى أين تذهب.",
         "ru": "Откуда берётся выручка и куда она идёт.",
-        "zh-CN": "收入从何而来、去往何处。"
+        "zh-CN": "收入从何而来、去往何处。",
+        "es": "De dónde vienen los ingresos y a dónde van.",
+        "fr": "D’où viennent les revenus et où ils vont.",
+        "de": "Woher die Einnahmen kommen und wohin sie fließen."
       }
     },
     {
@@ -182,14 +233,20 @@
         "en": "Live Market Access",
         "ar": "الوصول المباشر إلى الأسواق",
         "ru": "Доступ к реальному рынку",
-        "zh-CN": "实时市场准入"
+        "zh-CN": "实时市场准入",
+        "es": "Live Market Access",
+        "fr": "Live Market Access",
+        "de": "Live Market Access"
       },
       "description": {
         "fa": "مسیر از حساب فاندشده تا بازار واقعی.",
         "en": "The path from a funded account to live markets.",
         "ar": "المسار من الحساب الممول إلى الأسواق الحقيقية.",
         "ru": "Путь от финансируемого счёта к реальным рынкам.",
-        "zh-CN": "从资助账户到真实市场的路径。"
+        "zh-CN": "从资助账户到真实市场的路径。",
+        "es": "La ruta desde una cuenta fondeada hasta los mercados reales.",
+        "fr": "Le parcours d'un compte financé vers les marchés réels.",
+        "de": "Der Weg vom finanzierten Konto zu Live-Märkten."
       }
     },
     {
@@ -201,14 +258,20 @@
         "en": "Ambassador (IB)",
         "ar": "السفير (IB)",
         "ru": "Амбассадор (IB)",
-        "zh-CN": "大使 (IB)"
+        "zh-CN": "大使 (IB)",
+        "es": "Embajador (IB)",
+        "fr": "Ambassadeur (IB)",
+        "de": "Ambassador (IB)"
       },
       "description": {
         "fa": "برنامهٔ معرفی‌کنندهٔ معامله‌گر.",
         "en": "The introducing-broker program.",
         "ar": "برنامج الوسيط المعرّف.",
         "ru": "Программа представляющего брокера.",
-        "zh-CN": "介绍经纪人计划。"
+        "zh-CN": "介绍经纪人计划。",
+        "es": "El programa de introducing brokers.",
+        "fr": "Le programme d'apporteur d'affaires.",
+        "de": "Das Introducing-Broker-Programm."
       }
     },
     {
@@ -220,7 +283,10 @@
         "en": "Verified Trading Coach",
         "ar": "مدرب تداول معتمد",
         "ru": "Проверенный торговый тренер",
-        "zh-CN": "验证交易教练"
+        "zh-CN": "验证交易教练",
+        "es": "Coach de trading verificado",
+        "fr": "Coach de trading vérifié",
+        "de": "Verifizierter Trading-Coach"
       },
       "description": null
     },
@@ -233,7 +299,10 @@
         "en": "Whitepaper",
         "ar": "Whitepaper",
         "ru": "Whitepaper",
-        "zh-CN": "Whitepaper"
+        "zh-CN": "Whitepaper",
+        "es": "Whitepaper",
+        "fr": "Livre blanc",
+        "de": "Whitepaper"
       },
       "description": null
     },
@@ -246,14 +315,20 @@
         "en": "Certificate Verification",
         "ar": "التحقق من الشهادة",
         "ru": "Проверка сертификата",
-        "zh-CN": "证书验证"
+        "zh-CN": "证书验证",
+        "es": "Verificación de certificados",
+        "fr": "Vérification de certificat",
+        "de": "Zertifikatsprüfung"
       },
       "description": {
         "fa": "اصالت یک گواهی را بررسی کن.",
         "en": "Check that a certificate is genuine.",
         "ar": "تحقق من أن الشهادة أصلية.",
         "ru": "Проверьте подлинность сертификата.",
-        "zh-CN": "核验证书是否真实。"
+        "zh-CN": "核验证书是否真实。",
+        "es": "Comprueba que un certificado es auténtico.",
+        "fr": "Vérifiez qu’un certificat est authentique.",
+        "de": "Prüfen Sie, ob ein Zertifikat echt ist."
       }
     },
     {
@@ -265,14 +340,20 @@
         "en": "Applications",
         "ar": "التطبيقات",
         "ru": "Приложения",
-        "zh-CN": "应用"
+        "zh-CN": "应用",
+        "es": "Solicitudes",
+        "fr": "Candidatures",
+        "de": "Bewerbungen"
       },
       "description": {
         "fa": "ترمینال وب و اپ دسکتاپ.",
         "en": "Web terminal and desktop app.",
         "ar": "محطة الويب وتطبيق سطح المكتب.",
         "ru": "Веб-терминал и приложение для компьютера.",
-        "zh-CN": "网页终端和桌面应用。"
+        "zh-CN": "网页终端和桌面应用。",
+        "es": "Terminal web y aplicación de escritorio.",
+        "fr": "Terminal web et application de bureau.",
+        "de": "Web-Terminal und Desktop-App."
       }
     },
     {
@@ -284,14 +365,20 @@
         "en": "Roadmap",
         "ar": "خارطة الطريق",
         "ru": "Дорожная карта",
-        "zh-CN": "路线图"
+        "zh-CN": "路线图",
+        "es": "Hoja de ruta",
+        "fr": "Feuille de route",
+        "de": "Roadmap"
       },
       "description": {
         "fa": "چه چیزی منتشر شده و قدم بعدی چیست.",
         "en": "What has shipped and what comes next.",
         "ar": "ما تم إطلاقه وما الخطوة التالية.",
         "ru": "Что уже выпущено и что будет дальше.",
-        "zh-CN": "已发布的内容与下一步计划。"
+        "zh-CN": "已发布的内容与下一步计划。",
+        "es": "Lo que se ha publicado y lo que viene.",
+        "fr": "Ce qui a été livré et ce qui arrive ensuite.",
+        "de": "Was ausgeliefert wurde und was als Nächstes kommt."
       }
     },
     {
@@ -303,14 +390,20 @@
         "en": "Openfund Premium League",
         "ar": "دوري Openfund الممتاز",
         "ru": "Премьер-лига Openfund",
-        "zh-CN": "Openfund 超级联赛"
+        "zh-CN": "Openfund 超级联赛",
+        "es": "Openfund Premium League",
+        "fr": "Openfund Premium League",
+        "de": "Openfund Premium League"
       },
       "description": {
         "fa": "رقابت ۳۰ روزه در تحلیل و مدیریت ریسک.",
         "en": "A 30-day competition in analysis and risk.",
         "ar": "منافسة لمدة 30 يومًا في التحليل وإدارة المخاطر.",
         "ru": "30-дневное соревнование по анализу и управлению риском.",
-        "zh-CN": "为期 30 天的分析与风险管理竞赛。"
+        "zh-CN": "为期 30 天的分析与风险管理竞赛。",
+        "es": "Una competencia de 30 días de análisis y riesgo.",
+        "fr": "Une compétition de 30 jours d’analyse et de gestion du risque.",
+        "de": "Ein 30-tägiger Wettbewerb in Analyse und Risiko."
       }
     },
     {
@@ -322,14 +415,20 @@
         "en": "Trading objectives",
         "ar": "أهداف التداول",
         "ru": "Торговые цели",
-        "zh-CN": "交易目标"
+        "zh-CN": "交易目标",
+        "es": "Objetivos de trading",
+        "fr": "Objectifs de trading",
+        "de": "Trading-Ziele"
       },
       "description": {
         "fa": "همهٔ قوانین هر پلن، در یک نگاه.",
         "en": "Every rule of each plan, at a glance.",
         "ar": "كل قواعد كل خطة في لمحة.",
         "ru": "Все правила каждого плана — с первого взгляда.",
-        "zh-CN": "每个计划的全部规则，一目了然。"
+        "zh-CN": "每个计划的全部规则，一目了然。",
+        "es": "Todas las reglas de cada plan, de un vistazo.",
+        "fr": "Toutes les règles de chaque formule, en un coup d’œil.",
+        "de": "Alle Regeln jedes Plans auf einen Blick."
       }
     },
     {
@@ -341,14 +440,20 @@
         "en": "Openfund Labs",
         "ar": "مختبر أوبن‌فاند",
         "ru": "Лаборатория Openfund",
-        "zh-CN": "Openfund 实验室"
+        "zh-CN": "Openfund 实验室",
+        "es": "Openfund Labs",
+        "fr": "Openfund Labs",
+        "de": "Openfund Labs"
       },
       "description": {
         "fa": "دراپ‌های محدود با قوانین آزمایشی.",
         "en": "Limited drops with experimental rules.",
         "ar": "إصدارات محدودة بقواعد تجريبية.",
         "ru": "Ограниченные дропы с экспериментальными правилами.",
-        "zh-CN": "采用实验性规则的限量发售。"
+        "zh-CN": "采用实验性规则的限量发售。",
+        "es": "Lanzamientos limitados con reglas experimentales.",
+        "fr": "Drops limités aux règles expérimentales.",
+        "de": "Limitierte Drops mit experimentellen Regeln."
       }
     },
     {
@@ -360,14 +465,20 @@
         "en": "Bug bounty",
         "ar": "مكافأة الثغرات",
         "ru": "Баг-баунти",
-        "zh-CN": "漏洞赏金"
+        "zh-CN": "漏洞赏金",
+        "es": "Bug bounty",
+        "fr": "Bug bounty",
+        "de": "Bug-Bounty"
       },
       "description": {
         "fa": "آسیب‌پذیری را گزارش کن و جایزه بگیر.",
         "en": "Report a vulnerability and get rewarded.",
         "ar": "أبلغ عن ثغرة واحصل على مكافأة.",
         "ru": "Сообщите об уязвимости и получите награду.",
-        "zh-CN": "报告漏洞并获得奖励。"
+        "zh-CN": "报告漏洞并获得奖励。",
+        "es": "Informa de una vulnerabilidad y obtén una recompensa.",
+        "fr": "Signalez une vulnérabilité et soyez récompensé.",
+        "de": "Melden Sie eine Sicherheitslücke und erhalten Sie eine Belohnung."
       }
     },
     {
@@ -379,14 +490,20 @@
         "en": "Airdrop",
         "ar": "الإسقاط الجوي",
         "ru": "Аирдроп",
-        "zh-CN": "空投"
+        "zh-CN": "空投",
+        "es": "Airdrop",
+        "fr": "Airdrop",
+        "de": "Airdrop"
       },
       "description": {
         "fa": "جایزهٔ نقدی ۱٬۰۰۰ تا ۵٬۰۰۰ دلاری برای خریداران چلنج.",
         "en": "Cash rewards of $1,000 to $5,000 for challenge buyers.",
         "ar": "مكافآت نقدية من 1,000 إلى 5,000 دولار لمشتري التحديات.",
         "ru": "Денежные награды от $1,000 до $5,000 для покупателей челленджей.",
-        "zh-CN": "为挑战购买者提供 1,000 至 5,000 美元的现金奖励。"
+        "zh-CN": "为挑战购买者提供 1,000 至 5,000 美元的现金奖励。",
+        "es": "Recompensas en efectivo de $1,000 a $5,000 para compradores de desafíos.",
+        "fr": "Récompenses en espèces de 1 000 $ à 5 000 $ pour les acheteurs de challenges.",
+        "de": "Geldprämien von $1,000 bis $5,000 für Challenge-Käufer."
       }
     },
     {
@@ -398,14 +515,20 @@
         "en": "Smart contracts",
         "ar": "العقود الذكية",
         "ru": "Смарт-контракты",
-        "zh-CN": "智能合约"
+        "zh-CN": "智能合约",
+        "es": "Smart contracts",
+        "fr": "Smart contracts",
+        "de": "Smart Contracts"
       },
       "description": {
         "fa": "قراردادهای ما روی Arbitrum Sepolia، قابل بررسی برای همه.",
         "en": "Our contracts on Arbitrum Sepolia, open to verify.",
         "ar": "عقودنا على Arbitrum Sepolia، متاحة للتحقق للجميع.",
         "ru": "Наши контракты в Arbitrum Sepolia, открытые для проверки.",
-        "zh-CN": "我们在 Arbitrum Sepolia 上的合约，人人可验证。"
+        "zh-CN": "我们在 Arbitrum Sepolia 上的合约，人人可验证。",
+        "es": "Nuestros contratos en Arbitrum Sepolia, abiertos a verificación.",
+        "fr": "Nos contrats sur Arbitrum Sepolia, vérifiables par tous.",
+        "de": "Unsere Verträge auf Arbitrum Sepolia, offen zur Überprüfung."
       }
     },
     {
@@ -417,7 +540,10 @@
         "en": "Terms of Use",
         "ar": "شروط الاستخدام",
         "ru": "Условия использования",
-        "zh-CN": "使用条款"
+        "zh-CN": "使用条款",
+        "es": "Términos de uso",
+        "fr": "Conditions d'utilisation",
+        "de": "Nutzungsbestimmungen"
       },
       "description": null
     },
@@ -430,7 +556,10 @@
         "en": "Privacy Policy",
         "ar": "سياسة الخصوصية",
         "ru": "Политика конфиденциальности",
-        "zh-CN": "隐私政策"
+        "zh-CN": "隐私政策",
+        "es": "Política de privacidad",
+        "fr": "Politique de confidentialité",
+        "de": "Datenschutzerklärung"
       },
       "description": null
     },
@@ -443,14 +572,20 @@
         "en": "Migration to Openfund",
         "ar": "الانتقال إلى Openfund",
         "ru": "Переход в Openfund",
-        "zh-CN": "迁移至 Openfund"
+        "zh-CN": "迁移至 Openfund",
+        "es": "Migración a Openfund",
+        "fr": "Migration vers Openfund",
+        "de": "Migration zu Openfund"
       },
       "description": {
         "fa": "جای دیگر فاند شده‌ای؟ از مرحلهٔ فاند شروع کن.",
         "en": "Funded elsewhere? Start at the funded stage.",
         "ar": "مموَّل في شركة أخرى؟ ابدأ من مرحلة التمويل.",
         "ru": "Финансируетесь в другой компании? Начните сразу с этапа финансирования.",
-        "zh-CN": "已在其他机构获得资金？直接从资金阶段开始。"
+        "zh-CN": "已在其他机构获得资金？直接从资金阶段开始。",
+        "es": "¿Tienes cuenta fondeada en otra firma? Empieza en la etapa fondeada.",
+        "fr": "Financé ailleurs ? Commencez à l’étape financée.",
+        "de": "Anderswo finanziert? Starten Sie in der finanzierten Stufe."
       }
     },
     {
@@ -462,14 +597,20 @@
         "en": "About Us",
         "ar": "من نحن",
         "ru": "О нас",
-        "zh-CN": "关于我们"
+        "zh-CN": "关于我们",
+        "es": "Sobre nosotros",
+        "fr": "À propos de nous",
+        "de": "Über uns"
       },
       "description": {
         "fa": "ما که هستیم و چگونه کار می‌کنیم.",
         "en": "Who we are and how we work.",
         "ar": "من نحن وكيف نعمل.",
         "ru": "Кто мы и как работаем.",
-        "zh-CN": "我们是谁以及我们如何工作。"
+        "zh-CN": "我们是谁以及我们如何工作。",
+        "es": "Quiénes somos y cómo trabajamos.",
+        "fr": "Qui nous sommes et comment nous travaillons.",
+        "de": "Wer wir sind und wie wir arbeiten."
       }
     },
     {
@@ -481,14 +622,20 @@
         "en": "Contact Us",
         "ar": "اتصل بنا",
         "ru": "Контакты",
-        "zh-CN": "联系我们"
+        "zh-CN": "联系我们",
+        "es": "Contáctanos",
+        "fr": "Nous contacter",
+        "de": "Kontakt"
       },
       "description": {
         "fa": "تماس با پشتیبانی، واحد حقوقی و فنی.",
         "en": "Reach support, legal and technical teams.",
         "ar": "تواصل مع فرق الدعم والشؤون القانونية والتقنية.",
         "ru": "Свяжитесь с поддержкой, юридическим и техническим отделами.",
-        "zh-CN": "联系支持、法务和技术团队。"
+        "zh-CN": "联系支持、法务和技术团队。",
+        "es": "Contacta con los equipos de soporte, legal y técnico.",
+        "fr": "Contactez les équipes support, juridique et technique.",
+        "de": "Erreichen Sie Support, Rechts- und Technikteams."
       }
     },
     {
@@ -500,14 +647,20 @@
         "en": "FAQ",
         "ar": "الأسئلة الشائعة",
         "ru": "Частые вопросы",
-        "zh-CN": "常见问题"
+        "zh-CN": "常见问题",
+        "es": "Preguntas frecuentes",
+        "fr": "FAQ",
+        "de": "FAQ"
       },
       "description": {
         "fa": "پاسخ کوتاه به پرسش‌های رایج.",
         "en": "Short answers to common questions.",
         "ar": "إجابات قصيرة عن الأسئلة الشائعة.",
         "ru": "Краткие ответы на частые вопросы.",
-        "zh-CN": "常见问题的简短解答。"
+        "zh-CN": "常见问题的简短解答。",
+        "es": "Respuestas breves a preguntas frecuentes.",
+        "fr": "Des réponses courtes aux questions fréquentes.",
+        "de": "Kurze Antworten auf häufige Fragen."
       }
     },
     {
@@ -519,14 +672,20 @@
         "en": "Tools",
         "ar": "Tools",
         "ru": "Tools",
-        "zh-CN": "Tools"
+        "zh-CN": "Tools",
+        "es": "Herramientas",
+        "fr": "Outils",
+        "de": "Tools"
       },
       "description": {
         "fa": "ماشین‌حساب‌های اندازه، ریسک و تحلیل.",
         "en": "Calculators for size, risk and analysis.",
         "ar": "حاسبات للحجم والمخاطر والتحليل.",
         "ru": "Калькуляторы размера, риска и анализа.",
-        "zh-CN": "用于仓位、风险和分析的计算器。"
+        "zh-CN": "用于仓位、风险和分析的计算器。",
+        "es": "Calculadoras de tamaño, riesgo y análisis.",
+        "fr": "Calculateurs de taille, de risque et d’analyse.",
+        "de": "Rechner für Größe, Risiko und Analyse."
       }
     },
     {
@@ -538,14 +697,20 @@
         "en": "Developer docs",
         "ar": "مستندات المطورين",
         "ru": "Документация для разработчиков",
-        "zh-CN": "开发者文档"
+        "zh-CN": "开发者文档",
+        "es": "Documentación para desarrolladores",
+        "fr": "Documentation développeur",
+        "de": "Entwicklerdokumentation"
       },
       "description": {
         "fa": "روی اوپن‌فاند بساز و در آن مشارکت کن.",
         "en": "Build on and contribute to Openfund.",
         "ar": "ابنِ على Openfund وساهم فيه.",
         "ru": "Создавайте на Openfund и участвуйте в разработке.",
-        "zh-CN": "基于 Openfund 构建并参与贡献。"
+        "zh-CN": "基于 Openfund 构建并参与贡献。",
+        "es": "Construye sobre Openfund y contribuye.",
+        "fr": "Construisez sur Openfund et contribuez au projet.",
+        "de": "Bauen Sie auf Openfund auf und tragen Sie dazu bei."
       }
     },
     {
@@ -557,14 +722,20 @@
         "en": "Learn",
         "ar": "Learn",
         "ru": "Learn",
-        "zh-CN": "Learn"
+        "zh-CN": "Learn",
+        "es": "Aprender",
+        "fr": "Apprendre",
+        "de": "Lernen"
       },
       "description": {
         "fa": "مسیرهای یادگیری و درس‌ها.",
         "en": "Learning paths and lessons.",
         "ar": "مسارات التعلّم والدروس.",
         "ru": "Учебные маршруты и уроки.",
-        "zh-CN": "学习路径与课程。"
+        "zh-CN": "学习路径与课程。",
+        "es": "Rutas de aprendizaje y lecciones.",
+        "fr": "Parcours d'apprentissage et leçons.",
+        "de": "Lernpfade und Lektionen."
       }
     },
     {
@@ -576,14 +747,20 @@
         "en": "Referral & Rewards",
         "ar": "Referral & Rewards",
         "ru": "Referral & Rewards",
-        "zh-CN": "Referral & Rewards"
+        "zh-CN": "Referral & Rewards",
+        "es": "Referidos y recompensas",
+        "fr": "Parrainage et récompenses",
+        "de": "Empfehlungen & Belohnungen"
       },
       "description": {
         "fa": "لینک دعوت و پاداش‌ها.",
         "en": "Referral links and rewards.",
         "ar": "روابط الإحالة والمكافآت.",
         "ru": "Реферальные ссылки и вознаграждения.",
-        "zh-CN": "推荐链接与奖励。"
+        "zh-CN": "推荐链接与奖励。",
+        "es": "Enlaces de referido y recompensas.",
+        "fr": "Liens de parrainage et récompenses.",
+        "de": "Empfehlungslinks und Belohnungen."
       }
     }
   ],
@@ -694,8 +871,8 @@
         "fa": "تغییرات برای توسعه‌دهندگان"
       },
       "text": {
-        "en": "2026 11 29 — one global region in the backend (ADR 0071) OPENFUND REGION accepts only GLOBAL; any other value stops the server and migrate.js. The sync role is ignored. GET /runtime/status returns { region: \"GLOBAL\", mode: \"GLOBAL CONNECTED\", epoch: 0, roles }; the per operation table is gone, because every operation is served. /ready no longer reports a sync protocol. Removed: the signed peer API /sync/v1/ , the read only /accounts/remote view, the edge client IP headers and their variables (REGION SYNC , EDGE CLIENT IP KEY). npm prefix apps/backend run test:region covers the region lock and ",
-        "fa": "۱۴۰۵/۰۹/۰۸ — یک منطقهٔ جهانی در بک‌اند (ADR 0071) OPENFUND REGION فقط GLOBAL را می‌پذیرد؛ هر مقدار دیگری سرور و migrate.js را متوقف می‌کند. نقش sync نادیده گرفته می‌شود. GET /runtime/status مقدار { region: \"GLOBAL\", mode: \"GLOBAL CONNECTED\", epoch: 0, roles } را برمی‌گرداند؛ جدول عملیات حذف شد، چون همهٔ عملیات‌ها ارائه می‌شوند. /ready دیگر پروتکل همگام‌سازی را گزارش نمی‌کند. حذف‌شده: API امضاشدهٔ همتا /sync/v1/ ، نمای فقط‌خواندنی /accounts/remote، سرآیندهای IP کاربر از لبه و متغیرهایشان (REGION SYNC ، EDGE CLIENT IP KEY). npm prefix apps/backend run test:region قفل منطقه و ادعای پایگاه‌داده را"
+        "en": "2026 11 30 — Spanish, French and German locales Routes exist under /es/, /fr/ and /de/ for every localized page; the sitemap and hreflang list eight locales. LOCALES order is en, es, fr, de, ru, zh CN, ar, fa. Added locale strings live in src/i18n/content/<locale .json (keyed by the English source) and src/i18n/messages/<locale .ts; terminal labels in public/legacy/terminal locales.js. Geo IP first visit defaults add Spanish , French and German speaking countries (apps/backend/geo locale.js). support messages.locale and search query stats.locale accept the new codes. Open Trade (desktop) follo",
+        "fa": "۱۴۰۵/۰۹/۰۹ — زبان‌های اسپانیایی، فرانسوی و آلمانی مسیرهای /es/، /fr/ و /de/ برای همهٔ صفحه‌های چندزبانه وجود دارند؛ نقشهٔ سایت و hreflang هشت زبان را فهرست می‌کنند. ترتیب LOCALES این است: en, es, fr, de, ru, zh CN, ar, fa. متن‌های زبان‌های افزوده در src/i18n/content/<locale .json (با کلید متن انگلیسی) و src/i18n/messages/<locale .ts هستند؛ برچسب‌های ترمینال در public/legacy/terminal locales.js. پیش‌فرض نخستین بازدید بر اساس کشور، کشورهای اسپانیایی‌زبان، فرانسوی‌زبان و آلمانی‌زبان را هم پوشش می‌دهد (apps/backend/geo locale.js). support messages.locale و search query stats.locale کدهای جدید را م"
       }
     }
   ]

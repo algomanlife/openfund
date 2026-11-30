@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   English source inventory for the added locales (ar, ru, zh-CN).
+   English source inventory for the added locales (ar, ru, zh-CN, es, fr, de).
 
    Collects every English string the website can display:
    - `en` side of every bilingual `{fa, en}` record exported by the content
@@ -127,7 +127,7 @@ if (snapshotArg > 0) {
 }
 
 const list = [...sources].sort()
-const LOCALES = ['ar', 'ru', 'zh-CN']
+const LOCALES = ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 if (process.argv.includes('--check')) {
   const ui = Object.fromEntries(LOCALES.map(l => [l, readFileSync(join(root, `src/i18n/messages/${l}.ts`), 'utf8')]))
   let failed = false

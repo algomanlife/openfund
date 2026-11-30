@@ -12,12 +12,12 @@ import { LOCALES, normalizeLocale, type AppLocale } from '../../i18n/locales'
 
 /* Mirrors PUBLIC_SITE_ROUTES in apps/backend/seo.js (the sitemap); the
    public-content test fails when the two lists disagree. */
-const PUBLIC_ROUTES = /^\/(?:fa|en|ar|ru|zh-CN)\/(?:home|challenges|markets|rulebook|transparency|revenue-model|live-market-access|ambassador|governance|faq|tools|learn|glossary|referral|campaign|about|contact|apps|roadmap|developers|bug-bounty|airdrop|smart-contracts|terms|privacy|whitepaper|tournament|trading-objectives|labs|migrate|certificate-verification)(?:\/|$)/
+const PUBLIC_ROUTES = /^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\/(?:home|challenges|markets|rulebook|transparency|revenue-model|live-market-access|ambassador|governance|faq|tools|learn|glossary|referral|campaign|about|contact|apps|roadmap|developers|bug-bounty|airdrop|smart-contracts|terms|privacy|whitepaper|tournament|trading-objectives|labs|migrate|certificate-verification)(?:\/|$)/
 
 const isPublic = (pathname: string) => PUBLIC_ROUTES.test(pathname)
 const routeLocale = (pathname: string) => normalizeLocale(pathname.split('/')[1], 'fa')
 const swapLocale = (pathname: string, locale: AppLocale) =>
-  pathname.replace(/^\/(?:fa|en|ar|ru|zh-CN)(\/|$)/, `/${locale}$1`)
+  pathname.replace(/^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)(\/|$)/, `/${locale}$1`)
 
 const upsertLink = (rel: string, href: string, hreflang?: string) => {
   const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`
@@ -42,7 +42,7 @@ const upsertMeta = (name: string, content: string) => {
 }
 
 /* Open Graph locale names (language_TERRITORY) for the served locale. */
-const OG_LOCALE: Record<AppLocale, string> = { fa: 'fa_IR', en: 'en_US', ar: 'ar_AR', ru: 'ru_RU', 'zh-CN': 'zh_CN' }
+const OG_LOCALE: Record<AppLocale, string> = { fa: 'fa_IR', en: 'en_US', ar: 'ar_AR', ru: 'ru_RU', 'zh-CN': 'zh_CN', es: 'es_ES', fr: 'fr_FR', de: 'de_DE' }
 const upsertProperty = (property: string, content: string) => {
   let meta = document.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)
   if (!meta) {
@@ -59,7 +59,7 @@ export function updateSeoHead(location: Location) {
   /* canonical: clean path, no query, no hash */
   const current = routeLocale(pathname)
   /* fa/en-only publications: the whitepaper and the sales-campaign landing */
-  const whitepaper = /^\/(?:fa|en|ar|ru|zh-CN)\/(?:whitepaper|campaign)(?:\/|$)/.test(pathname)
+  const whitepaper = /^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\/(?:whitepaper|campaign)(?:\/|$)/.test(pathname)
   const canonical = origin + (pathname === '/' ? '/' : swapLocale(pathname, whitepaper && current !== 'fa' ? 'en' : current))
   const public_ = isPublic(pathname)
   upsertMeta('robots', public_ ? 'index,follow' : 'noindex')

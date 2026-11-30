@@ -10,7 +10,7 @@
  * Authenticated product routes (terminal, portfolio, purchases) are excluded
  * and stay noindex.
  */
-export const SITE_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN']
+export const SITE_LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 
 /** route → locales that publish it (the whitepaper is a fa/en publication) */
 export const PUBLIC_SITE_ROUTES = [

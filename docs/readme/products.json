@@ -4,7 +4,7 @@
   "products": [
     {
       "id": "website", "name": "Website", "icon": "browser", "state": "running", "stateNote": "GLOBAL",
-      "tagline": "Challenges, markets, rulebook, economy, governance and learning in five languages.",
+      "tagline": "Challenges, markets, rulebook, economy, governance and learning in eight languages.",
       "highlights": ["Challenge catalog and published rulebook", "Learning center, glossary and FAQ", "Certificate verification by serial or QR"],
       "where": "openfi.cloud", "href": "https://openfi.cloud"
     },

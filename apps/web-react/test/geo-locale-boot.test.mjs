@@ -27,9 +27,9 @@ function paint({ path = '/', geoLocale, storage = {}, storageThrows = false }) {
   return { lang: root.lang, dir: root.dir }
 }
 
-const DIR = { fa: 'rtl', ar: 'rtl', en: 'ltr', ru: 'ltr', 'zh-CN': 'ltr' }
+const DIR = { fa: 'rtl', ar: 'rtl', en: 'ltr', ru: 'ltr', 'zh-CN': 'ltr', es: 'ltr', fr: 'ltr', de: 'ltr' }
 const COUNTRIES = { IR: 'fa', SA: 'ar', AE: 'ar', IQ: 'ar', EG: 'ar', QA: 'ar', RU: 'ru', CN: 'zh-CN',
-  US: 'en', DE: 'en', FR: 'en', TJ: 'en', TR: 'en', XX: 'en', T1: 'en' }
+  US: 'en', DE: 'de', AT: 'de', FR: 'fr', SN: 'fr', ES: 'es', MX: 'es', TJ: 'en', TR: 'en', XX: 'en', T1: 'en' }
 
 test('fresh visit: the first paint follows the trusted country', () => {
   for (const [country, expected] of Object.entries(COUNTRIES)) {
@@ -41,7 +41,7 @@ test('fresh visit: the first paint follows the trusted country', () => {
 
 test('no runtime config or an invalid geoLocale paints English, never Persian', () => {
   assert.deepEqual(paint({}), { lang: 'en', dir: 'ltr' })
-  assert.deepEqual(paint({ geoLocale: 'de' }), { lang: 'en', dir: 'ltr' })
+  assert.deepEqual(paint({ geoLocale: 'it' }), { lang: 'en', dir: 'ltr' })
   assert.match(html, /<html lang="en" dir="ltr">/, 'the static document default is the English fallback')
 })
 

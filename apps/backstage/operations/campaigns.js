@@ -15,7 +15,7 @@
  *  - images: PNG, JPEG or WebP up to 3 MB, checked by signature, stored in
  *    Directus files (the existing media library). */
 const fail = (status, code) => Object.assign(new Error(code), { status })
-export const CAMPAIGN_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN']
+export const CAMPAIGN_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const PLACEMENTS = ['modal', 'announcement_bar'], TEMPLATES = ['image', 'split'], STYLES = ['info', 'success', 'warning', 'mint', 'neutral', 'notice']
 const PAGES = ['all', 'home', 'challenges', 'information', 'terminal', 'portfolio'], REGIONS = ['GLOBAL', 'IRAN'], FREQUENCY = ['session', 'interval']
 const STATUSES = ['draft', 'published', 'archived']

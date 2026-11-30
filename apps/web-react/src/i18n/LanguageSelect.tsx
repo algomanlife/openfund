@@ -19,7 +19,7 @@ import './language.css'
 
 /** representative script glyph per language (a script, not a flag) */
 /* written as entries: these are script samples, not a bilingual copy record */
-export const LOCALE_GLYPHS = Object.fromEntries([['fa', 'فا'], ['en', 'En'], ['ar', 'ع'], ['ru', 'Ру'], ['zh-CN', '中']]) as Record<AppLocale, string>
+export const LOCALE_GLYPHS = Object.fromEntries([['fa', 'فا'], ['en', 'En'], ['ar', 'ع'], ['ru', 'Ру'], ['zh-CN', '中'], ['es', 'Es'], ['fr', 'Fr'], ['de', 'De']]) as Record<AppLocale, string>
 /** broad region where each language is widely spoken: centre longitude and
  *  latitude of a soft glow, never a border */
 export const LOCALE_REGIONS: Record<AppLocale, { lon: number; lat: number; r: number }> = {
@@ -28,6 +28,9 @@ export const LOCALE_REGIONS: Record<AppLocale, { lon: number; lat: number; r: nu
   en: { lon: -38, lat: 42, r: 30 },
   ru: { lon: 70, lat: 58, r: 26 },
   'zh-CN': { lon: 108, lat: 32, r: 20 },
+  es: { lon: -62, lat: -8, r: 24 },
+  fr: { lon: 4, lat: 30, r: 16 },
+  de: { lon: 11, lat: 51, r: 7 },
 }
 
 function displayName(code: AppLocale, ui: AppLocale): string {
