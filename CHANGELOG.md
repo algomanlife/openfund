@@ -2,11 +2,15 @@
 
 ## Unreleased
 
+- **One global region in the backend (ADR 0071, stage B).** The backend accepts only `OPENFUND_REGION=GLOBAL` and no longer contains the regional synchronization, account handoff, regional operator API, runtime mode switch, IRAN request guard or edge client-IP path; payout transaction claims are local. `/runtime/status` reports GLOBAL with its process roles. The retired tables stay in the schema and are no longer written; the account ownership fence is unchanged. Removed variables: `REGION_SYNC_*`, `EDGE_CLIENT_IP_KEY`.
+
+- **Theme acceptance waits for route paint after reload.** The browser check waits for the exact outer body color instead of assuming React and route styles mount within 750 ms. The exact color assertions and screenshot-pixel checks remain unchanged.
+
 - **Operator challenge decisions can no longer deadlock against the engine.** A pass, fail or void from the admin console locked the challenge row before the account row, the reverse of every engine path, so it could fail with `deadlock detected` while the engine was ticking the same account in another process. It now takes the account lock first. A regression test reproduces the inverted order.
 
 - **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
 - **One global region (ADR 0071, stage A).** Openfund runs as one region on Render. The second runtime's deploy workflows, infrastructure, provisioning and check scripts, `npm run infra:check` and the geographic-redirect readiness script are removed, and the release identity report covers the Web/API service and Backstage. ADRs 0031, 0032, 0033, 0042 and 0044 are superseded, and the second-region part of ADR 0043. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow.
-- **One global region in the backend (ADR 0071, stage B).** The backend accepts only `OPENFUND_REGION=GLOBAL` and no longer contains the regional synchronization, account handoff, regional operator API, runtime mode switch, IRAN request guard or edge client-IP path; payout transaction claims are local. `/runtime/status` reports GLOBAL with its process roles. The retired tables stay in the schema and are no longer written; the account ownership fence is unchanged. Removed variables: `REGION_SYNC_*`, `EDGE_CLIENT_IP_KEY`.
+- **Smart Money Concepts indicator is Apache-2.0 (ADR 0066).** The owner confirmed Openfund wrote `indicators/smc-v1.pine` independently from scratch, so it joins the other indicator files under Apache-2.0 (previously CC BY-NC-SA 4.0). The file header, licensing records and the rebuilt chart bundle carry the new notice.
 
 ## v0.9.3 — 2026-11-29
 

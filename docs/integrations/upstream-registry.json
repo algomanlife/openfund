@@ -239,7 +239,7 @@
       "category": "wallet",
       "upstream": "https://github.com/wevm/wagmi, https://github.com/wevm/viem, https://github.com/rainbow-me/rainbowkit",
       "license": "MIT (npm metadata)",
-      "version": "wagmi 2.19.5, viem 2.57.16, RainbowKit 2.2.11 (installed; manifests use caret ranges)",
+      "version": "wagmi 2.19.5, viem web 2.58.8 / backend 2.58.2, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)",
       "commit": null,
       "pins": [],
       "locations": [
@@ -291,7 +291,7 @@
       "category": "build",
       "upstream": "https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router",
       "license": "MIT (npm metadata)",
-      "version": "see apps/web-react/package.json and package-lock.json",
+      "version": "React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)",
       "commit": null,
       "pins": [],
       "locations": [
