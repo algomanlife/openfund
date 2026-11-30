@@ -1,5 +1,7 @@
 <div dir="rtl">
 
+> **Retired (2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** Openfund runs as one global region on Render. This page is kept as a historical record of the second runtime; its workflows, manifest, scripts and infrastructure were removed.
+
 # راهنمای راه‌اندازی دروازه ایران Openfund روی لیارا
 
 > **وضعیت: غیرفعال؛ هرگز مستقر نشده (ADR 0042).** دامنه‌های `iran.openfund.cloud`، `iran.openfi.cloud` و `openfi.live` اکنون از برنامه `openfund-iran` لیارا، یعنی اجرای منطقه‌ای مستقل ایران ([LIARA_IRAN_RUNTIME.md](LIARA_IRAN_RUNTIME.md))، سرویس می‌گیرند. این دروازه فقط برنامه‌های خودش (`openfund-iran-edge-staging` و `openfund-iran-edge`) را هدف می‌گیرد و Workflow آن هر برنامه اجرای منطقه‌ای را رد می‌کند. هرگز `LIARA_APP_NAME` را `openfund-iran` نگذارید.

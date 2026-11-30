@@ -1,5 +1,7 @@
 # Iran edge on Liara
 
+> **Retired (2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** Openfund runs as one global region on Render. This page is kept as a historical record of the second runtime; its workflows, manifest, scripts and infrastructure were removed.
+
 Technical reference for the `iran.openfund.cloud` edge
 ([ADR 0031](../decisions/0031-iran-edge-on-liara.md)). The owner's step-by-step
 setup guide is [LIARA_IRAN_SETUP.md](LIARA_IRAN_SETUP.md) (in Persian, as the
@@ -10,7 +12,7 @@ owner requested).
 > `iran.openfund.cloud`, `iran.openfi.cloud` and `openfi.live` from the Liara
 > app `openfund-iran`. The edge keeps its own apps, `openfund-iran-edge-staging`
 > and `openfund-iran-edge`, declared under `legacyEdge` in
-> [`stack.json`](../../infra/liara-iran-runtime/stack.json). Its workflow
+> `stack.json`. Its workflow
 > refuses every runtime app (`check-infra.mjs --guard edge`), so it can never
 > overwrite the runtime. Reviving the edge needs a new owner decision about the
 > domains.
@@ -158,7 +160,7 @@ The full list of direct origins, from the CSP and the source:
 
 The image refuses to start without a valid upstream, with an http upstream
 (except the test-only `EDGE_ALLOW_HTTP_UPSTREAM=1`), or with a malformed key.
-Template: [`infra/liara-iran/liara.env.example`](../../infra/liara-iran/liara.env.example).
+Template: `infra/liara-iran/liara.env.example`.
 
 ### GitHub (owner)
 

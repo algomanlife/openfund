@@ -3,7 +3,7 @@
 - **Date:** 2026-11-17
 - **Branch:** `agent/claude/liara-iran-runtime-fixes` (based on `main` `a87804a`)
 - **Decision:** [ADR 0042](../../decisions/0042-liara-infrastructure-source-of-truth.md)
-- **Source of truth after this change:** [`infra/liara-iran-runtime/stack.json`](../../../infra/liara-iran-runtime/stack.json), checked by `npm run infra:check` (static, in CI) and `npm run infra:check -- --live` (Liara and GitHub).
+- **Source of truth after this change:** `infra/liara-iran-runtime/stack.json`, checked by `npm run infra:check` (static, in CI) and `npm run infra:check -- --live` (Liara and GitHub).
 
 Statuses: **FIXED** (changed and verified), **BLOCKED** (cannot be completed
 from here; cause stated), **REQUIRES OWNER APPROVAL** (an owner setting,
