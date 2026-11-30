@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { text, tx } from '../information/content'
 import { intlLocale, pickFormat } from '../../i18n/locales'
@@ -87,39 +87,15 @@ const SCOPE: { text: L; inScope: boolean }[] = [
 ]
 
 /** counts up once the cards are visible; reduced motion shows the value */
-/* Counts up to the published amount once the card is on screen. The clock
-   starts at the first frame's own timestamp (a frame timestamp can be earlier
-   than performance.now(), which once produced large negative amounts), the
-   progress is clamped to 0..1, and an interrupted animation (scrolled away,
-   tab hidden) settles on the real amount instead of a partial value. */
-function useCountUp(target: number, live: boolean) {
-  const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  const [value, setValue] = useState(() => (reduced() ? target : 0))
-  const done = useRef(false)
-  useEffect(() => {
-    if (reduced() || done.current) { setValue(target); return }
-    if (!live) return
-    let raf = 0, start: number | null = null
-    const step = (now: number) => {
-      if (start === null) start = now
-      const p = Math.max(0, Math.min(1, (now - start) / 900))
-      setValue(Math.round(target * (1 - (1 - p) ** 3)))
-      if (p < 1) raf = requestAnimationFrame(step); else done.current = true
-    }
-    raf = requestAnimationFrame(step)
-    return () => { cancelAnimationFrame(raf); done.current = true; setValue(target) }
-  }, [target, live])
-  return Math.max(0, Math.min(target, value))
-}
-
-function TierCard({ tier, live, t, f, usd }: { tier: Tier; live: boolean; t: (v: L) => string; f: (v: L, x: Record<string, string>) => string; usd: (n: number) => string }) {
-  const min = useCountUp(tier.minUsd, live), max = useCountUp(tier.maxUsd, live)
+/* Reward amounts are the published figures from the first render: crawlers,
+   link previews and screen readers read them before any scrolling (a count-up
+   from zero showed $0 there, and earlier negative values). */
+function TierCard({ tier, t, f, usd }: { tier: Tier; t: (v: L) => string; f: (v: L, x: Record<string, string>) => string; usd: (n: number) => string }) {
   const copy = SEVERITY_COPY[tier.severity]
+  const amount = tier.minUsd === tier.maxUsd ? usd(tier.minUsd) : f(c.upTo, { min: usd(tier.minUsd), max: usd(tier.maxUsd) })
   return <li className={`bb-tier is-${tier.severity}`}>
     <span className="bb-sev">{t(copy.label)}</span>
-    <b className="bb-amount" aria-label={tier.minUsd === tier.maxUsd ? usd(tier.minUsd) : f(c.upTo, { min: usd(tier.minUsd), max: usd(tier.maxUsd) })}>
-      <span aria-hidden="true">{tier.minUsd === tier.maxUsd ? usd(min) : f(c.upTo, { min: usd(min), max: usd(max) })}</span>
-    </b>
+    <b className="bb-amount">{amount}</b>
     <p>{t(copy.examples)}</p>
   </li>
 }
@@ -133,7 +109,6 @@ export default function BugBountyPage() {
   useEffect(() => { let live = true; void loadBounty().then(d => { if (live) setData(d) }).catch(() => {}); return () => { live = false } }, [])
   const [filter, setFilter] = useState<'all' | 'in' | 'out'>('all')
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
-  const [tiersRef, tiersLive] = useLive<HTMLUListElement>()
   const rows = SCOPE.filter(r => filter === 'all' || (filter === 'in') === r.inScope)
   const reportLink = <a className="button bb-report" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t(c.report)} <DirArrow kind="external" /></a>
 
@@ -155,7 +130,7 @@ export default function BugBountyPage() {
     <section className="container ob-section" aria-labelledby="bb-rewards">
       <h2 id="bb-rewards">{t(c.rewards)}</h2>
       <p className="ob-note">{t(c.rewardsNote)}</p>
-      <ul className="bb-tiers" ref={tiersRef}>{data.tiers.map(tier => <TierCard key={tier.severity} tier={tier} live={tiersLive} t={t} f={f} usd={usd} />)}</ul>
+      <ul className="bb-tiers">{data.tiers.map(tier => <TierCard key={tier.severity} tier={tier} t={t} f={f} usd={usd} />)}</ul>
       <p className="bb-exceptional">{t(c.exceptional)}</p>
       <div className="bb-callout"><h3>{t(c.demo)}</h3><p>{t(c.demoBody)}</p></div>
     </section>
