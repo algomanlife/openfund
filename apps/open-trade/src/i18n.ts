@@ -26,7 +26,8 @@ import reviewedAr from "./i18n-desktop/reviewed/ar.json";
 import reviewedRu from "./i18n-desktop/reviewed/ru.json";
 import reviewedZh from "./i18n-desktop/reviewed/zh-CN.json";
 
-const REVIEWED: Record<"ar" | "ru" | "zh-CN", Record<string, string>> = {
+/* es, fr and de use the web dictionaries until a reviewed desktop file exists */
+const REVIEWED: Partial<Record<Exclude<AppLocale, "fa" | "en">, Record<string, string>>> = {
   ar: reviewedAr,
   ru: reviewedRu,
   "zh-CN": reviewedZh,
@@ -46,6 +47,9 @@ export function initialLocale(
     if (lower.startsWith("fa")) return "fa";
     if (lower.startsWith("ar")) return "ar";
     if (lower.startsWith("ru")) return "ru";
+    if (lower.startsWith("es")) return "es";
+    if (lower.startsWith("fr")) return "fr";
+    if (lower.startsWith("de")) return "de";
     if (lower === "zh" || lower.startsWith("zh-cn") || lower.startsWith("zh-hans") || lower.startsWith("zh-sg"))
       return "zh-CN";
     if (lower.startsWith("en")) return "en";
@@ -59,7 +63,7 @@ export function translator(locale: AppLocale): Translate {
   if (locale === "en") return (english) => english;
   if (locale === "fa") return (_english, persian) => persian;
   const own = REVIEWED[locale];
-  return (english) => own[english] ?? translateSource(locale, english);
+  return (english) => own?.[english] ?? translateSource(locale, english);
 }
 
 /** Interpolated string: both sources use `${name}` placeholders. */
