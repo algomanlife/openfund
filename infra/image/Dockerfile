@@ -27,9 +27,17 @@ LABEL org.opencontainers.image.title="Openfund" \
 ENV NODE_ENV=production PORT=8080
 WORKDIR /app
 COPY --chown=node:node payload/ /app/
-RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip \
- && rm -rf /var/lib/apt/lists/* \
- && python3 -m pip install --break-system-packages --no-cache-dir --target /app/.calendar-python -r scripts/calendar/requirements.txt
+# The PR image gate rebuilds the latest immutable official payload, which can
+# predate this component. New payloads must contain every scraper source input.
+RUN if [ -f apps/backend/forexfactory.js ]; then \
+      test -f scripts/calendar/forexfactory.py \
+      && test -f scripts/calendar/requirements.txt \
+      && test -f third_party/forexfactory-scraper/LICENSE \
+      && test -f third_party/forexfactory-scraper/PROVENANCE.json \
+      && apt-get update && apt-get install -y --no-install-recommends python3 python3-pip \
+      && rm -rf /var/lib/apt/lists/* \
+      && python3 -m pip install --break-system-packages --no-cache-dir --target /app/.calendar-python -r scripts/calendar/requirements.txt; \
+    fi
 RUN npm ci --omit=dev --prefix apps/backend --no-audit --no-fund \
  && npm cache clean --force \
  && chown -R node:node /app/apps/backend/node_modules

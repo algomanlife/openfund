@@ -60,7 +60,7 @@
     "test:funding": "node --test --test-concurrency=1 test/market-funding.test.mjs",
     "test:labs": "node --test --test-concurrency=1 test/labs.test.mjs",
     "test:contract-specs": "node --test test/contract-specs.test.mjs",
-    "test:calendar": "node --test test/economic-calendar.test.mjs test/forexfactory.test.mjs && node --test test/economic-calendar-db.test.mjs"
+    "test:calendar": "node --test test/economic-calendar.test.mjs test/forexfactory.test.mjs test/calendar-localization.test.mjs && node --test test/economic-calendar-db.test.mjs"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",

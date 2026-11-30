@@ -1,0 +1,101 @@
+/* Curated economic terminology, not inferred event data. Proper names and
+   observation values stay unchanged. Unknown source copy remains explicit. */
+const locales = ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
+const dictionary = {
+  'CPI': ['شاخص قیمت مصرف‌کننده','مؤشر أسعار المستهلك','Индекс потребительских цен','消费者价格指数','Índice de precios al consumidor','Indice des prix à la consommation','Verbraucherpreisindex'],
+  'PPI': ['شاخص قیمت تولیدکننده','مؤشر أسعار المنتجين','Индекс цен производителей','生产者价格指数','Índice de precios al productor','Indice des prix à la production','Erzeugerpreisindex'],
+  'GDP': ['تولید ناخالص داخلی','الناتج المحلي الإجمالي','ВВП','国内生产总值','PIB','PIB','BIP'],
+  'Manufacturing PMI': ['شاخص مدیران خرید تولید','مؤشر مديري المشتريات الصناعي','Производственный PMI','制造业采购经理指数','PMI manufacturero','PMI manufacturier','Einkaufsmanagerindex Industrie'],
+  'Non-Manufacturing PMI': ['شاخص مدیران خرید غیرتولیدی','مؤشر مديري المشتريات غير الصناعي','Непроизводственный PMI','非制造业采购经理指数','PMI no manufacturero','PMI non manufacturier','Einkaufsmanagerindex Nichtindustrie'],
+  'Services PMI': ['شاخص مدیران خرید خدمات','مؤشر مديري المشتريات للخدمات','PMI сферы услуг','服务业采购经理指数','PMI de servicios','PMI des services','Einkaufsmanagerindex Dienstleistungen'],
+  'Construction PMI': ['شاخص مدیران خرید ساخت‌وساز','مؤشر مديري مشتريات البناء','Строительный PMI','建筑业采购经理指数','PMI de construcción','PMI de la construction','Einkaufsmanagerindex Bau'],
+  'Industrial Production': ['تولید صنعتی','الإنتاج الصناعي','Промышленное производство','工业产出','Producción industrial','Production industrielle','Industrieproduktion'],
+  'Retail Sales': ['فروش خرده‌فروشی','مبيعات التجزئة','Розничные продажи','零售销售','Ventas minoristas','Ventes au détail','Einzelhandelsumsätze'],
+  'Inflation Gauge': ['سنجش تورم','مقياس التضخم','Индикатор инфляции','通胀指标','Indicador de inflación','Indicateur d’inflation','Inflationsindikator'],
+  'Business Confidence': ['اعتماد کسب‌وکار','ثقة الأعمال','Деловая уверенность','商业信心','Confianza empresarial','Confiance des entreprises','Geschäftsvertrauen'],
+  'Company Operating Profits': ['سود عملیاتی شرکت‌ها','الأرباح التشغيلية للشركات','Операционная прибыль компаний','企业营业利润','Beneficios operativos empresariales','Bénéfices opérationnels des entreprises','Betriebsgewinne der Unternehmen'],
+  'Household Spending': ['مخارج خانوار','إنفاق الأسر','Расходы домохозяйств','家庭支出','Gasto de los hogares','Dépenses des ménages','Haushaltsausgaben'],
+  'Private Sector Credit': ['اعتبار بخش خصوصی','ائتمان القطاع الخاص','Кредитование частного сектора','私营部门信贷','Crédito al sector privado','Crédit au secteur privé','Kredite an den Privatsektor'],
+  'Housing Starts': ['شروع ساخت مسکن','بدء بناء المساكن','Начатое строительство жилья','新屋开工','Inicio de viviendas','Mises en chantier','Baubeginne'],
+  'Import Prices': ['قیمت واردات','أسعار الواردات','Цены на импорт','进口价格','Precios de importación','Prix à l’importation','Importpreise'],
+  'Economic Barometer': ['فشارسنج اقتصادی','المقياس الاقتصادي','Экономический барометр','经济景气指标','Barómetro económico','Baromètre économique','Konjunkturbarometer'],
+  'M4 Money Supply': ['عرضه پول M4','المعروض النقدي M4','Денежная масса M4','M4货币供应量','Oferta monetaria M4','Masse monétaire M4','Geldmenge M4'],
+  'Mortgage Approvals': ['تأییدیه وام مسکن','الموافقات على الرهن العقاري','Одобрения ипотечных кредитов','抵押贷款批准数','Hipotecas aprobadas','Approbations de prêts immobiliers','Hypothekengenehmigungen'],
+  'Net Lending to Individuals': ['خالص وام‌دهی به افراد','صافي الإقراض للأفراد','Чистое кредитование физических лиц','个人净贷款','Préstamos netos a particulares','Prêts nets aux particuliers','Nettokredite an Privatpersonen'],
+  'Unemployment Rate': ['نرخ بیکاری','معدل البطالة','Уровень безработицы','失业率','Tasa de desempleo','Taux de chômage','Arbeitslosenquote'],
+  'Capital Spending': ['مخارج سرمایه‌ای','الإنفاق الرأسمالي','Капитальные расходы','资本支出','Gasto de capital','Dépenses d’investissement','Investitionsausgaben'],
+  'Shop Price Index': ['شاخص قیمت فروشگاهی','مؤشر أسعار المتاجر','Индекс цен в магазинах','商店价格指数','Índice de precios en tiendas','Indice des prix en magasin','Ladenpreisindex'],
+  'Building Approvals': ['مجوزهای ساخت','تصاريح البناء','Разрешения на строительство','建筑批准数','Permisos de construcción','Permis de construire','Baugenehmigungen'],
+  'Building Consents': ['مجوزهای ساخت','موافقات البناء','Разрешения на строительство','建筑许可','Autorizaciones de construcción','Autorisations de construire','Baubewilligungen'],
+  'Current Account': ['حساب جاری','الحساب الجاري','Текущий счёт','经常账户','Cuenta corriente','Compte courant','Leistungsbilanz'],
+  'Commodity Prices': ['قیمت کالاها','أسعار السلع','Цены на сырьё','大宗商品价格','Precios de materias primas','Prix des matières premières','Rohstoffpreise'],
+  'HPI': ['شاخص قیمت مسکن','مؤشر أسعار المساكن','Индекс цен на жильё','房价指数','Índice de precios de vivienda','Indice des prix immobiliers','Hauspreisindex'],
+  'Job Openings': ['فرصت‌های شغلی','فرص العمل الشاغرة','Число вакансий','职位空缺','Ofertas de empleo','Offres d’emploi','Offene Stellen'],
+  'Construction Spending': ['مخارج ساخت‌وساز','الإنفاق على البناء','Расходы на строительство','建筑支出','Gasto en construcción','Dépenses de construction','Bauausgaben'],
+  'Manufacturing Prices': ['قیمت‌های تولید','الأسعار الصناعية','Цены в производстве','制造业价格','Precios manufactureros','Prix manufacturiers','Preise im verarbeitenden Gewerbe'],
+  'Economic Optimism': ['خوش‌بینی اقتصادی','التفاؤل الاقتصادي','Экономический оптимизм','经济乐观指数','Optimismo económico','Optimisme économique','Wirtschaftsoptimismus'],
+  'Total Vehicle Sales': ['کل فروش خودرو','إجمالي مبيعات المركبات','Общие продажи автомобилей','汽车总销量','Ventas totales de vehículos','Ventes totales de véhicules','Gesamtfahrzeugverkäufe'],
+  'Price Index': ['شاخص قیمت','مؤشر الأسعار','Индекс цен','价格指数','Índice de precios','Indice des prix','Preisindex'],
+  'Weekly Statistical Bulletin': ['گزارش آماری هفتگی','النشرة الإحصائية الأسبوعية','Еженедельный статистический бюллетень','每周统计公报','Boletín estadístico semanal','Bulletin statistique hebdomadaire','Wöchentlicher Statistikbericht'],
+  'Overseas Trade Index': ['شاخص تجارت خارجی','مؤشر التجارة الخارجية','Индекс внешней торговли','对外贸易指数','Índice de comercio exterior','Indice du commerce extérieur','Außenhandelsindex'],
+  'Monetary Base': ['پایه پولی','القاعدة النقدية','Денежная база','货币基础','Base monetaria','Base monétaire','Geldbasis'],
+  'Consumer Confidence': ['اعتماد مصرف‌کننده','ثقة المستهلك','Потребительская уверенность','消费者信心','Confianza del consumidor','Confiance des consommateurs','Verbrauchervertrauen'],
+  'Gov Budget Balance': ['تراز بودجه دولت','رصيد الموازنة الحكومية','Баланс государственного бюджета','政府预算收支','Saldo presupuestario público','Solde budgétaire public','Staatlicher Haushaltssaldo'],
+  'Unemployment Change': ['تغییر تعداد بیکاران','التغير في البطالة','Изменение числа безработных','失业人数变化','Variación del desempleo','Variation du chômage','Veränderung der Arbeitslosenzahl'],
+  'Non-Farm Employment Change': ['تغییر اشتغال غیرکشاورزی','التغير في الوظائف غير الزراعية','Изменение занятости вне сельского хозяйства','非农就业人数变化','Variación del empleo no agrícola','Variation de l’emploi non agricole','Beschäftigungsänderung außerhalb der Landwirtschaft'],
+  'Crude Oil Inventories': ['ذخایر نفت خام','مخزونات النفط الخام','Запасы сырой нефти','原油库存','Inventarios de petróleo crudo','Stocks de pétrole brut','Rohöllagerbestände'],
+  'Goods Trade Balance': ['تراز تجارت کالا','الميزان التجاري للسلع','Торговый баланс товаров','商品贸易差额','Balanza comercial de bienes','Balance commerciale des biens','Warenhandelsbilanz'],
+  '10-y Bond Auction': ['حراج اوراق ده‌ساله','مزاد سندات لعشر سنوات','Аукцион 10-летних облигаций','10年期国债拍卖','Subasta de bonos a 10 años','Adjudication d’obligations à 10 ans','Auktion zehnjähriger Anleihen'],
+  'Job Cuts': ['کاهش فرصت‌های شغلی','خفض الوظائف','Сокращение рабочих мест','裁员人数','Recortes de empleo','Suppressions d’emplois','Stellenabbau'],
+  'Labor Productivity': ['بهره‌وری نیروی کار','إنتاجية العمل','Производительность труда','劳动生产率','Productividad laboral','Productivité du travail','Arbeitsproduktivität'],
+  'Unemployment Claims': ['درخواست‌های بیمه بیکاری','طلبات إعانة البطالة','Заявки на пособие по безработице','失业救济申请','Solicitudes de subsidio de desempleo','Demandes d’allocations chômage','Anträge auf Arbeitslosenhilfe'],
+  'Factory Orders': ['سفارش‌های کارخانه','طلبات المصانع','Заводские заказы','工厂订单','Pedidos de fábrica','Commandes à l’industrie','Fabrikaufträge'],
+  'Natural Gas Storage': ['ذخایر گاز طبیعی','مخزونات الغاز الطبيعي','Запасы природного газа','天然气库存','Reservas de gas natural','Stocks de gaz naturel','Erdgasspeicherbestände'],
+  'Employment Change': ['تغییر اشتغال','التغير في التوظيف','Изменение занятости','就业人数变化','Variación del empleo','Variation de l’emploi','Beschäftigungsänderung'],
+  'Average Hourly Earnings': ['میانگین دستمزد ساعتی','متوسط الأجور بالساعة','Средняя почасовая зарплата','平均时薪','Ingresos medios por hora','Salaire horaire moyen','Durchschnittliche Stundenlöhne'],
+  'Consumer Sentiment': ['احساسات مصرف‌کننده','معنويات المستهلك','Потребительские настроения','消费者信心指数','Sentimiento del consumidor','Sentiment des consommateurs','Verbraucherstimmung'],
+  'Inflation Expectations': ['انتظارات تورمی','توقعات التضخم','Инфляционные ожидания','通胀预期','Expectativas de inflación','Anticipations d’inflation','Inflationserwartungen'],
+  'PMI': ['شاخص مدیران خرید','مؤشر مديري المشتريات','Индекс деловой активности','采购经理指数','Índice de gestores de compras','Indice des directeurs d’achat','Einkaufsmanagerindex'],
+  'Meetings': ['نشست‌ها','اجتماعات','Заседания','会议','Reuniones','Réunions','Sitzungen'],
+}
+const modifiers = {
+  German: ['آلمان','ألمانيا','Германия','德国','Alemania','Allemagne','Deutschland'],
+  Italian: ['ایتالیا','إيطاليا','Италия','意大利','Italia','Italie','Italien'],
+  French: ['فرانسه','فرنسا','Франция','法国','Francia','France','Frankreich'],
+  Spanish: ['اسپانیا','إسبانيا','Испания','西班牙','España','Espagne','Spanien'],
+  Prelim: ['مقدماتی','أولي','Предварительный','初值','Preliminar','Préliminaire','Vorläufig'],
+  Final: ['نهایی','نهائي','Окончательный','终值','Final','Définitif','Endgültig'],
+  Core: ['هسته','أساسي','Базовый','核心','Subyacente','Sous-jacent','Kern'],
+  Monthly: ['ماهانه','شهري','Месячный','月度','Mensual','Mensuel','Monatlich'],
+  'Flash Estimate': ['برآورد اولیه','تقدير أولي','Предварительная оценка','初步估值','Estimación inicial','Estimation rapide','Schnellschätzung'],
+}
+const roles = {
+  'Gov': ['رئیس بانک مرکزی','محافظ البنك المركزي','Глава центрального банка','央行行长','Gobernador','Gouverneur','Zentralbankchef'],
+  'President': ['رئیس','رئيس','Президент','行长','Presidente','Président','Präsident'],
+  'Member': ['عضو','عضو','Член','委员','Miembro','Membre','Mitglied'],
+  'Speaks': ['سخنرانی','خطاب','Выступление','讲话','Discurso','Discours','Rede'],
+}
+
+export function calendarTitleTranslations(title) {
+  if (typeof title !== 'string') return {}
+  let value = title, period = '', trailing = null
+  const parts = []
+  const frequency = value.match(/ (m\/m|y\/y|q\/q|q\/y)$/)
+  if (frequency) { period = frequency[1]; value = value.slice(0, -frequency[0].length) }
+  for (;;) {
+    const key = Object.keys(modifiers).find(k => k !== 'Flash Estimate' && value.startsWith(k + ' '))
+    if (!key) break
+    parts.push(modifiers[key]); value = value.slice(key.length + 1)
+  }
+  if (value.endsWith(' Flash Estimate')) { trailing = modifiers['Flash Estimate']; value = value.slice(0, -15) }
+  const speech = value.match(/^(BOJ|ECB|RBA|MPC|FOMC|Buba) (Gov|President|Member) (.+) Speaks$/)
+  let prefix = ''
+  if (!dictionary[value] && !speech) {
+    const brand = value.match(/^(OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM) (.+)$/)
+    if (brand) { prefix = brand[1]; value = brand[2] }
+  }
+  if (!dictionary[value] && !speech) return {}
+  return Object.fromEntries(locales.map((locale, i) => [locale,
+    [...parts.map(p => p[i]), ...(speech ? [roles.Speaks[i], speech[1], roles[speech[2]][i], speech[3]]
+      : [prefix, dictionary[value][i]]), trailing?.[i], period ? '(' + period + ')' : ''].filter(Boolean).join(' · ')]))
+}

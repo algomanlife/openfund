@@ -21,6 +21,9 @@ jobs:
           persist-credentials: false
       - name: Install pinned scraper interpreter dependencies
         run: python3 -m pip install --disable-pip-version-check --target .calendar-python -r scripts/calendar/requirements.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
       - name: Scraper adapter regressions
         env:
           PYTHONPATH: .calendar-python
@@ -33,6 +36,8 @@ jobs:
         run: |
           mkdir -p output/forexfactory
           python3 scripts/calendar/forexfactory.py --from "$(date -u -d '30 days ago' +%F)" --to "$(date -u -d '14 days' +%F)" --evidence output/forexfactory/actual-retrieval.json > output/forexfactory/events.json
+      - name: Validate real observations and all-locale title coverage
+        run: node scripts/calendar/summarize-real.mjs output/forexfactory/actual-retrieval.json
       - name: Preserve genuine retrieval evidence including restrictions
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

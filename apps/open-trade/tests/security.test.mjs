@@ -14,9 +14,10 @@ import {
   validateRequest,
 } from "../electron/policy.mjs";
 
-test("packaged builds accept only the canonical regional backends", () => {
+test("packaged builds accept only the canonical global backend", () => {
   assert.equal(resolveBackend("https://openfi.cloud", { packaged: true }), REGIONS.international);
-  assert.equal(resolveBackend("https://openfi.live/", { packaged: true }), REGIONS.iran);
+  assert.deepEqual(Object.keys(REGIONS), ["international"]);
+  assert.throws(() => resolveBackend("https://openfi.live/", { packaged: true }));
   for (const url of ["https://evil.example", "http://127.0.0.1:9011", "https://openfi.cloud.evil.example"])
     assert.throws(() => resolveBackend(url, { packaged: true }));
   assert.equal(resolveBackend("http://127.0.0.1:9011", { packaged: false }), "http://127.0.0.1:9011");
@@ -90,4 +91,15 @@ test("main process keeps the hardened window, denies permissions and never auto-
   /* session tokens never reach the renderer */
   const config = main.slice(main.indexOf('handle("config"'), main.indexOf('handle("check-updates"'));
   assert.ok(!/token/.test(config), "config IPC must not expose the session token");
+});
+
+
+test("retired settings cannot enable peer routing or region-selection IPC", () => {
+  const main = readFileSync(new URL('../electron/main.ts', import.meta.url), 'utf8');
+  const preload = readFileSync(new URL('../electron/preload.ts', import.meta.url), 'utf8');
+  const renderer = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(main, /OPEN_TRADE_IRAN_APPROVED|regions\.iran|handle\("select-region"/);
+  assert.match(main, /if \(saved\.region === "iran"\) await clearToken\(\)/);
+  assert.doesNotMatch(preload, /selectRegion/);
+  assert.doesNotMatch(renderer, /value="iran"|bridge\.selectRegion|iranEnabled/);
 });

@@ -87,6 +87,7 @@
             const td = el('td', value, tr);
             if ([1,4,5,6].includes(index)) td.dir = 'ltr';
             if (index === 3 && event.titleLocale === 'original' && lang !== 'en') el('small', ' · ' + copy('original'), td);
+            if (index === 3 && event.description) el('small', event.description, td);
           });
         }
       } catch (_) { if (id === sequence && !destroyed) { body.replaceChildren(); metadata.replaceChildren(); state('unavailable'); } }

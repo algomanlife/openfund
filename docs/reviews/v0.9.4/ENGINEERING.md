@@ -38,7 +38,7 @@ rules, historical financial records, localization and disabled execution gates.
 | 07 Backstage security/quality | NOT STARTED | Review roles, sessions, step-up and historical regional dashboard before removal. |
 | 08 Open Oracle | NOT STARTED | Review public adapters, confidence, disagreement, cache and SSE behavior. |
 | 09 Indicators/chart quality | NOT STARTED | Review provenance, deterministic conformance and lifecycle fixtures. |
-| 10 Open Trade desktop | NOT STARTED | Review current beta security and reproducible installers; no live trading. |
+| 10 Open Trade desktop | IN PROGRESS | Removed peer origin, probes, selector and enable flag; saved retired sessions clear while bounds survive. 28 unit cases passed locally; one socket case blocked EPERM. Installers and device acceptance remain CI/owner validation. |
 | 11 Notifications | IN PROGRESS | Fixed skipped timestamp ties in owned cursor pagination; added 61-row disposable DB regression and cross-user read checks. External delivery remains separate infrastructure. |
 | 12 Reliability/recovery | NOT STARTED | Measure isolated health/load/recovery; do not infer concurrent-user capacity. |
 | 13 Localization/accessibility | NOT STARTED | Baseline locale inventory is eight; full review/native validation not performed. |
@@ -311,3 +311,34 @@ omission, foreign-cursor isolation and foreign read-receipt rejection. It runs
 in the existing required Backstage operations suite in Actions. Local JS syntax
 passed; dependency-backed PostgreSQL execution remains delegated to CI.
 No external message or email was sent.
+
+
+## Desktop and event localization increment
+
+Removed the desktop retired origin and region-selection IPC, startup selector,
+peer probes and obsolete enable flag. Packaged-origin checks are stricter: only
+openfi.cloud is accepted. Saved retired-region settings normalize to global and
+clear the previous session without losing window bounds. Existing sandbox,
+permission denial, narrow IPC routes, response caps, idempotency and update
+publication checks remain. Local desktop selection: 28 passed; one actual socket
+case could not bind loopback (EPERM), with no test disabled.
+
+Calendar terminology now translates all 91 distinct titles in the observed
+106-event source export into all seven added locales, retaining source text,
+proper names and values. Editor translations win. Unknown future titles stay
+explicitly original and fail the live-source translation gate. Descriptions
+render as text when the source provides them; absent descriptions are not
+invented. Local calendar/localization/process tests: 19 passed, zero skipped.
+Native-language editorial review is not claimed.
+
+Actual scraper run 46445069656 passed at ac2a0963 and stored genuine retrieval
+evidence; four Python adapter tests passed there. The next live step prints
+counts, field availability and upstream diagnostics without substituting samples.
+
+Container job 141941049514 at 210c819 failed because the PR gate rebuilds the
+latest official payload, which predates scripts/calendar/requirements.txt. The
+recipe now installs Python only when that immutable payload includes the new
+backend component. A payload declaring the component must include runner, pinned
+requirements, upstream licence and provenance or the image build fails. No
+release-integrity check, image smoke test, publication guard or permissions were
+relaxed; no image or intermediate release was published.

@@ -1,6 +1,7 @@
 /* Informational calendar boundary. No imports from conduct, payments or the
    engine: this cache can never establish commercial news-rule coverage. */
 import { createHash } from 'node:crypto'
+import { calendarTitleTranslations } from './calendar-localization.js'
 
 const DAY = 86_400_000
 const TTL = 300_000
@@ -60,7 +61,7 @@ export function normalizeCalendarEvent(raw, source) {
   const id = hash(JSON.stringify([source.name, externalId ? ['external', externalId] : ['event', startsAt, currency, title]]))
   return { id, externalId, startsAt, currency, title, impact, originalImpact,
     actual: text(raw.actual, 100), forecast: text(raw.forecast, 100), previous: text(raw.previous, 100),
-    description: text(raw.description, 4000), titles: translationMap(raw.titles), descriptions: translationMap(raw.descriptions) }
+    description: text(raw.description, 4000), titles: { ...calendarTitleTranslations(title), ...translationMap(raw.titles) }, descriptions: translationMap(raw.descriptions) }
 }
 
 export function normalizeCalendarSnapshot(raw, now = Date.now()) {

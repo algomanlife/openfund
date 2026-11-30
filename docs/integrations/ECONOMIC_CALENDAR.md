@@ -45,7 +45,10 @@ None of those 106 entries included a populated Actual field. Both the main
 calendar and a dated calendar request returned HTTP 403 Forbidden.
 
 This verifies weekly-source availability from that access path, not execution
-of the application scraper. The new workflow must supply that runtime evidence.
+of the application scraper. The actual scraper workflow passed at ac2a0963 in run
+[46445069656](https://github.com/algomanlife/openfund/actions/runs/46445069656)
+and stored the genuine retrieval artifact. A subsequent workflow step prints
+normalized counts and upstream diagnostics for direct review.
 Historical HTML/Actual collection remains restricted until a legitimate request
 succeeds. No alternate provider, saved sample, CAPTCHA solver, credential spoof
 or fabricated observation is used.
@@ -86,7 +89,12 @@ The terminal uses existing workspace colors, light/dark themes and responsive
 RTL styles. Filters and column labels have eight translations in the existing
 CMS pipeline. Event translations select available localized title/description
 fields and retain originals. Untranslated originals are explicitly marked.
-Automatic event translation coverage is still being completed. Provider content
+Curated economic terminology translates all 91 distinct titles in the observed
+106-event weekly export into all seven added locales, preserving proper names
+and period notation. Published title overrides take priority. New unknown
+titles remain explicitly original and fail the live workflow translation gate.
+Source descriptions are displayed when provided; absent descriptions are never
+invented. Native editorial review remains open. Provider content
 uses text nodes, never executable HTML.
 
 ## Licensing and validation
