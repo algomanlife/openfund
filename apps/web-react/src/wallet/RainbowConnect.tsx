@@ -12,7 +12,7 @@ import { WalletPicker } from './WalletPicker'
 import { classifyWalletError, isNeutral, walletErrorMessage, type ClassifiedWalletError, type WalletStage } from './errors'
 
 /* RainbowKit ships ar/ru/zh-CN; Persian is translated by the DOM pass below. */
-const RAINBOW_LOCALE: Record<string, RainbowLocale> = { fa: 'en-US', en: 'en-US', ar: 'ar-AR', ru: 'ru-RU', 'zh-CN': 'zh-CN' }
+const RAINBOW_LOCALE: Record<string, RainbowLocale> = { fa: 'en-US', en: 'en-US', ar: 'ar-AR', ru: 'ru-RU', 'zh-CN': 'zh-CN', es: 'es-419', fr: 'fr-FR', de: 'de-DE' }
 import '../session/session.css'
 import { closeOthers, registerPopover, type Popover } from '../features/terminal/popovers'
 

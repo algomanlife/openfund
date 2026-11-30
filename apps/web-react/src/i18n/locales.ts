@@ -11,17 +11,18 @@
 import { translateSource } from './messages'
 import { interfaceOverride, interfaceSource } from './interfaceContent'
 
-export const LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN'] as const
+/* menu order: English first (owner decision, 2026-11-29), Persian last */
+export const LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa'] as const
 export type AppLocale = typeof LOCALES[number]
 /** locales whose strings come from ./messages (keyed by English source) */
 export type AddedLocale = Exclude<AppLocale, 'fa' | 'en'>
 
 export const LOCALE_NAMES: Record<AppLocale, string> = {
-  fa: 'فارسی', en: 'English', ar: 'العربية', ru: 'Русский', 'zh-CN': '简体中文',
+  fa: 'فارسی', en: 'English', ar: 'العربية', ru: 'Русский', 'zh-CN': '简体中文', es: 'Español', fr: 'Français', de: 'Deutsch',
 }
 /** short code shown on compact selector buttons */
 export const LOCALE_CODES: Record<AppLocale, string> = {
-  fa: 'FA', en: 'EN', ar: 'AR', ru: 'RU', 'zh-CN': '中文',
+  fa: 'FA', en: 'EN', ar: 'AR', ru: 'RU', 'zh-CN': '中文', es: 'ES', fr: 'FR', de: 'DE',
 }
 
 export function isLocale(value: unknown): value is AppLocale {
@@ -136,4 +137,4 @@ export function untranslatedNotice(locale: AppLocale): string {
 }
 
 /** Intl locale tag for number/date formatting of interface text. */
-export const intlLocale = (locale: AppLocale) => ({ fa: 'fa-IR', en: 'en-US', ar: 'ar', ru: 'ru-RU', 'zh-CN': 'zh-CN' }[locale])
+export const intlLocale = (locale: AppLocale) => ({ fa: 'fa-IR', en: 'en-US', ar: 'ar', ru: 'ru-RU', 'zh-CN': 'zh-CN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' }[locale])

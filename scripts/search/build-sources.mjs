@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = p => fs.readFileSync(path.join(root, p), 'utf8')
 const out = path.join(root, 'apps/backend/search-sources.json')
-const ADDED = ['ar', 'ru', 'zh-CN']
+const ADDED = ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 
 const { EDITORIAL_ROUTES } = await import(path.join(root, 'apps/web-react/src/cms/editorialRoutes.ts'))
 const dictionaries = Object.fromEntries(ADDED.map(l => [l, JSON.parse(read(`apps/web-react/src/i18n/content/${l}.json`))]))

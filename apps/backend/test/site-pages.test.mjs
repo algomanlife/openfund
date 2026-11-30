@@ -124,7 +124,7 @@ test('the catalog covers exactly the public routes and locales', () => {
   const catalog = JSON.parse(readFileSync(new URL('../seo-pages.json', import.meta.url), 'utf8')).pages
   assert.deepEqual(Object.keys(catalog).sort(), [...PUBLIC_SITE_ROUTES].sort())
   for (const route of PUBLIC_SITE_ROUTES) assert.deepEqual(Object.keys(catalog[route]).sort(), [...localesFor(route)].sort(), route)
-  assert.deepEqual(SITE_LOCALES.length, 5)
+  assert.deepEqual(SITE_LOCALES.length, 8)
 })
 
 test('no open redirect: protocol-relative and backslash paths are 404s, and a Location never leaves the site', async () => {

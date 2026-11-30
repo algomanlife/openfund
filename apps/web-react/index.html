@@ -34,7 +34,7 @@ else if((legacy||path==='/')&&hash.length>1){path='/'+hash.slice(1);hash=''}
 var url=path+search+hash
 if(url!==location.pathname+location.search+location.hash)history.replaceState(null,'',url)
 var seg=path.split('/')[1]
-var supported=['fa','en','ar','ru','zh-CN']
+var supported=['en','es','fr','de','ru','zh-CN','ar','fa']
 var lang=supported.indexOf(seg)>=0?seg:''
 var geo=(window.__OPENFUND_RUNTIME_CONFIG__||{}).geoLocale
 var fallback=supported.indexOf(geo)>=0?geo:'en'

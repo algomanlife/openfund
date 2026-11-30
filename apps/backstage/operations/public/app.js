@@ -912,7 +912,7 @@ function siteSearchAdd(kind, query) {
 async function siteSearchView(main, params) {
   const pick = name => params.get(name) ?? ''
   const from = textInput({ type: 'date', name: 'from', value: pick('from'), dir: 'ltr' }), to = textInput({ type: 'date', name: 'to', value: pick('to'), dir: 'ltr' })
-  const localeBox = selectInput([['', 'allLocales'], ...['fa', 'en', 'ar', 'ru', 'zh-CN'].map(l => [l, l])]); localeBox.name = 'locale'; localeBox.value = pick('locale')
+  const localeBox = selectInput([['', 'allLocales'], ...['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].map(l => [l, l])]); localeBox.name = 'locale'; localeBox.value = pick('locale')
   const q = textInput({ name: 'q', value: pick('q'), maxlength: '80' })
   const current = () => Object.fromEntries([['from', from.value], ['to', to.value], ['locale', localeBox.value], ['q', q.value.trim()]].filter(([, v]) => v))
   main.append(el('p', { class: 'muted' }, t('siteSearchHint')),

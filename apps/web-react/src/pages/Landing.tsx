@@ -84,7 +84,7 @@ const uiLocale = (): AppLocale => {
 const installTranslator = () => {
   w().ofTx = (english: string) => {
     const ui = uiLocale()
-    return ui === 'ar' || ui === 'ru' || ui === 'zh-CN' ? translateSource(ui, english) : english
+    return ui !== 'fa' && ui !== 'en' ? translateSource(ui, english) : english
   }
 }
 
