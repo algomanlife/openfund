@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -282,6 +282,22 @@
           "^apps/backend/test/(regional-sync|edge-client-ip)\\.test\\.mjs$"
         ],
         "text": [],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "geographic-runtime-selection",
+      "item": "Geographic runtime redirect generation and region-choice cookie middleware (ADR 0071)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-11-30",
+      "replacement": "Single canonical Render origin; country selects a language only",
+      "note": "Removal is implemented on the v0.9.4 work branch. Regression fixtures may name old cookies and rules to ensure they cannot affect routing. DNS/TLS changes and other stage C surfaces remain pending.",
+      "gate": {
+        "files": [],
+        "text": [
+          "export (?:const|function) (?:geoCondition|geoRule|regionChoiceMiddleware)\\b"
+        ],
         "scope": "active"
       }
     }

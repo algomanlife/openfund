@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Single-region routing consolidation (v0.9.4 preparation).** Retired
+  website aliases target the canonical Render site, preserving path and
+  query. Removed geographic redirect generation and region-choice cookies;
+  language defaults remain independent. The desired DNS policy and drift
+  tests are updated; infrastructure application and deployment are pending.
+
 - **Desktop charts use the configured Open Oracle backend.** The app-origin public market routes now relay catalog, candle, price and SSE reads without cookies or authorization. This fixes the missing local API route that sent chart history to a CORS-blocked venue fallback. The sandbox and web security stay enabled; redirects, unlisted paths and oversized JSON replies are refused.
 
 - **Public copy matches what is live.** Challenge purchases are open, so the website, FAQ, tools and learning paths no longer say purchases are disabled; they still say funded-account payouts are not enabled yet, and every simulated-account disclosure is unchanged. Directus rows that still hold the old defaults show the new text (retired-copy mappings). Illustrative content is removed: the Challenges page wallet showcase with sample wallets, the "sample dashboard" wording on the Rulebook, and unused sample labels.

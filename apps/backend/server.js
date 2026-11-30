@@ -15,7 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { releaseDiagnostics } from './release.js'
 import { runtimeConfigScript, runtimeCmsUrl } from './runtime-config.js'
-import { canonicalHostMiddleware, canonicalConfig, regionChoiceMiddleware } from './canonical-host.js'
+import { canonicalHostMiddleware, canonicalConfig } from './canonical-host.js'
 import { trustedCountryMiddleware, countryResolver, ingressReport, cloudflareClientIpMiddleware } from './geo-trust.js'
 import { loadIpDatabase } from './geo-ipdb.js'
 import { defaultLocale, fallbackLocale } from './geo-locale.js'
@@ -118,16 +118,13 @@ const asyncRoute = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch
 const app = express()
 app.disable('x-powered-by')
 app.set('trust proxy', 1)
-/* ADR 0043: browser navigation on a region's alias host → 301 to its
+/* ADR 0071: browser navigation on an alias host → 301 to the single
    canonical origin (machine paths and non-GET methods are never redirected) */
 app.use(canonicalHostMiddleware(process.env))
-/* ADR 0043: the visitor country comes from one configured source (Cloudflare
-   hop on GLOBAL; IP database on IRAN once its ingress hop is measured). The
-   raw CF-IPCountry header is removed either way. */
+/* The trusted visitor country selects a default language only. The raw
+   CF-IPCountry header is removed before routing (ADR 0043 / ADR 0071). */
 const geoCountry = countryResolver(process.env, { loadDb: async p => loadIpDatabase(p) })
 app.use(trustedCountryMiddleware(geoCountry))
-/* ADR 0043: `?region=global|iran` is remembered so geographic routing respects it */
-app.use(regionChoiceMiddleware({ secure: cfg.prod }))
 /* GLOBAL behind Cloudflare: the visitor IP from CF-Connecting-IP, only when the
    connecting hop is a Cloudflare address (OF-2026-11-08/-19); before every limiter */
 app.use(cloudflareClientIpMiddleware())

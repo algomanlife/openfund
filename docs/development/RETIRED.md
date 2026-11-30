@@ -2,7 +2,7 @@
 
 <!-- Generated from docs/development/RETIRED.json by `node scripts/docs/check-retired.mjs --write`; edit the JSON, not this page. -->
 
-Registry updated **2026-11-29**. Status meanings:
+Registry updated **2026-11-30**. Status meanings:
 
 - **retired** — Removed. Zero active references allowed; history may still name it.
 - **legacy-only pending removal** — Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.
@@ -24,6 +24,7 @@ Registry updated **2026-11-29**. Status meanings:
 | Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script | service | retired | 2026-11-29 | One global region on Render — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
 | Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests) | code | retired | 2026-11-30 | None — owner decision: public pages show real data or nothing | 0 |
 | Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role | service | retired | 2026-11-29 | One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
+| Geographic runtime redirect generation and region-choice cookie middleware (ADR 0071) | code | retired | 2026-11-30 | Single canonical Render origin; country selects a language only | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -40,6 +41,7 @@ for other statuses it counts the files still in the tree.
 - **second-region-deploy** — Stage A of ADR 0071. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow in their own pull requests.
 - **challenges-wallet-showcase** — Removed with the content finalization; screenshots in docs/assets stay as history.
 - **regional-sync-runtime** — Stage B of ADR 0071. The synchronization, ownership and mode tables stay in the schema (additive migrations) and are no longer written.
+- **geographic-runtime-selection** — Removal is implemented on the v0.9.4 work branch. Regression fixtures may name old cookies and rules to ensure they cannot affect routing. DNS/TLS changes and other stage C surfaces remain pending.
 
 ## Historical paths
 

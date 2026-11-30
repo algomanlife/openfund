@@ -1,64 +1,65 @@
-# Cloudflare (openfi.cloud, openfund.cloud)
+# Cloudflare domain policy
 
-Desired state: [`policy.mjs`](policy.mjs) (DNS, TLS settings, redirect rules,
-machine paths). Applied on 2026-11-17 through the authenticated Cloudflare
-connector, after a read-only snapshot. No credentials are stored here.
-`openfi.live` is on Liara DNS and is not managed by Cloudflare
-([ADR 0043](../../docs/decisions/0043-canonical-domains-geo-routing-and-locale.md)).
+[policy.mjs](policy.mjs) declares the desired DNS, TLS and canonical redirects
+for `openfi.cloud` and `openfund.cloud`. Render is the sole application
+infrastructure provider ([ADR 0071](../../docs/decisions/0071-single-global-region.md)).
+Cloudflare provides DNS and proxying; it does not host another runtime.
 
-Account `ce7d296d88407cc57f0376f0277b672d` (Free plan zones).
+## Desired behavior
 
-## Applied state
+- `openfi.cloud` serves the canonical website in every supported language.
+- Browser document navigation on configured aliases redirects with status 301
+  to `https://openfi.cloud`, preserving path and query.
+- APIs, auth, callbacks, streams, WebSocket upgrades, probes and assets are
+  outside the application redirect allowlist. Existing sessions and requests
+  are never forwarded between regions.
+- Country selects an initial language only. There is no geographic redirect
+  rule and no region-choice cookie writer.
+- CMS and Backstage operational hosts are not website redirect sources.
 
-| Zone | Change | Before | After / identifier |
-| :--- | :--- | :--- | :--- |
-| both | `ssl` | `full` | `strict` (Render origin certificates verified first) |
-| both | `min_tls_version` | `1.0` | `1.2` |
-| both | `always_use_https` | `off` | `on` |
-| openfund.cloud | DNS `www` (record `ce6c0ccdaedb719e0127edd29aa9329e`) | CNAME `openfi.cloud`, DNS-only | CNAME `openfund-our6.onrender.com`, proxied. A proxied CNAME to the other zone's host bypassed this zone's rules |
-| openfi.cloud | redirect rule `025b2b6238574c5c996022b6d4eb9037` "Static" | 302 → `https://openfi.cloud:8443`; its expression never matched | deleted |
-| openfi.cloud | ruleset `92e35ec37fa246cf9a99f6edee62a2b4` (dynamic redirect) | v2 | v5: `a7bf4b9ab19e4150b36b88278de6cf2c` `openfund_canonical_openfi_cloud` (301, enabled); `a1fd3b9a3f8a4693868234c45c920c17` `openfund_geo_iran` (302, **disabled**) |
-| openfund.cloud | ruleset `a1993c3d9af5437ba86d5698e3e849a9` (dynamic redirect, new) | none | `9e25c9b852904f1086d9f0dffd9805e0` `openfund_canonical_openfund_cloud` (301, enabled) |
+## External application and acceptance — BLOCKED
 
-### Live drift (2026-11-17)
+No cloud or DNS mutation has been performed by the v0.9.4 work branch.
+The policy is desired state, not evidence that public DNS matches it.
 
-- 16:21 UTC: DNS and TLS matched `policy.mjs`, but the three rules still carried the first (deny-list) expressions. Those 301'd fetch GETs such as `/trading/state` on `openfund.cloud`.
-- 16:33 UTC, owner-approved: the three rules (`a7bf4b9a…`, `a1fd3b9a…`, `9e25c9b8…`) were updated in place to the allow-list expressions. Canonical rules stayed enabled; the geo rule stayed **disabled**. Rulesets are now at `openfi.cloud` v7 and `openfund.cloud` v2.
-- 16:35 UTC: `check-live.mjs` on a fresh snapshot reports **no drift**. `verify-public.mjs` passes: API reads on aliases are served (401 unauthenticated), pages 301 with path and query.
+Before accepting the retired-domain rollout, the owner must:
+
+1. Review existing zone snapshots, domain bindings and certificates.
+2. Point `iran.openfi.cloud` and `iran.openfund.cloud` to the Render origin,
+   enable proxying and apply the canonical rules from `policy.mjs`.
+3. Remove the old geographic redirect rule, including any disabled copy.
+4. Configure `openfi.live` and `www.openfi.live` with valid TLS and permanent
+   redirects to `openfi.cloud`, preserving paths and queries. Their external
+   DNS provider is outside the two Cloudflare zones managed here.
+5. Verify pages in all locales and exercise API/session/callback behavior
+   before redirect-only hosts are accepted. Domain bindings or edge policies
+   can behave differently from origin middleware.
+
+Do not delete cloud resources or historical records as part of this code change.
+
+## Verification
 
 ```bash
-node scripts/cloudflare/check-live.mjs --from-file <snapshot.json>   # or CLOUDFLARE_API_TOKEN=… (read-only)
+node --test apps/backend/test/regional-routing.test.mjs scripts/cloudflare/test/*.test.mjs
+node scripts/cloudflare/check-live.mjs --from-file snapshot.json
+node scripts/cloudflare/verify-public.mjs --retired-aliases
 ```
 
-Unchanged: IP geolocation (on), WebSockets (on), every other DNS record
-(`cms`, `backstage`, `iran.*` and ACME records stay DNS-only), no Workers,
-no page rules.
-
-## Verify
-
-```bash
-node scripts/cloudflare/verify-public.mjs
-```
-
-It makes real HTTPS requests: alias 301s with path and query, no redirect on
-probes/sync/API/POST, HTTP→HTTPS, operational hosts, and certificate
-validity of every hostname. It cannot prove geographic routing; that needs a
-probe inside Iran once the rule is enabled.
-
-## Enable geographic routing (owner approval required)
-
-Only after the gates in ADR 0043 §Gates. Then, in this zone's ruleset, set
-`enabled: true` on rule `a1fd3b9a3f8a4693868234c45c920c17`
-(`PATCH /zones/b6dd98ace3338cf967451697ae2aca61/rulesets/92e35ec37fa246cf9a99f6edee62a2b4/rules/a1fd3b9a3f8a4693868234c45c920c17`).
-Verify from an Iranian network that `https://openfi.cloud/` answers 302 to
-`https://openfi.live/` and that `?region=global` stays.
+The first command uses offline regression fixtures. The drift checker accepts
+a read-only snapshot or an existing read-only API credential. Public probes
+must be run separately from a network that can reach the domains; local
+fixtures do not establish production acceptance.
 
 ## Rollback
 
-| Change | Undo |
-| :--- | :--- |
-| Canonical rules | `DELETE /zones/{zone}/rulesets/{ruleset}/rules/{rule}` for the three IDs above (or set `enabled: false`) |
-| Geographic rule | set `enabled: false` (it is created disabled) |
-| TLS settings | `PATCH /zones/{zone}/settings/ssl` `{"value":"full"}`; `min_tls_version` `1.0`; `always_use_https` `off` |
-| `www.openfund.cloud` | `PATCH` the record back to `content: openfi.cloud, proxied: false` |
-| Deleted "Static" rule | not restored: it never matched and targeted port 8443 |
+Revert the reviewed source commit to restore the previous declarations.
+DNS, certificate and edge-rule application require the owner's captured
+configuration and a separate rollback decision. Reverting Git alone does not
+revert external infrastructure. The v0.9.4 work branch changes none of it.
+
+## Historical — November 17 domain configuration
+
+The initial canonical and disabled geographic rules were applied and
+rechecked on November 17 under ADR 0043. Those observations describe the
+former architecture only; they are not evidence for the ADR 0071 rollout.
+The old two-runtime setup is superseded.

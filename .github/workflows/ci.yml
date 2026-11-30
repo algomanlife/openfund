@@ -265,7 +265,7 @@ jobs:
           DATABASE_URL="$REGION_TEST_GLOBAL_URL" npm run migrate
           npm run test:region
           # ADR 0043: Cloudflare rules agree with the application's alias redirect
-          node --test ../../scripts/cloudflare/test/policy.test.mjs ../../scripts/cloudflare/test/check-live.test.mjs
+          node --test ../../scripts/cloudflare/test/*.test.mjs
           # OF-2026-11-12: production role switch helpers and workflow gates
           node --test ../../scripts/ops/test/db-roles-production.test.mjs
       - name: Cache Playwright browsers

@@ -24,13 +24,31 @@ test('proxy, TLS, rule expression, enablement and unmanaged rules are detected',
   const live = matching()
   live.zones['openfi.cloud'].dns.find(r => r.name === 'cms.openfi.cloud').proxied = true
   live.zones['openfund.cloud'].settings.ssl = 'full'
-  live.zones['openfi.cloud'].rules.find(r => r.ref === 'openfund_geo_iran').enabled = true
+  live.zones['openfi.cloud'].rules[0].enabled = false
   live.zones['openfund.cloud'].rules[0].expression = 'http.host eq "openfund.cloud"'
   live.zones['openfi.cloud'].rules.push({ id: '025b', description: 'Static', enabled: true, expression: 'x', status: 302 })
   const d = compare(live)
   has(d, /cms\.openfi\.cloud proxied=true/)
   has(d, /setting ssl=full/)
-  has(d, /openfund_geo_iran enabled=true, policy says false/)
+  has(d, /openfund_canonical_openfi_cloud enabled=false, policy says true/)
   has(d, /openfund_canonical_openfund_cloud expression differs/)
   has(d, /unmanaged redirect rule 025b/)
+})
+
+
+test('a retained geographic rule is drift even when disabled', () => {
+  for (const enabled of [false, true]) {
+    const live = matching()
+    live.zones['openfi.cloud'].rules.push({ ref: 'openfund_geo_iran', enabled, expression: 'synthetic retired rule', status: 302 })
+    has(compare(live), /unmanaged redirect rule openfund_geo_iran/)
+  }
+})
+
+test('a retired alias pointing at the former provider is drift', () => {
+  const live = matching()
+  const alias = live.zones['openfi.cloud'].dns.find(r => r.name === 'iran.openfi.cloud')
+  alias.content = 'retired.invalid'
+  alias.proxied = false
+  has(compare(live), /iran.openfi.cloud → retired.invalid/)
+  has(compare(live), /iran.openfi.cloud proxied=false/)
 })

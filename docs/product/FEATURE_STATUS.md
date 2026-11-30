@@ -1,5 +1,15 @@
 # Feature status
 
+## v0.9.4 single-region routing preparation
+
+**In Progress (work branch; not released or deployed).** The canonical origin
+and desired Cloudflare policy follow ADR 0071. Browser navigation on former
+regional aliases points to `openfi.cloud`; APIs, callbacks and streams stay
+in place. Geographic redirect generation and region-choice cookies are
+removed; all eight language defaults remain. Source-level regression results
+and the remaining frontend/CMS, Backstage and operational blockers are in the
+[engineering checklist](../reviews/v0.9.4/ENGINEERING.md).
+
 Open Oracle is **Completed (released in v0.9.0 and deployed on GLOBAL on 2026-11-27)** as the Openfund pricing service ([ADR 0059](../decisions/0059-open-oracle-pricing-service.md)): the backend market-data role aggregates three independent sources into one composite per market, the demo engine executes only on usable composites, and the public `/api/oracle/*` REST and SSE API serves them (GLOBAL `/api/oracle/status` reported 496 markets and 161 joined markets on 2026-11-27). **In Progress (in source, unreleased):** the catalog, candles, virtual order book and trades through `/api/oracle/markets…`, so the website and terminal read all market data from Open Oracle, and the Open Oracle mark in the terminal instead of venue names ([integration](../integrations/OPEN_ORACLE.md)).
 
 Admin operators and access levels are **Completed (released in v0.9.0 and
@@ -78,7 +88,6 @@ in fa/ar/en at phone and desktop widths, and order recovery
 Real payout evidence recording is **In Progress**. Backstage adds reward
 inspection and a disabled-by-default Arbitrum One DAI verification action.
 Production activation requires security acceptance.
-
 
 Controlled challenge acceptance is **In Progress** on main.
 Wallet-bound zero-payment purchases, isolated rule snapshots and simulated
@@ -379,7 +388,6 @@ is local verification against an isolated backend and disposable database.
 | Explicit wallet choice and classified wallet errors | Completed (local verification) | EIP-6963 picker, neutral declined-request status, actionable failures, explicit network switch and disconnect; verified with scripted EIP-1193 providers only — real extensions, mobile WalletConnect and the deployed site are not yet accepted |
 | Position Details layout | Completed (local) | Full labels in all five locales, LTR-isolated identifiers and numbers |
 
-
 ## Open Trade desktop — 2026-11-13
 
 **In Progress (merged via #171 and #172; 0.0.4 published as the pre-release `open-trade-v0.0.4`):** secure Electron host, chart-first bilingual workspace,
@@ -387,7 +395,6 @@ existing Vela/Gains integration and shared account API client. See the
 [acceptance record](../../apps/open-trade/ACCEPTANCE.md) for executed checks and
 platform artifacts. Real WalletConnect acceptance is pending a valid project ID
 and wallet. Public release/signing and existing license decisions remain Blocked.
-
 
 ## Final product refinement
 

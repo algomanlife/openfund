@@ -34,14 +34,14 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 
 | Variable | Service | Value / meaning |
 | :--- | :--- | :--- |
-| `PUBLIC_ORIGIN` | openfund (Blueprint), Liara web (`stack.json`) | The region's canonical website origin: `https://openfi.cloud` (GLOBAL), `https://openfi.live` (IRAN). Used for sitemap and robots, and as the redirect target. Bare `https` origin only |
-| `CANONICAL_ALIAS_HOSTS` | openfund (Blueprint), Liara web (`stack.json`) | Hosts whose browser navigation (GET/HEAD outside machine paths) answers 301 to `PUBLIC_ORIGIN` with path and query. GLOBAL: `openfund.cloud,www.openfund.cloud,www.openfi.cloud` (Cloudflare redirects them first). IRAN: `www.openfi.live,iran.openfund.cloud,iran.openfi.cloud` |
-| `GOOGLE_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`); optional on Liara web | Google Search Console verification token (the `content` of its HTML-tag method). When set, every public page carries `<meta name="google-site-verification">`. Public value, not a secret; empty by default |
-| `BING_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`); optional on Liara web | Optional Bing Webmaster Tools token, written as `<meta name="msvalidate.01">` on every public page. Public value; empty by default |
+| `PUBLIC_ORIGIN` | openfund (Blueprint) | The single canonical website origin: `https://openfi.cloud` (ADR 0071). Used for sitemap and robots, and as the redirect target. Bare `https` origin only |
+| `CANONICAL_ALIAS_HOSTS` | openfund (Blueprint) | Hosts whose browser document navigation to a known page (GET/HEAD) answers 301 to `PUBLIC_ORIGIN` with path and query: `openfund.cloud,www.openfund.cloud,www.openfi.cloud,openfi.live,www.openfi.live,iran.openfi.cloud,iran.openfund.cloud`. Former hostnames require owner-applied DNS/TLS changes. APIs, callbacks, streams and assets are never redirected by this middleware. Country and retired `region` parameters do not change the destination |
+| `GOOGLE_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`) | Google Search Console verification token (the `content` of its HTML-tag method). When set, every public page carries `<meta name="google-site-verification">`. Public value, not a secret; empty by default |
+| `BING_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`) | Optional Bing Webmaster Tools token, written as `<meta name="msvalidate.01">` on every public page. Public value; empty by default |
 | `GEO_COUNTRY_SOURCE` | backend | `cloudflare` (default): `CF-IPCountry` from a Cloudflare hop. `ip-database`: IPv4/IPv6 lookup of the platform-written visitor address. Needs `GEO_CLIENT_HOP` and `GEOIP_DB_PATH`; never reads `CF-IPCountry` |
 | `GEO_CLIENT_HOP` | backend (with `ip-database`) | `X-Forwarded-For` position, from the right, where the platform writes the visitor. Measure it with `GET /runtime/ingress` on the real ingress; there is no default |
 | `GEOIP_DB_PATH` | backend (with `ip-database`) | Path of an IP-to-country CSV (`start,end,country`, plain or `.gz`), for example DB-IP Lite (CC BY 4.0, attribution required). The owner chooses and licenses the dataset |
-| `GEO_FALLBACK_LOCALE` | Liara web (`stack.json`) | Default language when no trusted visitor country exists. Unset = `en`. IRAN sets `fa`: Liara is not behind Cloudflare, and only Iranian traffic is routed there |
+| `GEO_FALLBACK_LOCALE` | backend | Default language when no trusted visitor country exists. Unset = `en`. Accepts a supported locale; never selects a runtime or redirects a visitor |
 
 ## Prompted at first blueprint apply (`sync: false` — never in Git)
 

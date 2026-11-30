@@ -1,0 +1,133 @@
+# v0.9.4 engineering execution record
+
+Date: 2026-11-30. Classification: Engineering, Stability, Security & Architecture Consolidation.
+
+## Baseline and boundaries
+
+- Initial repository commit: `3311f488c9fe5afdb1d77c09e4b8f5a34c05f338` (latest `main` observed at discovery).
+- Initial tree: `0ee950c2d650167d412bdc803fb5b2ddc239ed5c`.
+- Branch: `agent/codex/v0.9.4-single-region`.
+- Final candidate commit: not allocated. This is an incremental work branch.
+- Latest official release remains v0.9.3; v0.9.4 is a target, not an official release.
+- No release, deployment, production migration, cloud-resource mutation,
+  financial-record mutation, payment, payout or settlement was performed.
+- Source baseline and every restored file were verified against Git object
+  hashes. The direct clone was blocked by DNS; the existing local repository
+  supplied known objects and authenticated GitHub reads supplied missing ones.
+  The resulting checkout has the exact initial commit and tree, with a shallow
+  boundary at that commit. No other checkout was changed.
+- Reviewed AGENTS.md, CONTRIBUTING.md, SECURITY.md, documentation index,
+  architecture contracts, Feature Status, milestones and ADR 0071.
+- No open pull request was returned by the repository query at discovery.
+- Port 8080 was unoccupied. Existing local services and databases were left alone.
+
+## Evidence-based execution checklist
+
+The vocabulary below describes this task only. A source change or green test
+is not independent acceptance. All remaining work must preserve frozen account
+rules, historical financial records, localization and disabled execution gates.
+
+| Workstream | Status | Evidence and next action |
+| --- | --- | --- |
+| 01 Single-region architecture | IN PROGRESS | ADR 0071 stages A/B already exist in baseline. Routing slice implemented and regression-tested; frontend/CMS, Backstage, residual configuration and remaining current documentation still require retirement. |
+| 02 Calendar and terminal news | NOT STARTED | Inspect existing integration, reference scraper, licensing and cache failures before changing source. |
+| 03 Rulebook/catalog consistency | NOT STARTED | Verify seven reference models and source dates; keep commercial prices and frozen account rules unchanged. |
+| 04 Backend/database security | NOT STARTED | Read cited assessments; reproduce eligible findings on disposable records and databases. |
+| 05 Payment/ledger integrity | NOT STARTED | Inspect incident and lifecycle records; synthetic concurrency and idempotency tests only. |
+| 06 Payout/treasury/accounting | NOT STARTED | Inspect arithmetic, authorization, evidence and duplicate controls without settlement. |
+| 07 Backstage security/quality | NOT STARTED | Review roles, sessions, step-up and historical regional dashboard before removal. |
+| 08 Open Oracle | NOT STARTED | Review public adapters, confidence, disagreement, cache and SSE behavior. |
+| 09 Indicators/chart quality | NOT STARTED | Review provenance, deterministic conformance and lifecycle fixtures. |
+| 10 Open Trade desktop | NOT STARTED | Review current beta security and reproducible installers; no live trading. |
+| 11 Notifications | NOT STARTED | Review persistence, retry and safe templates with local fixtures only. |
+| 12 Reliability/recovery | NOT STARTED | Measure isolated health/load/recovery; do not infer concurrent-user capacity. |
+| 13 Localization/accessibility | NOT STARTED | Baseline locale inventory is eight; full review/native validation not performed. |
+| 14 Technical debt | NOT STARTED | Review debt baseline before safe behavior-preserving changes. |
+| 15 Tests/CI | IN PROGRESS | Routing and Cloudflare offline regression slice executed; full dependency-backed suite and workflows not yet verified. |
+| 16 Licensing/dependencies | NOT STARTED | No dependency versions changed or legal conclusions made. |
+| 17 Dormant/future capabilities | NOT STARTED | Preserve dormant source and disabled financial execution. |
+| 18 Final documentation | IN PROGRESS | Routing contracts, generated README/status, retirement register and bilingual developer fallback updated for this slice only. Final repository-wide modernization remains open. |
+| 19 Release readiness | NOT STARTED | No final candidate, artifact, official release or deployment. |
+
+## First increment — single-origin routing
+
+Status: TESTED within offline policy scope; implementation is not released or deployed.
+
+- Removed geographic redirect generation and the region-choice cookie writer.
+- Declared former regional website aliases as canonical Render redirects.
+- Preserved document/page allowlists: API reads/writes, auth, payment callbacks,
+  streams, upgrades, probes and assets stay in place.
+- Kept country-derived language defaults independent of infrastructure.
+- Drift detection rejects retained geographic rules, even when disabled,
+  and old DNS destinations. It performs no external mutation.
+- Fixed a probe false-positive: network failures cannot pass a no-redirect
+  assertion, and TLS failures count as failed acceptance checks.
+- Public acceptance probes now expose an explicit retired-alias mode targeting
+  the canonical global site. They have not been run against production.
+- Historical service and feature observations retain their original evidence
+  and timestamps; presentation marks them as historical and excludes them
+  from the active owner-acceptance queue.
+- Database schema, migrations, ownership fences, account snapshots, commercial
+  pricing, leverage, treasury and execution gates are unchanged.
+
+## Validation
+
+Executed with Node.js 26.13.0. Results are scoped to this work branch.
+
+| Command | Result | Notes |
+| --- | --- | --- |
+| `node --test apps/backend/test/regional-routing.test.mjs scripts/cloudflare/test/*.test.mjs` | TESTED — exit 0, 20 passed, 0 failed, 0 skipped | Offline policy, actual backend route inventory, eight locales, middleware and DNS drift fixtures. |
+| `npm ci --offline --ignore-scripts --no-audit --no-fund` | BLOCKED — exit 1 | Required markdownlint-cli2 0.24.2 tarball absent from cache; direct npm network unavailable. |
+| `npm ci --offline --ignore-scripts --no-audit --no-fund --prefix apps/backend` | BLOCKED — exit 1 | Required viem 2.58.8 tarball absent from cache. |
+| `npm ci --offline --ignore-scripts --no-audit --no-fund --prefix apps/web-react` | BLOCKED — exit 1 | React registry metadata absent from cache; peer-resolution warnings emitted. |
+
+| `node --test apps/backend/test/regional-routing.test.mjs scripts/cloudflare/test/*.test.mjs scripts/docs/test/status.test.mjs scripts/docs/test/gates.test.mjs` | TESTED — exit 0, 68 passed, 0 failed, 0 skipped | Complete dependency-free routing, probe, historical-status and documentation-gate regression slice. |
+| `gitleaks protect --staged --config gitleaks.toml --redact --no-banner` | TESTED — exit 0 | No leaks found in the staged change set. |
+| `git diff --cached --check` | TESTED — exit 0 | No whitespace errors. |
+| `npm run docs:write` | TESTED — exit 0 | Regenerated status, retirement registry, README blocks and graphics; branding and all 18 README sections retained. |
+| `node scripts/docs/check-links.mjs` | TESTED — exit 0 | 357 Markdown files, 2,966 local targets, 679 image targets; external HTTP availability was not probed. |
+| `npm run docs:check` | BLOCKED — exit 1 | Status tests, README, retirement registry, font check and 37 gate tests passed; language check cannot load missing `typescript-js-api`. Later aggregate steps did not execute. |
+| `npm run validate:blueprint` | BLOCKED — exit 1 | Missing `js-yaml`; Blueprint not validated locally. |
+| `node scripts/docs/check-required.mjs` | BLOCKED — exit 1 | Missing `js-yaml`. |
+| `npm run typecheck` | BLOCKED — exit 127 | `tsc` not installed. |
+| `npm run build:web` | BLOCKED — exit 1 | Chart prebuild cannot import missing `esbuild`; no build produced. |
+| `node --test apps/backend/test/geo.test.mjs` | BLOCKED — exit 1, module failed to load | Missing `express`; integration assertions did not run. |
+
+The two status tests initially failed after the status-header template changed
+because its generated README block was stale. `docs:write` restored the output,
+then the complete 68-test scoped command passed. The status/history gates
+were not weakened to hide that failure.
+
+The first increment changes 37 files; the pull request diff is the exact file inventory.
+No dependency version, database migration or security-assessment finding is
+claimed resolved in this increment.
+
+The backend CI command now includes every Cloudflare test file, including
+the public-probe regression. CI has not yet been accepted on this branch.
+The initial routing invocation failed because of an incorrect test import;
+that import was corrected and the complete scoped command rerun successfully.
+No failure was hidden by skipping a meaningful test.
+
+## Remaining blockers and acceptance
+
+- Full Express geo tests, application suites, Blueprint validation, TypeScript,
+  frontend build and full candidate build require the locked dependencies.
+- Disposable PostgreSQL migration and financial-system regression tests have
+  not been executed. No production database was accessed.
+- The existing Backstage regional status request, retired announcement/CMS
+  content, frontend regional branches and other active runbooks remain to
+  inspect and remove in subsequent scoped increments.
+- Owner-applied retired-domain DNS, TLS, edge-rule and Render domain bindings
+  require separate public verification. Their declared configuration is not
+  evidence that external systems changed.
+- No external reference comparison, independent security audit, wallet/device
+  acceptance, native translation review or financial acceptance is claimed.
+
+## Draft v0.9.4 release notes — incomplete
+
+Engineering preparation: consolidate canonical website routing on Render;
+retire geographic runtime selection while preserving localized pages and
+historical evidence. Broader security, calendar, database, payment, chart,
+desktop and reliability workstreams remain open. Not publishable until all
+eligible workstreams and final acceptance gates are resolved or documented
+as blocked with evidence.

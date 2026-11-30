@@ -6,8 +6,8 @@ import express from 'express'
 import http from 'node:http'
 import { localeForCountry, defaultLocale, fallbackLocale, ARAB_LEAGUE_COUNTRIES, SPANISH_COUNTRIES, FRENCH_COUNTRIES, GERMAN_COUNTRIES } from '../geo-locale.js'
 import { trustedCountry, isCloudflareAddress, trustedCountryMiddleware } from '../geo-trust.js'
-import { canonicalConfig, canonicalRedirect, canonicalHostMiddleware, regionChoiceMiddleware } from '../canonical-host.js'
-import { canonicalCondition, geoCondition, evaluate, PAGE_EXACT, PAGE_LOCALES } from '../redirect-policy.js'
+import { canonicalConfig, canonicalRedirect, canonicalHostMiddleware } from '../canonical-host.js'
+import { canonicalCondition, evaluate, PAGE_EXACT, PAGE_LOCALES } from '../redirect-policy.js'
 import { routeInventory, sample } from './fixtures/route-inventory.mjs'
 import { readFileSync } from 'node:fs'
 import { runtimeConfigScript } from '../runtime-config.js'
@@ -61,29 +61,29 @@ test('CF-IPCountry is trusted only from a Cloudflare address', () => {
   assert.equal(trustedCountry({ 'x-forwarded-for': '172.70.10.20' }, ''), null)
 })
 
-const ir = canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.live', CANONICAL_ALIAS_HOSTS: 'www.openfi.live,iran.openfund.cloud,iran.openfi.cloud' })
+const canonical = canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.cloud', CANONICAL_ALIAS_HOSTS: 'openfi.live,www.openfi.live,iran.openfund.cloud,iran.openfi.cloud' })
 /* a top-level browser navigation (what a bookmark or a typed URL sends) */
 const DOC = { 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate', accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }
-const nav = (host, url, extra = {}) => canonicalRedirect(ir, { method: 'GET', host, path: url.split('?')[0], url, headers: DOC, ...extra })
+const nav = (host, url, extra = {}) => canonicalRedirect(canonical, { method: 'GET', host, path: url.split('?')[0], url, headers: DOC, ...extra })
 
-test('IRAN aliases → https://openfi.live with path and query preserved', () => {
-  assert.equal(nav('iran.openfi.cloud', '/fa/challenges?plan=25k'), 'https://openfi.live/fa/challenges?plan=25k')
-  assert.equal(nav('www.openfi.live', '/'), 'https://openfi.live/')
-  assert.equal(nav('IRAN.OPENFUND.CLOUD:443', '/en/prop/dashboard?x=1&y=%2F'), 'https://openfi.live/en/prop/dashboard?x=1&y=%2F')
-  assert.equal(canonicalRedirect(ir, { method: 'HEAD', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: DOC }), 'https://openfi.live/fa/home')
+test('retired aliases → https://openfi.cloud with path and query preserved', () => {
+  assert.equal(nav('iran.openfi.cloud', '/fa/challenges?plan=25k'), 'https://openfi.cloud/fa/challenges?plan=25k')
+  assert.equal(nav('www.openfi.live', '/'), 'https://openfi.cloud/')
+  assert.equal(nav('IRAN.OPENFUND.CLOUD:443', '/en/prop/dashboard?x=1&y=%2F'), 'https://openfi.cloud/en/prop/dashboard?x=1&y=%2F')
+  assert.equal(canonicalRedirect(canonical, { method: 'HEAD', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: DOC }), 'https://openfi.cloud/fa/home')
   /* browsers without Sec-Fetch headers: an HTML Accept marks the navigation */
-  assert.equal(canonicalRedirect(ir, { method: 'GET', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: { accept: 'text/html' } }), 'https://openfi.live/fa/home')
+  assert.equal(canonicalRedirect(canonical, { method: 'GET', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: { accept: 'text/html' } }), 'https://openfi.cloud/fa/home')
 })
 
 test('the canonical host, other hosts, payloads and non-document requests are never redirected', () => {
-  assert.equal(nav('openfi.live', '/fa/home'), null, 'no loop on the canonical host')
-  assert.equal(nav('openfund-iran.liara.run', '/fa/home'), null)
+  assert.equal(nav('openfi.cloud', '/fa/home'), null, 'no loop on the canonical host')
+  assert.equal(nav('unknown.example', '/fa/home'), null)
   for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
-    assert.equal(canonicalRedirect(ir, { method, host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: DOC }), null, method)
+    assert.equal(canonicalRedirect(canonical, { method, host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers: DOC }), null, method)
   /* fetch/XHR, event streams, WebSocket upgrades and tools never look like a document navigation */
   for (const headers of [{ 'sec-fetch-dest': 'empty', accept: 'application/json' }, { 'sec-fetch-dest': 'empty', accept: 'text/event-stream' },
     { upgrade: 'websocket', connection: 'Upgrade', 'sec-fetch-dest': 'websocket' }, { accept: '*/*' }, {}, { 'sec-fetch-dest': 'image', accept: 'text/html' }])
-    assert.equal(canonicalRedirect(ir, { method: 'GET', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers }), null, JSON.stringify(headers))
+    assert.equal(canonicalRedirect(canonical, { method: 'GET', host: 'iran.openfi.cloud', path: '/fa/home', url: '/fa/home', headers }), null, JSON.stringify(headers))
 })
 
 const ROUTES = routeInventory()
@@ -98,14 +98,12 @@ test('route inventory covers the real API, including the authenticated reads', (
 test('no backend route is ever redirected, even with document-navigation headers (app and Cloudflare)', () => {
   const pagesServedByBackend = new Set()
   const cloudflareCanonical = canonicalCondition(['openfund.cloud', 'www.openfund.cloud', 'www.openfi.cloud'])
-  const geo = geoCondition()
   for (const route of ROUTES) {
     const path = sample(route.path)
     if (PAGE_EXACT.includes(path)) { pagesServedByBackend.add(`${path}${route.ambiguous ? ' (ambiguous)' : ''}`); continue }
     for (const method of ['GET', 'HEAD']) {
-      assert.equal(canonicalRedirect(ir, { method, host: 'iran.openfi.cloud', path, url: path, headers: DOC }), null, `app: ${method} ${path} (${route.file})`)
+      assert.equal(canonicalRedirect(canonical, { method, host: 'iran.openfi.cloud', path, url: path, headers: DOC }), null, `app: ${method} ${path} (${route.file})`)
       assert.equal(evaluate(cloudflareCanonical, { method, host: 'openfund.cloud', path, headers: DOC }), false, `cloudflare canonical: ${method} ${path}`)
-      assert.equal(evaluate(geo, { method, host: 'openfi.cloud', path, headers: DOC, country: 'IR' }), false, `cloudflare geo: ${method} ${path}`)
     }
   }
   /* the only backend routes on page paths: the legacy /react document redirects,
@@ -120,36 +118,22 @@ test('every client page route is redirected for a document navigation', () => {
   for (const pattern of pages) for (const locale of PAGE_LOCALES) {
     const path = pattern.replace(':locale', locale).replace(':section', 'markets').replace(/:[\w]+/g, 'x1')
     assert.ok(nav('iran.openfi.cloud', path), `page ${path} is not redirected`)
-    assert.ok(evaluate(geoCondition(), { method: 'GET', host: 'openfi.cloud', path, headers: DOC, country: 'IR' }), `geo ${path}`)
   }
-})
-
-test('geographic condition: Iran only, sessions and an explicit GLOBAL choice are respected', () => {
-  const req = extra => ({ method: 'GET', host: 'openfi.cloud', path: '/fa/home', headers: DOC, country: 'IR', ...extra })
-  const g = geoCondition()
-  assert.equal(evaluate(g, req()), true)
-  for (const c of ['RU', 'CN', 'SA', 'US', 'XX', 'T1', null]) assert.equal(evaluate(g, req({ country: c })), false, String(c))
-  assert.equal(evaluate(g, req({ cookie: 'openfund_session=abc' })), false)
-  assert.equal(evaluate(g, req({ cookie: 'of-region=global' })), false)
-  assert.equal(evaluate(g, req({ query: 'region=global' })), false)
-  assert.equal(evaluate(g, req({ method: 'HEAD' })), false)
-  assert.equal(evaluate(g, req({ host: 'openfund.cloud' })), false, 'aliases go to openfi.cloud first')
 })
 
 test('canonical configuration is validated', () => {
   assert.equal(canonicalConfig({}), null)
   assert.throws(() => canonicalConfig({ CANONICAL_ALIAS_HOSTS: 'a.example' }), /needs PUBLIC_ORIGIN/)
   assert.throws(() => canonicalConfig({ PUBLIC_ORIGIN: 'http://openfi.live' }), /bare https origin/)
-  assert.throws(() => canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.live/x' }), /bare https origin/)
-  assert.throws(() => canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.live', CANONICAL_ALIAS_HOSTS: 'openfi.live' }), /must not contain/)
+  assert.throws(() => canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.cloud/x' }), /bare https origin/)
+  assert.throws(() => canonicalConfig({ PUBLIC_ORIGIN: 'https://openfi.cloud', CANONICAL_ALIAS_HOSTS: 'openfi.cloud' }), /must not contain/)
 })
 
 test('booted pipeline: 301 for alias navigation, POST and sync served, runtime config per visitor', async () => {
   const app = express()
   app.set('trust proxy', 1)
-  app.use(canonicalHostMiddleware({ PUBLIC_ORIGIN: 'https://openfi.live', CANONICAL_ALIAS_HOSTS: 'iran.openfi.cloud' }))
+  app.use(canonicalHostMiddleware({ PUBLIC_ORIGIN: 'https://openfi.cloud', CANONICAL_ALIAS_HOSTS: 'iran.openfi.cloud' }))
   app.use(trustedCountryMiddleware())
-  app.use(regionChoiceMiddleware())
   app.get('/runtime-config.js', (req, res) => res.type('js').send(runtimeConfigScript({}, false, { geoLocale: defaultLocale(req.trustedCountry) })))
   app.all('*splat', (req, res) => res.json({ method: req.method, country: req.headers['cf-ipcountry'] ?? null }))
   const server = app.listen(0); const port = server.address().port
@@ -163,10 +147,10 @@ test('booted pipeline: 301 for alias navigation, POST and sync served, runtime c
   try {
     const r = await req('/fa/challenges?plan=25k', { host: 'iran.openfi.cloud', ...DOC })
     assert.equal(r.status, 301)
-    assert.equal(r.location, 'https://openfi.live/fa/challenges?plan=25k')
+    assert.equal(r.location, 'https://openfi.cloud/fa/challenges?plan=25k')
     assert.equal((await req('/products/prop/orders', { host: 'iran.openfi.cloud' }, 'POST')).status, 200)
     assert.equal((await req('/sync/v1/batches', { host: 'iran.openfi.cloud' })).status, 200)
-    assert.equal((await req('/fa/home', { host: 'openfi.live', ...DOC })).status, 200)
+    assert.equal((await req('/fa/home', { host: 'openfi.cloud', ...DOC })).status, 200)
     /* an authenticated API read on the alias is served there, never bounced */
     assert.equal((await req('/trading/state', { host: 'iran.openfi.cloud', 'sec-fetch-dest': 'empty', accept: 'application/json' })).status, 200)
     assert.equal((await req('/trading/state', { host: 'iran.openfi.cloud', ...DOC })).status, 200, 'not a page path')
@@ -177,9 +161,12 @@ test('booted pipeline: 301 for alias navigation, POST and sync served, runtime c
     /* through Cloudflare (last hop is a Cloudflare edge) → Persian */
     assert.match((await req('/runtime-config.js', { 'cf-ipcountry': 'IR', 'x-forwarded-for': '172.70.10.20' })).body, /"geoLocale":"fa"/)
     assert.match((await req('/runtime-config.js', { 'cf-ipcountry': 'RU', 'x-forwarded-for': '104.16.0.9' })).body, /"geoLocale":"ru"/)
-    /* an explicit region choice is remembered; anything else sets nothing */
-    assert.match((await req('/fa/home?region=global')).cookies.join(';'), /of-region=global; Path=\/; Max-Age=2592000; SameSite=Lax; Secure/)
-    assert.equal((await req('/fa/home?region=mars')).cookies.length, 0)
+    /* Retired region parameters and cookies no longer select infrastructure. */
+    for (const choice of ['global', 'iran', 'mars']) {
+      const r = await req(`/fa/home?region=${choice}`, { host: 'openfi.cloud', ...DOC, cookie: 'of-region=iran' })
+      assert.equal(r.status, 200)
+      assert.deepEqual(r.cookies, [])
+    }
   } finally { server.close() }
 })
 
@@ -190,7 +177,7 @@ test('sitemap x-default is English (the language fallback)', () => {
   assert.ok(!xml.includes('hreflang="x-default" href="https://openfi.cloud/fa/'))
 })
 
-/* ---- IRAN (Liara): country from an IP database, never from a header ---- */
+/* ---- Optional country database: language selection only ---- */
 import { parseIpCsv, lookupIpv4 } from '../geo-ipdb.js'
 import { countryResolver, forwardedAddress, ingressReport } from '../geo-trust.js'
 

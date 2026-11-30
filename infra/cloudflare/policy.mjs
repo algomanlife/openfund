@@ -1,20 +1,20 @@
 /* Cloudflare configuration for Openfund (ADR 0043). Source of truth for the
-   two Cloudflare zones; openfi.live is on Liara DNS and is not managed here.
+   two Cloudflare zones; retired hostnames redirect to the single Render site.
    Rule expressions are serialized from apps/backend/redirect-policy.js, the
    tree the backend evaluates, so the edge and the origin cannot disagree.
    scripts/cloudflare/check-live.mjs compares the live zones with this file;
    scripts/cloudflare/verify-public.mjs checks behaviour over HTTPS. No
    credentials live in this file. */
-import { canonicalCondition, geoCondition, toCloudflare } from '../../apps/backend/redirect-policy.js'
+import { canonicalCondition, toCloudflare } from '../../apps/backend/redirect-policy.js'
 
-export const CANONICAL = Object.freeze({ GLOBAL: 'https://openfi.cloud', IRAN: 'https://openfi.live' })
+export const CANONICAL = Object.freeze({ GLOBAL: 'https://openfi.cloud' })
 
 export const ZONES = Object.freeze({
   'openfi.cloud': { id: 'b6dd98ace3338cf967451697ae2aca61', region: 'GLOBAL' },
   'openfund.cloud': { id: '82d2772059c9047997aa4dcaeca027cd', region: 'GLOBAL' },
 })
 /* zones that are NOT on Cloudflare: redirects for their aliases run in the app */
-export const NOT_ON_CLOUDFLARE = Object.freeze({ 'openfi.live': 'Liara DNS (ns1/ns2.liara.zone)' })
+export const NOT_ON_CLOUDFLARE = Object.freeze({ 'openfi.live': 'Retired hostname; owner-managed 301 redirect to https://openfi.cloud (ADR 0071)' })
 
 /* Expected DNS. `proxied` decides whether Cloudflare rules can see a host. */
 export const DNS = Object.freeze({
@@ -27,15 +27,15 @@ export const DNS = Object.freeze({
   'www.openfund.cloud': { type: 'CNAME', content: 'openfund-our6.onrender.com', proxied: true, role: 'GLOBAL alias → 301' },
   'cms.openfi.cloud': { type: 'CNAME', content: 'openfund-cms.onrender.com', proxied: false, role: 'operational: Directus, never redirected' },
   'backstage.openfi.cloud': { type: 'CNAME', content: 'openfund-backstage.onrender.com', proxied: false, role: 'operational: Backstage, never redirected' },
-  'iran.openfi.cloud': { type: 'CNAME', content: 'table-mountain.liara.cloud', proxied: false, role: 'IRAN alias, served by Liara (app redirect)' },
-  'iran.openfund.cloud': { type: 'CNAME', content: 'table-mountain.liara.cloud', proxied: false, role: 'IRAN alias, served by Liara (app redirect)' },
+  'iran.openfi.cloud': { type: 'CNAME', content: 'openfund-our6.onrender.com', proxied: true, role: 'Retired alias → GLOBAL 301 (owner DNS apply pending)' },
+  'iran.openfund.cloud': { type: 'CNAME', content: 'openfund-our6.onrender.com', proxied: true, role: 'Retired alias → GLOBAL 301 (owner DNS apply pending)' },
 })
 
 export const SETTINGS = Object.freeze({ ssl: 'strict', min_tls_version: '1.2', always_use_https: 'on' })
 
 /** zone → canonical alias rule (301, path and query kept) */
 export function canonicalRule(zone) {
-  const hosts = { 'openfi.cloud': ['www.openfi.cloud'], 'openfund.cloud': ['openfund.cloud', 'www.openfund.cloud'] }[zone]
+  const hosts = { 'openfi.cloud': ['www.openfi.cloud', 'iran.openfi.cloud'], 'openfund.cloud': ['openfund.cloud', 'www.openfund.cloud', 'iran.openfund.cloud'] }[zone]
   if (!hosts) throw Error(`no canonical rule for ${zone}`)
   return {
     ref: `openfund_canonical_${zone.replace('.', '_')}`,
@@ -45,20 +45,6 @@ export function canonicalRule(zone) {
     expression: toCloudflare(canonicalCondition(hosts)),
     action_parameters: { from_value: { status_code: 301, preserve_query_string: true,
       target_url: { expression: `concat("${CANONICAL.GLOBAL}", http.request.uri.path)` } } },
-  }
-}
-
-/** IR visitors' top-level document navigations on openfi.cloud → openfi.live
- *  (302: geography changes). Disabled until the readiness gates pass. */
-export function geoRule({ enabled = false } = {}) {
-  return {
-    ref: 'openfund_geo_iran',
-    description: 'Openfund ADR 0043: IR browser navigation → https://openfi.live (302, gated)',
-    enabled,
-    action: 'redirect',
-    expression: toCloudflare(geoCondition()),
-    action_parameters: { from_value: { status_code: 302, preserve_query_string: true,
-      target_url: { expression: `concat("${CANONICAL.IRAN}", http.request.uri.path)` } } },
   }
 }
 

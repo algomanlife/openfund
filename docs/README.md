@@ -2,6 +2,8 @@
 
 Openfund is a trading technology startup building a connected Prop and Perpetual ecosystem. This index separates product intent, current implementation and future delivery. Start with the [Product Overview](product/OVERVIEW.md), [Feature Status](product/FEATURE_STATUS.md), [System Architecture](architecture/ARCHITECTURE.md) and [Roadmap](../ROADMAP.md).
 
+The v0.9.4 consolidation is tracked in the [engineering checklist](reviews/v0.9.4/ENGINEERING.md).
+
 ## Canonical sources
 
 Each kind of fact has one maintained home; every other page links to it
@@ -9,7 +11,7 @@ instead of repeating it. Historical reviews keep their original wording.
 
 | Fact | Canonical source |
 | --- | --- |
-| Current release, per-environment deployment, activation and owner acceptance (GLOBAL / IRAN / local) | [Status](status/README.md), generated from [`status/status.json`](status/status.json) and validated by `npm run docs:check` |
+| Current release, per-environment deployment, activation and owner acceptance (GLOBAL / local; retired-region history retained) | [Status](status/README.md), generated from [`status/status.json`](status/status.json) and validated by `npm run docs:check` |
 | Capability status (Completed / In Progress / Planned / Blocked) | [Feature Status](product/FEATURE_STATUS.md) |
 | Milestones, dependencies and acceptance criteria | [Milestones](roadmap/MILESTONES.md) (phase summary: [ROADMAP.md](../ROADMAP.md)) |
 | Deployed version and commit | `/version` on the running service and the [release runbook](deployment/RELEASES.md), never hand-edited docs |
@@ -70,7 +72,7 @@ instead of repeating it. Historical reviews keep their original wording.
 
 ## Deployment
 
-[Unified releases](deployment/RELEASES.md) · [Release and deployment checklists](deployment/CHECKLISTS.md) · [Operations and monitoring](operations/README.md) · [Render runbook](deployment/RENDER.md) · [Environment](deployment/ENVIRONMENT.md) · [Database](deployment/DATABASE.md) · [Rollback and recovery](deployment/ROLLBACK.md) · [Iran edge on Liara](deployment/LIARA_IRAN.md) · [Directus migration runbook](deployment/DIRECTUS_MIGRATION_RUNBOOK.md) · [Blueprint](../render.yaml)
+[Unified releases](deployment/RELEASES.md) · [Release and deployment checklists](deployment/CHECKLISTS.md) · [Operations and monitoring](operations/README.md) · [Render runbook](deployment/RENDER.md) · [Environment](deployment/ENVIRONMENT.md) · [Database](deployment/DATABASE.md) · [Rollback and recovery](deployment/ROLLBACK.md) · [Historical Iran deployment](deployment/LIARA_IRAN.md) · [Directus migration runbook](deployment/DIRECTUS_MIGRATION_RUNBOOK.md) · [Blueprint](../render.yaml)
 
 ## Development
 

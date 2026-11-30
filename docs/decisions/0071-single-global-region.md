@@ -75,3 +75,14 @@ The owner decided to run Openfund as **one global region on Render**.
   stay in `schema.sql`; with synchronization disabled (the default) the
   outbox triggers write nothing. The canonical-host and geographic-routing
   code is part of stage C.
+
+- **Stage C, routing slice (v0.9.4 work branch, 2026-11-30).** The origin no
+  longer writes a region-choice cookie. The shared Cloudflare policy no
+  longer exports a geographic redirect and declares retired aliases as
+  Render redirect hosts. Drift checks reject a retained geographic rule,
+  including a disabled one. Origin redirects preserve paths and queries and
+  still exclude APIs, auth, callbacks, streams, upgrades, probes and assets.
+  Country-based language defaults remain. DNS/TLS application and external
+  acceptance have not occurred. Backstage, frontend/CMS retirement and the
+  remaining documentation are tracked in the
+  [engineering checklist](../reviews/v0.9.4/ENGINEERING.md).
