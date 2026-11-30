@@ -415,11 +415,18 @@ export class Engine {
       const c = await this.db.connect()
       try {
         await c.query('BEGIN')
+        /* lock order: account row first, then the challenge row — the same order
+           as every engine path (risk ticks, settlement), so an operator decision
+           can never deadlock against the engine running in another process */
+        const lockedAccount = head.demo_account_id
+          ? (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [head.demo_account_id])).rows[0] : null
         const challenge = (await c.query(
           `SELECT c.*, p.configuration AS plan_configuration FROM openfund_challenges c
              JOIN challenge_plans p ON p.id = c.challenge_plan_id WHERE c.id=$1 FOR UPDATE OF c`, [challengeId])).rows[0]
-        const acc = challenge.demo_account_id
-          ? (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [challenge.demo_account_id])).rows[0] : null
+        /* a challenge started after the head read gets its account locked now */
+        const acc = !challenge.demo_account_id ? null
+          : lockedAccount?.id === challenge.demo_account_id ? lockedAccount
+          : (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [challenge.demo_account_id])).rows[0]
         const detail = { actor, reason: reason.trim(), manual: true, stage: challenge.stage }
         let result
         if (action === 'extend') {

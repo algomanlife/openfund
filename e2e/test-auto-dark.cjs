@@ -20,7 +20,12 @@ async function runAutoDark({ configureContext = async () => {} } = {}) {
     }, { png, points });
   }
   async function capture(page, label, theme, trade = false) {
-    await page.waitForTimeout(750);
+    // Reload can finish before React mounts the route and its body styles.
+    // Wait for the exact required surface; retain every assertion and pixel check.
+    await page.waitForFunction(expected =>
+      document.documentElement.dataset.theme === expected &&
+      getComputedStyle(document.body).backgroundColor ===
+        (expected === 'light' ? 'rgb(255, 255, 255)' : 'rgb(6, 8, 8)'), theme);
     const state = await page.evaluate(() => ({ theme: document.documentElement.dataset.theme, stored: localStorage.getItem('of-theme'), scheme: getComputedStyle(document.documentElement).colorScheme, body: getComputedStyle(document.body).backgroundColor, height: document.documentElement.scrollHeight }));
     assert.equal(state.theme, theme, label + ' outer theme'); assert.equal(state.stored, theme, label + ' stored theme');
     assert.equal(state.body, theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(6, 8, 8)');

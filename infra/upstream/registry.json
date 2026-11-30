@@ -382,7 +382,7 @@
       "official_source": "https://github.com/vitejs/vite",
       "license": "MIT",
       "installed": {
-        "version": "8.3.8",
+        "version": "8.4.0",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "vite"
       },
@@ -405,7 +405,7 @@
       },
       "compatibility": {
         "status": "candidate-unreviewed",
-        "evidence": "with @vitejs/plugin-react 6.3.0: typecheck, build:web, test:web; browser wallet, purchase, DePay, charts, layout, risk, completion, responsive; landing pixel-identical to the Vite 6 build in en, fa and 390 px"
+        "evidence": "PR #276 updates the web lockfile to Vite 8.4.0; Codex synchronized the registry; current-head web build and browser CI required before merge."
       },
       "last_upgrade": "2026-11-12 (candidate 8.3.8 with @vitejs/plugin-react 6.3.0; not yet reviewed)",
       "tests": [
