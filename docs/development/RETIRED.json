@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -225,6 +225,26 @@
           "LeveragedMarketIllustration",
           "AnimatedTradingTerminalIllustration"
         ],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "second-region-deploy",
+      "item": "Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script",
+      "kind": "service",
+      "status": "retired",
+      "retiredSince": "2026-11-29",
+      "replacement": "One global region on Render — [ADR 0071](../decisions/0071-single-global-region.md)",
+      "note": "Stage A of ADR 0071. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow in their own pull requests.",
+      "gate": {
+        "files": [
+          "^\\.github/workflows/deploy-liara-iran",
+          "^infra/liara-iran",
+          "^scripts/liara/",
+          "^\\.liaraignore$",
+          "^scripts/ops/geo-redirect-readiness"
+        ],
+        "text": [],
         "scope": "active"
       }
     }

@@ -41,10 +41,10 @@
       "sort": 40,
       "status": "published",
       "source_path": "docs/deployment/ENVIRONMENT.md",
-      "last_verified_commit": "e3864c1",
+      "last_verified_commit": "8a74b0c",
       "last_verified_at": "2026-11-29",
       "title": "Environment variables and deployment",
-      "body": "Every variable is classified as **public** (safe in the browser) or **secret** (never in Git). `VITE_*` variables are public build-time inputs only; never put a privileged token in one.\n\nWhen you add an environment variable:\n\n1. add it to `render.yaml` on the owning service (`sync: false` for secrets),\n2. document it in `docs/deployment/ENVIRONMENT.md`,\n3. add it to `.env.example` when it has a safe local default.\n\nEvery pull request must keep `npm run validate:blueprint` green. A new service extends `render.yaml`, CI and `docs/deployment/RENDER.md`; artificial microservices are not added. Merging does not deploy: production changes only through an owner-approved release.\n\nSearch engine verification: set `GOOGLE_SITE_VERIFICATION` (the Search Console HTML-tag token) and, optionally, `BING_SITE_VERIFICATION` on the `openfund` service; both are public values written as meta tags on every page."
+      "body": "Every variable is classified as **public** (safe in the browser) or **secret** (never in Git). `VITE_*` variables are public build-time inputs only; never put a privileged token in one.\n\nWhen you add an environment variable:\n\n1. add it to `render.yaml` on the owning service (`sync: false` for secrets),\n2. document it in `docs/deployment/ENVIRONMENT.md`,\n3. add it to `.env.example` when it has a safe local default.\n\nEvery start of the API service runs `migrate`, then `seed-plans` (the versioned challenge catalog), then the server; the Blueprint validator fails if that order changes. Every pull request must keep `npm run validate:blueprint` green. A new service extends `render.yaml`, CI and `docs/deployment/RENDER.md`; artificial microservices are not added. Merging does not deploy: production changes only through an owner-approved release.\n\nSearch engine verification: set `GOOGLE_SITE_VERIFICATION` (the Search Console HTML-tag token) and, optionally, `BING_SITE_VERIFICATION` on the `openfund` service; both are public values written as meta tags on every page."
     },
     {
       "slug": "testing-and-ci",
@@ -63,10 +63,10 @@
       "sort": 60,
       "status": "published",
       "source_path": "docs/deployment/RELEASES.md",
-      "last_verified_commit": "a1940d77",
-      "last_verified_at": "2026-11-27",
+      "last_verified_commit": "8a74b0c",
+      "last_verified_at": "2026-11-29",
       "title": "Release process",
-      "body": "`main` is the integration branch; official SemVer releases are published after reviewed batches, not after every merge.\n\n- Only a manual dispatch of the **Unified release** workflow on `main` with `publish=true` publishes. Branch pushes and pull requests build unofficial candidates.\n- The version comes from Conventional Commits. An owner may set `release_version`; with `keep_minor_line=true` a feature-only batch may stay in the latest minor line (for example `0.8.5` after `v0.8.0`). Breaking changes, reused tags and moved tags are always refused.\n- A release carries the versioned archive, `SHA256SUMS`, the release manifest and verification records. Deployment waits for approval in the protected `production` environment and deploys the exact commit.\n- Validate a candidate locally with `npm run release:build -- --candidate` (Node 26, isolated test database) and run an official version with `npm run release:local`.\n- Open Trade desktop builds come from the `Open Trade desktop` workflow; unsigned builds are named as such and published only as pre-releases."
+      "body": "`main` is the integration branch; official SemVer releases are published after reviewed batches, not after every merge.\n\n- Only a manual dispatch of the **Unified release** workflow on `main` with `publish=true` publishes. Branch pushes and pull requests build unofficial candidates.\n- The version comes from Conventional Commits. An owner may set `release_version`; with `keep_minor_line=true` a feature-only batch may stay in the latest minor line (for example `0.8.5` after `v0.8.0`). Breaking changes, reused tags and moved tags are always refused.\n- A release carries the versioned archive, `SHA256SUMS`, the release manifest and verification records. Deployment waits for approval in the protected `production` environment and deploys the exact commit. Openfund runs as one region on Render (ADR 0071): a release is complete when the Web/API service and Backstage run the tagged commit.\n- Validate a candidate locally with `npm run release:build -- --candidate` (Node 26, isolated test database) and run an official version with `npm run release:local`.\n- Open Trade desktop builds come from the `Open Trade desktop` workflow; unsigned builds are named as such and published only as pre-releases."
     },
     {
       "slug": "editorial-content",

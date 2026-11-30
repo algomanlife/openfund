@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
+- **One global region (ADR 0071, stage A).** Openfund runs as one region on Render. The second runtime's deploy workflows, infrastructure, provisioning and check scripts, `npm run infra:check` and the geographic-redirect readiness script are removed, and the release identity report covers the Web/API service and Backstage. ADRs 0031, 0032, 0033, 0042 and 0044 are superseded, and the second-region part of ADR 0043. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow.
+
 - **Footer and contact by language.** Outside the Persian version the footer reads “Built for freedom” with the beating heart; the Persian version keeps «طراحی‌شده با عشق در شیراز». The Iran office address (footer legal block, Contact page address and map) is shown in the Persian version only.
 ## v0.9.3 — 2026-11-29
 

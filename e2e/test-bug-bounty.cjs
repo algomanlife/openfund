@@ -35,7 +35,7 @@ const ADVISORY = 'https://github.com/algomanlife/openfund/security/advisories/ne
       check(`${id}: lang and dir`, await page.evaluate(([l, rtl]) => document.documentElement.lang === l && document.documentElement.dir === (rtl ? 'rtl' : 'ltr'), [locale, RTL.has(locale)]))
       check(`${id}: one h1`, (await page.locator('h1').count()) === 1)
       check(`${id}: four reward tiers`, (await page.locator('.bb-tier').count()) === 4)
-      const amounts = await page.locator('.bb-amount').evaluateAll(els => els.map(e => e.getAttribute('aria-label')))
+      const amounts = await page.locator('.bb-amount').evaluateAll(els => els.map(e => e.textContent.trim()))
       check(`${id}: published default amounts`, /2[,.\s ٬]?000/.test(amounts[0].replace(/[٠-٩۰-۹]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)] ?? '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)])), amounts.join(' | '))
       check(`${id}: exceptional reward line`, await page.locator('.bb-exceptional').isVisible())
       const report = page.locator('a.bb-report').first()

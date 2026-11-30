@@ -35,7 +35,11 @@ private to the backend service account.
   it twice per build to prove idempotency).
 - Deployment flow: `npm run migrate --prefix apps/backend` runs as part of the
   Render `startCommand` **before** the server boots.
-- Catalog seed: `seed-plans.js` (idempotent upsert of the challenge catalog).
+- Catalog seed: `seed-plans.js` (idempotent upsert of the challenge catalog). The API service's
+  Render `startCommand` runs it on every start, after `migrate` and before the server, and
+  `npm run validate:blueprint` fails if that order changes. Directus editorial content is
+  different: `apps/backstage/scripts/seed_production_content.mjs` is an owner action and is
+  never run by a deploy, because it must not overwrite editor values.
 - CMS schema + content: `apps/backstage/scripts/*` (idempotent; never overwrite
   editorial edits unless `--refresh`).
 - Rule: new schema changes MUST go through `schema.sql`/`migrate.js` — never

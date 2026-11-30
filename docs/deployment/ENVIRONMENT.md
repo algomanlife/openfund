@@ -9,7 +9,7 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | Variable | Owner | Scope | Class | Value / source |
 | :--- | :--- | :--- | :--- | :--- |
 | `DATABASE_URL` | openfund (API) | R | SEC | `fromDatabase: openfund-db / connectionString` (internal) |
-| `MIGRATION_DATABASE_URL` | openfund (API) | R | SEC | Not in `render.yaml`. Only for the optional runtime-role split: the owner/migration connection used by `migrate.js`, while `DATABASE_URL` points at the DML-only `openfund_runtime` role ([database roles](../security/DATABASE_ROLES.md)). Unset = `migrate.js` uses `DATABASE_URL` |
+| `MIGRATION_DATABASE_URL` | openfund (API) | R | SEC | Not in `render.yaml`. Only for the optional runtime-role split: the owner/migration connection used by `migrate.js` and `seed-plans.js`, while `DATABASE_URL` points at the DML-only `openfund_runtime` role ([database roles](../security/DATABASE_ROLES.md)). Unset = both use `DATABASE_URL` |
 | `DB_CLIENT` / `DB_CONNECTION_STRING` | openfund-cms | R | PUB / SEC | `pg` + a `sync: false` secret: the internal connection string of the least-privilege `openfund_directus` role, never the `openfund-db` owner credential ([database roles](../security/DATABASE_ROLES.md), OF-2026-11-12). Directus does not consume the API's `DATABASE_URL` variable |
 | `PORT` | both web services | R | PUB | set by Render (Directus and Express both honor it) |
 | `NODE_VERSION` | openfund | B | PUB | `22` (matches `apps/backend` engines) |
@@ -127,7 +127,7 @@ The application CSP (HTML documents only) always allows `https://widgets.trading
 The runtime apps `openfund-iran` (web) and `openfund-iran-worker` read the
 backend variables listed in [LIARA_IRAN_RUNTIME.md](LIARA_IRAN_RUNTIME.md#environment),
 with their own `DATABASE_URL` (never the Render database). Identifiers,
-roles and GitHub environments: [`stack.json`](../../infra/liara-iran-runtime/stack.json),
+roles and GitHub environments: `stack.json`,
 checked by `npm run infra:check`.
 
 Open Oracle there follows `MARKET_PRICE_SOURCE` like Render: both runtime apps
