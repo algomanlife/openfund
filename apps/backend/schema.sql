@@ -1709,7 +1709,7 @@ CREATE TABLE IF NOT EXISTS support_messages (
   message         text NOT NULL CHECK (char_length(message) BETWEEN 20 AND 5000),
   order_ref       text CHECK (order_ref IS NULL OR order_ref ~ '^[A-Za-z0-9_-]{1,64}$'),
   challenge_ref   text CHECK (challenge_ref IS NULL OR challenge_ref ~ '^[A-Za-z0-9_-]{1,64}$'),
-  locale          text NOT NULL DEFAULT 'en' CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN')),
+  locale          text NOT NULL DEFAULT 'en' CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de')),
   status          text NOT NULL DEFAULT 'new'
                   CHECK (status IN ('new', 'in_progress', 'waiting_customer', 'resolved', 'closed')),
   internal_notes  text,
@@ -3281,7 +3281,7 @@ CREATE INDEX IF NOT EXISTS idx_market_funding_samples_time ON market_funding_sam
 -- ============================================================
 CREATE TABLE IF NOT EXISTS search_query_stats (
   day       date    NOT NULL,
-  locale    text    NOT NULL CHECK (locale IN ('fa','en','ar','ru','zh-CN')),
+  locale    text    NOT NULL CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de')),
   query     text    NOT NULL CHECK (length(query) BETWEEN 1 AND 80),
   searches  integer NOT NULL DEFAULT 0 CHECK (searches >= 0),
   results   integer NOT NULL DEFAULT 0 CHECK (results >= 0 AND results <= searches),
@@ -3503,3 +3503,13 @@ CREATE TABLE IF NOT EXISTS airdrop_claims (
   CHECK ((status = 'paid') = (paid_tx_hash IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS idx_airdrop_claims_status ON airdrop_claims (status, submitted_at);
+
+-- ------------------------------------------------------------------
+-- Spanish, French and German locales (2026-11-29). Existing databases keep
+-- the five-locale CHECK from their first migrate: replace it in place
+-- (idempotent; every existing value stays valid).
+-- ------------------------------------------------------------------
+ALTER TABLE support_messages DROP CONSTRAINT IF EXISTS support_messages_locale_check;
+ALTER TABLE support_messages ADD CONSTRAINT support_messages_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));
+ALTER TABLE search_query_stats DROP CONSTRAINT IF EXISTS search_query_stats_locale_check;
+ALTER TABLE search_query_stats ADD CONSTRAINT search_query_stats_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));

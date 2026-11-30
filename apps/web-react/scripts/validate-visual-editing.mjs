@@ -72,7 +72,7 @@ const seed = readFileSync(join(repo, 'apps/backstage/scripts/seed_interface_cont
 if (!seed.includes("for locale in ('fa', 'en')")) fail('Interface seed no longer preserves the fa/en draft pair')
 if (seed.includes("'status': 'published'")) fail('Interface seed must not publish over editor content')
 const schema = readFileSync(join(repo, 'apps/backstage/scripts/apply_schema.py'), 'utf8')
-for (const code of ['fa', 'en', 'ar', 'ru', 'zh-CN']) if (!schema.includes(`'value': '${code}'`)) fail(`Schema is missing language ${code}`)
+for (const code of ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) if (!schema.includes(`'value': '${code}'`)) fail(`Schema is missing language ${code}`)
 
 const summary = {
   registryRecords: registry.records.length,

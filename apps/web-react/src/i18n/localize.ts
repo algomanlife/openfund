@@ -15,7 +15,7 @@ import type { AddedLocale } from './locales'
 import { translateSource } from './messages'
 import { interfaceSource, interfaceOverride } from './interfaceContent'
 
-export const ADDED_LOCALES: readonly AddedLocale[] = ['ar', 'ru', 'zh-CN']
+export const ADDED_LOCALES: readonly AddedLocale[] = ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 
 /** record → Directus-provided values for an added locale (same shape as `en`) */
 const cmsRows = new WeakMap<object, Partial<Record<AddedLocale, unknown>>>()

@@ -1,17 +1,14 @@
 /* OF-2026-11-08/-19: client IP for rate limits and audit behind Cloudflare.
  * Uses an Express app wired like server.js (trust proxy 1, Cloudflare
- * middleware, then the Iran edge middleware, then a per-ip+route limiter). */
+ * middleware, then a per-ip+route limiter). */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import express from 'express'
 import http from 'node:http'
-import { randomBytes } from 'node:crypto'
 import { cloudflareClientIp, cloudflareClientIpMiddleware } from '../geo-trust.js'
-import { edgeClientIpMiddleware } from '../edge-client-ip.js'
 
 const CF_EDGE = '173.245.48.10'          /* inside a published Cloudflare range */
 const NOT_CF = '198.51.100.7'            /* TEST-NET-2, not Cloudflare */
-const EDGE_KEY = 'edge_' + randomBytes(24).toString('hex')   /* disposable, per run */
 
 test('CF-Connecting-IP is trusted only when the connecting hop is a Cloudflare address', () => {
   assert.equal(cloudflareClientIp({ 'x-forwarded-for': `203.0.113.9, ${CF_EDGE}`, 'cf-connecting-ip': '203.0.113.9' }, '10.0.0.2'), '203.0.113.9')
@@ -30,7 +27,6 @@ async function withApp(fn) {
   const app = express()
   app.set('trust proxy', 1)
   app.use(cloudflareClientIpMiddleware())
-  app.use(edgeClientIpMiddleware({ EDGE_CLIENT_IP_KEY: EDGE_KEY }))
   const hits = new Map()
   const limit = max => (req, res, next) => {
     const key = `${req.ip}:${req.path}`
@@ -70,10 +66,10 @@ test('a spoofed CF-Connecting-IP on a direct request cannot pick a fresh bucket'
   })
 })
 
-test('the Iran edge key still takes precedence over Cloudflare headers', async () => {
+test('the retired edge headers cannot choose the client IP (ADR 0071)', async () => {
   await withApp(async post => {
-    const r = await post({ 'x-forwarded-for': `9.9.9.9, ${CF_EDGE}`, 'cf-connecting-ip': '9.9.9.9', 'x-openfund-edge-key': EDGE_KEY, 'x-openfund-edge-client-ip': '192.0.2.44' })
+    const r = await post({ 'x-forwarded-for': `9.9.9.9, ${CF_EDGE}`, 'cf-connecting-ip': '9.9.9.9', 'x-openfund-edge-key': 'edge_' + 'k'.repeat(40), 'x-openfund-edge-client-ip': '192.0.2.44' })
     assert.equal(r.status, 200)
-    assert.equal(r.body.ip, '192.0.2.44')
+    assert.equal(r.body.ip, '9.9.9.9')
   })
 })

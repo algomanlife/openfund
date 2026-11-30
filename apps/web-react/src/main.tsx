@@ -67,16 +67,17 @@ import { WalletProvider } from './wallet/WalletProvider'
 import { SessionProvider } from './session/useOpenfundSession'
 import AppFrame from './features/loading/AppFrame'
 import { startThemeSync } from './theme'
-import { LOCALES, storedLocale, syncLocaleCookie, type AppLocale } from './i18n/locales'
+import { LOCALES, storedLocale, syncLocaleCookie, type AppLocale, type AddedLocale } from './i18n/locales'
 import { translateSource } from './i18n/messages'
+import { ADDED_LOCALES } from './i18n/localize'
 
 startThemeSync()
 
 /* Same-origin legacy documents (terminal iframe) translate their static
-   English markup for ar / ru / zh-CN through the app dictionaries; misses
+   English markup for the added locales through the app dictionaries; misses
    are reported exactly like React text. */
 ;(window as Window & { __ofTranslateText?: (locale: string, english: string) => string }).__ofTranslateText = (locale, english) =>
-  locale === 'ar' || locale === 'ru' || locale === 'zh-CN' ? translateSource(locale, english) : english
+  (ADDED_LOCALES as readonly string[]).includes(locale) ? translateSource(locale as AddedLocale, english) : english
 
 /* ---- public website architecture ----------------------------------------
    /              → language-aware redirect into the Home product gateway

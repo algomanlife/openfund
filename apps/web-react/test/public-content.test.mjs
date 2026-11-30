@@ -27,8 +27,8 @@ function load(path, extra = {}) {
   return module.exports
 }
 
-const LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN']
-const ADDED = ['ar', 'ru', 'zh-CN']
+const LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
+const ADDED = ['ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const landing = read('src/pages/landing-body.html')
 const faToEn = JSON.parse(read('public/translations.json'))
 const source = JSON.parse(read('src/i18n/content/source.json'))
@@ -67,7 +67,9 @@ const FORBIDDEN = [
   [/\bRender\b(?!ed|ing|s\b)/, 'hosting provider name'], [/\bon Sites\b|\bin Sites\b|در Sites/, 'hosting platform note'],
   [/میزبانی این نسخه|hosted on|hosting provider|زیرساخت Render|Render infrastructure|دیتاسنتر/, 'hosting statement'],
   /* development / placeholder copy */
-  [/\blorem ipsum\b|\bTODO\b|\bFIXME\b|placeholder text|test mode|حالت آزمایشی سامانه/i, 'development copy'],
+  [/\blorem ipsum\b|placeholder text|test mode|حالت آزمایشی سامانه/i, 'development copy'],
+  /* case-sensitive: Spanish "todo" (all) is ordinary copy */
+  [/\bTODO\b|\bFIXME\b/, 'development marker'],
   [/Illustrative team member|عضو نمونهٔ تیم|Sample plans|پلن‌های نمونه|prices are illustrative|قیمت این حساب نمونه است/, 'sample/illustrative product copy'],
   [/Protocol proposal · coming soon|دریافت پروپوزال پروتکل/, 'placeholder document'],
   /* unverified claims */
@@ -91,7 +93,7 @@ for (const locale of LOCALES) {
   })
 }
 
-test('A-Book and B-Book keep their exact labels in all five locales', () => {
+test('A-Book and B-Book keep their exact labels in every locale', () => {
   const doc = new (require('jsdom').JSDOM)(landing).window.document
   assert.deepEqual([...doc.querySelectorAll('.model-pill')].map(p => p.textContent), ['A-Book', 'B-Book'])
   assert.ok([...doc.querySelectorAll('.model-pill')].every(p => p.getAttribute('dir') === 'ltr'))
@@ -178,9 +180,9 @@ test('simulated-account and purchase-availability disclosures are kept', () => {
   assert.match(host, /if \(!paymentsEnabled\) return\n    const relabel/)
 })
 
-test('text direction is RTL for fa/ar and LTR for en/ru/zh-CN, before and after hydration', () => {
+test('text direction is RTL for fa/ar and LTR for every other locale, before and after hydration', () => {
   const { dirOf } = load('src/i18n/locales.ts')
-  assert.deepEqual(LOCALES.map(dirOf), ['rtl', 'ltr', 'rtl', 'ltr', 'ltr'])
+  assert.deepEqual(LOCALES.map(dirOf), ['ltr', 'ltr', 'ltr', 'ltr', 'ltr', 'ltr', 'rtl', 'rtl'])
   const html = read('index.html')
   assert.match(html, /document\.documentElement\.dir=lang==='fa'\|\|lang==='ar'\?'rtl':'ltr'/)
   /* LTR technical labels inside RTL copy stay isolated */
@@ -209,3 +211,4 @@ test('SEO: indexable routes, sitemap and hreflang agree for every locale', async
   assert.equal(siteOrigin('evil.test\r\nx'), null)
   assert.equal(siteOrigin('openfi.cloud'), 'https://openfi.cloud')
 })
+

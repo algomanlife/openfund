@@ -14,7 +14,10 @@
       "en",
       "ar",
       "ru",
-      "zh-CN"
+      "zh-CN",
+      "es",
+      "fr",
+      "de"
     ],
     "forbidden": [
       "challenge_plans",
@@ -57796,7 +57799,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 135,
+          "line": 136,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61375,7 +61378,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 139,
+          "line": 140,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101090,7 +101093,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 19,
+          "line": 20,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102799,7 +102802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/LanguageSelect.tsx",
-          "line": 79,
+          "line": 82,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110439,7 +110442,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/i18n/locales.ts",
-          "line": 23,
+          "line": 24,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111114,7 +111117,7 @@
     },
     {
       "component": "apps/web-react/src/i18n/locales.ts",
-      "line": 64,
+      "line": 65,
       "page": "global",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -111461,7 +111464,7 @@
     },
     {
       "component": "apps/web-react/src/i18n/locales.ts",
-      "line": 52,
+      "line": 53,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",

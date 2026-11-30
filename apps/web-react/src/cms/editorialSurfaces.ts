@@ -1,7 +1,7 @@
 /** Editorial collections an administrator may click. Financial, permission,
  * payment and trading-rule numeric configuration are intentionally absent.
  */
-export const EDITORIAL_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN'] as const
+export const EDITORIAL_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'] as const
 export type EditorialLocale = typeof EDITORIAL_LOCALES[number]
 
 export const FORBIDDEN_EDITORIAL_COLLECTIONS = [

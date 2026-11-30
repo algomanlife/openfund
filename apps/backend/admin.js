@@ -47,7 +47,7 @@ const PAGE = (v, def, max) => {
 import { adminAuth, adminActor } from './admin-auth.js'
 export { adminAuth, adminActor } from './admin-auth.js'
 
-export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient({ region: 'GLOBAL' }) }) {
+export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient() }) {
   const router = Router()
   router.use(adminAuth)
   mountPayoutThreads(router, { pool, operator: true })

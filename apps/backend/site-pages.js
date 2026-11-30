@@ -26,7 +26,7 @@ import { errorPage } from './errors.js'
 
 const catalog = JSON.parse(fs.readFileSync(new URL('./seo-pages.json', import.meta.url), 'utf8')).pages
 const RTL = new Set(['fa', 'ar'])
-const OG_LOCALE = { fa: 'fa_IR', en: 'en_US', ar: 'ar_AR', ru: 'ru_RU', 'zh-CN': 'zh_CN' }
+const OG_LOCALE = { fa: 'fa_IR', en: 'en_US', ar: 'ar_AR', ru: 'ru_RU', 'zh-CN': 'zh_CN', es: 'es_ES', fr: 'fr_FR', de: 'de_DE' }
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 /* JSON inside <script>: no "</script>" break-out, no HTML comment openers */
 const jsonLd = obj => JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
@@ -41,6 +41,9 @@ const TITLE_OVERRIDES = {
     ar: 'Openfund | تحديات التداول الممول ومنصة التداول',
     ru: 'Openfund | Проп-трейдинг: челленджи и торговый терминал',
     'zh-CN': 'Openfund | 自营交易挑战与交易终端',
+    es: 'Openfund | Desafíos de trading prop y terminal de trading',
+    fr: 'Openfund | Challenges de prop trading et terminal de trading',
+    de: 'Openfund | Prop-Trading-Challenges und Trading-Terminal',
   },
   challenges: {
     fa: 'خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند',
@@ -48,10 +51,14 @@ const TITLE_OVERRIDES = {
     ar: 'شراء تحدي تداول ممول بقواعد شفافة | Openfund',
     ru: 'Купить проп-челлендж с прозрачными правилами | Openfund',
     'zh-CN': '购买规则透明的自营交易挑战 | Openfund',
+    es: 'Compra un desafío de trading prop con reglas transparentes | Openfund',
+    fr: 'Achetez un challenge de prop trading aux règles transparentes | Openfund',
+    de: 'Prop-Trading-Challenge mit transparenten Regeln kaufen | Openfund',
   },
 }
 
 /** page texts for a route and locale, with the brand and a distinct title */
+const NATIVE_LANGUAGE = { fa: 'فارسی', ar: 'العربية', ru: 'Русский', 'zh-CN': '简体中文', es: 'Español', fr: 'Français', de: 'Deutsch' }
 export function pageText(route, locale) {
   const entry = catalog[route]?.[locale] || catalog[route]?.en
   if (!entry) return null
@@ -59,6 +66,10 @@ export function pageText(route, locale) {
   /* an untranslated title would repeat the English page's: use the H1 */
   if (locale !== 'en' && title === catalog[route]?.en?.title && entry.h1) title = entry.h1
   if (!/openfund|اوپن‌فاند/i.test(title)) title = `${title} | ${BRAND}`
+  /* a page name that stays the same in this language (Airdrop, FAQ, Labs)
+     still needs a distinct title per language: name the language */
+  const english = locale === 'en' ? null : pageText(route, 'en')
+  if (english && (title === english.title || title === english.h1)) title = `${title} · ${NATIVE_LANGUAGE[locale] || locale}`
   /* a description that only repeats the heading gains the lead paragraph
      (CJK text is denser, so its bar is lower) */
   let description = entry.description || entry.lead
@@ -195,7 +206,7 @@ function siteMap(locale) {
     .map(r => `<li><a href="/${locale}/${r}">${esc(pageText(r, locale)?.h1 || r)}</a></li>`).join('')
 }
 
-const MAP_LABEL = { fa: 'صفحه‌های اوپن‌فاند', en: 'Openfund pages', ar: 'صفحات Openfund', ru: 'Страницы Openfund', 'zh-CN': 'Openfund 页面' }
+const MAP_LABEL = { fa: 'صفحه‌های اوپن‌فاند', en: 'Openfund pages', ar: 'صفحات Openfund', ru: 'Страницы Openfund', 'zh-CN': 'Openfund 页面', es: 'Páginas de Openfund', fr: 'Pages Openfund', de: 'Openfund-Seiten' }
 
 export function renderPage(template, { origin, route, locale, offers = null, verification = {} }) {
   const text = pageText(route, locale)

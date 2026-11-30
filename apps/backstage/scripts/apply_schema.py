@@ -156,7 +156,7 @@ def main():
         })
         print(f'  relation {collection}.{field} → {related}: created')
 
-    # fa/en remain the required authored pair. ar, ru and zh-CN are the same
+    # fa/en remain the required authored pair. ar, ru, zh-CN, es, fr and de are the same
     # codes the React app already uses (zh-CN, not zh). Choices are additive:
     # existing translation rows are never rewritten.
     LANGUAGE_CHOICES = [
@@ -165,6 +165,9 @@ def main():
         {'text': 'العربية (ar)', 'value': 'ar'},
         {'text': 'Русский (ru)', 'value': 'ru'},
         {'text': '简体中文 (zh-CN)', 'value': 'zh-CN'},
+        {'text': 'Español (es)', 'value': 'es'},
+        {'text': 'Français (fr)', 'value': 'fr'},
+        {'text': 'Deutsch (de)', 'value': 'de'},
     ]
     LANG_META = {
         'interface': 'select-dropdown',
@@ -528,7 +531,7 @@ def main():
     ensure_field('site_campaigns', 'starts_at', 'timestamp', meta={'interface': 'datetime'}, schema={})
     ensure_field('site_campaigns', 'ends_at', 'timestamp', meta={'interface': 'datetime'}, schema={})
     ensure_field('site_campaigns', 'locales', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
-        'options': choice(('fa', 'فارسی'), ('en', 'English'), ('ar', 'العربية'), ('ru', 'Русский'), ('zh-CN', '简体中文'))}, schema={})
+        'options': choice(('fa', 'فارسی'), ('en', 'English'), ('ar', 'العربية'), ('ru', 'Русский'), ('zh-CN', '简体中文'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'))}, schema={})
     ensure_field('site_campaigns', 'regions', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
         'options': choice(('GLOBAL', 'GLOBAL'), ('IRAN', 'IRAN'))}, schema={})
     ensure_field('site_campaigns', 'pages', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
@@ -1242,7 +1245,7 @@ def main():
             return
         choices = (((current.get('meta') or {}).get('options') or {}).get('choices')) or []
         have = {c.get('value') for c in choices}
-        if {'fa', 'en', 'ar', 'ru', 'zh-CN'} <= have:
+        if {'fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'} <= have:
             return
         update_field_meta(collection, field, {
             'interface': 'select-dropdown',

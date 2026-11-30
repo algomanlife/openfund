@@ -42,15 +42,15 @@ const TRIGGER = '.openfund-header button.of-language-select'
           focus: document.activeElement.getAttribute('role'), active: document.activeElement.getAttribute('aria-activedescendant'), imgs: document.querySelectorAll('.of-language-panel img').length,
           expanded: document.querySelector('.openfund-header button.of-language-select').getAttribute('aria-expanded') }
       })
-      ok('panel: five options with script glyphs, own-script and English names, one checked, RTL/LTR badges, no images or flags',
-        p.n === 5 && p.glyphs.join() === 'فا,En,ع,Ру,中' && p.selected.join() === 'en' && p.names[0] === 'فارسی|Persian' && p.dirs.join() === 'RTL,LTR,RTL,LTR,LTR' && p.imgs === 0 && p.expanded === 'true', JSON.stringify(p))
+      ok('panel: eight options with script glyphs, own-script and English names, one checked, RTL/LTR badges, no images or flags',
+        p.n === 8 && p.glyphs.join() === 'En,Es,Fr,De,Ру,中,ع,فا' && p.selected.join() === 'en' && p.names[7] === 'فارسی|Persian' && p.dirs.join() === 'LTR,LTR,LTR,LTR,LTR,LTR,RTL,RTL' && p.imgs === 0 && p.expanded === 'true', JSON.stringify(p))
       ok('Enter opens the listbox with focus on the active language', p.focus === 'listbox' && /-en$/.test(p.active), JSON.stringify(p))
       const s0 = await shift(page)
       await page.keyboard.press('End'); await page.waitForTimeout(900)
       const s1 = await shift(page)
-      ok('End moves to the last option and the globe turns to its region', /-zh-CN$/.test(await page.evaluate(() => document.activeElement.getAttribute('aria-activedescendant'))) && Math.abs(s1 - s0) > 20, `${s0} → ${s1}`)
+      ok('End moves to the last option and the globe turns to its region', /-fa$/.test(await page.evaluate(() => document.activeElement.getAttribute('aria-activedescendant'))) && Math.abs(s1 - s0) > 20, `${s0} → ${s1}`)
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown')
-      ok('arrows move through the options', /-ar$/.test(await page.evaluate(() => document.activeElement.getAttribute('aria-activedescendant'))))
+      ok('arrows move through the options', /-fr$/.test(await page.evaluate(() => document.activeElement.getAttribute('aria-activedescendant'))))
       await page.keyboard.type('ru')
       ok('type-ahead selects by name or code', /-ru$/.test(await page.evaluate(() => document.activeElement.getAttribute('aria-activedescendant'))))
       await page.keyboard.press('Escape')

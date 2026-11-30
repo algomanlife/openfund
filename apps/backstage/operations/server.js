@@ -78,7 +78,7 @@ const routes = {
   /* site search analytics (site-search.js, ADR 0052); record 'export.csv' is the CSV */
   siteSearch: ['/admin/search/analytics', null, ['from', 'to', 'locale', 'q']],
 }
-const SEARCH_FILTERS = { from: /^\d{4}-\d{2}-\d{2}$/, to: /^\d{4}-\d{2}-\d{2}$/, locale: /^(fa|en|ar|ru|zh-CN)$/, q: /^[^\u0000-\u001f]{1,80}$/u }
+const SEARCH_FILTERS = { from: /^\d{4}-\d{2}-\d{2}$/, to: /^\d{4}-\d{2}-\d{2}$/, locale: /^(fa|en|ar|ru|zh-CN|es|fr|de)$/, q: /^[^\u0000-\u001f]{1,80}$/u }
 const SEARCH_ROUTE = /^[a-z0-9][a-z0-9/-]{0,80}$/
 
 /** one-click "add synonym or suggestion" from the dashboard → a validated Directus item */

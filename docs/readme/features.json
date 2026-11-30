@@ -159,7 +159,7 @@
       "icon": "compass",
       "href": "docs/decisions/0052-site-search.md",
       "items": [
-        "Command palette with Ctrl/⌘+K and /, in five locales",
+        "Command palette with Ctrl/⌘+K and /, in eight locales",
         "Persian and Arabic normalization, typo tolerance and synonyms",
         "Published content only, one index per region",
         "Anonymous search analytics in Backstage"

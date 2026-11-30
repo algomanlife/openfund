@@ -26,7 +26,7 @@ import { Router } from 'express'
 import { adminAuth } from './admin.js'
 import { maskQuery, normalizeText } from '../../packages/site-search/index.mjs'
 
-export const SEARCH_LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN']
+export const SEARCH_LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
 const SOURCES = JSON.parse(readFileSync(new URL('./search-sources.json', import.meta.url), 'utf8'))
