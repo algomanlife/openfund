@@ -81,8 +81,8 @@ const ROUTES = routeInventory()
 
 test('route inventory covers the real API, including the authenticated reads', () => {
   assert.ok(ROUTES.length > 250, `found ${ROUTES.length} routes`)
-  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce', '/sync/v1/events',
-    '/sync/v1/hello', '/admin/regional', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
+  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce',
+    '/admin/runtime', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
     assert.ok(ROUTES.some(r => sample(r.path) === path), `${path} not in the inventory`)
 })
 

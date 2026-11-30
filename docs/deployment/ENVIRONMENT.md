@@ -48,20 +48,14 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | Variable | Owner | Notes |
 | :--- | :--- | :--- |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | openfund-cms | Directus administrator |
-| `EDGE_CLIENT_IP_KEY` | openfund | **SECRET**, optional. At least 32 characters of `[A-Za-z0-9_-]`; the same value is set on the Iran edge (Liara). A request that carries it in `X-Openfund-Edge-Key` may set `req.ip` from `X-Openfund-Edge-Client-Ip`, so per-IP rate limits, `audit_log`, `auth_sessions` and referral visitor hashes see the real visitor. Unset (default): unchanged behaviour, and edge visitors share the edge's egress IP. A malformed value stops the service at start-up. See [ADR 0031](../decisions/0031-iran-edge-on-liara.md) |
-| `OPENFUND_REGION` | openfund | Optional. `GLOBAL` (default; Render) or `IRAN` (the Iran runtime on Liara). `migrate.js` claims the database for this region once; the server refuses to start on a database claimed by another region. `IRAN` refuses every state-changing request outside a non-financial allowlist. **Leave unset on Render.** See [ADR 0032](../decisions/0032-iran-sovereign-regional-runtime.md) |
-| `OPENFUND_ROLES` | openfund | Optional comma-separated background roles: `http`, `market-data`, `engine`, `purchase-expiry`, `payment-recovery`, `settlement`, `treasury`, `footprint`, `sync`. Unset: every role in `GLOBAL` (unchanged behaviour), `http` only in `IRAN`. `IRAN` refuses `purchase-expiry`, `payment-recovery`, `settlement` and `treasury` at start-up; `engine` runs there only on IRAN-owned accounts (ADR 0033 ownership fence). Without `http` the process serves only `/health`, `/version` and `/runtime/status`. **Leave unset on Render.** See [ADR 0032](../decisions/0032-iran-sovereign-regional-runtime.md) |
-| `CHAIN_RECORDS_ENABLED` | openfund (and the Iran runtime apps) | `1` starts the on-chain records worker in processes with the `engine` role ([ADR 0063](../decisions/0063-on-chain-certificates-and-trade-ledger.md)). Blueprint value `0`. Records queue in `chain_records` either way and are sent once enabled. Runbook: [CHAIN_RECORDS.md](../operations/CHAIN_RECORDS.md) |
-| `CHAIN_RECORDS_PRIVATE_KEY` | openfund (and the Iran runtime apps) | **SECRET**. This region's recorder key, `0x` + 64 hex. Holds Arbitrum Sepolia test ETH only; one key per region, each allowed as a recorder on both contracts. Required when enabled |
-| `CHAIN_RECORDS_CERTIFICATE_ADDRESS`, `CHAIN_RECORDS_LEDGER_ADDRESS` | openfund (and the Iran runtime apps) | Public. Deployed `OpenfundCertificate` and `OpenfundTradeLedger` addresses. Required when enabled |
+| `OPENFUND_REGION` | openfund | Optional. Only `GLOBAL` (the default) is accepted: Openfund runs one global region ([ADR 0071](../decisions/0071-single-global-region.md)). Any other value stops the server and `migrate.js`. `migrate.js` claims the database for `GLOBAL` once; the server refuses a database claimed for another region |
+| `OPENFUND_ROLES` | openfund | Optional comma-separated background roles: `http`, `market-data`, `engine`, `purchase-expiry`, `payment-recovery`, `settlement`, `treasury`, `footprint`. Unset: every role. A process without `http` serves only `/health`, `/ready`, `/version` and `/runtime/status`. The retired `sync` role is ignored |
+| `CHAIN_RECORDS_ENABLED` | openfund | `1` starts the on-chain records worker in processes with the `engine` role ([ADR 0063](../decisions/0063-on-chain-certificates-and-trade-ledger.md)). Blueprint value `0`. Records queue in `chain_records` either way and are sent once enabled. Runbook: [CHAIN_RECORDS.md](../operations/CHAIN_RECORDS.md) |
+| `CHAIN_RECORDS_PRIVATE_KEY` | openfund | **SECRET**. The recorder key, `0x` + 64 hex. Holds Arbitrum Sepolia test ETH only; allowed as a recorder on both contracts. Required when enabled |
+| `CHAIN_RECORDS_CERTIFICATE_ADDRESS`, `CHAIN_RECORDS_LEDGER_ADDRESS` | openfund | Public. Deployed `OpenfundCertificate` and `OpenfundTradeLedger` addresses. Required when enabled |
 | `CHAIN_RECORDS_CHAIN_ID`, `CHAIN_RECORDS_RPC_URL`, `CHAIN_RECORDS_EXPLORER_URL` | openfund | Optional. Default `421614`, `https://sepolia-rollup.arbitrum.io/rpc`, `https://sepolia.arbiscan.io` |
 | `CHAIN_RECORDS_MIN_BALANCE_ETH`, `CHAIN_RECORDS_BATCH`, `CHAIN_RECORDS_MAX_ATTEMPTS` | openfund | Optional tuning: low-balance warning (default `0.01`), records per pass (default 10, max 50), attempts before a record is marked failed (default 20) |
-| `REGION_SYNC_KEYS` | openfund (and the Iran runtime apps) | **SECRET**, optional. JSON `{"<kid>":"<secret>"}` (key id `[A-Za-z0-9_.-]{1,40}`, secret ≥ 32 characters); the same set on GLOBAL and IRAN. Unset: the signed peer endpoint `/sync/v1/*` answers 404 and nothing is sent. Rotation: add a kid on both sides, switch `REGION_SYNC_ACTIVE_KID`, then remove the old one. See [ADR 0033](../decisions/0033-regional-authority-and-synchronization.md) |
-| `REGION_SYNC_ACTIVE_KID` | openfund (and the Iran runtime apps) | Optional. Key id this side signs with (default: the first key) |
-| `REGION_SYNC_PEER_URL` | openfund (and the Iran runtime apps) | Optional. Origin of the other region (`https://iran.openfund.cloud` on Render; the Render origin on Liara); https in production. Unset: the sync worker does not start. Capture into the outbox additionally needs an operator `POST /admin/regional/sync/enable` |
-| `REGION_SYNC_INTERVAL_MS`, `REGION_SYNC_BATCH`, `REGION_SYNC_MAX_BACKOFF_MS` | openfund | Optional tuning: delivery interval (default 2000 ms), batch size (default 200, max 1000), maximum retry backoff (default 300000 ms) |
-| `MIGRATE_ON_START` | Iran runtime web app only | `1` runs `migrate.js` before the server in `infra/liara-iran-runtime/start.sh` (exactly one app migrates). Not used on Render |
-| `CMS_SNAPSHOT_ORIGIN` | openfund (and the Iran runtime web app) | Optional. Origin that the same-origin `/cms` content path reads server-to-server (public role only) and snapshots as last-known-good content. Default: `CMS_PUBLIC_URL`. See [ADR 0033](../decisions/0033-regional-authority-and-synchronization.md) |
+| `CMS_SNAPSHOT_ORIGIN` | openfund | Optional. Origin that the same-origin `/cms` content path reads server-to-server (public role only) and snapshots as last-known-good content. Default: `CMS_PUBLIC_URL`. See [ADR 0033](../decisions/0033-regional-authority-and-synchronization.md) |
 | `PUBLIC_URL` | openfund-cms | e.g. `https://openfund-cms.onrender.com` |
 | `CMS_PUBLIC_URL` | openfund | Preferred public browser CMS origin, e.g. `https://cms.openfi.cloud`. Credential-free HTTPS origin; served by `/react/runtime-config.js`. When set (or derived from `VITE_DIRECTUS_HOST`), the site adds exactly this origin to `frame-ancestors` and omits `X-Frame-Options`, so the Directus Studio visual editor can frame it ([ADR 0038](../decisions/0038-universal-visual-editing.md)); no other origin may frame the site. |
 | `CSP_EXTRA_FRAME_ANCESTORS` | openfund | Optional, public. Comma-separated exact origins allowed to frame the site in addition to `'self'` and the CMS origin, e.g. `https://backstage.openfi.cloud` for the Backstage Content workspace's read-only preview. https only in production (loopback http is accepted only outside production); paths and wildcards are dropped. Unset: only `'self'` and the CMS origin |
@@ -122,30 +116,19 @@ The application CSP (HTML documents only) always allows `https://widgets.trading
 | `LIVE_SETTLEMENT_ADAPTER` | openfund | `none` (default, settlements stay `pending`) or `sandbox` (non-monetary, refused in production) |
 | `FOOTPRINT_DATABASE_URL` | openfund | **secret.** Optional dedicated PostgreSQL for footprint market data (`footprint_minutes`, `footprint_gaps`). Unset = those self-contained tables live in the main database. `npm run migrate` applies `apps/backend/footprint/schema.sql` to whichever database is used. |
 
-## Iran regional runtime on Liara (not a Render service)
+## Open Oracle mirror
 
-The runtime apps `openfund-iran` (web) and `openfund-iran-worker` read the
-backend variables listed in [LIARA_IRAN_RUNTIME.md](LIARA_IRAN_RUNTIME.md#environment),
-with their own `DATABASE_URL` (never the Render database). Identifiers,
-roles and GitHub environments: `stack.json`,
-checked by `npm run infra:check`.
-
-Open Oracle there follows `MARKET_PRICE_SOURCE` like Render: both runtime apps
-run the `market-data` role, so each runs its own pricing service and needs
-outbound access to the Gains, Hyperliquid and GMX public APIs; a provider it
-cannot reach drops out and the affected markets degrade to fewer sources,
-labelled as such. `OPEN_ORACLE_UPSTREAM` (optional, runtime, public) is an
-https origin of another Openfund region without a path: a process **without**
-the `market-data` role follows that region's public `/api/oracle/stream` and
+`OPEN_ORACLE_UPSTREAM` (optional, runtime, public) is an https origin of
+another Openfund backend, without a path. A process **without** the
+`market-data` role follows that backend's public `/api/oracle/stream` and
 serves the same `/api/oracle/*` from its own origin. It is unset on Render.
 
-## Iran edge on Liara (dormant; not a Render service)
+## Retired: second regional runtime
 
-The Liara edge reads only `OPENFUND_UPSTREAM_HOST` (Render origin host) and
-`EDGE_PORT`; both are public and none of the Render variables above are copied
-to it. GitHub needs `LIARA_API_TOKEN` (secret), `LIARA_APP_NAME`,
-`LIARA_PUBLIC_URL` and `OPENFUND_UPSTREAM_HOST`. See
-[Iran edge on Liara](LIARA_IRAN.md#configuration).
+Openfund runs one global region ([ADR 0071](../decisions/0071-single-global-region.md)).
+The variables of the former Iran runtime and edge (`EDGE_CLIENT_IP_KEY`,
+`REGION_SYNC_*`, `MIGRATE_ON_START` and the Liara settings) are no longer read.
+`OPENFUND_REGION` accepts only `GLOBAL`.
 
 ## Local development defaults (code fallbacks — no .env required)
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **One global region in the backend (ADR 0071, stage B).** The backend accepts only `OPENFUND_REGION=GLOBAL` and no longer contains the regional synchronization, account handoff, regional operator API, runtime mode switch, IRAN request guard or edge client-IP path; payout transaction claims are local. `/runtime/status` reports GLOBAL with its process roles. The retired tables stay in the schema and are no longer written; the account ownership fence is unchanged. Removed variables: `REGION_SYNC_*`, `EDGE_CLIENT_IP_KEY`.
+
 - **Theme acceptance waits for route paint after reload.** The browser check waits for the exact outer body color instead of assuming React and route styles mount within 750 ms. The exact color assertions and screenshot-pixel checks remain unchanged.
 
 - **Operator challenge decisions can no longer deadlock against the engine.** A pass, fail or void from the admin console locked the challenge row before the account row, the reverse of every engine path, so it could fail with `deadlock detected` while the engine was ticking the same account in another process. It now takes the account lock first. A regression test reproduces the inverted order.
