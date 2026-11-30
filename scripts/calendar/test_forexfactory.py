@@ -1,0 +1,33 @@
+"""Synthetic parser/adapter regressions, never evidence of real retrieval."""
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
+import forexfactory as runner
+from src.forexfactory.providers.http import HttpResult
+
+
+class ForexFactoryAdapter(unittest.TestCase):
+    def test_pinned_source_is_intact(self):
+        runner.verify_source()
+
+    def test_actual_reference_parser_preserves_zero_and_explicit_offset(self):
+        body = '[{"title":"Synthetic event","country":"USD","date":"2035-03-05T08:30:00-04:00","impact":"High","actual":0,"forecast":"2.10%","previous":"-1K"}]'
+        response = HttpResult(runner.EXPORT, 200, runner.EXPORT, "application/json", body)
+        with patch.object(runner, "fetch_url", return_value=response):
+            result = runner.retrieve(datetime(2035, 3, 1, tzinfo=timezone.utc), datetime(2035, 3, 8, tzinfo=timezone.utc), historical=False)
+        self.assertEqual(result["events"][0]["actual"], "0")
+        self.assertEqual(result["events"][0]["forecast"], "2.10%")
+        self.assertEqual(result["events"][0]["datetime_utc"], "2035-03-05T12:30:00+00:00")
+        self.assertFalse(result["coverage"]["complete"])
+
+    def test_denied_export_creates_no_events_or_fake_complete_coverage(self):
+        with patch.object(runner, "fetch_url", return_value=HttpResult(runner.EXPORT, 403, runner.EXPORT, "text/html", "Access denied")):
+            result = runner.retrieve(datetime(2035, 3, 1, tzinfo=timezone.utc), datetime(2035, 3, 8, tzinfo=timezone.utc), historical=False)
+        self.assertEqual(result["events"], [])
+        self.assertEqual(result["retrieval"][0]["status"], 403)
+        self.assertFalse(result["coverage"]["complete"])
+
+    def test_unapproved_destinations_are_refused_before_network(self):
+        for url in ["http://127.0.0.1/", "https://example.test/feed", "https://www.forexfactory.com/private"]:
+            with self.assertRaisesRegex(RuntimeError, "Unapproved"):
+                runner.fetch_url(url)

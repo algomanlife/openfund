@@ -12,6 +12,20 @@ AGPL-3.0 combined work; its corresponding source is this public repository at
 the commit reported by `/version`. Statements below that say "no license" or
 "all rights reserved" for first-party code are historical.
 
+## Forex Factory process integration — 2026-11-30
+
+The owner-selected scraper is pinned at
+`3fefefd14307df704629b4db85e23275c36c97e3` under `third_party/forexfactory-scraper/`.
+Its GPL-3.0 license and source are retained with a per-file SHA-256 manifest.
+The integration runner `scripts/calendar/forexfactory.py` is GPL-3.0-only and
+runs in a separate Python interpreter, exchanging JSON data with the backend.
+No scraper Python is bundled into the browser. Source, license and runner
+are included in the application payload. The interpreter dependencies are
+python-dateutil 2.8.2 (BSD-3-Clause/Apache-2.0) and six 1.17.0 (MIT).
+Retain their installed license files in distributions. Provider selection is
+already authorized; no further provider-selection approval is required.
+Software licenses and Forex Factory data terms remain different obligations.
+
 ## Source clarification — 2026-11-21 (historical)
 
 This update checks repository source at `adbdeabd64b2ba69379411db607be12d35339426`.

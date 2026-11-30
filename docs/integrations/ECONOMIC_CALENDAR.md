@@ -1,106 +1,108 @@
-# Informational economic calendar
+# Forex Factory economic calendar
 
-The terminal calendar is a read-only information boundary, separate from
-prices, executions, evaluation and the commercial news-rule sales gate.
-An unavailable, incomplete or stale informational feed never establishes
-verified trading coverage. Operator imports in `conduct.js` remain authoritative
-for that separate purpose.
+Forex Factory is the owner-selected provider. The actual
+[ehsanrs2/forexfactory-scraper](https://github.com/ehsanrs2/forexfactory-scraper)
+is pinned at `3fefefd14307df704629b4db85e23275c36c97e3` in
+`third_party/forexfactory-scraper/`. No further provider selection is needed.
+This informational integration cannot establish commercial news-rule coverage,
+prices, fills or evaluation decisions.
 
-## Approved feed contract
+## Real retrieval and scheduling
 
-Set `CALENDAR_INFORMATIONAL_URL` on the API service only after the owner has
-approved the provider and the right to redistribute its data. HTTPS is required
-in production. No default provider, demo feed or fabricated event is configured.
-No provider credential is exposed in browser configuration. Redirects, HTML
-challenges and access-denied responses are refused; there is no CAPTCHA bypass.
+`apps/backend/forexfactory.js` invokes `scripts/calendar/forexfactory.py` in a
+separate Python process. The runner uses the pinned scraper's actual JSON parser,
+normalizer and HTML provider, with bounded ordinary HTTP transport. The provider
+is fixed to Forex Factory and its public weekly export at
+`https://nfs.faireconomy.media/ff_calendar_thisweek.json`.
 
-The endpoint must return JSON with this shape (example values are synthetic):
+The market-data process starts refresh at startup and every 15 minutes. Explicit
+simulation test servers do not start the real background worker. First refresh
+requests 30 past days and 14 upcoming days; later passes request seven past days
+and 14 upcoming days. Previously collected history remains persistent. The runner
+accepts explicit historical windows of up to 93 days. Shutdown stops scheduling
+and aborts its child process.
 
-```json
-{
-  "version": 1,
-  "source": {"name": "approved-provider", "url": "https://example.test/calendar"},
-  "generatedAt": "2035-03-01T00:00:00Z",
-  "coverage": {"from": "2035-03-01T00:00:00Z", "to": "2035-03-08T00:00:00Z", "complete": false},
-  "events": [{
-    "externalId": "synthetic-1",
-    "startsAt": "2035-03-05T12:30:00Z",
-    "currency": "USD",
-    "title": "Synthetic event",
-    "impact": "high",
-    "actual": "0",
-    "forecast": "2.10%",
-    "previous": "2.00%",
-    "titles": {"de": "Synthetisches Ereignis"}
-  }]
-}
+`CALENDAR_SCRAPER_PYTHON` optionally selects the interpreter (default python3).
+Render's reviewed build installs pinned interpreter dependencies into
+`.calendar-python`; the image recipe includes Python and these dependencies.
+The release payload includes runner, upstream source, GPL text and provenance.
+No deployment or release was performed to introduce this source change.
+
+```sh
+python3 -m pip install --target .calendar-python -r scripts/calendar/requirements.txt
+PYTHONPATH=.calendar-python python3 scripts/calendar/forexfactory.py --from 2026-11-01 --to 2026-12-14 --evidence output/forexfactory.json
 ```
 
-All times need an explicit UTC offset. Coverage is half-open, from inclusive
-to exclusive. A complete empty window is only acceptable when the provider
-actually confirms completeness. Missing or ambiguous event times are refused,
-not guessed. Numeric observations remain strings with their original units;
-zero is preserved. Event titles remain original unless an approved translation
-exists. The UI identifies untranslated originals.
+The scheduled/manual/PR Actions workflow performs real reads and preserves
+retrieval evidence, including upstream restrictions. It does not publish a
+release, deploy, modify financial records or replace failures with sample events.
+
+## Actual observations — 2026-11-30
+
+Direct web retrieval of the public weekly JSON returned 106 real events dated
+2026-11-29 through 2026-12-04, with explicit UTC offsets, Forecast and Previous.
+None of those 106 entries included a populated Actual field. Both the main
+calendar and a dated calendar request returned HTTP 403 Forbidden.
+
+This verifies weekly-source availability from that access path, not execution
+of the application scraper. The new workflow must supply that runtime evidence.
+Historical HTML/Actual collection remains restricted until a legitimate request
+succeeds. No alternate provider, saved sample, CAPTCHA solver, credential spoof
+or fabricated observation is used.
+
+Forex Factory defaults HTML timezone by visitor location. The adapter rejects
+HTML without explicit UTC metadata rather than silently interpreting local times
+as UTC. JSON entries require their own explicit offset. Incomplete windows stay
+labelled incomplete and never grant commercial eligibility.
+
+## API, persistence and display
 
 `GET /api/calendar/events?from=...&to=...&currency=USD,EUR&impact=high&locale=fa`
-accepts the eight application locales. Ranges are bounded to 93 days and
-responses to 1,000 rows with an explicit truncation flag.
+supports all eight locales. Ranges are bounded to 93 days and responses to 1,000
+rows with a truncation flag. Coverage is half-open. Numbers retain source strings
+and units; zero survives the reference normalizer's truthiness behavior.
 
-## Cache and failure behavior
+The five-minute request cache and 15-minute schedule share one in-process
+refresh. A two-MiB body limit, 15-second HTTP timeout and 120-second child-process
+ceiling bound work. Redirects and unapproved destinations are refused. Access
+denial stops the HTML provider; the independently public weekly export is not
+a challenge bypass.
 
-The five-minute cache persists in the additive `informational_calendar_cache`
-table, inaccessible to the CMS role. Updates serialize per feed with a
-transaction advisory lock. A process restart restores the last valid snapshot.
-Later observations refresh Actual, Forecast and Previous; duplicate identities
-collapse. External IDs survive rescheduling; without an ID, a rescheduled event
-has a different identity and relies on a subsequent complete window to remove
-its old observation.
+The additive `informational_calendar_cache` table is inaccessible to the CMS
+role. Per-feed advisory transaction locks serialize writes; restart restores the
+last valid snapshot. Revised observations update Actual, Forecast and Previous.
+History outside incoming windows is retained for up to 365 days, capped at 10,000
+events. No union completeness is invented. External IDs survive rescheduling;
+a source without IDs needs later reconciliation for reschedules. Invalid or failed
+snapshots cannot replace good observations.
 
-History outside an incoming window is retained for up to 365 days; total storage
-is capped at 10,000 events per feed. The newest window alone determines declared
-coverage, never an invented union of complete coverage. Older generated snapshots
-are refused. Failed, malformed or oversized responses cannot replace valid data.
-Fresh retrieval of an old snapshot still reports stale.
+Responses distinguish ready, stale and unavailable, exposing attribution,
+retrieval diagnostics, timestamps and coverage. Initial failure returns 503.
+An old generated snapshot remains stale after retrieval. The API uses the existing
+distributed rate limit and no-store. Neither `economic_events` nor
+`economic_calendar_coverage` is written.
 
-Each refresh allows two attempts at most for network/429/5xx failures, five
-seconds per request and a two-MiB body ceiling. 401/403 stop immediately.
-In-process callers share refresh work and a failure is cooled down for five
-minutes. Replicas coordinate persistence, but can each fetch once per TTL.
-Public calls have the existing distributed API rate limit.
+The terminal uses existing workspace colors, light/dark themes and responsive
+RTL styles. Filters and column labels have eight translations in the existing
+CMS pipeline. Event translations select available localized title/description
+fields and retain originals. Untranslated originals are explicitly marked.
+Automatic event translation coverage is still being completed. Provider content
+uses text nodes, never executable HTML.
 
-Responses distinguish ready, stale and unavailable, include original attribution,
-generation/retrieval timestamps and coverage, and always use no-store. Unconfigured
-or initially unavailable feeds return 503. Provider error bodies and URLs are
-not returned as errors.
+## Licensing and validation
 
-## Reference inspection and licensing
+Upstream Python and GPL-3.0 text remain unmodified with SHA-256 provenance. The
+runner is GPL-3.0-only and runs separately, exchanging JSON. Python is not bundled
+into the browser. Preserve corresponding source and interpreter dependency
+licenses when distributing. Software licensing and data terms are separate.
 
-Reviewed `ehsanrs2/forexfactory-scraper` at
-[`3fefefd14307df704629b4db85e23275c36c97e3`](https://github.com/ehsanrs2/forexfactory-scraper/tree/3fefefd14307df704629b4db85e23275c36c97e3):
-normalization, timezone/date handling, HTTP/export/HTML/saved-HTML providers,
-incremental/cache/CSV routines, tests and FAQ. Its GPL-3.0 source has not been
-copied, imported, vendored or added as a dependency. This implementation uses
-an independently defined data contract. A separately operated scraper is an
-optional producer only where access and data redistribution are permitted.
-Software licensing does not confer source-data redistribution rights.
+Offline Node tests cover normalization, timestamps, identity, caching, stale
+data, restrictions, translations, scheduling and subprocess boundaries.
+PostgreSQL tests assert persistence and isolation from commercial calendar tables.
+DOM tests cover safe rendering, filters, localization, stale/unavailable states
+and obsolete responses. Python tests execute the actual reference parser on
+clearly labelled synthetic fixtures; only live runs establish real retrieval.
 
-The reference's normalized UTC/date fields informed compatibility aliases.
-Its truthiness-based numeric normalization can lose numeric zero, and its
-detail-only incremental cache merge can miss changed observations. Regression
-fixtures here explicitly preserve zero and refresh all three observation fields.
-Its ordinary HTTP access can encounter verification/denial; there is no
-guaranteed official provider API or reliable completeness signal.
-
-## Validation and acceptance
-
-Dependency-free tests cover normalization, offsets, identity, observations,
-translations, filters, concurrency, restarts, stale data and access restrictions.
-The disposable loopback PostgreSQL suite covers persistence and concurrent
-writers and asserts that neither commercial calendar table receives data.
-Both are required by backend test:all in Actions.
-
-Live feed licensing, actual-provider completeness, operational freshness and
-independent UI/device acceptance remain unverified until an approved source is
-configured. These external acceptance requirements do not block implementation
-or tests and do not justify weakening commercial eligibility controls.
+Status: IN PROGRESS. Weekly-source availability is observed; application runtime,
+historical/Actual collection, full event translation and independent device
+acceptance are not yet all verified. The informational integration is not complete.

@@ -79,6 +79,10 @@ export function normalizeCalendarSnapshot(raw, now = Date.now()) {
     unique.set(event.id, event)
   }
   return { version: 1, source, generatedAt, coverage: { from, to, complete: raw.coverage.complete },
+    retrieval: Array.isArray(raw.retrieval) ? raw.retrieval.slice(0, 20).map(item => ({
+      source: text(item.source, 300), status: Number.isInteger(item.status) ? item.status : null,
+      reason: text(item.reason, 100), events: Number.isInteger(item.events) ? item.events : null,
+    })) : [],
     events: [...unique.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.id.localeCompare(b.id)) }
 }
 
@@ -237,14 +241,15 @@ export class InformationalCalendar {
         description: e.descriptions[filters.locale] ?? e.description, titleLocale: e.titles[filters.locale] ? filters.locale : 'original' }))
     return { state: this.providerFailed || ageMs >= TTL ? 'stale' : 'ready', scope: 'informational', events, ageMs,
       source: snapshot.source, generatedAt: snapshot.generatedAt, lastSuccessfulAt: new Date(this.fetchedAt).toISOString(),
+      retrieval: snapshot.retrieval,
       coverage: { ...snapshot.coverage, verifiedForTrading: false,
         requestedRangeCovered: filters.from >= snapshot.coverage.from && filters.to <= snapshot.coverage.to && snapshot.coverage.complete },
       truncated: selected.length > 1000 }
   }
 }
 
-export function informationalCalendarRoutes({ Router, pool, env = process.env, service }) {
-  const calendar = service ?? new InformationalCalendar({ pool, url: env.CALENDAR_INFORMATIONAL_URL, production: env.NODE_ENV === 'production' })
+export function informationalCalendarRoutes({ Router, service: calendar }) {
+  if (!calendar) throw Error('calendar_service_required')
   const router = Router()
   router.get('/events', async (req, res) => {
     try {

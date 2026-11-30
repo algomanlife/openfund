@@ -8,6 +8,7 @@ const source=await renderSource(sha);
 validateEnv({...process.env,RELEASE_VERSION:source.version},'production');
 await run('npm',['ci','--include=dev','--prefix','apps/web-react']);
 await run('npm',['ci','--prefix','apps/backend']);
+await run('python3',['-m','pip','install','--disable-pip-version-check','--target','.calendar-python','-r','scripts/calendar/requirements.txt']);
 for(const key of Object.keys(process.env))if(key.startsWith('VITE_'))delete process.env[key];
 process.env.RELEASE_VERSION=source.version;
 process.env.RELEASE_SOURCE_COMMIT=sha;

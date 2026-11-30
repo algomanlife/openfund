@@ -60,6 +60,7 @@ import { ChainRecorder, chainRecordRoutes } from './chain-records.js'
 import { createRadar, radarRoutes } from './radar.js'
 import { calendarAdminRoutes, ConductService } from './conduct.js'
 import { informationalCalendarRoutes } from './economic-calendar.js'
+import { forexFactoryCalendar, startForexFactoryRefresh } from './forexfactory.js'
 import { createTestClock } from './test-clock.js'
 import { createFootprintService } from './footprint/service.js'
 import { couponAdminRoutes } from './coupons.js'
@@ -927,7 +928,8 @@ app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }
 app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
-app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool }))
+const informationalCalendar = forexFactoryCalendar({ pool })
+app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool, service: informationalCalendar }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
@@ -1100,6 +1102,9 @@ try {
    GLOBAL default enables every role, so Render starts exactly what it did. */
 console.log(`[region] ${region.region}, roles: ${region.roles.join(', ') || '(none)'}`)
 if (hasRole(region, 'market-data')) marketData.bootstrap().catch(e => console.error('[market-data] bootstrap failed', e.message))
+const stopCalendarRefresh = startForexFactoryRefresh(informationalCalendar, {
+  enabled: hasRole(region, 'market-data') && process.env.SIM_TEST_MODE !== '1',
+})
 if (oracle) { oracle.start(); console.log(`[open-oracle] ${oracle instanceof OracleMirror ? `mirroring ${oracleSettings.upstream}` : 'pricing service started'}`) }
 else console.log(`[open-oracle] not running (price source: ${oracleSettings.source}${hasRole(region, 'market-data') ? '' : ', no market-data role and no OPEN_ORACLE_UPSTREAM'})`)
 if (hasRole(region, 'engine')) engine.start(1000)
@@ -1194,6 +1199,6 @@ let shuttingDown=false
 /* site search analytics: twelve-month retention, checked daily */
 const searchPruneTimer = setInterval(() => { pruneSearchStats(pool).catch(e => console.error('[search] prune', e.message)) }, 86_400_000)
 searchPruneTimer.unref()
-const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
+const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();stopCalendarRefresh();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
 process.on('SIGTERM', shutdown)
 process.on('SIGINT', shutdown)

@@ -269,3 +269,33 @@ switching verifier mode. The remaining positive asynchronous D2/D5/M4 checks
 also await their own provisioning state. Bounded waits and all strict final
 assertions remain; negative late-delivery observation windows remain in place.
 No production verifier, payment status or security control changes.
+
+
+## Owner-selected Forex Factory runtime integration
+
+The owner clarified that Forex Factory is already selected. The previous generic
+feed boundary was incomplete. This increment wires the actual pinned GPL scraper
+as a separate interpreter process, installs its pinned interpreter dependencies
+in reviewed build recipes and includes source/licence/provenance in the payload.
+Startup and 15-minute refreshes populate the existing persistent informational
+cache. Explicit historical CLI ranges and guarded ordinary HTML requests are
+implemented. No provider-selection approval is pending.
+
+Actual web observation on 2026-11-30: weekly Forex Factory export returned 106
+real events; Forecast/Previous present, populated Actual absent. Calendar HTML
+returned 403. These are upstream observations, not mock data or evidence that
+the local interpreter ran. A dedicated PR/manual/scheduled Actions job installs
+Python dependencies, runs parser regressions and saves actual retrieval evidence,
+including restrictions. It performs no release or deployment.
+
+Local Node calendar/process/scheduler tests: 17 passed, zero skipped. Python
+syntax passed. Local pip could not obtain python-dateutil; this is an environment
+limitation. Runtime live retrieval, historical Actual and full event translation
+remain open; the informational calendar is explicitly not marked complete.
+
+Pre-push checks for the real scraper increment: 19 Node calendar/process/env
+cases and 12 release tests passed. The environment gate initially found an
+inherited PYTHONPATH read; removing inheritance made interpreter imports both
+more reproducible and documented. Secret scan passed. First-party whitespace
+validation passed; the immutable upstream subset retains its original trailing
+blank lines, reported by the whole-tree whitespace check and protected by hashes.

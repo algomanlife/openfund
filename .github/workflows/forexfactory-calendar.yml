@@ -1,0 +1,42 @@
+name: Forex Factory real calendar retrieval
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  pull_request:
+    paths:
+      - scripts/calendar/**
+      - third_party/forexfactory-scraper/**
+      - apps/backend/forexfactory.js
+      - .github/workflows/forexfactory-calendar.yml
+permissions:
+  contents: read
+jobs:
+  actual-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install pinned scraper interpreter dependencies
+        run: python3 -m pip install --disable-pip-version-check --target .calendar-python -r scripts/calendar/requirements.txt
+      - name: Scraper adapter regressions
+        env:
+          PYTHONPATH: .calendar-python
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s scripts/calendar -p 'test_*.py' -v
+      - name: Retrieve actual past and upcoming Forex Factory events
+        env:
+          PYTHONPATH: .calendar-python
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p output/forexfactory
+          python3 scripts/calendar/forexfactory.py --from "$(date -u -d '30 days ago' +%F)" --to "$(date -u -d '14 days' +%F)" --evidence output/forexfactory/actual-retrieval.json > output/forexfactory/events.json
+      - name: Preserve genuine retrieval evidence including restrictions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: forexfactory-real-retrieval
+          path: output/forexfactory/
+          retention-days: 7

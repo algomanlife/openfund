@@ -27,6 +27,9 @@ LABEL org.opencontainers.image.title="Openfund" \
 ENV NODE_ENV=production PORT=8080
 WORKDIR /app
 COPY --chown=node:node payload/ /app/
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip \
+ && rm -rf /var/lib/apt/lists/* \
+ && python3 -m pip install --break-system-packages --no-cache-dir --target /app/.calendar-python -r scripts/calendar/requirements.txt
 RUN npm ci --omit=dev --prefix apps/backend --no-audit --no-fund \
  && npm cache clean --force \
  && chown -R node:node /app/apps/backend/node_modules

@@ -7,6 +7,7 @@ has **no published license** ([Licensing](docs/legal/LICENSING.md), [decision do
 
 | Component | License | Notice / license text |
 | --- | --- | --- |
+| Forex Factory scraper, ehsanrs2 | GPL-3.0; separate Python process; Openfund runner GPL-3.0-only | [License](third_party/forexfactory-scraper/LICENSE), [pinned source and hashes](third_party/forexfactory-scraper/PROVENANCE.json), [runner source](scripts/calendar/forexfactory.py) |
 | Vela charting library, LuxAlgo | Apache-2.0 + NOTICE (visible attribution requirement) | [vendor/vela/LICENSE](vendor/vela/LICENSE), [vendor/vela/NOTICE](vendor/vela/NOTICE), shipped as [Vela-Apache-2.0.txt](apps/web-react/public/assets/notices/Vela-Apache-2.0.txt) and [Vela-NOTICE.txt](apps/web-react/public/assets/notices/Vela-NOTICE.txt) |
 | Vela Pine addon (`@luxalgo/vela-pinets`) | AGPL-3.0-only | [Vela-PineTS-AGPL-3.0.txt](apps/web-react/public/assets/notices/Vela-PineTS-AGPL-3.0.txt); source: <https://github.com/LuxAlgo/Vela-pinets> |
 | PineTS | AGPL-3.0-only | [PineTS-AGPL-3.0.txt](apps/web-react/public/assets/notices/PineTS-AGPL-3.0.txt); source: <https://github.com/LuxAlgo/PineTS> |

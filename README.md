@@ -523,6 +523,7 @@ own terms:
 
 | Component | License |
 | --- | --- |
+| Forex Factory scraper, ehsanrs2 | GPL-3.0 |
 | Vela charting library | Apache-2.0 + NOTICE |
 | Vela Pine addon | AGPL-3.0-only |
 | PineTS | AGPL-3.0-only |
