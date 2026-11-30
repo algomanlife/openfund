@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Desktop charts use the configured Open Oracle backend.** The app-origin public market routes now relay catalog, candle, price and SSE reads without cookies or authorization. This fixes the missing local API route that sent chart history to a CORS-blocked venue fallback. The sandbox and web security stay enabled; redirects, unlisted paths and oversized JSON replies are refused.
+
 - **Operator challenge decisions can no longer deadlock against the engine.** A pass, fail or void from the admin console locked the challenge row before the account row, the reverse of every engine path, so it could fail with `deadlock detected` while the engine was ticking the same account in another process. It now takes the account lock first. A regression test reproduces the inverted order.
 
 - **Public copy matches what is live.** Challenge purchases are open, so the website, FAQ, tools and learning paths no longer say purchases are disabled; they still say funded-account payouts are not enabled yet, and every simulated-account disclosure is unchanged. Directus rows that still hold the old defaults show the new text (retired-copy mappings). Illustrative content is removed: the Challenges page wallet showcase with sample wallets, the "sample dashboard" wording on the Rulebook, and unused sample labels.
