@@ -1,6 +1,6 @@
 # ADR 0031 — Iran edge on Liara (same-origin reverse proxy, phase one)
 
-- **Status:** Proposed (implemented on branch `infra/liara-iran-mirror`; not deployed)
+- **Status:** Superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29): Openfund runs as one global region; the second runtime is retired. Previously: Proposed (implemented on branch `infra/liara-iran-mirror`; not deployed)
 - **Date:** 2026-11-14
 - **Related:** [ADR 0013](0013-release-driven-production-deployment.md), [ADR 0014](0014-ghcr-release-image.md), [ADR 0027](0027-trading-stream-fan-out-and-engine-loop-isolation.md)
 
