@@ -249,6 +249,25 @@
       }
     },
     {
+      "id": "challenges-wallet-showcase",
+      "item": "Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-11-30",
+      "replacement": "None — owner decision: public pages show real data or nothing",
+      "note": "Removed with the content finalization; screenshots in docs/assets stay as history.",
+      "gate": {
+        "files": [
+          "^apps/web-react/src/features/home/WalletShowcase\\.tsx$",
+          "^apps/web-react/src/features/home/wallet-showcase\\.css$",
+          "^apps/web-react/test/wallet-showcase\\.test\\.mjs$",
+          "^e2e/test-wallet-showcase\\.cjs$"
+        ],
+        "text": [],
+        "scope": "active"
+      }
+    },
+    {
       "id": "regional-sync-runtime",
       "item": "Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role",
       "kind": "service",

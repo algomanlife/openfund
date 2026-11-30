@@ -151,7 +151,7 @@ export default function Rulebook() {
             <thead><tr>{section.table.columns.map((c, col) => <th scope="col" key={col}>{c[locale]}</th>)}</tr></thead>
             <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, col) => col === 0 ? <th scope="row" key={col}>{cell[locale]}</th> : <td key={col}>{cell[locale]}</td>)}</tr>)}</tbody>
           </table></div>}
-          {section.id === 'verification' && <Link className="text-link" to={`/${locale}/transparency`}>{text('Explore the sample dashboard', 'داشبورد نمونه را ببین')[locale]} <DirArrow kind="external" /></Link>}
+          {section.id === 'verification' && <Link className="text-link" to={`/${locale}/transparency`}>{text('Open the transparency dashboard', 'داشبورد شفافیت را ببین')[locale]} <DirArrow kind="external" /></Link>}
           {section.id === 'support' && <a className="text-link" href="https://github.com/algomanlife/openfund/issues" target="_blank" rel="noopener noreferrer">{text('Report a product issue', 'گزارش خطای محصول')[locale]} <DirArrow kind="external" /></a>}
         </section>)}
 

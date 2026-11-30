@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Desktop charts use the configured Open Oracle backend.** The app-origin public market routes now relay catalog, candle, price and SSE reads without cookies or authorization. This fixes the missing local API route that sent chart history to a CORS-blocked venue fallback. The sandbox and web security stay enabled; redirects, unlisted paths and oversized JSON replies are refused.
+
+- **Public copy matches what is live.** Challenge purchases are open, so the website, FAQ, tools and learning paths no longer say purchases are disabled; they still say funded-account payouts are not enabled yet, and every simulated-account disclosure is unchanged. Directus rows that still hold the old defaults show the new text (retired-copy mappings). Illustrative content is removed: the Challenges page wallet showcase with sample wallets, the "sample dashboard" wording on the Rulebook, and unused sample labels.
+
 - **One global region in the backend (ADR 0071, stage B).** The backend accepts only `OPENFUND_REGION=GLOBAL` and no longer contains the regional synchronization, account handoff, regional operator API, runtime mode switch, IRAN request guard or edge client-IP path; payout transaction claims are local. `/runtime/status` reports GLOBAL with its process roles. The retired tables stay in the schema and are no longer written; the account ownership fence is unchanged. Removed variables: `REGION_SYNC_*`, `EDGE_CLIENT_IP_KEY`.
 
 - **Theme acceptance waits for route paint after reload.** The browser check waits for the exact outer body color instead of assuming React and route styles mount within 750 ms. The exact color assertions and screenshot-pixel checks remain unchanged.

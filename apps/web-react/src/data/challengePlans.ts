@@ -21,9 +21,9 @@
    Status contract (publication discipline):
    - 'published'  → shown on the landing and in the Rulebook. The
                     commercial terms are the product's published
-                    specification. Purchase activation itself is a
-                    separate not-yet-active feature (stated plainly
-                    in the checkout dialog and the Rulebook).
+                    specification. Challenge purchases are open
+                    (owner decision 2026-11-30); funded-account
+                    payouts are not enabled yet.
    - 'draft'      → internal candidate only; never rendered.
    An incomplete plan fails assertPlansValid() at module load and
    cannot appear as a purchasable product: the landing renders

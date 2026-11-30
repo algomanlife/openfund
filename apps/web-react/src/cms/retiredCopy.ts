@@ -1,12 +1,13 @@
 /* Retired editorial defaults (ADR 0059: prices come from Open Oracle;
  * ADR 0060: Apache-2.0 license; ADR 0061: final leverage ceilings; ADR 0062: request-based Free Trial;
- * ADR 0065: no KYC).
+ * ADR 0065: no KYC; owner decision 2026-11-30: purchases open, payouts not enabled).
  *
  * Directus rows seeded from an earlier default keep that text until an
  * editor changes it, and seeds never overwrite editor values. A published
  * value that is still EXACTLY a retired default is shown as its current
  * default instead; any edited value is left untouched. Generated from the
- * seed changes of the Open Oracle attribution update. */
+ * seed changes of the Open Oracle attribution update and of the later
+ * decisions listed above. */
 export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   [
     "قیمت‌ها حاصل تجمیع Open Oracle از Gains، Hyperliquid و GMX است: بازارهای رمزارز تا سه منبع و سایر بازارها یک منبع دارند. مشخصات بازار از Gains Network می‌آید؛ اهرم و شرایط حساب‌های اوپن‌فاند مستقل است. تنها فیلدهای موجود در منابع نمایش داده می‌شود.",
@@ -34,11 +35,11 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Pick the model that fits and read its terms in full. Purchase activation is not available in this release; until then, connect a wallet and explore the 100,000 DAI demo account in the terminal, or rehearse the challenge path with the Free Trial.",
-    "Pick the model that fits and read its terms in full. Purchase activation is not available in this release; until then, connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules."
+    "Pick the model that fits and read its terms in full; challenge purchases are open. You can also connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules."
   ],
   [
     "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان. فعال‌سازی خرید در این نسخه فراهم نیست؛ تا آن زمان می‌توانی با اتصال کیف پول، حساب دموی ۱۰۰٬۰۰۰ دای را در ترمینال تجربه کنی یا با تست رایگان مسیر چلنج را تمرین کنی.",
-    "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان. فعال‌سازی خرید در این نسخه فراهم نیست؛ تا آن زمان می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی."
+    "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان؛ خرید چلنج باز است. همچنین می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی."
   ],
   [
     "No. The Free Trial rehearses the two-step rules for fourteen days per phase and carries no reward and no conversion.",
@@ -162,7 +163,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Openfund status: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Gains Network mark prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.",
-    "Openfund status: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record."
+    "Openfund status: challenge purchases are open, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record."
   ],
   [
     "Prices are live Gains Network mark prices. The data source does not provide order-book depth, open interest or a trade tape, and the terminal shows those as unavailable rather than inventing values for them.",
@@ -178,7 +179,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Gains Network mark prices, with purchase activation, funded accounts and payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.",
-    "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with purchase activation, funded accounts and payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results."
+    "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with challenge purchases open and funded-account payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results."
   ],
   [
     "Source-available, not a blanket licence",
@@ -270,7 +271,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از مارک پرایسِ زندهٔ Gains Network قیمت‌گذاری می‌شود، و فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.",
-    "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود، و فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها."
+    "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها."
   ],
   [
     "در اوپن‌فاند قیمت‌هایی که می‌بینید، مارک پرایس‌های Gains Network‌اند که از استقرار عمومی Gains روی Arbitrum One خوانده و روی نمودار Vela (LuxAlgo) رسم می‌شوند. اوپن‌فاند این مارک‌ها را همان‌طور که فید منتشر می‌کند گزارش می‌دهد و مارک مستقلِ خودش را نمی‌سازد.",
@@ -326,7 +327,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "وضعیت اوپن‌فاند: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از مارک پرایسِ زندهٔ Gains Network قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.",
-    "وضعیت اوپن‌فاند: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است."
+    "وضعیت اوپن‌فاند: خریدِ چلنج باز است، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است."
   ],
   [
     "پلتفرم معاملاتی اختصاصی با دادهٔ زندهٔ بازار از Gains Network؛ رمزارز، فارکس، سهام، شاخص و کالا.",
@@ -375,11 +376,11 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; KYC, age and geographic eligibility are not finalized.",
-    "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC."
+    "Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Challenge purchases are open, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC."
   ],
   [
     "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ الزاماتِ KYC، سن و شرایطِ جغرافیایی نهایی نشده‌اند.",
-    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد."
+    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد."
   ],
   [
     "Eligibility rules — age, geography and identity checks — are not finalized yet, so we do not state them here. Connecting a wallet proves you control it for this session; it does not confirm you meet any future requirement. Final eligibility terms will be published with the versioned agreement before launch.",
@@ -396,6 +397,110 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   [
     "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده، شرایط احراز هویت و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود.",
     "اطلاعات ثبت، شخصیت حقوقی ارائه‌دهنده و محدودیت‌های جغرافیایی اوپن‌فاند هنوز نهایی نشده‌اند و پیش از ارائهٔ خدمات اعلام خواهند شد. اوپن‌فاند احراز هویت (KYC) ندارد و هرگز مدرک هویتی نمی‌خواهد. مجوز، شمارهٔ ثبت یا نشانی شرکت دیگری به اوپن‌فاند نسبت داده نمی‌شود."
+  ],
+  [
+    "Openfund status: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.",
+    "Openfund status: challenge purchases are open, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record."
+  ],
+  [
+    "وضعیت اوپن‌فاند: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.",
+    "وضعیت اوپن‌فاند: خریدِ چلنج باز است، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است."
+  ],
+  [
+    "All four structures above are published terms of record for Openfund; purchase activation, funded accounts and payouts are not enabled in this release, so nothing here is purchasable or enforced today. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.",
+    "All four structures above are published terms of record for Openfund; challenge purchases are open, while funded-account payouts are not enabled in this release. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized."
+  ],
+  [
+    "همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست، پس هیچ‌یک از این‌ها امروز قابلِ خرید یا قابلِ اجرا نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.",
+    "همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده در این نسخه فعال نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند."
+  ],
+  [
+    "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.",
+    "Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Challenge purchases are open, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC."
+  ],
+  [
+    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.",
+    "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد."
+  ],
+  [
+    "Nothing in this lesson is active in the current release: purchase activation, funded accounts and payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.",
+    "Nothing in this lesson is active in the current release: challenge purchases are open, but funded-account payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account."
+  ],
+  [
+    "هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.",
+    "هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود."
+  ],
+  [
+    "Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: purchase activation, funded accounts and payouts are not enabled in this release, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation.",
+    "Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: challenge purchases are open, but funded-account payouts are not enabled in this release, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation."
+  ],
+  [
+    "زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند.",
+    "زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: خریدِ چلنج باز است، اما برداشتِ حساب فاندشده در این نسخه فعال نیست و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند."
+  ],
+  [
+    "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with purchase activation, funded accounts and payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.",
+    "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with challenge purchases open and funded-account payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results."
+  ],
+  [
+    "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود، و فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.",
+    "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها."
+  ],
+  [
+    "If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — not purchasable or enforced in this release — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account.",
+    "If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — challenge purchases are open; funded-account payouts are not enabled in this release — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account."
+  ],
+  [
+    "اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — که در این نسخه قابل خرید یا اجرا نیست — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است.",
+    "اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — خرید چلنج باز است و برداشت از حساب فاندشده در این نسخه فعال نیست — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است."
+  ],
+  [
+    "A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page, and paid activation, funded accounts and payouts are not enabled in this release.",
+    "A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page; challenge purchases are open, and funded-account payouts are not enabled in this release."
+  ],
+  [
+    "قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند و فعال‌سازیِ پولی، حساب فاندشده و برداشت در این نسخه فعال نیستند.",
+    "قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند؛ خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست."
+  ],
+  [
+    "Purchase activation, funded accounts and payouts are not enabled in this release.",
+    "Challenge purchases are open; funded-account payouts are not enabled in this release."
+  ],
+  [
+    "فعال‌سازی خرید، حساب فاندشده و برداشت در این نسخه فعال نیست.",
+    "خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست."
+  ],
+  [
+    "Pick the model that fits and read its terms in full. Purchase activation is not available in this release; until then, connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules.",
+    "Pick the model that fits and read its terms in full; challenge purchases are open. You can also connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules."
+  ],
+  [
+    "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان. فعال‌سازی خرید در این نسخه فراهم نیست؛ تا آن زمان می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی.",
+    "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان؛ خرید چلنج باز است. همچنین می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی."
+  ],
+  [
+    "Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record; purchasing them is not enabled in this release.",
+    "Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record, and challenge purchases are open."
+  ],
+  [
+    "چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند؛ خرید آن‌ها در این نسخه فعال نیست.",
+    "چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند و خرید چلنج‌ها باز است."
+  ],
+  [
+    "Purchase activation is not enabled in this release, so there is no checkout to use and we do not publish payment methods. Until it is live, connect a wallet and use the simulated demo. Final commercial terms will be published with the versioned agreement before launch.",
+    "Challenge purchases are open: choose a challenge and an account size, then complete checkout; the challenge activates after the payment is verified. Final commercial terms will be published with the versioned agreement before launch."
+  ],
+  [
+    "فعال‌سازی خرید در این نسخه فعال نیست؛ بنابراین درگاه خریدی وجود ندارد و روش پرداختی منتشر نمی‌کنیم. تا زمان فعال شدن، کیف پول را وصل کن و از دموی شبیه‌سازی‌شده استفاده کن. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد.",
+    "خرید چلنج باز است: چلنج و اندازهٔ حساب را انتخاب کن و پرداخت را کامل کن؛ پس از تأیید پرداخت، چلنج فعال می‌شود. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد."
+  ],
+  [
+    "The Transparency page uses a separate, explicitly labelled sample dataset to demonstrate a future reporting interface. It is not live reserves, verified performance or an audit. Public verification and independent review remain planned.",
+    "The Transparency page publishes sales, challenge outcomes, trader payouts, the treasury wallet, financial obligations and verified expenses, computed from Openfund records and the public chain. It is not an audit; independent review remains planned."
+  ],
+  [
+    "صفحهٔ شفافیت برای نمایش رابط گزارش‌دهی آینده، مجموعه‌دادهٔ مستقل و صریحاً نمونه به کار می‌برد. این داده، ذخایر زنده، عملکرد راستی‌آزمایی‌شده یا حسابرسی نیست. راستی‌آزمایی عمومی و بررسی مستقل همچنان در برنامه است.",
+    "صفحهٔ شفافیت فروش، نتیجهٔ چالش‌ها، پرداخت به معامله‌گران، کیف پول خزانه، تعهدات مالی و هزینه‌های تأییدشده را منتشر می‌کند که از سوابق اوپن‌فاند و زنجیرهٔ عمومی محاسبه می‌شوند. این صفحه حسابرسی نیست؛ بررسی مستقل همچنان در برنامه است."
   ]
 ])
 

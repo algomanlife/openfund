@@ -28,6 +28,7 @@ import {
   retryDelay,
   trustedFrame,
 } from "./policy.mjs";
+import { publicOracleResponse } from "./public-oracle.mjs";
 app.setName("Open Trade");
 const dataArgument = process.argv.find((arg) =>
   arg.startsWith("--user-data-dir="),
@@ -337,6 +338,8 @@ app.whenReady().then(async () => {
   protocol.handle("open-trade", async (request) => {
     const u = new URL(request.url);
     if (u.host !== "app") return new Response("", { status: 403 });
+    if (u.pathname.startsWith("/api/oracle/"))
+      return publicOracleResponse(request, origin);
     const name = decodeURIComponent(
       u.pathname === "/" ? "/index.html" : u.pathname,
     );

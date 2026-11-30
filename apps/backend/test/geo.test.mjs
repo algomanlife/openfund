@@ -236,3 +236,4 @@ test('ingress report shows the caller its hops without trusting them', () => {
   const report = ingressReport({ headers: { 'x-forwarded-for': '203.0.113.9, 172.70.10.20' }, socket: { remoteAddress: '10.0.0.5' }, trustedCountry: 'IR' }, { source: 'cloudflare' })
   assert.deepEqual(report, { forwardedHops: 2, hopsFromRight: ['172.70.10.20', '203.0.113.9'], lastHopCloudflare: true, countrySource: 'cloudflare', country: 'IR' })
 })
+

@@ -212,3 +212,4 @@ test('SEO: indexable routes, sitemap and hreflang agree for every locale', async
   assert.equal(siteOrigin('openfi.cloud'), 'https://openfi.cloud')
 })
 
+

@@ -2,9 +2,9 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5164,
-    "mappedCalls": 2431,
-    "exceptions": 64,
+    "uniqueRecords": 5157,
+    "mappedCalls": 2420,
+    "exceptions": 58,
     "validationFindings": 0,
     "reviewedExclusions": 51
   },
@@ -7612,6 +7612,26 @@
       ]
     },
     {
+      "key": "react.0f16181aeee1d9c8",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — خرید چلنج باز است و برداشت از حساب فاندشده در این نسخه فعال نیست — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است.",
+      "en": "If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — challenge purchases are open; funded-account payouts are not enabled in this release — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
+          "line": 336,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0f1b03e0cc3df53c",
       "namespace": "react",
       "area": "Website",
@@ -8548,26 +8568,6 @@
           "component": "apps/web-react/src/features/referral/Referral.tsx",
           "line": 73,
           "page": "referral",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.11d15083e9cd051d",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.",
-      "en": "Nothing in this lesson is active in the current release: purchase activation, funded accounts and payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
-          "line": 435,
-          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -10005,26 +10005,6 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 450,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.14bfe2167339ae10",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود، و فعال‌سازیِ خرید، حساب فاندشده و برداشت فعال نیستند. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.",
-      "en": "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with purchase activation, funded accounts and payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
-          "line": 457,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14184,26 +14164,6 @@
       ]
     },
     {
-      "key": "react.1e74029c30b789f0",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "شرایط منتشرشده و مرجع — فعال‌سازی خرید در این نسخه فراهم نیست.",
-      "en": "Published terms of record — activation is not enabled in this release.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/data/toolCatalog.ts",
-          "line": 210,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.1e7b49d7221c94cb",
       "namespace": "react",
       "area": "Global Content",
@@ -17964,6 +17924,26 @@
           "page": "legal",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.276ea2037de5b29b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "صفحهٔ شفافیت فروش، نتیجهٔ چالش‌ها، پرداخت به معامله‌گران، کیف پول خزانه، تعهدات مالی و هزینه‌های تأییدشده را منتشر می‌کند که از سوابق اوپن‌فاند و زنجیرهٔ عمومی محاسبه می‌شوند. این صفحه حسابرسی نیست؛ بررسی مستقل همچنان در برنامه است.",
+      "en": "The Transparency page publishes sales, challenge outcomes, trader payouts, the treasury wallet, financial obligations and verified expenses, computed from Openfund records and the public chain. It is not an audit; independent review remains planned.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 173,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -22423,15 +22403,8 @@
       "en": "Stocks",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 105,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/markets/marketsData.ts",
           "line": 34,
@@ -26643,26 +26616,6 @@
       ]
     },
     {
-      "key": "react.3a178c3f32f47dfd",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.",
-      "en": "Where the document is silent, this path says so. Nothing here is a contract: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
-          "line": 322,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.3a216e954c9ca62d",
       "namespace": "react",
       "area": "Website",
@@ -27863,26 +27816,6 @@
       ]
     },
     {
-      "key": "react.3d340daee6576f4a",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان. فعال‌سازی خرید در این نسخه فراهم نیست؛ تا آن زمان می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی.",
-      "en": "Pick the model that fits and read its terms in full. Purchase activation is not available in this release; until then, connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqContent.ts",
-          "line": 16,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.3d5e4636bcc5a326",
       "namespace": "react",
       "area": "Website",
@@ -29034,26 +28967,6 @@
           "line": 15,
           "page": "airdrop",
           "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.3ff459b3f86be467",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "دادهٔ نمونه",
-      "en": "Sample data",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
-          "page": "information",
-          "route": "/:locale/:page",
           "method": "bilingual-record"
         }
       ]
@@ -30368,6 +30281,46 @@
       ]
     },
     {
+      "key": "react.42f61c658b36645d",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند و خرید چلنج‌ها باز است.",
+      "en": "Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record, and challenge purchases are open.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
+          "line": 66,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.4307894f80e1bdf1",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "خرید چلنج باز است: چلنج و اندازهٔ حساب را انتخاب کن و پرداخت را کامل کن؛ پس از تأیید پرداخت، چلنج فعال می‌شود. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد.",
+      "en": "Challenge purchases are open: choose a challenge and an account size, then complete checkout; the challenge activates after the payment is verified. Final commercial terms will be published with the versioned agreement before launch.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
+          "line": 73,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4321e7a94c231f09",
       "namespace": "react",
       "area": "Global Content",
@@ -30444,26 +30397,6 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.43846413e2991fd9",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "داشبورد نمونه را ببین",
-      "en": "Explore the sample dashboard",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 154,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -31510,15 +31443,8 @@
       "en": "Crypto",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 105,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/markets/marketsData.ts",
           "line": 32,
@@ -32178,15 +32104,8 @@
       "en": "Indices",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 106,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/markets/marketsData.ts",
           "line": 35,
@@ -33804,7 +33723,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 62,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -38085,6 +38004,26 @@
       ]
     },
     {
+      "key": "react.54b4f3e4486673c0",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "شرایط منتشرشده و مرجع — خرید چلنج باز است.",
+      "en": "Published terms of record — challenge purchases are open.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/toolCatalog.ts",
+          "line": 210,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.54e00c5efd4d9f26",
       "namespace": "react",
       "area": "Global Content",
@@ -39530,26 +39469,6 @@
       ]
     },
     {
-      "key": "react.584b92cc71185244",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "این‌ها ابزار برنامه‌ریزی‌اند، نه توصیهٔ معاملاتی، و به هیچ سفارش، کیف پول یا صرافی متصل نیستند. جایی که ابزاری قاعدهٔ چلنج را بازتولید می‌کند، شرایط همان شرایط منتشرشده و مرجع است — فعال‌سازی خرید، حساب فاندشده و برداشت در این نسخه فعال نیست.",
-      "en": "These are planning aids, not trading advice, and they are not connected to any order, wallet or venue. Where a tool mirrors a challenge rule, the terms are the published terms of record — purchase activation, funded accounts and payouts are not enabled in this release.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 54,
-          "page": "tools",
-          "route": "/:locale/tools",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.585497b4fbfa3a00",
       "namespace": "react",
       "area": "Global Content",
@@ -39872,6 +39791,26 @@
           "component": "apps/web-react/src/features/airdrop/Achievements.tsx",
           "line": 49,
           "page": "airdrop",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.58f9b3f49fd65480",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.",
+      "en": "Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Challenge purchases are open, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
+          "line": 322,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -41144,26 +41083,6 @@
       ]
     },
     {
-      "key": "react.5b679ce3dd1cf67b",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند؛ خرید آن‌ها در این نسخه فعال نیست.",
-      "en": "Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record; purchasing them is not enabled in this release.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
-          "line": 66,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.5b75944c416d621c",
       "namespace": "react",
       "area": "Global Content",
@@ -41985,6 +41904,26 @@
       ]
     },
     {
+      "key": "react.5d3babd593e795d9",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: خریدِ چلنج باز است، اما برداشتِ حساب فاندشده در این نسخه فعال نیست و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند.",
+      "en": "Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: challenge purchases are open, but funded-account payouts are not enabled in this release, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
+          "line": 200,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5d3dd9f37be6576d",
       "namespace": "react",
       "area": "Website",
@@ -42145,26 +42084,6 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 92,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.5dd05f486f9858c2",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند.",
-      "en": "Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: purchase activation, funded accounts and payouts are not enabled in this release, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
-          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43576,6 +43495,26 @@
       ]
     },
     {
+      "key": "react.60cf71b950ddc6f3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این‌ها ابزار برنامه‌ریزی‌اند، نه توصیهٔ معاملاتی، و به هیچ سفارش، کیف پول یا صرافی متصل نیستند. جایی که ابزاری قاعدهٔ چلنج را بازتولید می‌کند، شرایط همان شرایط منتشرشده و مرجع است — خرید چلنج باز است و برداشت از حساب فاندشده در این نسخه فعال نیست.",
+      "en": "These are planning aids, not trading advice, and they are not connected to any order, wallet or venue. Where a tool mirrors a challenge rule, the terms are the published terms of record — challenge purchases are open, and funded-account payouts are not enabled in this release.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/Tools.tsx",
+          "line": 54,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.60d2b8a80ea2caea",
       "namespace": "react",
       "area": "Website",
@@ -44693,26 +44632,6 @@
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.642ed912ee5f9576",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "کیف پول‌های نمونه · دادهٔ نمایشی",
-      "en": "Sample wallets · demo data",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 192,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -47197,26 +47116,6 @@
       ]
     },
     {
-      "key": "react.6a5b32f04c558b3c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست، پس هیچ‌یک از این‌ها امروز قابلِ خرید یا قابلِ اجرا نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.",
-      "en": "All four structures above are published terms of record for Openfund; purchase activation, funded accounts and payouts are not enabled in this release, so nothing here is purchasable or enforced today. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
-          "line": 227,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.6a7362aa3333ecb8",
       "namespace": "react",
       "area": "Global Content",
@@ -49389,6 +49288,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.6f331be081ad3358",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند؛ خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست.",
+      "en": "A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page; challenge purchases are open, and funded-account payouts are not enabled in this release.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
+          "line": 52,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -51906,15 +51825,8 @@
       "en": "Forex",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 105,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/markets/marketsData.ts",
           "line": 33,
@@ -63176,26 +63088,6 @@
       ]
     },
     {
-      "key": "react.90cdf7a1ee61b329",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "فعال‌سازی خرید، حساب فاندشده و برداشت در این نسخه فعال نیست.",
-      "en": "Purchase activation, funded accounts and payouts are not enabled in this release.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
-          "line": 184,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.90ee28c906c943fb",
       "namespace": "react",
       "area": "Global Content",
@@ -63431,15 +63323,8 @@
       "en": "Commodities",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 106,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/markets/marketsData.ts",
           "line": 36,
@@ -63907,6 +63792,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.92fb670d6a9d7cb3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "عددهای پرسش‌ها همان شرایط منتشرشده و مرجع چلنج‌هاست. خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست — و هرجا هنوز تصمیمی نیست، پاسخ همان را می‌گوید.",
+      "en": "Numbers that appear in the answers are the published challenge terms of record. Challenge purchases are open; funded-account payouts are not enabled in this release — where something is not decided yet, the answer says so.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/faq/Faq.tsx",
+          "line": 113,
+          "page": "faq",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -65217,7 +65122,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 167,
+          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65278,6 +65183,26 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 359,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.967234777be603fb",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده در این نسخه فعال نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.",
+      "en": "All four structures above are published terms of record for Openfund; challenge purchases are open, while funded-account payouts are not enabled in this release. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
+          "line": 227,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66409,6 +66334,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 72,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.98d2d0313bf52a8f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.",
+      "en": "Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with challenge purchases open and funded-account payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
+          "line": 457,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -69174,6 +69119,26 @@
       ]
     },
     {
+      "key": "react.9fbbef7b46e4108f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.",
+      "en": "Nothing in this lesson is active in the current release: challenge purchases are open, but funded-account payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
+          "line": 435,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9fbd2235b9f54d19",
       "namespace": "react",
       "area": "Global Content",
@@ -71597,7 +71562,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 61,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -72317,26 +72282,6 @@
           "line": 120,
           "page": "economy",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.a5e756f05d7c4976",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "هر کیف پول، یک مسیر معاملاتی.",
-      "en": "Every wallet, its own trading path.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 210,
-          "page": "home",
-          "route": "/:locale/home",
           "method": "pick-pipeline"
         }
       ]
@@ -73734,26 +73679,6 @@
       ]
     },
     {
-      "key": "react.a9304d4cc8584bc0",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "وضعیت اوپن‌فاند: فعال‌سازیِ خرید، حساب فاندشده و برداشت در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.",
-      "en": "Openfund status: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
-          "line": 106,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.a9385eca506cd4ea",
       "namespace": "react",
       "area": "Global Content",
@@ -74252,26 +74177,6 @@
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.aaa3364bbf58902f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "دادهٔ نمایشی و نمونه است؛ این نشانی‌ها معامله‌گران، حساب‌ها یا نتایج تأییدشدهٔ اوپن‌فاند نیستند.",
-      "en": "Illustrative demo data. These addresses are not Openfund traders, accounts or verified results.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 223,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -75310,6 +75215,26 @@
           "line": 34,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.acdbb975c858ea35",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان؛ خرید چلنج باز است. همچنین می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی.",
+      "en": "Pick the model that fits and read its terms in full; challenge purchases are open. You can also connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqContent.ts",
+          "line": 16,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -77870,26 +77795,6 @@
           "line": 181,
           "page": "transparency",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.b261de7bd62c75cf",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "بازده روی مارجین",
-      "en": "Return on margin",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 120,
-          "page": "home",
-          "route": "/:locale/home",
           "method": "pick-pipeline"
         }
       ]
@@ -80645,26 +80550,6 @@
       ]
     },
     {
-      "key": "react.b96b3b598bcc41ab",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "عددهای پرسش‌ها همان شرایط منتشرشده و مرجع چلنج‌هاست. فعال‌سازی خرید، حساب فاندشده و برداشت در این نسخه فعال نیست — و هرجا هنوز تصمیمی نیست، پاسخ همان را می‌گوید.",
-      "en": "Numbers that appear in the answers are the published challenge terms of record. Purchase activation, funded accounts and payouts are not enabled in this release — where something is not decided yet, the answer says so.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/faq/Faq.tsx",
-          "line": 113,
-          "page": "faq",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.b976eedd0c803d41",
       "namespace": "react",
       "area": "Website",
@@ -80797,10 +80682,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 164,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.b9a62e1dd8aa7d31",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست.",
+      "en": "Challenge purchases are open; funded-account payouts are not enabled in this release.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
+          "line": 184,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -80961,26 +80866,6 @@
           "line": 113,
           "page": "global",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.ba38993ecd3edb96",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "${count} معاملهٔ آزمایشی",
-      "en": "${count} demo trades",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 127,
-          "page": "home",
-          "route": "/:locale/home",
           "method": "pick-pipeline"
         }
       ]
@@ -81243,26 +81128,6 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.bb09288ae377f7ce",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "فعال‌سازی خرید در این نسخه فعال نیست؛ بنابراین درگاه خریدی وجود ندارد و روش پرداختی منتشر نمی‌کنیم. تا زمان فعال شدن، کیف پول را وصل کن و از دموی شبیه‌سازی‌شده استفاده کن. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد.",
-      "en": "Purchase activation is not enabled in this release, so there is no checkout to use and we do not publish payment methods. Until it is live, connect a wallet and use the simulated demo. Final commercial terms will be published with the versioned agreement before launch.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
-          "line": 73,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -85271,20 +85136,6 @@
           "line": 67,
           "page": "global",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 124,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 125,
-          "page": "home",
-          "route": "/:locale/home",
           "method": "pick-pipeline"
         }
       ]
@@ -90795,26 +90646,6 @@
       ]
     },
     {
-      "key": "react.d2276d4bf79d3459",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند و فعال‌سازیِ پولی، حساب فاندشده و برداشت در این نسخه فعال نیستند.",
-      "en": "A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page, and paid activation, funded accounts and payouts are not enabled in this release.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
-          "line": 52,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.d227dd9796a759a9",
       "namespace": "react",
       "area": "Global Content",
@@ -91985,6 +91816,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d4ef1f8fec940dc5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "داشبورد شفافیت را ببین",
+      "en": "Open the transparency dashboard",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
+          "line": 154,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -93936,26 +93787,6 @@
       ]
     },
     {
-      "key": "react.d8cf40d0404ef9a2",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — که در این نسخه قابل خرید یا اجرا نیست — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است.",
-      "en": "If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — not purchasable or enforced in this release — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
-          "line": 336,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.d8d1b0a1909bad65",
       "namespace": "react",
       "area": "User Dashboard",
@@ -94493,26 +94324,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.da27ca0913c7215f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "صفحهٔ شفافیت برای نمایش رابط گزارش‌دهی آینده، مجموعه‌دادهٔ مستقل و صریحاً نمونه به کار می‌برد. این داده، ذخایر زنده، عملکرد راستی‌آزمایی‌شده یا حسابرسی نیست. راستی‌آزمایی عمومی و بررسی مستقل همچنان در برنامه است.",
-      "en": "The Transparency page uses a separate, explicitly labelled sample dataset to demonstrate a future reporting interface. It is not live reserves, verified performance or an audit. Public verification and independent review remain planned.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 173,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -95227,26 +95038,6 @@
           "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.dc03e8544da2e9ba",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "حساب آزمایشی",
-      "en": "Demo account",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/home/WalletShowcase.tsx",
-          "line": 116,
-          "page": "home",
-          "route": "/:locale/home",
           "method": "pick-pipeline"
         }
       ]
@@ -100433,6 +100224,26 @@
           "line": 54,
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e85ca8799aee385d",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "وضعیت اوپن‌فاند: خریدِ چلنج باز است، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.",
+      "en": "Openfund status: challenge purchases are open, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
+          "line": 106,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -110773,14 +110584,6 @@
     },
     {
       "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-      "line": 94,
-      "page": "objectives",
-      "route": "/:locale/*",
-      "reason": "dynamic-pair",
-      "expression": "pickFormat(locale, v.fa, v.en, values)"
-    },
-    {
-      "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
       "line": 181,
       "page": "objectives",
       "route": "/:locale/*",
@@ -111005,7 +110808,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 492,
+      "line": 620,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -111018,30 +110821,6 @@
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
       "expression": "t(\n            sections.find((r) => r[0] === section)?.[1] || \"\",\n            sections.find((r) => r[0] === section)?.[2] || \"\",\n          )"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 611,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "dynamic-pair",
-      "expression": "t(fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 620,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "dynamic-pair",
-      "expression": "t(fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-      "line": 218,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "dynamic-pair",
-      "expression": "t(fa, en)"
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
@@ -111061,14 +110840,6 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-      "line": 203,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "dynamic-pair",
-      "expression": "t(fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
       "line": 267,
       "page": "terminal",
       "route": "/:locale/:product/*",
@@ -111078,14 +110849,6 @@
     {
       "component": "apps/web-react/src/features/terminal/TerminalMenu.tsx",
       "line": 55,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "dynamic-pair",
-      "expression": "t(fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 160,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
