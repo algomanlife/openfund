@@ -21,6 +21,7 @@ Registry updated **2026-11-28**. Status meanings:
 | Openfund Protocol (dormant import of mux-protocol, `packages/openfund-protocol/`) | code | dormant | — | None — not retired; not built, shipped or operated ([provenance](../../packages/openfund-protocol/PROVENANCE.md)) | 126 files |
 | Automatic free demo account (`demo_accounts.account_type = 'free_demo'`, 100,000 virtual USD created at sign-in) | code | legacy-only pending removal | 2026-11-27 | Request-based 14-day Free Trial on the `free-trial` plan ([ADR 0062](../decisions/0062-request-based-free-trial.md)); existing rows are deleted by `npm --prefix apps/backend run retire-free-demo` | 0 files |
 | Two-card product gateway on /:locale/home (Prop and Perpetual product cards with terminal illustrations, the pointer-parallax network background and the perpetual technical-features strip) | code | retired | 2026-11-28 | One-screen Openfund gateway: an animated solar-system scene under the hero line with three actions, Start trading, Buy a challenge and Trading rules (`apps/web-react/src/features/home/solarScene.ts`) | 0 |
+| Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests) | code | retired | 2026-11-30 | None — owner decision: public pages show real data or nothing | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -34,6 +35,7 @@ for other statuses it counts the files still in the tree.
 - **dist-snapshot** — Never served by the backend; most files were byte-identical copies. Removed by owner decision together with its build-charts, upstream-guard and test references.
 - **free-demo-account** — Sign-in no longer creates the account outside test mode. The engine keeps the account type as the fixture the backend and browser suites trade on (`SIM_TEST_MODE`); no product surface offers it.
 - **home-product-gateway** — Owner decision. The Home content row in Directus keeps only its SEO title and description in use; the product-card fields are no longer rendered.
+- **challenges-wallet-showcase** — Removed with the content finalization; screenshots in docs/assets stay as history.
 
 ## Historical paths
 

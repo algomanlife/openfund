@@ -10,7 +10,7 @@ import type { ToolCopy } from '../contentTypes'
  *
  * Content policy: every figure below is an illustrative example, never an
  * Openfund commercial term. Challenge numbers quoted here are the published
- * terms of record, which are not purchasable or enforced in this release.
+ * terms of record; funded-account payouts are not enabled in this release.
  */
 export const toolsCopy: Record<string, ToolCopy> = {
   'position-size': {
@@ -181,7 +181,7 @@ export const toolsCopy: Record<string, ToolCopy> = {
     ),
     assumptions: [
       text('The model terms are the published challenge terms of record.', 'ارقام، همان شرایط منتشرشده و مرجعِ چلنج‌هاست.'),
-      text('Purchase activation, funded accounts and payouts are not enabled in this release.', 'فعال‌سازی خرید، حساب فاندشده و برداشت در این نسخه فعال نیست.'),
+      text('Challenge purchases are open; funded-account payouts are not enabled in this release.', 'خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست.'),
       text('The simulated demo account you can use today does not enforce these commercial limits.', 'حساب دموی شبیه‌سازی‌شده‌ای که امروز در دسترس است این سقف‌های تجاری را اعمال نمی‌کند.'),
       text('Day-start and current values are typed in, not read from an account.', 'مقادیر ابتدای روز و فعلی را تو وارد می‌کنی؛ از حساب خوانده نمی‌شود.'),
     ],

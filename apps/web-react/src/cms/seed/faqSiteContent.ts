@@ -63,14 +63,14 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'challenge-models', category: 'getting-started', sort: 6,
     question: text('What challenge models exist?', 'چه مدل‌های چلنجی وجود دارد؟'),
-    answer: text('Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record; purchasing them is not enabled in this release.', 'چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند؛ خرید آن‌ها در این نسخه فعال نیست.'),
+    answer: text('Four published models: Standard (two phases), One-phase (a single target), Instant (no evaluation, funded stage from day one) and a 14-day Free Trial that rehearses Standard rules. These are the terms of record, and challenge purchases are open.', 'چهار مدلِ منتشرشده: استاندارد (دومرحله‌ای)، تک‌مرحله‌ای (یک هدف)، آنی (بدون ارزیابی، از روز اول در مرحلهٔ فاندشده) و تست رایگان ۱۴روزه که قواعد استاندارد را تمرین می‌کند. این‌ها شرایطِ مرجع‌اند و خرید چلنج‌ها باز است.'),
     links: [
       { target: { kind: 'page', slug: 'challenges' }, label: text('Compare challenges', 'مقایسهٔ چلنج‌ها') },
       { target: { kind: 'page', slug: 'rulebook' }, label: text('Full terms', 'شرایط کامل') },
     ] },
   { key: 'how-to-pay-for-challenge', category: 'getting-started', sort: 7,
     question: text('How do I pay for a challenge?', 'چطور چلنج را بخرم؟'),
-    answer: text('Purchase activation is not enabled in this release, so there is no checkout to use and we do not publish payment methods. Until it is live, connect a wallet and use the simulated demo. Final commercial terms will be published with the versioned agreement before launch.', 'فعال‌سازی خرید در این نسخه فعال نیست؛ بنابراین درگاه خریدی وجود ندارد و روش پرداختی منتشر نمی‌کنیم. تا زمان فعال شدن، کیف پول را وصل کن و از دموی شبیه‌سازی‌شده استفاده کن. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد.'),
+    answer: text('Challenge purchases are open: choose a challenge and an account size, then complete checkout; the challenge activates after the payment is verified. Final commercial terms will be published with the versioned agreement before launch.', 'خرید چلنج باز است: چلنج و اندازهٔ حساب را انتخاب کن و پرداخت را کامل کن؛ پس از تأیید پرداخت، چلنج فعال می‌شود. شرایط نهاییِ تجاری پیش از عرضه، همراه قرارداد نسخه‌دار منتشر خواهد شد.'),
     links: [
       { target: { kind: 'page', slug: 'challenges' }, label: text('Challenge overview', 'نمای چلنج‌ها') },
     ] },
