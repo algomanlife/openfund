@@ -1601,3 +1601,4 @@ Notable changes are recorded here. Dates should use ISO 8601.
 - Add TradingView as a labelled external market/news footer resource, without claiming a data integration or partnership.
 - Synchronize native light/dark terminal and Vela themes through the established preference and iframe lifecycle.
 
+
