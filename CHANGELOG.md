@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
 - **Smart Money Concepts indicator is Apache-2.0 (ADR 0066).** The owner confirmed Openfund wrote `indicators/smc-v1.pine` independently from scratch, so it joins the other indicator files under Apache-2.0 (previously CC BY-NC-SA 4.0). The file header, licensing records and the rebuilt chart bundle carry the new notice.
 
 ## v0.9.3 — 2026-11-29

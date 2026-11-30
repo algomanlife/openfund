@@ -41,10 +41,10 @@
       "sort": 40,
       "status": "published",
       "source_path": "docs/deployment/ENVIRONMENT.md",
-      "last_verified_commit": "e3864c1",
+      "last_verified_commit": "8a74b0c",
       "last_verified_at": "2026-11-29",
       "title": "Environment variables and deployment",
-      "body": "Every variable is classified as **public** (safe in the browser) or **secret** (never in Git). `VITE_*` variables are public build-time inputs only; never put a privileged token in one.\n\nWhen you add an environment variable:\n\n1. add it to `render.yaml` on the owning service (`sync: false` for secrets),\n2. document it in `docs/deployment/ENVIRONMENT.md`,\n3. add it to `.env.example` when it has a safe local default.\n\nEvery pull request must keep `npm run validate:blueprint` green. A new service extends `render.yaml`, CI and `docs/deployment/RENDER.md`; artificial microservices are not added. Merging does not deploy: production changes only through an owner-approved release.\n\nSearch engine verification: set `GOOGLE_SITE_VERIFICATION` (the Search Console HTML-tag token) and, optionally, `BING_SITE_VERIFICATION` on the `openfund` service; both are public values written as meta tags on every page."
+      "body": "Every variable is classified as **public** (safe in the browser) or **secret** (never in Git). `VITE_*` variables are public build-time inputs only; never put a privileged token in one.\n\nWhen you add an environment variable:\n\n1. add it to `render.yaml` on the owning service (`sync: false` for secrets),\n2. document it in `docs/deployment/ENVIRONMENT.md`,\n3. add it to `.env.example` when it has a safe local default.\n\nEvery start of the API service runs `migrate`, then `seed-plans` (the versioned challenge catalog), then the server; the Blueprint validator fails if that order changes. Every pull request must keep `npm run validate:blueprint` green. A new service extends `render.yaml`, CI and `docs/deployment/RENDER.md`; artificial microservices are not added. Merging does not deploy: production changes only through an owner-approved release.\n\nSearch engine verification: set `GOOGLE_SITE_VERIFICATION` (the Search Console HTML-tag token) and, optionally, `BING_SITE_VERIFICATION` on the `openfund` service; both are public values written as meta tags on every page."
     },
     {
       "slug": "testing-and-ci",
