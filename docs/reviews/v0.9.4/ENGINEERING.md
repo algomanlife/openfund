@@ -39,7 +39,7 @@ rules, historical financial records, localization and disabled execution gates.
 | 08 Open Oracle | NOT STARTED | Review public adapters, confidence, disagreement, cache and SSE behavior. |
 | 09 Indicators/chart quality | NOT STARTED | Review provenance, deterministic conformance and lifecycle fixtures. |
 | 10 Open Trade desktop | NOT STARTED | Review current beta security and reproducible installers; no live trading. |
-| 11 Notifications | NOT STARTED | Review persistence, retry and safe templates with local fixtures only. |
+| 11 Notifications | IN PROGRESS | Fixed skipped timestamp ties in owned cursor pagination; added 61-row disposable DB regression and cross-user read checks. External delivery remains separate infrastructure. |
 | 12 Reliability/recovery | NOT STARTED | Measure isolated health/load/recovery; do not infer concurrent-user capacity. |
 | 13 Localization/accessibility | NOT STARTED | Baseline locale inventory is eight; full review/native validation not performed. |
 | 14 Technical debt | NOT STARTED | Review debt baseline before safe behavior-preserving changes. |
@@ -299,3 +299,15 @@ inherited PYTHONPATH read; removing inheritance made interpreter imports both
 more reproducible and documented. Secret scan passed. First-party whitespace
 validation passed; the immutable upstream subset retains its original trailing
 blank lines, reported by the whole-tree whitespace check and protected by hashes.
+
+
+## Notification history correction
+
+The list sorted by created_at and id, but filtered the next page using only
+created_at. Notifications sharing a timestamp were silently omitted. The cursor
+now compares both fields and still resolves only a notification owned by the
+caller. A synthetic 61-row regression checks three pages, no duplication or
+omission, foreign-cursor isolation and foreign read-receipt rejection. It runs
+in the existing required Backstage operations suite in Actions. Local JS syntax
+passed; dependency-backed PostgreSQL execution remains delegated to CI.
+No external message or email was sent.
