@@ -259,3 +259,13 @@ including the original reported unit step and corrected release identity test.
 CMS role/hardening security, Blueprint, server dependency gate, secret scan,
 isolated Oracle and desktop IPC also passed. Other jobs were still running
 at observation time; this is not a complete-head CI acceptance claim.
+
+
+Run 46442682374 at 022df532 passed Web, including the new DOM calendar tests.
+Backend API log 141932121193 confirmed D3 now passes, and exposed D4's same
+fixed-sleep race: pending/true/null was observed before rpc_unavailable was
+recorded. D4 now awaits that exact attempt's RPC result before asserting or
+switching verifier mode. The remaining positive asynchronous D2/D5/M4 checks
+also await their own provisioning state. Bounded waits and all strict final
+assertions remain; negative late-delivery observation windows remain in place.
+No production verifier, payment status or security control changes.
