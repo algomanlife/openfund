@@ -17,7 +17,7 @@ function renderCms(){
   if(legalBox){
     legalBox.textContent='';
     if(!legal){const p=document.createElement('p');p.className='market-empty';p.textContent=t('اسناد حقوقی در دسترس نیست؛ صفحه را تازه‌سازی کن.','The legal documents could not be loaded; please refresh.');legalBox.appendChild(p);}
-    else legal.forEach(doc=>{const h=document.createElement('h3');h.textContent=esc(en()?doc.title.en:doc.title.fa);legalBox.appendChild(h);(doc.paragraphs||[]).forEach(par=>{const p=document.createElement('p');p.textContent=esc(en()?par.en:par.fa);legalBox.appendChild(p);});});
+    else legal.filter(doc=>doc.docType!=='address'||!en()).forEach(doc=>{const h=document.createElement('h3');h.textContent=esc(en()?doc.title.en:doc.title.fa);legalBox.appendChild(h);(doc.paragraphs||[]).forEach(par=>{const p=document.createElement('p');p.textContent=esc(en()?par.en:par.fa);legalBox.appendChild(p);});});
   }
   const footerBox=document.querySelector('#footer-links');
   if(footerBox){
