@@ -96,7 +96,7 @@ test('masking: e-mails, wallets, hashes and phone numbers never reach storage; l
   assert.equal(maskQuery('x'.repeat(500)).length, 80)
 })
 
-test('the index: published rows only, five locales, safe links, no user or account data', () => {
+test('the index: published rows only, every supported locale, safe links, no user or account data', () => {
   const en = buildSearchIndex('en', { cms: CMS, markets: MARKETS })
   const ids = en.entries.map(e => e.id)
   assert.ok(ids.includes('page:rulebook') && ids.includes('faqs:payout-time') && ids.includes('whitepaper:economy') && ids.includes('docs:quick-start'))
@@ -109,7 +109,7 @@ test('the index: published rows only, five locales, safe links, no user or accou
   assert.equal(fa.entries.find(e => e.id === 'whitepaper:economy').title, 'اقتصاد توکن')
   assert.equal(fa.entries.find(e => e.id === 'rules:daily-loss').title, 'Daily loss limit', 'a missing locale row falls back to English')
   for (const l of SEARCH_LOCALES) assert.ok(buildSearchIndex(l, {}).entries.length > 20)
-  assert.throws(() => buildSearchIndex('de', {}), /invalid_locale/)
+  assert.throws(() => buildSearchIndex('it', {}), /invalid_locale/)
   const text = JSON.stringify(en)
   for (const forbidden of ['wallet_address', 'user_id', 'account_id', 'balance', '/terminal']) assert.ok(!text.includes(forbidden), forbidden)
   assert.ok(CMS_COLLECTIONS.has('search_synonyms') && CMS_COLLECTIONS.has('search_suggestions'))
@@ -134,7 +134,7 @@ test('events: masked anonymous counters; invalid events refused; no client ident
   assert.equal((await call('POST', '/search/events', { body: { locale: 'en', type: 'search', query: 'payout [email]', results: 0 } })).status, 204)
   assert.equal((await call('POST', '/search/events', { body: { locale: 'en', type: 'click', query: 'payout [email]' } })).status, 204)
   assert.equal((await call('POST', '/search/events', { body: { locale: 'en', type: 'search', query: 'zzqx', results: 0 } })).status, 204)
-  assert.equal((await call('POST', '/search/events', { body: { locale: 'de', type: 'search', query: 'x', results: 1 } })).status, 400)
+  assert.equal((await call('POST', '/search/events', { body: { locale: 'it', type: 'search', query: 'x', results: 1 } })).status, 400)
   assert.equal((await call('POST', '/search/events', { body: { locale: 'en', type: 'search', query: 'x' } })).status, 400, 'a search needs its result count')
   assert.equal(searchEvent({ locale: 'en', type: 'search', query: '   ', results: 1 }), null)
   const { rows } = await pool.query(`SELECT locale, query, searches, results, clicks FROM search_query_stats ORDER BY query`)

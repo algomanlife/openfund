@@ -24,7 +24,7 @@ test('normalization: enums, plain text, coupon reference and schedule', () => {
   assert.equal(c.delay_seconds, 12)
   assert.equal(c.style, null)
   assert.throws(() => normalizeCampaign({ ...base(), placement: 'popup' }), /invalid_placement/)
-  assert.throws(() => normalizeCampaign({ ...base(), locales: ['de'] }), /invalid_locales/)
+  assert.throws(() => normalizeCampaign({ ...base(), locales: ['it'] }), /invalid_locales/)
   assert.throws(() => normalizeCampaign({ ...base(), regions: [] }), /invalid_regions/)
   assert.throws(() => normalizeCampaign({ ...base(), internal_name: 'Bad Name' }), /invalid_name/)
   assert.throws(() => normalizeCampaign({ ...base(), translations: [{ language_code: 'en', headline: '<b>hi</b>' }] }), /invalid_copy/)
