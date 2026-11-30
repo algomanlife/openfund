@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
 - **Spanish, French and German.** The site, the product pages and the trading terminal are available in `es`, `fr` and `de` (eight languages). Visitors from Spanish-, French- and German-speaking countries get their language on the first visit; a locale in the URL or a menu choice still wins. The language menu lists English first and Persian last. The new translations are machine-assisted and not yet reviewed by native translators. Support messages and search statistics accept the new locales (the schema replaces the locale CHECK constraints idempotently).
 
 ## v0.9.3 — 2026-11-29
