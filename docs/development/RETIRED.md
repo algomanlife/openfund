@@ -23,6 +23,7 @@ Registry updated **2026-11-29**. Status meanings:
 | Two-card product gateway on /:locale/home (Prop and Perpetual product cards with terminal illustrations, the pointer-parallax network background and the perpetual technical-features strip) | code | retired | 2026-11-28 | One-screen Openfund gateway: an animated solar-system scene under the hero line with three actions, Start trading, Buy a challenge and Trading rules (`apps/web-react/src/features/home/solarScene.ts`) | 0 |
 | Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script | service | retired | 2026-11-29 | One global region on Render — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
 | Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests) | code | retired | 2026-11-30 | None — owner decision: public pages show real data or nothing | 0 |
+| Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role | service | retired | 2026-11-29 | One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -38,6 +39,7 @@ for other statuses it counts the files still in the tree.
 - **home-product-gateway** — Owner decision. The Home content row in Directus keeps only its SEO title and description in use; the product-card fields are no longer rendered.
 - **second-region-deploy** — Stage A of ADR 0071. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow in their own pull requests.
 - **challenges-wallet-showcase** — Removed with the content finalization; screenshots in docs/assets stay as history.
+- **regional-sync-runtime** — Stage B of ADR 0071. The synchronization, ownership and mode tables stay in the schema (additive migrations) and are no longer written.
 
 ## Historical paths
 

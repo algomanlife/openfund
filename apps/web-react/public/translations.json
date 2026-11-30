@@ -188,7 +188,7 @@
   "اسناد اوپن‌فاند": "Openfund documents",
   "مطالعهٔ وایت‌پیپر": "Read the whitepaper",
   "دریافت برندبوک": "Download brandbook",
-  "طراحی‌شده با عشق": "Designed with love",
+  "طراحی‌شده با عشق": "Built for freedom",
   "اطلاعات مهم و سلب مسئولیت": "Important information & disclaimer",
   "پیش‌نویس اطلاع‌رسانی اوپن‌فاند؛ شرایط نهایی ارائهٔ خدمات پیش از عرضه اعلام می‌شود.": "Openfund information draft. Final service terms will be published before launch.",
   "محیط معاملاتی شبیه‌سازی‌شده": "Simulated trading environment",
@@ -347,7 +347,6 @@
   "حساب نقض‌شده تلقی می‌شود و طبق قرارداد بسته می‌شود؛ سود واجدشرایط آن دوره قابل برداشت نیست. هزینهٔ چلنج استاندارد با چهارمین برداشت بازگردانده می‌شود؛ در بقیهٔ مدل‌ها هزینه بازگردانده نمی‌شود.": "The account is considered breached and closes under the agreement; the eligible profit of that period is not withdrawable. The Standard challenge fee is refunded with the fourth reward; other models do not refund the fee.",
   "تست رایگان چه شرایطی دارد؟": "What are the Free Trial conditions?",
   "۱۴ روز تقویمی برای هر مرحله، بدون هزینه و با قواعد چلنجی که انتخاب می‌کنی — استاندارد (اهداف ۸٪ و ۵٪، سقف‌های ۵٪ روزانه و ۱۰٪ کل) یا تک‌مرحله‌ای (هدف ۱۲٪، سقف‌های ۳٪ روزانه و ۱۲٪ کل). آن را از داشبورد Prop درخواست کن. هم‌زمان فقط یک حساب می‌تواند فعال باشد و تست بعدی ۷۲ ساعت پس از پایان تست قبلی در دسترس است. سود تست قابل درخواست نیست و تست به حساب فاندشده تبدیل نمی‌شود — هدف آن، تمرین مسیر واقعی است.": "14 calendar days per phase, free, with the rules of the challenge you choose — Standard (8% and 5% targets, 5% daily and 10% total loss limits) or One-phase (12% target, 3% daily and 12% total loss limits). Request it from the Prop dashboard. Only one account can run at a time, and a new trial is available 72 hours after the previous one ends. Trial profits cannot be requested and the trial does not convert to a funded account — it exists to rehearse the real path.",
-  "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان؛ خرید چلنج باز است. همچنین می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی.": "Pick the model that fits and read its terms in full; challenge purchases are open. You can also connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules.",
   "هزینهٔ ارزیابی یک‌باره است. فعال‌سازی خرید در این نسخه فراهم نیست و شرایط نهایی پیش از خرید اعلام می‌شود؛ در صورت قبولی، حساب فاندشده با سهم سود تا ۸۰٪ — و در چلنج آنی تا ۹۵٪.": "The evaluation fee is one-time. Purchase activation is not available in this release and final terms will be announced before checkout; on passing, the funded account carries up to an 80% reward share — and up to 95% on the Instant challenge.",
   "آنی": "Instant",
   "۸۰٪": "80%",
@@ -395,5 +394,6 @@
   "شروع مهاجرت": "Start migration",
   "معامله‌گر فاندشدهٔ اثبات‌شده‌ای؟ با سه برداشت تأییدشده از ارزیابی عبور کن.": "Proven funded trader? Skip evaluation with three verified payouts.",
   "همهٔ اهداف معاملاتی در یک نگاه": "Every trading objective at a glance",
-  "در این نسخه، قیمت‌ها، کندل‌ها و مشخصات بازار از Open Oracle، سامانهٔ اختصاصی اوپن‌فاند، دریافت می‌شوند — همان منبعی که ترمینال معاملاتی اوپن‌فاند از آن استفاده می‌کند.": "In this release, prices, candles and market specifications come from Open Oracle, Openfund’s own price service — the same source the Openfund trading terminal uses."
+  "در این نسخه، قیمت‌ها، کندل‌ها و مشخصات بازار از Open Oracle، سامانهٔ اختصاصی اوپن‌فاند، دریافت می‌شوند — همان منبعی که ترمینال معاملاتی اوپن‌فاند از آن استفاده می‌کند.": "In this release, prices, candles and market specifications come from Open Oracle, Openfund’s own price service — the same source the Openfund trading terminal uses.",
+  "مدل مناسب را انتخاب کن و شرایطش را کامل بخوان؛ خرید چلنج باز است. همچنین می‌توانی کیف پول را وصل کنی و از داشبورد Prop تست رایگان ۱۴ روزه بگیری تا مسیر چلنج را با قواعد واقعی‌اش تمرین کنی.": "Pick the model that fits and read its terms in full; challenge purchases are open. You can also connect a wallet and request the 14-day Free Trial from the Prop dashboard to rehearse the challenge path under its real rules."
 }

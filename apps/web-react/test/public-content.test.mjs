@@ -138,8 +138,10 @@ test('no unreleased app downloads or placeholder documents are published', () =>
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://render.com"]').length, 1)
 })
 
-test('the footer corporate-information block is replaced by the address in every locale', () => {
+test('the footer corporate-information block is replaced by the address, shown in the Persian version only', () => {
   const client = read('src/cms/client.ts')
+  assert.match(read('public/legacy/features.js'), /legal\.filter\(doc=>doc\.docType!=='address'\|\|!en\(\)\)/)
+  assert.match(read('src/features/company/Contact.tsx'), /\{locale === 'fa' && <section className="co-section co-location"/)
   assert.match(client, /if \(row\.doc_type === 'corporate' \|\| row\.doc_type === 'address'\) continue/)
   assert.match(client, /return out\.length \? \[\.\.\.out, ADDRESS_DOC\] : null/)
   assert.match(client, /title: \{ fa: 'آدرس', en: 'Address' \}/)
@@ -209,3 +211,5 @@ test('SEO: indexable routes, sitemap and hreflang agree for every locale', async
   assert.equal(siteOrigin('evil.test\r\nx'), null)
   assert.equal(siteOrigin('openfi.cloud'), 'https://openfi.cloud')
 })
+
+

@@ -266,6 +266,24 @@
         "text": [],
         "scope": "active"
       }
+    },
+    {
+      "id": "regional-sync-runtime",
+      "item": "Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role",
+      "kind": "service",
+      "status": "retired",
+      "retiredSince": "2026-11-29",
+      "replacement": "One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](../decisions/0071-single-global-region.md)",
+      "note": "Stage B of ADR 0071. The synchronization, ownership and mode tables stay in the schema (additive migrations) and are no longer written.",
+      "gate": {
+        "files": [
+          "^apps/backend/regional-(sync|admin|ownership)\\.js$",
+          "^apps/backend/edge-client-ip\\.js$",
+          "^apps/backend/test/(regional-sync|edge-client-ip)\\.test\\.mjs$"
+        ],
+        "text": [],
+        "scope": "active"
+      }
     }
   ]
 }

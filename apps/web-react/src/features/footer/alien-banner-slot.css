@@ -43,3 +43,14 @@ html[data-theme='light'] .of-alien-frame::before, html[data-theme='light'] .of-a
 @media (min-width: 768px) and (max-width: 1099px) {
   .of-alien-frame { aspect-ratio: 16 / 9; }
 }
+/* Wide screens: the band stays full-bleed and keeps its height cap, but the
+   21:9 scene is no longer sliced to the band's wider ratio (that zoomed it in
+   on 1920 px and wider screens). Above 1540 px (660 px × 21/9) the scene is
+   centred at its own ratio and its sides fade into the dark band. */
+@media (min-width: 1541px) {
+  .of-alien-frame .ab-scene {
+    inset-inline: calc((100% - 1540px) / 2);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+}

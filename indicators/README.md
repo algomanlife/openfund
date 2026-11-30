@@ -68,8 +68,7 @@ open source (owner decision, 2026-11-28,
 
 | File | Licence |
 | --- | --- |
-| `Open algo v5.pine`, `pac v1.pine`, `Overlayslibrary.pine`, `sdk.pine` | Apache-2.0, "Copyright 2026 Openfund" ([LICENSE](LICENSE)) |
-| `smc-v1.pine` | CC BY-NC-SA 4.0, "© Openfund", as stated in the file |
+| `Open algo v5.pine`, `pac v1.pine`, `Overlayslibrary.pine`, `sdk.pine`, `smc-v1.pine` | Apache-2.0, "Copyright 2026 Openfund" ([LICENSE](LICENSE)) |
 
 Keep each file's header when you copy or change it. The PineTS runtime
 (AGPL-3.0-only) and Vela (Apache-2.0 with NOTICE) have their own terms,

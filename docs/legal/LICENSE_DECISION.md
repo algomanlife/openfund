@@ -85,8 +85,8 @@ These apply to every option, including A.
    cannot cover them.
 2. **Pine indicators: resolved.** Openfund owns the indicators and their
    libraries and publishes them as open source (owner decision 2026-11-28,
-   [ADR 0066](../decisions/0066-indicator-ownership.md)): Apache-2.0 for four
-   files, CC BY-NC-SA 4.0 for `smc-v1.pine` as it states
+   [ADR 0066](../decisions/0066-indicator-ownership.md)): Apache-2.0 for all
+   five files (`smc-v1.pine` since 2026-11-29, written independently)
    ([LICENSING.md item 3](LICENSING.md#pine-indicator-sources)).
 3. **AGPL scope** of the shipped chart bundle and the form of the section 13
    source offer ([PineTS](PINETS.md)).

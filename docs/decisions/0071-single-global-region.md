@@ -60,3 +60,18 @@ The owner decided to run Openfund as **one global region on Render**.
 - The backend loses its largest cross-cutting subsystem; the engineering
   modernization program (ADR 0068) has fewer files to make strict.
 - Historical reports and changelog entries keep their wording.
+
+## Implementation notes
+
+- **Stage B (backend).** `regional-sync.js`, `regional-admin.js`,
+  `regional-ownership.js` and `edge-client-ip.js` are removed, with the
+  `/sync/v1/*`, `/admin/regional/*` and `/accounts/remote` routes, the sync
+  worker, the mode switch (`POST /admin/runtime/mode`), the IRAN request
+  guard and the `sync` role. `region.js` accepts only `GLOBAL` and keeps the
+  database claim, the process roles and a read-only status. `/runtime/status`
+  and `GET /admin/runtime` report `GLOBAL` with the fixed mode
+  `GLOBAL_CONNECTED`. Payout transaction claims are local inserts. The
+  synchronization, ownership and mode tables and the account ownership fence
+  stay in `schema.sql`; with synchronization disabled (the default) the
+  outbox triggers write nothing. The canonical-host and geographic-routing
+  code is part of stage C.

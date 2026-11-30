@@ -37,6 +37,16 @@ const toBanner = async page => { await page.locator('[data-alien-banner]').first
       ok('pauses when scrolled out of view', await page.evaluate(() => document.querySelector('.ab-root').dataset.live === 'false'))
       await page.close()
     }
+    for (const width of [1920, 2560]) {
+      /* wide screens: the band stays full-bleed and the 21:9 scene keeps its ratio (not sliced/zoomed) */
+      const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme: 'dark' }); page.on('pageerror', e => errors.push(String(e)))
+      await page.goto(`${BASE}/en/rulebook`, { waitUntil: 'load' }); await toBanner(page)
+      const m = await page.evaluate(() => { const f = document.querySelector('.of-alien-frame').getBoundingClientRect(), s = document.querySelector('.ab-scene').getBoundingClientRect(), slot = document.querySelector('[data-alien-banner]').getBoundingClientRect()
+        return { band: Math.round(slot.width), vw: document.documentElement.clientWidth, frameH: Math.round(f.height), sceneW: Math.round(s.width), sceneH: Math.round(s.height) } })
+      ok(`${width}: band full-bleed, scene keeps 21:9 (no zoom)`, m.band >= m.vw - 1 && Math.abs(m.sceneW / m.sceneH - 2100 / (900 * 1.06)) < 0.08 && m.sceneW < m.band, JSON.stringify(m))
+      await page.locator('.of-alien-frame').screenshot({ path: path.join(OUT, `banner-en-dark-${width}.png`) })
+      await page.close()
+    }
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' }); page.on('pageerror', e => errors.push(String(e)))
       await page.goto(`${BASE}/fa/about`, { waitUntil: 'load' }); await page.evaluate(() => { document.documentElement.dataset.theme = 'light' })

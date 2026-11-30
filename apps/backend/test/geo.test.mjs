@@ -90,8 +90,8 @@ const ROUTES = routeInventory()
 
 test('route inventory covers the real API, including the authenticated reads', () => {
   assert.ok(ROUTES.length > 250, `found ${ROUTES.length} routes`)
-  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce', '/sync/v1/events',
-    '/sync/v1/hello', '/admin/regional', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
+  for (const path of ['/trading/state', '/trading/health', '/portfolio/overview', '/portfolio/trades', '/auth/me', '/auth/nonce',
+    '/admin/runtime', '/products/x1/overview', '/health', '/ready', '/version', '/runtime/status', '/runtime-config.js'])
     assert.ok(ROUTES.some(r => sample(r.path) === path), `${path} not in the inventory`)
 })
 
@@ -236,3 +236,4 @@ test('ingress report shows the caller its hops without trusting them', () => {
   const report = ingressReport({ headers: { 'x-forwarded-for': '203.0.113.9, 172.70.10.20' }, socket: { remoteAddress: '10.0.0.5' }, trustedCountry: 'IR' }, { source: 'cloudflare' })
   assert.deepEqual(report, { forwardedHops: 2, hopsFromRight: ['172.70.10.20', '203.0.113.9'], lastHopCloudflare: true, countrySource: 'cloudflare', country: 'IR' })
 })
+
