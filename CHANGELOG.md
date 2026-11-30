@@ -8,6 +8,7 @@
 
 - **Operator challenge decisions can no longer deadlock against the engine.** A pass, fail or void from the admin console locked the challenge row before the account row, the reverse of every engine path, so it could fail with `deadlock detected` while the engine was ticking the same account in another process. It now takes the account lock first. A regression test reproduces the inverted order.
 
+- **Footer banner on wide screens.** On screens wider than 1540 px the footer's alien-trader band stays full width, but the scene keeps its own 21:9 proportions, centred with its sides fading into the band, instead of being cropped and zoomed in to the band's wider shape (for example at 1920 and 2560 px).
 - **Catalog decisions reach production on every deploy.** The API service now runs `seed-plans` on every start (after `migrate`, before the server), so plan catalog v4 replaces the stored rows that still published the retired 5× reference leverage (ADR 0061); `npm run validate:blueprint` fails if that order changes. `seed-plans` uses the migration role when one is configured. Directus editorial content stays an owner action. The bug bounty page renders the published reward amounts from the first paint (crawlers, link previews and screen readers saw $0 before the count-up ran); the count-up is removed.
 - **One global region (ADR 0071, stage A).** Openfund runs as one region on Render. The second runtime's deploy workflows, infrastructure, provisioning and check scripts, `npm run infra:check` and the geographic-redirect readiness script are removed, and the release identity report covers the Web/API service and Backstage. ADRs 0031, 0032, 0033, 0042 and 0044 are superseded, and the second-region part of ADR 0043. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow.
 - **Spanish, French and German.** The site, the product pages and the trading terminal are available in `es`, `fr` and `de` (eight languages). Visitors from Spanish-, French- and German-speaking countries get their language on the first visit; a locale in the URL or a menu choice still wins. The language menu lists English first and Persian last. The new translations are machine-assisted and not yet reviewed by native translators. Support messages and search statistics accept the new locales (the schema replaces the locale CHECK constraints idempotently).
@@ -1600,5 +1601,6 @@ Notable changes are recorded here. Dates should use ISO 8601.
 - Restore FA-only two-product Home and Perpetual terminal availability; EN Home uses the existing Prop landing and unsupported product routes redirect.
 - Add TradingView as a labelled external market/news footer resource, without claiming a data integration or partnership.
 - Synchronize native light/dark terminal and Vela themes through the established preference and iframe lifecycle.
+
 
 
