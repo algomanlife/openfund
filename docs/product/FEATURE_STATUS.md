@@ -7,7 +7,7 @@ and desired Cloudflare policy follow ADR 0071. Browser navigation on former
 regional aliases points to `openfi.cloud`; APIs, callbacks and streams stay
 in place. Geographic redirect generation and region-choice cookies are
 removed; all eight language defaults remain. Source-level regression results
-and the remaining frontend/CMS, Backstage and operational blockers are in the
+and subsequent frontend/CMS and Backstage retirement increments are in the
 [engineering checklist](../reviews/v0.9.4/ENGINEERING.md).
 
 Open Oracle is **Completed (released in v0.9.0 and deployed on GLOBAL on 2026-11-27)** as the Openfund pricing service ([ADR 0059](../decisions/0059-open-oracle-pricing-service.md)): the backend market-data role aggregates three independent sources into one composite per market, the demo engine executes only on usable composites, and the public `/api/oracle/*` REST and SSE API serves them (GLOBAL `/api/oracle/status` reported 496 markets and 161 joined markets on 2026-11-27). **In Progress (in source, unreleased):** the catalog, candles, virtual order book and trades through `/api/oracle/markets…`, so the website and terminal read all market data from Open Oracle, and the Open Oracle mark in the terminal instead of venue names ([integration](../integrations/OPEN_ORACLE.md)).

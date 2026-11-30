@@ -335,7 +335,7 @@ test('configuration must be explicitly provisioned and production origins must u
   }), /HTTPS/)
 })
 
-test('system view shows both regions from public endpoints, never sending a credential to IRAN (ADR 0043)', async t => {
+test('system view reads only the configured global backend, ignoring retired peer configuration (ADR 0071)', async t => {
   const iranCalls = []
   const commit = 'a'.repeat(40)
   const global = createServer((req, res) => {
@@ -371,18 +371,18 @@ test('system view shows both regions from public endpoints, never sending a cred
   const login = await call('/api/login', { username: 'owner-fixture', password })
   const system = await call('/api/system', undefined, { Cookie: login.cookie.split(';')[0], 'X-CSRF-Token': login.body.csrf })
   assert.equal(system.status, 200)
-  const [g, i] = system.body.regions
+  assert.equal(system.body.regions.length, 1)
+  const [g] = system.body.regions
   assert.deepEqual([g.name, g.region, g.ready, g.engine, g.freshMarks], ['GLOBAL', 'GLOBAL', true, true, 300])
-  assert.deepEqual([i.name, i.region, i.reachable, i.ready, i.commit], ['IRAN', 'IRAN', true, false, commit], 'a redirecting probe is not followed')
-  assert.deepEqual(iranCalls.map(c => c.path).sort(), ['/ready', '/runtime/status', '/version'])
-  assert.ok(iranCalls.every(c => c.authorization === undefined && c.cookie === undefined && c.actor === undefined), 'no credential reaches the other region')
+  assert.deepEqual(iranCalls, [], 'no request reaches the retired peer, even with a stale setting')
   assert.ok(!JSON.stringify(system.body).includes(secret))
 })
 
-test('BACKSTAGE_IRAN_ORIGIN must be https in production', () => {
+test('retired peer environment is ignored; active production origins still require https', async () => {
   const base = { BACKSTAGE_ORIGIN: 'https://b.example', BACKSTAGE_BACKEND_ORIGIN: 'https://o.example', BACKSTAGE_DIRECTUS_ORIGIN: 'https://c.example',
-    BACKSTAGE_OWNER: 'owner', BACKSTAGE_BACKEND_TOKEN: 'x'.repeat(32), NODE_ENV: 'production' }
-  assert.throws(() => loadConfig({ ...base, BACKSTAGE_IRAN_ORIGIN: 'ftp://openfi.live' }), /BACKSTAGE_IRAN_ORIGIN|incomplete/)
+    BACKSTAGE_OWNER: 'owner', BACKSTAGE_BACKEND_TOKEN: 'x'.repeat(32), BACKSTAGE_PASSWORD_VERIFIER: await createVerifier('synthetic-password-long-enough'), NODE_ENV: 'production' }
+  assert.equal('iranBackend' in loadConfig({ ...base, BACKSTAGE_IRAN_ORIGIN: 'ftp://retired.invalid' }), false)
+  assert.throws(() => loadConfig({ ...base, BACKSTAGE_BACKEND_ORIGIN: 'http://o.example' }), /Invalid BACKSTAGE_BACKEND_ORIGIN/)
 })
 
 test('health reports the deployed commit (release identity) and nothing else', async t => {

@@ -4,6 +4,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
+import { runtimeConfigScript } from '../runtime-config.js'
 import { canonicalConfig, canonicalRedirect, canonicalHostMiddleware } from '../canonical-host.js'
 import { evaluate, canonicalCondition, toCloudflare, PAGE_LOCALES, PAGE_EXACT } from '../redirect-policy.js'
 import { defaultLocale } from '../geo-locale.js'
@@ -138,4 +140,14 @@ test('trusted country still determines language independently of infrastructure'
     assert.equal(redirect('openfi.cloud', `/${locale}/home`, { country }), null)
   }
   assert.equal(defaultLocale(trustedCountry({ 'cf-ipcountry': 'IR', 'x-forwarded-for': '203.0.113.9' }, '10.0.0.1')), 'en', 'forged country stays untrusted')
+})
+
+
+test('public runtime identity stays GLOBAL even when a retired environment hint is present', () => {
+  for (const region of ['GLOBAL', 'IRAN', 'iran', '', undefined]) {
+    const context = { window: {} }
+    vm.runInNewContext(runtimeConfigScript({ OPENFUND_REGION: region }, false, { geoLocale: 'fa' }), context)
+    assert.equal(context.window.__OPENFUND_RUNTIME_CONFIG__.region, 'GLOBAL')
+    assert.equal(context.window.__OPENFUND_RUNTIME_CONFIG__.geoLocale, 'fa')
+  }
 })

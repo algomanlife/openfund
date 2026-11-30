@@ -59,13 +59,10 @@ export function createGuides({ el, t, labels, button, field, badge, technical, n
   const ACCEPT = { video_mp4: 'video/mp4', video_webm: 'video/webm', image: 'image/png,image/jpeg,image/webp', poster: 'image/png,image/jpeg,image/webp', subtitles_fa: 'text/vtt,.vtt', subtitles_en: 'text/vtt,.vtt' }
   const LIMIT = { video_mp4: 8, video_webm: 8, image: 3, poster: 3, subtitles_fa: 0.2, subtitles_en: 0.2 }
   function editor(record) {
-    const r = record ?? { status: 'draft', regions: ['GLOBAL', 'IRAN'], cookie_days: 365, steps: [] }
+    const r = record ?? { status: 'draft', regions: ['GLOBAL'], cookie_days: 365, steps: [] }
     const steps = (r.steps ?? []).map(s => ({ ...s }))
     const name = el('input', { required: '', dir: 'ltr', pattern: '[a-z0-9][a-z0-9-]{2,59}', value: r.internal_name ?? '' })
     const cookieDays = el('input', { type: 'number', min: '1', max: '730', dir: 'ltr', value: String(r.cookie_days ?? 365) })
-    const regionBox = el('fieldset', { class: 'choices' }, el('legend', {}, t('campaignRegions')), ['GLOBAL', 'IRAN'].map(v => {
-      const input = el('input', { type: 'checkbox', value: v }); input.checked = (r.regions ?? []).includes(v); return el('label', { class: 'choice' }, input, el('span', {}, v))
-    }))
     const list = el('ol', { class: 'guide-steps' })
     const upload = (step, key, status) => el('input', { type: 'file', accept: ACCEPT[key], on: { change: async e => {
       const file = e.target.files?.[0]; if (!file) return
@@ -105,13 +102,13 @@ export function createGuides({ el, t, labels, button, field, badge, technical, n
       if (!password.value) { feedback.textContent = t('passwordRequired'); password.focus(); return }
       feedback.textContent = ''
       const guide = { internal_name: name.value.trim(), pages: ['terminal'], cookie_days: cookieDays.value,
-        regions: Array.from(regionBox.querySelectorAll('input:checked'), x => x.value), steps }
+        regions: r.regions ?? ['GLOBAL'], steps }
       try { await request('save', { id: r.id ?? null, status, password: password.value, guide }); dialog.close(); render(); announce('campaignSaved') }
       catch (error) { feedback.textContent = message(error) } finally { password.value = '' }
     }
     const form = el('form', { class: 'wide', on: { submit: e => e.preventDefault() } },
       el('h2', {}, t(record ? 'editGuide' : 'newGuide')),
-      field('internalName', name), field('guideCookieDays', cookieDays), regionBox, el('p', { class: 'muted' }, t('guideRules')),
+      field('internalName', name), field('guideCookieDays', cookieDays), el('p', { class: 'muted' }, t('guideRules')),
       list, el('div', { class: 'tools' }, button('guideAddStep', () => { steps.push({ media_kind: 'video' }); draw() })),
       field('password', password), feedback,
       el('div', { class: 'tools' }, button('cancel', () => dialog.close()), button('saveDraft', save('draft')), button('publish', save('published'), 'primary')))

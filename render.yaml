@@ -340,8 +340,6 @@ services:
         sync: false
       - key: BACKSTAGE_BACKEND_ORIGIN
         sync: false
-      - key: BACKSTAGE_IRAN_ORIGIN
-        value: "https://openfi.live"   # IRAN canonical origin: read-only regional status (public endpoints, no credential)
       - key: BACKSTAGE_DIRECTUS_ORIGIN
         sync: false
       - key: BACKSTAGE_OWNER

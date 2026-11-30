@@ -300,6 +300,22 @@
         ],
         "scope": "active"
       }
+    },
+    {
+      "id": "regional-application-selection",
+      "item": "Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-11-30",
+      "replacement": "Single GLOBAL runtime and published CMS snapshot fallback",
+      "note": "Existing CMS region metadata and known historical seed records remain preserved; clients exclude retired-only content. Database ownership fences remain.",
+      "gate": {
+        "files": [],
+        "text": [
+          "export (?:const|function) iranRegion\\b"
+        ],
+        "scope": "active"
+      }
     }
   ]
 }

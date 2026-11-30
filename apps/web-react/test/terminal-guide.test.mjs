@@ -40,7 +40,10 @@ test('selection: region and page must match; steps come in order; archived steps
     assert.equal(await g.selectGuide('en', async () => [{ ...GUIDE, pages: ['home'] }]), null)
     assert.equal(await g.selectGuide('en', async () => []), null, 'an empty published list means no guide, not the fallback')
   })
-  await withRegion('IRAN', async g => assert.equal(await g.selectGuide('fa', async () => [GUIDE]), null))
+  await withRegion('IRAN', async g => {
+    assert.ok(await g.selectGuide('fa', async () => [GUIDE]), 'stale runtime hints cannot switch infrastructure')
+    assert.equal(await g.selectGuide('fa', async () => [{ ...GUIDE, regions: ['IRAN'] }]), null, 'retired-only content is not activated globally')
+  })
 })
 
 test('copy: fa and en, other locales read en', async () => {

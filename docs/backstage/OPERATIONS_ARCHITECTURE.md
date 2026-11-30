@@ -17,7 +17,7 @@ evaluation reviews use the named operator workflow. Payments and real
 withdrawals preserve on-chain verification. The public support form
 writes structured submissions. It has no authenticated trader chat
 protocol or protected attachment store. Regional synchronization
-projects remote rows and fences account mutations at the home region.
+retains historical ownership metadata and fences account mutations to the global database.
 
 ## Initial integration
 
@@ -51,3 +51,12 @@ The dedicated backend route accepts only reward settlement, locks the request
 and verifies that the account is writable in GLOBAL before calling the existing
 finalized-transfer verifier and claim flow. Controlled test requests continue
 to use their dedicated simulation action. This change adds no schema migration.
+
+## Single runtime (ADR 0071)
+
+The system view queries only the configured GLOBAL backend. An old
+`BACKSTAGE_IRAN_ORIGIN` setting is ignored and no peer request is made.
+The `regions` response array contains one row for older client compatibility.
+Marketing and guide forms have no infrastructure selector; new content uses
+GLOBAL, and updates preserve existing region metadata without activating
+retired-only content. No historical CMS record is deleted or rewritten.

@@ -919,13 +919,11 @@ app.use(airdropRoutes({ pool, requireAuth, limit, audit }))
 app.use('/admin/airdrop', airdropAdminRoutes({ pool, audit }))
 const migrationPurgeTimer = setInterval(() => { purgeMigrationFiles(pool, migrationStorage).catch(e => console.error('[migration] purge', e.message)) }, 3_600_000)
 migrationPurgeTimer.unref()
-/* Openfund Premium League (GLOBAL owns tournament accounts; IRAN answers 404) */
+/* Openfund Premium League on the single global runtime. */
 const emailSender = createEmailSender(process.env)
-if (region.region === 'GLOBAL') {
-  await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e.message))
-  app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }))
-  app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
-}
+await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e.message))
+app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }))
+app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
@@ -1169,7 +1167,7 @@ if (hasRole(region, 'treasury')) treasury.start()
 /* Premium League: provision accounts at the start, sample equity for the
    leaderboard every 5 minutes, and mark the competition finished once every
    account has been settled by the engine at the end */
-const tournamentTimer = region.region === 'GLOBAL' && hasRole(region, 'engine') ? setInterval(() => {
+const tournamentTimer = hasRole(region, 'engine') ? setInterval(() => {
   provisionAtStart(pool).then(() => sampleEquity(pool, marketData)).catch(e => console.error('[tournament]', e.message))
 }, Math.max(Number(process.env.TOURNAMENT_SAMPLE_INTERVAL_MS) || 300_000, 5_000)) : null
 tournamentTimer?.unref()

@@ -86,3 +86,10 @@ The owner decided to run Openfund as **one global region on Render**.
   acceptance have not occurred. Backstage, frontend/CMS retirement and the
   remaining documentation are tracked in the
   [engineering checklist](../reviews/v0.9.4/ENGINEERING.md).
+
+- **Stage C, application slice.** Backstage's peer probing and its region
+  selectors are removed; global response compatibility and financial guards
+  stay. The browser CMS source order, guide and tournament presentation no
+  longer depend on a second runtime. The old regional-access announcement
+  is not seeded, rendered from cached CMS content, or resurrected on outage.
+  Existing CMS rows and historical database constraints remain intact.

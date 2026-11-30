@@ -4,7 +4,7 @@
  * module only collects input, previews it and shows exact outcomes. */
 import { arrow } from './dir-arrow.js'
 const LOCALES = [['fa', 'فارسی', 'rtl'], ['en', 'English', 'ltr'], ['ar', 'العربية', 'rtl'], ['ru', 'Русский', 'ltr'], ['zh-CN', '简体中文', 'ltr'], ['es', 'Español', 'ltr'], ['fr', 'Français', 'ltr'], ['de', 'Deutsch', 'ltr']]
-const PAGES = ['all', 'home', 'challenges', 'information', 'terminal', 'portfolio'], REGIONS = ['GLOBAL', 'IRAN']
+const PAGES = ['all', 'home', 'challenges', 'information', 'terminal', 'portfolio']
 
 export function createMarketing({ el, t, labels, button, field, badge, technical, number, date, dialog, announce, render, csrf }) {
   async function request(path, body) {
@@ -75,7 +75,7 @@ export function createMarketing({ el, t, labels, button, field, badge, technical
   /* ---------- editor with live preview ---------- */
   function editor(placement, record) {
     const isModal = placement === 'modal'
-    const r = record ?? { placement, status: 'draft', active: true, priority: 0, locales: ['fa'], regions: ['GLOBAL', 'IRAN'], pages: ['all'],
+    const r = record ?? { placement, status: 'draft', active: true, priority: 0, locales: ['fa'], regions: ['GLOBAL'], pages: ['all'],
       template: 'split', style: 'info', dismissible: true, delay_seconds: 12, frequency: 'session', frequency_days: 7, translations: [] }
     const name = el('input', { required: '', dir: 'ltr', pattern: '[a-z0-9][a-z0-9-]{2,59}', value: r.internal_name ?? '' })
     const template = el('select', { 'aria-label': t('template') }, ['split', 'image'].map(v => el('option', { value: v }, t('template_' + v)))); template.value = r.template ?? 'split'
@@ -84,7 +84,6 @@ export function createMarketing({ el, t, labels, button, field, badge, technical
     const priority = el('input', { type: 'number', min: '-1000', max: '1000', dir: 'ltr', value: String(r.priority ?? 0) })
     const starts = el('input', { type: 'datetime-local', dir: 'ltr', value: isoLocal(r.starts_at) }), ends = el('input', { type: 'datetime-local', dir: 'ltr', value: isoLocal(r.ends_at) })
     const locales = checkboxes('locales', LOCALES.map(l => l[0]), r.locales ?? [], v => LOCALES.find(l => l[0] === v)[1])
-    const regions = checkboxes('campaignRegions', REGIONS, r.regions ?? [])
     const pages = checkboxes('pages', isModal ? PAGES.filter(p => p !== 'terminal' && p !== 'portfolio') : PAGES, r.pages ?? [], v => t('page_' + v))
     const cta = el('input', { dir: 'ltr', maxlength: '500', placeholder: 'https://… or /fa/checkout', value: r.cta_url ?? '' })
     const coupon = el('input', { dir: 'ltr', maxlength: '40', value: r.coupon_code ?? '' }), couponState = el('span', { class: 'muted', role: 'status' })
@@ -158,7 +157,7 @@ export function createMarketing({ el, t, labels, button, field, badge, technical
       feedback.textContent = ''
       const campaign = {
         internal_name: name.value.trim(), placement, template: template.value, style: style.value, dismissible: dismissible.checked, priority: priority.value,
-        starts_at: fromLocal(starts.value), ends_at: fromLocal(ends.value), locales: checkedOf(locales), regions: checkedOf(regions), pages: checkedOf(pages),
+        starts_at: fromLocal(starts.value), ends_at: fromLocal(ends.value), locales: checkedOf(locales), regions: r.regions ?? ['GLOBAL'], pages: checkedOf(pages),
         cta_url: cta.value.trim() || null, coupon_code: coupon.value.trim() || null, delay_seconds: delay.value, frequency: frequency.value, frequency_days: days.value,
         image_desktop: images.image_desktop, image_mobile: images.image_mobile, active: r.active !== false,
         translations: checkedOf(locales).map(code => ({ language_code: code, ...Object.fromEntries(Object.entries(copy[code].inputs).map(([k, v]) => [k, v.value.trim() || null])) })),
@@ -175,7 +174,7 @@ export function createMarketing({ el, t, labels, button, field, badge, technical
         el('div', { class: 'editor-fields' },
           field('internalName', name), isModal ? field('template', template) : field('barStyle', style), field('priority', priority),
           el('div', { class: 'tools' }, field('campaignStartsAt', starts), field('campaignEndsAt', ends)), el('p', { class: 'muted' }, t('scheduleUtc')),
-          locales, regions, pages, field('ctaUrl', cta), el('div', { class: 'tools' }, field('couponCode', coupon), couponState),
+          locales, pages, field('ctaUrl', cta), el('div', { class: 'tools' }, field('couponCode', coupon), couponState),
           isModal ? el('div', { class: 'tools' }, field('delaySeconds', delay), field('frequency', frequency), field('frequencyDays', days)) : el('div', {}, el('label', { class: 'check' }, dismissible, ' ', t('barDismissible')), el('p', { class: 'muted' }, t('barDismissNote'))),
           isModal ? imagePicker('image_desktop') : null, isModal ? imagePicker('image_mobile') : null,
           Object.values(copy).map(c => c.box)),

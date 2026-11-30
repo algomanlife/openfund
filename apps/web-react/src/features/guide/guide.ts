@@ -16,7 +16,6 @@
  *    no identifier, SameSite=Lax, Secure on https, lifetime from Backstage;
  *  - titles and bodies exist in fa and en; other locales read en. */
 import { getCmsJson, directusUrl } from '../../cms/client'
-import { publicRuntimeConfig } from '../../config/runtime'
 import type { AppLocale } from '../../i18n/locales'
 
 interface RawStep {
@@ -43,7 +42,7 @@ const LOCAL = `${import.meta.env?.BASE_URL ?? '/'}assets/guides/`
    guide.json and media). Used only when Directus and the /cms snapshot both
    fail; an empty published list means editors removed the guide. */
 export const OFFLINE_GUIDE: RawGuide & { local: true } = {
-  id: 0, version: 1, cookie_days: 365, pages: ['terminal'], regions: ['GLOBAL', 'IRAN'], local: true,
+  id: 0, version: 1, cookie_days: 365, pages: ['terminal'], regions: ['GLOBAL'], local: true,
   steps: [
     { id: 'l1', sort: 1, status: 'published', media_kind: 'video', video_mp4: 'connect-wallet.mp4', video_webm: 'connect-wallet.webm', poster: 'connect-wallet.jpg',
       subtitles_fa: 'connect-wallet.fa.vtt', subtitles_en: 'connect-wallet.en.vtt',
@@ -86,13 +85,12 @@ export function normalizeGuide(raw: RawGuide & { local?: boolean }, locale: AppL
   }
 }
 
-/** The active terminal guide for this region, or null. */
+/** The active terminal guide for the global runtime, or null. */
 export async function selectGuide(locale: AppLocale, fetchList: (path: string) => Promise<RawGuide[] | null> = getCmsJson): Promise<Guide | null> {
   const fetched = await fetchList(GUIDE_PATH)
   const list: (RawGuide & { local?: boolean })[] = fetched ?? [OFFLINE_GUIDE]
-  const region = publicRuntimeConfig().region === 'IRAN' ? 'IRAN' : 'GLOBAL'
   for (const raw of list) {
-    if (!(raw.pages ?? []).includes('terminal') || !(raw.regions ?? []).includes(region)) continue
+    if (!(raw.pages ?? []).includes('terminal') || !(raw.regions ?? []).includes('GLOBAL')) continue
     const guide = normalizeGuide(raw, locale)
     if (guide) return guide
   }

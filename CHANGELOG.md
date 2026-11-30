@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Retired runtime removed from application paths.** Backstage no longer
+  probes a regional peer or offers infrastructure selectors. CMS fallback,
+  terminal guides and league presentation use the global runtime; old
+  regional-access announcements no longer appear, including during an outage.
+  Historical CMS metadata and financial safeguards are preserved.
+
 - **Single-region routing consolidation (v0.9.4 preparation).** Retired
   website aliases target the canonical Render site, preserving path and
   query. Removed geographic redirect generation and region-choice cookies;

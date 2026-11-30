@@ -131,3 +131,44 @@ historical evidence. Broader security, calendar, database, payment, chart,
 desktop and reliability workstreams remain open. Not publishable until all
 eligible workstreams and final acceptance gates are resolved or documented
 as blocked with evidence.
+
+## Second increment — application and Backstage retirement
+
+Status: IMPLEMENTED; dependency-free validation TESTED; full CI is the
+validation authority for dependency-backed and socket suites.
+
+- Backstage no longer reads or probes a peer origin, including when a stale
+  setting remains in an environment. The single GLOBAL status row stays for
+  response compatibility. Region-choice controls are removed from marketing
+  and guide editing; existing records keep their region metadata on save.
+- The browser CMS path has one source order: published CMS, then its
+  same-origin last-known-good snapshot. The public runtime identity is GLOBAL.
+- Removed the retired announcement fallback and its bootstrap creation. A
+  known previously published seed is excluded by stable internal name, without
+  deleting or overwriting editor-owned records. Language selection is unchanged.
+- Guides and tournament presentation no longer branch on a retired runtime.
+  The global backend's existing financial and registration gates remain.
+- Bitpin's remaining ticker is a separate read-only Persian public price
+  display, not an infrastructure fallback. It is retained under the task's
+  requirement to remove integrations exclusive to retired infrastructure.
+- Removed the unused Backstage peer-origin variable from Blueprint, local
+  example and active environment documentation.
+
+Validation: campaign/guide normalization and saved-write tests: 11 passed,
+exit 0. Configuration tests selected by exact name: 2 passed, exit 0.
+The complete Backstage HTTP suite was attempted: five cases could not bind
+loopback sockets (`listen EPERM`); this is an execution-environment limit,
+not a source defect. One added assertion initially expected the wrong error
+message and was corrected to the existing origin-validation contract.
+No socket tests were disabled or altered to bypass CI. Python syntax was
+checked with a writable temporary bytecode-cache prefix. Production JS parses.
+
+At first-increment commit `9ab7740735cf8810d63f70697d642b7e17923b73`, GitHub
+Actions run 46436489147 reported success for Web (React + Vite), Render
+Blueprint, production server dependency gate, secret scan, desktop IPC,
+Open Oracle's isolated suite and contracts. These observations do not claim
+acceptance of later commits or all workstreams. Full suites continue in CI.
+
+The owner's clarification confirms: local dependency, network and socket
+limitations are documented per test; all workstreams continue, full installs
+and builds run in Actions, and Render deployment is manual by the owner.
