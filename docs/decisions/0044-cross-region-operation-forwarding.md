@@ -1,6 +1,6 @@
 # ADR 0044 — Cross-region operation forwarding (one wallet, two regions)
 
-- **Status:** Proposed. Not implemented. Needs owner approval of the design,
+- **Status:** Superseded by [ADR 0071](0071-single-global-region.md) (2026-11-29): Openfund runs as one global region; the second runtime is retired. Previously: Proposed. Not implemented. Needs owner approval of the design,
   then regional sync activation ([ADR 0033](0033-regional-authority-and-synchronization.md) §3) before any production use.
 - **Date:** 2026-11-17
 - **Owner decision 2:** both regions operational, one identity, consistent

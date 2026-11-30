@@ -15,7 +15,7 @@ explicitly out of scope until the owner defines it.
 | Concern | Source of truth |
 | :--- | :--- |
 | Cloudflare zones, DNS, TLS and rules | [`infra/cloudflare/`](../../infra/cloudflare/README.md) |
-| Liara apps, roles, domains, GitHub environments | [`infra/liara-iran-runtime/stack.json`](../../infra/liara-iran-runtime/stack.json) |
+| Liara apps, roles, domains, GitHub environments | `infra/liara-iran-runtime/stack.json` |
 | Render services and variables | [`render.yaml`](../../render.yaml) |
 | Country → language | [`apps/backend/geo-locale.js`](../../apps/backend/geo-locale.js) |
 | Alias redirects in the application | [`apps/backend/canonical-host.js`](../../apps/backend/canonical-host.js) |
