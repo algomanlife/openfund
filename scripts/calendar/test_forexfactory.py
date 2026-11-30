@@ -18,6 +18,7 @@ class ForexFactoryAdapter(unittest.TestCase):
         self.assertEqual(result["events"][0]["actual"], "0")
         self.assertEqual(result["events"][0]["forecast"], "2.10%")
         self.assertEqual(result["events"][0]["datetime_utc"], "2035-03-05T12:30:00+00:00")
+        self.assertRegex(result["generatedAt"], r"\.\d{3}\+00:00$")
         self.assertFalse(result["coverage"]["complete"])
 
     def test_denied_export_creates_no_events_or_fake_complete_coverage(self):

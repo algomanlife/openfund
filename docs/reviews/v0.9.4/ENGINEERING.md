@@ -342,3 +342,11 @@ backend component. A payload declaring the component must include runner, pinned
 requirements, upstream licence and provenance or the image build fails. No
 release-integrity check, image smoke test, publication guard or permissions were
 relaxed; no image or intermediate release was published.
+
+
+Real-source validation run 46446715010 retrieved events but correctly rejected
+the producer envelope: Python datetime.isoformat emitted six fractional digits
+for generatedAt while calendarInstant permits milliseconds. The producer now
+serializes generatedAt with timespec=milliseconds and the actual parser test
+asserts that contract. The API timestamp validation and live-data gate remain
+strict. This was a source integration defect, not an environment limitation.

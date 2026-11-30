@@ -115,7 +115,7 @@ def retrieve(start, end, historical=True):
         selected[key] = {**event, **{k: previous[k] for k in ["actual", "forecast", "previous"] if not event.get(k) and previous.get(k)}}
     return {
         "version": 1, "source": {"name": "Forex Factory", "url": "https://www.forexfactory.com/calendar"},
-        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
         "coverage": {"from": start.isoformat(), "to": end.isoformat(), "complete": False},
         "events": list(selected.values()), "retrieval": observations,
     }
