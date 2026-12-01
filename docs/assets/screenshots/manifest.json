@@ -7622,7 +7622,7 @@
       },
       "session": "anonymous; disposable synthetic support request",
       "capturedAt": "2026-12-01T20:30:11.057601+00:00",
-      "source": "Task SP work branch based on 4bc35f2; production React build served by the matching backend at 127.0.0.1:18083; disposable PostgreSQL 17 on port 55473",
+      "source": "Task SP implementation f7442c37f891f69cc77c602cc9d03115ee17f5d1; production React build served by the matching backend at 127.0.0.1:18083; disposable PostgreSQL 17 on port 55473",
       "state": "Real anonymous submission and operator reply, read-only reference lookup; no intercepted responses or personal wallet data. Element capture.",
       "sha256": "9d27f5283c36a00af67b49a4dfef2b4e37998e48013855fe2c1667b19d55c0db"
     },
@@ -7635,7 +7635,7 @@
       },
       "session": "anonymous; disposable synthetic support request",
       "capturedAt": "2026-12-01T20:30:11.058290+00:00",
-      "source": "Task SP work branch based on 4bc35f2; production React build served by the matching backend at 127.0.0.1:18083; disposable PostgreSQL 17 on port 55473",
+      "source": "Task SP implementation f7442c37f891f69cc77c602cc9d03115ee17f5d1; production React build served by the matching backend at 127.0.0.1:18083; disposable PostgreSQL 17 on port 55473",
       "state": "Real anonymous submission and operator reply, read-only reference lookup; no intercepted responses or personal wallet data. Element capture.",
       "sha256": "acf026b043d3556a30ae942b65fc5d69575ee4d854bd964f43d9fc8484eefec5"
     }
