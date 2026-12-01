@@ -16,6 +16,10 @@ test('economic title translations cover seven added locales without rewriting or
   assert.ok(Object.values(speech).every(value => value.includes('Lagarde') && value.includes('ECB')))
   const flash = calendarTitleTranslations('Core CPI Flash Estimate y/y')
   assert.match(flash.fa, /برآورد اولیه/)
+  const election = calendarTitleTranslations('Spanish Parliamentary Election')
+  assert.equal(Object.keys(election).length, 7)
+  assert.match(election.fa, /انتخابات پارلمانی/)
+  assert.match(election.es, /Elecciones parlamentarias/)
 })
 test('editor-provided event translations override terminology; unknown text remains explicit original', () => {
   const event = normalizeCalendarEvent({ startsAt: '2035-03-01T00:00:00Z', currency: 'USD', title: 'CPI m/m',

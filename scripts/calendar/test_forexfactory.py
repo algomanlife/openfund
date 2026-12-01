@@ -7,6 +7,19 @@ from src.forexfactory.providers.http import HttpResult
 
 
 class ForexFactoryAdapter(unittest.TestCase):
+    def test_explicit_iana_source_timezone_preserves_winter_and_summer_instants(self):
+        for day, expected in [("2035-01-15", "16:30:00+00:00"), ("2035-07-16", "15:30:00+00:00")]:
+            html = "<script>var settings = {timezone_name: 'America/Los_Angeles'};</script>" + "<table><tr class='calendar__row'><td class='calendar__time'>8:30am</td><td class='calendar__currency'>USD</td><td class='calendar__event'>Synthetic timezone only</td><td class='calendar__actual'>0</td></tr></table>"
+            rows = runner.parse_source_html(html, "https://www.forexfactory.com/calendar", datetime.fromisoformat(day).replace(tzinfo=timezone.utc), "UTC")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["datetime_utc"], day + "T" + expected)
+            self.assertEqual(rows[0]["actual"], "0")
+
+    def test_missing_invalid_and_conflicting_source_timezones_are_refused(self):
+        for html in ["<p>no metadata</p>", "timezone: '-8'", "timezone_name: 'Invalid/Nowhere'", "timezone_name: 'UTC'; timezone_name: 'America/Los_Angeles'"]:
+            with self.assertRaises(runner.ProviderError):
+                runner.source_timezone(html)
+
     def test_pinned_source_is_intact(self):
         runner.verify_source()
 

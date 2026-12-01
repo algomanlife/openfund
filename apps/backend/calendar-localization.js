@@ -2,6 +2,7 @@
    observation values stay unchanged. Unknown source copy remains explicit. */
 const locales = ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const dictionary = {
+  'Parliamentary Election': ['انتخابات پارلمانی','الانتخابات البرلمانية','Парламентские выборы','议会选举','Elecciones parlamentarias','Élections législatives','Parlamentswahl'],
   'CPI': ['شاخص قیمت مصرف‌کننده','مؤشر أسعار المستهلك','Индекс потребительских цен','消费者价格指数','Índice de precios al consumidor','Indice des prix à la consommation','Verbraucherpreisindex'],
   'PPI': ['شاخص قیمت تولیدکننده','مؤشر أسعار المنتجين','Индекс цен производителей','生产者价格指数','Índice de precios al productor','Indice des prix à la production','Erzeugerpreisindex'],
   'GDP': ['تولید ناخالص داخلی','الناتج المحلي الإجمالي','ВВП','国内生产总值','PIB','PIB','BIP'],

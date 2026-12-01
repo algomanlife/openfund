@@ -54,8 +54,11 @@ succeeds. No alternate provider, saved sample, CAPTCHA solver, credential spoof
 or fabricated observation is used.
 
 Forex Factory defaults HTML timezone by visitor location. The adapter rejects
-HTML without explicit UTC metadata rather than silently interpreting local times
-as UTC. JSON entries require their own explicit offset. Incomplete windows stay
+HTML without explicit supported IANA timezone metadata rather than silently
+interpreting local times as UTC. The actual source may declare
+`America/Los_Angeles`; its date-specific daylight-saving offset is preserved by
+the upstream normalizer. Missing, conflicting or invalid timezone names are
+refused. JSON entries require their own explicit offset. Incomplete windows stay
 labelled incomplete and never grant commercial eligibility.
 
 ## API, persistence and display

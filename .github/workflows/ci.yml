@@ -1133,11 +1133,16 @@ jobs:
       - run: npm ci --prefix apps/backend
       - name: Select PostgreSQL 17 client tools
         run: |
-          if [ ! -x /usr/lib/postgresql/17/bin/pg_dump ]; then
-            sudo apt-get update
-            sudo apt-get install -y postgresql-client-17
-          fi
-          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/pg17-bin"
+          for tool in psql pg_dump pg_restore; do
+            cat > "$RUNNER_TEMP/pg17-bin/$tool" <<'SH'
+          #!/bin/sh
+          exec docker run --rm --network host --user "$(id -u):$(id -g)" \
+            --volume "$PWD:$PWD" --workdir "$PWD" postgres:17-alpine "$(basename "$0")" "$@"
+          SH
+            chmod +x "$RUNNER_TEMP/pg17-bin/$tool"
+          done
+          echo "$RUNNER_TEMP/pg17-bin" >> "$GITHUB_PATH"
       - name: Apply additive schema twice and seed disposable catalog
         run: |
           npm --prefix apps/backend run migrate

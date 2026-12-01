@@ -9,6 +9,7 @@ import sys
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
@@ -24,6 +25,21 @@ from src.forexfactory.providers.base import ProviderError
 
 EXPORT = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 LIMIT = 2 * 1024 * 1024
+
+
+def source_timezone(html):
+    """Require explicit source IANA metadata; never infer timezone from caller IP."""
+    names = set(re.findall(r'''\btimezone_name["']?\s*[:=]\s*["']([A-Za-z0-9_/+\-]{1,64})["']''', html))
+    if not names and re.search(r'''(?:timezone|time_zone|timeZone)["']?\s*[:=]\s*["'](?:UTC|Etc/UTC)["']''', html):
+        names.add("UTC")
+    if len(names) == 1:
+        name = next(iter(names))
+        try:
+            ZoneInfo(name)
+            return name
+        except (ZoneInfoNotFoundError, ValueError):
+            pass
+    raise ProviderError("source_timezone_unverified", "HTML source did not establish a unique supported timezone")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -50,19 +66,24 @@ def fetch_url(url, headers=None, timeout=15):
             issue = classify_http_calendar(result)
             if issue:
                 raise ProviderError(issue, "Forex Factory HTML returned " + issue)
-        if url != EXPORT and not re.search(r'''(?:timezone|time_zone|timeZone)["']?\s*[:=]\s*["'](?:UTC|Etc/UTC)["']''', result.text):
-            # FF defaults timezone by visitor country. Never silently reinterpret
-            # an unconfirmed HTML time as UTC, even for informational display.
-            markers = re.findall(r".{0,30}(?:timezone|time_zone|timeZone|data-timestamp|gmtOffset).{0,100}", result.text)[:8]
-            print(json.dumps({"sourceDiagnostic": {"title": extract_title(result.text), "timezoneMarkers": markers}}), file=sys.stderr)
-            raise ProviderError("source_timezone_unverified", "HTML source did not establish UTC timezone")
+        if url != EXPORT:
+            source_timezone(result.text)
         return result
 
 
-# Keep upstream source byte-identical. Supply bounded, honest HTTP transport
-# at the adapter seam; both real upstream providers still perform parsing.
+# Supply bounded transport and source-confirmed timezone at adapter seams.
+# The separately documented upstream patch only changes diagnostic body text.
 forexfactory_html.fetch_url = fetch_url
 forexfactory_export.fetch_url = fetch_url
+_parse_calendar_html = forexfactory_html.parse_calendar_html
+
+
+def parse_source_html(html, base_url, fallback_date, _requested_timezone):
+    zone = source_timezone(html)
+    return _parse_calendar_html(html, base_url, fallback_date.replace(tzinfo=ZoneInfo(zone)), zone)
+
+
+forexfactory_html.parse_calendar_html = parse_source_html
 
 
 def verify_source():

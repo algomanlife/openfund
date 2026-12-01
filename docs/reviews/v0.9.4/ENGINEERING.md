@@ -395,3 +395,16 @@ Recovery uses a shared exported read-only snapshot for dump/counts/schema and
 streams its checksum. Capital obligations include pending fee refunds,
 unconfirmed payment refund cases and verified unallocated value, with conservative
 upward cent rounding; no business price, eligibility or frozen rule changes.
+
+
+Current-head live run 46581080744 installed Python dependencies and passed all
+five adapter cases, including the upstream HTML parser correction. It retrieved
+107 real weekly events, then failed the translation gate on the newly introduced
+Spanish Parliamentary Election. Seven locale translations and a regression were
+added. Its HTML diagnostic established explicit America/Los_Angeles metadata;
+the adapter now uses that validated IANA zone with date-specific DST instead of
+requiring the source to be UTC. Missing/conflicting/invalid metadata remains an
+error. New winter/summer parser regressions require the actual CI interpreter.
+The recovery job failed before the drill because the Ubuntu apt catalog lacked
+postgresql-client-17. Client commands now use the same postgres:17-alpine image
+as the service, under the runner UID, preserving the complete restore check.
