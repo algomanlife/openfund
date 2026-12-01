@@ -61,4 +61,6 @@ test('the wordmark is language-neutral, so added locales never report it as untr
   const m = { exports: {} }; new Function('module', 'exports', 'require', outputFiles[0].text)(m, m.exports, require)
   for (const text of [BRAND_WORDMARK, ` ${BRAND_WORDMARK} `, `${BRAND_WORDMARK} / Openfund Prop`]) assert.ok(m.exports.isLanguageNeutral(text), text)
   assert.ok(!m.exports.isLanguageNeutral('OpenFi home'))
+  /* provider names in the footer credits are brands, never translated */
+  for (const brand of ['Forex Factory', 'Hyperliquid', 'GMX', 'Arbitrum Sepolia']) assert.ok(m.exports.isLanguageNeutral(brand), brand)
 })
