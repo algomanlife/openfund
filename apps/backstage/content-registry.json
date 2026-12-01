@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5153,
+    "uniqueRecords": 5154,
     "mappedCalls": 2410,
     "exceptions": 63,
     "validationFindings": 0,
@@ -1271,7 +1271,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 82,
+          "line": 83,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2113,7 +2113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 568,
+          "line": 569,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2260,7 +2260,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 247,
+          "line": 248,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2427,7 +2427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 726,
+          "line": 727,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2947,7 +2947,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3047,7 +3047,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 391,
+          "line": 392,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3368,7 +3368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 94,
+          "line": 95,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3475,7 +3475,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 134,
+          "line": 135,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3969,7 +3969,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 62,
+          "line": 63,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -4879,7 +4879,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 498,
+          "line": 499,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5154,7 +5154,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 555,
+          "line": 556,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5174,7 +5174,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 512,
+          "line": 513,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5621,7 +5621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 663,
+          "line": 664,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5955,7 +5955,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 755,
+          "line": 756,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7576,14 +7576,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 598,
+          "line": 599,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 651,
+          "line": 652,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7630,7 +7630,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 66,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8118,7 +8118,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 107,
+          "line": 108,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8158,7 +8158,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 209,
+          "line": 210,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8178,7 +8178,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 93,
+          "line": 94,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8318,7 +8318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 40,
+          "line": 41,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9141,7 +9141,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 60,
+          "line": 61,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9510,7 +9510,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 773,
+          "line": 774,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9770,7 +9770,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 112,
+          "line": 113,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10593,7 +10593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 83,
+          "line": 84,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10814,7 +10814,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 756,
+          "line": 757,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -11168,7 +11168,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11857,7 +11857,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 36,
+          "line": 37,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12472,7 +12472,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 209,
+          "line": 210,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -13695,7 +13695,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 23,
+          "line": 24,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13962,7 +13962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 390,
+          "line": 391,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -14529,7 +14529,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14790,7 +14790,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 393,
+          "line": 394,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -15357,7 +15357,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 51,
+          "line": 52,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15481,6 +15481,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.218f81a5559c630d",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "حساب چالش",
+      "en": "Challenge account",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/planNames.ts",
+          "line": 9,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -15697,7 +15717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 752,
+          "line": 753,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -15844,7 +15864,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 53,
+          "line": 54,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15984,7 +16004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 547,
+          "line": 548,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -16204,7 +16224,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 159,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16644,7 +16664,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 53,
+          "line": 54,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -16664,7 +16684,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 29,
+          "line": 30,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16684,7 +16704,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 41,
+          "line": 42,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16784,7 +16804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 138,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17219,7 +17239,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 37,
+          "line": 38,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17393,7 +17413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 231,
+          "line": 232,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -17853,7 +17873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 57,
+          "line": 58,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18093,7 +18113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 392,
+          "line": 393,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18193,7 +18213,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 23,
+          "line": 24,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18333,7 +18353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 37,
+          "line": 38,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18753,7 +18773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 71,
+          "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18820,7 +18840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 706,
+          "line": 707,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18940,7 +18960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 49,
+          "line": 50,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -19060,7 +19080,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 592,
+          "line": 593,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -19301,7 +19321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19675,7 +19695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 49,
+          "line": 50,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19895,7 +19915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -19976,7 +19996,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 121,
+          "line": 122,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20016,7 +20036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 31,
+          "line": 32,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20176,7 +20196,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 58,
+          "line": 59,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20196,7 +20216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 45,
+          "line": 46,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20336,28 +20356,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 571,
+          "line": 572,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 633,
+          "line": 634,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 749,
+          "line": 750,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 230,
+          "line": 231,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21812,7 +21832,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 86,
+          "line": 87,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22286,7 +22306,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 65,
+          "line": 66,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22433,7 +22453,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 612,
+          "line": 613,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -22760,7 +22780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 484,
+          "line": 485,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23276,21 +23296,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 48,
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 51,
+          "line": 52,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 64,
+          "line": 65,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23310,7 +23330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 42,
+          "line": 43,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23444,7 +23464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 779,
+          "line": 780,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24159,7 +24179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 73,
+          "line": 74,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24367,7 +24387,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 203,
+          "line": 204,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24481,7 +24501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 27,
+          "line": 28,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24588,14 +24608,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 137,
+          "line": 138,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 148,
+          "line": 149,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24675,7 +24695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 719,
+          "line": 720,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25035,7 +25055,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 771,
+          "line": 772,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25175,7 +25195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 618,
+          "line": 619,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25894,7 +25914,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 43,
+          "line": 44,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25914,7 +25934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 402,
+          "line": 403,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26094,7 +26114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 576,
+          "line": 577,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26134,7 +26154,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 630,
+          "line": 631,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27324,14 +27344,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 164,
+          "line": 165,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27619,7 +27639,7 @@
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 35,
+          "line": 36,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27667,7 +27687,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 469,
+          "line": 470,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27988,7 +28008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 468,
+          "line": 469,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28068,7 +28088,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28242,7 +28262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28362,7 +28382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 190,
+          "line": 191,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28562,7 +28582,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29457,7 +29477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 195,
+          "line": 196,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29631,7 +29651,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 55,
+          "line": 56,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29791,7 +29811,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 184,
+          "line": 185,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29891,7 +29911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 26,
+          "line": 27,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30172,7 +30192,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 49,
+          "line": 50,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30212,14 +30232,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 41,
+          "line": 42,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30479,7 +30499,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 60,
+          "line": 61,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30679,7 +30699,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31053,7 +31073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31533,14 +31553,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 167,
+          "line": 168,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 174,
+          "line": 175,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -32688,7 +32708,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 92,
+          "line": 93,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -33175,7 +33195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33462,7 +33482,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 149,
+          "line": 150,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -33562,7 +33582,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 105,
+          "line": 106,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34043,7 +34063,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34391,7 +34411,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34472,7 +34492,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 59,
+          "line": 60,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34512,7 +34532,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 636,
+          "line": 637,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34652,7 +34672,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 90,
+          "line": 91,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -35113,7 +35133,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 69,
+          "line": 70,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35923,7 +35943,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 637,
+          "line": 638,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -36371,7 +36391,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 77,
+          "line": 78,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -36765,7 +36785,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 60,
+          "line": 61,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -36845,7 +36865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 85,
+          "line": 86,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -37682,7 +37702,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 573,
+          "line": 574,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -37702,7 +37722,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 32,
+          "line": 33,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37842,7 +37862,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 175,
+          "line": 176,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38136,7 +38156,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 632,
+          "line": 633,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38203,7 +38223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38643,7 +38663,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 169,
+          "line": 170,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39554,14 +39574,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 33,
+          "line": 34,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39695,7 +39715,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 51,
+          "line": 52,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39916,7 +39936,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 31,
+          "line": 32,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39930,7 +39950,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 78,
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39997,7 +40017,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 38,
+          "line": 39,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40552,7 +40572,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 22,
+          "line": 23,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40739,7 +40759,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 681,
+          "line": 682,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -40881,7 +40901,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 22,
+          "line": 23,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41522,7 +41542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 91,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41762,7 +41782,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 139,
+          "line": 140,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42463,7 +42483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42490,7 +42510,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42604,7 +42624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 635,
+          "line": 636,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42718,7 +42738,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 233,
+          "line": 234,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43059,7 +43079,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 47,
+          "line": 48,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43413,7 +43433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 52,
+          "line": 53,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43580,7 +43600,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43780,7 +43800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 53,
+          "line": 54,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43860,7 +43880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 66,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44020,7 +44040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 215,
+          "line": 216,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44080,7 +44100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 217,
+          "line": 218,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44260,7 +44280,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 22,
+          "line": 23,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44828,7 +44848,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 67,
+          "line": 68,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -45023,7 +45043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 42,
+          "line": 43,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45157,7 +45177,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -45478,7 +45498,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 47,
+          "line": 48,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45658,7 +45678,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 87,
+          "line": 88,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45718,7 +45738,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 43,
+          "line": 44,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45986,7 +46006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 194,
+          "line": 195,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46166,7 +46186,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 620,
+          "line": 621,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46446,7 +46466,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 55,
+          "line": 56,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46900,7 +46920,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 685,
+          "line": 686,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46960,7 +46980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 94,
+          "line": 95,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47020,7 +47040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 65,
+          "line": 66,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47147,7 +47167,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47348,7 +47368,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 688,
+          "line": 689,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47395,7 +47415,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 67,
+          "line": 68,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47575,7 +47595,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 81,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48446,7 +48466,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 66,
+          "line": 67,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49115,7 +49135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 58,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49643,7 +49663,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 494,
+          "line": 495,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -49750,7 +49770,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 60,
+          "line": 61,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -49790,7 +49810,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 86,
+          "line": 87,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50171,7 +50191,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 59,
+          "line": 60,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50318,7 +50338,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 751,
+          "line": 752,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51026,7 +51046,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51373,7 +51393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 232,
+          "line": 233,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51393,7 +51413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 448,
+          "line": 449,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52102,7 +52122,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 163,
+          "line": 164,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52322,7 +52342,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 765,
+          "line": 766,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53023,7 +53043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 132,
+          "line": 133,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53043,7 +53063,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 28,
+          "line": 29,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53103,7 +53123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 108,
+          "line": 109,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53477,7 +53497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 702,
+          "line": 703,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53965,7 +53985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 40,
+          "line": 41,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54400,7 +54420,7 @@
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 57,
+          "line": 58,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54414,7 +54434,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 62,
+          "line": 63,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55008,7 +55028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 752,
+          "line": 753,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55195,7 +55215,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 43,
+          "line": 44,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55262,7 +55282,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 228,
+          "line": 229,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55362,7 +55382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 739,
+          "line": 740,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55382,14 +55402,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 575,
+          "line": 576,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 637,
+          "line": 638,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56130,14 +56150,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 603,
+          "line": 604,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 652,
+          "line": 653,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56646,7 +56666,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 30,
+          "line": 31,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -56766,7 +56786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 754,
+          "line": 755,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56947,7 +56967,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 188,
+          "line": 189,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57029,7 +57049,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57843,7 +57863,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 724,
+          "line": 725,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57863,14 +57883,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 221,
+          "line": 222,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 224,
+          "line": 225,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57890,7 +57910,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 140,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58297,7 +58317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 39,
+          "line": 40,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58524,7 +58544,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 201,
+          "line": 202,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -59332,7 +59352,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 55,
+          "line": 56,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59830,7 +59850,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59977,7 +59997,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 397,
+          "line": 398,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60077,7 +60097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 51,
+          "line": 52,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60473,14 +60493,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 595,
+          "line": 596,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 650,
+          "line": 651,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60760,7 +60780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60867,7 +60887,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61229,7 +61249,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 50,
+          "line": 51,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61249,7 +61269,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61963,7 +61983,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 712,
+          "line": 713,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62103,7 +62123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 39,
+          "line": 40,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62197,7 +62217,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 663,
+          "line": 664,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62404,7 +62424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 32,
+          "line": 33,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62431,7 +62451,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 52,
+          "line": 53,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62765,7 +62785,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62972,7 +62992,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 203,
+          "line": 204,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63072,7 +63092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 23,
+          "line": 24,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63700,7 +63720,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 689,
+          "line": 690,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64080,7 +64100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 692,
+          "line": 693,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64227,7 +64247,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 764,
+          "line": 765,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64267,7 +64287,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64447,7 +64467,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 97,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64794,7 +64814,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 533,
+          "line": 534,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64914,7 +64934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 554,
+          "line": 555,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65274,21 +65294,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 608,
+          "line": 609,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 653,
+          "line": 654,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 663,
+          "line": 664,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65615,7 +65635,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 712,
+          "line": 713,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65722,7 +65742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 56,
+          "line": 57,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65869,7 +65889,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 58,
+          "line": 59,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -66009,14 +66029,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 178,
+          "line": 179,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -66157,7 +66177,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 88,
+          "line": 89,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66631,7 +66651,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 103,
+          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67192,7 +67212,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 67,
+          "line": 68,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -67399,7 +67419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 583,
+          "line": 584,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -67419,7 +67439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 56,
+          "line": 57,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67933,14 +67953,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 583,
+          "line": 584,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 152,
+          "line": 153,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -68014,7 +68034,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 122,
+          "line": 123,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68575,7 +68595,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 58,
+          "line": 59,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68703,7 +68723,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 58,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69023,7 +69043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 28,
+          "line": 29,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69477,7 +69497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69497,7 +69517,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 396,
+          "line": 397,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69571,7 +69591,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 770,
+          "line": 771,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70066,7 +70086,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 752,
+          "line": 753,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70333,7 +70353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 83,
+          "line": 84,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71554,7 +71574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 55,
+          "line": 56,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71594,7 +71614,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 30,
+          "line": 31,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71754,7 +71774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 680,
+          "line": 681,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71781,7 +71801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 499,
+          "line": 500,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71882,7 +71902,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 35,
+          "line": 36,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72311,7 +72331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 497,
+          "line": 498,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72491,7 +72511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 222,
+          "line": 223,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72605,7 +72625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 20,
+          "line": 21,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72752,7 +72772,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 45,
+          "line": 46,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72852,7 +72872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 91,
+          "line": 92,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73060,7 +73080,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 638,
+          "line": 639,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73160,7 +73180,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 47,
+          "line": 48,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73985,7 +74005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 714,
+          "line": 715,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74340,7 +74360,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 733,
+          "line": 734,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74460,7 +74480,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 679,
+          "line": 680,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74480,7 +74500,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 511,
+          "line": 512,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74520,7 +74540,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 692,
+          "line": 693,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74861,7 +74881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 39,
+          "line": 40,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74942,7 +74962,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 505,
+          "line": 506,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -75044,7 +75064,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 544,
+          "line": 545,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -75184,7 +75204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 21,
+          "line": 22,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75499,7 +75519,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76497,7 +76517,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 174,
+          "line": 175,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76617,7 +76637,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 665,
+          "line": 666,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76657,7 +76677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 124,
+          "line": 125,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77204,7 +77224,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 496,
+          "line": 497,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77444,7 +77464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 76,
+          "line": 77,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77484,7 +77504,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 37,
+          "line": 38,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77584,7 +77604,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 746,
+          "line": 747,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -78219,7 +78239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78646,14 +78666,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 196,
+          "line": 197,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 132,
+          "line": 133,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79303,7 +79323,7 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 18,
+          "line": 19,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79792,7 +79812,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 22,
+          "line": 23,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80896,7 +80916,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 59,
+          "line": 60,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80936,7 +80956,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 102,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -81196,7 +81216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 164,
+          "line": 165,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -81550,14 +81570,14 @@
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82300,7 +82320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 36,
+          "line": 37,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82520,7 +82540,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 56,
+          "line": 57,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82780,7 +82800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 26,
+          "line": 27,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83000,7 +83020,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 548,
+          "line": 549,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -83641,7 +83661,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 738,
+          "line": 739,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85687,7 +85707,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 539,
+          "line": 540,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85707,7 +85727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 55,
+          "line": 56,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86201,7 +86221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 133,
+          "line": 134,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86904,14 +86924,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 486,
+          "line": 487,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 140,
+          "line": 141,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -87159,7 +87179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87246,7 +87266,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 44,
+          "line": 45,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88612,7 +88632,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 760,
+          "line": 761,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -88946,7 +88966,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 19,
+          "line": 20,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89173,7 +89193,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 574,
+          "line": 575,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89293,7 +89313,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89327,7 +89347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 516,
+          "line": 517,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89481,7 +89501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 704,
+          "line": 705,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90050,7 +90070,7 @@
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 20,
+          "line": 21,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90564,7 +90584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 40,
+          "line": 41,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91058,7 +91078,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 73,
+          "line": 74,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91138,7 +91158,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 52,
+          "line": 53,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91338,7 +91358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 479,
+          "line": 480,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91952,7 +91972,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 469,
+          "line": 470,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92015,7 +92035,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 129,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92115,7 +92135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 761,
+          "line": 762,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92296,7 +92316,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 698,
+          "line": 699,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92463,7 +92483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 355,
+          "line": 356,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92838,7 +92858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 767,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92932,7 +92952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 76,
+          "line": 77,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -93615,7 +93635,7 @@
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 35,
+          "line": 36,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93629,42 +93649,42 @@
         },
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 27,
+          "line": 28,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 521,
+          "line": 522,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 570,
+          "line": 571,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 572,
+          "line": 573,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 634,
+          "line": 635,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 750,
+          "line": 751,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94574,7 +94594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 66,
+          "line": 67,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94694,7 +94714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 588,
+          "line": 589,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -95088,21 +95108,21 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 467,
+          "line": 468,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 467,
+          "line": 468,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 783,
+          "line": 784,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -95322,7 +95342,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 203,
+          "line": 204,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -96017,7 +96037,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 96,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97018,7 +97038,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 558,
+          "line": 559,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -97619,7 +97639,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97986,7 +98006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 695,
+          "line": 696,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98106,7 +98126,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 31,
+          "line": 32,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98620,7 +98640,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 705,
+          "line": 706,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98740,7 +98760,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 44,
+          "line": 45,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98860,7 +98880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 763,
+          "line": 764,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98880,7 +98900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 56,
+          "line": 57,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99140,7 +99160,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 106,
+          "line": 107,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -99320,7 +99340,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 92,
+          "line": 93,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100308,7 +100328,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 158,
+          "line": 159,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100482,7 +100502,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 33,
+          "line": 34,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100522,7 +100542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 94,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100589,7 +100609,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 621,
+          "line": 622,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100609,7 +100629,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 33,
+          "line": 34,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100991,7 +101011,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 62,
+          "line": 63,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101738,7 +101758,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 108,
+          "line": 109,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101832,7 +101852,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 757,
+          "line": 758,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101852,7 +101872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 38,
+          "line": 39,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102213,7 +102233,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 41,
+          "line": 42,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102500,7 +102520,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 84,
+          "line": 85,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102540,7 +102560,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 69,
+          "line": 70,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102823,7 +102843,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 645,
+          "line": 646,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102837,7 +102857,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 229,
+          "line": 230,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102879,7 +102899,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 131,
+          "line": 132,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103086,7 +103106,7 @@
         },
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 116,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103126,7 +103146,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 21,
+          "line": 22,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103726,7 +103746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 703,
+          "line": 704,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104180,7 +104200,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104694,7 +104714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 748,
+          "line": 749,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104754,7 +104774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 762,
+          "line": 763,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104854,7 +104874,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104881,7 +104901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 29,
+          "line": 30,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105102,7 +105122,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 124,
+          "line": 125,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105456,7 +105476,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 679,
+          "line": 680,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105890,7 +105910,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 469,
+          "line": 470,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106517,7 +106537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 619,
+          "line": 620,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106537,7 +106557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 27,
+          "line": 28,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106644,7 +106664,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 42,
+          "line": 43,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106944,7 +106964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 784,
+          "line": 785,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107084,7 +107104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 703,
+          "line": 704,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107104,7 +107124,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 469,
+          "line": 470,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107284,7 +107304,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 500,
+          "line": 501,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107605,7 +107625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107659,7 +107679,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 152,
+          "line": 153,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107787,7 +107807,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107834,7 +107854,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 52,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -107974,7 +107994,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 772,
+          "line": 773,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108094,7 +108114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 673,
+          "line": 674,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108777,7 +108797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 130,
+          "line": 131,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109204,7 +109224,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 196,
+          "line": 197,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109579,7 +109599,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 249,
+          "line": 250,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109786,7 +109806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-          "line": 65,
+          "line": 66,
           "page": "labs",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110320,7 +110340,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-          "line": 57,
+          "line": 58,
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110483,7 +110503,7 @@
     },
     {
       "component": "apps/web-react/src/features/labs/LabsPage.tsx",
-      "line": 77,
+      "line": 78,
       "page": "labs",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -110531,7 +110551,7 @@
     },
     {
       "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-      "line": 94,
+      "line": 95,
       "page": "objectives",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -110539,7 +110559,7 @@
     },
     {
       "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
-      "line": 181,
+      "line": 182,
       "page": "objectives",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -110555,7 +110575,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 146,
+      "line": 147,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -110563,7 +110583,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 69,
+      "line": 70,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -110571,7 +110591,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 70,
+      "line": 71,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -111046,7 +111066,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 145,
+      "line": 146,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
@@ -111102,7 +111122,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 35,
+      "line": 36,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
@@ -111230,7 +111250,7 @@
     },
     {
       "component": "apps/web-react/src/session/ProfilePanel.tsx",
-      "line": 49,
+      "line": 50,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
@@ -111238,7 +111258,7 @@
     },
     {
       "component": "apps/web-react/src/session/ProfilePanel.tsx",
-      "line": 157,
+      "line": 158,
       "page": "global",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",

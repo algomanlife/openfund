@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Print every certificate, and show every account name, in one language: localized account names in all eight locales on certificates, checkout, withdrawals, profile, dashboard, objectives and Labs, and amounts in the digits of the certificate language.
+
 - Task CH: on-chain recording is always enabled and guarded in CI and the release build; the server renders, stores and records the hash of every certificate image; account balance, used margin and equity are recorded on every balance change; the smart-contracts page shows only the live recording state, and public copy names Arbitrum Sepolia. New contracts are prepared, not deployed ([ADR 0073](docs/decisions/0073-account-state-and-certificate-images.md)).
 
 - Task FP: new paid snapshots adopt model/phase leverage, cumulative Master margin,
