@@ -33,7 +33,7 @@ const [SHARD_INDEX, SHARD_COUNT] = (process.env.LOCALE_MATRIX_SHARD || '1/1').sp
 if (!(SHARD_COUNT >= 1 && SHARD_INDEX >= 1 && SHARD_INDEX <= SHARD_COUNT)) throw Error('LOCALE_MATRIX_SHARD must look like i/n with 1 <= i <= n.')
 const RTL = new Set(['fa', 'ar'])
 const ROUTES = [
-  'home', 'challenges', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access', 'ambassador', 'coach', 'faq', 'tools', 'tools/position-size',
+  'home', 'challenges', 'markets', 'news', 'rulebook', 'transparency', 'revenue-model', 'live-market-access', 'ambassador', 'coach', 'faq', 'tools', 'tools/position-size',
   'learn', 'learn/paths/perpetual-futures-mechanics', 'learn/lessons/trading-journal-that-works', 'learn/glossary', 'referral',
   'prop/dashboard', 'prop/trade', 'prop/portfolio', 'prop/journal', 'prop/purchases', 'prop/withdrawals', 'prop/leaderboard', 'prop/certificates',
   'perpetual/dashboard', 'perpetual/trade', 'perpetual/portfolio', 'perpetual/journal', 'perpetual/leaderboard', 'perpetual/rewards',
