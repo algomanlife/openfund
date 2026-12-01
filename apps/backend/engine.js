@@ -1,3 +1,4 @@
+import { fpApplies, fpEnabled, fpOrderEconomics } from './fp-policy.js'
 /**
  * Openfund demo trading engine — server-authoritative simulation.
  *
@@ -28,7 +29,7 @@ import { propMaxLeverage, planLeverageCap } from './prop-leverage.js'
 import { contractSpec, quantityFromLots, CONTRACT_SPEC_MODEL } from './contract-specs.js'
 import Decimal from 'decimal.js'
 
-import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountMetrics } from './trading-math.js'
+import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountEquity, accountMetrics, closingFee } from './trading-math.js'
 import { ChallengeService, evaluateRules, normalizeRules, countTradingDays } from './evaluation.js'
 import { ConductService } from './conduct.js'
 import { assertAgreement } from './funded-agreement.js'
@@ -43,7 +44,7 @@ const sizeIntent = r => { const m = sizeMode(r); return m === 'collateral' ? [St
 const intent = r => JSON.stringify([r.market,r.side,r.order_type || 'market',...sizeIntent(r),Number(r.leverage),r.target_price == null ? null : String(r.target_price),r.sl == null ? null : String(r.sl),r.tp == null ? null : String(r.tp)])
 const sizeError = reason => Object.assign(new Error(reason), { status: 400 })
 /** the requested base-asset quantity of a quantity or lots order (null for collateral orders) */
-function requestedSize(req, meta, market, precision) {
+function requestedSize(req, meta, market, precision, rules = null) {
   const mode = sizeMode(req)
   if (mode === 'collateral') return null
   if (mode !== 'quantity' && mode !== 'lots') throw sizeError('invalid_size_mode')
@@ -51,7 +52,7 @@ function requestedSize(req, meta, market, precision) {
   if (mode === 'lots') {
     spec = contractSpec(meta, market)
     if (!spec.available) throw sizeError('lots_unavailable')
-    const r = quantityFromLots(String(req.lots ?? ''), spec)
+    const r = quantityFromLots(String(req.lots ?? ''), fpApplies(rules, meta, market) ? spec : { ...spec, lotMax: null })
     if (!r.ok) throw sizeError(r.reason)
     quantity = r.quantity; lots = String(req.lots)
   } else quantity = String(req.quantity ?? '')
@@ -656,6 +657,7 @@ export class Engine {
         ? { version: 2, position_maintenance_pct: SIM.MAINT_PCT, challenge_rules: true,
             challenge_id: challenge.id, challenge_status: challenge.status, stage: challenge.stage,
             plan_leverage: planLeverageCap(challenge.rules_snapshot) ?? 100,
+            fp_terms: challenge.rules_snapshot?.fpParityVersion ? { fpParityVersion: challenge.rules_snapshot.fpParityVersion, model: challenge.rules_snapshot.model, funded: challenge.stage === 0 || !!challenge.funded_from_challenge_id } : null,
             day_boundary: 'UTC+3' }
         : { version: 1, position_maintenance_pct: SIM.MAINT_PCT, trial_stop_equity_usd: '0', challenge_rules: false },
       ...accountMetrics(account, openPositions, this.md),
@@ -708,7 +710,8 @@ export class Engine {
     if (!['long','short'].includes(req.side) || !['market','limit','stop'].includes(req.order_type || 'market')) fail('invalid_order')
     if (margin && (!margin.isFinite() || margin.lt(SIM.MIN_MARGIN) || margin.gt('100000000'))) fail('invalid_order_size')
     /* strictest of: market limit, Prop leverage policy, challenge plan limit */
-    const maxLev = propMaxLeverage(t.meta, req.market, a.type === 'challenge' ? (a.risk_policy?.plan_leverage ?? 100) : null)
+    const fpRules = a.risk_policy?.fp_terms
+    const maxLev = propMaxLeverage(t.meta, req.market, a.type === 'challenge' ? (a.risk_policy?.plan_leverage ?? 100) : null, fpRules)
     if (!leverage.isInteger() || leverage.lt(1) || leverage.gt(maxLev)) fail('leverage_exceeded')
     const pending = req.order_type && req.order_type !== 'market'
     if (pending && (!target?.isFinite() || target.lte(0))) fail('target_price_required')
@@ -717,14 +720,16 @@ export class Engine {
     if (sl && (req.side === 'long' ? sl.gte(entry) : sl.lte(entry))) fail('invalid_sl')
     if (tp && (req.side === 'long' ? tp.lte(entry) : tp.gte(entry))) fail('invalid_tp')
     const spec=instrumentSpec(t.meta,req.market)
-    const size=requestedSize(req,t.meta,req.market,spec.quantityPrecision)
+    const size=requestedSize(req,t.meta,req.market,spec.quantityPrecision,fpRules)
     if (size) { margin=marginFor(size.quantity,entry,leverage); if (margin.lt(SIM.MIN_MARGIN)) fail('instrument_minimum_size'); if (margin.gt('100000000')) fail('invalid_order_size') }
     if(margin.lt(spec.minMargin) || margin.times(leverage).lt(spec.minNotional))fail('instrument_minimum_size')
-    const notional=margin.times(leverage), fee=notional.times(feePct(t.meta,req.market)).div(100)
+    const economics = fpApplies(fpRules, t.meta, req.market) ? fpOrderEconomics({ meta: t.meta, market: req.market, rules: fpRules, price: entry, leverage, quantity: size?.quantity, margin }) : null
+    if (economics) margin = economics.margin
+    const notional=economics?.notional ?? margin.times(leverage), fee=economics?.fee ?? notional.times(feePct(t.meta,req.market)).div(100)
     if (a.free_margin === null || margin.plus(fee).gt(a.free_margin) || margin.plus(fee).gt(D(a.balance).minus(a.used_margin))) fail('insufficient_margin')
-    const quantity=size ? D(size.quantity) : notional.div(entry).toDecimalPlaces(spec.quantityPrecision,Decimal.ROUND_DOWN)
+    const quantity=economics?.quantity ?? (size ? D(size.quantity) : notional.div(entry).toDecimalPlaces(spec.quantityPrecision,Decimal.ROUND_DOWN))
     if(quantity.lte(0))fail('instrument_minimum_size')
-    const metrics=positionMetrics({market:req.market,side:req.side,margin:margin.toString(),leverage:leverage.toString(),quantity:quantity.toString(),entry_price:entry.toString()},this.md)
+    const metrics=positionMetrics({market:req.market,side:req.side,margin:margin.toString(),leverage:leverage.toString(),quantity:quantity.toString(),entry_price:entry.toString(),commission_model:economics ? fpRules.model : null},this.md)
     return {estimate:true,as_of:Date.now(),currency:a.currency,entry_price:entry.toString(),quantity:quantity.toString(),notional:notional.toString(),required_margin:margin.toString(),open_fee:fee.toString(),estimated_close_fee:fee.toString(),available_margin:a.free_margin,liquidation_price:metrics.liquidation,sl:sl?.toString() ?? null,tp:tp?.toString() ?? null,size_mode:size?.mode ?? 'collateral',lots:size?.lots ?? null,contract_size:size?.contractSize ?? null,model:'Openfund linear USD simulation v1; no funding or market impact'}
   }
 
@@ -778,7 +783,8 @@ export class Engine {
         ),
         { status: 403 },
       );
-    const rules = challenge ? (challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})) : null
+    const frozenRules = challenge ? (challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})) : null
+    const rules = fpEnabled(frozenRules) ? { ...frozenRules, funded: challenge.stage === 0 || !!challenge.funded_from_challenge_id } : frozenRules
 
     if (!idempotencyKey) throw Object.assign(new Error('idempotency_key_required'),{status:400})
 
@@ -857,7 +863,7 @@ export class Engine {
     if (!t.ok) return reject(t.reason);
     /* quantity and lots orders: the collateral follows from the size at the
        expected entry (market: mark with spread; pending: the target price) */
-    const size = requestedSize(req, t.meta, order.market, instrumentSpec(t.meta, order.market).quantityPrecision);
+    let size = requestedSize(req, t.meta, order.market, instrumentSpec(t.meta, order.market).quantityPrecision,rules);
     if (size) {
       if (order.leverage < 1) return reject("leverage_exceeded");
       if (order.order_type !== "market" && !order.target_price) return reject("target_price_required");
@@ -877,12 +883,19 @@ export class Engine {
     if (
       order.leverage < 1 ||
       order.leverage > Number(t.meta.maxLeverage || 100) ||
-      order.leverage > propMaxLeverage(t.meta, order.market) ||
-      (planLeverageCap(rules) != null && order.leverage > planLeverageCap(rules))
+      order.leverage > propMaxLeverage(t.meta, order.market, planLeverageCap(rules), rules)
     )
       return reject("leverage_exceeded");
     if (order.order_type !== "market" && !order.target_price)
       return reject("target_price_required");
+    let fpEconomics = null
+    if (fpApplies(rules, t.meta, order.market)) {
+      try {
+        fpEconomics = fpOrderEconomics({ meta: t.meta, market: order.market, rules, price: order.order_type === 'market' ? t.mark : order.target_price, leverage: order.leverage, quantity: size?.quantity, margin: order.margin })
+        order.margin = fpEconomics.margin
+        size = { ...size, mode: size?.mode ?? 'collateral', quantity: fpEconomics.quantity.toString() }
+      } catch (error) { if (error.status) return reject(error.message); throw error }
+    }
     if (order.margin.gt(D("100000000"))) return reject("margin_too_large");
 
     /* SL/TP sanity vs side */
@@ -967,7 +980,7 @@ export class Engine {
           D(acc.balance).minus(acc.used_margin),
           D(view.free_margin ?? 0),
         );
-        const openingFee = order.margin
+        const openingFee = fpEconomics?.fee ?? order.margin
           .times(order.leverage)
           .times(feePct(t.meta, order.market))
           .div(100);
@@ -993,7 +1006,7 @@ export class Engine {
             order.target_price?.toFixed(10) || null,
             order.sl_price?.toFixed(10) || null,
             order.tp_price?.toFixed(10) || null,
-            JSON.stringify({ requested: req, mark: t.mark, size }),
+            JSON.stringify({ requested: req, mark: t.mark, size, fpRules: fpEconomics ? { fpParityVersion: 1, model: rules.model, funded: rules.funded || challenge.stage === 0 || !!challenge.funded_from_challenge_id } : null }),
           ],
         );
         const orow = orows[0];
@@ -1077,12 +1090,13 @@ export class Engine {
     const lev = Number(orow.leverage)
     /* a quantity or lots order fills its exact size; the collateral follows the fill price */
     const size = orow.request_meta?.size?.quantity ? orow.request_meta.size : null
-    const margin = size ? marginFor(size.quantity, execPrice, lev) : D(orow.margin)
-    const notional = margin.times(lev)
+    const economics = fpEnabled(orow.request_meta?.fpRules) ? fpOrderEconomics({ meta, market: orow.market, rules: orow.request_meta.fpRules, price: execPrice, leverage: lev, quantity: size?.quantity, margin: orow.margin }) : null
+    const margin = economics?.margin ?? (size ? marginFor(size.quantity, execPrice, lev) : D(orow.margin))
+    const notional = economics?.notional ?? margin.times(lev)
     const spec=instrumentSpec(meta,orow.market)
-    const qty = size ? D(size.quantity) : notional.div(execPrice).toDecimalPlaces(spec.quantityPrecision,Decimal.ROUND_DOWN)
+    const qty = economics?.quantity ?? (size ? D(size.quantity) : notional.div(execPrice).toDecimalPlaces(spec.quantityPrecision,Decimal.ROUND_DOWN))
     if (qty.lte(0) || qty.gte('100000000000000')) throw Object.assign(new Error('position_size_out_of_range'), {status:400})
-    const fee = notional.times(D(feePct(meta, orow.market))).div(100)
+    const fee = economics?.fee ?? notional.times(D(feePct(meta, orow.market))).div(100)
     price = execPrice.toString()
 
     /* balance -= open fee; used_margin += margin */
@@ -1093,10 +1107,10 @@ export class Engine {
 
     const { rows: prows } = await c.query(
       `INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity,
-         entry_price, margin, leverage, sl_price, tp_price, status, open_fee)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'open',$12) RETURNING *`,
+         entry_price, margin, leverage, sl_price, tp_price, status, open_fee, commission_model)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'open',$12,$13) RETURNING *`,
       [orow.id, acc.id, orow.user_id, orow.market, orow.side, qty.toFixed(10), D(price).toFixed(10),
-       margin.toFixed(10), lev, sl, tp, fee.toFixed(10)])
+       margin.toFixed(10), lev, sl, tp, fee.toFixed(10), economics ? orow.request_meta.fpRules.model : null])
     const pos = prows[0]
 
     await c.query('UPDATE trading_orders SET status=$1, filled_price=$2, position_id=$3, margin=$5, updated_at=now() WHERE id=$4',
@@ -1105,12 +1119,18 @@ export class Engine {
       `INSERT INTO trading_ledger (account_id, user_id, event, position_id, amount, balance_after, meta)
        VALUES ($1,$2,'open_fee',$3,$4,$5,$6)`,
       [acc.id, orow.user_id, pos.id, fee.negated().toFixed(10), newBal.toFixed(10),
-       JSON.stringify({ market: orow.market, side: orow.side, leverage: lev, entry: price })])
+       JSON.stringify({ market: orow.market, side: orow.side, leverage: lev, entry: price, equity: await this.#equityTx(c, acc.id, newBal) })])
     await c.query(`INSERT INTO trading_events (account_id, kind, detail) VALUES ($1,'order_filled',$2)`,
       [acc.id, JSON.stringify({ order: orow.id, position: pos.id, market: orow.market, entry: price, qty: qty.toFixed(10) })])
 
     const filled = (await c.query('SELECT * FROM trading_orders WHERE id=$1', [orow.id])).rows[0]
     return { ok: true, order: filled, position: this.#positionView(pos), pending: false }
+  }
+
+  /* equity recorded with a ledger row (ADR 0073); null when a mark is not fresh */
+  async #equityTx(c, accountId, balance) {
+    const open = (await c.query("SELECT market, side, quantity, entry_price FROM trading_positions WHERE account_id=$1 AND status='open'", [accountId])).rows
+    return accountEquity(balance, open, this.md)
   }
 
   async #positionById(id) {
@@ -1162,9 +1182,9 @@ export class Engine {
           const fee = D(pos.open_fee).times(allocated).toDecimalPlaces(10)
           if (qty.lte(0) || margin.lt(SIM.MIN_MARGIN) || D(pos.margin).minus(margin).lt(SIM.MIN_MARGIN)) throw Object.assign(new Error('partial_close_too_small'), { status: 400 })
           const { rows } = await c.query(`INSERT INTO trading_positions
-            (order_id,account_id,user_id,market,side,quantity,entry_price,margin,leverage,sl_price,tp_price,open_fee,opened_at,parent_position_id)
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
-            [pos.order_id,pos.account_id,pos.user_id,pos.market,pos.side,qty.toFixed(10),pos.entry_price,margin.toFixed(10),pos.leverage,pos.sl_price,pos.tp_price,fee.toFixed(10),pos.opened_at,pos.id])
+            (order_id,account_id,user_id,market,side,quantity,entry_price,margin,leverage,sl_price,tp_price,open_fee,opened_at,parent_position_id,commission_model)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING *`,
+            [pos.order_id,pos.account_id,pos.user_id,pos.market,pos.side,qty.toFixed(10),pos.entry_price,margin.toFixed(10),pos.leverage,pos.sl_price,pos.tp_price,fee.toFixed(10),pos.opened_at,pos.id,pos.commission_model])
           await c.query('UPDATE trading_positions SET quantity=quantity-$1, margin=margin-$2, open_fee=open_fee-$3 WHERE id=$4', [qty.toFixed(10),margin.toFixed(10),fee.toFixed(10),pos.id])
           pos = rows[0]
         }
@@ -1373,8 +1393,9 @@ export class Engine {
       const view = accountMetrics(acc, open, this.md)
       const free = Decimal.min(D(acc.balance).minus(acc.used_margin), D(view.free_margin ?? 0))
       const sized = cur.request_meta?.size?.quantity ? cur.request_meta.size : null
-      const margin = sized ? marginFor(sized.quantity, cur.target_price, Number(cur.leverage)) : D(cur.margin)
-      const fee = margin.times(cur.leverage).times(feePct(this.md.marketMeta(cur.market), cur.market)).div(100)
+      const economics = fpEnabled(cur.request_meta?.fpRules) ? fpOrderEconomics({ meta: this.md.marketMeta(cur.market), market: cur.market, rules: cur.request_meta.fpRules, price: cur.target_price, leverage: cur.leverage, quantity: sized?.quantity, margin: cur.margin }) : null
+      const margin = economics?.margin ?? (sized ? marginFor(sized.quantity, cur.target_price, Number(cur.leverage)) : D(cur.margin))
+      const fee = economics?.fee ?? margin.times(cur.leverage).times(feePct(this.md.marketMeta(cur.market), cur.market)).div(100)
       if (margin.plus(fee).gt(free)) {
         await c.query(`UPDATE trading_orders SET status='rejected', reject_reason='insufficient_margin', updated_at=now() WHERE id=$1`, [cur.id])
         await c.query('COMMIT')
@@ -1445,8 +1466,7 @@ export class Engine {
     const meta = this.md.marketMeta(pos.market)
     const execPrice = withSpread(price, pos.side, 'close', meta, pos.market)
     const qty = D(pos.quantity), entry = D(pos.entry_price), margin = D(pos.margin)
-    const initialNotional = margin.times(pos.leverage)
-    const closeFee = initialNotional.times(D(feePct(meta, pos.market))).div(100)
+    const closeFee = closingFee(pos, this.md)
     const gross = this.#pnl(qty, entry, execPrice, pos.side)
     const net = gross.minus(closeFee)
     price = execPrice.toString()
@@ -1468,7 +1488,7 @@ export class Engine {
        VALUES ($1,$2,$3,$4,$5,$6,$7)`,
       [acc.id, pos.user_id, reason === 'liquidation' ? 'liquidation' : 'close', pos.id,
        net.toFixed(10), newBal.toFixed(10),
-       JSON.stringify({ market: pos.market, side: pos.side, entry: entry.toString(), exit: price, reason, parent_position_id:pos.parent_position_id || null, allocated_open_fee:pos.open_fee })])
+       JSON.stringify({ market: pos.market, side: pos.side, entry: entry.toString(), exit: price, reason, parent_position_id:pos.parent_position_id || null, allocated_open_fee:pos.open_fee, equity: await this.#equityTx(c, acc.id, newBal) })])
     await c.query(`INSERT INTO trading_events (account_id, kind, detail) VALUES ($1,'position_closed',$2)`,
       [acc.id, JSON.stringify({ position: pos.id, market: pos.market, reason, entry: entry.toString(), exit: price, net: net.toFixed(10) })])
 

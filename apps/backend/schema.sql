@@ -3487,6 +3487,132 @@ DROP TRIGGER IF EXISTS trg_chain_trade ON trading_positions;
 CREATE TRIGGER trg_chain_trade AFTER INSERT OR UPDATE ON trading_positions
   FOR EACH ROW EXECUTE FUNCTION openfund_chain_trade();
 
+-- ------------------------------------------------------------------
+-- Certificate images and account state (ADR 0073), same outbox.
+--   kinds: certificate_image (sha256 of the rendered certificate image),
+--          account (balance, used margin and equity after a change)
+-- ------------------------------------------------------------------
+ALTER TABLE chain_records DROP CONSTRAINT IF EXISTS chain_records_kind_check;
+ALTER TABLE chain_records ADD CONSTRAINT chain_records_kind_check
+  CHECK (kind IN ('certificate','certificate_status','trade','certificate_image','account'));
+
+/* the rendered image of record: written once, never replaced */
+CREATE TABLE IF NOT EXISTS certificate_images (
+  serial     text PRIMARY KEY REFERENCES certificates(serial),
+  mime       text NOT NULL CHECK (mime = 'image/png'),
+  bytes      bytea NOT NULL,
+  sha256     text NOT NULL CHECK (sha256 = '0x' || encode(sha256(bytes), 'hex')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+DROP TRIGGER IF EXISTS certificate_images_append_only ON certificate_images;
+CREATE TRIGGER certificate_images_append_only BEFORE UPDATE OR DELETE ON certificate_images
+  FOR EACH ROW EXECUTE FUNCTION reject_mutation();
+
+/* the on-chain certificate key of a certificates row (null = not on chain) */
+CREATE OR REPLACE FUNCTION openfund_chain_certificate_key(p_kind text, p_source uuid) RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT 'cert:' || CASE p_kind WHEN 'completion' THEN 'final_pass' ELSE p_kind END || ':' || p_source
+   WHERE p_kind IN ('purchase','trial','stage_pass','trial_pass','payout','completion')
+$$;
+CREATE OR REPLACE FUNCTION openfund_chain_certificate_image() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO chain_records (record_key, kind, challenge_id, payload)
+  SELECT 'image:' || r.record_key, 'certificate_image', r.challenge_id,
+         jsonb_build_object('certificateKey', r.record_key, 'serial', NEW.serial)
+    FROM chain_records r
+   WHERE r.kind = 'certificate' AND r.record_key = openfund_chain_certificate_key(NEW.kind, NEW.source_id)
+  ON CONFLICT (record_key) DO NOTHING;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_chain_certificate_image ON certificates;
+CREATE TRIGGER trg_chain_certificate_image AFTER INSERT ON certificates
+  FOR EACH ROW EXECUTE FUNCTION openfund_chain_certificate_image();
+/* certificates issued before this table existed (idempotent) */
+INSERT INTO chain_records (record_key, kind, challenge_id, payload)
+SELECT 'image:' || r.record_key, 'certificate_image', r.challenge_id,
+       jsonb_build_object('certificateKey', r.record_key, 'serial', c.serial)
+  FROM certificates c JOIN chain_records r
+    ON r.kind = 'certificate' AND r.record_key = openfund_chain_certificate_key(c.kind, c.source_id)
+ WHERE c.status = 'valid'
+ON CONFLICT (record_key) DO NOTHING;
+
+/* queue one account-state row; the state is read inside the causing transaction */
+CREATE OR REPLACE FUNCTION openfund_chain_account(p_key text, p_event text, p_account uuid, p_challenge uuid, p_position uuid,
+  p_amount numeric, p_balance numeric, p_equity text, p_at timestamptz) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE ch record; acc record; equity numeric;
+BEGIN
+  SELECT a.id, a.balance, a.used_margin INTO acc FROM demo_accounts a WHERE a.id = p_account AND a.account_type = 'challenge';
+  IF acc.id IS NULL THEN RETURN; END IF;
+  SELECT c.id, c.rules_snapshot INTO ch FROM openfund_challenges c
+   WHERE c.demo_account_id = p_account OR c.id = p_challenge ORDER BY (c.demo_account_id IS NOT DISTINCT FROM p_account) DESC LIMIT 1;
+  IF ch.id IS NULL OR coalesce(ch.rules_snapshot ? 'controlledTest', false) THEN RETURN; END IF;
+  /* without an open position equity is the balance; with one it needs the
+     engine's fresh marks and is otherwise recorded as not known */
+  IF NOT EXISTS (SELECT 1 FROM trading_positions WHERE account_id = p_account AND status = 'open') THEN equity := coalesce(p_balance, acc.balance);
+  ELSIF p_equity ~ '^-?[0-9]+([.][0-9]+)?$' THEN equity := p_equity::numeric;
+  END IF;
+  INSERT INTO chain_records (record_key, kind, challenge_id, position_id, payload)
+  VALUES (p_key, 'account', ch.id, p_position, jsonb_build_object(
+    'event', p_event, 'challengeId', ch.id, 'accountId', p_account, 'positionId', p_position,
+    'amount', p_amount::text, 'balanceAfter', coalesce(p_balance, acc.balance)::text, 'usedMargin', acc.used_margin::text,
+    'equity', equity::text, 'at', p_at))
+  ON CONFLICT (record_key) DO NOTHING;
+END $$;
+
+/* every ledger row is one balance-changing event */
+CREATE OR REPLACE FUNCTION openfund_chain_account_ledger() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE event text; challenge uuid;
+BEGIN
+  event := CASE NEW.event WHEN 'challenge_funding' THEN 'provision' WHEN 'open_fee' THEN 'open' WHEN 'close' THEN 'close'
+    WHEN 'liquidation' THEN 'liquidation' WHEN 'reward_withdrawal' THEN 'reward_withdrawal'
+    WHEN 'reward_reversal' THEN 'reward_reversal' ELSE 'adjustment' END;
+  IF event = 'close' AND EXISTS (SELECT 1 FROM trading_positions WHERE id = NEW.position_id AND parent_position_id IS NOT NULL) THEN
+    event := 'partial_close';
+  END IF;
+  /* provisioning links the account to its challenge after the funding row */
+  IF NEW.meta->>'challengeId' ~* '^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$' THEN challenge := (NEW.meta->>'challengeId')::uuid; END IF;
+  PERFORM openfund_chain_account('account:ledger:' || NEW.id, event, NEW.account_id, challenge, NEW.position_id,
+    NEW.amount, NEW.balance_after, NEW.meta->>'equity', NEW.ts);
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_chain_account_ledger ON trading_ledger;
+CREATE TRIGGER trg_chain_account_ledger AFTER INSERT ON trading_ledger
+  FOR EACH ROW EXECUTE FUNCTION openfund_chain_account_ledger();
+
+/* a fee refund is paid outside the account: the state is recorded with the refund amount */
+CREATE OR REPLACE FUNCTION openfund_chain_fee_refund() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.status = 'paid' AND OLD.status IS DISTINCT FROM 'paid' THEN
+    PERFORM openfund_chain_account('account:fee_refund:' || NEW.id, 'fee_refund', c.demo_account_id, c.id, NULL,
+      NEW.amount_usd, NULL, NULL, coalesce(NEW.paid_at, now()))
+      FROM openfund_challenges c WHERE c.id = NEW.challenge_id AND c.demo_account_id IS NOT NULL;
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_chain_fee_refund ON fee_refunds;
+CREATE TRIGGER trg_chain_fee_refund AFTER UPDATE ON fee_refunds
+  FOR EACH ROW EXECUTE FUNCTION openfund_chain_fee_refund();
+
+/* backstop, checked at COMMIT: a balance or margin change that no ledger row
+   recorded is still queued in its own transaction, as an adjustment */
+CREATE OR REPLACE FUNCTION openfund_chain_account_backstop() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE acc record; last jsonb; ch uuid;
+BEGIN
+  SELECT id, balance, used_margin INTO acc FROM demo_accounts WHERE id = NEW.id;
+  SELECT id INTO ch FROM openfund_challenges WHERE demo_account_id = NEW.id LIMIT 1;
+  IF acc.id IS NULL OR ch IS NULL THEN RETURN NULL; END IF;
+  SELECT payload INTO last FROM chain_records
+   WHERE challenge_id = ch AND kind = 'account' AND payload->>'accountId' = NEW.id::text ORDER BY id DESC LIMIT 1;
+  IF last IS NOT NULL AND (last->>'balanceAfter')::numeric = acc.balance AND (last->>'usedMargin')::numeric = acc.used_margin THEN RETURN NULL; END IF;
+  PERFORM openfund_chain_account('account:change:' || NEW.id || ':' || txid_current(), 'adjustment', NEW.id, ch, NULL,
+    acc.balance - OLD.balance, acc.balance, NULL, now());
+  RETURN NULL;
+END $$;
+DROP TRIGGER IF EXISTS trg_chain_account_backstop ON demo_accounts;
+CREATE CONSTRAINT TRIGGER trg_chain_account_backstop AFTER UPDATE OF balance, used_margin ON demo_accounts
+  DEFERRABLE INITIALLY DEFERRED FOR EACH ROW
+  WHEN (OLD.balance IS DISTINCT FROM NEW.balance OR OLD.used_margin IS DISTINCT FROM NEW.used_margin)
+  EXECUTE FUNCTION openfund_chain_account_backstop();
+
 -- ============================================================
 -- Openfund airdrop (owner decision 2026-11-28): cash or other prizes, never
 -- a token, for wallets that bought a challenge. Mission progress is computed
@@ -3523,3 +3649,6 @@ ALTER TABLE support_messages DROP CONSTRAINT IF EXISTS support_messages_locale_c
 ALTER TABLE support_messages ADD CONSTRAINT support_messages_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));
 ALTER TABLE search_query_stats DROP CONSTRAINT IF EXISTS search_query_stats_locale_check;
 ALTER TABLE search_query_stats ADD CONSTRAINT search_query_stats_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));
+
+-- Frozen commission model for new positions; NULL preserves historical fees.
+ALTER TABLE trading_positions ADD COLUMN IF NOT EXISTS commission_model text;

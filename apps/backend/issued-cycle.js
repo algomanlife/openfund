@@ -1,13 +1,6 @@
 const DAY_MS = 86_400_000
 
-export const FUNDED_PAYOUT_VERSION = 'funded-v1'
-export const FUNDED_PAYOUT_CYCLES = Object.freeze([
-  Object.freeze({ key: 'weekly', intervalDays: 7, splitPct: 75, remainderPct: 25 }),
-  Object.freeze({ key: 'biweekly', intervalDays: 14, splitPct: 85, remainderPct: 15 }),
-  Object.freeze({ key: 'triweekly', intervalDays: 21, splitPct: 90, remainderPct: 10 }),
-  Object.freeze({ key: 'monthly', intervalDays: null, splitPct: 100, remainderPct: 0 }),
-])
-
+/* Read-only compatibility for already issued snapshot cycles; no new terms. */
 function anniversary(start, months) {
   const date = new Date(start)
   const day = date.getUTCDate()
@@ -20,7 +13,7 @@ function anniversary(start, months) {
 }
 
 /** The next boundary after the period containing the last live request. */
-export function fundedPayoutBoundary(activation, cycle, lastRequest = null) {
+export function issuedCycleBoundary(activation, cycle, lastRequest = null) {
   if (!activation || !cycle) return null
   const start = new Date(activation)
   const last = lastRequest ? new Date(lastRequest) : start

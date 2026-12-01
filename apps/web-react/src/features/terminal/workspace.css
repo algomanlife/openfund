@@ -631,6 +631,10 @@ html[dir="rtl"] :is(.sltp-id, .sltp-meta bdi, .sltp-hint bdi, .pos-rr-chip bdi, 
 /* ---------- Prop ticket: leverage ceiling, sizing modes, equivalents ---------- */
 .lev-cap { flex: 1 1 auto; min-width: 0; margin: 0 8px; font-size: 12px; line-height: 16px; color: var(--muted); text-align: end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lev-cap:empty { display: none; }
+/* tiered Master margin: every boundary stays readable */
+.lev-box[data-tiered] .lev-head { height: auto; flex-wrap: wrap; }
+.lev-box[data-tiered] .lev-cap { order: 3; flex: 1 0 100%; margin: 4px 0 0; text-align: start; white-space: normal; overflow: visible; }
+.lev-box[data-tiered] .lev-val { margin-inline-start: auto; }
 .field-err.notice { color: var(--body); }
 .size-mode { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
 .size-mode[hidden] { display: none; }

@@ -176,3 +176,7 @@ review and merge, an official release, and deployed
 verification on GLOBAL and IRAN (including provider reachability from Liara).
 Later: durable composite history and native chart candles, per-category
 session calendars and policies.
+
+## Task FP acceptance
+
+In Progress: independent official-source fixture, cumulative tier boundary calculations, all size-mode caps, commission constants and old/new snapshot regression tests. Merge requires full backend, web, product-rules and documentation checks on the exact PR head; production rollout is outside scope.

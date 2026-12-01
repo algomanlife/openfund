@@ -15,7 +15,8 @@
         "Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market",
         "Funding and Details tabs with our own hourly funding history",
         "Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events",
-        "Terminal guide with recorded walkthroughs"
+        "Terminal guide with recorded walkthroughs",
+        "FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)"
       ]
     },
     {

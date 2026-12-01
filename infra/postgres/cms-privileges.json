@@ -103,6 +103,11 @@
    "protected": true,
    "cms": "none"
   },
+  "certificate_images": {
+   "domain": "trading",
+   "protected": true,
+   "cms": "none"
+  },
   "certificates": {
    "domain": "trading",
    "protected": true,

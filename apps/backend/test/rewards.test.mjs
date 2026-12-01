@@ -1,4 +1,4 @@
-import { FUNDED_PAYOUT_CYCLES, fundedPayoutBoundary } from '../funded-policy.js'
+import { issuedCycleBoundary } from '../issued-cycle.js'
 import { randomBytes } from 'node:crypto'
 /**
  * Reward lifecycle on real PostgreSQL — owner decisions D1, D2 and D5 on
@@ -105,7 +105,7 @@ before(async () => {
   app.use(express.json())
   app.use(rewardRoutes({ pool, requireAuth }))
   app.use('/admin/rewards', rewardAdminRoutes({ pool, verifyPayout: verifyRefund }))
-  app.use('/new-policy/admin/rewards', rewardAdminRoutes({ pool, fundedPolicyFrom: '2020-01-01' }))
+  app.use('/new-policy/admin/rewards', rewardAdminRoutes({ pool,  }))
   app.use('/admin', adminRoutes({ pool, audit: async () => {}, verifyPayout: async ({ hash, recipient, amount }) => ({ transactionHash: hash, recipient, amount, finality: 'finalized', transactionAt: new Date().toISOString() }) }))
   app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.status ? err.message : 'internal', detail: err.status ? undefined : String(err.message) }))
   server = app.listen(0); base = `http://127.0.0.1:${server.address().port}`
@@ -129,9 +129,9 @@ test('R2 bi-weekly 80% (Standard, One-step) and 95% (Instant, with the 15% consi
   assert.equal(cycleEligibility({ ...ctx(), rules: v3('standard'), cycleKey: 'biweekly' }).reward, '480.00')
   assert.equal(cycleEligibility({ ...ctx(), rules: v3('one-phase'), cycleKey: 'biweekly' }).reward, '480.00')
   assert.deepEqual(failed(cycleEligibility({ ...ctx({ firstFillAt: new Date(Date.now() - 13 * DAY).toISOString() }), rules: v3('one-phase'), cycleKey: 'biweekly' })), ['waiting_period'])
-  const inst = cycleEligibility({ ...ctx({ balance: '10820', dailyNet: [...sevenDays(), { day: 'x', net: '120' }] }), rules: v3('instant'), cycleKey: 'biweekly' })
-  assert.equal(inst.eligible, true, JSON.stringify(inst.checks)); assert.equal(inst.reward, '779.00')
-  assert.deepEqual(failed(cycleEligibility({ ...ctx({ balance: '10900', dailyNet: [...sevenDays(), { day: 'x', net: '200' }] }), rules: v3('instant'), cycleKey: 'biweekly' })), ['consistency'])
+  const inst = cycleEligibility({ ...ctx({ balance: '10820', tradeNets: [100,100,100,100,100,100,100,120], dailyNet: [...sevenDays(), { day: 'x', net: '120' }] }), rules: v3('instant'), cycleKey: 'biweekly' })
+  assert.equal(inst.eligible, true, JSON.stringify(inst.checks)); assert.equal(inst.reward, '494.00')
+  assert.deepEqual(failed(cycleEligibility({ ...ctx({ balance: '10900', tradeNets: [100,100,100,100,100,100,100,200], dailyNet: [...sevenDays(), { day: 'x', net: '200' }] }), rules: v3('instant'), cycleKey: 'biweekly' })), ['consistency'])
 })
 
 test('R3 on-demand 100%: no waiting period; 35% consistency; 7 profitable days of ≥ 0.5% of the size', () => {
@@ -190,7 +190,7 @@ test('R9 v3: review → funded account waits for a one-time cycle choice → req
   const fundedId = (a.status === 200 ? a : b).data.fundedChallengeId
   let funded = (await pool.query('SELECT c.*, d.balance FROM openfund_challenges c JOIN demo_accounts d ON d.id=c.demo_account_id WHERE c.id=$1', [fundedId])).rows[0]
   assert.equal(funded.status, 'created', 'the account waits for the cycle choice'); assert.equal(Number(funded.balance), 10000)
-  assert.equal(funded.rules_snapshot.funded, true); assert.equal(funded.rules_snapshot.rulesVersion, 3)
+  assert.equal(funded.rules_snapshot.funded, true); assert.equal(funded.rules_snapshot.rulesVersion, 4)
   const status = await call('GET', '/rewards/status', { user })
   assert.deepEqual(status.data.awaitingCycle.find(x => x.id === fundedId).cycles.map(c => c.key), ['weekly', 'biweekly', 'on_demand'])
 
@@ -239,6 +239,13 @@ test('R9 v3: review → funded account waits for a one-time cycle choice → req
   assert.equal((await call('POST', '/withdrawals', { user, body: { challengeId: fundedId } })).status, 409, 'one open request per account')
   assert.equal((await call('POST', `/admin/withdrawals/${req1.data.id}/review`, { admin: true, body: { action: 'reject', note: 'needs review' } })).status, 200)
   assert.equal(await bal(), 10600, 'rejection re-credits the profit')
+  /* ADR 0073: both balance changes are queued for the account ledger */
+  const states = (await pool.query(`SELECT payload FROM chain_records WHERE kind='account' AND payload->>'accountId'=$1 ORDER BY id`, [funded.demo_account_id])).rows.map(r => r.payload)
+  assert.deepEqual(states.slice(-2).map(p => [p.event, p.amount, p.balanceAfter, p.usedMargin, p.equity]), [
+    ['reward_withdrawal', '-600.0000000000', '10000.0000000000', '0.0000000000', '10000.0000000000'],
+    ['reward_reversal', '600.0000000000', '10600.0000000000', '0.0000000000', '10600.0000000000'],
+  ])
+  assert.ok(!states.some(p => p.event === 'adjustment'), 'every change had its own ledger event')
   const threadPath = `/withdrawals/${req1.data.id}/thread`
   assert.equal((await call('GET', threadPath, { user: other })).status, 404)
   assert.equal((await call('GET', threadPath, { user })).data.rejectionReason, 'needs review')
@@ -323,6 +330,9 @@ test('R10 D5: the Standard fee refund is created exactly once, when the fourth r
   assert.equal((await pool.query('SELECT request_id FROM payout_transaction_claims WHERE tx_hash=$1', [refundHash(40)])).rows[0].request_id, refunds[0].id)
   const attempts = refundVerificationCalls.length
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(40) } })).data.duplicate, true)
+  const refundStates = (await pool.query('SELECT payload FROM chain_records WHERE record_key=$1', [`account:fee_refund:${refunds[0].id}`])).rows
+  assert.equal(refundStates.length, 1, 'the refund is queued once, also after a repeated request')
+  assert.equal(refundStates[0].payload.event, 'fee_refund'); assert.equal(refundStates[0].payload.amount, '80.00')
   assert.equal(refundVerificationCalls.length, attempts, 'identical retry does not reverify')
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(42) } })).status, 409)
   assert.equal((await call('POST', `/admin/withdrawals/${duplicatePayment.id}/review`, { admin: true, body: { action: 'paid', payoutRef: refundHash(40) } })).status, 409, 'a fee-refund hash cannot also pay a reward')
@@ -410,13 +420,13 @@ test('R13 a v2 (pre-v3) final pass is approved under its own terms: starts at on
 })
 
 test('calendar anniversaries clamp short months and return to the original UTC day', () => {
-  const monthly = FUNDED_PAYOUT_CYCLES.find(cycle => cycle.key === 'monthly')
+  const monthly = { key: 'monthly', intervalDays: null }
   const activation = '2028-01-31T13:18:00.000Z'
-  assert.equal(fundedPayoutBoundary(activation, monthly).toISOString(), '2028-02-29T13:18:00.000Z')
-  assert.equal(fundedPayoutBoundary(activation, monthly, '2028-02-29T13:18:00.000Z').toISOString(), '2028-03-31T13:18:00.000Z')
+  assert.equal(issuedCycleBoundary(activation, monthly).toISOString(), '2028-02-29T13:18:00.000Z')
+  assert.equal(issuedCycleBoundary(activation, monthly, '2028-02-29T13:18:00.000Z').toISOString(), '2028-03-31T13:18:00.000Z')
 })
 
-test('a qualifying purchase snapshots the four plans and locks the selected cycle', async () => {
+test('a new purchase preserves model reward cycles and locks the selected cycle', async () => {
   const user = await newUser()
   const { final } = await finalPass(user, 'one-phase')
   const review = await call('POST', `/new-policy/admin/rewards/reviews/${final.id}`, { admin: true, body: { decision: 'approve' } })
@@ -424,26 +434,24 @@ test('a qualifying purchase snapshots the four plans and locks the selected cycl
   const funded = review.data.fundedChallengeId
   const view = await call('GET', '/rewards/status', { user })
   assert.deepEqual(view.data.awaitingCycle[0].cycles.map(({key, splitPct}) => [key, splitPct]),
-    [['weekly', 75], ['biweekly', 85], ['triweekly', 90], ['monthly', 100]])
+    [['biweekly', 80], ['on_demand', 100]])
   const select = cycle => call('POST', `/rewards/accounts/${funded}/cycle`, { user, body: { cycle } })
-  assert.equal((await select('triweekly')).status, 200)
+  assert.equal((await select('biweekly')).status, 200)
   assert.equal((await select('monthly')).status, 409)
   const active = (await call('GET', '/rewards/status', { user })).data.funded[0]
-  assert.equal(active.rewardCycle, 'triweekly')
-  assert.equal(active.eligibility[0].checks.find(check => check.key === 'waiting_period').opensAt,
-    new Date(new Date(active.startedAt).getTime() + 21 * DAY).toISOString())
-  await assert.rejects(pool.query(`UPDATE openfund_challenges SET rules_snapshot=rules_snapshot - 'rewardCycles' WHERE id=$1`, [funded]),
-    /funded_payout_policy_immutable/)
+  assert.equal(active.rewardCycle, 'biweekly')
+  assert.equal(active.eligibility[0].checks.find(check => check.key === 'waiting_period').from, 'first_funded_trade')
+  assert.deepEqual((await pool.query('SELECT rules_snapshot FROM openfund_challenges WHERE id=$1', [funded])).rows[0].rules_snapshot.rewardCycles, seed('one-phase').rewardCycles)
   await pool.query(`UPDATE openfund_challenges SET started_at=now() - interval '22 days' WHERE id=$1`, [funded])
-  await trade(user, funded, [{ daysAgo: 2, net: 600 }])
+  await trade(user, funded, [{ daysAgo: 16, net: 600 }])
   const request = await call('POST', '/withdrawals', { user, body: { challengeId: funded } })
   assert.equal(request.status, 200, JSON.stringify(request.data))
   const snapshot = (await pool.query('SELECT eligibility FROM withdrawal_requests WHERE id=$1', [request.data.id])).rows[0].eligibility
   assert.deepEqual(snapshot.distribution, {
-    policy: 'funded-v1', distributable: '600.00', trader: '540.00', ib: '0.00', retained: '60.00', ibEvidence: null,
+    policy: 'fundingpips-parity-v1', distributable: '600.00', trader: '480.00', ib: '0.00', retained: '120.00', ibEvidence: null,
   })
   const account = (await call('GET', '/rewards/status', { user })).data.funded[0]
-  assert.equal(account.requestedPayoutUsd, '540.00')
+  assert.equal(account.requestedPayoutUsd, '480.00')
   assert.equal(account.equity, '10000.00')
 })
 
@@ -462,9 +470,9 @@ test('funded IB entitlement becomes independently payable after verified trader 
   const review = await call('POST', `/new-policy/admin/rewards/reviews/${final.id}`, { admin: true, body: { decision: 'approve' } })
   assert.equal(review.status, 200)
   const funded = review.data.fundedChallengeId
-  assert.equal((await call('POST', `/rewards/accounts/${funded}/cycle`, { user, body: { cycle: 'weekly' } })).status, 200)
+  assert.equal((await call('POST', `/rewards/accounts/${funded}/cycle`, { user, body: { cycle: 'biweekly' } })).status, 200)
   await pool.query(`UPDATE openfund_challenges SET started_at=now() - interval '8 days' WHERE id=$1`, [funded])
-  await trade(user, funded, [{ daysAgo: 2, net: 600 }])
+  await trade(user, funded, [{ daysAgo: 16, net: 600 }])
   const requested = await call('POST', '/withdrawals', { user, body: { challengeId: funded } })
   assert.equal(requested.status, 200, JSON.stringify(requested.data))
   const w = requested.data.id
@@ -479,7 +487,7 @@ test('funded IB entitlement becomes independently payable after verified trader 
     VALUES ($1,42161,'0xda10009cbd5d07dd0cecc66161fc93d7c9000da1',0,'test approval','test',now())`, [policyVersion])
   const approved = await settle('approve')
   assert.equal(approved.status, 200)
-  assert.equal(approved.data.settlement.amount, '150.00')
+  assert.equal(approved.data.settlement.amount, '120.00')
   assert.equal(approved.data.settlement.status, 'approved')
   assert.equal((await settle('paid', hash(42))).status, 409)
   const paid = await settle('paid', hash(43))

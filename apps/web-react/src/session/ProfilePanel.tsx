@@ -1,3 +1,4 @@
+import { planDisplayName } from '../data/planNames'
 import { currentLocale, dirOf, pick } from '../i18n/locales'
 import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
@@ -143,7 +144,7 @@ export function ProfilePanel(props: {
           <ul className="of-challenges">
             {challenges.map(c => (
               <li key={c.id}>
-                <b>{c.plan_name}</b>
+                <b>{planDisplayName(locale, c.plan_name)}</b>
                 <span>{isFa ? (STATUS_FA[c.status] || c.status) : c.status}</span>
                 <small dir="ltr">{c.id.slice(0, 8)}…</small>
                 <small>{fmtDate(c.created_at)}</small>

@@ -4,6 +4,19 @@
 
 - Task NW: every successful Forex Factory refresh feeds the trading-rule calendar with the proven window, so news-dependent plans are available exactly while the calendar covers them; only High impact is restricted and no rule changes ([ADR 0074](docs/decisions/0074-news-rule-calendar.md)).
 
+- Print every certificate, and show every account name, in one language: localized account names in all eight locales on certificates, checkout, withdrawals, profile, dashboard, objectives and Labs, and amounts in the digits of the certificate language.
+
+- Task CH: on-chain recording is always enabled and guarded in CI and the release build; the server renders, stores and records the hash of every certificate image; account balance, used margin and equity are recorded on every balance change; the smart-contracts page shows only the live recording state, and public copy names Arbitrum Sepolia. New contracts are prepared, not deployed ([ADR 0073](docs/decisions/0073-account-state-and-certificate-images.md)).
+
+- Task FP: new paid snapshots adopt model/phase leverage, cumulative Master margin,
+  lot caps and commission; Instant reward cushion and largest-trade eligibility;
+  permanent trailing lock. Preserve historical snapshots and remove the alternate
+  new-sale funded payout override. Every market Open Oracle serves stays tradable: stocks
+  and other commodities without a FundingPips class keep the Openfund leverage ceiling
+  and percentage commission. The terminal shows the tiered Master margin and effective
+  leverage of the entered size instead of one flat ratio. Source only; no deployment.
+
+
 - Show selected-plan availability from the authoritative public catalog, clear obsolete claims on request failure, preserve conditional checkout review and replace exact stale purchase-open CMS defaults across eight locales. Add an isolated seven-model field comparison without changing commercial offers or account rules.
 
 - Make native desktop chart acceptance reproducible with the existing recorded Gains fixture on a read-only loopback transport; retain explicit external-data mode and all chart/security assertions.

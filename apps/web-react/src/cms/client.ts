@@ -211,7 +211,7 @@ function planFromRow(row: RawPlan): ChallengePlan | null {
     timeLimitDays: num(c.timeLimitDays),
     trialDaysPerPhase: num(c.trialDaysPerPhase),
     refundPolicy: (c.refundPolicy as 'none' | 'fourth-reward') || 'none',
-    referenceLeverageX: num(c.referenceLeverageX),
+    referenceLeverageX: c.referenceLeverageX && typeof c.referenceLeverageX === 'object' ? Object.fromEntries(Object.entries(c.referenceLeverageX).filter(([, v]) => typeof v === 'number')) as Record<string, number> : num(c.referenceLeverageX),
     catalogVersion: num(c.catalogVersion) ?? 1,
     model: (['standard', 'one-step', 'instant', 'trial'].includes(String(c.model)) ? c.model : (row.slug === 'free-trial' ? 'trial' : 'standard')) as ChallengePlan['model'],
     rewardCycles: Array.isArray(c.rewardCycles) ? (c.rewardCycles as ChallengePlan['rewardCycles']) : [],

@@ -1,3 +1,4 @@
+import { fpCommission } from './fp-policy.js'
 /** Openfund simulation v1. Decimal-only valuation shared by engine and portfolio.
  * This is an isolated virtual-DAI policy, not a reproduction of Gains v10 fees. */
 import Decimal from 'decimal.js'
@@ -22,7 +23,9 @@ export const spreadPct = () => '0'
 export const withSpread = (price, side, dir, meta, symbol) =>
   D(price).times(D(1).plus(D(spreadPct(meta, symbol)).div(100).times((side === 'long') === (dir === 'open') ? 1 : -1)))
 export const pnl = (qty, entry, mark, side) => D(qty).times(D(mark).minus(entry)).times(side === 'long' ? 1 : -1)
-export const closingFee = (p, md) => D(p.margin).times(p.leverage).times(feePct(md.marketMeta(p.market), p.market)).div(100)
+export const closingFee = (p, md) =>
+  (p.commission_model ? fpCommission(md.marketMeta(p.market), p.market, p.quantity, p.entry_price, p.commission_model) : null) ??
+  D(p.margin).times(p.leverage).times(feePct(md.marketMeta(p.market), p.market)).div(100)
 export function freshMark(md, market) {
   const m = md.mark(market)
   /* `blocked`: an Open Oracle composite whose sources diverge or whose market is closed (never executable) */
@@ -40,6 +43,16 @@ export function positionMetrics(p, md) {
   const multiplier = withSpread(1, p.side, 'close', md.marketMeta(p.market), p.market)
   return { mark: m ? D(m.mark).toString() : null, gross, net, fee,
     liquidation: Decimal.max(0, executionLiq.div(multiplier)).toFixed(10) }
+}
+/** Exact equity (10 decimals) for the account record, or null when an open position has no fresh mark. */
+export function accountEquity(balance, positions, md) {
+  let equity = D(balance)
+  for (const p of positions) {
+    const m = md ? freshMark(md, p.market) : null
+    if (!m) return null
+    equity = equity.plus(pnl(p.quantity, p.entry_price, m.mark, p.side))
+  }
+  return equity.toFixed(10)
 }
 export function accountMetrics(account, positions, md) {
   let gross = D(0), net = D(0), known = true

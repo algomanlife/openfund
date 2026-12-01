@@ -19,7 +19,7 @@ const c = {
   intro: text('Openfund records challenge certificates and every position event of challenge and Free Trial accounts on a public blockchain. Traders never sign or pay; Openfund pays every transaction.', 'اوپن‌فاند گواهی چلنج‌ها و همهٔ رویدادهای پوزیشن حساب‌های چلنج و تست رایگان را روی یک بلاکچین عمومی ثبت می‌کند. معامله‌گر هیچ امضا یا پرداختی انجام نمی‌دهد؛ هزینهٔ همهٔ تراکنش‌ها را اوپن‌فاند می‌پردازد.'),
   description: text('Openfund smart contracts on Arbitrum Sepolia: addresses, source code and audit status.', 'قراردادهای هوشمند اوپن‌فاند روی Arbitrum Sepolia: آدرس، کد منبع و وضعیت ممیزی.'),
   network: text('Network', 'شبکه'),
-  testnet: text('Test network: its ETH has no value.', 'شبکهٔ آزمایشی: اتر آن ارزشی ندارد.'),
+  chain: text('Records are written to Arbitrum Sepolia.', 'رکوردها روی Arbitrum Sepolia ثبت می‌شوند.'),
   certificate: text('Certificates', 'گواهی‌ها'),
   certificateBody: text('Non-transferable (soulbound) NFTs for challenge purchase, Free Trial start, phase 1 pass, final pass, Free Trial pass and payout, each with its evaluation status.', 'NFT غیرقابل‌انتقال (Soulbound) برای خرید چلنج، شروع تست رایگان، قبولی مرحلهٔ ۱، قبولی نهایی، قبولی تست رایگان و برداشت؛ هر کدام با وضعیت ارزیابی.'),
   ledger: text('Trade ledger', 'دفتر معاملات'),
@@ -46,6 +46,9 @@ export default function SmartContractsPage() {
     return () => { alive = false }
   }, [])
   const s = status && status !== 'error' ? status : null
+  /* only the live /chain/status answer decides: an unanswered or malformed
+     response is never shown as a state */
+  const recording = status === null ? 'loading' : s?.enabled === true ? 'on' : s?.enabled === false ? 'off' : 'unavailable'
   const explorer = s?.explorerUrl && /^https:\/\//.test(s.explorerUrl) ? s.explorerUrl : 'https://sepolia.arbiscan.io'
   const card = (key: 'certificate' | 'ledger', file: string) => {
     const address = s?.contracts?.[key]
@@ -67,7 +70,7 @@ export default function SmartContractsPage() {
   }
   return <InformationShell page="smart-contracts" description={tx(locale, c.description)}>
     <Hero locale={locale} page="smart-contracts" title={tx(locale, c.title)} accent={tx(locale, c.accent)} intro={tx(locale, c.intro)} visual={<ChainMint label={tx(locale, c.scene)} ledger={tx(locale, c.ledger)} />}>
-      <p className="of-contract-note">{tx(locale, c.testnet)} {s && <span>{tx(locale, c.recording)}: {tx(locale, s.enabled ? c.on : c.off)}</span>}</p>
+      <p className="of-contract-note">{tx(locale, c.chain)} <span data-recording={recording} role="status">{tx(locale, c.recording)}: {tx(locale, c[recording])}</span></p>
     </Hero>
     <section className="container of-contract-grid" aria-live="polite">
       {card('certificate', 'OpenfundCertificate.sol')}

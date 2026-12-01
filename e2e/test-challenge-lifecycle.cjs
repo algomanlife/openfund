@@ -130,11 +130,11 @@ async function signIn(page) {
     check('challenge has a provisioned trading account', !!tradingAccount);
     /* inject a deterministic price via the test seam, then trade:
        one long position opened at 50,000 and closed after the mark
-       rises to 53,200 — realized net profit ≈ +628 (target: 600) */
+       rises to 54,000 — realized net profit ≈ +633.60 (target: 600) */
     await call(page, '/internal/inject-price', { symbol: 'BTC/USD', price: 50000 });
-    const open = await call(page, '/trading/order?account=' + tradingAccount, { market: 'BTC/USD', side: 'long', margin: 2000, leverage: 5 });
+    const open = await call(page, '/trading/order?account=' + tradingAccount, { market: 'BTC/USD', side: 'long', margin: 4000, leverage: 2 });
     check('market order fills on the challenge account', open.status === 200 && open.data.ok === true, JSON.stringify(open.data).slice(0, 120));
-    await call(page, '/internal/inject-price', { symbol: 'BTC/USD', price: 53200 });
+    await call(page, '/internal/inject-price', { symbol: 'BTC/USD', price: 54000 });
     const close = await page.evaluate(async ({ id, key }) => {
       const pos = (await (await fetch('/trading/state?account=' + id, { credentials: 'include' })).json()).positions[0];
       const res = await fetch('/trading/positions/' + pos.id + '/close?account=' + id, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key }, body: JSON.stringify({ fraction: 1 }) });

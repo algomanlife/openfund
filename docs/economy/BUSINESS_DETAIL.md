@@ -68,19 +68,21 @@ ordinary commercial purchase or payout acceptance.
 
 ## Funded rewards, IB participation and treasury
 
-The versioned policy for eligible new activations uses these shares of the
-**same distributable profit**, with an immutable selected cycle:
+New paid snapshots retain the purchased model cycles and shares of the
+**same distributable profit**, with an immutable selected cycle (ADR 0072):
 
-| Cycle | Trader | Attributed eligible IB | Retained by Openfund when there is no eligible IB |
-| --- | ---: | ---: | ---: |
-| 7 days | 75% | 25% | 25% |
-| 14 days | 85% | 15% | 15% |
-| 21 days | 90% | 10% | 10% |
-| Monthly | 100% | 0% | 0% |
+| Model | Cycle | Trader | Attributed eligible IB | Retained without an eligible IB |
+| --- | --- | ---: | ---: | ---: |
+| Standard | Weekly | 60% | 40% | 40% |
+| Standard | Biweekly | 80% | 20% | 20% |
+| Standard | On demand | 100% | 0% | 0% |
+| One-phase | Biweekly | 80% | 20% | 20% |
+| One-phase | On demand | 100% | 0% | 0% |
+| Instant | Biweekly | 95% | 5% | 5% |
 
-Policy activation for new sales, UTC boundaries, eligibility and historical
-account treatment follow the versioned backend policy; existing frozen terms
-are not silently rewritten. The eligible IB share is distinct from the
+Existing frozen terms are not rewritten. Timing and eligibility follow the
+purchased model snapshot; no alternate new-sale schedule replaces it.
+The eligible IB share is distinct from the
 purchase-referral commission. A contingent IB allocation becomes eligible
 for its own reviewed settlement after a verified trader payment; this is
 not an automatic treasury transfer.

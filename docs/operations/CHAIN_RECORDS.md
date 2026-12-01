@@ -3,7 +3,7 @@
 Owner runbook for [ADR 0063](../decisions/0063-on-chain-certificates-and-trade-ledger.md):
 deploying the two contracts, giving each region a recorder key, enabling the
 worker and keeping it funded. Everything here runs on **Arbitrum Sepolia**
-(chain id `421614`), a test network: its ETH has no value and Openfund pays
+(chain id `421614`); Openfund pays
 every transaction. Traders never sign or pay.
 
 ## What gets recorded
@@ -17,6 +17,8 @@ every transaction. Traders never sign or pay.
 | Free Trial pass certificate | `issue` (kind 5) | A Free Trial's final phase is passed |
 | Payout certificate | `issue` (kind 6) | A payout is paid with final on-chain evidence |
 | Evaluation outcome | `OpenfundCertificate.setStatus` | Passed, failed (rule breach) or expired |
+| Certificate image (sha256) | `OpenfundCertificateImages.recordImage` | The certificate is issued to its holder, after the printed name is confirmed |
+| Account balance, used margin, equity | `OpenfundAccountLedger.record` | Provisioning and every balance change: open, partial close, close, liquidation, reward withdrawal and reversal, fee refund, any other adjustment |
 | Position open, SL/TP change, partial close, close | `OpenfundTradeLedger.record` | Every position event on a challenge or Free Trial account |
 
 Certificates are soulbound ERC-721 tokens (ERC-5192): they cannot be
@@ -67,6 +69,20 @@ forge create src/OpenfundTradeLedger.sol:OpenfundTradeLedger --rpc-url $RPC --in
 argument. The base URI makes each certificate's `tokenURI` resolve to
 `GET /chain/certificates/0x<token id>` on the public site.
 
+### Images and account ledger (ADR 0073)
+
+Two more contracts, deployed next to the existing pair (which is not
+redeployed). `deploy-account-and-image.sh` checks the network, the certificate
+contract and the recorder, deploys both, allows the recorder and prints the two
+Render values. Without `--broadcast` it sends nothing.
+
+```bash
+cd packages/openfund-chain-records
+export OWNER=0x... RECORDER=0x... CERTIFICATE=0x...   # CERTIFICATE = the deployed OpenfundCertificate
+./deploy-account-and-image.sh               # checks and plan only
+./deploy-account-and-image.sh --broadcast   # asks for the owner key
+```
+
 ## 4. Allow the recorders
 
 ```bash
@@ -99,11 +115,18 @@ On Render (service `openfund`), set:
 | `CHAIN_RECORDS_PRIVATE_KEY` | the GLOBAL recorder key (secret) |
 | `CHAIN_RECORDS_CERTIFICATE_ADDRESS` | certificate contract |
 | `CHAIN_RECORDS_LEDGER_ADDRESS` | ledger contract |
-| `CHAIN_RECORDS_ENABLED` | `1` |
+| `CHAIN_RECORDS_IMAGE_ADDRESS` | `OpenfundCertificateImages` contract (image hashes wait until set) |
+| `CHAIN_RECORDS_ACCOUNT_ADDRESS` | `OpenfundAccountLedger` contract (account records wait until set) |
+| `CHAIN_RECORDS_ENABLED` | `1`, always: CI and the release build reject any other Blueprint value |
 
 On Liara (the app with the `engine` role), set the same with the IRAN
 recorder key. Records created before enabling are already queued and are
 sent first, oldest first.
+
+A value set by hand in the Render dashboard is not visible to CI. After every
+deployment check that `/chain/status` answers `enabled: true` with a
+`lastTickAt` less than a minute old; `lastTickAt: null` means the worker is not
+running, not that it is idle.
 
 ## 7. Monitor
 

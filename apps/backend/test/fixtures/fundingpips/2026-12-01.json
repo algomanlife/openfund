@@ -1,0 +1,19 @@
+{
+  "retrievedAt": "2026-12-01",
+  "sources": [
+    "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard",
+    "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex",
+    "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero"
+  ],
+  "base": {
+    "standard": { "forex": 100, "metals": 30, "energies": 10, "indices": 20, "crypto": 2 },
+    "one-phase": { "forex": 100, "metals": 30, "energies": 10, "indices": 20, "crypto": 2 },
+    "instant": { "forex": 50, "metals": 10, "energies": 10, "indices": 10, "crypto": 2 }
+  },
+  "masterCrypto": { "standard": 1, "one-phase": 1, "instant": 2 },
+  "masterTiers": [["0.05", 50], ["0.10", 30], ["0.15", 25], ["0.25", 20], ["0.50", 10], [null, 5]],
+  "lotCaps": { "crypto": 1, "other": 20 },
+  "perLotCommission": { "standard": 5, "one-phase": 5, "instant": 7 },
+  "cryptoCommissionPct": "0.04",
+  "instantCushionPct": 3
+}

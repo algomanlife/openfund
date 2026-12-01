@@ -152,7 +152,7 @@ const I18N = {
     'cat.all': 'همه',
     'sb.live': 'زنده', 'sb.reconnecting': 'اتصال مجدد…', 'sb.connecting': 'در حال اتصال…', 'sb.stale': 'قدیمی',
     'asm.title': 'مفروضات دمو',
-    'asm.fees': '<b>کارمزد:</b> کارمزد taker ثابت ۰٫۰۵٪ از Notional در باز و بستن. کارمزد maker صفر.',
+    'asm.fees': '<b>کارمزد:</b> کمیسیون تابع مدل حساب و ابزار است. مقدار کارمزد در پیش‌نمایش سرور نمایش داده می‌شود.',
     'asm.margin': '<b>Margin:</b> مارجین اولیه = Notional ÷ اهرم. حالت Cross، بدون مارجین جزئی.',
     'asm.liq': '<b>Liquidation:</b> ساده‌شده — Entry × (۱ ∓ (۱/اهرم − ۰٫۵٪ نگهداشت)). صرافی‌های واقعی از نگهداشت پلکانی استفاده می‌کنند.',
     'asm.exec': '<b>اجرا:</b> سفارش Market در قیمت Open Oracle و بدون Slippage انجام می‌شود؛ فقط وقتی منابع قیمت به‌روز و هم‌خوان‌اند. سفارش‌های Limit و Stop با عبور قیمت از قیمت تریگر فعال می‌شوند.',
@@ -279,7 +279,7 @@ const EN = {
   'sb.version': 'Openfund Terminal v1.0', 'sb.support': 'Support',
   'sb.live': 'Live', 'sb.reconnecting': 'Reconnecting…', 'sb.connecting': 'Connecting…', 'sb.stale': 'stale',
   'asm.title': 'Demo assumptions',
-  'asm.fees': '<b>Fees:</b> flat 0.05% taker fee on notional at open and close. Maker fee 0%.',
+  'asm.fees': '<b>Fees:</b> account model and instrument determine commission. The server preview shows the charge.',
   'asm.margin': '<b>Margin:</b> initial margin = notional / leverage. Cross mode, no partial margin.',
   'asm.liq': '<b>Liquidation:</b> simplified — entry × (1 ∓ (1/leverage − 0.5% maintenance)). Real venues use tiered maintenance margins.',
   'asm.exec': '<b>Execution:</b> market orders fill at the Open Oracle price with zero slippage, only while the price sources are fresh and agree. Limit and stop orders trigger when the price crosses the trigger price.',
@@ -862,7 +862,8 @@ function renderMarketStats(){
   if (oi) { const stOi = $('st-oi'); if (stOi) stOi.title = 'Long $' + fmt.compact(oi.long) + ' · Short $' + fmt.compact(oi.short); }
   const f = m && m.funding ? Number(m.funding.fundingRateLongHourly) : null;
   set('st-funding', f != null && Number.isFinite(f) ? (f * 100).toFixed(4) + '%' : '—');
-  set('st-lev', m ? (maxLeverage() ?? Number(m.maxLeverage)) + '×' : '—');
+  const stTiers = m ? marginTiers() : null;
+  set('st-lev', !m ? '—' : stTiers ? `${stTiers[0][1]}×–${stTiers.at(-1)[1]}×` : (maxLeverage() ?? Number(m.maxLeverage)) + '×');
   renderMarketStats._last = prev;
 }
 
@@ -1016,7 +1017,42 @@ document.querySelectorAll('.ot').forEach(b => b.addEventListener('click', () => 
   computeForm();
 }));
 
+/* Cumulative Master margin (metals, energies, indices): the margin depends on
+   the order size, so no single ratio is ever shown for the whole order. */
+function marginTiers(market){
+  const PL = window.OpenfundPropLeverage, id = market ?? S.marketId, m = market ? board.getMeta(market) : meta();
+  if (!isPropTerminal() || !m || !PL?.marginTiers || !PSZ()?.lotSpec(m, id).available) return null;
+  return PL.marginTiers(m, id, (window.__ofServerTP || tp)?.getAccount?.()?.fpTerms);
+}
+function tierArgs(){
+  const tiers = marginTiers();
+  return tiers ? { tiers, contractSize: currentLotSpec().contractSize } : {};
+}
+function tierText(tiers){
+  /* one left-to-right isolate: RTL text never reorders the ratios and bounds */
+  return '\u2066' + tiers.map(([end, lev], i) => `${lev}× ${end ? '≤' + end : '>' + tiers[i - 1][0]}`).join(' · ') + '\u2069 ' + L('لات', 'lot');
+}
+/* leverage of a position: what its margin amounts to when the margin is tiered */
+function positionLeverage(p){
+  if (marginTiers(p.market) && p.margin > 0 && p.size > 0 && p.entry > 0) return (Math.floor(p.size * p.entry / p.margin * 10 + 1e-6) / 10).toFixed(1) + '×';
+  return Number.isFinite(Number(p.leverage)) && p.leverage ? p.leverage + '×' : '';
+}
+function ticketFigures(){
+  return PSZ()?.ticketFigures({ mode: SZ.mode, collateral: exactInput('of-collateral') || '', leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision(),
+    quantity: SZ.mode === 'lots' ? PSZ().quantityFromLots(exactInput('of-lots') || '', currentLotSpec()).quantity : exactInput('of-qty') || '', ...tierArgs() }) ?? null;
+}
 function syncLeverageUI(){
+  const tiers = marginTiers();
+  $('lev-range').hidden = !!tiers;
+  $('lev-range').closest('.lev-box')?.toggleAttribute('data-tiered', !!tiers);
+  $('lev-presets').hidden = !!tiers;
+  if (tiers){
+    const figures = ticketFigures();
+    $('lev-val').textContent = figures ? figures.effectiveLeverage + '×' : '—';
+    $('lev-val').title = L('اهرم مؤثر این اندازه', 'Effective leverage for this size');
+    return;
+  }
+  $('lev-val').title = '';
   $('lev-val').textContent = S.leverage + '×';
   $('lev-range').value = S.leverage;
 }
@@ -1031,12 +1067,14 @@ function maxLeverage(){
   const marketMax = Math.floor(Number(m.maxLeverage));
   if (!isPropTerminal() || !window.OpenfundPropLeverage) return Number.isFinite(marketMax) && marketMax >= 1 ? marketMax : null;
   const plan = (window.__ofServerTP || tp)?.getAccount?.()?.planLeverage ?? null;
-  const v = window.OpenfundPropLeverage.maxLeverage(m, S.marketId, plan);
+  const v = window.OpenfundPropLeverage.maxLeverage(m, S.marketId, plan, (window.__ofServerTP || tp)?.getAccount?.()?.fpTerms);
   return Number.isFinite(v) && v >= 1 ? v : null;
 }
 function leverageCapNote(max){
   const m = meta();
   if (!isPropTerminal() || !m || !window.OpenfundPropLeverage || max == null) return '';
+  const tiers = marginTiers();
+  if (tiers) return `${L('مارجین پلکانی', 'Tiered margin')}: ${tierText(tiers)}`;
   const cat = window.OpenfundPropLeverage.category(m, S.marketId);
   const name = cat === 'btc' ? 'BTC' : cat === 'eth' ? 'ETH' : cat ? t('cat.' + (cat === 'commodities' ? 'commodity' : cat)) : '';
   return `${L('حداکثر مجاز پراپ', 'Prop max')} ${max}× · ${name}`;
@@ -1093,18 +1131,19 @@ document.querySelectorAll('.pct-btns button').forEach(b => b.addEventListener('c
   const avail = tp.getAccount()?.available;
   if (avail == null) return;
   const rate = tp.feeRate?.(S.marketId);
-  const budget = tp.serverMode && rate != null ? avail / (1 + S.leverage * rate) : avail;
+  /* a tiered order never exceeds the first band's ratio: the fee reserve stays sufficient */
+  const budget = tp.serverMode && rate != null ? avail / (1 + (marginTiers()?.[0][1] ?? S.leverage) * rate) : avail;
   const v = Math.floor(budget * (+b.dataset.pct) / 100 * 100) / 100;
   $('of-collateral').value = v.toFixed(2);
   if (SZ.mode === 'quantity' && PSZ()){
     /* the largest quantity this budget buys; its collateral (rounded up to
        cents) never exceeds the budget */
-    const q = PSZ().quantityFromCollateral({ collateral: v.toFixed(2), leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() });
+    const q = PSZ().quantityFromCollateral({ collateral: v.toFixed(2), leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() , ...tierArgs() });
     $('of-qty').value = q && Number(q) > 0 ? q.replace(/\.?0+$/, '') : '';
   }
   if (SZ.mode === 'lots' && PSZ()){
     /* the most lots on the lot grid this budget buys */
-    const q = PSZ().quantityFromCollateral({ collateral: v.toFixed(2), leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() });
+    const q = PSZ().quantityFromCollateral({ collateral: v.toFixed(2), leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() , ...tierArgs() });
     const lots = q ? PSZ().lotsFloor(q, currentLotSpec()) : null;
     $('of-lots').value = lots && Number(lots) > 0 ? lots : '';
   }
@@ -1130,9 +1169,11 @@ function computeForm(){
   const sizingErr = syncCollateralFromQuantity();
   const collateral = normNum($('of-collateral').value) || 0;
   const price = S.otype === 'market' ? (mark() || 0) : (normNum($('of-price').value) || 0);
-  const size = price > 0 ? collateral * S.leverage / price : 0;
+  const tiered = marginTiers(), figures = tiered ? ticketFigures() : null;
+  const size = tiered ? Number(figures?.quantity || 0) : price > 0 ? collateral * S.leverage / price : 0;
   renderSizeEquivalents(price);
-  const notional = collateral * S.leverage;
+  const notional = tiered ? Number(figures?.notional || 0) : collateral * S.leverage;
+  if (tiered) syncLeverageUI();
   const rate = tp?.feeRate ? tp.feeRate(S.marketId) : tp?.readOnly ? null : FEE_RATE;
   $('of-units').textContent = unit() || m ? (m ? m.base : '') : '';
   $('of-size').textContent = size > 0 ? fmt.num(size, m ? Number(m.sizePrecision) || 2 : 2) : '0.000000';
@@ -1145,7 +1186,7 @@ function computeForm(){
   if (board.getIndex(S.marketId)) $('rk-oracle').textContent = fmt.price(board.getIndex(S.marketId), d);
   $('rk-liq').textContent = liq ? fmt.price(liq, d) : '—';
   $('rk-liq').className = liq ? 'num down' : '';
-  $('rk-margin').textContent = collateral > 0 ? fmt.usd(collateral) : '—';
+  $('rk-margin').textContent = tiered ? (figures ? fmt.usd(Number(figures.margin)) : '—') : collateral > 0 ? fmt.usd(collateral) : '—';
   $('rk-fee').textContent = collateral > 0 && rate != null ? fmt.usd(notional * rate) : '—';
   const sl = normNum($('of-sl').value) || null;
   $('rk-maxloss').textContent = rate == null ? '—' : (sl && price > 0)
@@ -1206,12 +1247,12 @@ function setSizeMode(mode){
   if (mode === 'lots' && !currentLotSpec().available) mode = SZ.mode === 'lots' ? 'collateral' : SZ.mode;
   if (mode === 'quantity' && SZ.mode !== 'quantity'){
     /* start from the quantity the current collateral would buy */
-    const q = PSZ()?.quantityFromCollateral({ collateral: exactInput('of-collateral') || '', leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() });
+    const q = PSZ()?.quantityFromCollateral({ collateral: exactInput('of-collateral') || '', leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() , ...tierArgs() });
     $('of-qty').value = q && Number(q) > 0 ? q.replace(/\.?0+$/, '') : '';
   }
   if (mode === 'lots' && SZ.mode !== 'lots'){
     /* start from the lots the current collateral buys (rounded DOWN to the lot step) */
-    const q = PSZ()?.quantityFromCollateral({ collateral: exactInput('of-collateral') || '', leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() });
+    const q = PSZ()?.quantityFromCollateral({ collateral: exactInput('of-collateral') || '', leverage: S.leverage, price: sizingPrice() || '', quantityPrecision: qtyPrecision() , ...tierArgs() });
     const lots = q ? PSZ().lotsFloor(q, currentLotSpec()) : null;
     $('of-lots').value = lots && Number(lots) > 0 ? lots : '';
   }
@@ -1278,7 +1319,7 @@ function syncCollateralFromLots(){
     : r.reason === 'above_lot_max' ? `${L('حداکثر لاتیج', 'Maximum lotage')}: ${spec.lotMax}`
     : r.reason === 'off_lot_step' ? `${L('گام لاتیج', 'Lotage step')}: ${spec.lotStep}` : lotUnavailableText(spec);
   if (!PSZ().quantityOnGrid(r.quantity, qtyPrecision())) return `${L('حداکثر رقم اعشار مجاز برای اندازه', 'Maximum quantity decimals')}: ${qtyPrecision()}`;
-  $('of-collateral').value = PSZ().collateralFromQuantity({ quantity: r.quantity, leverage: S.leverage, price }) || '';
+  $('of-collateral').value = PSZ().collateralFromQuantity({ quantity: r.quantity, leverage: S.leverage, price, ...tierArgs() }) || '';
   return null;
 }
 /* quantity mode: the engine fills the exact quantity; the collateral shown
@@ -1291,14 +1332,14 @@ function syncCollateralFromQuantity(){
   const price = sizingPrice();
   if (!q || !price) { $('of-collateral').value = ''; return null; }
   if (!PSZ().quantityOnGrid(q, qtyPrecision())) return `${L('حداکثر رقم اعشار مجاز برای اندازه', 'Maximum quantity decimals')}: ${qtyPrecision()}`;
-  const c = PSZ().collateralFromQuantity({ quantity: q, leverage: S.leverage, price });
+  const c = PSZ().collateralFromQuantity({ quantity: q, leverage: S.leverage, price, ...tierArgs() });
   $('of-collateral').value = c || '';
   return null;
 }
 function renderSizeEquivalents(price){
   if ($('size-equiv').hidden || !PSZ()) return;
   const m = meta(), coll = exactInput('of-collateral');
-  const q = coll && price ? PSZ().quantityFromCollateral({ collateral: coll, leverage: S.leverage, price: String(price), quantityPrecision: qtyPrecision() }) : null;
+  const q = coll && price ? PSZ().quantityFromCollateral({ collateral: coll, leverage: S.leverage, price: String(price), quantityPrecision: qtyPrecision(), ...tierArgs() }) : null;
   const spec = currentLotSpec();
   const lots = spec.available && q ? PSZ().lotsFromQuantity(q, spec) : null;
   $('eq-lots').textContent = spec.available ? (lots ?? '—') : L('در دسترس نیست', 'Unavailable');
@@ -1346,8 +1387,9 @@ $('submit-order').addEventListener('click', async () => {
   let preview=null;
   if(tp.previewAsync){try{preview=await tp.previewAsync(req)}catch(e){$('of-err').textContent=e.message;$('of-err').hidden=false;return}}
   const entry = preview ? Number(preview.entry_price) : req.type === 'market' ? mk : req.price;
-  const size = preview ? Number(preview.quantity) : req.collateral * req.leverage / entry;
-  const notional = preview ? Number(preview.notional) : req.collateral * req.leverage;
+  const figures = marginTiers() ? ticketFigures() : null;
+  const size = preview ? Number(preview.quantity) : figures ? Number(figures.quantity) : req.collateral * req.leverage / entry;
+  const notional = preview ? Number(preview.notional) : figures ? Number(figures.notional) : req.collateral * req.leverage;
   const liq = preview ? Number(preview.liquidation_price) : tp.liqPrice(req.side, entry, req.leverage);
   const acc = tp.getAccount();
   /* [label, value, technical, extraClass] — presentation only: the values are
@@ -1357,12 +1399,12 @@ $('submit-order').addEventListener('click', async () => {
      direction. One label/value pair per row, so nothing is clipped. */
   const rows = [
     [t('rv.market'), m ? m.symbol : S.marketId, true], [t('rv.dir'), t(req.side === 'long' ? 'rv.side.long' : 'rv.side.short'), false, req.side === 'long' ? 'up' : 'down'],
-    [t('rv.otype'), t('ot.' + req.type), false], [t('rv.lev'), req.leverage + '×', true],
+    [t('rv.otype'), t('ot.' + req.type), false], [t('rv.lev'), marginTiers() ? (figures ? figures.effectiveLeverage + '×' : '—') : req.leverage + '×', true],
     ...(SZ.mode === 'quantity' ? [[L('اندازه درخواستی', 'Requested quantity'), (exactInput('of-qty') || '—') + ' ' + (m ? m.base : ''), true]] : []),
     ...(SZ.mode === 'lots' ? [[L('لاتیج درخواستی', 'Requested lotage'), (exactInput('of-lots') || '—') + ' · ' + lotDefinitionText(currentLotSpec()), true]] : []),
     [preview ? L('اندازه طبق پیش‌نمایش سرور', 'Quantity (server preview)') : t('rv.size'), fmt.num(size, m ? Number(m.sizePrecision) || 2 : 2) + ' ' + (m ? m.base : ''), true],
     [t('rv.notional'), fmt.usd(notional), true],
-    [t('rv.collateral'), fmt.usd(req.collateral), true], [t('rk.entry'), fmt.price(entry, d), true],
+    [t('rv.collateral'), fmt.usd(preview && marginTiers() ? Number(preview.required_margin) : req.collateral), true], [t('rk.entry'), fmt.price(entry, d), true],
     [t('rv.oracle'), board.getIndex(S.marketId) ? fmt.price(board.getIndex(S.marketId), d) : '—', true],
     [t('rk.liq'), fmt.price(liq, d), true],
     [t('rv.fee'), fmt.usd(preview ? Number(preview.open_fee) : notional * (tp.feeRate?.(S.marketId) ?? FEE_RATE)), true],
@@ -1497,17 +1539,21 @@ function qtRender(){
   $('qt-close').setAttribute('aria-label', t('qt.close'));
   const range = $('qt-lev');
   if (lev != null){ range.max = String(qtMaxLev()); range.value = String(lev); }
-  range.disabled = lev == null || QT.busy;
-  qtSetText('qt-lev-val', lev != null ? lev + '×' : '—');
+  const qtTiers = marginTiers();
+  const qtFigures = qtTiers && ps.p > 0 ? PSZ().ticketFigures({ mode: 'collateral', collateral: String(normNum(QT.amount) || ''), leverage: lev || 1, price: String(ps.p), quantityPrecision: qtyPrecision(), ...tierArgs() }) : null;
+  range.disabled = lev == null || QT.busy || !!qtTiers;
+  range.hidden = !!qtTiers;
+  qtSetText('qt-lev-val', qtTiers ? (qtFigures ? qtFigures.effectiveLeverage + '×' : '—') : lev != null ? lev + '×' : '—');
+  $('qt-lev-val').title = qtTiers ? `${L('مارجین پلکانی', 'Tiered margin')}: ${tierText(qtTiers)}` : '';
   const acc = tp && tp.getAccount ? tp.getAccount() : null, avail = acc ? acc.available : null;
   qtSetText('qt-avail', avail == null ? '—' : fmt.usd(avail));
   const collateral = normNum(QT.amount) || 0, pv = QT.preview && QT.previewSig === [S.marketId, QT.side, lev || 1, collateral].join('|') ? QT.preview : null;
   const rate = tp && tp.feeRate ? tp.feeRate(S.marketId) : null;
-  const notional = collateral * (lev || 0), size = ps.p > 0 ? notional / ps.p : 0;
+  const notional = qtTiers ? Number(qtFigures?.notional || 0) : collateral * (lev || 0), size = ps.p > 0 ? notional / ps.p : 0;
   const unitTxt = m ? ' ' + m.base : '';
   const q = pv ? Number(pv.quantity) : size;
   qtSetText('qt-size', q > 0 ? fmt.num(q, m ? Number(m.sizePrecision) || 2 : 2) + unitTxt : '—');
-  qtSetText('qt-margin', collateral > 0 ? fmt.usd(pv && pv.required_margin != null ? Number(pv.required_margin) : collateral) : '—');
+  qtSetText('qt-margin', collateral > 0 ? fmt.usd(pv && pv.required_margin != null ? Number(pv.required_margin) : qtFigures ? Number(qtFigures.margin) : collateral) : '—');
   const fee = pv && pv.open_fee != null ? Number(pv.open_fee) : (collateral > 0 && rate != null ? notional * rate : null);
   qtSetText('qt-fee', fee == null ? '—' : fmt.usd(fee));
   const liq = pv && pv.liquidation_price != null ? Number(pv.liquidation_price) : (ps.p > 0 && tp ? tp.liqPrice(QT.side, ps.p, lev || 1) : null);
@@ -1582,7 +1628,7 @@ if ($('qt-root')){
     const avail = tp && tp.getAccount ? tp.getAccount()?.available : null;
     if (!b || b.disabled || avail == null || tp.canTrade === false) return;
     const rate = tp.feeRate?.(S.marketId), lev = qtLeverage() || 1;
-    const budget = tp.serverMode && rate != null ? avail / (1 + lev * rate) : avail;
+    const budget = tp.serverMode && rate != null ? avail / (1 + (marginTiers()?.[0][1] ?? lev) * rate) : avail;
     QT.amount = (Math.floor(budget * (+b.dataset.pct) / 100 * 100) / 100).toFixed(2);
     QT.status = null; qtEdited();
   });
@@ -2314,7 +2360,7 @@ function renderBottom(){
       <td class="r num">${fmt.num(p.size, dps)} ${m.base}</td>
       <td class="r num">${fmt.price(p.entry, d)}</td>
       <td class="r num">${fmt.price(mk, d)}</td>
-      <td>${p.leverage}×</td>
+      <td>${positionLeverage(p)}</td>
       <td class="r num">${p.currency ? fmt.num(p.margin,2)+' '+p.currency : fmt.usd(p.margin)}</td>
       <td class="r num ${pnl >= 0 ? 'up' : 'down'}">${fmt.usdS(pnl)}</td>
       <td class="r num ${roe >= 0 ? 'up' : 'down'}">${fmt.pct(roe)}</td>
@@ -2437,7 +2483,7 @@ function shareOpenModel(id){
     rtl, productLabel, status: 'open', statusLabel: t('share.open'),
     symbol: m.symbol, instrument: shareCategory(m), long: p.side === 'long',
     sideLabel: t(p.side === 'long' ? 'share.buy' : 'share.sell'),
-    leverageLabel: Number.isFinite(Number(p.leverage)) && p.leverage ? p.leverage + '×' : '',
+    leverageLabel: positionLeverage(p),
     pnl: pnl == null || !Number.isFinite(pnl) ? null : pnl,
     pnlLabel: t('share.unrealized'),
     pnlText: pnl == null || !Number.isFinite(pnl) ? na : fmt.usdS(pnl),
@@ -2462,7 +2508,7 @@ function shareClosedModel(id){
     rtl, productLabel, status: 'closed', statusLabel: t('share.closed'),
     symbol: m.symbol, instrument: shareCategory(m), long: h.side === 'long',
     sideLabel: t(h.side === 'long' ? 'share.buy' : 'share.sell'),
-    leverageLabel: Number.isFinite(Number(h.leverage)) && h.leverage ? h.leverage + '×' : '',
+    leverageLabel: positionLeverage(h),
     pnl: h.realized, pnlLabel: t('share.realized'), pnlText: fmt.usdS(h.realized),
     roiText: h.roi != null && Number.isFinite(h.roi) ? fmt.pct(h.roi) : '',
     resultLabel: shareResult(h.realized),
@@ -2535,7 +2581,7 @@ function wireRowActions(){
     const rows = [
       [D[0], '#' + p.id, true], [D[1], m.symbol, true], [D[2], t(p.side === 'long' ? 'rv.side.long' : 'rv.side.short'), false],
       [D[3], fmt.num(p.size, Number(m.sizePrecision) || 2) + ' ' + m.base, true], [D[4], fmt.price(p.entry, d), true],
-      [D[5], fmt.price(mk, d), true], [D[6], p.leverage + '×', true],
+      [D[5], fmt.price(mk, d), true], [D[6], positionLeverage(p), true],
       [D[7], p.currency ? fmt.num(p.margin,2)+' '+p.currency : fmt.usd(p.margin), true], [D[8], fmt.price(p.liq, d), true],
       [D[9], fmt.usdS(pnl), true], [D[10], (p.sl ? fmt.price(p.sl, d) : '—') + ' / ' + (p.tp ? fmt.price(p.tp, d) : '—'), true],
       [D[11], fmt.dt(p.openedAt / 1000), true], [D[12], fmt.usd(p.feePaid), true]

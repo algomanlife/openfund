@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
@@ -68,7 +69,7 @@ const c = {
 
 interface Cycle { key: string; splitPct: number | null; everyDays: number | null }
 export interface Rules { phases: number; phaseTargetsPct: number[]; dailyLossPct: number; maxTotalLossPct: number; drawdownMode: string; trailingLockAtProfitPct: number | null
-  minTradingDays: number; consistencyPct: number | null; profitSplitPct: number | null; rewardCycles: Cycle[] | null; refundPolicy: string; referenceLeverageX: number | null
+  minTradingDays: number; consistencyPct: number | null; profitSplitPct: number | null; rewardCycles: Cycle[] | null; refundPolicy: string; referenceLeverageX: number | Record<string, number> | null
   conduct: { news: { windowMin?: number } | null; holding: { mode?: string } | null } }
 interface Plan { slug: string; name: string; names?: { en: string | null; fa: string | null } | null; accountSizesUsd: number[]; free?: boolean; rules?: Rules }
 
@@ -111,7 +112,7 @@ export default function TradingObjectivesPage() {
   const stages = useMemo(() => (r ? progression(r) : ['evaluation', 'verification', 'wallet', 'agreement', 'funded'] as const), [r])
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
   /* the catalog name is "fa — en"; show the reader's half (as checkout does) */
-  const planName = (p: Plan) => (locale === 'fa' ? p.names?.fa : p.names?.en) || (locale === 'fa' ? p.name.split(' — ')[0] : p.name.split(' — ').pop()) || p.name
+  const planName = (p: Plan) => planDisplayName(locale, p)
   const stageLabel = { evaluation: c.sEvaluation, verification: c.sVerification, wallet: c.sWallet, agreement: c.sAgreement, funded: c.sFunded }
 
   return <InformationShell page="trading-objectives" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
@@ -199,7 +200,7 @@ export function ObjectiveCards({ r, size, locale, role = 'tabpanel' }: { r: Rule
       <ul className="ob-cycles">{r.rewardCycles.map(x => <li key={x.key}><b dir="ltr">{x.splitPct != null ? pct(x.splitPct) : '—'}</b> · {x.everyDays ? f(c.cycleEvery, { n: nf(x.everyDays) }) : t(c.cycleOnDemand)}</li>)}</ul>
     </Card> : null}
     <Card kind="conduct" title={t(c.conduct)} anchor="conduct" locale={locale} t={t}>
-      <p>{r.referenceLeverageX ? f(c.leverage, { x: nf(r.referenceLeverageX) }) : t(c.leverageNone)}</p>
+      <p>{r.referenceLeverageX ? f(c.leverage, { x: nf(typeof r.referenceLeverageX === 'object' ? r.referenceLeverageX.forex : r.referenceLeverageX) }) : t(c.leverageNone)}</p>
       <p>{r.conduct?.news ? f(c.news, { min: nf(r.conduct.news.windowMin ?? 0) }) : t(c.newsNone)}</p>
       <p>{r.conduct?.holding ? t(c.weekend) : t(c.weekendNone)}</p>
     </Card>

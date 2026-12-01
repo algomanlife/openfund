@@ -220,7 +220,7 @@
       <div class="kv"><span data-i18n="rk.oracle">Oracle price</span><b id="rk-oracle">—</b></div>
       <div class="kv"><span data-i18n="rk.liq">Est. liquidation</span><b id="rk-liq" title="Simplified model: entry × (1 ∓ (1/leverage − 0.5% maintenance))">—</b></div>
       <div class="kv"><span data-i18n="rk.margin">Est. margin</span><b id="rk-margin">—</b></div>
-      <div class="kv"><span data-i18n="rk.fee">Est. fee (open)</span><b id="rk-fee" title="Simplified flat taker fee of 0.05% of notional">—</b></div>
+      <div class="kv"><span data-i18n="rk.fee">Est. fee (open)</span><b id="rk-fee" title="Server commission preview">—</b></div>
       <div class="kv"><span data-i18n="rk.impact">Price impact</span><b class="na" title="Requires a real liquidity model — unavailable in demo" data-i18n="rk.impactVal">N/A</b></div>
       <div class="kv"><span data-i18n="rk.maxloss">Max loss at SL</span><b id="rk-maxloss">—</b></div>
     </div>
@@ -326,7 +326,7 @@
 <dialog id="assumptions-dialog" class="dlg">
   <h2 data-i18n="asm.title">Demo assumptions</h2>
   <ul class="asm">
-    <li data-i18n="asm.fees"><b>Fees:</b> flat 0.05% taker fee on notional at open and close. Maker fee 0%.</li>
+    <li data-i18n="asm.fees"><b>Fees:</b> account model and instrument determine commission. The server preview shows the charge.</li>
     <li data-i18n="asm.margin"><b>Margin:</b> initial margin = notional / leverage. Cross mode, no partial margin.</li>
     <li data-i18n="asm.liq"><b>Liquidation:</b> simplified — entry × (1 ∓ (1/leverage − 0.5% maintenance)). Real venues use tiered maintenance margins.</li>
     <li data-i18n="asm.exec"><b>Execution:</b> market orders fill at the current simulated mark price with zero slippage. Limit and stop orders trigger when the mark crosses the trigger price.</li>

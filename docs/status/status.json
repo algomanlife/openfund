@@ -209,7 +209,7 @@
         "detail": "Control plane only: executionAdapter none, settlementAdapter none, capacity unknown (capital_not_verified).",
         "verifiedAt": "2026-11-18T07:40:00Z",
         "evidence": "https://openfi.cloud/live/status",
-        "blocker": "Approved signer/custody design, supported testnet contracts, simulation, security review and management activation."
+        "blocker": "Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation."
       },
       "iran": {
         "deployed": true,

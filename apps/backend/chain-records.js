@@ -3,14 +3,19 @@
  *
  * schema.sql triggers queue one `chain_records` row per record in the same
  * transaction as the trade or milestone that causes it. This worker sends the
- * queue, oldest first, to the two Openfund contracts on Arbitrum Sepolia:
+ * queue, oldest first, to the Openfund contracts on Arbitrum Sepolia:
  *
  *  - OpenfundCertificate.issue / setStatus — soulbound certificates;
- *  - OpenfundTradeLedger.record           — position events.
+ *  - OpenfundTradeLedger.record           — position events;
+ *  - OpenfundCertificateImages.recordImage — sha256 of a certificate image;
+ *  - OpenfundAccountLedger.record          — balance, used margin and equity
+ *    after every balance-changing event (ADR 0073).
+ * The last two wait in the queue, without delaying the others, until their
+ * contract address is set.
  *
  * Openfund's operator key pays every transaction; traders never sign or pay.
  * Recording never blocks trading: a failed send stays queued and is retried
- * with backoff. Both contracts treat a repeated record id / token id as a
+ * with backoff. Every contract treats a repeated record id / token id as a
  * no-op, so a transaction that was mined but not confirmed here (a crash, an
  * RPC timeout) is safe to send again.
  *
@@ -21,6 +26,7 @@ import { createPublicClient, createWalletClient, defineChain, http, keccak256, s
 import { privateKeyToAccount } from 'viem/accounts'
 import { Router } from 'express'
 import { limiter } from './rate-limit-store.js'
+import { publicOrigin } from './public-origin.js'
 
 export const CERTIFICATE_KINDS = Object.freeze({ purchase: 1, trial: 2, stage_pass: 3, final_pass: 4, trial_pass: 5, payout: 6 })
 export const CERTIFICATE_STATUS = Object.freeze({ active: 0, passed: 1, failed: 2, expired: 3, revoked: 4 })
@@ -35,6 +41,13 @@ export const CERTIFICATE_ABI = parseAbi([
 export const LEDGER_ABI = parseAbi([
   'function record((bytes32 recordId, bytes16 challengeId, bytes16 positionId, bytes16 parentPositionId, uint8 action, bool long, uint32 leverage, uint64 at, string market, int256 quantity, int256 entryPrice, int256 exitPrice, int256 stopLoss, int256 takeProfit, int256 realizedPnl, string exitReason) trade) returns (bool)',
 ])
+
+export const IMAGE_ABI = parseAbi(['function recordImage(uint256 tokenId, bytes32 sha256Hash) returns (bool)'])
+export const ACCOUNT_ABI = parseAbi([
+  'function record((bytes32 recordId, bytes16 challengeId, bytes16 accountId, bytes16 positionId, uint8 eventType, bool equityKnown, uint64 at, int256 amount, int256 balanceAfter, int256 usedMargin, int256 equity) state) returns (bool)',
+])
+/* the order is the contract's EVENT_* numbering */
+export const ACCOUNT_EVENTS = Object.freeze({ provision: 1, open: 2, partial_close: 3, close: 4, liquidation: 5, reward_withdrawal: 6, reward_reversal: 7, fee_refund: 8, adjustment: 9 })
 
 const ZERO16 = '0x00000000000000000000000000000000'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -77,6 +90,30 @@ export function statusArgs(row) {
   return [tokenIdOf(row.payload.certificateKey), status]
 }
 
+/** recordImage(...) arguments of a certificate_image row */
+export const imageArgs = (row, sha256) => [tokenIdOf(row.payload.certificateKey), sha256]
+
+/** record(...) argument of an account row */
+export function accountArgs(row) {
+  const p = row.payload
+  const eventType = ACCOUNT_EVENTS[p.event]
+  if (!eventType) throw new Error('unknown_account_event')
+  if (p.balanceAfter == null || p.usedMargin == null) throw new Error('incomplete_account_state')
+  return [{
+    recordId: recordId(row.record_key),
+    challengeId: uuidBytes16(p.challengeId),
+    accountId: uuidBytes16(p.accountId),
+    positionId: uuidBytes16(p.positionId),
+    eventType,
+    equityKnown: p.equity != null,
+    at: seconds(p.at),
+    amount: fixedPoint(p.amount),
+    balanceAfter: fixedPoint(p.balanceAfter),
+    usedMargin: fixedPoint(p.usedMargin),
+    equity: fixedPoint(p.equity),
+  }]
+}
+
 /** record(...) argument of a trade row */
 export function tradeArgs(row) {
   const p = row.payload
@@ -114,6 +151,8 @@ export function chainRecordsConfig(env = process.env) {
     explorerUrl: (env.CHAIN_RECORDS_EXPLORER_URL || 'https://sepolia.arbiscan.io').replace(/\/+$/, ''),
     certificateAddress: env.CHAIN_RECORDS_CERTIFICATE_ADDRESS || null,
     ledgerAddress: env.CHAIN_RECORDS_LEDGER_ADDRESS || null,
+    imageAddress: env.CHAIN_RECORDS_IMAGE_ADDRESS || null,
+    accountAddress: env.CHAIN_RECORDS_ACCOUNT_ADDRESS || null,
     privateKey: env.CHAIN_RECORDS_PRIVATE_KEY || null,
     minBalanceWei: (() => { try { return parseEther(env.CHAIN_RECORDS_MIN_BALANCE_ETH || '0.01') } catch { return parseEther('0.01') } })(),
     batch: Math.max(1, Math.min(50, Number(env.CHAIN_RECORDS_BATCH || 10))),
@@ -125,6 +164,9 @@ export function chainRecordsConfig(env = process.env) {
     if (!/^0x[0-9a-fA-F]{64}$/.test(String(cfg.privateKey || ''))) cfg.problems.push('CHAIN_RECORDS_PRIVATE_KEY')
     if (!address(cfg.certificateAddress)) cfg.problems.push('CHAIN_RECORDS_CERTIFICATE_ADDRESS')
     if (!address(cfg.ledgerAddress)) cfg.problems.push('CHAIN_RECORDS_LEDGER_ADDRESS')
+    /* unset: those records wait. Set but malformed: refuse to start. */
+    if (cfg.imageAddress && !address(cfg.imageAddress)) cfg.problems.push('CHAIN_RECORDS_IMAGE_ADDRESS')
+    if (cfg.accountAddress && !address(cfg.accountAddress)) cfg.problems.push('CHAIN_RECORDS_ACCOUNT_ADDRESS')
     if (!Number.isInteger(chainId) || chainId <= 0) cfg.problems.push('CHAIN_RECORDS_CHAIN_ID')
   }
   cfg.enabled = cfg.requested && cfg.problems.length === 0
@@ -163,14 +205,19 @@ export class ChainRecorder {
   get enabled() { return this.cfg.enabled && !!this.wallet }
 
   /** Claim due rows (oldest first); stale `sending` rows are re-sent (idempotent on chain). */
+  get kinds() {
+    return ['certificate', 'certificate_status', 'trade', ...(this.cfg.imageAddress ? ['certificate_image'] : []), ...(this.cfg.accountAddress ? ['account'] : [])]
+  }
+
   async claim(limit = this.cfg.batch) {
     const { rows } = await this.pool.query(
       `UPDATE chain_records SET status='sending', attempts=attempts+1, sent_at=now()
         WHERE id IN (SELECT id FROM chain_records
-                      WHERE (status='pending' AND next_attempt_at <= now())
-                         OR (status='sending' AND sent_at < now() - interval '10 minutes')
+                      WHERE kind = ANY($2)
+                        AND ((status='pending' AND next_attempt_at <= now())
+                         OR (status='sending' AND sent_at < now() - interval '10 minutes'))
                       ORDER BY id LIMIT $1 FOR UPDATE SKIP LOCKED)
-        RETURNING *`, [limit])
+        RETURNING *`, [limit, this.kinds])
     return rows.sort((a, b) => Number(a.id) - Number(b.id))
   }
 
@@ -179,6 +226,13 @@ export class ChainRecorder {
     if (row.kind === 'certificate') return write(this.cfg.certificateAddress, CERTIFICATE_ABI, 'issue', certificateArgs(row))
     if (row.kind === 'certificate_status') return write(this.cfg.certificateAddress, CERTIFICATE_ABI, 'setStatus', statusArgs(row))
     if (row.kind === 'trade') return write(this.cfg.ledgerAddress, LEDGER_ABI, 'record', tradeArgs(row))
+    if (row.kind === 'account') return write(this.cfg.accountAddress, ACCOUNT_ABI, 'record', accountArgs(row))
+    if (row.kind === 'certificate_image') {
+      const { ensureCertificateImage } = await import('./certificate-image.js')
+      const sha256 = await ensureCertificateImage(this.pool, row.payload.serial)
+      if (!sha256) throw new Error('certificate_image_unavailable')
+      return write(this.cfg.imageAddress, IMAGE_ABI, 'recordImage', imageArgs(row, sha256))
+    }
     throw new Error('unknown_record_kind')
   }
 
@@ -232,7 +286,12 @@ export class ChainRecorder {
   }
 
   start(intervalMs = 5000) {
-    if (!this.enabled || this.timer) return
+    if (!this.enabled) {
+      /* recording is always on by owner decision: never off silently */
+      this.log.error?.(`[chain-records] NOT RECORDING: ${this.cfg.requested ? `missing or invalid ${this.cfg.problems.join(', ')}` : 'CHAIN_RECORDS_ENABLED is not 1'}`)
+      return
+    }
+    if (this.timer) return
     this.running = true
     const loop = async () => {
       try { await this.tick() } catch (e) { this.lastError = String(e?.message || e); this.log.error?.('[chain-records]', this.lastError) }
@@ -250,7 +309,7 @@ export class ChainRecorder {
       enabled: this.enabled,
       configurationProblems: this.cfg.requested ? this.cfg.problems : [],
       network: this.cfg.network, chainId: this.cfg.chainId, explorerUrl: this.cfg.explorerUrl,
-      contracts: { certificate: this.cfg.certificateAddress, ledger: this.cfg.ledgerAddress },
+      contracts: { certificate: this.cfg.certificateAddress, ledger: this.cfg.ledgerAddress, image: this.cfg.imageAddress, account: this.cfg.accountAddress },
       operator: this.operator,
       balanceEth: this.balanceWei == null ? null : formatEther(this.balanceWei),
       lowBalance: this.balanceWei == null ? null : this.balanceWei < this.cfg.minBalanceWei,
@@ -276,6 +335,8 @@ const recordView = (cfg, r) => ({
   market: r.payload?.market ?? null, side: r.payload?.side ?? null,
   quantity: r.payload?.quantity ?? null, entryPrice: r.payload?.entryPrice ?? null, exitPrice: r.payload?.exitPrice ?? null,
   stopLoss: r.payload?.stopLoss ?? null, takeProfit: r.payload?.takeProfit ?? null, realizedPnl: r.payload?.realizedPnl ?? null,
+  ...(r.kind === 'account' ? { event: r.payload?.event ?? null, amount: r.payload?.amount ?? null, balanceAfter: r.payload?.balanceAfter ?? null,
+    usedMargin: r.payload?.usedMargin ?? null, equity: r.payload?.equity ?? null } : {}),
   at: r.payload?.at ?? r.payload?.eventAt ?? r.created_at,
   status: r.status, txHash: r.tx_hash, txUrl: txUrl(cfg, r.tx_hash),
   tokenId: r.token_id, tokenUrl: tokenUrl(cfg, r.token_id),
@@ -303,22 +364,40 @@ export function chainRecordRoutes({ pool, recorder }) {
          SELECT r.* FROM chain_records r WHERE r.challenge_id IN (SELECT id FROM chain)
           ORDER BY r.id DESC LIMIT 500`, [req.params.id])
       res.set('Cache-Control', 'no-store').json({ network: cfg.network, chainId: cfg.chainId, explorerUrl: cfg.explorerUrl,
-        contracts: { certificate: cfg.certificateAddress, ledger: cfg.ledgerAddress }, records: rows.map(r => recordView(cfg, r)) })
+        contracts: { certificate: cfg.certificateAddress, ledger: cfg.ledgerAddress, image: cfg.imageAddress, account: cfg.accountAddress }, records: rows.map(r => recordView(cfg, r)) })
+    } catch (e) { next(e) }
+  })
+  const imageOf = async (key, columns) => (await pool.query(
+    `SELECT ${columns}, c.status FROM chain_records r JOIN certificates c ON c.serial = r.payload->>'serial'
+       JOIN certificate_images i ON i.serial = c.serial
+      WHERE r.kind='certificate_image' AND r.record_key=$1`, [`image:${key}`])).rows[0]
+  const certificateOf = async hex => /^0x[0-9a-f]{64}$/.test(hex)
+    ? (await pool.query(`SELECT * FROM chain_records WHERE kind='certificate' AND token_id=$1 AND status='confirmed'`, [BigInt(hex).toString()])).rows[0] : undefined
+  /* the stored image bytes; a revoked certificate no longer discloses its holder */
+  router.get('/chain/certificates/:tokenId/image.png', readLimit, async (req, res, next) => {
+    try {
+      const row = await certificateOf(req.params.tokenId)
+      const image = row && await imageOf(row.record_key, 'i.bytes, i.mime, i.sha256')
+      if (!image) return res.status(404).json({ error: 'not_found' })
+      if (image.status === 'revoked') return res.status(410).set('Cache-Control', 'no-store').json({ error: 'certificate_revoked' })
+      res.set({ 'Cache-Control': 'public, max-age=300', 'Content-Type': image.mime, 'X-Content-Type-Options': 'nosniff', ETag: `"${image.sha256}"` }).send(image.bytes)
     } catch (e) { next(e) }
   })
   /* tokenURI metadata: OpenfundCertificate.baseURI + 0x<64 hex token id> */
   router.get('/chain/certificates/:tokenId', readLimit, async (req, res, next) => {
     try {
-      if (!/^0x[0-9a-f]{64}$/.test(req.params.tokenId)) return res.status(404).json({ error: 'not_found' })
-      const id = BigInt(req.params.tokenId).toString()
-      const row = (await pool.query(`SELECT * FROM chain_records WHERE kind='certificate' AND token_id=$1 AND status='confirmed'`, [id])).rows[0]
+      const row = await certificateOf(req.params.tokenId)
       if (!row) return res.status(404).json({ error: 'not_found' })
       const p = row.payload
+      const image = await imageOf(row.record_key, 'i.sha256')
       const status = (await pool.query(`SELECT payload->>'status' AS status FROM chain_records WHERE kind='certificate_status' AND payload->>'certificateKey'=$1 AND status='confirmed' ORDER BY id DESC LIMIT 1`, [row.record_key])).rows[0]?.status ?? 'active'
       res.set('Cache-Control', 'public, max-age=300').json({
         name: CERTIFICATE_NAMES[p.certificateKind] ?? 'Openfund Certificate',
         description: 'A non-transferable Openfund certificate recorded on Arbitrum Sepolia. Openfund accounts are simulated; a certificate is not money and not a financial instrument.',
         external_url: txUrl(cfg, row.tx_hash),
+        /* image_data_hash = sha256 of the image bytes, also in OpenfundCertificateImages.imageHash(tokenId) */
+        ...(image && image.status !== 'revoked' ? { image: `${publicOrigin()}/chain/certificates/${req.params.tokenId}/image.png` } : {}),
+        ...(image ? { image_data_hash: image.sha256 } : {}),
         attributes: [
           { trait_type: 'Kind', value: p.certificateKind },
           { trait_type: 'Account size (USD)', value: Number(p.amountUsd) },
