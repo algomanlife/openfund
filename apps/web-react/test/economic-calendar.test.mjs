@@ -65,3 +65,11 @@ test('a late response from an obsolete request cannot overwrite the selected ran
   assert.equal(f.host.querySelector('tbody').textContent, 'No events in this range')
   f.panel.destroy(); f.dom.window.close()
 })
+
+test('the terminal keeps no TradingView-era news strings (Forex Factory replaced that source)', () => {
+  for (const file of ['../public/legacy/terminal.js', '../public/legacy/terminal-locales.js']) {
+    const text = readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.doesNotMatch(text, /['"]news\.(?:loading|unavailable|retry|source|localeNote)['"]\s*:/, `${file}: retired news keys`)
+    assert.doesNotMatch(text, /(?:Source|Fuente|Quelle|منبع|المصدر|Источник|来源)\s*[:：]\s*TradingView/, `${file}: TradingView named as the news source`)
+  }
+})
