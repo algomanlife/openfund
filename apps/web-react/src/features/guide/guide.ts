@@ -52,8 +52,8 @@ export const OFFLINE_GUIDE: RawGuide & { local: true } = {
     { id: 'l2', sort: 2, status: 'published', media_kind: 'video', video_mp4: 'open-position.mp4', video_webm: 'open-position.webm', poster: 'open-position.jpg',
       subtitles_fa: 'open-position.fa.vtt', subtitles_en: 'open-position.en.vtt',
       title_en: 'Find a market and open a position', title_fa: 'بازار را پیدا کنید و موقعیت باز کنید',
-      body_en: 'Search for a market, select the pair, set the size and leverage, and open the position on your demo account.',
-      body_fa: 'بازار را جست‌وجو کنید، جفت‌ارز را انتخاب کنید، حجم و اهرم را تنظیم کنید و موقعیت را روی حساب دموی خود باز کنید.' },
+      body_en: 'Search for a market, select the pair, set the size and leverage, and open the position on your account.',
+      body_fa: 'بازار را جست‌وجو کنید، جفت‌ارز را انتخاب کنید، حجم و اهرم را تنظیم کنید و موقعیت را روی حساب خود باز کنید.' },
   ],
 }
 

@@ -51,5 +51,5 @@ test('with no drop published the page says so, and shows no price', async () => 
   const view = await open({})
   assert.match(text(view.container), /No drop is published yet/)
   assert.ok(!view.container.querySelector('.lb-capsule'))
-  assert.match(text(view.container), /simulated demo accounts/i, 'the disclaimer is there')
+  assert.match(text(view.container), /simulated accounts/i, 'the disclaimer is there')
 })

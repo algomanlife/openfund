@@ -1,3 +1,4 @@
+import { cycleRange } from '../../data/planCopy'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { number, tx, type Locale } from '../information/content'
@@ -42,7 +43,7 @@ function PlanTerms({ locale, plans }: { locale: Locale; plans: ChallengePlan[] }
         <div><dt>{tx(locale, f.target)}</dt><dd>{p.phases === 0 ? tx(locale, f.none) : [p.phase1TargetPct, p.phase2TargetPct].filter(v => v != null).map((v, i) => <span key={i}>{i > 0 && <> <DirArrow kind="forward" /> </>}{pct(v)}</span>)}</dd></div>
         <div><dt>{tx(locale, f.daily)}</dt><dd>{pct(p.dailyLossPct)}</dd></div>
         <div><dt>{tx(locale, f.max)}</dt><dd>{pct(p.maxTotalLossPct)}{p.drawdownMode === 'trailing' ? ` · ${tx(locale, f.trailing)}` : ''}</dd></div>
-        <div><dt>{tx(locale, f.share)}</dt><dd>{pct(p.profitSplitPct)}{p.profitSplitMonthlyPct ? ` / ${pct(p.profitSplitMonthlyPct)}` : ''}</dd></div>
+        <div><dt>{tx(locale, f.share)}</dt><dd>{(cycleRange(p) ?? [p.profitSplitPct, p.profitSplitPct]).filter((v, i, a) => !i || v !== a[0]).map(pct).join('–')}</dd></div>
       </dl>
     </article>)}
   </div>

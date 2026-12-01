@@ -74,10 +74,10 @@
       "sort": 70,
       "status": "published",
       "source_path": "AGENTS.md",
-      "last_verified_commit": "dc0899a",
-      "last_verified_at": "2026-11-21",
+      "last_verified_commit": "16de7991906ea3b5359fc03d335835a880a045fc",
+      "last_verified_at": "2026-12-01",
       "title": "Editorial content and the CMS",
-      "body": "User-facing copy goes through the content registry, never as untracked literals.\n\n- Register every new page in `apps/web-react/src/cms/editorialRoutes.ts` with its route literal from `main.tsx` and the Directus collections that own its copy.\n- Register static strings through the bilingual `pick` / `pickRecord` path; stable ids come from `interfaceKey`. Cover `fa`, `en`, `ar`, `ru` and `zh-CN`; never publish machine translations.\n- Directus schema and seeds live in `apps/backstage/scripts/`, stay idempotent and never overwrite editor values. Keep a published-only bundled fallback for when Directus is down.\n- Attach visual editing with `cmsEditAttrs` / `cmsText`.\n\n`npm run test:content-registry` checks coverage."
+      "body": "User-facing copy goes through the content registry, never as untracked literals.\n\n- Register every new page in `apps/web-react/src/cms/editorialRoutes.ts` with its route literal from `main.tsx` and the Directus collections that own its copy.\n- Register static strings through the bilingual `pick` / `pickRecord` path; stable ids come from `interfaceKey`. Cover `fa`, `en`, `ar`, `ru` and `zh-CN`; never publish machine translations.\n- Directus schema and seeds live in `apps/backstage/scripts/`, stay idempotent and never overwrite editor values. Keep a published-only bundled fallback for when Directus is down.\n- Attach visual editing with `cmsEditAttrs` / `cmsText`.\n\n`npm run test:content-registry` checks coverage.\n\n**Public figures (2026-12-01).** Reward cycles and plan leverage shown on public pages are built from the challenge catalog through `apps/web-react/src/data/planCopy.ts`; never type them into copy. `npm --prefix apps/web-react run test:information` also runs `final-content.test.mjs`, which fails on draft or not-yet-shipped wording in any of the eight locales."
     },
     {
       "slug": "typography",

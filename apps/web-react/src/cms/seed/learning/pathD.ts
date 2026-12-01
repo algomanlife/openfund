@@ -289,8 +289,8 @@ export const pathD: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'The simulated demo lowers the stakes but not the pattern: it runs on 100,000 virtual DAI at live Open Oracle prices, so a losing streak costs you nothing withdrawable, yet still shows how you behave under the feeling - the only thing this lesson is about. Nothing here is investment advice, and staying calm or journalling a loss is no route to profit or to a funded account.',
-            'دموی شبیه‌سازی‌شده شرط را پایین می‌آورد ولی الگو را نه: روی ۱۰۰٬۰۰۰ دای مجازی با قیمت زندهٔ Open Oracle اجرا می‌شود، پس رگبارِ ضرر چیزی قابلِ برداشت از تو نمی‌گیرد، اما همچنان نشان می‌دهد زیرِ آن حس چگونه رفتار می‌کنی — و تنها موضوعِ همین درس است. هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری نیست، و آرام ماندن یا ژورنال کردنِ یک ضرر نه راهِ سود است و نه راهِ حساب فاندشده.'
+            'A simulated account lowers the stakes but not the pattern: a losing streak costs you nothing withdrawable, yet still shows how you behave under the feeling - the only thing this lesson is about. Nothing here is investment advice, and staying calm or journalling a loss is no route to profit or to a funded account.',
+            'حساب شبیه‌سازی‌شده شرط را پایین می‌آورد ولی الگو را نه: یک رشته ضرر چیزی قابل‌برداشت از تو کم نمی‌کند، اما نشان می‌دهد زیر آن احساس چگونه رفتار می‌کنی؛ و این تنها موضوع همین درس است. هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری نیست، و آرام ماندن یا ژورنال کردنِ یک ضرر نه راهِ سود است و نه راهِ حساب فاندشده.'
           )
         },
       ]
@@ -445,8 +445,8 @@ export const pathD: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'None of this lifts the account terms off you: an automated strategy still inherits every loss limit and payout condition of the account it runs on. On the Openfund simulated demo a daily loss is measured against the higher of the day-start balance or equity, resets at 00:00 UTC+3, and touching a limit is a breach regardless of who placed the order. Consistency is a payout condition - 35% on the monthly path, 15% on Instant - so a system that packs profit into one run can clear the loss limits and still fail the gate.',
-            'هیچ‌یک از این‌ها شرایطِ حساب را از دوشت برنمی‌دارد: استراتژیِ خودکار همچنان همهٔ سقف‌های ضرر و شرایطِ برداشتِ حسابی را که رویش اجرا می‌شود به ارث می‌برد. در دموی شبیه‌سازی‌شدهٔ اوپن‌فاند، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد و لمسِ سقف، بی‌فرقِ اینکه چه کسی سفارش را گذاشته، نقض است. consistency شرطِ برداشت است — ۳۵٪ در مسیرِ ماهانه، ۱۵٪ در «آنی» — پس سیستمی که سودش را در یک اجرا جمع کند می‌تواند سقف‌های ضرر را پاس کند و در دروازه بیفتد.'
+            'None of this lifts the account terms off you: an automated strategy still inherits every loss limit and payout condition of the account it runs on. On Openfund accounts the daily loss is measured against the higher of the day-start balance or equity, resets at 00:00 UTC+3, and touching a limit is a breach regardless of who placed the order. Consistency is a payout condition - 35% on the on-demand cycle, 15% on Instant - so a system that packs profit into one run can clear the loss limits and still fail the gate.',
+            'هیچ‌یک از این‌ها شرایطِ حساب را از دوشت برنمی‌دارد: استراتژیِ خودکار همچنان همهٔ سقف‌های ضرر و شرایطِ برداشتِ حسابی را که رویش اجرا می‌شود به ارث می‌برد. در حساب‌های اوپن‌فاند ضرر روزانه نسبت به بزرگ‌ترِ موجودی یا اکوئیتی ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ به وقت UTC+3 بازنشانی می‌شود و لمس سقف، فارغ از اینکه چه کسی سفارش را گذاشته، نقض است. ثبات شرط برداشت است (۳۵٪ در چرخهٔ درخواستی و ۱۵٪ در «آنی»)؛ پس سیستمی که سود را در یک نوبت فشرده کند ممکن است از سقف‌های ضرر بگذرد و باز در این شرط رد شود.'
           )
         },
         { type: 'formula', expr: 'daily_allowance = max(day_start_balance, day_start_equity) x daily_loss_limit', text: text('Whatever the execution, this number is the hard budget; the program must be given the same limit the trader is.', 'هرچه نوعِ اجرا، این عدد بودجهٔ سخت است؛ باید همان سقفی که به معامله‌گر داده شده به برنامه هم داده شود.') },
@@ -455,8 +455,8 @@ export const pathD: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. The Prop Trading environment is a single server-side simulated demo funded once with 100,000 virtual DAI at live Open Oracle prices, with challenge purchases open and funded-account payouts not enabled. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.',
-            'دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. محیطِ معاملهٔ پراپ یک دموی شبیه‌سازی‌شدهٔ سروری است که یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده فعال نیست. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.'
+            'Scope matters. This release is read-only on perpetual markets and cannot execute on-chain, so an automated system here means analysis, monitoring and backtesting over the records, not live orders. Signing in creates no trading account: a Free Trial account opens on request and a challenge account on purchase, both simulated and in USD. Treat each backtest as a rehearsal, and the CSV journal analyzer and portfolio dashboard - fed by the account records - as tools for measuring a process, not evidence about results.',
+            'دامنه مهم است. در این نسخه معاملهٔ perpetual فقط‌خواندنی است و اجرای آن‌چین فعال نیست، پس سیستمِ خودکار اینجا یعنی تحلیل، پایش و backtest روی سوابق — نه سفارشِ زنده. ورود به‌تنهایی هیچ حساب معاملاتی نمی‌سازد: حساب تست رایگان با درخواست و حساب چلنج با خرید باز می‌شود؛ هر دو شبیه‌سازی‌شده و به دلارند. هر backtestی را تمرین بدان، و تحلیل‌گرِ ژورنالِ CSV و داشبوردِ پرتفوی — تغذیه‌شده از سوابقِ حساب — را ابزارِ سنجشِ فرآیند بخوان، نه مدرکِ نتیجه‌ها.'
           )
         },
         {

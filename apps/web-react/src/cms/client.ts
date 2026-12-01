@@ -301,7 +301,7 @@ export interface CmsRuleTable { caption: { fa: string; en: string }; columns: Ar
 export interface CmsRuleSection {
   id: string
   title: { fa: string; en: string }
-  status: 'current' | 'draft' | 'planned'
+  status: 'current'
   paragraphs: Array<{ fa: string; en: string }>
   formula?: string
   explanation?: { title: { fa: string; en: string }; body: { fa: string; en: string } }
@@ -325,7 +325,8 @@ async function fetchCmsRulesRaw(): Promise<CmsRuleSection[] | null> {
     const section: CmsRuleSection = {
       id: row.section_key,
       title: { fa: fa.title, en: en.title },
-      status: row.review_status === 'current' || row.review_status === 'planned' ? row.review_status : 'draft',
+      /* published content is final (owner decision CT): a stored review label never reaches a page */
+      status: 'current',
       paragraphs: parasFa.map((p, i) => ({ fa: p, en: parasEn[i] })),
     }
     if (fa.formula && en.formula && fa.formula === en.formula) section.formula = fa.formula

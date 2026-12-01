@@ -95,7 +95,10 @@ test('legacy bridge shape matches the app.js/features.js contract', () => {
     if (p.phases === 2) assert.ok(p.phase2Pct > 0)
     else assert.equal(p.phase2Pct, null)
     if (p.phases === 0) assert.equal(p.phase1Pct, null)
-    assert.equal(typeof p.leverage, 'number')
+    /* the landing shows the plan's own matrix and cycles, never one number (owner decision CT5, CT6) */
+    const plan = publishedPlans().find(x => x.slug === key)
+    assert.deepEqual(p.leverage, plan.referenceLeverageX); assert.ok(Object.values(p.leverage).every(x => x > 0))
+    assert.deepEqual(p.cycles, plan.rewardCycles.map(c => [c.key, c.splitPct])); assert.ok(p.cycles.length > 0)
     assert.equal(typeof p.tagline[0], 'string')
     assert.ok(['static', 'trailing'].includes(p.lossMode))
     assert.ok(['none', 'fourth-reward'].includes(p.refund))

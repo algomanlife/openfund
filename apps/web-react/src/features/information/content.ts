@@ -55,9 +55,6 @@ export const labels = {
   resources: text('Resources', 'منابع'),
   contents: text('On this page', 'در این صفحه'),
   top: text('Back to top', 'بازگشت به بالا'),
-  current: text('Current demo', 'دموی فعلی'),
-  draft: text('Draft · not active', 'پیش‌نویس · غیرفعال'),
-  planned: text('Planned', 'برنامه‌ریزی‌شده'),
-  updated: text('Reviewed 1 November 2026', 'بازبینی: ۱۰ آبان ۱۴۰۵'),
+  current: text('Live', 'فعال'),
   skip: text('Skip to content', 'رفتن به محتوا'),
 }

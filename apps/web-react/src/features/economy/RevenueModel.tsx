@@ -12,7 +12,7 @@ const intro = t('Openfund is not a prop firm that earns when traders fail. It me
 
 const FLOW = [
   [t('Fair entry', 'ورود منصفانه'), t('A Free Trial, or a challenge bought at a server-set catalog price and verified on-chain.', 'تست رایگان، یا چلنجی که با قیمت تعیین‌شده در سرور خریده و پرداختش روی زنجیره تأیید می‌شود.')],
-  [t('Execution without friction', 'اجرای بدون اصطکاک'), t('Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle — approved and being built into the engine.', 'اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل — مصوب و در حال پیاده‌سازی در موتور.')],
+  [t('Execution without friction', 'اجرای بدون اصطکاک'), t('Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle.', 'اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل.')],
   [t('Evaluation', 'ارزیابی'), t('The trader trades a simulated account under the published rule version.', 'معامله‌گر روی حساب شبیه‌سازی‌شده و طبق نسخهٔ منتشرشدهٔ قوانین معامله می‌کند.')],
   [t('Pass or fail', 'قبولی یا مردودی'), t('The evaluation engine decides from closed results and loss limits.', 'موتور ارزیابی بر اساس نتایج بسته‌شده و حدود زیان تصمیم می‌گیرد.')],
   [t('Funded simulation', 'حساب فاندد شبیه‌سازی‌شده'), t('Qualified traders continue on a simulated account that can earn rewards.', 'معامله‌گران واجد شرایط روی حساب شبیه‌سازی‌شدهٔ دارای پاداش ادامه می‌دهند.')],
@@ -146,7 +146,7 @@ export default function RevenueModel() {
       </section>
       <section className="econ-section" id="execution"><div className="section-top"><div><span className="eyebrow">03 / {t('EXECUTION GUARANTEE', 'تضمین اجرا')[locale]}</span><h2>{t('Nothing lost to friction.', 'هیچ چیز به خاطر اصطکاک از دست نمی‌رود.')[locale]}</h2></div></div>
         <div className="info-table-wrap"><table><tbody>{GUARANTEE.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
-        <p className="econ-source">{t('Approved for every account: Free Trial, challenge, funded and real capital. It is being built into the trading engine and the chart; until it ships, the engine still applies its former fixed spread. The published commission stays and is the only trading charge.', 'برای همهٔ حساب‌ها مصوب است: تست رایگان، چلنج، فاندد و سرمایهٔ واقعی. در حال پیاده‌سازی در موتور معاملات و چارت است و تا انتشار آن، موتور همچنان اسپرد ثابت قبلی را اعمال می‌کند. کمیسیون منتشرشده باقی می‌ماند و تنها هزینهٔ معامله است.')[locale]}</p>
+        <p className="econ-source">{t('Spread is zero on every market, and stop-loss and take-profit orders fill at their exact levels; the published commission is the only trading charge.', 'اسپرد در همهٔ بازارها صفر است و حد ضرر و حد سود دقیقاً روی سطح خود اجرا می‌شوند؛ کمیسیون منتشرشده تنها هزینهٔ معامله است.')[locale]}</p>
       </section>
       <section className="econ-section" id="terms"><div className="section-top"><div><span className="eyebrow">04 / {t('DEFINITIONS', 'تعاریف')[locale]}</span><h2>{t('Simulated is not real.', 'شبیه‌سازی، واقعی نیست.')[locale]}</h2></div></div>
         <div className="info-table-wrap"><table><tbody>{TERMS.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
