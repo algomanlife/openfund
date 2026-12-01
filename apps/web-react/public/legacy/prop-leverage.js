@@ -24,6 +24,15 @@ function fpCategory(meta, market) {
 }
 
   const FP = {"standard": {"evaluation": {"forex": 100, "metals": 30, "energies": 10, "indices": 20, "crypto": 2}, "master": {"forex": 100, "metals": 50, "energies": 50, "indices": 50, "crypto": 1}}, "one-phase": {"evaluation": {"forex": 100, "metals": 30, "energies": 10, "indices": 20, "crypto": 2}, "master": {"forex": 100, "metals": 50, "energies": 50, "indices": 50, "crypto": 1}}, "instant": {"master": {"forex": 50, "metals": 50, "energies": 50, "indices": 50, "crypto": 2}}};
+  /* cumulative Master margin tiers [up to lots, leverage], mirrored from
+     apps/backend/fp-policy.js (parity test: test/position-sizing.test.mjs) */
+  const FP_TIERS = [['0.05', 50], ['0.10', 30], ['0.15', 25], ['0.25', 20], ['0.50', 10], [null, 5]];
+  /* the tiers that set the margin of an order, or null when one ratio applies to all of it */
+  function marginTiers(meta, market, rules) {
+    const model = rules?.model === 'one-step' ? 'one-phase' : rules?.model;
+    if (!(rules?.fpParityVersion >= 1) || !FP[model] || !(rules.funded || rules.model === 'instant')) return null;
+    return ['metals', 'energies', 'indices'].includes(fpCategory(meta, market)) ? FP_TIERS : null;
+  }
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   function category(meta, market) {
     if (!meta) return null;
@@ -54,5 +63,5 @@ function fpCategory(meta, market) {
     if (planLimit != null && Number.isFinite(Number(planLimit)) && Number(planLimit) > 0) limits.push(Number(planLimit));
     return Math.floor(Math.min.apply(null, limits.filter(v => v != null && Number.isFinite(v) && v > 0)));
   }
-  global.OpenfundPropLeverage = { POLICY, FP, category, cap, maxLeverage };
+  global.OpenfundPropLeverage = { POLICY, FP, FP_TIERS, category, cap, maxLeverage, marginTiers };
 })(typeof window !== 'undefined' ? window : globalThis);

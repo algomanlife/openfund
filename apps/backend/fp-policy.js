@@ -39,7 +39,7 @@ export function tierMargin(lots, contractSize, price) {
     const volume = end == null ? remaining : Decimal.min(remaining, D(end).minus(from))
     margin = margin.plus(volume.times(contractSize).times(price).div(leverage))
     remaining = remaining.minus(volume)
-    if (remaining.lte(0)) break
+    if (end == null || remaining.lte(0)) break /* the last tier takes the rest: a division residue never continues */
     from = D(end)
   }
   return margin
@@ -47,10 +47,12 @@ export function tierMargin(lots, contractSize, price) {
 function tierLots(margin, contractSize, price) {
   let from = D(0), remaining = D(margin), lots = D(0)
   for (const [end, leverage] of FP_TIERS) {
-    const unit = D(contractSize).times(price).div(leverage)
-    const volume = end == null ? remaining.div(unit) : Decimal.min(remaining.div(unit), D(end).minus(from))
-    lots = lots.plus(volume); remaining = remaining.minus(volume.times(unit))
-    if (remaining.lte(0)) break
+    const lot = D(contractSize).times(price)
+    /* multiply before dividing: a repeating per-lot margin (1/30) must not round an exact size down */
+    const affordable = remaining.times(leverage).div(lot)
+    const volume = end == null ? affordable : Decimal.min(affordable, D(end).minus(from))
+    lots = lots.plus(volume); remaining = remaining.minus(volume.times(lot).div(leverage))
+    if (end == null || remaining.lte(0)) break /* the last tier takes the rest: a division residue never continues */
     from = D(end)
   }
   return lots

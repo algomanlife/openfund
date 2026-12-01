@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
+import fs from 'node:fs'
+import vm from 'node:vm'
 import pg from 'pg'
 import { Engine } from '../engine.js'
 import { ChallengeService, normalizeRules } from '../evaluation.js'
@@ -71,6 +73,18 @@ test('FP engine: preview, market and pending fills, partial close, caps and old 
     const capped=await engine.submitOrder(a.user,{...req,lots:'21'},crypto.randomUUID(),a.account).catch(e=>({ok:false,reason:e.message}))
     assert.equal(capped.ok,false);assert.equal(capped.reason,'above_lot_max')
     const m=await create(true)
+    /* D1: the ticket's margin (browser module) is the engine's, in every size mode */
+    const ctx={window:{}};for(const file of ['prop-leverage','position-sizing']) vm.runInNewContext(fs.readFileSync(new URL(`../../web-react/public/legacy/${file}.js`,import.meta.url),'utf8'),ctx)
+    const spx=metas.get('SPX/USD'),PS=ctx.window.OpenfundPositionSizing
+    const tiers=ctx.window.OpenfundPropLeverage.marginTiers(spx,'SPX/USD',{fpParityVersion:1,model:'standard',funded:true})
+    for(const lots of ['0.05','0.10','0.50','1.0']) {
+      const shown=PS.ticketFigures({mode:'lots',quantity:lots,leverage:50,price:'30000',quantityPrecision:8,tiers,contractSize:'1'})
+      for(const size of [{size_mode:'lots',lots},{size_mode:'quantity',quantity:lots},{margin:Number(shown.margin)}]) {
+        const p=await engine.previewOrder(m.user,{market:'SPX/USD',side:'long',order_type:'market',leverage:50,...size},m.account)
+        assert.equal(D(p.required_margin).toFixed(10),shown.margin,`${lots} ${JSON.stringify(size)}`)
+        assert.equal(D(p.quantity).toFixed(8),D(lots).toFixed(8))
+      }
+    }
     const tierReq={market:'SPX/USD',side:'long',size_mode:'quantity',quantity:'0.5',leverage:50,order_type:'limit',target_price:30000}
     const tierPreview=await engine.previewOrder(m.user,tierReq,m.account)
     assert.equal(tierPreview.required_margin,'1040');assert.equal(tierPreview.open_fee,'0')
