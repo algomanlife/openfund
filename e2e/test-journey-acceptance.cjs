@@ -114,8 +114,8 @@ async function main() {
       }
       const backdate = days => pool.query(`UPDATE trading_positions SET opened_at = opened_at - ($2::int * interval '1 day')
         WHERE account_id=$1 AND opened_at > now() - interval '1 hour'`, [account, days])
-      /* +2,600 per BTC on 0.16 BTC ≈ +416 gross: above the 8 % phase-1 target (400) */
-      check('trading days: a target-reaching trade fills and closes', await roundTrip(52600))
+      /* +2,700 per BTC on 0.16 BTC ≈ +432 gross: above the 8 % phase-1 target (400) */
+      check('trading days: a target-reaching trade fills and closes', await roundTrip(52700))
       const view = (await call('/challenges/' + id)).data
       check('trading days: target reached on day 1 does not pass (1 of 3 days)', await status(id) === 'started' && view?.metrics?.tradingDays === 1, JSON.stringify(view?.metrics || {}).slice(0, 200))
       await page.goto(BASE + '/en/prop/dashboard?account=' + id)
