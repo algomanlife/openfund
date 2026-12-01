@@ -121,7 +121,7 @@ export default function LiveMarketAccess() {
         <div className="econ-flow" role="list">{[
           [t('Order', 'سفارش'), t('The trader submits from the Openfund terminal with an idempotency key.', 'معامله‌گر با کلید یکتای تکرار از ترمینال اوپن‌فاند سفارش می‌دهد.')],
           [t('Pre-trade checks', 'بررسی پیش از معامله'), t('Approval, allocation status, leverage, exposure and worst-case loss against drawdown budgets.', 'تأیید، وضعیت تخصیص، اهرم، ریسک باز و بدترین زیان در برابر بودجهٔ افت.')],
-          [t('Execution', 'اجرا'), t('Through the configured adapter. Real Gains execution requires an approved signer, testnet validation and explicit activation.', 'از طریق آداپتر پیکربندی‌شده. اجرای واقعی در Gains به امضاکنندهٔ مجاز، اعتبارسنجی تست‌نت و فعال‌سازی صریح نیاز دارد.')],
+          [t('Execution', 'اجرا'), t('Through the configured adapter. Real Gains execution requires an approved signer, validation on Arbitrum Sepolia and explicit activation.', 'از طریق آداپتر پیکربندی‌شده. اجرای واقعی در Gains به امضاکنندهٔ مجاز، اعتبارسنجی روی Arbitrum Sepolia و فعال‌سازی صریح نیاز دارد.')],
           [t('Reconciliation', 'تطبیق'), t('Rejections, failures, partial or unknown outcomes are recorded and reconciled — never assumed.', 'رد، شکست، اجرای جزئی یا نتیجهٔ نامعلوم ثبت و تطبیق می‌شود؛ هرگز فرض نمی‌شود.')],
           [t('Close & verify', 'بستن و تأیید'), t('Realized PnL, fees and execution costs are recorded once, from the verified close result.', 'سود تحقق‌یافته، کارمزد و هزینهٔ اجرا یک‌بار و از نتیجهٔ تأییدشدهٔ بستن ثبت می‌شود.')],
           [t('Split', 'تقسیم'), t('Distributable profit = realized PnL − eligible costs, split by the approved tier.', 'سود قابل‌توزیع = سود تحقق‌یافته − هزینه‌های مجاز، طبق ردهٔ تأییدشده.')],

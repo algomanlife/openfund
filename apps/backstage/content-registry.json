@@ -4787,6 +4787,26 @@
       ]
     },
     {
+      "key": "react.07c29716c3101c5c",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ارسال سفارش واقعی از ترمینال به Gains Network فعال نیست و به قراردادهای پشتیبانی‌شدهٔ Arbitrum Sepolia، شبیه‌سازی تراکنش و بازبینی امنیتی وابسته است.",
+      "en": "Submitting real orders to Gains Network from the terminal is not enabled. It depends on supported Arbitrum Sepolia contracts, simulation and a security review.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
+          "line": 24,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.07c96c330941206b",
       "namespace": "react",
       "area": "Global Content",
@@ -18335,6 +18355,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 46,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.28307c72247a8f3c",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند نمونهٔ دقیقاً همین تفکیک است، صریح گفته‌شده. نمایِ معاملاتِ دائمِ اوپن‌فاند دادهٔ عمومیِ استقرارِ Gains Network روی Arbitrum One را می‌خواند و فقط‌خواندنی است: اجرایِ سفارشِ آن‌چین در این نسخه فعال نیست و اجرایِ تراکنشِ Gains به‌قصدِ سیاستِ پروژه تا یافتنِ قراردادهای Arbitrum Sepolia، شبیه‌سازی و راستی‌آزمایی غیرفعال نگه داشته شده. درونِ مخزن، مدولِ openfund-protocol یک زیرساختِ قراردادیِ ثالثِ وارداتی و خاموش (MUXِ بالادستی، GPL-2.0) است که برای مطالعه نگه داشته شده — در HEADِ وارداتی‌اش کامپایل نشده، مستقر نشده، توسط برنامه استفاده نمی‌شود و لایهٔ تسویهٔ زندهٔ اوپن‌فاند نیست. گزارش Certikِ داخلِ آن سندِ بالادستی دربارهٔ همان کدِ ثالث است، نه حسابرسیِ خودِ اوپن‌فاند که هنوز هیچ حسابرسیِ مستقلِ امنیتی ندارد. هیچ‌یک از این‌ها به این معنا نیست که نمایِ دائمی دربارهٔ مبدأِ داده‌اش ناکروست — در خواندنِ دادهٔ Gains کروست — اما نمایشِ دادهٔ صادق همانِ آن‌چین‌تسویه‌بودنِ خودِ اوپن‌فاند نیست، و اوپن‌فاند چنین نیست.",
+      "en": "Openfund is an example of exactly this split, said plainly. Its Perpetual Trading surface reads the public data of the Gains Network deployment on Arbitrum One and is read-only: on-chain order execution is not enabled in this release and Gains transaction execution is deliberately disabled by project policy until Arbitrum Sepolia contracts, simulation and validation exist. Inside the repository, the openfund-protocol module is a dormant, imported third-party contract foundation (upstream MUX, GPL-2.0) kept for study - not compiled at its imported HEAD, not deployed, not used by the app and not Openfund's live settlement layer. The Certik report shipped inside it is an upstream document about that third-party code, not an audit of Openfund, which has no independent security audit yet. None of this means the perpetual view is dishonest about its source - it is honest about reading Gains data - but honest data displayed is not the same as Openfund itself being on-chain-settled, and it is not.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
+          "line": 341,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -50346,6 +50386,26 @@
       ]
     },
     {
+      "key": "react.727559edf1267799",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رکوردها روی Arbitrum Sepolia ثبت می‌شوند.",
+      "en": "Records are written to Arbitrum Sepolia.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
+          "line": 22,
+          "page": "contracts",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7295841c9f638d56",
       "namespace": "react",
       "area": "User Dashboard",
@@ -51564,26 +51624,6 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.76797daafc580914",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "شبکهٔ آزمایشی: اتر آن ارزشی ندارد.",
-      "en": "Test network: its ETH has no value.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
-          "line": 22,
-          "page": "contracts",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -52911,26 +52951,6 @@
       ]
     },
     {
-      "key": "react.7923ae79910a42c7",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "ارسال سفارش واقعی از ترمینال به Gains Network فعال نیست و به قراردادهای آزمایشی پشتیبانی‌شده، شبیه‌سازی تراکنش و بازبینی امنیتی وابسته است.",
-      "en": "Submitting real orders to Gains Network from the terminal is not enabled. It depends on supported testnet contracts, simulation and a security review.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 24,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.792a70bd24b96fff",
       "namespace": "react",
       "area": "Website",
@@ -54094,26 +54114,6 @@
           "component": "apps/web-react/src/wallet/RainbowConnect.tsx",
           "line": 274,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.7b2c826b5046d079",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "از طریق آداپتر پیکربندی‌شده. اجرای واقعی در Gains به امضاکنندهٔ مجاز، اعتبارسنجی تست‌نت و فعال‌سازی صریح نیاز دارد.",
-      "en": "Through the configured adapter. Real Gains execution requires an approved signer, testnet validation and explicit activation.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
-          "line": 124,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -77552,26 +77552,6 @@
       ]
     },
     {
-      "key": "react.b22a9eeac478807c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند نمونهٔ دقیقاً همین تفکیک است، صریح گفته‌شده. نمایِ معاملاتِ دائمِ اوپن‌فاند دادهٔ عمومیِ استقرارِ Gains Network روی Arbitrum One را می‌خواند و فقط‌خواندنی است: اجرایِ سفارشِ آن‌چین در این نسخه فعال نیست و اجرایِ تراکنشِ Gains به‌قصدِ سیاستِ پروژه تا یافتنِ قراردادهای testnet، شبیه‌سازی و راستی‌آزمایی غیرفعال نگه داشته شده. درونِ مخزن، مدولِ openfund-protocol یک زیرساختِ قراردادیِ ثالثِ وارداتی و خاموش (MUXِ بالادستی، GPL-2.0) است که برای مطالعه نگه داشته شده — در HEADِ وارداتی‌اش کامپایل نشده، مستقر نشده، توسط برنامه استفاده نمی‌شود و لایهٔ تسویهٔ زندهٔ اوپن‌فاند نیست. گزارش Certikِ داخلِ آن سندِ بالادستی دربارهٔ همان کدِ ثالث است، نه حسابرسیِ خودِ اوپن‌فاند که هنوز هیچ حسابرسیِ مستقلِ امنیتی ندارد. هیچ‌یک از این‌ها به این معنا نیست که نمایِ دائمی دربارهٔ مبدأِ داده‌اش ناکروست — در خواندنِ دادهٔ Gains کروست — اما نمایشِ دادهٔ صادق همانِ آن‌چین‌تسویه‌بودنِ خودِ اوپن‌فاند نیست، و اوپن‌فاند چنین نیست.",
-      "en": "Openfund is an example of exactly this split, said plainly. Its Perpetual Trading surface reads the public data of the Gains Network deployment on Arbitrum One and is read-only: on-chain order execution is not enabled in this release and Gains transaction execution is deliberately disabled by project policy until testnet contracts, simulation and validation exist. Inside the repository, the openfund-protocol module is a dormant, imported third-party contract foundation (upstream MUX, GPL-2.0) kept for study - not compiled at its imported HEAD, not deployed, not used by the app and not Openfund's live settlement layer. The Certik report shipped inside it is an upstream document about that third-party code, not an audit of Openfund, which has no independent security audit yet. None of this means the perpetual view is dishonest about its source - it is honest about reading Gains data - but honest data displayed is not the same as Openfund itself being on-chain-settled, and it is not.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
-          "line": 341,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.b22d0c9208fa329a",
       "namespace": "react",
       "area": "Website",
@@ -89792,6 +89772,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d0ab473b00de97d7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "از طریق آداپتر پیکربندی‌شده. اجرای واقعی در Gains به امضاکنندهٔ مجاز، اعتبارسنجی روی Arbitrum Sepolia و فعال‌سازی صریح نیاز دارد.",
+      "en": "Through the configured adapter. Real Gains execution requires an approved signer, validation on Arbitrum Sepolia and explicit activation.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
+          "line": 124,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -110435,7 +110435,7 @@
     },
     {
       "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
-      "line": 59,
+      "line": 62,
       "page": "contracts",
       "route": "/:locale/*",
       "reason": "literal-jsx-review",
