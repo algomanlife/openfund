@@ -22,7 +22,7 @@ const schedule = load('../src/features/tournament/schedule.ts')
 test('Trading challenges is a mega-menu group with eight tiles in the agreed order, after the Openfund entry', () => {
   for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN']) {
     const model = navigationModel(locale, `/${locale}/home`, null, Date.parse('2026-11-22T12:00:00Z'))
-    assert.deepEqual(model.primary.map(l => l.route), ['markets', 'rulebook'], 'the challenges link moved into the group')
+    assert.deepEqual(model.primary.map(l => l.route), ['markets', 'news', 'rulebook'], 'the challenges link moved into the group')
     assert.equal(model.home.route, 'home')
     assert.equal(model.home.href, `/${locale}/home`)
     const group = model.groups[0]
@@ -123,4 +123,17 @@ test('the menu flamingo banner has no mark and no reflection (owner update)', ()
   const art = read('../src/features/navigation/flamingoArt.ts')
   assert.match(art, /panel: \{[^}]*mark: 0/)
   assert.match(art, /compact: \{[^}]*mark: 0/)
+})
+
+
+test('economic news navigation resolves internally in all eight locales', () => {
+  for (const locale of ['en', 'fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) {
+    const model = navigationModel(locale, `/${locale}/news`, null)
+    const news = model.primary.find(link => link.route === 'news')
+    assert.ok(news)
+    assert.equal(news.href, `/${locale}/news`)
+    assert.equal(news.current, true)
+    assert.ok(news.label.length > 0)
+    assert.ok(!news.href.includes('tradingview'))
+  }
 })

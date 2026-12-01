@@ -8,13 +8,18 @@ on:
       - scripts/calendar/**
       - third_party/forexfactory-scraper/**
       - apps/backend/forexfactory.js
+      - apps/web-react/src/features/news/**
+      - apps/web-react/src/features/terminal/TradingPages.tsx
+      - apps/web-react/src/features/information/navigation.ts
+      - apps/web-react/public/legacy/economic-calendar.js
+      - e2e/test-news-replacement.cjs
       - .github/workflows/forexfactory-calendar.yml
 permissions:
   contents: read
 jobs:
   actual-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:17-alpine
@@ -58,6 +63,26 @@ jobs:
           npm --prefix apps/backend run migrate
       - name: Verify real cache restart and all-locale terminal rendering
         run: node scripts/calendar/verify-real-cache.mjs output/forexfactory/actual-retrieval.json
+      - name: Build the actual website and terminal
+        run: |
+          npm ci --prefix apps/web-react
+          npm run build:web
+          npx playwright install --with-deps chromium
+      - name: Verify rendered website news and existing terminal news tab
+        env:
+          NODE_ENV: test
+          PORT: '8080'
+          TEST_FRONTEND_URL: http://127.0.0.1:8080
+        run: |
+          node apps/backend/server.js > output/forexfactory/browser-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/health >/dev/null; then break; fi
+            if [ "$attempt" -eq 60 ]; then cat output/forexfactory/browser-server.log; exit 1; fi
+            sleep 1
+          done
+          node e2e/test-news-replacement.cjs
       - name: Preserve genuine retrieval evidence including restrictions
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

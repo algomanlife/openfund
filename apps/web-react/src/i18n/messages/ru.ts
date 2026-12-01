@@ -1,6 +1,10 @@
 /* Russian interface strings, keyed by the English source text. Trading
    symbols, tickers, currency codes and numbers are never translated. */
 export const ru: Record<string, string> = {
+  "Economic news": "Экономические новости",
+  "Historical and upcoming economic events from Forex Factory.": "Прошедшие и предстоящие экономические события Forex Factory.",
+  "Forex Factory economic calendar": "Экономический календарь Forex Factory",
+  "Economic events from Forex Factory.": "Экономические события Forex Factory.",
   '1 phase': '1 этап',
   '2 phases': '2 этапа',
   '100% monthly': '100% ежемесячно',

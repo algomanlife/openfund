@@ -536,3 +536,60 @@ verified paid reference prices; security acceptance; native indicator/device,
 editorial and accessibility review; and final owner release readiness. Source
 implementation, merged CI, production rollout and independent acceptance are
 separate milestones. This record does not mark all nineteen workstreams complete.
+
+
+## Complete news surface replacement follow-up
+
+The public route /:locale/news and its desktop/mobile navigation links now
+share the actual Forex Factory panel with the existing terminal News tab.
+The obsolete news footer destination/icon and news script/frame CSP origins
+are removed. Shared calendar styling preserves both themes and RTL.
+
+Local production build, full TypeScript and strict leaves passed. Browser
+inspection of the actual built React routes verified 198 genuine previously
+retrieved events on the Persian website and terminal News tab; Arabic light
+theme at 390 px retained RTL without document overflow. These captures use a
+read-only in-memory view of the prior real retrieval, visibly marked stale;
+they do not establish fresh retrieval or database persistence. The real-source
+Actions job now builds the full app and runs the website/terminal browser
+test on its actual freshly scraped PostgreSQL cache. Exact-head CI remains
+required. Native Chromium launch hit a macOS Mach port restriction locally;
+the available app browser supplied the visual inspection without changing
+system security settings.
+
+
+### Desktop acceptance transport regression
+
+Actual main job logs 142487154016, 142487153911 and 142487153846 show
+HTTP 502 replies followed by the unchanged 45-second loaded-bars assertion.
+Dependency installation succeeded. Native UI acceptance was coupled to the
+public deployment rather than an isolated fixture. The test now serves the
+existing recorded Gains bars through the unchanged desktop public read bridge
+on loopback, refusing every write and unavailable private/stream endpoint.
+No production application, origin allowlist, IPC policy or candle assertion
+is relaxed. Explicit external mode remains available; generated-signature
+financial acceptance retains its separate isolated-backend requirement.
+Six transport/bridge tests passed locally; native OS acceptance requires CI.
+
+The real-source job for news head 370fc03b4790bfae76e3128b52f109eb85f267bb
+passed all 32 rendered website/terminal locale-theme cases without mocking
+calendar requests: https://github.com/algomanlife/openfund/actions/runs/46623276850/job/142558298151.
+A separate workflow lint finding was the unused backend-wait loop counter;
+the loop now uses that counter to fail explicitly on its final attempt.
+Full exact-head checks remain necessary after the follow-up changes.
+
+The first fixture-native attempt exposed a workload mismatch: desktop defaults
+are four symbols at one hour, but the existing recording contains only 501
+BTC/USD one-minute bars. It produced fewer than 100 aggregated hourly bars.
+The fixture journey now explicitly persists four BTC/USD one-minute views
+before entering the workspace; no OHLC value, symbol or timestamp is changed
+or invented, and the >100-bars assertions remain. Explicit external mode
+retains the default multi-market journey. An ordinary public Gains request
+returned HTTP 403 locally; no access restriction was bypassed.
+
+All four native OS installer/UI jobs passed on 76c426da, including macOS
+x64/ARM64, Windows and Linux. The presentation suite then exposed its old
+three-link primary-menu expectation. Its strict ordered expectation now
+includes the newly requested internal news link. The real-news browser test
+also compares a genuinely populated Actual/Forecast/Previous release,
+in addition to the first event (which may be an untimed-value speech).

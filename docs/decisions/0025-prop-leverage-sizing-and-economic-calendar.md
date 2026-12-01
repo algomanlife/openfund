@@ -62,7 +62,7 @@ metadata provides `symbol`, `base`, `group` (`crypto`, `forex`, `stocks`,
   `APPROVED_LOT_SPECS` (or approved contract metadata) once the owner approves
   a specification; the conversion functions and their tests already exist.
 
-### Economic calendar
+### Historical economic calendar (superseded December 1, 2026)
 
 - A "News & Information" tab beside the chart embeds the official TradingView
   Economic Calendar web component (`<tv-economic-calendar>`, module from

@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -313,6 +313,24 @@
         "files": [],
         "text": [
           "export (?:const|function) iranRegion\\b"
+        ],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "tradingview-news",
+      "item": "TradingView news widget, footer news destination and widget CSP permissions",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-01",
+      "replacement": "Forex Factory /:locale/news and the existing terminal News tab",
+      "note": "Historical news decisions remain dated. Third-party chart-library notices retain their legal authority.",
+      "gate": {
+        "files": [
+          "apps/web-react/public/assets/tradingview-mark.svg"
+        ],
+        "text": [
+          "const CSP_TV_(?:SCRIPT|FRAME)"
         ],
         "scope": "active"
       }

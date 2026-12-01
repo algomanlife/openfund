@@ -35,7 +35,7 @@ export default function ProposalPage() {
   }
 
   return <InformationShell page="governance" description={t('Openfund proposal record.', 'سابقهٔ پیشنهاد اوپن‌فاند.')} title={`${ofp} | Openfund`}>
-    <div className="container gv-page gv-proposal">
+    <div className="container gv-page gv-proposal" id="top">
       <p><Link className="text-link" to={`/${ui}/governance#proposals`}><DirArrow kind="back" /> {t('All proposals', 'همهٔ پیشنهادها')}</Link></p>
       <StateBox state={detail.state} locale={locale} empty="" onRetry={detail.reload}>
         {p => <>

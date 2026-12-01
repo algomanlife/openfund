@@ -2,6 +2,10 @@
    symbols, tickers, currency codes and numbers are never translated.
    Machine-assisted; not yet reviewed by a native translator. */
 export const es: Record<string, string> = {
+  "Economic news": "Noticias económicas",
+  "Historical and upcoming economic events from Forex Factory.": "Eventos económicos históricos y próximos de Forex Factory.",
+  "Forex Factory economic calendar": "Calendario económico de Forex Factory",
+  "Economic events from Forex Factory.": "Eventos económicos de Forex Factory.",
   '1 phase': '1 fase',
   '2 phases': '2 fases',
   '100% monthly': '100% mensual',

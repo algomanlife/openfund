@@ -8,7 +8,7 @@ import { openLabDrop } from '../labs/labsStatus'
 import { intlLocale, pickFormat } from '../../i18n/locales'
 type Locale = AppLocale
 
-const primary = ['markets', 'rulebook'] as const
+const primary = ['markets', 'news', 'rulebook'] as const
 /** Trading challenges dropdown: compare, buy, migrate, the tournament and the rules.
  *  `challenges` is the comparison page (the former primary link). */
 const challengeGroup = ['challenges', 'checkout', 'trading-objectives', 'labs', 'migrate', 'tournament', 'airdrop', 'rulebook'] as const

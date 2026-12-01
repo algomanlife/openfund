@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Make native desktop chart acceptance reproducible with the existing recorded Gains fixture on a read-only loopback transport; retain explicit external-data mode and all chart/security assertions.
+
+- Replace remaining public news destinations with the internal Forex Factory news page and the shared terminal News tab; remove obsolete news CSP allowances and add actual rendered all-locale browser acceptance.
+
 - **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
 
 - **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.

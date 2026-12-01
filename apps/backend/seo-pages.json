@@ -1538,6 +1538,56 @@
         "h1": "راستی‌آزمایی گواهی",
         "lead": "شمارهٔ گواهی را وارد کنید یا پیوند کد QR آن را باز کنید. نیازی به اتصال کیف پول نیست."
       }
+    },
+    "news": {
+      "en": {
+        "title": "Economic news | Openfund",
+        "description": "Historical and upcoming economic events from Forex Factory.",
+        "h1": "Economic news",
+        "lead": "Historical and upcoming economic events from Forex Factory."
+      },
+      "fa": {
+        "title": "اخبار اقتصادی | Openfund",
+        "description": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری.",
+        "h1": "اخبار اقتصادی",
+        "lead": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری."
+      },
+      "ar": {
+        "title": "الأخبار الاقتصادية | Openfund",
+        "description": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory.",
+        "h1": "الأخبار الاقتصادية",
+        "lead": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory."
+      },
+      "ru": {
+        "title": "Экономические новости | Openfund",
+        "description": "Прошедшие и предстоящие экономические события Forex Factory.",
+        "h1": "Экономические новости",
+        "lead": "Прошедшие и предстоящие экономические события Forex Factory."
+      },
+      "zh-CN": {
+        "title": "经济新闻 | Openfund",
+        "description": "来自 Forex Factory 的历史及即将公布的经济事件。",
+        "h1": "经济新闻",
+        "lead": "来自 Forex Factory 的历史及即将公布的经济事件。"
+      },
+      "es": {
+        "title": "Noticias económicas | Openfund",
+        "description": "Eventos económicos históricos y próximos de Forex Factory.",
+        "h1": "Noticias económicas",
+        "lead": "Eventos económicos históricos y próximos de Forex Factory."
+      },
+      "fr": {
+        "title": "Actualités économiques | Openfund",
+        "description": "Événements économiques passés et à venir de Forex Factory.",
+        "h1": "Actualités économiques",
+        "lead": "Événements économiques passés et à venir de Forex Factory."
+      },
+      "de": {
+        "title": "Wirtschaftsnachrichten | Openfund",
+        "description": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory.",
+        "h1": "Wirtschaftsnachrichten",
+        "lead": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory."
+      }
     }
   }
 }

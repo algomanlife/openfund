@@ -1,0 +1,24 @@
+/* Same-origin calendar follows both workspace themes and document direction. */
+.news-host { display: flex; flex-direction: column; overflow: hidden; gap: 6px; }
+.calendar-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; }
+.calendar-filters label { display: flex; flex-direction: column; gap: 4px; min-width: 100px; }
+.calendar-filters input, .calendar-filters select, .calendar-filters button { min-height: 36px; max-width: 100%; color: var(--body); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 4px 8px; font: inherit; }
+.calendar-filters button { align-self: end; }
+.calendar-filters :focus-visible, .calendar-scroll:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.calendar-notice, .calendar-metadata { font-size: 12px; color: var(--muted); padding-inline: 6px; }
+.calendar-metadata p { margin: 2px 0; }
+.calendar-scroll { flex: 1; min-height: 80px; overflow: auto; overscroll-behavior: contain; }
+.calendar-scroll table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.calendar-scroll th, .calendar-scroll td { padding: 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.calendar-scroll th { position: sticky; top: 0; background: var(--surface); }
+.calendar-scroll small { display: block; color: var(--muted); }
+.calendar-scroll td:nth-child(4) { min-width: 160px; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .calendar-filters input, .calendar-filters select, .calendar-filters button { min-height: 44px; } }
+
+.news-page { min-width: 0; }
+.news-page .news-host { min-height: 480px; height: min(75vh, 900px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.news-page .news-state { padding-block: 8px; color: var(--muted); }
+.news-page .calendar-scroll { min-width: 0; }
+.news-page .calendar-scroll table { min-width: 680px; }
+.news-page .calendar-filters label { flex: 1 1 120px; }
+@media(max-width: 600px) { .news-page .news-host { padding: 6px; height: 75vh; } }

@@ -26,6 +26,7 @@ const TournamentTermsPage = lazy(() => import('./features/tournament/TournamentT
 const MigratePage = lazy(() => import('./features/migration/MigratePage'))
 const SearchPage = lazy(() => import('./features/search/SearchPage'))
 const CertificatesPage = lazy(() => import('./features/certificates/CertificatesPage'))
+const NewsPage = lazy(() => import('./features/news/NewsPage'))
 const RadarPage = lazy(() => import('./features/radar/RadarPage'))
 const HeatmapPage = lazy(() => import('./features/radar/HeatmapPage'))
 const CertificateVerificationPage = lazy(() => import('./features/certificates/CertificateVerificationPage'))
@@ -174,6 +175,7 @@ const routes = [
   { path: '/:locale/checkout', element: <CheckoutPage /> },
   /* sales-campaign landing: fa (RTL) and en (LTR) only; other locales → /en/campaign */
   { path: '/:locale/campaign', element: <Campaign /> },
+  { path: '/:locale/news', element: <NewsPage /> },
   { path: '/:locale/markets', element: <Markets /> },
   { path: '/:locale/rulebook', element: <Rulebook /> },
   { path: '/:locale/transparency', element: <Transparency /> },

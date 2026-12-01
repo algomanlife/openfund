@@ -3,17 +3,21 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { recordedMarketServer } from './fixtures/market-server.mjs';
 await mkdir("artifacts", { recursive: true });
 const started = Date.now();
 const userData = await mkdtemp(path.join(tmpdir(), "open-trade-test-"));
+const fixture = !process.env.TEST_BACKEND_URL && process.env.OPEN_TRADE_LIVE_DATA !== '1'
+  ? await recordedMarketServer() : null;
+console.log('Native chart data:', fixture ? 'recorded Gains fixture, read-only loopback; no live-provider acceptance' : 'explicit external/test backend');
 const app = await electron.launch({
   args: [".", `--user-data-dir=${userData}`],
   env: {
     ...process.env,
     OPEN_TRADE_BACKEND:
-      process.env.OPEN_TRADE_BACKEND || "https://openfi.cloud",
+      fixture?.origin || process.env.OPEN_TRADE_BACKEND || "https://openfi.cloud",
   },
-});
+}).catch(async error => { await fixture?.close(); throw error; });
 const page = await app.firstWindow();
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
@@ -24,6 +28,18 @@ try {
   await page
     .getByRole("button", { name: "Explore charts", exact: true })
     .waitFor();
+  if (fixture) {
+    // The existing recording contains BTC/USD minute bars, not four markets
+    // or hourly history. Configure the test's real persisted workspace to
+    // match that recording; never relabel its symbol or invent timestamps.
+    await page.evaluate(() => {
+      const value = JSON.stringify({ layout: 1, charts: Array.from({ length: 4 }, () => ({ symbol: "BTC/USD", timeframe: "1" })) });
+      localStorage.setItem("ot-workspace-prop", value);
+      localStorage.setItem("ot-workspace-perpetual", value);
+    });
+    await page.reload();
+    await page.getByRole("button", { name: "Explore charts", exact: true }).waitFor();
+  }
   /* The welcome DOM can be ready before the hidden BrowserWindow is shown.
      Capture only after the application's own show event and two paint frames. */
   await app.evaluate(async ({ BrowserWindow }) => {
@@ -186,10 +202,11 @@ try {
   );
   await writeFile(
     "artifacts/measurements.json",
-    JSON.stringify({ startupMs, metrics, errors }, null, 2),
+    JSON.stringify({ startupMs, metrics, errors, marketData: fixture ? "recorded-read-only-fixture" : "explicit-external-backend" }, null, 2),
   );
   assert.deepEqual(errors, []);
+  if (fixture) assert.ok(fixture.reads.includes("/api/oracle/markets/BTC-USD/candles"), "native renderer must actually load the recorded bars through the public bridge");
   console.log(JSON.stringify({ startupMs, metrics, errors }));
 } finally {
-  await app.close();
+  try { await app.close(); } finally { await fixture?.close(); }
 }

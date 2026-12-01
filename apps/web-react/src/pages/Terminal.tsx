@@ -5,6 +5,7 @@ import { withBrandWordmark } from '../brand/wordmark'
 import { RainbowConnect } from '../wallet/RainbowConnect'
 import { fetchCmsTranslations } from '../cms/client'
 import { TradingBridge } from '../trading/TradingBridge'
+import '../features/news/calendar.css'
 
 const terminalBody = withBrandWordmark(terminalTemplate)
 
@@ -34,6 +35,7 @@ const SCRIPTS = [
   'legacy/position-overlay.js',
   'legacy/prop-leverage.js',
   'legacy/position-sizing.js',
+  'legacy/economic-calendar.js',
   'legacy/terminal.js'
 ]
 const STYLES = ['legacy/terminal.css']

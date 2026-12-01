@@ -1,6 +1,10 @@
 /* Arabic interface strings, keyed by the English source text. Trading
    symbols, tickers, currency codes and numbers are never translated. */
 export const ar: Record<string, string> = {
+  "Economic news": "الأخبار الاقتصادية",
+  "Historical and upcoming economic events from Forex Factory.": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory.",
+  "Forex Factory economic calendar": "تقويم Forex Factory الاقتصادي",
+  "Economic events from Forex Factory.": "أحداث اقتصادية من Forex Factory.",
   '1 phase': 'مرحلة واحدة',
   '2 phases': 'مرحلتان',
   '100% monthly': '100% شهريًا',

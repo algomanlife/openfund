@@ -246,7 +246,7 @@ async function walletDisclosureFits(page){
    await page.goto(BASE+`/${locale}/faq`);await page.waitForTimeout(300);await page.locator('#navigation').waitFor({state:'attached'});
    const expectedNavigation = {
     /* the Openfund gateway leads the header */
-    primary: ['home', 'markets', 'rulebook'],
+    primary: ['home', 'markets', 'news', 'rulebook'],
     /* Trading challenges is a mega-menu group (item C of the second batch) */
     challenges: ['challenges', 'checkout', 'trading-objectives', 'labs', 'migrate', 'tournament', 'airdrop', 'rulebook'],
     economy: ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'],
@@ -262,9 +262,10 @@ async function walletDisclosureFits(page){
    /* the Resources banner is a container (owner fix 3): its main link plus three desktop platform badges */
    check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`]));
    check(prefix+' desktop platform badges', JSON.stringify(await page.locator('#website-resources a.mega-platform').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify(['macos', 'windows', 'linux'].map(p => `/${locale}/apps#download-${p}`)));
-   const tv=page.locator('.credits-row a[href="https://www.tradingview.com/news/"]');await tv.waitFor();
-   check(prefix+' TradingView description',(await tv.innerText()).includes(locale==='fa'?'اطلاعات و اخبار بازارها':'Market Data & News'));
-   check(prefix+' redundant external label removed',!(/منبع خارجی|External resource/.test(await tv.innerText())));
+   const calendar=page.locator('.credits-row a[href="https://www.forexfactory.com/calendar"]');await calendar.waitFor();
+   check(prefix+' Forex Factory description',(await calendar.innerText()).includes(locale==='fa'?'تقویم اقتصادی فارکس فکتوری':'Forex Factory economic calendar'));
+   check(prefix+' obsolete news footer removed',await page.locator('.credits-row a[href*="tradingview"]').count()===0);
+   check(prefix+' redundant external label removed',!(/منبع خارجی|External resource/.test(await calendar.innerText())));
    check(prefix+' eight service references incl. Render, Bitpin, Hyperliquid and Arbitrum Sepolia',await page.locator('.credits-row .render-credit').count()===8&&await page.locator('.credits-row a[href="https://hyperliquid.xyz"]').count()===1&&await page.locator('.credits-row a[href="https://bitpin.ir"]').count()===1&&await page.locator('.credits-row a[href="https://render.com"]').count()===1&&await page.locator('.credits-row a[href="https://liara.ir"]').count()===0);
    check(prefix+' public native surfaces',await nativeSurfaces(page,'html,body,header,.faq-item,.faq-help,.navlinks.open',theme));
    await whiteCanvas(page,'html,body,#root,main,.information-page',theme);
@@ -282,7 +283,7 @@ async function walletDisclosureFits(page){
      await whiteCanvas(page,'.of-co,.of-co-card',theme);await readableText(page,'.of-co',theme);
     }
    }
-   await page.goto(BASE+`/${locale}/faq`);await tv.waitFor();
+   await page.goto(BASE+`/${locale}/faq`);await calendar.waitFor();
    check(prefix+' GMX identification',await page.locator('.credits-row a[href="https://gmx.io/"]').count()===1);
    if(width===1440&&!connected){const file=`footer-${locale}-${theme}.png`;await page.locator('.credits-row').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));await page.screenshot({animations:'disabled',path:path.join(OUT,file)});screenshots.push({file,fixture:'none'})}
    for(const product of ['prop','perpetual']){

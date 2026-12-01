@@ -2,9 +2,9 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5157,
+    "uniqueRecords": 5161,
     "mappedCalls": 2420,
-    "exceptions": 58,
+    "exceptions": 64,
     "validationFindings": 0,
     "reviewedExclusions": 51
   },
@@ -357,6 +357,19 @@
         ],
         "areas": [
           "campaign"
+        ]
+      },
+      {
+        "path": "/:locale/news",
+        "view": "news",
+        "collections": [
+          "ui_messages",
+          "pages",
+          "navigation_items",
+          "footer_links"
+        ],
+        "areas": [
+          "news"
         ]
       },
       {
@@ -1338,7 +1351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 82,
+          "line": 81,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2187,7 +2200,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 63,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3208,7 +3221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -4416,7 +4429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 68,
+          "line": 69,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4456,7 +4469,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 64,
+          "line": 65,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5101,7 +5114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 71,
+          "line": 70,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7066,7 +7079,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 24,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7644,7 +7657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 50,
+          "line": 49,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7752,6 +7765,26 @@
       ]
     },
     {
+      "key": "react.0f7de2e51426c98f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تقویم در دسترس نیست",
+      "en": "Calendar unavailable",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/news/NewsPage.tsx",
+          "line": 22,
+          "page": "news",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0f81e5566031e3ee",
       "namespace": "react",
       "area": "Global Content",
@@ -7784,7 +7817,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 93,
+          "line": 92,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7824,7 +7857,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 389,
+          "line": 390,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -8018,7 +8051,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 52,
+          "line": 53,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -8846,7 +8879,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 30,
+          "line": 29,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9073,7 +9106,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 44,
+          "line": 45,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -9101,7 +9134,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 108,
+          "line": 110,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10031,7 +10064,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -10841,7 +10874,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 88,
+          "line": 87,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11035,7 +11068,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 75,
+          "line": 74,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11884,7 +11917,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 381,
+          "line": 382,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -11904,7 +11937,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 39,
+          "line": 40,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -12259,7 +12292,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 39,
+          "line": 38,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12719,7 +12752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 63,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12839,7 +12872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 403,
+          "line": 404,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -12920,7 +12953,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 36,
+          "line": 37,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -13320,7 +13353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 63,
+          "line": 64,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13447,7 +13480,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 398,
+          "line": 399,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -13534,7 +13567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 75,
+          "line": 77,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13601,7 +13634,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 32,
+          "line": 33,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -13729,7 +13762,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 45,
+          "line": 44,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14717,7 +14750,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 110,
+          "line": 112,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15684,7 +15717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 38,
+          "line": 37,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16271,7 +16304,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 28,
+          "line": 27,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16331,7 +16364,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 24,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17960,7 +17993,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 29,
+          "line": 28,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19228,7 +19261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 112,
+          "line": 114,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19662,7 +19695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 38,
+          "line": 39,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -21275,7 +21308,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 62,
+          "line": 61,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22514,7 +22547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 61,
+          "line": 60,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22554,7 +22587,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 57,
+          "line": 56,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22916,7 +22949,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23311,7 +23344,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23838,7 +23871,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 58,
+          "line": 57,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24348,7 +24381,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 40,
+          "line": 41,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -24849,7 +24882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 44,
+          "line": 43,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25691,7 +25724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 60,
+          "line": 59,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -26668,7 +26701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 90,
+          "line": 92,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27325,7 +27358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 37,
+          "line": 36,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27359,7 +27392,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 28,
+          "line": 29,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -28136,7 +28169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 27,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28316,7 +28349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 83,
+          "line": 82,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28797,7 +28830,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 70,
+          "line": 69,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30146,7 +30179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 36,
+          "line": 35,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30453,7 +30486,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -31147,7 +31180,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 59,
+          "line": 58,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31547,7 +31580,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 42,
+          "line": 41,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31748,7 +31781,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 27,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33723,7 +33756,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -33957,7 +33990,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 155,
+          "line": 157,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35107,7 +35140,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 29,
+          "line": 28,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35436,7 +35469,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 23,
+          "line": 24,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -36171,7 +36204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 91,
+          "line": 90,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -36659,7 +36692,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 116,
+          "line": 118,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -36826,7 +36859,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 50,
+          "line": 49,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37361,7 +37394,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 52,
+          "line": 51,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37448,7 +37481,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 45,
+          "line": 46,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -38497,7 +38530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 29,
+          "line": 28,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39197,7 +39230,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 118,
+          "line": 120,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39569,7 +39602,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 46,
+          "line": 45,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40386,7 +40419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 34,
+          "line": 33,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40706,7 +40739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 27,
+          "line": 28,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -41102,7 +41135,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 30,
+          "line": 31,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -41536,7 +41569,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 55,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42043,7 +42076,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/client.ts",
-          "line": 363,
+          "line": 361,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42257,7 +42290,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 400,
+          "line": 401,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -43527,7 +43560,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 153,
+          "line": 155,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43554,7 +43587,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -44141,7 +44174,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 69,
+          "line": 68,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44561,7 +44594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 68,
+          "line": 67,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44722,7 +44755,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 65,
+          "line": 64,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44822,7 +44855,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 80,
+          "line": 79,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46427,7 +46460,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 40,
+          "line": 39,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48070,7 +48103,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 46,
+          "line": 45,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48213,7 +48246,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 393,
+          "line": 394,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -50139,7 +50172,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 70,
+          "line": 72,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50466,7 +50499,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 74,
+          "line": 73,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50820,7 +50853,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 32,
+          "line": 31,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51014,7 +51047,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 50,
+          "line": 51,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -51341,7 +51374,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 87,
+          "line": 89,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51528,7 +51561,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 51,
+          "line": 50,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51668,7 +51701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 55,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51909,7 +51942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 82,
+          "line": 81,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52397,7 +52430,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 51,
+          "line": 52,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -54489,7 +54522,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 81,
+          "line": 80,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54609,7 +54642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 67,
+          "line": 66,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54656,7 +54689,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 420,
+          "line": 421,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -55123,7 +55156,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 67,
+          "line": 66,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55370,7 +55403,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 121,
+          "line": 123,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55504,7 +55537,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 49,
+          "line": 48,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55911,7 +55944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 62,
+          "line": 61,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -56901,7 +56934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 21,
+          "line": 20,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57471,7 +57504,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 79,
+          "line": 78,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57978,7 +58011,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -58105,7 +58138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 66,
+          "line": 65,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58345,7 +58378,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 85,
+          "line": 87,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58752,7 +58785,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 24,
+          "line": 23,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58992,7 +59025,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 27,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59146,7 +59179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 122,
+          "line": 124,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59186,7 +59219,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 205,
+          "line": 206,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59246,7 +59279,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 88,
+          "line": 90,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59273,7 +59306,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -59604,6 +59637,26 @@
           "line": 20,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.89c6137ec2979fb6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری.",
+      "en": "Historical and upcoming economic events from Forex Factory.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/news/NewsPage.tsx",
+          "line": 12,
+          "page": "news",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -60065,7 +60118,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 73,
+          "line": 75,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60305,7 +60358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 380,
+          "line": 381,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -60501,7 +60554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 84,
+          "line": 86,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60708,7 +60761,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 89,
+          "line": 91,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60888,7 +60941,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 42,
+          "line": 43,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -61183,7 +61236,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 76,
+          "line": 78,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61517,7 +61570,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 84,
+          "line": 83,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61911,7 +61964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 79,
+          "line": 81,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62051,7 +62104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 70,
+          "line": 69,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62185,7 +62238,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 48,
+          "line": 47,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62686,7 +62739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 49,
+          "line": 48,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62826,7 +62879,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 67,
+          "line": 68,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62840,7 +62893,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 23,
+          "line": 22,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63487,7 +63540,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 96,
+          "line": 98,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63541,7 +63594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 72,
+          "line": 71,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64335,7 +64388,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 55,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64475,7 +64528,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 233,
+          "line": 230,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64962,7 +65015,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 65,
+          "line": 66,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65302,7 +65355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 33,
+          "line": 34,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -65770,7 +65823,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 31,
+          "line": 32,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -66104,7 +66157,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 382,
+          "line": 383,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -66205,7 +66258,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 24,
+          "line": 25,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -66779,7 +66832,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 80,
+          "line": 79,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66799,7 +66852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 43,
+          "line": 42,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67627,7 +67680,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 69,
+          "line": 70,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67727,7 +67780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 150,
+          "line": 151,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -68282,7 +68335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 378,
+          "line": 379,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -69191,7 +69244,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 35,
+          "line": 36,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -69278,7 +69331,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 127,
+          "line": 129,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71342,7 +71395,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 78,
+          "line": 77,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71562,7 +71615,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -72619,7 +72672,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -73611,7 +73664,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 47,
+          "line": 46,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73858,7 +73911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 31,
+          "line": 30,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74969,7 +75022,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 98,
+          "line": 100,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75452,7 +75505,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/client.ts",
-          "line": 362,
+          "line": 360,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75646,7 +75699,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 43,
+          "line": 44,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -75674,7 +75727,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 22,
+          "line": 21,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76081,7 +76134,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 35,
+          "line": 34,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76268,7 +76321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 83,
+          "line": 82,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76368,7 +76421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 379,
+          "line": 380,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -77145,7 +77198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 117,
+          "line": 119,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77352,7 +77405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77899,7 +77952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 55,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78247,7 +78300,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 97,
+          "line": 99,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78547,7 +78600,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 41,
+          "line": 42,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -79437,7 +79490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 83,
+          "line": 85,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79477,7 +79530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 46,
+          "line": 47,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -80322,7 +80375,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 25,
+          "line": 26,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -81739,7 +81792,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 47,
+          "line": 46,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81886,7 +81939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 406,
+          "line": 407,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -82033,7 +82086,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 49,
+          "line": 50,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -82147,7 +82200,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 85,
+          "line": 84,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82968,7 +83021,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 24,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83228,7 +83281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 86,
+          "line": 88,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84356,7 +84409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 288,
+          "line": 289,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84666,7 +84719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 48,
+          "line": 47,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84813,7 +84866,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 53,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85588,7 +85641,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 71,
+          "line": 73,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85612,6 +85665,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c6478a6cb0cd6cd4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رویدادهای اقتصادی از فارکس فکتوری.",
+      "en": "Economic events from Forex Factory.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 71,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -85715,7 +85788,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 123,
+          "line": 125,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85915,7 +85988,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 344,
+          "line": 340,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86844,7 +86917,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 82,
+          "line": 84,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87093,7 +87166,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 65,
+          "line": 64,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88124,7 +88197,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 41,
+          "line": 40,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88900,7 +88973,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 95,
+          "line": 94,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89387,7 +89460,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 402,
+          "line": 403,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -89655,7 +89728,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 73,
+          "line": 72,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89882,7 +89955,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 63,
+          "line": 62,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90003,7 +90076,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 66,
+          "line": 67,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90143,7 +90216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 47,
+          "line": 48,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -90725,7 +90798,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 77,
+          "line": 79,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91532,7 +91605,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 53,
+          "line": 52,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91792,7 +91865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 77,
+          "line": 76,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92019,7 +92092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92102,7 +92175,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 63,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92169,7 +92242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 74,
+          "line": 76,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92912,7 +92985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 81,
+          "line": 83,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92939,7 +93012,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 63,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93047,7 +93120,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 62,
+          "line": 61,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93361,7 +93434,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 78,
+          "line": 80,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93408,7 +93481,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 242,
+          "line": 239,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93548,7 +93621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 404,
+          "line": 405,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -94440,7 +94513,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 95,
+          "line": 97,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94955,7 +95028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 26,
+          "line": 27,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -96411,7 +96484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 94,
+          "line": 93,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96785,7 +96858,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 56,
+          "line": 55,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96985,7 +97058,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 48,
+          "line": 49,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -97136,6 +97209,33 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.e1652d205ac3a506",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اخبار اقتصادی",
+      "en": "Economic news",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/information/content.ts",
+          "line": 23,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/news/NewsPage.tsx",
+          "line": 8,
+          "page": "news",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -97452,7 +97552,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 401,
+          "line": 402,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -99600,7 +99700,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 72,
+          "line": 74,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100014,7 +100114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 92,
+          "line": 91,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100622,7 +100722,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 109,
+          "line": 111,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100709,7 +100809,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 29,
+          "line": 30,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -103459,7 +103559,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 37,
+          "line": 38,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -103659,7 +103759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 149,
+          "line": 150,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104133,7 +104233,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 129,
+          "line": 131,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104747,7 +104847,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 405,
+          "line": 406,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -104894,7 +104994,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 154,
+          "line": 156,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105469,7 +105569,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 84,
+          "line": 83,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106230,7 +106330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 387,
+          "line": 388,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -107177,7 +107277,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 90,
+          "line": 89,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107732,7 +107832,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 80,
+          "line": 82,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107799,7 +107899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 89,
+          "line": 88,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108007,7 +108107,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 70,
+          "line": 69,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108249,7 +108349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 76,
+          "line": 75,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108376,7 +108476,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 34,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -108890,7 +108990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 128,
+          "line": 130,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109317,7 +109417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 53,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110440,7 +110540,7 @@
     },
     {
       "component": "apps/web-react/src/features/bounty/BugBountyPage.tsx",
-      "line": 130,
+      "line": 106,
       "page": "bounty",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -110581,6 +110681,14 @@
       "route": "/:locale/*",
       "reason": "dynamic-pair",
       "expression": "pickFormat(locale, c.cPayouts.fa, c.cPayouts.en, { have: new Intl.NumberFormat(intlLocale(locale)).format(list.payoutCount), need: new Intl.NumberFormat(intlLocale(locale)).format(list.minPayouts), m:"
+    },
+    {
+      "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
+      "line": 94,
+      "page": "objectives",
+      "route": "/:locale/*",
+      "reason": "dynamic-pair",
+      "expression": "pickFormat(locale, v.fa, v.en, values)"
     },
     {
       "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
@@ -110808,7 +110916,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 620,
+      "line": 492,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -110821,6 +110929,30 @@
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
       "expression": "t(\n            sections.find((r) => r[0] === section)?.[1] || \"\",\n            sections.find((r) => r[0] === section)?.[2] || \"\",\n          )"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Journal.tsx",
+      "line": 611,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Journal.tsx",
+      "line": 620,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
+      "line": 218,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(fa, en)"
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
@@ -110840,6 +110972,14 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+      "line": 203,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
       "line": 267,
       "page": "terminal",
       "route": "/:locale/:product/*",
@@ -110849,6 +110989,14 @@
     {
       "component": "apps/web-react/src/features/terminal/TerminalMenu.tsx",
       "line": 55,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
+      "line": 160,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",

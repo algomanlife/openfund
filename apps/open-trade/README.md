@@ -91,7 +91,14 @@ are the only two faces and ship with their license texts (the retired Irancell f
 
 `npm run test:desktop --prefix apps/open-trade` launches actual Electron and checks
 startup, the security preferences, Vela canvases, four charts, settings, RTL/light
-mode and resizing. It saves genuine captures and process measurements in
+mode and resizing. Default chart data is the existing recorded Gains fixture,
+served by a read-only loopback backend through the unchanged public Oracle
+bridge. The fixture journey uses four BTC/USD one-minute views matching
+the actual recording; it is not multi-market or hourly-history acceptance.
+This separates native UI acceptance from production/upstream availability;
+it does not certify live provider access. OPEN_TRADE_LIVE_DATA=1 opts into the
+previous external-data journey and preserves its candle assertions. It saves
+genuine captures and process measurements in
 `artifacts/`. `TEST_BACKEND_URL` plus matching `OPEN_TRADE_BACKEND` enables generated
 signature and trading acceptance, but only against a loopback test backend using
 an isolated database and `SIM_TEST_MODE=1`. Never use a production account for tests.
