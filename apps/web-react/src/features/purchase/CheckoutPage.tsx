@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
@@ -456,7 +457,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   }
 
   const planName = (p: { name: string, names?: { en?: string | null, fa?: string | null } | null }) =>
-    (locale === 'fa' ? p.names?.fa : p.names?.en) || (locale === 'fa' ? p.name.split(' — ')[0] : p.name.split(' — ').pop()) || p.name
+    planDisplayName(locale, p)
   const step = !authenticated ? 1 : receipt && receipt.status === 'paid' ? 4 : order ? 3 : 2
   const orderOpen = order?.status === 'pending'
   const orderClosed = order && !orderOpen && !(receipt && receipt.status === 'paid')

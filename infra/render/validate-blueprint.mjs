@@ -11,6 +11,7 @@
  *   - resolves every fromDatabase / fromService reference to a declared
  *     resource (catches the classic "missing dependency" blueprint bug)
  *   - checks disk definitions (name + mountPath + sizeGB)
+ *   - requires on-chain recording to stay enabled and fully declared
  *   - flags env vars that must NOT be literal secrets (KEY/SECRET/PASSWORD/…)
  *
  * This complements — does not replace — `render blueprint validate` with a
@@ -23,6 +24,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
+import { chainRecordsProblems } from './chain-records-gate.mjs'
+import { releasePayloadFiles } from '../../scripts/release/lib.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const file = process.argv[2] || path.resolve(here, '../../render.yaml')
@@ -175,6 +178,12 @@ if (domains?.fromService || configuredDomains.length !== requiredDomains.length 
 else ok('graph: SIWE accepts the four exact production hosts')
 if (!api?.envVars?.some(v => v.key === 'VITE_DIRECTUS_HOST' && v.fromService?.envVarKey === 'RENDER_EXTERNAL_HOSTNAME'))
   fail('graph: VITE_DIRECTUS_HOST must reference a public hostname, not the private-network host property')
+/* owner decision 2026-12-01: on-chain recording is always enabled */
+{
+  const found = chainRecordsProblems(doc, releasePayloadFiles())
+  for (const problem of found) fail(`chain records: ${problem}`)
+  if (!found.length) ok('chain records: recording enabled and every required variable declared')
+}
 const databaseRegion = databases.find(d => d.name === 'openfund-db')?.region
 for (const service of [api,cms]) if (!databaseRegion || service?.region !== databaseRegion) fail(`graph: ${service?.name} must share the database region for private connections`)
 

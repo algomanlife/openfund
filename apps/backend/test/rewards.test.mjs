@@ -239,6 +239,13 @@ test('R9 v3: review → funded account waits for a one-time cycle choice → req
   assert.equal((await call('POST', '/withdrawals', { user, body: { challengeId: fundedId } })).status, 409, 'one open request per account')
   assert.equal((await call('POST', `/admin/withdrawals/${req1.data.id}/review`, { admin: true, body: { action: 'reject', note: 'needs review' } })).status, 200)
   assert.equal(await bal(), 10600, 'rejection re-credits the profit')
+  /* ADR 0073: both balance changes are queued for the account ledger */
+  const states = (await pool.query(`SELECT payload FROM chain_records WHERE kind='account' AND payload->>'accountId'=$1 ORDER BY id`, [funded.demo_account_id])).rows.map(r => r.payload)
+  assert.deepEqual(states.slice(-2).map(p => [p.event, p.amount, p.balanceAfter, p.usedMargin, p.equity]), [
+    ['reward_withdrawal', '-600.0000000000', '10000.0000000000', '0.0000000000', '10000.0000000000'],
+    ['reward_reversal', '600.0000000000', '10600.0000000000', '0.0000000000', '10600.0000000000'],
+  ])
+  assert.ok(!states.some(p => p.event === 'adjustment'), 'every change had its own ledger event')
   const threadPath = `/withdrawals/${req1.data.id}/thread`
   assert.equal((await call('GET', threadPath, { user: other })).status, 404)
   assert.equal((await call('GET', threadPath, { user })).data.rejectionReason, 'needs review')
@@ -323,6 +330,9 @@ test('R10 D5: the Standard fee refund is created exactly once, when the fourth r
   assert.equal((await pool.query('SELECT request_id FROM payout_transaction_claims WHERE tx_hash=$1', [refundHash(40)])).rows[0].request_id, refunds[0].id)
   const attempts = refundVerificationCalls.length
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(40) } })).data.duplicate, true)
+  const refundStates = (await pool.query('SELECT payload FROM chain_records WHERE record_key=$1', [`account:fee_refund:${refunds[0].id}`])).rows
+  assert.equal(refundStates.length, 1, 'the refund is queued once, also after a repeated request')
+  assert.equal(refundStates[0].payload.event, 'fee_refund'); assert.equal(refundStates[0].payload.amount, '80.00')
   assert.equal(refundVerificationCalls.length, attempts, 'identical retry does not reverify')
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(42) } })).status, 409)
   assert.equal((await call('POST', `/admin/withdrawals/${duplicatePayment.id}/review`, { admin: true, body: { action: 'paid', payoutRef: refundHash(40) } })).status, 409, 'a fee-refund hash cannot also pay a reward')

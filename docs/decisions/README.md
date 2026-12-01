@@ -78,3 +78,5 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0071 — One global region on Render](0071-single-global-region.md)
 
 - [0072 — FundingPips parity for new paid accounts](0072-fundingpips-parity.md)
+
+- [0073 — Always-on recording, certificate images and account state](0073-account-state-and-certificate-images.md)

@@ -3,6 +3,8 @@ pragma solidity 0.8.28;
 
 import {OpenfundCertificate} from "../src/OpenfundCertificate.sol";
 import {OpenfundTradeLedger} from "../src/OpenfundTradeLedger.sol";
+import {OpenfundCertificateImages} from "../src/OpenfundCertificateImages.sol";
+import {OpenfundAccountLedger} from "../src/OpenfundAccountLedger.sol";
 import {RecorderAccess} from "../src/RecorderAccess.sol";
 
 /// Minimal Foundry cheatcode surface (no forge-std dependency).
@@ -25,8 +27,13 @@ contract ChainRecordsTest {
 
     OpenfundCertificate cert;
     OpenfundTradeLedger ledger;
+    OpenfundCertificateImages images;
+    OpenfundAccountLedger accounts;
 
     event TradeRecorded(bytes16 indexed challengeId, bytes16 indexed positionId, uint8 indexed action, OpenfundTradeLedger.Trade trade);
+
+    event CertificateImageRecorded(uint256 indexed tokenId, bytes32 sha256Hash);
+    event AccountStateRecorded(bytes16 indexed challengeId, bytes16 indexed accountId, uint8 indexed eventType, OpenfundAccountLedger.AccountState state);
 
     function setUp() public {
         cert = new OpenfundCertificate(OWNER, "https://openfi.cloud/chain/certificates/");
@@ -35,6 +42,12 @@ contract ChainRecordsTest {
         cert.setRecorder(RECORDER, true);
         vm.prank(OWNER);
         ledger.setRecorder(RECORDER, true);
+        images = new OpenfundCertificateImages(OWNER, address(cert));
+        accounts = new OpenfundAccountLedger(OWNER);
+        vm.prank(OWNER);
+        images.setRecorder(RECORDER, true);
+        vm.prank(OWNER);
+        accounts.setRecorder(RECORDER, true);
     }
 
     function _eq(uint256 a, uint256 b, string memory what) internal pure {
@@ -200,5 +213,106 @@ contract ChainRecordsTest {
         vm.prank(STRANGER);
         vm.expectRevert(RecorderAccess.NotRecorder.selector);
         ledger.record(_trade(keccak256("z"), 1));
+    }
+
+    // ---------------------------------------------------------------- certificate images
+
+    function test_imageHashIsRecordedOnce() public {
+        /* sha256 is a precompile call: evaluate it BEFORE prank */
+        bytes32 hash = sha256("image bytes");
+        bytes32 other = sha256("other");
+        vm.expectEmit(true, true, true, true);
+        emit CertificateImageRecorded(7, hash);
+        vm.prank(RECORDER);
+        require(images.recordImage(7, hash), "written");
+        require(images.imageHash(7) == hash, "hash");
+        _eq(images.recordCount(), 1, "count");
+        vm.prank(RECORDER);
+        require(!images.recordImage(7, hash), "retry is a no-op");
+        vm.prank(RECORDER);
+        require(!images.recordImage(7, other), "never replaced");
+        require(images.imageHash(7) == hash, "hash unchanged");
+        _eq(images.recordCount(), 1, "count unchanged");
+        require(images.certificate() == address(cert), "certificate");
+    }
+
+    function test_imageGuards() public {
+        bytes32 hash = sha256("x");
+        vm.prank(STRANGER);
+        vm.expectRevert(RecorderAccess.NotRecorder.selector);
+        images.recordImage(7, hash);
+        vm.prank(RECORDER);
+        vm.expectRevert(OpenfundCertificateImages.EmptyHash.selector);
+        images.recordImage(7, bytes32(0));
+        vm.expectRevert(RecorderAccess.ZeroAddress.selector);
+        new OpenfundCertificateImages(OWNER, address(0));
+    }
+
+    // ---------------------------------------------------------------- account ledger
+
+    function _state(bytes32 id, uint8 eventType) internal pure returns (OpenfundAccountLedger.AccountState memory s) {
+        s.recordId = id;
+        s.challengeId = CHALLENGE;
+        s.accountId = bytes16(0x33333333333333333333333333333333);
+        s.positionId = POSITION;
+        s.eventType = eventType;
+        s.equityKnown = true;
+        s.at = 1_700_000_000;
+        s.amount = -35_000_000_000; // -3.5
+        s.balanceAfter = 249_965_000_000_000; // 24996.5
+        s.usedMargin = 1_000_000_000_000; // 100
+        s.equity = -1; // negative equity is representable
+    }
+
+    function test_accountStateEmitsAndIsWriteOnce() public {
+        OpenfundAccountLedger.AccountState memory s = _state(keccak256("account:ledger:1"), 2);
+        vm.expectEmit(true, true, true, true);
+        emit AccountStateRecorded(CHALLENGE, s.accountId, 2, s);
+        vm.prank(RECORDER);
+        require(accounts.record(s), "written");
+        require(accounts.recorded(s.recordId), "recorded");
+        _eq(accounts.recordCount(), 1, "count");
+        s.balanceAfter = 1;
+        vm.prank(RECORDER);
+        require(!accounts.record(s), "second write is a no-op");
+        _eq(accounts.recordCount(), 1, "count unchanged");
+    }
+
+    function test_everyAccountEventIsAccepted() public {
+        for (uint8 e = 1; e <= 9; e++) {
+            vm.prank(RECORDER);
+            require(accounts.record(_state(keccak256(abi.encode("acc", e)), e)), "event");
+        }
+        _eq(accounts.recordCount(), 9, "nine records");
+    }
+
+    function test_accountGuards() public {
+        vm.prank(RECORDER);
+        vm.expectRevert(OpenfundAccountLedger.InvalidEvent.selector);
+        accounts.record(_state(keccak256("a"), 0));
+        vm.prank(RECORDER);
+        vm.expectRevert(OpenfundAccountLedger.InvalidEvent.selector);
+        accounts.record(_state(keccak256("b"), 10));
+        OpenfundAccountLedger.AccountState memory s = _state(keccak256("c"), 2);
+        s.equityKnown = false;
+        vm.prank(RECORDER);
+        vm.expectRevert(OpenfundAccountLedger.UnknownEquityMustBeZero.selector);
+        accounts.record(s);
+        s.equity = 0;
+        vm.prank(RECORDER);
+        require(accounts.record(s), "unknown equity");
+        vm.prank(STRANGER);
+        vm.expectRevert(RecorderAccess.NotRecorder.selector);
+        accounts.record(_state(keccak256("d"), 2));
+    }
+
+    function test_recordCountIsUnchangedOnAnyRetry(bytes32 id, uint8 seed) public {
+        uint8 e = (seed % 9) + 1;
+        vm.prank(RECORDER);
+        accounts.record(_state(id, e));
+        uint256 n = accounts.recordCount();
+        vm.prank(RECORDER);
+        require(!accounts.record(_state(id, e)), "retry");
+        _eq(accounts.recordCount(), n, "unchanged");
     }
 }

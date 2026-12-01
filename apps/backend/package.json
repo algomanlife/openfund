@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "description": "Openfund backend \u2014 SIWE wallet authentication, sessions, users & challenges (PostgreSQL). Directus remains the admin data interface, never the auth boundary.",
+  "description": "Openfund backend — SIWE wallet authentication, sessions, users & challenges (PostgreSQL). Directus remains the admin data interface, never the auth boundary.",
   "engines": {
     "node": ">=26"
   },
@@ -50,7 +50,7 @@
     "test:footprint": "node --test --test-concurrency=1 test/footprint.test.mjs test/footprint-archive.test.mjs",
     "test:certificates": "node --test test/certificates.test.mjs",
     "test:trials": "node --test --test-concurrency=1 test/trials.test.mjs",
-    "test:chain-records": "node --test --test-concurrency=1 test/chain-records.test.mjs",
+    "test:chain-records": "node --test --test-concurrency=1 test/chain-records.test.mjs test/certificate-image.test.mjs",
     "test:radar": "node --test test/radar.test.mjs",
     "test:campaigns": "node --test --test-concurrency=1 test/campaigns.test.mjs",
     "test:bug-bounty": "node --test --test-concurrency=1 test/bug-bounty.test.mjs",
@@ -63,11 +63,13 @@
     "test:calendar": "node --test test/economic-calendar.test.mjs test/forexfactory.test.mjs test/calendar-localization.test.mjs && node --test test/economic-calendar-db.test.mjs"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "decimal.js": "^10.6.0",
     "esbuild": "^0.28.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "pg": "^8.13.1",
+    "qrcode": "1.5.4",
     "viem": "^2.58.8",
     "ws": "^8.23.1"
   },

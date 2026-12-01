@@ -17,6 +17,7 @@
       { "path": "packages/cms-client/", "role": "Typed contract between the app and Directus" },
       { "path": "packages/openfund-ui/", "role": "Planned shared component library" },
       { "path": "packages/plan-validation/", "role": "Challenge plan rules shared by the site and the backend" },
+      { "path": "packages/openfund-certificates/", "role": "Certificate drawing shared by the browser and the server image recorded on chain" },
       { "path": "packages/site-search/", "role": "Search normalization, matching and query masking shared by the site and the backend" },
       { "path": "packages/openfund-protocol/", "role": "Dormant protocol source and provenance" },
       { "path": "packages/open-oracle/", "role": "Open Oracle: multi-source pricing service (Gains, Hyperliquid, GMX), research protocol and live acceptance" },

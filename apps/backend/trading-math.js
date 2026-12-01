@@ -44,6 +44,16 @@ export function positionMetrics(p, md) {
   return { mark: m ? D(m.mark).toString() : null, gross, net, fee,
     liquidation: Decimal.max(0, executionLiq.div(multiplier)).toFixed(10) }
 }
+/** Exact equity (10 decimals) for the account record, or null when an open position has no fresh mark. */
+export function accountEquity(balance, positions, md) {
+  let equity = D(balance)
+  for (const p of positions) {
+    const m = md ? freshMark(md, p.market) : null
+    if (!m) return null
+    equity = equity.plus(pnl(p.quantity, p.entry_price, m.mark, p.side))
+  }
+  return equity.toFixed(10)
+}
 export function accountMetrics(account, positions, md) {
   let gross = D(0), net = D(0), known = true
   for (const p of positions) {

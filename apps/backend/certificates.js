@@ -33,6 +33,7 @@ async function withChain(pool, rows) {
 
 /** Reconcile from server-owned evidence, serialized per user and idempotent per event. */
 export async function syncCertificates(pool, userId) {
+  const issued = []
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -95,11 +96,18 @@ export async function syncCertificates(pool, userId) {
       const inserted = await client.query(`INSERT INTO certificates (user_id,kind,source_id,holder,plan,amount,event_at)
         VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (kind,source_id) DO NOTHING RETURNING serial`,
       [userId, event.kind, event.source_id, holder, event.plan, event.amount, event.event_at])
+      if (inserted.rowCount) issued.push(inserted.rows[0].serial)
       if (inserted.rowCount) await client.query(`INSERT INTO certificate_events (serial,action,actor,detail)
         VALUES ($1,'issued','server', $2)`, [inserted.rows[0].serial, JSON.stringify({ kind: event.kind, sourceId: event.source_id })])
     }
     await client.query('COMMIT')
   } catch (e) { await client.query('ROLLBACK'); throw e } finally { client.release() }
+  /* ADR 0073: the image is rendered and stored at issuance. A failure never
+     fails the request: the chain-records worker renders what is missing. */
+  for (const serial of issued) {
+    try { await (await import('./certificate-image.js')).ensureCertificateImage(pool, serial) }
+    catch (e) { console.error('[certificates] image', e?.message || e); break }
+  }
 }
 
 export function certificateRoutes({ pool, requireAuth }) {
