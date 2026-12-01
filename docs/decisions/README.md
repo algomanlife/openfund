@@ -80,3 +80,5 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0072 — FundingPips parity for new paid accounts](0072-fundingpips-parity.md)
 
 - [0073 — Always-on recording, certificate images and account state](0073-account-state-and-certificate-images.md)
+
+- [0074 — Trading-rule calendar from the Forex Factory retrieval](0074-news-rule-calendar.md)

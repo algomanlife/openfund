@@ -40,6 +40,61 @@ class ForexFactoryAdapter(unittest.TestCase):
             with self.assertRaises(runner.ProviderError):
                 runner.source_timezone(html)
 
+    def html(self, first, days=7, zone="America/Denver", time="8:30am"):
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo(zone)
+        rows = ""
+        for n in range(days):
+            day = first + __import__("datetime").timedelta(days=n)
+            stamp = int(datetime(day.year, day.month, day.day, tzinfo=tz).timestamp())
+            rows += f'<tr class="calendar__row" data-day-dateline="{stamp}"><td class="calendar__time">{time}</td><td class="calendar__currency">USD</td><td class="calendar__impact"><span title="High Impact Expected"></span></td><td class="calendar__event">Synthetic {n}</td></tr>'
+        return f"<script>timezone_name: '{zone}'</script><table class='calendar__table'>{rows}</table>"
+
+    def run_pages(self, pages, start, end):
+        def fetch(url, headers=None, timeout=15):
+            if url == runner.EXPORT:
+                return HttpResult(url, 200, url, "application/json", "[]")
+            body = pages.pop(0)
+            if isinstance(body, Exception):
+                raise body
+            return HttpResult(url, 200, url, "text/html", body)
+        with patch.object(runner, "fetch_url", side_effect=fetch), patch.object(runner.forexfactory_html, "fetch_url", side_effect=fetch):
+            return runner.retrieve(datetime(*start, tzinfo=timezone.utc), datetime(*end, tzinfo=timezone.utc))
+
+    def test_windows_are_the_days_each_page_really_shows(self):
+        from datetime import date
+        result = self.run_pages([self.html(date(2035, 2, 26)), self.html(date(2035, 3, 5)), self.html(date(2035, 3, 12))], (2035, 2, 27), (2035, 3, 19))
+        # Denver: -07:00 in winter, -06:00 after 2035-03-11 (daylight saving).
+        self.assertEqual([(w["from"], w["to"]) for w in result["windows"]], [
+            ("2035-02-27T00:00:00+00:00", "2035-03-05T07:00:00+00:00"),
+            ("2035-03-05T07:00:00+00:00", "2035-03-12T06:00:00+00:00"),
+            ("2035-03-12T06:00:00+00:00", "2035-03-19T00:00:00+00:00")])
+        self.assertTrue(all(w["source"] == "forexfactory-html" for w in result["windows"]))
+
+    def test_failed_second_week_ends_the_windows_at_the_first_boundary(self):
+        from datetime import date
+        pages = [self.html(date(2035, 2, 26)), runner.ProviderError("upstream_http_403", "denied"), self.html(date(2035, 3, 12))]
+        result = self.run_pages(pages, (2035, 2, 27), (2035, 3, 19))
+        self.assertEqual([w["to"] for w in result["windows"]], ["2035-03-05T07:00:00+00:00"])
+        self.assertEqual(len(pages), 1, "stopped at the first error")
+
+    def test_short_or_different_week_or_untimed_page_proves_no_window(self):
+        from datetime import date
+        for page in [self.html(date(2035, 2, 26), days=6), self.html(date(2035, 2, 19)), self.html(date(2035, 2, 26), time="Tentative")]:
+            result = self.run_pages([page], (2035, 2, 27), (2035, 3, 5))
+            self.assertEqual(result["windows"], [])
+
+    def test_page_east_of_utc_never_claims_dates_the_provider_dropped(self):
+        from datetime import date
+        result = self.run_pages([self.html(date(2035, 2, 26), zone="Asia/Tokyo")], (2035, 2, 27), (2035, 3, 2))
+        self.assertEqual(result["windows"][0]["to"], "2035-03-01T15:00:00+00:00")
+
+    def test_export_proves_only_the_span_of_its_events(self):
+        body = '[{"title":"A","country":"USD","date":"2035-03-05T08:30:00-05:00","impact":"High"},{"title":"B","country":"USD","date":"2035-03-07T10:00:00-05:00","impact":"Low"}]'
+        with patch.object(runner, "fetch_url", return_value=HttpResult(runner.EXPORT, 200, runner.EXPORT, "application/json", body)):
+            result = runner.retrieve(datetime(2035, 3, 1, tzinfo=timezone.utc), datetime(2035, 3, 12, tzinfo=timezone.utc), historical=False)
+        self.assertEqual(result["windows"], [{"source": "forexfactory-export", "from": "2035-03-05T13:30:00+00:00", "to": "2035-03-07T15:00:00+00:00"}])
+
     def test_pinned_source_is_intact(self):
         runner.verify_source()
 

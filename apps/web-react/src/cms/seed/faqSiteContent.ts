@@ -1,3 +1,4 @@
+import { cycleSentence } from '../../data/planCopy'
 import { text } from '../../features/information/content'
 import type { FaqCategoryContent, FaqItemContent } from '../contentTypes'
 
@@ -6,6 +7,7 @@ import type { FaqCategoryContent, FaqItemContent } from '../contentTypes'
  *  `faqs` collection, so every `key` is a stable lowercase ASCII slug.
  *  NOT imported by the app at runtime — the page renders from Directus. */
 
+const std = cycleSentence('standard'), one = cycleSentence('one-phase'), inst = cycleSentence('instant')
 export const faqCategories: FaqCategoryContent[] = [
   { key: 'getting-started', sort: 1, icon: 'start',
     label: text('Getting Started', 'راهنمای شروع'),
@@ -31,21 +33,21 @@ export const faqItems: FaqItemContent[] = [
   /* ------------------------------------------------------- Getting Started -- */
   { key: 'what-is-openfund', category: 'getting-started', sort: 1,
     question: text('What is Openfund?', 'اوپن‌فاند چیست؟'),
-    answer: text('Openfund is a trading platform with two products on one terminal: Prop Trading and Perpetual Trading. Today Prop Trading runs a simulated demo account — one per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices — while Perpetual Trading shows read-only data from the public Gains Network deployment on Arbitrum One.', 'اوپن‌فاند یک پلتفرم معاملاتی است که دو محصول را روی یک ترمینال دارد: معاملهٔ چلنجی (Prop Trading) و معاملهٔ دائمی (Perpetual Trading). امروز محصول چلنجی یک حساب دموی شبیه‌سازی‌شده اجرا می‌کند — یک حساب برای هر کاربر، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی، قیمت‌گذاری‌شده از قیمت زندهٔ Open Oracle — و محصول دائمی فقط دادهٔ خواندنی از استقرار عمومی Gains Network بر بستر Arbitrum One نشان می‌دهد.'),
+    answer: text('Openfund is a trading platform with two products on one terminal: Prop Trading and Perpetual Trading. Signing in creates no trading account: a Free Trial account opens on request and a challenge account on purchase, both simulated and in USD. Both are priced from live Open Oracle prices, while Perpetual Trading shows read-only data from the public Gains Network deployment on Arbitrum One.', 'اوپن‌فاند یک پلتفرم معاملاتی است که دو محصول را روی یک ترمینال دارد: معاملهٔ چلنجی (Prop Trading) و معاملهٔ دائمی (Perpetual Trading). ورود به‌تنهایی هیچ حساب معاملاتی نمی‌سازد: حساب تست رایگان با درخواست و حساب چلنج با خرید باز می‌شود؛ هر دو شبیه‌سازی‌شده و به دلارند. هر دو با قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شوند و بخش Perpetual داده‌های فقط‌خواندنی استقرار عمومی Gains Network روی Arbitrum One را نشان می‌دهد.'),
     links: [
       { target: { kind: 'terminal', product: 'prop' }, label: text('Prop terminal', 'ترمینال چلنجی') },
       { target: { kind: 'terminal', product: 'perpetual' }, label: text('Perpetual view', 'نمای معاملات دائمی') },
     ] },
   { key: 'is-openfund-trustworthy', category: 'getting-started', sort: 2,
     question: text('Is Openfund trustworthy, and what makes it verifiable?', 'آیا اوپن‌فاند قابل‌اعتماد است و چه چیزی آن را راستی‌آزمایی‌پذیر می‌کند؟'),
-    answer: text('You can verify the published terms and read the public Gains Network data the perpetual view uses, and the signed-in demo keeps your own order, position and ledger records. What is not claimed: an audit, proof of reserves or public cryptographic proofs — those are not live and remain planned.', 'می‌توانی شرایط منتشرشده را راستی‌آزمایی کنی و دادهٔ عمومی Gains Network که نمای دائمی استفاده می‌کند را بخوانی؛ حساب دموی پس از ورود هم سوابق سفارش، موقعیت و دفترِ خودت را نگه می‌دارد. آنچه ادعا نمی‌شود: حسابرسی، اثبات ذخایر یا اثبات رمزنگاری‌شدهٔ عمومی — این‌ها فعال نیستند و همچنان در برنامه‌اند.'),
+    answer: text('You can verify the published terms and read the public Gains Network data the perpetual view uses, and the signed-in demo keeps your own order, position and ledger records. What is not claimed: an audit, proof of reserves or public cryptographic proofs — those are not live and remain planned.', 'می‌توانی شرایط منتشرشده را راستی‌آزمایی کنی و دادهٔ عمومی Gains Network که نمای دائمی استفاده می‌کند را بخوانی؛ حساب شبیه‌سازی‌شده پس از ورود هم سوابق سفارش، موقعیت و دفترِ خودت را نگه می‌دارد. آنچه ادعا نمی‌شود: حسابرسی، اثبات ذخایر یا اثبات رمزنگاری‌شدهٔ عمومی — این‌ها فعال نیستند و همچنان در برنامه‌اند.'),
     links: [
       { target: { kind: 'page', slug: 'transparency' }, label: text('Transparency page', 'صفحهٔ شفافیت') },
       { target: { kind: 'lesson', slug: 'limits-of-onchain-transparency' }, label: text('Limits of on-chain transparency', 'حدود شفافیت آن‌چین') },
     ] },
   { key: 'do-i-need-to-deposit', category: 'getting-started', sort: 3,
     question: text('Do I need to deposit money to start?', 'برای شروع باید واریز کنم؟'),
-    answer: text('No. Signing in and using the demo require no deposit, no card and no transfer. The demo is funded once with virtual DAI, with no deposits, withdrawals, refills or resets, and demo profit is not money owed to you.', 'خیر. ورود و استفاده از دمو نه واریز می‌خواهد، نه کارت و نه انتقال دارایی. حساب دمو یک‌بار با دای مجازی تأمین می‌شود؛ بدون واریز، برداشت، شارژ مجدد یا بازنشانی — و سود دمو، طلب مالی تو از پلتفرم نیست.'),
+    answer: text('No. Signing in creates no trading account: a Free Trial account opens on request and a challenge account on purchase, both simulated and in USD. Trial and challenge profit is simulated and is not money owed to you.', 'خیر. ورود به‌تنهایی هیچ حساب معاملاتی نمی‌سازد: حساب تست رایگان با درخواست و حساب چلنج با خرید باز می‌شود؛ هر دو شبیه‌سازی‌شده و به دلارند. سود تست رایگان و چلنج شبیه‌سازی‌شده است و پولی نیست که به تو بدهکار باشند.'),
     links: [
       { target: { kind: 'terminal', product: 'prop' }, label: text('Open the demo', 'باز کردن دمو') },
     ] },
@@ -84,7 +86,7 @@ export const faqItems: FaqItemContent[] = [
   /* --------------------------------------------- Payouts & Withdrawals -- */
   { key: 'profit-split', category: 'payouts', sort: 1,
     question: text('What is the profit split for funded traders?', 'سهم سودِ معامله‌گر فاندشده چقدر است؟'),
-    answer: text('Published terms: Standard offers weekly 60%, bi-weekly 80% or on-demand 100%; One-phase bi-weekly 80% or on-demand 100%; Instant bi-weekly 95%. On demand needs 7 profitable days and a 35% consistency score. Rewards are reviewed and paid manually.', 'شرایط منتشرشده: استاندارد هفتگی ۶۰٪، دوهفته‌ای ۸۰٪ یا درخواستی ۱۰۰٪؛ تک‌مرحله‌ای دوهفته‌ای ۸۰٪ یا درخواستی ۱۰۰٪؛ آنی دوهفته‌ای ۹۵٪. چرخهٔ درخواستی به ۷ روز سودده و امتیاز ثبات ۳۵٪ نیاز دارد. پاداش‌ها به‌صورت دستی بررسی و پرداخت می‌شوند.'),
+    answer: text(`Published terms: Standard offers ${std.en}; One-phase ${one.en}; Instant ${inst.en}. On demand needs 7 profitable days and a 35% consistency score. Rewards are reviewed and paid manually.`, `شرایط منتشرشده: استاندارد ${std.fa}؛ تک‌مرحله‌ای ${one.fa}؛ آنی ${inst.fa}. چرخهٔ درخواستی به ۷ روز سودده و امتیاز ثبات ۳۵٪ نیاز دارد. پاداش‌ها به‌صورت دستی بررسی و پرداخت می‌شوند.`),
     links: [
       { target: { kind: 'glossary', slug: 'consistency-rule' }, label: text('Consistency rule', 'قاعدهٔ تداوم') },
       { target: { kind: 'lesson', slug: 'consistency-and-payout-conditions' }, label: text('Consistency and payout conditions', 'تداوم و شرایط برداشت') },
@@ -97,7 +99,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'payout-minimum', category: 'payouts', sort: 3,
     question: text('Is there a minimum payout amount?', 'حداقل مبلغ برداشت چقدر است؟'),
-    answer: text('Published terms set the minimum payout request at 1% of the account size, which scales with the size you choose. This is a documented condition of the reward agreement and applies once payouts are live; it is not active in the current release.', 'شرایط منتشرشده، حداقل درخواستِ برداشت را ۱٪ اندازهٔ حساب تعیین می‌کند که با اندازهٔ انتخابی تو مقیاس می‌گیرد. این یک شرطِ مستندِ قرارداد پاداش است و وقتی برداشت فعال شود اعمال می‌شود؛ در نسخهٔ فعلی فعال نیست.'),
+    answer: text('Published terms set the minimum payout request at 1% of the account size, which scales with the size you choose.', 'شرایط منتشرشده، حداقل درخواستِ برداشت را ۱٪ اندازهٔ حساب تعیین می‌کند که با اندازهٔ انتخابی تو مقیاس می‌گیرد.'),
     links: [
       { target: { kind: 'page', slug: 'rulebook' }, label: text('Minimum payout', 'حداقل برداشت') },
     ] },
@@ -197,7 +199,7 @@ export const faqItems: FaqItemContent[] = [
   /* ------------------------------------------------ Affiliates & Referrals -- */
   { key: 'referral-program', category: 'referrals', sort: 1,
     question: text('How does the referral program work?', 'برنامهٔ معرفی چگونه کار می‌کند؟'),
-    answer: text('The Growth Partner program is in design and pre-launch. The intent is a shareable link that attributes new sign-ups, but attribution is still being built and reward terms require business approval, so no rate or schedule is published. The Growth Partner page marks exactly what is live versus pending.', 'برنامهٔ «شریک رشد» در حال طراحی و پیش از عرضه است. هدف، یک لینک قابل‌اشتراک است که ثبت‌نام‌های تازه را انتساب می‌دهد، اما انتساب هنوز در حال ساخت است و شروط پاداش به تأیید تجاری نیاز دارد؛ به همین دلیل هیچ نرخ یا زمان‌بندی منتشر نشده است. صفحهٔ «شریک رشد» دقیقاً مشخص می‌کند چه چیزی فعال و چه چیزی در انتظار است.'),
+    answer: text('The Growth Partner program is in design and pre-launch. Referral attribution works today; reward terms require business approval, so no rate or schedule is published. The Growth Partner page marks exactly what is live versus pending.', 'برنامهٔ «شریک رشد» در حال طراحی و پیش از عرضه است. انتساب معرفی امروز کار می‌کند؛ شرایط پاداش به تأیید کسب‌وکار نیاز دارد و نرخ یا زمان‌بندی منتشر نشده است. صفحهٔ «شریک رشد» دقیقاً مشخص می‌کند چه چیزی فعال و چه چیزی در انتظار است.'),
     links: [
       { target: { kind: 'page', slug: 'referral' }, label: text('Growth Partner page', 'صفحهٔ شریک رشد') },
     ] },
@@ -221,7 +223,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'qualified-referral', category: 'referrals', sort: 5,
     question: text('What counts as a qualified referral?', 'چه چیزی یک معرفیِ واجدشرایط محسوب می‌شود؟'),
-    answer: text('The definition of a qualifying action — such as a sign-up, an activation or a funded trade — is not finalized and depends on attribution that is still being built. The qualifying rule will be published with the program terms; no such rule is applied today.', 'تعریفِ کنشِ واجدشرایط — مانند ثبت‌نام، فعال‌سازی یا یک معاملهٔ فاندشده — نهایی نشده و به سامانهٔ انتسابِ در حال ساخت وابسته است. قاعدهٔ واجدشرایط‌بودن، همراه شرایط برنامه منتشر خواهد شد؛ امروز چنین قاعده‌ای اعمال نمی‌شود.'),
+    answer: text('The definition of a qualifying action — such as a sign-up, an activation or a funded trade — is not finalized. The qualifying rule will be published with the program terms; no such rule is applied today.', 'تعریف اقدام واجد شرایط (مانند ثبت‌نام، فعال‌سازی یا معاملهٔ فاندشده) نهایی نشده است. قاعدهٔ واجدشرایط‌بودن، همراه شرایط برنامه منتشر خواهد شد؛ امروز چنین قاعده‌ای اعمال نمی‌شود.'),
     links: [
       { target: { kind: 'page', slug: 'referral' }, label: text('Growth Partner page', 'صفحهٔ شریک رشد') },
     ] },
@@ -279,21 +281,21 @@ export const faqItems: FaqItemContent[] = [
   /* --------------------------------------------------------- Transparency -- */
   { key: 'how-openfund-transparent', category: 'transparency', sort: 1,
     question: text('How is Openfund transparent?', 'شفافیت اوپن‌فاند چگونه است؟'),
-    answer: text('The published rules of record are open, the perpetual view reads public Gains Network data you can inspect, and your signed-in demo keeps its own order, position and ledger records. Public verification tooling and independent review are still planned, not live.', 'قواعدِ مرجعِ منتشرشده آشکارند، نمای دائمی دادهٔ عمومیِ قابل‌بازدیدِ Gains Network را می‌خواند و حساب دموی پس از ورود، سوابق سفارش، موقعیت و دفترِ خودش را نگه می‌دارد. ابزارِ راستی‌آزمایی عمومی و بررسی مستقل همچنان در برنامه‌اند، نه فعال.'),
+    answer: text('The published rules of record are open, the perpetual view reads public Gains Network data you can inspect, and your signed-in demo keeps its own order, position and ledger records. Public verification tooling and independent review are still planned, not live.', 'قواعدِ مرجعِ منتشرشده آشکارند، نمای دائمی دادهٔ عمومیِ قابل‌بازدیدِ Gains Network را می‌خواند و حساب شبیه‌سازی‌شده پس از ورود، سوابق سفارش، موقعیت و دفترِ خودش را نگه می‌دارد. ابزارِ راستی‌آزمایی عمومی و بررسی مستقل همچنان در برنامه‌اند، نه فعال.'),
     links: [
       { target: { kind: 'page', slug: 'transparency' }, label: text('Transparency page', 'صفحهٔ شفافیت') },
       { target: { kind: 'lesson', slug: 'limits-of-onchain-transparency' }, label: text('Limits of on-chain transparency', 'حدود شفافیت آن‌چین') },
     ] },
   { key: 'capital-handling', category: 'transparency', sort: 2,
     question: text('Does Openfund hold customer funds, and what is the simulated environment?', 'آیا اوپن‌فاند سرمایهٔ مشتری را نگه می‌دارد و محیط شبیه‌سازی‌شده چیست؟'),
-    answer: text('Today there is no customer capital to custody: the demo holds only virtual funds — one 100,000 DAI simulated account per user, priced from live Open Oracle prices, with no deposits or withdrawals. Real funded capital is a planned stage that arrives with the commercial launch and the final agreement.', 'امروز سپردهٔ مشتری‌ای برای امانت گرفتن وجود ندارد: دمو تنها وجه مجازی نگه می‌دارد — یک حساب شبیه‌سازی‌شدهٔ ۱۰۰٬۰۰۰ دای برای هر کاربر، قیمت‌گذاری‌شده از قیمت زندهٔ Open Oracle، بدون واریز یا برداشت. سرمایهٔ واقعیِ فاندشده مرحله‌ای برنامه‌ریزی‌شده است که با عرضهٔ تجاری و قرارداد نهایی می‌آید.'),
+    answer: text('There is no customer trading capital to custody: accounts are simulated, with no deposits. Signing in creates no trading account: a Free Trial account opens on request and a challenge account on purchase, both simulated and in USD.', 'سرمایهٔ معاملاتی مشتری برای نگهداری وجود ندارد: حساب‌ها شبیه‌سازی‌شده و بدون واریزند. ورود به‌تنهایی هیچ حساب معاملاتی نمی‌سازد: حساب تست رایگان با درخواست و حساب چلنج با خرید باز می‌شود؛ هر دو شبیه‌سازی‌شده و به دلارند.'),
     links: [
       { target: { kind: 'lesson', slug: 'funded-accounts-how-they-work' }, label: text('How funded accounts work', 'حساب فاندشده چگونه کار می‌کند') },
       { target: { kind: 'terminal', product: 'prop' }, label: text('See the demo', 'دیدن دمو') },
     ] },
   { key: 'risk-management-system', category: 'transparency', sort: 3,
     question: text('How does the risk-management system work?', 'سامانهٔ مدیریت ریسک چگونه کار می‌کند؟'),
-    answer: text('Risk is enforced server-side. The demo rejects invalid orders, insufficient margin and stale prices, and manages each position through margin and simulated liquidation using live mark prices. The commercial daily and total loss limits described in Trading Rules are published conditions that activate with the evaluation engine.', 'ریسک در سمتِ سرور کنترل می‌شود. دمو سفارش نامعتبر، وجه تضمین ناکافی و قیمت کهنه را رد می‌کند و هر موقعیت را با وجه تضمین و لیکوییدشدنِ شبیه‌سازی‌شده بر پایهٔ قیمت مرجع زنده مدیریت می‌کند. سقف‌های ضررِ روزانه و کلِ تجاری که در «قوانین معاملاتی» آمده، شرایط منتشرشده‌ای‌اند که با موتور ارزیابی فعال می‌شوند.'),
+    answer: text('Risk is enforced server-side. The demo rejects invalid orders, insufficient margin and stale prices, and manages each position through margin and simulated liquidation using live mark prices. The server enforces the published daily and total loss limits on every challenge and Free Trial account.', 'ریسک در سمتِ سرور کنترل می‌شود. دمو سفارش نامعتبر، وجه تضمین ناکافی و قیمت کهنه را رد می‌کند و هر موقعیت را با وجه تضمین و لیکوییدشدنِ شبیه‌سازی‌شده بر پایهٔ قیمت مرجع زنده مدیریت می‌کند. سرور سقف‌های ضرر روزانه و کل منتشرشده را روی همهٔ حساب‌های چلنج و تست رایگان اعمال می‌کند.'),
     links: [
       { target: { kind: 'lesson', slug: 'risk-management-on-a-funded-account' }, label: text('Risk on a funded account', 'ریسک در حساب فاندشده') },
       { target: { kind: 'tool', slug: 'prop-drawdown' }, label: text('Drawdown calculator', 'ماشین‌حساب افت سرمایه') },

@@ -1,3 +1,4 @@
+import { leverageRows } from '../../data/planCopy'
 import { planDisplayName } from '../../data/planNames'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -43,7 +44,7 @@ const c = {
   cycle: text('Reward cycle', 'دورهٔ پاداش'), cycleBody: text('Choose one cycle once, when your funded account starts:', 'یک بار، هنگام شروع حساب فاندشده، یکی از دوره‌ها را انتخاب می‌کنی:'),
   cycleOnDemand: text('on demand', 'بر اساس درخواست'), cycleEvery: text('every ${n} days', 'هر ${n} روز'),
   conduct: text('Leverage, news and weekends', 'اهرم، اخبار و آخر هفته'),
-  leverage: text('Leverage up to ${x}× for reference, within each market’s ceiling.', 'اهرم مرجع تا ${x}×، در محدودهٔ سقف هر بازار.'),
+  leverageBy: text('Leverage:', 'اهرم:'), forex: text('Forex', 'فارکس'), metals: text('Metals', 'فلزات'), energies: text('Energies', 'انرژی'), indices: text('Indices', 'شاخص‌ها'), crypto: text('Crypto', 'رمزارز'),
   leverageNone: text('Leverage follows each market’s Openfund ceiling.', 'اهرم از سقف اوپن‌فاند برای هر بازار پیروی می‌کند.'),
   news: text('High-impact news: a ${min}-minute window applies on the funded account.', 'اخبار پراهمیت: پنجرهٔ ${min} دقیقه‌ای در حساب فاندشده اعمال می‌شود.'),
   newsNone: text('No news-trading restriction.', 'محدودیت معامله در زمان اخبار ندارد.'),
@@ -200,7 +201,7 @@ export function ObjectiveCards({ r, size, locale, role = 'tabpanel' }: { r: Rule
       <ul className="ob-cycles">{r.rewardCycles.map(x => <li key={x.key}><b dir="ltr">{x.splitPct != null ? pct(x.splitPct) : '—'}</b> · {x.everyDays ? f(c.cycleEvery, { n: nf(x.everyDays) }) : t(c.cycleOnDemand)}</li>)}</ul>
     </Card> : null}
     <Card kind="conduct" title={t(c.conduct)} anchor="conduct" locale={locale} t={t}>
-      <p>{r.referenceLeverageX ? f(c.leverage, { x: nf(typeof r.referenceLeverageX === 'object' ? r.referenceLeverageX.forex : r.referenceLeverageX) }) : t(c.leverageNone)}</p>
+      <p>{leverageRows(r.referenceLeverageX) ? <>{t(c.leverageBy)} {leverageRows(r.referenceLeverageX)!.map((x, i) => <span key={x.asset}>{i ? ' · ' : ''}{t(c[x.asset])} <bdi dir="ltr">{nf(x.x)}×</bdi></span>)}</> : t(c.leverageNone)}</p>
       <p>{r.conduct?.news ? f(c.news, { min: nf(r.conduct.news.windowMin ?? 0) }) : t(c.newsNone)}</p>
       <p>{r.conduct?.holding ? t(c.weekend) : t(c.weekendNone)}</p>
     </Card>

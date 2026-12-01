@@ -100,8 +100,6 @@ export default function Faq() {
         'Everything people ask about the products, the published terms, the terminal and what is not enabled yet — grouped, searchable and straight.',
         'هرچه دربارهٔ محصولات، شرایط منتشرشده، ترمینال و آنچه هنوز فعال نیست می‌پرسند — دسته‌بندی‌شده، قابل جست‌وجو و بی‌تعارف.')[locale]}>
       <div className="info-hero-meta">
-        <span className="pill">{labels.current[locale]}</span>
-        <span>{labels.updated[locale]}</span>
         <span>{number(library.faqItems.length, locale)} {text('questions', 'پرسش')[locale]}</span>
         <span>{number(categories.length, locale)} {text('topics', 'موضوع')[locale]}</span>
       </div>

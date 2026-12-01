@@ -59,7 +59,8 @@ test('every rule section has matching bilingual content and unique anchors', () 
     }
   }
   ruleSections.forEach(check)
-  for (const id of ['configurations', 'stages', 'targets', 'daily-loss', 'maximum-loss', 'violations', 'fees', 'practices']) assert.equal(ruleSections.find(s => s.id === id).status, 'draft')
+  /* owner decision CT1: the Rulebook is final and published; no section carries another status */
+  for (const section of ruleSections) assert.equal(section.status, 'current', section.id)
   /* ADR 0065: no KYC is decided; the identity section is current */
   assert.equal(ruleSections.find(s => s.id === 'identity').status, 'current')
   /* ADR 0062: the request-based Free Trial is operational */

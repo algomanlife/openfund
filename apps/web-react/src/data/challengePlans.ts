@@ -317,7 +317,8 @@ export interface LegacyPreset {
   sizes: number[]
   prices: Record<number, number>
   split: number
-  splitMonthly: number | null
+  /** [cycle key, share %] in catalog order */
+  cycles: Array<[RewardCycle['key'], number]>
   loss: number                     /* max total loss % */
   lossMode: 'static' | 'trailing'
   dailyLoss: number
@@ -330,7 +331,8 @@ export interface LegacyPreset {
   profitableDays: number | null
   consistency: number | null
   timeLimitDays: number | null
-  leverage: number
+  /** asset class → leverage; null = the Openfund ceilings */
+  leverage: Record<string, number> | null
   refund: 'none' | 'fourth-reward'
 }
 
@@ -345,7 +347,7 @@ export function serializeForLegacy(plans: ChallengePlan[]): Record<string, Legac
       sizes: [...p.accountSizesUsd],
       prices: { ...p.priceUsd },
       split: p.profitSplitPct,
-      splitMonthly: p.profitSplitMonthlyPct ?? null,
+      cycles: p.rewardCycles.map(c => [c.key, c.splitPct] as [RewardCycle['key'], number]),
       loss: p.maxTotalLossPct,
       lossMode: p.drawdownMode,
       dailyLoss: p.dailyLossPct,
@@ -359,7 +361,7 @@ export function serializeForLegacy(plans: ChallengePlan[]): Record<string, Legac
       profitableDays: p.profitableDaysPer30 ?? null,
       consistency: p.consistencyPct ?? null,
       timeLimitDays: p.timeLimitDays,
-      leverage: typeof p.referenceLeverageX === 'number' ? p.referenceLeverageX : p.referenceLeverageX?.forex ?? 50,
+      leverage: p.referenceLeverageX && typeof p.referenceLeverageX === 'object' ? { ...p.referenceLeverageX } : null,
       refund: p.refundPolicy,
     }
   }

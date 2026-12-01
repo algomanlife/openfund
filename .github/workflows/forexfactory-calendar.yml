@@ -8,6 +8,8 @@ on:
       - scripts/calendar/**
       - third_party/forexfactory-scraper/**
       - apps/backend/forexfactory.js
+      - apps/backend/news-coverage.js
+      - apps/backend/economic-calendar.js
       - apps/web-react/src/features/news/**
       - apps/web-react/src/features/terminal/TradingPages.tsx
       - apps/web-react/src/features/information/navigation.ts

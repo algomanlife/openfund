@@ -1,3 +1,4 @@
+import { cycleCell, cycleSentence } from '../../../data/planCopy'
 import { text } from '../../../features/information/content'
 import type { LearningPathContent } from '../../contentTypes'
 
@@ -12,6 +13,8 @@ import type { LearningPathContent } from '../../contentTypes'
  *  while funded-account payouts are not enabled in this release, so every
  *  figure quoted below is a published term of record. NOT imported by the app
  *  at runtime. */
+const cell = (slug: string) => text(cycleCell(slug).en, cycleCell(slug).fa)
+
 export const pathC: LearningPathContent = {
   key: 'prop',
   slug: 'prop-trading-explained',
@@ -97,15 +100,15 @@ export const pathC: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'Access starts with a wallet connection and an EIP-4361 signature that creates a first-party session. One wallet maps to one identity, while a single wallet can hold more than one challenge record. Signing a login message is not a transfer and never requires a token approval. Openfund runs no KYC: the wallet owner is the account owner, and rewards go only to that wallet. Access to a demo account is not by itself a statement that you qualify for a funded stage; the trading rules decide that.',
+            'Access starts with a wallet connection and an EIP-4361 signature that creates a first-party session. One wallet maps to one identity, while a single wallet can hold more than one challenge record. Signing a login message is not a transfer and never requires a token approval. Openfund runs no KYC: the wallet owner is the account owner, and rewards go only to that wallet. Access to a simulated account is not by itself a statement that you qualify for a funded stage; the trading rules decide that.',
             'دسترسی با اتصالِ کیف پول و امضای EIP-4361 شروع می‌شود که یک نشستِ first-party می‌سازد. هر کیف پول به یک هویت نگارش می‌شود، ولی یک کیف پول می‌تواند بیش از یک سابقهٔ چلنج داشته باشد. امضای پیامِ ورود انتقالِ دارایی نیست و هرگز به اجازهٔ برداشتِ توکن نیاز ندارد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد: مالکِ کیف پول، مالکِ حساب است و پاداش فقط به همان کیف پول می‌رود. دسترسی به حسابِ دمو به‌تنهایی به معنایِ واجدِ شرایط بودن برای مرحلهٔ فاندشده نیست؛ این را قوانینِ معاملاتی تعیین می‌کند.'
           )
         },
         {
           type: 'note',
           text: text(
-            'Openfund status: purchase availability is checked per plan in checkout, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.',
-            'وضعیت اوپن‌فاند: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.'
+            'The Free Trial is available now from the Prop dashboard; rewards are reviewed and paid manually. Signing in creates no trading account: a Free Trial account opens on request and a challenge account on purchase, both simulated and in USD. Trial and challenge profit is simulated and is not money owed to you. Every figure in this path is a published term of record.',
+            'تست رایگان هم‌اکنون از داشبورد Prop در دسترس است؛ پاداش‌ها به‌صورت دستی بررسی و پرداخت می‌شوند. ورود به‌تنهایی هیچ حساب معاملاتی نمی‌سازد: حساب تست رایگان با درخواست و حساب چلنج با خرید باز می‌شود؛ هر دو شبیه‌سازی‌شده و به دلارند. سود تست رایگان و چلنج شبیه‌سازی‌شده است و پولی نیست که به تو بدهکار باشند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.'
           )
         },
         { type: 'h2', text: text('Read the stage as a list of conditions', 'مرحله را فهرستی از شرایط بخوان') },
@@ -305,8 +308,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'This is the most expensive misreading in prop documents. Failing a payout condition costs you money; breaking a trading rule can cost you the account. Draw a line down the middle of a page and place every condition on one side. The consistency score belongs on the payout side: the largest share of total profit taken by one day is capped at 35% on the monthly path and 15% on Instant, and it is not a limit on how you may trade on any given day. Minimum trading days and the profit targets belong on the evaluation side.',
-            'گران‌ترینِ خوانشِ غلط در سندهایِ پراپ همین است. رعایت‌نکردنِ شرطِ برداشت هزینه دارد و شکستنِ قاعدهٔ معاملاتی می‌تواند حساب را ببرد. وسطِ یک صفحه خط بکش و هر شرط را در یک طرف بنویس. امتیازِ consistency طرفِ برداشت است: سهمِ بیشینهٔ یک روز از سودِ کل در مسیرِ ماهانه ۳۵٪ و در «آنی» ۱۵٪ محدود شده، و این محدودیتی بر نحوهٔ معاملهٔ تو در یک روز خاص نیست. حداقلِ روزهای معاملاتی و اهدافِ سود هم طرفِ ارزیابی‌اند.'
+            'This is the most expensive misreading in prop documents. Failing a payout condition costs you money; breaking a trading rule can cost you the account. Draw a line down the middle of a page and place every condition on one side. The consistency score belongs on the payout side: the largest share of total profit taken by one day is capped at 35% on the on-demand cycle and 15% on Instant, and it is not a limit on how you may trade on any given day. Minimum trading days and the profit targets belong on the evaluation side.',
+            'گران‌ترینِ خوانشِ غلط در سندهایِ پراپ همین است. رعایت‌نکردنِ شرطِ برداشت هزینه دارد و شکستنِ قاعدهٔ معاملاتی می‌تواند حساب را ببرد. وسطِ یک صفحه خط بکش و هر شرط را در یک طرف بنویس. امتیاز ثبات در ستون برداشت است: بیشترین سهم یک روز از کل سود در چرخهٔ درخواستی ۳۵٪ و در «آنی» ۱۵٪ است و محدودیتی بر شیوهٔ معاملهٔ هیچ روزی نیست. حداقلِ روزهای معاملاتی و اهدافِ سود هم طرفِ ارزیابی‌اند.'
           )
         },
         { type: 'h2', text: text('Pass five: the silence', 'عبورِ پنجم: سکوت') },
@@ -333,7 +336,7 @@ export const pathC: LearningPathContent = {
             [text('Daily loss', 'سقف ضرر روزانه'), text('5% (or 3%)', '۵٪ (یا ۳٪)'), text('3% (or 2%)', '۳٪ (یا ۲٪)'), text('3%', '۳٪'), text('5%', '۵٪')],
             [text('Maximum loss', 'سقف ضرر کل'), text('10% static', '۱۰٪ ثابت'), text('12% static', '۱۲٪ ثابت'), text('5% trailing', '۵٪ شناور'), text('10% static', '۱۰٪ ثابت')],
             [text('Minimum activity', 'حداقل فعالیت'), text('3 trading days / phase', '۳ روز معاملاتی / مرحله'), text('none', 'ندارد'), text('7 profitable days / rolling 30', '۷ روز سودده / ۳۰ روز جاری'), text('3 trading days / phase', '۳ روز معاملاتی / مرحله')],
-            [text('Reward share', 'سهم پاداش'), text('80% bi-weekly · 100% monthly', '۸۰٪ دو‌هفته‌ای · ۱۰۰٪ ماهانه'), text('80% · 100% monthly', '۸۰٪ · ۱۰۰٪ ماهانه'), text('95% every 14 days', '۹۵٪ هر ۱۴ روز'), text('none', 'ندارد')],
+            [text('Reward share', 'سهم پاداش'), cell('standard'), cell('one-phase'), cell('instant'), text('none', 'ندارد')],
             [text('Fee refund', 'بازپرداخت هزینه'), text('with the 4th reward', 'با چهارمین پاداش'), text('none', 'ندارد'), text('none', 'ندارد'), text('free', 'رایگان')],
           ]
         },
@@ -359,8 +362,8 @@ export const pathC: LearningPathContent = {
       ),
       takeaways: [
         text('The consistency score caps the share of total profit that one day may hold, and it is a payout condition', 'امتیازِ تداوم سهمِ یک روز از سودِ کل را محدود می‌کند و یک شرطِ برداشت است، نه محدودیتِ معاملاتی'),
-        text('Two caps are published: 35% on the monthly path, 15% on Instant', 'دو سقف منتشر شده: ۳۵٪ در مسیرِ ماهانه و ۱۵٪ در «آنی»'),
-        text('The monthly 100% share is earned with seven profitable days and the consistency score respected', 'سهمِ ۱۰۰٪ ماهانه با هفت روزِ سودده و رعایتِ امتیازِ تداوم به دست می‌آید'),
+        text('Two caps are published: 35% on the on-demand cycle, 15% on Instant', 'دو سقف منتشر شده: ۳۵٪ در چرخهٔ درخواستی و ۱۵٪ در «آنی»'),
+        text('The on-demand 100% share is earned with seven profitable days and the consistency score respected', 'سهم ۱۰۰٪ درخواستی با هفت روز سودده و رعایت امتیاز ثبات به دست می‌آید'),
         text('There is no published lifetime payout cap, and the payout rails, fees, taxes, currency and network are not finalized', 'سقفِ مادام‌العمرِ برداشت منتشر نشده، و مسیرها، کارمزدها، مالیات، ارز و شبکهٔ برداشت نهایی نشده‌اند'),
       ],
       glossary: [],
@@ -381,11 +384,11 @@ export const pathC: LearningPathContent = {
             'سودِ کل آمارِ خلاصهٔ بدی است. دو حساب با سودِ یکسان می‌توانند از نظرِ شیوهٔ رسیدن به آن کاملاً فرق داشته باشند: یکی در چند روزِ معمولی ساخته شده و دیگری با یک جلسه که در آن حجم و شانس هم‌راستا شده بودند. امتیازِ تداوم همان نام‌گذاریِ منتشرشدهٔ این تفاوت است: سقف می‌گذارد که یک روز چند بخش از کل را تأمین کند، پس برداشت یک توزیع می‌خواهد، نه یک نتیجه.'
           )
         },
-        { type: 'formula', expr: 'consistency share = best profitable day profit / total profit x 100', text: text('The published caps apply to that share: 35% on the monthly path and 15% on Instant.', 'سقف‌های منتشرشده بر همین سهم اعمال می‌شوند: ۳۵٪ در مسیرِ ماهانه و ۱۵٪ در «آنی».') },
+        { type: 'formula', expr: 'consistency share = best profitable day profit / total profit x 100', text: text('The published caps apply to that share: 35% on the on-demand cycle and 15% on Instant.', 'سقف‌های منتشرشده به همین سهم اعمال می‌شوند: ۳۵٪ در چرخهٔ درخواستی و ۱۵٪ در «آنی».') },
         {
           type: 'ul',
           items: [
-            text('35% on the monthly path: no single day may supply more than about a third of the profit.', '۳۵٪ در مسیرِ ماهانه: هیچ روزی نباید بیش از حدود یک‌سومِ سود را بسازد.'),
+            text('35% on the on-demand cycle: no single day may supply more than about a third of the profit.', '۳۵٪ در چرخهٔ درخواستی: هیچ روزی نباید بیش از حدود یک‌سوم سود را بسازد.'),
             text('15% on Instant: the same idea applied much more tightly.', '۱۵٪ در «آنی»: همان ایده با سخت‌گیریِ خیلی بیشتر.'),
             text('Neither figure restricts the size of an order or the number of trades in a day.', 'هیچ‌یک از این دو عدد اندازهٔ سفارش یا تعدادِ معاملاتِ یک روز را محدود نمی‌کند.'),
             text('Both are measured on the day’s contribution, so a quiet distribution passes without cost.', 'هر دو بر سهمِ مشارکتِ روز سنجیده می‌شوند، پس توزیعِ آرام بی‌هزینه رد می‌شود.'),
@@ -395,8 +398,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'Two different uses of the same idea appear in the published terms. On the Standard and One-phase models, the base share is 80% on a bi-weekly cycle, and the monthly cycle pays 100% when there are seven profitable days and the consistency score is respected - so the higher share is bought with evidence of regularity. On Instant, seven profitable days inside each rolling thirty is a condition of the payout itself, alongside the 15% cap. Both are counted at day level, which means the same total profit can clear one design and fail the other depending on how evenly it was distributed.',
-            'دو کاربردِ متفاوت از یک ایده در شرایطِ منتشرشده می‌آید. در مدل‌هایِ «استاندارد» و «تک‌مرحله‌ای» سهمِ پایه ۸۰٪ در سیکلِ دوهفته‌ای است و سیکلِ ماهانه ۱۰۰٪ می‌پردازد وقتی هفت روزِ سودده وجود داشته باشد و امتیازِ تداوم رعایت شده باشد — یعنی سهمِ بالاتر با نشانهٔ نظم خریده می‌شود. در «آنی» هفت روزِ سودده در هر بازهٔ ۳۰روزهٔ جاری بخشی از شرطِ برداشت است، در کنارِ همان سقفِ ۱۵٪. هر دو در سطحِ روز شمرده می‌شوند، پس یک سودِ کلِ یکسان می‌تواند در یک طراحی رد و در طراحیِ دیگر مردود شود؛ بستگی دارد چقدر یکنواخت توزیع شده باشد.'
+            'Two different uses of the same idea appear in the published terms. On the Standard and One-phase models, the on-demand cycle pays 100% when there are seven profitable days and the consistency score is respected, while the timed cycles pay a lower share - so the higher share is bought with evidence of regularity. On Instant, seven profitable days inside each rolling thirty is a condition of the payout itself, alongside the 15% cap. Both are counted at day level, which means the same total profit can clear one design and fail the other depending on how evenly it was distributed.',
+            'دو کاربردِ متفاوت از یک ایده در شرایطِ منتشرشده می‌آید. در مدل‌های «استاندارد» و «تک‌مرحله‌ای»، چرخهٔ درخواستی با هفت روز سودده و رعایت امتیاز ثبات ۱۰۰٪ می‌پردازد و چرخه‌های زمان‌دار سهم کمتری؛ پس سهم بالاتر با مدرک نظم به دست می‌آید. در «آنی» هفت روزِ سودده در هر بازهٔ ۳۰روزهٔ جاری بخشی از شرطِ برداشت است، در کنارِ همان سقفِ ۱۵٪. هر دو در سطحِ روز شمرده می‌شوند، پس یک سودِ کلِ یکسان می‌تواند در یک طراحی رد و در طراحیِ دیگر مردود شود؛ بستگی دارد چقدر یکنواخت توزیع شده باشد.'
           )
         },
         { type: 'h2', text: text('The payout clock', 'ساعتِ برداشت') },
@@ -404,7 +407,7 @@ export const pathC: LearningPathContent = {
           type: 'ol',
           items: [
             text('First request: 14 days after the first trade on the funded stage.', 'نخستینِ درخواست: ۱۴ روز پس از اولین معامله در مرحلهٔ فاندشده.'),
-            text('Cycles: a bi-weekly cycle at 80% or a monthly cycle at 100%, and on Instant 95% every 14 calendar days.', 'سیکل‌ها: دوهفته‌ای با ۸۰٪ یا ماهانه با ۱۰۰٪، و در «آنی» ۹۵٪ هر ۱۴ روزِ تقویمی.'),
+            text(`Cycles: the trader chooses one, once. Standard offers ${cycleSentence('standard').en}; One-phase ${cycleSentence('one-phase').en}; Instant ${cycleSentence('instant').en}.`, `چرخه‌ها: معامله‌گر یک بار، یکی را انتخاب می‌کند. «استاندارد»: ${cycleSentence('standard').fa}؛ «تک‌مرحله‌ای»: ${cycleSentence('one-phase').fa}؛ «آنی»: ${cycleSentence('instant').fa}.`),
             text('Minimum request: 1% of the account size.', 'حداقلِ درخواست: ۱٪ اندازهٔ حساب.'),
             text('On Instant the first 3% of profit is not payout-eligible.', 'در «آنی» ۳٪ نخستِ سود مشمولِ برداشت نیست.'),
             text('On Standard the evaluation fee is refunded with the fourth reward.', 'در «استاندارد» هزینهٔ ارزیابی با چهارمین پاداش بازمی‌گردد.'),
@@ -415,10 +418,10 @@ export const pathC: LearningPathContent = {
           caption: text('Payout conditions of record, by model', 'شرایطِ برداشتِ مرجع، به تفکیکِ مدل'),
           head: [text('Condition', 'شرط'), text('Standard', 'استاندارد'), text('One-phase', 'تک‌مرحله‌ای'), text('Instant', 'آنی')],
           rows: [
-            [text('Reward share', 'سهم پاداش'), text('80% · 100% monthly', '۸۰٪ · ۱۰۰٪ ماهانه'), text('80% · 100% monthly', '۸۰٪ · ۱۰۰٪ ماهانه'), text('95%', '۹۵٪')],
-            [text('Cycle', 'سیکل'), text('bi-weekly · monthly', 'دوهفته‌ای · ماهانه'), text('bi-weekly · monthly', 'دوهفته‌ای · ماهانه'), text('every 14 calendar days', 'هر ۱۴ روز تقویمی')],
-            [text('Consistency cap', 'سقف تداوم'), text('35% on the monthly path', '۳۵٪ در مسیر ماهانه'), text('35% on the monthly path', '۳۵٪ در مسیر ماهانه'), text('15%', '۱۵٪')],
-            [text('Profitable days', 'روزهای سودده'), text('7 for the 100% monthly share', '۷ روز برای سهم ۱۰۰٪ ماهانه'), text('7 for the 100% monthly share', '۷ روز برای سهم ۱۰۰٪ ماهانه'), text('7 per rolling 30 days', '۷ در هر بازه ۳۰روزه')],
+            [text('Reward share', 'سهم پاداش'), cell('standard'), cell('one-phase'), cell('instant')],
+            [text('Cycle', 'سیکل'), text('chosen once', 'یک بار انتخاب می‌شود'), text('chosen once', 'یک بار انتخاب می‌شود'), text('every 14 calendar days', 'هر ۱۴ روز تقویمی')],
+            [text('Consistency cap', 'سقف تداوم'), text('35% on the on-demand cycle', '۳۵٪ در چرخهٔ درخواستی'), text('35% on the on-demand cycle', '۳۵٪ در چرخهٔ درخواستی'), text('15%', '۱۵٪')],
+            [text('Profitable days', 'روزهای سودده'), text('7 for the 100% on-demand share', '۷ روز برای سهم ۱۰۰٪ درخواستی'), text('7 for the 100% on-demand share', '۷ روز برای سهم ۱۰۰٪ درخواستی'), text('7 per rolling 30 days', '۷ در هر بازه ۳۰روزه')],
             [text('Payout-ineligible slice', 'بخشِ غیرمجاز از برداشت'), text('none published', 'منتشر نشده'), text('none published', 'منتشر نشده'), text('first 3% of profit', '۳٪ نخستِ سود')],
           ]
         },

@@ -192,8 +192,8 @@ export const pathE: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Openfund makes no reserves claim at all. It has no proof of reserves, no published vault, no on-chain settlement and no customer-fund custody today, and it does not present itself as holding any of these - the honest statement is not that its reserves are verified, it is that there are no customer funds to verify reserves against while the perpetual view is read-only and the demo runs on virtual DAI. Any reserves figure on the Transparency page is clearly labelled sample data, not production reporting, and the repository\'s Transparency rendering demonstrates a future interface, not a current balance.',
-            'اوپن‌فاند هیچ ادعایِ ذخیره‌ای ندارد. امروز نه اثباتِ ذخایر دارد، نه خزانهٔ منتشرشده، نه تسویهٔ آن‌چین و نه نگهداریِ سرمایهٔ مشتری — و خودش را دارندهٔ هیچ‌کدام معرفی نمی‌کند؛ بیانِ صادق این نیست که ذخایرش راستی‌آزمایی شده، این است که تا وقتی نمایِ دائمی فقط‌خواندنی است و دمو روی دایِ مجازی می‌گردد، سرمایهٔ مشتری‌ای نیست که ذخایر برایش راستی‌آزمایی شود. هر عددِ ذخیره‌ای در صفحهٔ شفافیت صریحاً دادهٔ نمونه برچسب‌خورده است، نه گزارشِ عملیاتی، و رندرِ شفافیتِ مخزن رابطِ آینده را نمایش می‌دهد نه موجودیِ جاری را.'
+            'Openfund makes no reserves claim at all. It has no proof of reserves, no published vault, no on-chain settlement and no customer-fund custody today, and it does not present itself as holding any of these - the honest statement is not that its reserves are verified, it is that there are no customer funds to verify reserves against while the perpetual view is read-only and accounts are simulated.',
+            'اوپن‌فاند هیچ ادعایِ ذخیره‌ای ندارد. امروز نه اثباتِ ذخایر دارد، نه خزانهٔ منتشرشده، نه تسویهٔ آن‌چین و نه نگهداریِ سرمایهٔ مشتری — و خودش را دارندهٔ هیچ‌کدام معرفی نمی‌کند؛ بیانِ صادق این نیست که ذخایرش راستی‌آزمایی شده، این است که تا وقتی نمایِ دائمی فقط‌خواندنی است و حساب‌ها شبیه‌سازی‌شده‌اند، سرمایهٔ مشتری‌ای نیست که ذخایر برایش راستی‌آزمایی شود.'
           )
         },
       ]

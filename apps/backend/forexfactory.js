@@ -1,17 +1,19 @@
 /* A separate GPL Python process emits data only; no Python code is bundled
-   into the Apache backend or browser. No financial consumer imports this. */
+   into the Apache backend or browser. Each successful pass also feeds the
+   trading-rule calendar (news-coverage.js, ADR 0074). */
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { InformationalCalendar } from './economic-calendar.js'
+import { applyNewsRetrieval } from './news-coverage.js'
 
 const run = promisify(execFile)
 const runner = fileURLToPath(new URL('../../scripts/calendar/forexfactory.py', import.meta.url))
 const pythonPackages = fileURLToPath(new URL('../../.calendar-python/', import.meta.url))
 const DAY = 86400000
 
-export function forexFactoryCalendar({ pool, env = process.env, execute = run, now = Date.now }) {
-  let initialized = false
+export function forexFactoryCalendar({ pool, env = process.env, execute = run, now = Date.now, log = console }) {
+  let initialized = false, retrieved = null
   const controller = new AbortController()
   const calendar = new InformationalCalendar({
     pool, url: 'https://www.forexfactory.com/calendar', production: true, now,
@@ -30,9 +32,17 @@ export function forexFactoryCalendar({ pool, env = process.env, execute = run, n
       const data = JSON.parse(stdout)
       if (!data.events?.length || data.source?.name !== 'Forex Factory') throw Error('forexfactory_empty_result')
       initialized = true
+      retrieved = data
       return new Response(stdout, { headers: { 'content-type': 'application/json' } })
     },
   })
+  /* only a retrieval the calendar accepted reaches the rules. A failure leaves
+     the previous coverage, which expires by itself. */
+  const persist = calendar.persist.bind(calendar)
+  calendar.persist = async incoming => {
+    await persist(incoming)
+    try { await applyNewsRetrieval(pool, retrieved) } catch (error) { log.error('[news-coverage]', error?.message || error) }
+  }
   calendar.stop = () => controller.abort()
   return calendar
 }

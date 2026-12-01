@@ -20,8 +20,8 @@ export const terms: LegalDocument = {
     'این شرایط، استفادهٔ شما از وب‌سایت، ترمینال معاملاتی، اپلیکیشن دسکتاپ و خدمات مرتبط اوپن‌فاند (روی‌هم «اوپن‌فاند») را تعیین می‌کند. با اتصال کیف پول، ورود یا خرید چلنج، این شرایط را می‌پذیرید. اگر آن را نمی‌پذیرید، از اوپن‌فاند استفاده نکنید.'),
   sections: [
     { id: 'service', heading: text('1. What Openfund is', '۱. اوپن‌فاند چیست'), paragraphs: [
-      text('Openfund runs trading evaluations (challenges) on demo accounts in a simulated trading environment. Demo balances have no cash value and cannot be withdrawn. No trade placed on a demo account reaches a live financial market.',
-        'اوپن‌فاند ارزیابی‌های معاملاتی (چلنج) را روی حساب‌های دمو و در محیط معاملاتی شبیه‌سازی‌شده اجرا می‌کند. موجودی حساب دمو ارزش نقدی ندارد و برداشت‌شدنی نیست. هیچ معامله‌ای روی حساب دمو به بازار مالی واقعی نمی‌رسد.'),
+      text('Openfund runs trading evaluations (challenges) on simulated accounts in a simulated trading environment. Simulated balances have no cash value and cannot be withdrawn. No trade placed on a simulated account reaches a live financial market.',
+        'اوپن‌فاند ارزیابی‌های معاملاتی (چلنج) را روی حساب‌های شبیه‌سازی‌شده و در محیط معاملاتی شبیه‌سازی‌شده اجرا می‌کند. موجودی حساب شبیه‌سازی‌شده ارزش نقدی ندارد و برداشت‌شدنی نیست. هیچ معامله‌ای روی حساب شبیه‌سازی‌شده به بازار مالی واقعی نمی‌رسد.'),
       text('Openfund is not a broker, exchange, bank, custodian or investment adviser. It does not take deposits and does not manage anyone’s money for investment. Nothing on Openfund is investment, financial, legal or tax advice.',
         'اوپن‌فاند کارگزار، صرافی، بانک، امانت‌دار یا مشاور سرمایه‌گذاری نیست؛ سپرده نمی‌پذیرد و پول کسی را برای سرمایه‌گذاری مدیریت نمی‌کند. هیچ محتوایی در اوپن‌فاند توصیهٔ سرمایه‌گذاری، مالی، حقوقی یا مالیاتی نیست.'),
     ] },
@@ -86,8 +86,8 @@ export const terms: LegalDocument = {
         'اوپن‌فاند هر نسخهٔ تازه را با تاریخ آن در همین صفحه منتشر می‌کند. استفاده از اوپن‌فاند پس از آن تاریخ به معنای پذیرش نسخهٔ تازه است. هیچ تغییری به‌صورت عطف به ماسبق بر چلنجی که در جریان است اعمال نمی‌شود.'),
     ] },
     { id: 'contact', heading: text('14. Contact, disputes and language', '۱۴. تماس، اختلاف و زبان'), paragraphs: [
-      text('Contact Openfund through the contact page first; Openfund will try to resolve any dispute informally. Mandatory consumer protection in your country still applies. These terms are published in Persian, English, Arabic, Russian and Chinese; if the versions differ, the English version prevails.',
-        'برای هر موضوعی ابتدا از صفحهٔ تماس با اوپن‌فاند در ارتباط باشید؛ اوپن‌فاند می‌کوشد هر اختلافی را به‌صورت دوستانه حل کند. حمایت‌های الزامی از مصرف‌کننده در کشور شما همچنان برقرار است. این شرایط به زبان‌های فارسی، انگلیسی، عربی، روسی و چینی منتشر می‌شود و در صورت تفاوت، نسخهٔ انگلیسی ملاک است.'),
+      text('Contact Openfund through the contact page first; Openfund will try to resolve any dispute informally. Mandatory consumer protection in your country still applies. These terms are published in English, Persian, Arabic, Russian, Chinese, Spanish, French and German; if the versions differ, the English version prevails.',
+        'برای هر موضوعی ابتدا از صفحهٔ تماس با اوپن‌فاند در ارتباط باشید؛ اوپن‌فاند می‌کوشد هر اختلافی را به‌صورت دوستانه حل کند. حمایت‌های الزامی از مصرف‌کننده در کشور شما همچنان برقرار است. این شرایط به زبان‌های انگلیسی، فارسی، عربی، روسی، چینی، اسپانیایی، فرانسوی و آلمانی منتشر می‌شود و در صورت تفاوت، نسخهٔ انگلیسی ملاک است.'),
     ] },
   ],
 }
@@ -108,8 +108,8 @@ export const privacy: LegalDocument = {
     { id: 'collect', heading: text('2. What Openfund processes', '۲. داده‌هایی که پردازش می‌شود'), paragraphs: [
       text('Wallet and sign-in: your wallet address and network, the signed sign-in message and a session record held in a secure cookie.',
         'کیف پول و ورود: نشانی کیف پول و شبکهٔ آن، پیام امضاشدهٔ ورود و یک رکورد نشست که در یک کوکی امن نگه داشته می‌شود.'),
-      text('Trading activity: orders, positions, equity, challenge results and certificates of your demo accounts, with the display name you choose for a certificate, if any.',
-        'فعالیت معاملاتی: سفارش‌ها، پوزیشن‌ها، اکوئیتی، نتیجهٔ چلنج‌ها و گواهی‌های حساب‌های دموی شما، همراه نام نمایشی‌ای که در صورت تمایل برای گواهی انتخاب می‌کنید.'),
+      text('Trading activity: orders, positions, equity, challenge results and certificates of your simulated accounts, with the display name you choose for a certificate, if any.',
+        'فعالیت معاملاتی: سفارش‌ها، پوزیشن‌ها، اکوئیتی، نتیجهٔ چلنج‌ها و گواهی‌های حساب‌های شبیه‌سازی‌شده شما، همراه نام نمایشی‌ای که در صورت تمایل برای گواهی انتخاب می‌کنید.'),
       text('Payments: the order, the paying wallet, the amount, the token and the on-chain transaction. On-chain data is public by the nature of the blockchain.',
         'پرداخت: سفارش، کیف پول پرداخت‌کننده، مبلغ، توکن و تراکنش آن‌چین. دادهٔ آن‌چین به‌طور ذاتی روی بلاک‌چین عمومی است.'),
       text('What you send: contact and support messages with the email address you give, a Premium League registration email, partner applications, and, for a migration request, the name on your account at the other firm and the payout proofs you upload.',
@@ -126,8 +126,8 @@ export const privacy: LegalDocument = {
         'برای اداره کردن حساب و چلنج‌های شما، پردازش پرداخت، پاداش و بازپرداخت، جلوگیری از تقلب و سوءاستفاده، حفظ امنیت سرویس، پاسخ به پیام‌ها و انجام تعهدات قانونی. آمار کلی و غیرقابل‌شناسایی هم به بهبود محصول کمک می‌کند.'),
     ] },
     { id: 'sharing', heading: text('5. Who receives data', '۵. چه کسانی داده را دریافت می‌کنند'), paragraphs: [
-      text('Service providers that run Openfund’s servers, the email delivery provider for messages you asked for, the payment widget and blockchain networks used for a payment, and authorities where the law requires it. Each provider receives only what its task needs.',
-        'میزبان‌هایی که سرورهای اوپن‌فاند را اجرا می‌کنند، سرویس ارسال ایمیل برای پیام‌هایی که خودتان خواسته‌اید، ابزار پرداخت و شبکه‌های بلاک‌چینی که در پرداخت به کار می‌روند، و مراجع رسمی آنجا که قانون الزام کند. هر ارائه‌دهنده فقط همان داده‌ای را می‌گیرد که کارش به آن نیاز دارد.'),
+      text('Service providers that run Openfund’s servers, the payment widget and blockchain networks used for a payment, and authorities where the law requires it. Each provider receives only what its task needs.',
+        'میزبان‌هایی که سرورهای اوپن‌فاند را اجرا می‌کنند، ابزار پرداخت و شبکه‌های بلاک‌چینی که در پرداخت به کار می‌روند، و مراجع رسمی آنجا که قانون الزام کند. هر ارائه‌دهنده فقط همان داده‌ای را می‌گیرد که کارش به آن نیاز دارد.'),
       text('Public by design: leaderboards show your chosen nickname or a shortened wallet address, and a certificate you share can be verified publicly with its result and display name.',
         'عمومی به‌اقتضای طراحی: جدول‌های رتبه‌بندی نام مستعار انتخابی شما یا نشانی کوتاه‌شدهٔ کیف پول را نشان می‌دهند و گواهی‌ای که به اشتراک می‌گذارید با نتیجه و نام نمایشی‌اش به‌صورت عمومی قابل تأیید است.'),
     ] },
@@ -140,8 +140,8 @@ export const privacy: LegalDocument = {
         'از صفحهٔ تماس و با همان کیف پولی که حساب به آن تعلق دارد، می‌توانید نسخه‌ای از داده‌هایتان، اصلاح یا حذف آن را بخواهید یا به نوعی استفاده از آن اعتراض کنید. سوابق روی بلاک‌چین را هیچ‌کس نمی‌تواند پاک کند و سوابق پرداخت ممکن است باید تا مدتی که قانون تعیین می‌کند نگه داشته شود.'),
     ] },
     { id: 'security', heading: text('8. Security', '۸. امنیت'), paragraphs: [
-      text('Traffic is encrypted, one-time codes are stored only as hashes, database access is split into least-privilege roles and every administrative action is recorded in an audit log.',
-        'ترافیک رمزنگاری می‌شود، کدهای یک‌بارمصرف فقط به‌صورت هش ذخیره می‌شوند، دسترسی پایگاه داده به نقش‌هایی با کمترین سطح دسترسی لازم تقسیم شده و هر اقدام مدیریتی در گزارش ممیزی ثبت می‌شود.'),
+      text('Traffic is encrypted, one-time codes are stored only as hashes and every administrative action is recorded in an audit log.',
+        'ترافیک رمزنگاری می‌شود، کدهای یک‌بارمصرف فقط به‌صورت هش ذخیره می‌شوند و هر اقدام مدیریتی در گزارش ممیزی ثبت می‌شود.'),
     ] },
     { id: 'cookies', heading: text('9. Cookies and browser storage', '۹. کوکی و حافظهٔ مرورگر'), paragraphs: [
       text('Openfund uses only the cookies the service needs: the sign-in session and its protection, and, once you choose a language, a preference cookie that remembers it so addresses without a language open in that language. Other preferences such as theme and chart layout stay in your browser storage. There are no tracking cookies.',
