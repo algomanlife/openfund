@@ -75,3 +75,14 @@ This is the register of the [Engineering Modernization Program](../decisions/006
   it is not claimed completed by adding this boundary.
 - TD-12: new calendar configuration is documented and the environment contract
   continues to reject undocumented backend variables.
+
+
+### Selected-plan availability follow-up
+
+The non-financial availability classifier is included in the existing full
+strict leaf check, alongside the full application check. The legacy bridge
+now has React/DOM behavioral coverage for selected plans, unavailable
+responses, focus refresh, obsolete response ordering and all eight locales.
+The obsolete source assertion requiring the old blanket-disabled notice
+is replaced by those state assertions and a translated neutral fallback.
+No whole-app debt-count reduction is inferred.

@@ -207,7 +207,7 @@ const DEFINITIONS: Definition[] = [
     glossary: ['daily-drawdown', 'max-drawdown', 'trailing-drawdown', 'high-water-mark', 'balance', 'equity'],
     lessons: ['drawdown-and-high-water-mark', 'risk-management-on-a-funded-account', 'reading-a-rulebook'],
     inputs: [
-      { key: 'plan', kind: 'select', label: text('Challenge model', 'مدل چلنج'), help: text('Published terms of record — challenge purchases are open.', 'شرایط منتشرشده و مرجع — خرید چلنج باز است.'), options: [{ value: 'standard', label: text('Standard', 'استاندارد') }, { value: 'one-phase', label: text('One-phase', 'تک‌مرحله‌ای') }, { value: 'instant', label: text('Instant', 'آنی') }] },
+      { key: 'plan', kind: 'select', label: text('Challenge model', 'مدل چلنج'), help: text('Published terms of record — purchase availability is checked per plan in checkout.', 'شرایط منتشرشده و مرجع — دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود.'), options: [{ value: 'standard', label: text('Standard', 'استاندارد') }, { value: 'one-phase', label: text('One-phase', 'تک‌مرحله‌ای') }, { value: 'instant', label: text('Instant', 'آنی') }] },
       { key: 'accountSize', kind: 'currency', label: text('Account size', 'اندازهٔ حساب'), unit: text('USD', 'دلار'), default: 100000, min: 0 },
       { key: 'dayStartBalance', kind: 'currency', label: text('Day-start balance', 'موجودی ابتدای روز'), default: 100000, min: 0 },
       { key: 'dayStartEquity', kind: 'currency', label: text('Day-start equity', 'ارزش خالص ابتدای روز'), default: 100200, min: 0 },

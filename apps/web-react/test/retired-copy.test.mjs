@@ -28,7 +28,8 @@ test('no source ships a retired default and every replacement is a current defau
      with the ceilings filled in) is checked against the rendered seed */
   const strings = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []
   const rendered = new Set(strings(load('../src/features/rulebook/content.ts').ruleSections))
-  const missing = [...RETIRED_COPY.values()].filter(current => !flat.includes(current) && !rendered.has(current))
+  const localized = new Set(['ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].flatMap(locale => Object.values(JSON.parse(readFileSync(new URL(`../src/i18n/content/${locale}.json`, import.meta.url), 'utf8')))))
+  const missing = [...RETIRED_COPY.values()].filter(current => !flat.includes(current) && !rendered.has(current) && !localized.has(current))
   assert.deepEqual(missing, [])
 })
 
@@ -40,5 +41,16 @@ test('ADR 0061: a Rulebook row still holding the first-seeded 5× leverage parag
     const shown = supersedeRetired({ translations: [{ paragraphs: [old] }] }).translations[0].paragraphs[0]
     assert.equal(shown, section.paragraphs[0][i === 0 ? 'en' : 'fa'])
     assert.doesNotMatch(shown, /(?<![\d۰-۹])(5×|۵ برابر)/)
+  }
+})
+
+
+test('exact stale purchase-open CMS defaults become conditional without overwriting edited content', () => {
+  const rows = [...RETIRED_COPY].filter(([old]) => /challenge purchases are open|خرید[ِ ]+چلنج(?:‌ها)? باز است|شراء التحديات مفتوح|покупка челленджей открыта|挑战购买已开放|la compra de desafíos está abierta|l['’]achat de challenges est ouvert|Challenge-Käufe sind geöffnet/i.test(old))
+  assert.ok(rows.length >= 8)
+  for (const [old, current] of rows) {
+    assert.equal(supersedeRetired(old), current)
+    assert.notEqual(current, old)
+    assert.equal(supersedeRetired(old + ' edited'), old + ' edited')
   }
 })

@@ -52,8 +52,8 @@ export default function Tools() {
       <aside className="info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{text(
-          'These are planning aids, not trading advice, and they are not connected to any order, wallet or venue. Where a tool mirrors a challenge rule, the terms are the published terms of record — challenge purchases are open, and funded-account payouts are not enabled in this release.',
-          'این‌ها ابزار برنامه‌ریزی‌اند، نه توصیهٔ معاملاتی، و به هیچ سفارش، کیف پول یا صرافی متصل نیستند. جایی که ابزاری قاعدهٔ چلنج را بازتولید می‌کند، شرایط همان شرایط منتشرشده و مرجع است — خرید چلنج باز است و برداشت از حساب فاندشده در این نسخه فعال نیست.')[locale]}</p>
+          'These are planning aids, not trading advice, and they are not connected to any order, wallet or venue. Where a tool mirrors a challenge rule, the terms are the published terms of record — purchase availability is checked per plan in checkout, and funded-account payouts are not enabled in this release.',
+          'این‌ها ابزار برنامه‌ریزی‌اند، نه توصیهٔ معاملاتی، و به هیچ سفارش، کیف پول یا صرافی متصل نیستند. جایی که ابزاری قاعدهٔ چلنج را بازتولید می‌کند، شرایط همان شرایط منتشرشده و مرجع است — دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و برداشت از حساب فاندشده در این نسخه فعال نیست.')[locale]}</p>
       </aside>
 
       {grouped.map(({ category, tools }) => tools.length > 0 && <section key={category} className="tool-group" aria-labelledby={`tool-cat-${category}`}>

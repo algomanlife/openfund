@@ -181,7 +181,7 @@ export const toolsCopy: Record<string, ToolCopy> = {
     ),
     assumptions: [
       text('The model terms are the published challenge terms of record.', 'ارقام، همان شرایط منتشرشده و مرجعِ چلنج‌هاست.'),
-      text('Challenge purchases are open; funded-account payouts are not enabled in this release.', 'خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست.'),
+      text('Purchase availability is checked per plan in checkout; funded-account payouts are not enabled in this release.', 'دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود؛ برداشت از حساب فاندشده در این نسخه فعال نیست.'),
       text('The simulated demo account you can use today does not enforce these commercial limits.', 'حساب دموی شبیه‌سازی‌شده‌ای که امروز در دسترس است این سقف‌های تجاری را اعمال نمی‌کند.'),
       text('Day-start and current values are typed in, not read from an account.', 'مقادیر ابتدای روز و فعلی را تو وارد می‌کنی؛ از حساب خوانده نمی‌شود.'),
     ],

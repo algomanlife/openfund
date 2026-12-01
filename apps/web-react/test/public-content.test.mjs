@@ -171,13 +171,19 @@ test('simulated-account and purchase-availability disclosures are kept', () => {
   const { legalSeed } = load('src/cms/seed/legalContent.ts')
   const simulated = legalSeed.find(d => d.docType === 'simulated-environment')
   assert.ok(simulated && /simulated trading environment/.test(simulated.paragraphs[0].en) && /شبیه‌سازی‌شده/.test(simulated.paragraphs[0].fa))
-  /* the notice stays the default; CheckoutHost relabels it only when the backend reports payments enabled */
-  const note = 'فعال‌سازی خرید در این نسخه فراهم نیست.'
+  /* Without a verified response, the default directs readers to current conditions. */
+  const note = 'دسترسی فعلی تأیید نشد.'
   assert.ok(landing.includes(note))
-  assert.match(faToEn[Object.keys(faToEn).find(k => k.startsWith(note))], /^Purchase activation is not available in this release\./)
-  for (const l of ADDED) assert.match(dictionaries[l][faToEn[Object.keys(faToEn).find(k => k.startsWith(note))]], /\S/)
-  const host = read('src/features/purchase/CheckoutHost.tsx')
-  assert.match(host, /if \(!paymentsEnabled\) return\n    const relabel/)
+  const translated = faToEn[Object.keys(faToEn).find(k => k.startsWith(note))]
+  assert.match(translated, /^Availability could not be verified\./)
+  const { translateSource } = load('src/i18n/messages/index.ts')
+  for (const l of ADDED) {
+    const value = translateSource(l, translated)
+    assert.match(value, /\S/)
+    assert.notEqual(value, translated, `availability fallback is translated for ${l}`)
+  }
+  // Actual selected-plan state/refresh behavior is covered in plan-availability.test.mjs.
+
 })
 
 test('text direction is RTL for fa/ar and LTR for every other locale, before and after hydration', () => {

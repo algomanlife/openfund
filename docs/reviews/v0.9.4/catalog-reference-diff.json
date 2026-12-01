@@ -1,0 +1,1137 @@
+{
+  "schemaVersion": 1,
+  "scope": "informational-and-isolated-simulation-only",
+  "referenceVerifiedAt": "2026-11-30",
+  "catalogAuthority": "apps/backend/plan-catalog.js (mirrors the shared frontend catalog)",
+  "leverageBasis": "Openfund policy ceilings only; venue/instrument caps and account snapshots may impose stricter effective limits",
+  "operationalEffect": "none; not a seed, offer, price override or account migration",
+  "models": [
+    {
+      "id": "standard",
+      "status": "COMPARED_WITH_EXPLICIT_UNVERIFIED_FIELDS",
+      "reference": {
+        "id": "standard",
+        "name": "2 Step Standard",
+        "openfundPlan": "standard",
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000
+        ],
+        "targetsPct": [
+          8,
+          5
+        ],
+        "dailyLossPct": [
+          3,
+          5
+        ],
+        "maxLossPct": 10,
+        "drawdown": "static",
+        "minimumDays": "3 per phase; 0 with the 3% daily-loss variant",
+        "forexLeverage": 100,
+        "rewards": "Weekly 60%; biweekly 80%; on-demand 100%",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403"
+      },
+      "catalog": {
+        "slug": "standard",
+        "name": "استاندارد — Standard",
+        "configuration": {
+          "accountSizesUsd": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "priceUsd": {
+            "5000": 44,
+            "10000": 80,
+            "25000": 216,
+            "50000": 349,
+            "100000": 652
+          },
+          "phases": 2,
+          "phase1TargetPct": 8,
+          "phase2TargetPct": 5,
+          "dailyLossPct": 5,
+          "dailyLossPctAlt": 3,
+          "maxTotalLossPct": 10,
+          "drawdownMode": "static",
+          "minTradingDays": 3,
+          "profitableDaysPer30": null,
+          "consistencyPct": 35,
+          "profitSplitPct": 80,
+          "profitSplitMonthlyPct": null,
+          "payoutCapPct": 0,
+          "firstPayoutDays": null,
+          "minPayoutPct": 1,
+          "timeLimitDays": null,
+          "trialDaysPerPhase": null,
+          "refundPolicy": "fourth-reward",
+          "referenceLeverageX": null,
+          "catalogVersion": 4,
+          "model": "standard",
+          "rewardCycles": [
+            {
+              "key": "weekly",
+              "splitPct": 60,
+              "firstAfterDays": 7,
+              "everyDays": 7,
+              "consistencyPct": null,
+              "profitableDays": null,
+              "profitableDayPct": null,
+              "strikeLossPct": null
+            },
+            {
+              "key": "biweekly",
+              "splitPct": 80,
+              "firstAfterDays": 14,
+              "everyDays": 14,
+              "consistencyPct": null,
+              "profitableDays": null,
+              "profitableDayPct": null,
+              "strikeLossPct": null
+            },
+            {
+              "key": "on_demand",
+              "splitPct": 100,
+              "firstAfterDays": null,
+              "everyDays": null,
+              "consistencyPct": 35,
+              "profitableDays": 7,
+              "profitableDayPct": 0.5,
+              "strikeLossPct": 1
+            }
+          ],
+          "inactivityDays": 30,
+          "conduct": {
+            "news": {
+              "mode": "deduct",
+              "stage": "funded",
+              "windowMin": 5,
+              "exemptHours": 5
+            },
+            "holding": {
+              "mode": "auto_close_daily",
+              "stage": "funded"
+            }
+          },
+          "dailyLossVariantPriceUsd": null,
+          "free": false
+        }
+      },
+      "fields": [
+        {
+          "field": "sizesUsd",
+          "reference": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "catalog": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "targetsPct",
+          "reference": [
+            8,
+            5
+          ],
+          "catalog": [
+            8,
+            5
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "dailyLossPct",
+          "reference": [
+            3,
+            5
+          ],
+          "catalog": [
+            3,
+            5
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "maxLossPct",
+          "reference": 10,
+          "catalog": 10,
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownMode",
+          "reference": "static",
+          "catalog": "static",
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownConditions",
+          "reference": "static",
+          "catalog": {
+            "mode": "static",
+            "configuredTrailingLockPct": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "minimumDays",
+          "reference": "3 per phase; 0 with the 3% daily-loss variant",
+          "catalog": {
+            "minTradingDays": 3,
+            "profitableDaysPer30": null,
+            "trialDaysPerPhase": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "rewards",
+          "reference": "Weekly 60%; biweekly 80%; on-demand 100%",
+          "catalog": {
+            "rewardCycles": [
+              {
+                "key": "weekly",
+                "splitPct": 60,
+                "firstAfterDays": 7,
+                "everyDays": 7,
+                "consistencyPct": null,
+                "profitableDays": null,
+                "profitableDayPct": null,
+                "strikeLossPct": null
+              },
+              {
+                "key": "biweekly",
+                "splitPct": 80,
+                "firstAfterDays": 14,
+                "everyDays": 14,
+                "consistencyPct": null,
+                "profitableDays": null,
+                "profitableDayPct": null,
+                "strikeLossPct": null
+              },
+              {
+                "key": "on_demand",
+                "splitPct": 100,
+                "firstAfterDays": null,
+                "everyDays": null,
+                "consistencyPct": 35,
+                "profitableDays": 7,
+                "profitableDayPct": 0.5,
+                "strikeLossPct": 1
+              }
+            ],
+            "profitSplitPct": 80,
+            "payoutCapPct": 0,
+            "minPayoutPct": 1
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "basePricesUsd",
+          "reference": null,
+          "catalog": {
+            "5000": 44,
+            "10000": 80,
+            "25000": 216,
+            "50000": 349,
+            "100000": 652
+          },
+          "status": "UNVERIFIED_REFERENCE"
+        },
+        {
+          "field": "forexLeverage",
+          "reference": 100,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        }
+      ],
+      "note": "Leverage differences may reflect the owner’s explicit Openfund policy; do not adopt reference limits."
+    },
+    {
+      "id": "one-step-flex",
+      "status": "COMPARED_WITH_EXPLICIT_UNVERIFIED_FIELDS",
+      "reference": {
+        "id": "one-step-flex",
+        "name": "1 Step Flex",
+        "openfundPlan": "one-phase",
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000
+        ],
+        "targetsPct": [
+          12
+        ],
+        "dailyLossPct": [
+          2,
+          3
+        ],
+        "maxLossPct": 12,
+        "drawdown": "static",
+        "minimumDays": "0",
+        "forexLeverage": 100,
+        "rewards": "Biweekly 80%; on-demand 100%",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403",
+        "evaluationLeverage": {
+          "forex": 100,
+          "metals": 30,
+          "energies": 10,
+          "indices": 20,
+          "crypto": 2
+        },
+        "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+      },
+      "catalog": {
+        "slug": "one-phase",
+        "name": "تک‌مرحله‌ای — One-phase",
+        "configuration": {
+          "accountSizesUsd": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "priceUsd": {
+            "5000": 74,
+            "10000": 111,
+            "25000": 255,
+            "50000": 353,
+            "100000": 666
+          },
+          "phases": 1,
+          "phase1TargetPct": 12,
+          "phase2TargetPct": null,
+          "dailyLossPct": 3,
+          "dailyLossPctAlt": 2,
+          "maxTotalLossPct": 12,
+          "drawdownMode": "static",
+          "minTradingDays": 0,
+          "profitableDaysPer30": null,
+          "consistencyPct": 35,
+          "profitSplitPct": 80,
+          "profitSplitMonthlyPct": null,
+          "payoutCapPct": 0,
+          "firstPayoutDays": null,
+          "minPayoutPct": 1,
+          "timeLimitDays": null,
+          "trialDaysPerPhase": null,
+          "refundPolicy": "none",
+          "referenceLeverageX": null,
+          "catalogVersion": 4,
+          "model": "one-step",
+          "rewardCycles": [
+            {
+              "key": "biweekly",
+              "splitPct": 80,
+              "firstAfterDays": 14,
+              "everyDays": 14,
+              "consistencyPct": null,
+              "profitableDays": null,
+              "profitableDayPct": null,
+              "strikeLossPct": null
+            },
+            {
+              "key": "on_demand",
+              "splitPct": 100,
+              "firstAfterDays": null,
+              "everyDays": null,
+              "consistencyPct": 35,
+              "profitableDays": 7,
+              "profitableDayPct": 0.5,
+              "strikeLossPct": 1
+            }
+          ],
+          "inactivityDays": 30,
+          "conduct": {
+            "news": {
+              "mode": "deduct",
+              "stage": "funded",
+              "windowMin": 5,
+              "exemptHours": 5
+            },
+            "holding": {
+              "mode": "auto_close_daily",
+              "stage": "funded"
+            }
+          },
+          "dailyLossVariantPriceUsd": null,
+          "free": false
+        }
+      },
+      "fields": [
+        {
+          "field": "sizesUsd",
+          "reference": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "catalog": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "targetsPct",
+          "reference": [
+            12
+          ],
+          "catalog": [
+            12
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "dailyLossPct",
+          "reference": [
+            2,
+            3
+          ],
+          "catalog": [
+            2,
+            3
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "maxLossPct",
+          "reference": 12,
+          "catalog": 12,
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownMode",
+          "reference": "static",
+          "catalog": "static",
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownConditions",
+          "reference": "static",
+          "catalog": {
+            "mode": "static",
+            "configuredTrailingLockPct": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "minimumDays",
+          "reference": "0",
+          "catalog": {
+            "minTradingDays": 0,
+            "profitableDaysPer30": null,
+            "trialDaysPerPhase": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "rewards",
+          "reference": "Biweekly 80%; on-demand 100%",
+          "catalog": {
+            "rewardCycles": [
+              {
+                "key": "biweekly",
+                "splitPct": 80,
+                "firstAfterDays": 14,
+                "everyDays": 14,
+                "consistencyPct": null,
+                "profitableDays": null,
+                "profitableDayPct": null,
+                "strikeLossPct": null
+              },
+              {
+                "key": "on_demand",
+                "splitPct": 100,
+                "firstAfterDays": null,
+                "everyDays": null,
+                "consistencyPct": 35,
+                "profitableDays": 7,
+                "profitableDayPct": 0.5,
+                "strikeLossPct": 1
+              }
+            ],
+            "profitSplitPct": 80,
+            "payoutCapPct": 0,
+            "minPayoutPct": 1
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "leverageCaveat",
+          "reference": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ.",
+          "catalog": {
+            "model": "one-step",
+            "phaseTargets": [
+              12
+            ],
+            "conduct": {
+              "news": {
+                "mode": "deduct",
+                "stage": "funded",
+                "windowMin": 5,
+                "exemptHours": 5
+              },
+              "holding": {
+                "mode": "auto_close_daily",
+                "stage": "funded"
+              }
+            }
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "basePricesUsd",
+          "reference": null,
+          "catalog": {
+            "5000": 74,
+            "10000": 111,
+            "25000": 255,
+            "50000": 353,
+            "100000": 666
+          },
+          "status": "UNVERIFIED_REFERENCE"
+        },
+        {
+          "field": "forexLeverage",
+          "reference": 100,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.forex",
+          "reference": 100,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.metals",
+          "reference": 30,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.energies",
+          "reference": 10,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.indices",
+          "reference": 20,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.crypto",
+          "reference": 2,
+          "catalog": 15,
+          "status": "DIFFERENT"
+        }
+      ],
+      "note": "Leverage differences may reflect the owner’s explicit Openfund policy; do not adopt reference limits."
+    },
+    {
+      "id": "two-step-pro",
+      "status": "NO_CATALOG_MODEL",
+      "reference": {
+        "id": "two-step-pro",
+        "name": "2 Step Pro",
+        "openfundPlan": null,
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          200000
+        ],
+        "targetsPct": [
+          6,
+          6
+        ],
+        "dailyLossPct": [
+          3
+        ],
+        "maxLossPct": 6,
+        "drawdown": "static",
+        "minimumDays": "0 for current new/reset accounts; historical account terms differ",
+        "forexLeverage": 100,
+        "rewards": "Weekly 80%; on-demand 100%",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403",
+        "evaluationLeverage": {
+          "forex": 100,
+          "metals": 30,
+          "energies": 10,
+          "indices": 20,
+          "crypto": 2
+        },
+        "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+      },
+      "catalog": null,
+      "fields": []
+    },
+    {
+      "id": "two-step-flex",
+      "status": "NO_CATALOG_MODEL",
+      "reference": {
+        "id": "two-step-flex",
+        "name": "2 Step Flex",
+        "openfundPlan": null,
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000
+        ],
+        "targetsPct": [
+          10,
+          8
+        ],
+        "dailyLossPct": [
+          4
+        ],
+        "maxLossPct": 12,
+        "drawdown": "static",
+        "minimumDays": "1 for 80% split; 3 profitable days at 0.5% for 95% variant",
+        "forexLeverage": 100,
+        "rewards": "Biweekly 80% or 95% variant; terms selected at purchase",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403",
+        "evaluationLeverage": {
+          "forex": 100,
+          "metals": 30,
+          "energies": 10,
+          "indices": 20,
+          "crypto": 2
+        },
+        "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+      },
+      "catalog": null,
+      "fields": []
+    },
+    {
+      "id": "zero",
+      "status": "COMPARED_WITH_EXPLICIT_UNVERIFIED_FIELDS",
+      "reference": {
+        "id": "zero",
+        "name": "Zero",
+        "openfundPlan": "instant",
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          200000
+        ],
+        "targetsPct": [],
+        "dailyLossPct": [
+          3
+        ],
+        "maxLossPct": 5,
+        "drawdown": "trailing; locks at starting balance after 5% profit",
+        "minimumDays": "7 profitable days per rolling 30 days",
+        "forexLeverage": 50,
+        "rewards": "Biweekly 95%; model-specific consistency/news restrictions",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403",
+        "evaluationLeverage": {
+          "forex": 50,
+          "metals": 10,
+          "energies": 10,
+          "indices": 10,
+          "crypto": 2
+        }
+      },
+      "catalog": {
+        "slug": "instant",
+        "name": "آنی — Instant",
+        "configuration": {
+          "accountSizesUsd": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000,
+            200000
+          ],
+          "priceUsd": {
+            "5000": 60,
+            "10000": 88,
+            "25000": 188,
+            "50000": 244,
+            "100000": 444,
+            "200000": 888
+          },
+          "phases": 0,
+          "phase1TargetPct": null,
+          "phase2TargetPct": null,
+          "dailyLossPct": 3,
+          "dailyLossPctAlt": null,
+          "maxTotalLossPct": 5,
+          "drawdownMode": "trailing",
+          "trailingLockAtProfitPct": 5,
+          "minTradingDays": 0,
+          "profitableDaysPer30": 7,
+          "consistencyPct": 15,
+          "profitSplitPct": 95,
+          "profitSplitMonthlyPct": null,
+          "payoutCapPct": 0,
+          "firstPayoutDays": null,
+          "minPayoutPct": 1,
+          "timeLimitDays": null,
+          "trialDaysPerPhase": null,
+          "refundPolicy": "none",
+          "referenceLeverageX": null,
+          "catalogVersion": 4,
+          "model": "instant",
+          "rewardCycles": [
+            {
+              "key": "biweekly",
+              "splitPct": 95,
+              "firstAfterDays": 14,
+              "everyDays": 14,
+              "consistencyPct": 15,
+              "profitableDays": null,
+              "profitableDayPct": null,
+              "strikeLossPct": null
+            }
+          ],
+          "inactivityDays": 30,
+          "conduct": {
+            "maxOpenRiskPct": 1,
+            "tradeIdea": {
+              "thresholdUsd": 50000,
+              "belowPct": 3,
+              "atOrAbovePct": 2,
+              "reentryMin": 10
+            },
+            "profitableDayRule": {
+              "days": 7,
+              "windowDays": 30,
+              "minPct": 0.25
+            },
+            "news": {
+              "mode": "prohibit",
+              "stage": "all",
+              "windowMin": 10
+            },
+            "holding": {
+              "mode": "prohibit_weekend",
+              "stage": "all"
+            }
+          },
+          "dailyLossVariantPriceUsd": null,
+          "free": false
+        }
+      },
+      "fields": [
+        {
+          "field": "sizesUsd",
+          "reference": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000,
+            200000
+          ],
+          "catalog": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000,
+            200000
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "targetsPct",
+          "reference": [],
+          "catalog": [],
+          "status": "MATCH"
+        },
+        {
+          "field": "dailyLossPct",
+          "reference": [
+            3
+          ],
+          "catalog": [
+            3
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "maxLossPct",
+          "reference": 5,
+          "catalog": 5,
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownMode",
+          "reference": "trailing",
+          "catalog": "trailing",
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownConditions",
+          "reference": "trailing; locks at starting balance after 5% profit",
+          "catalog": {
+            "mode": "trailing",
+            "configuredTrailingLockPct": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "minimumDays",
+          "reference": "7 profitable days per rolling 30 days",
+          "catalog": {
+            "minTradingDays": 0,
+            "profitableDaysPer30": 7,
+            "trialDaysPerPhase": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "rewards",
+          "reference": "Biweekly 95%; model-specific consistency/news restrictions",
+          "catalog": {
+            "rewardCycles": [
+              {
+                "key": "biweekly",
+                "splitPct": 95,
+                "firstAfterDays": 14,
+                "everyDays": 14,
+                "consistencyPct": 15,
+                "profitableDays": null,
+                "profitableDayPct": null,
+                "strikeLossPct": null
+              }
+            ],
+            "profitSplitPct": 95,
+            "payoutCapPct": 0,
+            "minPayoutPct": 1
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "basePricesUsd",
+          "reference": null,
+          "catalog": {
+            "5000": 60,
+            "10000": 88,
+            "25000": 188,
+            "50000": 244,
+            "100000": 444,
+            "200000": 888
+          },
+          "status": "UNVERIFIED_REFERENCE"
+        },
+        {
+          "field": "forexLeverage",
+          "reference": 50,
+          "catalog": 50,
+          "status": "MATCH"
+        },
+        {
+          "field": "evaluationLeverage.forex",
+          "reference": 50,
+          "catalog": 50,
+          "status": "MATCH"
+        },
+        {
+          "field": "evaluationLeverage.metals",
+          "reference": 10,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.energies",
+          "reference": 10,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.indices",
+          "reference": 10,
+          "catalog": 50,
+          "status": "DIFFERENT"
+        },
+        {
+          "field": "evaluationLeverage.crypto",
+          "reference": 2,
+          "catalog": 15,
+          "status": "DIFFERENT"
+        }
+      ],
+      "note": "Leverage differences may reflect the owner’s explicit Openfund policy; do not adopt reference limits."
+    },
+    {
+      "id": "one-step-labs",
+      "status": "NO_CATALOG_MODEL",
+      "reference": {
+        "id": "one-step-labs",
+        "name": "1 Step Labs",
+        "openfundPlan": null,
+        "sizesUsd": null,
+        "targetsPct": [
+          5
+        ],
+        "dailyLossPct": [
+          1
+        ],
+        "maxLossPct": 3,
+        "drawdown": "end-of-day trailing; locks at starting balance",
+        "minimumDays": "0",
+        "forexLeverage": 100,
+        "rewards": "Daily 85%; 3% profit threshold; 1000 USD profit cap per request; 200 USD daily profit requirement",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": null,
+        "priceVerification": "unverified-main-price-page-403",
+        "evaluationLeverage": {
+          "forex": 100,
+          "metals": 30,
+          "energies": 10,
+          "indices": 20,
+          "crypto": 2
+        },
+        "sizeCaveat": "Source gives 100000 USD worked examples; complete size range not verified. Rules apply from 2026-11-19."
+      },
+      "catalog": null,
+      "fields": []
+    },
+    {
+      "id": "free-trial",
+      "status": "COMPARED_WITH_EXPLICIT_UNVERIFIED_FIELDS",
+      "reference": {
+        "id": "free-trial",
+        "name": "Free Trial",
+        "openfundPlan": "free-trial",
+        "sizesUsd": [
+          5000,
+          10000,
+          25000,
+          50000,
+          100000
+        ],
+        "targetsPct": [
+          8,
+          5
+        ],
+        "dailyLossPct": [
+          5
+        ],
+        "maxLossPct": 10,
+        "drawdown": "static for Standard variant; Pro variant uses 6% static and 3% daily",
+        "minimumDays": "Selected parent model; Standard 3; Pro 0 in current article",
+        "forexLeverage": null,
+        "rewards": "No rewards or conversion to Master; 14 calendar days per phase; one active trial",
+        "source": "https://help.fundingpips.com/hc/en-us/articles/45363484760209-Free-Trial",
+        "verifiedAt": "2026-11-30",
+        "basePricesUsd": 0,
+        "priceVerification": "verified-free",
+        "variantCaveat": "Pro trial additionally offers 200000 USD and 6%/6% targets. Leverage follows selected parent model; no standalone rate inferred."
+      },
+      "catalog": {
+        "slug": "free-trial",
+        "name": "تست رایگان — Free Trial",
+        "configuration": {
+          "accountSizesUsd": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "priceUsd": {
+            "5000": 0,
+            "10000": 0,
+            "25000": 0,
+            "50000": 0,
+            "100000": 0
+          },
+          "phases": 2,
+          "phase1TargetPct": 8,
+          "phase2TargetPct": 5,
+          "dailyLossPct": 5,
+          "dailyLossPctAlt": null,
+          "maxTotalLossPct": 10,
+          "drawdownMode": "static",
+          "minTradingDays": 3,
+          "profitableDaysPer30": null,
+          "consistencyPct": null,
+          "profitSplitPct": 0,
+          "profitSplitMonthlyPct": null,
+          "payoutCapPct": 0,
+          "firstPayoutDays": null,
+          "minPayoutPct": null,
+          "timeLimitDays": 14,
+          "trialDaysPerPhase": 14,
+          "refundPolicy": "none",
+          "referenceLeverageX": null,
+          "catalogVersion": 4,
+          "model": "trial",
+          "rewardCycles": [],
+          "inactivityDays": null,
+          "conduct": {},
+          "dailyLossVariantPriceUsd": null,
+          "free": true
+        }
+      },
+      "fields": [
+        {
+          "field": "sizesUsd",
+          "reference": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "catalog": [
+            5000,
+            10000,
+            25000,
+            50000,
+            100000
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "targetsPct",
+          "reference": [
+            8,
+            5
+          ],
+          "catalog": [
+            8,
+            5
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "dailyLossPct",
+          "reference": [
+            5
+          ],
+          "catalog": [
+            5
+          ],
+          "status": "MATCH"
+        },
+        {
+          "field": "maxLossPct",
+          "reference": 10,
+          "catalog": 10,
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownMode",
+          "reference": "static",
+          "catalog": "static",
+          "status": "MATCH"
+        },
+        {
+          "field": "drawdownConditions",
+          "reference": "static for Standard variant; Pro variant uses 6% static and 3% daily",
+          "catalog": {
+            "mode": "static",
+            "configuredTrailingLockPct": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "minimumDays",
+          "reference": "Selected parent model; Standard 3; Pro 0 in current article",
+          "catalog": {
+            "minTradingDays": 3,
+            "profitableDaysPer30": null,
+            "trialDaysPerPhase": 14
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "rewards",
+          "reference": "No rewards or conversion to Master; 14 calendar days per phase; one active trial",
+          "catalog": {
+            "rewardCycles": [],
+            "profitSplitPct": 0,
+            "payoutCapPct": 0,
+            "minPayoutPct": null
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "variantCaveat",
+          "reference": "Pro trial additionally offers 200000 USD and 6%/6% targets. Leverage follows selected parent model; no standalone rate inferred.",
+          "catalog": {
+            "model": "trial",
+            "phaseTargets": [
+              8,
+              5
+            ],
+            "conduct": {}
+          },
+          "status": "VARIANT_REVIEW_REQUIRED"
+        },
+        {
+          "field": "basePricesUsd",
+          "reference": 0,
+          "catalog": {
+            "5000": 0,
+            "10000": 0,
+            "25000": 0,
+            "50000": 0,
+            "100000": 0
+          },
+          "status": "MATCH"
+        },
+        {
+          "field": "forexLeverage",
+          "reference": null,
+          "catalog": 50,
+          "status": "VARIANT_REVIEW_REQUIRED"
+        }
+      ],
+      "note": "Leverage differences may reflect the owner’s explicit Openfund policy; do not adopt reference limits."
+    }
+  ]
+}

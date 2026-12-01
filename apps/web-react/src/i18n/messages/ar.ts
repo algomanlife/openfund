@@ -1,6 +1,12 @@
 /* Arabic interface strings, keyed by the English source text. Trading
    symbols, tickers, currency codes and numbers are never translated. */
 export const ar: Record<string, string> = {
+  "Checking this plan\u2019s availability\u2026": "جارٍ التحقق من توفر هذه الخطة…",
+  "Availability could not be verified. Check current requirements in checkout.": "تعذّر التحقق من التوفر. راجع المتطلبات الحالية في صفحة الشراء.",
+  "This plan is unavailable under the current eligibility checks. Checkout shows the reasons.": "هذه الخطة غير متاحة وفق فحوص الأهلية الحالية. تظهر الأسباب في صفحة الشراء.",
+  "Payments are disabled on the server. Checkout remains available for reviewing this plan.": "المدفوعات معطلة على الخادم. تظل صفحة الشراء متاحة لمراجعة الخطة.",
+  "Review this plan in checkout. The server verifies price and eligibility before an order is created.": "راجع الخطة في صفحة الشراء. يتحقق الخادم من السعر والأهلية قبل إنشاء الطلب.",
+  "Review plan": "مراجعة الخطة",
   "Economic news": "الأخبار الاقتصادية",
   "Historical and upcoming economic events from Forex Factory.": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory.",
   "Forex Factory economic calendar": "تقويم Forex Factory الاقتصادي",

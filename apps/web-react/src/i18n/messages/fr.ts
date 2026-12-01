@@ -2,6 +2,12 @@
    symbols, tickers, currency codes and numbers are never translated.
    Machine-assisted; not yet reviewed by a native translator. */
 export const fr: Record<string, string> = {
+  "Checking this plan\u2019s availability\u2026": "Vérification de la disponibilité de cette offre…",
+  "Availability could not be verified. Check current requirements in checkout.": "La disponibilité n’a pas pu être vérifiée. Consultez les conditions actuelles à la commande.",
+  "This plan is unavailable under the current eligibility checks. Checkout shows the reasons.": "Cette offre est indisponible selon les contrôles actuels. Les raisons figurent à la commande.",
+  "Payments are disabled on the server. Checkout remains available for reviewing this plan.": "Les paiements sont désactivés sur le serveur. Vous pouvez consulter cette offre à la commande.",
+  "Review this plan in checkout. The server verifies price and eligibility before an order is created.": "Consultez cette offre à la commande. Le serveur vérifie le prix et les conditions avant de créer une commande.",
+  "Review plan": "Consulter l’offre",
   "Economic news": "Actualités économiques",
   "Historical and upcoming economic events from Forex Factory.": "Événements économiques passés et à venir de Forex Factory.",
   "Forex Factory economic calendar": "Calendrier économique Forex Factory",

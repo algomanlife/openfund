@@ -48,3 +48,18 @@ The requested objectives page returned HTTP 403. Paid undiscounted base prices a
 
 Machine-readable source: [fundingpips-reference.json](fundingpips-reference.json).
 Regenerate with node scripts/reviews/rulebook-reference.mjs --write; --check rejects drift.
+
+## Field comparison against the existing catalog
+
+All seven source observations and complete mapped catalog configurations are retained in [catalog-reference-diff.json](catalog-reference-diff.json).
+DIFFERENT describes an observed difference, not authority to alter Openfund. Unverified prices stay unverified; textual variants require review.
+
+| Reference model | Existing catalog model | Observed differences | Unverified / variant review |
+| --- | --- | --- | --- |
+| 2 Step Standard | standard | forexLeverage | drawdownConditions: VARIANT_REVIEW_REQUIRED, minimumDays: VARIANT_REVIEW_REQUIRED, rewards: VARIANT_REVIEW_REQUIRED, basePricesUsd: UNVERIFIED_REFERENCE |
+| 1 Step Flex | one-phase | forexLeverage, evaluationLeverage.forex, evaluationLeverage.metals, evaluationLeverage.energies, evaluationLeverage.indices, evaluationLeverage.crypto | drawdownConditions: VARIANT_REVIEW_REQUIRED, minimumDays: VARIANT_REVIEW_REQUIRED, rewards: VARIANT_REVIEW_REQUIRED, leverageCaveat: VARIANT_REVIEW_REQUIRED, basePricesUsd: UNVERIFIED_REFERENCE |
+| 2 Step Pro | NO CATALOG MODEL | Entire model absent; no sellable offer created | All reference fields retained for isolated review |
+| 2 Step Flex | NO CATALOG MODEL | Entire model absent; no sellable offer created | All reference fields retained for isolated review |
+| Zero | instant | evaluationLeverage.metals, evaluationLeverage.energies, evaluationLeverage.indices, evaluationLeverage.crypto | drawdownConditions: VARIANT_REVIEW_REQUIRED, minimumDays: VARIANT_REVIEW_REQUIRED, rewards: VARIANT_REVIEW_REQUIRED, basePricesUsd: UNVERIFIED_REFERENCE |
+| 1 Step Labs | NO CATALOG MODEL | Entire model absent; no sellable offer created | All reference fields retained for isolated review |
+| Free Trial | free-trial | No direct numeric difference | drawdownConditions: VARIANT_REVIEW_REQUIRED, minimumDays: VARIANT_REVIEW_REQUIRED, rewards: VARIANT_REVIEW_REQUIRED, variantCaveat: VARIANT_REVIEW_REQUIRED, forexLeverage: VARIANT_REVIEW_REQUIRED |

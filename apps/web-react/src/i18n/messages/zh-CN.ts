@@ -1,6 +1,12 @@
 /* Simplified Chinese interface strings, keyed by the English source text.
    Trading symbols, tickers, currency codes and numbers are never translated. */
 export const zhCN: Record<string, string> = {
+  "Checking this plan\u2019s availability\u2026": "正在检查此方案是否可用…",
+  "Availability could not be verified. Check current requirements in checkout.": "无法确认是否可用。请在结账页面查看当前条件。",
+  "This plan is unavailable under the current eligibility checks. Checkout shows the reasons.": "此方案目前未通过资格检查。原因会显示在结账页面。",
+  "Payments are disabled on the server. Checkout remains available for reviewing this plan.": "服务器已停用支付。仍可在结账页面查看此方案。",
+  "Review this plan in checkout. The server verifies price and eligibility before an order is created.": "请在结账页面查看此方案。创建订单前，服务器会核实价格和资格。",
+  "Review plan": "查看方案",
   "Economic news": "经济新闻",
   "Historical and upcoming economic events from Forex Factory.": "来自 Forex Factory 的历史及即将公布的经济事件。",
   "Forex Factory economic calendar": "Forex Factory 经济日历",

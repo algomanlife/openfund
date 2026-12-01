@@ -454,3 +454,12 @@ Instant coverage remains incomplete for untimed releases. CI independently
 checks real cache persistence/restart and terminal rendering. R9 fee-refund
 settlement now requires finalized exact-amount evidence and a unique transaction
 claim; current-head database acceptance is required before merge. No deployment.
+
+
+**Availability presentation follow-up (2026-12-01, source only):** the legacy
+challenge builder reads selected-plan availability from the public backend
+catalog instead of inferring it from payment configuration. Failed or obsolete
+responses cannot retain an unverified claim. Checkout review creates no order;
+existing financial eligibility remains unchanged. The seven-model isolated
+comparison explicitly distinguishes missing models, differences, unknown
+prices and variant review. This is not production rollout evidence.

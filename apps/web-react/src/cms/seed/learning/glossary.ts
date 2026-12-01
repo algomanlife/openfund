@@ -7,7 +7,7 @@ import type { GlossaryTermContent } from '../../contentTypes'
  *  value differs by venue it is stated as such, and no number is presented as
  *  an Openfund commercial term. Openfund-specific claims are limited to what the
  *  product actually says today: it publishes its challenge conditions on the
- *  rulebook page; challenge purchases are open and funded-account payouts are
+ *  rulebook page; purchase availability is checked per plan in checkout and funded-account payouts are
  *  not enabled in this release. No other brand is ever named. */
 export const glossaryTerms: GlossaryTermContent[] = [
   {
@@ -50,8 +50,8 @@ export const glossaryTerms: GlossaryTermContent[] = [
     term: text('Consistency rule', 'قانون تداوم'),
     short: text('A limit on how much of total profit one day may contribute.', 'سقفی بر سهمِ یک روز از مجموعِ سود.'),
     definition: text(
-      'A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page; challenge purchases are open, and funded-account payouts are not enabled in this release.',
-      'قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند؛ خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست.'
+      'A consistency rule caps the share of total profit that a single best day may account for, so a result cannot rest on one lucky spike. It is usually written as a percentage: if the cap were 35%, no day could exceed 35% of cumulative profit. The exact percentage differs by firm and by plan; Openfund publishes its own challenge conditions on its rulebook page; purchase availability is checked per plan in checkout, and funded-account payouts are not enabled in this release.',
+      'قانون تداوم سهمِ بزرگ‌ترین روزِ سود را از مجموعِ سود محدود می‌کند تا نتیجه به یک اوجِ خوش‌یام وابسته نشود. این قانون معمولاً درصدی بیان می‌شود: اگر سقف ۳۵٪ باشد، هیچ روزی نباید از ۳۵٪ سودِ انباشته بیشتر شود. این درصد بر اساس شرکت و پلن فرق می‌کند؛ اوپن‌فاند شرایطِ چلنجِ خودش را در صفحهٔ قوانین منتشر می‌کند؛ دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و برداشتِ حساب فاندشده در این نسخه فعال نیست.'
     ),
     lessons: ['consistency-and-payout-conditions', 'reading-a-rulebook'],
     tool: 'consistency-rule',
