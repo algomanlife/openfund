@@ -48,8 +48,8 @@ export function runtimeConfigScript(env, production = false, { geoLocale = 'en' 
     depayIntegrationId: depayWidgetApproved(env) ? env.VITE_DEPAY_INTEGRATION_ID : '',
     /* Footprint chart plugin (Hyperliquid order-flow analytics); off unless enabled */
     footprint: env.FOOTPRINT_ENABLED === '1',
-    /* serving region (ADR 0032/0033): lets region-specific notices tell the truth */
-    region: String(env.OPENFUND_REGION || 'GLOBAL').toUpperCase() === 'IRAN' ? 'IRAN' : 'GLOBAL',
+    /* Single runtime identity (ADR 0071); retained for older clients. */
+    region: 'GLOBAL',
     /* first-visit default language from the trusted visitor country (ADR 0043);
        the URL locale and a saved preference always win on the client */
     geoLocale,

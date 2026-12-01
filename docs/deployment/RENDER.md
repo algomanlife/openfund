@@ -109,6 +109,12 @@ Blueprint (`render.yaml`, root). Applying the Blueprint is a reviewed manual ope
 
 ## Production domains
 
+The table below records historical observations. ADR 0071 now selects
+`openfi.cloud` as the sole canonical website. Former root and regional aliases
+redirect ordinary page navigation there; APIs, authentication callbacks,
+streams, assets and probes retain their compatibility behavior. Desired DNS
+and routing configuration is not evidence of an applied provider change.
+
 One `openfund` service serves every public hostname. No second application
 or environment exists for a domain.
 
@@ -119,10 +125,10 @@ or environment exists for a domain.
 | `www.openfi.cloud`, `www.openfund.cloud` | Redirect-only | `301` to the matching root domain, path preserved |
 | `openfund-our6.onrender.com` | Render default host | Same service |
 | `cms.openfi.cloud` | Directus (`openfund-cms`) | Separate CMS service |
-| `iran.openfund.cloud` | Iran edge on Liara, a reverse proxy to this service ([ADR 0031](../decisions/0031-iran-edge-on-liara.md)); not a Render custom domain | Not live: no DNS record at the time of this change; SIWE-allowed so wallet sign-in works once the edge is accepted |
+| `iran.openfund.cloud` | Retired compatibility hostname (ADR 0071); historical SIWE trust is preserved, infrastructure is not selected by country | Not live: no DNS record at the time of this change; SIWE-allowed so wallet sign-in works once the edge is accepted |
 
-Neither root domain redirects to the other; both stay canonical for their own
-visitors. HTTP redirects to HTTPS and responses carry HSTS.
+At the historical observation date both roots were canonical. That policy is
+superseded by ADR 0071. HTTP redirects to HTTPS and responses carry HSTS.
 
 **Sessions and origins.** The session cookie is host-only (`HttpOnly`,
 `Secure`, `SameSite=Lax`, no `Domain` attribute). Each domain therefore keeps

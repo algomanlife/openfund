@@ -1,7 +1,7 @@
 /* Promotional popups and announcement bars: selection, frequency and
  * anonymous counters. Content is published Directus copy (`site_campaigns`,
  * managed in Backstage → Marketing) read through the same CMS client as the
- * rest of the site, so IRAN serves it from its own `/cms` snapshot.
+ * rest of the site, with a published-content snapshot during CMS outages.
  *
  * Rules the site enforces itself:
  *  - locale ELIGIBILITY is the campaign's explicit `locales` list, and the
@@ -12,7 +12,6 @@
  *  - a campaign that names a coupon is shown only while the backend reports
  *    that coupon as promotable, and its same-site CTA carries ?coupon=. */
 import { getCmsJson, directusUrl } from '../../cms/client'
-import { publicRuntimeConfig } from '../../config/runtime'
 import type { AppLocale } from '../../i18n/locales'
 
 export type Placement = 'modal' | 'announcement_bar'
@@ -20,7 +19,7 @@ export type CampaignPage = 'home' | 'challenges' | 'information' | 'terminal' | 
 export type Tone = 'info' | 'success' | 'warning' | 'mint' | 'neutral' | 'notice'
 interface RawTranslation { language_code: string; headline: string; body?: string | null; cta_label?: string | null; image_alt?: string | null }
 interface RawCampaign {
-  id: number; placement: Placement; template?: 'image' | 'split' | null; style?: Tone | null; dismissible?: boolean | null; priority?: number | null
+  id: number; internal_name?: string; placement: Placement; template?: 'image' | 'split' | null; style?: Tone | null; dismissible?: boolean | null; priority?: number | null
   starts_at?: string | null; ends_at?: string | null; locales?: string[] | null; regions?: string[] | null; pages?: string[] | null
   image_desktop?: string | null; image_mobile?: string | null; cta_url?: string | null; coupon_code?: string | null
   delay_seconds?: number | null; frequency?: 'session' | 'interval' | null; frequency_days?: number | null; translations?: RawTranslation[] | null
@@ -37,16 +36,6 @@ export interface Campaign {
    refusing the whole query for an unknown field */
 const FIELDS = '*,translations.language_code,translations.headline,translations.body,translations.cta_label,translations.image_alt'
 const PATH = `/items/site_campaigns?fields=${FIELDS}&filter[status][_eq]=published&filter[active][_eq]=true&sort=-priority&limit=50`
-
-/* The Persian Iran-access bar, used only when no content source answers at
-   all (Directus and the /cms snapshot both down). It mirrors the published
-   seed in apps/backstage/scripts/apply_schema.py; an empty published list
-   means editors removed it, and then nothing is shown. */
-const OFFLINE_FALLBACK: RawCampaign[] = [{
-  id: 0, placement: 'announcement_bar', style: 'mint', priority: 100, locales: ['fa'], regions: ['GLOBAL'], pages: ['all'],
-  cta_url: 'https://openfi.live/', frequency: 'session',
-  translations: [{ language_code: 'fa', headline: 'از داخل ایران وصل می‌شوید؟ نسخهٔ ایرانی اوپن‌فاند روی زیرساخت داخلی در دسترس است.', cta_label: 'ورود به اوپن‌فاند ایران' }],
-}]
 
 /** Where a campaign may appear. Checkout, purchases, sign-in, withdrawals and
  *  certificate verification never show one. Announcement bars (never popups)
@@ -86,12 +75,11 @@ function promotable(code: string): Promise<Campaign['coupon']> {
 
 export async function selectCampaign(placement: Placement, locale: AppLocale, page: CampaignPage, now = Date.now()): Promise<Campaign | null> {
   const fetched = await getCmsJson<RawCampaign[]>(PATH)
-  const list = fetched ?? (placement === 'announcement_bar' ? OFFLINE_FALLBACK : [])
-  const region = publicRuntimeConfig().region === 'IRAN' ? 'IRAN' : 'GLOBAL'
+  const list = fetched ?? []
   const eligible = list
-    .filter(c => c.placement === placement)
+    .filter(c => c.placement === placement && c.internal_name !== 'iran-access-fa')
     .filter(c => (c.locales ?? []).includes(locale))
-    .filter(c => (c.regions ?? []).includes(region))
+    .filter(c => (c.regions ?? []).includes('GLOBAL'))
     /* 'all' means every PUBLIC page; the trading pages must be named */
     .filter(c => (page !== 'terminal' && page !== 'portfolio' && (c.pages ?? []).includes('all')) || (c.pages ?? []).includes(page))
     .filter(c => (!c.starts_at || Date.parse(c.starts_at) <= now) && (!c.ends_at || Date.parse(c.ends_at) > now))

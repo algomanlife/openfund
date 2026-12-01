@@ -1,5 +1,15 @@
 # Milestones and acceptance gates
 
+## v0.9.4 architecture consolidation
+
+**In Progress:** finish ADR 0071 stage C incrementally. The first routing
+slice removes geographic redirection and region-choice cookies, and declares
+one Render destination. Acceptance requires routing and locale regressions,
+full dependency-backed checks, frontend/CMS and Backstage retirement, accurate
+historical status presentation, and owner verification of retired-domain
+DNS/TLS redirects. No release or deployment is part of this work branch.
+[Execution evidence](../reviews/v0.9.4/ENGINEERING.md).
+
 Current per-environment state: [status](../status/README.md). This register
 tracks scope and acceptance; the notes immediately below are historical.
 
@@ -112,7 +122,6 @@ requires actual Electron/Vela rendering, generated-signature account/trading
 tests, verified Windows/macOS/Linux artifacts and real-wallet acceptance.
 Public distribution additionally needs owner approval, signing credentials and
 license decisions. [Evidence](../../apps/open-trade/ACCEPTANCE.md).
-
 
 ## Final product refinement
 

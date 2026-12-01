@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
+
+- **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
+
+- **Stabilization candidate, not deployed:** real attributed Forex Factory feed
+  retrieval, persistent informational cache and eight-locale terminal; historical
+  HTML access and populated Actual remain unverified. Composite notification
+  pagination and retained verified-payment evidence have Actions regressions.
+- **Recovery and accounting:** consistent-snapshot backup drill in isolated CI,
+  informational calendar health, conservative pending-refund/unallocated-value
+  liabilities and truthful email acceptance. Full current-head CI is required.
+- **Review tooling:** strict TypeScript leaf modules, seven-model primary-source
+  rulebook research with unverified prices explicitly null, synthetic Oracle
+  measurements, and a documented upstream HTML parser correction. No financial
+  activation, release publication or production deployment.
+
+- **Retired runtime removed from application paths.** Backstage no longer
+  probes a regional peer or offers infrastructure selectors. CMS fallback,
+  terminal guides and league presentation use the global runtime; old
+  regional-access announcements no longer appear, including during an outage.
+  Historical CMS metadata and financial safeguards are preserved.
+
+- **Single-region routing consolidation (v0.9.4 preparation).** Retired
+  website aliases target the canonical Render site, preserving path and
+  query. Removed geographic redirect generation and region-choice cookies;
+  language defaults remain independent. The desired DNS policy and drift
+  tests are updated; infrastructure application and deployment are pending.
+
 - **Desktop charts use the configured Open Oracle backend.** The app-origin public market routes now relay catalog, candle, price and SSE reads without cookies or authorization. This fixes the missing local API route that sent chart history to a CORS-blocked venue fallback. The sandbox and web security stay enabled; redirects, unlisted paths and oversized JSON replies are refused.
 
 - **Public copy matches what is live.** Challenge purchases are open, so the website, FAQ, tools and learning paths no longer say purchases are disabled; they still say funded-account payouts are not enabled yet, and every simulated-account disclosure is unchanged. Directus rows that still hold the old defaults show the new text (retired-copy mappings). Illustrative content is removed: the Challenges page wallet showcase with sample wallets, the "sample dashboard" wording on the Rulebook, and unused sample labels.
@@ -1427,6 +1455,22 @@ Historical entries describe their original changes, including past UI copy. They
 Notable changes are recorded here. Dates should use ISO 8601.
 
 ## Unreleased
+
+- **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
+
+- **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
+
+- **Stabilization candidate, not deployed:** real attributed Forex Factory feed
+  retrieval, persistent informational cache and eight-locale terminal; historical
+  HTML access and populated Actual remain unverified. Composite notification
+  pagination and retained verified-payment evidence have Actions regressions.
+- **Recovery and accounting:** consistent-snapshot backup drill in isolated CI,
+  informational calendar health, conservative pending-refund/unallocated-value
+  liabilities and truthful email acceptance. Full current-head CI is required.
+- **Review tooling:** strict TypeScript leaf modules, seven-model primary-source
+  rulebook research with unverified prices explicitly null, synthetic Oracle
+  measurements, and a documented upstream HTML parser correction. No financial
+  activation, release publication or production deployment.
 
 - **Final leverage ceilings for every Prop account (ADR 0061).** BTC and ETH 20×, other crypto 15×, forex, stocks, indices and commodities 50×, with a lower market limit always applying, are now the only leverage rule for every challenge. The 5× cap that challenges sold before rules v3 carried is released (`planLeverageCap` in `apps/backend/prop-leverage.js`; frozen snapshots are not rewritten). The Rulebook, the FAQ, the leverage learning note, the challenge catalog and the product rules no longer mention a 5× reference leverage or a kept older limit, in five locales; published CMS copy still equal to the old default shows the new one.
 

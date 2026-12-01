@@ -338,3 +338,14 @@ Sign-in stays Arbitrum-only (SIWE, chain 42161); payment networks are independen
 A DePay-attested payment settles automatically only when the order owner's
 wallet signed it; any other payer waits for operator review unless the owner
 sets `DEPAY_ATTESTED_ANY_PAYER=true` ([security assessment](../security/SECURITY-AUDIT-2026-11.md), OF-2026-11-05).
+
+
+## Notification pagination stability — 2026-11-30
+
+Trader notification history uses the same composite `(created_at, id)` order
+for both sorting and cursor pagination. Timestamp ties cannot omit notifications
+between pages. Cursor lookup and read receipts remain scoped to the signed-in
+user; another user's cursor returns no rows and cannot mark their message read.
+The disposable Backstage operations suite adds a 61-notification timestamp-tie
+regression with cross-user cursor and read-receipt assertions. External email
+delivery remains separate infrastructure; this change sends no email.

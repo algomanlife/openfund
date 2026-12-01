@@ -2,7 +2,7 @@
 
 <!-- Generated from docs/development/RETIRED.json by `node scripts/docs/check-retired.mjs --write`; edit the JSON, not this page. -->
 
-Registry updated **2026-11-29**. Status meanings:
+Registry updated **2026-11-30**. Status meanings:
 
 - **retired** — Removed. Zero active references allowed; history may still name it.
 - **legacy-only pending removal** — Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.
@@ -16,7 +16,7 @@ Registry updated **2026-11-29**. Status meanings:
 | Superseded platform releases v0.6.5 and v0.7.0 as the README's current release | release | retired | 2026-11-20 | The latest official release recorded in [docs/status/status.json](../status/status.json) | 0 |
 | Dated README galleries ("Recent … captures — YYYY-MM-DD", "Full product gallery — recorded v0.6.5", the v0.4.4 capture set in `docs/assets/screenshots/readme/`) | documentation | retired | 2026-11-21 | One curated gallery generated from [docs/assets/gallery/gallery.json](../assets/gallery/gallery.json); the old sets are in [docs/reviews/_archive/readme-galleries/](../reviews/_archive/readme-galleries/README.md) | 0 |
 | Superseded release review snapshots (`docs/reviews/v0.4.1`, `v0.6.5`, `release-0.6.5`, `release-0.6.6`) | documentation | retired | 2026-11-21 | Kept as history under [docs/reviews/_archive/](../reviews/_archive/README.md); current state lives in [docs/status](../status/README.md) | 0 |
-| Vanilla JS/CSS legacy layer (`apps/web-react/public/legacy/`) | code | legacy-only pending removal | 2026-11-21 | React application (`apps/web-react/src/`) | 23 files |
+| Vanilla JS/CSS legacy layer (`apps/web-react/public/legacy/`) | code | legacy-only pending removal | 2026-11-21 | React application (`apps/web-react/src/`) | 24 files |
 | Tracked `dist/` classic static snapshot (frozen classic site, asset mirror and script copies) | code | retired | 2026-11-27 | `apps/web-react/public/` (served assets and the legacy runtime), written by `npm run build:charts` | 0 |
 | Openfund Protocol (dormant import of mux-protocol, `packages/openfund-protocol/`) | code | dormant | — | None — not retired; not built, shipped or operated ([provenance](../../packages/openfund-protocol/PROVENANCE.md)) | 126 files |
 | Automatic free demo account (`demo_accounts.account_type = 'free_demo'`, 100,000 virtual USD created at sign-in) | code | legacy-only pending removal | 2026-11-27 | Request-based 14-day Free Trial on the `free-trial` plan ([ADR 0062](../decisions/0062-request-based-free-trial.md)); existing rows are deleted by `npm --prefix apps/backend run retire-free-demo` | 0 files |
@@ -24,6 +24,8 @@ Registry updated **2026-11-29**. Status meanings:
 | Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script | service | retired | 2026-11-29 | One global region on Render — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
 | Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests) | code | retired | 2026-11-30 | None — owner decision: public pages show real data or nothing | 0 |
 | Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role | service | retired | 2026-11-29 | One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](../decisions/0071-single-global-region.md) | 0 |
+| Geographic runtime redirect generation and region-choice cookie middleware (ADR 0071) | code | retired | 2026-11-30 | Single canonical Render origin; country selects a language only | 0 |
+| Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | code | retired | 2026-11-30 | Single GLOBAL runtime and published CMS snapshot fallback | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -40,6 +42,8 @@ for other statuses it counts the files still in the tree.
 - **second-region-deploy** — Stage A of ADR 0071. The backend sync and ownership code (stage B) and the product and documentation references (stage C) follow in their own pull requests.
 - **challenges-wallet-showcase** — Removed with the content finalization; screenshots in docs/assets stay as history.
 - **regional-sync-runtime** — Stage B of ADR 0071. The synchronization, ownership and mode tables stay in the schema (additive migrations) and are no longer written.
+- **geographic-runtime-selection** — Removal is implemented on the v0.9.4 work branch. Regression fixtures may name old cookies and rules to ensure they cannot affect routing. DNS/TLS changes and other stage C surfaces remain pending.
+- **regional-application-selection** — Existing CMS region metadata and known historical seed records remain preserved; clients exclude retired-only content. Database ownership fences remain.
 
 ## Historical paths
 

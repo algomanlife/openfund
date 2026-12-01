@@ -15,6 +15,8 @@ Not covered by the Apache License, Version 2.0 (each keeps its own terms):
     THIRD_PARTY_NOTICES.md (including PineTS and the Vela Pine addon under
     AGPL-3.0-only, Vela under Apache-2.0 with its own NOTICE, and the MetaMask
     SDK under the ConsenSys license);
+  - third_party/forexfactory-scraper/ and scripts/calendar/forexfactory.py
+    (GPL-3.0 scraper and integration runner, executed as a separate process);
   - packages/openfund-protocol/ (imported GPL-2.0 code);
   - indicators/ (each file keeps its own license notice);
   - brand/ and the Openfund name and logos (trademarks);

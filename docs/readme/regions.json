@@ -12,13 +12,12 @@
     { "code": "de", "name": "German", "dir": "LTR", "default": "Germany, Austria, Switzerland, Liechtenstein" }
   ],
   "regions": [
-    { "id": "global", "name": "GLOBAL", "provider": "Render", "domain": "openfi.cloud", "aliases": ["openfund.cloud"], "note": "Web/API, Backstage and Directus CMS" },
-    { "id": "iran", "name": "IRAN", "provider": "Liara", "domain": "openfi.live", "aliases": ["iran.openfi.cloud"], "note": "Same release, own database; sync not enabled" }
+    { "id": "global", "name": "GLOBAL", "provider": "Render", "domain": "openfi.cloud", "aliases": ["openfund.cloud"], "note": "Single Render runtime (ADR 0071); retired-domain DNS/TLS acceptance pending" }
   ],
   "rules": [
     "A locale in the URL always wins.",
     "Otherwise the language the visitor picked in the menu.",
     "Otherwise a first-visit default from the visitor's verified country.",
-    "Otherwise English. Choosing a language never changes the region."
+    "Otherwise English. Language selection never changes infrastructure."
   ]
 }

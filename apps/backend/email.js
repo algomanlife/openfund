@@ -13,6 +13,7 @@
  */
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const FROM = /^(?:[^<>@\r\n]{1,80} <)?[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+>?$/
+const RECIPIENT = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
 
 export function createEmailSender(env = process.env, { fetchImpl = fetch, log = message => console.log(message) } = {}) {
   const provider = String(env.EMAIL_PROVIDER || '').trim().toLowerCase()
@@ -26,7 +27,10 @@ export function createEmailSender(env = process.env, { fetchImpl = fetch, log = 
   const outbox = []
   async function send({ to, subject, text }) {
     if (!configured) throw fail(503, 'email_not_configured')
-    if (typeof to !== 'string' || to.length > 254 || /[\r\n]/.test(to + subject)) throw fail(400, 'invalid_email')
+    if (typeof to !== 'string' || to.length > 254 || !RECIPIENT.test(to)) throw fail(400, 'invalid_email')
+    if (typeof subject !== 'string' || !subject.trim() || subject.length > 200 || /[\r\n]/.test(subject)
+        || typeof text !== 'string' || !text.trim() || Buffer.byteLength(text) > 131072)
+      throw fail(400, 'invalid_email_template')
     if (provider === 'log') {
       outbox.push({ to, subject, text })
       log(`[email:log] ${subject} → ${to.replace(/^(.).*(@.*)$/, '$1…$2')}`)
@@ -38,7 +42,10 @@ export function createEmailSender(env = process.env, { fetchImpl = fetch, log = 
       body: JSON.stringify({ from, to: [to], subject, text }),
     }).catch(() => { throw fail(502, 'email_unavailable') })
     if (!res.ok) { await res.body?.cancel(); throw fail(502, 'email_rejected') }
-    return { id: (await res.json().catch(() => ({}))).id ?? null }
+    const result = await res.json().catch(() => null)
+    if (typeof result?.id !== 'string' || !result.id.trim() || result.id.length > 200) throw fail(502, 'email_unavailable')
+    // Provider acceptance is not proof of delivery or a persistent retry queue.
+    return { id: result.id, status: 'accepted' }
   }
   return { configured, provider: configured ? provider : null, send, outbox }
 }

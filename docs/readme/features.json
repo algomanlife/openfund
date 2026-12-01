@@ -233,6 +233,7 @@
       "href": "docs/backstage/UNIVERSAL_VISUAL_EDITING.md",
       "items": [
         "Directus owns public editorial copy",
+      "Global CMS with a published snapshot fallback; retired regional notices excluded",
         "Visual editing mapped to collection and field",
         "Draft previews stay inside the editor",
         "Financial collections are never editable"

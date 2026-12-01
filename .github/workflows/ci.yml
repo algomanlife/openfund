@@ -126,7 +126,7 @@ jobs:
         working-directory: .
         run: node scripts/upstream/vendor-depay-widgets.mjs
       - name: TypeScript
-        run: npx tsc --noEmit
+        run: npm run typecheck
       - name: No module import cycles in the backend or the web app (ADR 0068)
         working-directory: .
         run: node scripts/ci/check-cycles.mjs
@@ -265,7 +265,7 @@ jobs:
           DATABASE_URL="$REGION_TEST_GLOBAL_URL" npm run migrate
           npm run test:region
           # ADR 0043: Cloudflare rules agree with the application's alias redirect
-          node --test ../../scripts/cloudflare/test/policy.test.mjs ../../scripts/cloudflare/test/check-live.test.mjs
+          node --test ../../scripts/cloudflare/test/*.test.mjs
           # OF-2026-11-12: production role switch helpers and workflow gates
           node --test ../../scripts/ops/test/db-roles-production.test.mjs
       - name: Cache Playwright browsers
@@ -1103,4 +1103,69 @@ jobs:
       - run: npm --prefix packages/open-oracle audit --audit-level=high
       - run: npm --prefix packages/open-oracle run calibrate
       - run: npm --prefix packages/open-oracle run benchmark
+
+  recovery-drill:
+    name: Isolated PostgreSQL backup and restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: openfund_recovery_ci
+          POSTGRES_USER: openfund_ci
+          POSTGRES_PASSWORD: openfund_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U openfund_ci -d openfund_recovery_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_recovery_ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+      - run: npm ci --prefix apps/backend
+      - name: Select PostgreSQL 17 client tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/pg17-bin"
+          for tool in psql pg_dump pg_restore; do
+            cat > "$RUNNER_TEMP/pg17-bin/$tool" <<'SH'
+          #!/bin/sh
+          exec docker run --rm --network host --user "$(id -u):$(id -g)" \
+            --volume "$PWD:$PWD" --workdir "$PWD" postgres:17-alpine "$(basename "$0")" "$@"
+          SH
+            chmod +x "$RUNNER_TEMP/pg17-bin/$tool"
+          done
+          echo "$RUNNER_TEMP/pg17-bin" >> "$GITHUB_PATH"
+      - name: Apply additive schema twice and seed disposable catalog
+        run: |
+          npm --prefix apps/backend run migrate
+          npm --prefix apps/backend run migrate
+          npm --prefix apps/backend run seed-plans
+      - name: Restore and compare a consistent snapshot under concurrent synthetic writes
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE TABLE recovery_probe (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now())"
+          (
+            for _ in $(seq 1 40); do
+              psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "INSERT INTO recovery_probe DEFAULT VALUES" >/dev/null
+              sleep 0.05
+            done
+          ) &
+          writer=$!
+          node scripts/ops/backup-drill.mjs --source "$DATABASE_URL" --scratch postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_restore_drill_ci --out output/backup-drill
+          wait "$writer"
+          node -e "const r=require('./output/backup-drill/drill-report.json');if(!r.ok||!r.snapshotConsistent||!r.schemaMatches||r.mismatchedTables.length)process.exit(1)"
+      - name: Retain synthetic recovery measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: isolated-backup-restore
+          path: output/backup-drill/drill-report.json
+          retention-days: 7
 

@@ -40,7 +40,7 @@ import { labOf, labReserveTx, labQuoteCheck } from './labs.js'
 import { publicPlanRules } from './plan-rules.js'
 export { publicPlanRules } from './plan-rules.js'
 import { derivePaymentStatus } from './payment-status.js'
-import { settleVerifiedPayment, orderLedger, paymentMethodSettings, usdToMicros, microsToUnits, formatMicros, formatUsd, formatUnits, orderTotals } from './payment-ledger.js'
+import { settleVerifiedPayment, orderLedger, paymentMethodSettings, usdToMicros, microsToUnits, formatMicros, formatUsd, formatUnits, orderTotals, PROVISION_REVIEW_CODES } from './payment-ledger.js'
 
 /* Wallet AUTHENTICATION is Arbitrum One only (server.js AUTH_CHAINS). PAYMENT
    is independent of the auth chain: every chain configured below is offered
@@ -414,14 +414,14 @@ async function startAttempt(pool, { orderId, userId, chainId, txHash, attested =
      RETURNING id`, [orderId, userId, chainId, txHash, attested, reported && JSON.stringify(reported)])
   return a?.id ?? null
 }
-async function finishAttempt(pool, id, { status, code = null, retryable = false, classification = null, detail = {} }) {
+async function finishAttempt(pool, id, { status, code = null, retryable = false, classification = null, detail = {}, reviewRequired = false }) {
   if (!id) return
   await pool.query(
     `UPDATE payment_attempts SET status=$2, error_code=$3, retryable=$4, classification=$5, detail=$6,
             last_attempt_at=now(),
             review_status = CASE WHEN review_status='none' AND $7 THEN 'open' ELSE review_status END
       WHERE id=$1`,
-    [id, status, code, retryable, classification, JSON.stringify(detail), classification ? NEEDS_REVIEW.has(classification) : false])
+    [id, status, code, retryable, classification, JSON.stringify(detail), reviewRequired || (classification ? NEEDS_REVIEW.has(classification) : false)])
 }
 
 /**
@@ -503,7 +503,7 @@ export async function verifyAndConfirm({ pool, verifier, order, userId, walletAd
     }
     /* evidence recorded for review (late, coupon exhausted, dust): the
        transaction is in the ledger; report it as a reviewable rejection */
-    if (['order_expired', 'coupon_unavailable', 'dust'].includes(result.outcome))
+    if (['order_expired', 'coupon_unavailable', 'dust', ...PROVISION_REVIEW_CODES].includes(result.outcome))
       throw Object.assign(fail(409, result.outcome), { ledger: result })
     const over = result.excessUsd && result.excessUsd !== '0'
     await finishAttempt(pool, attemptId, {
@@ -519,6 +519,7 @@ export async function verifyAndConfirm({ pool, verifier, order, userId, walletAd
     await finishAttempt(pool, attemptId, {
       status: retryable ? 'pending' : 'rejected', code, retryable,
       classification: retryable ? null : (CLASSIFY[code] || 'other'),
+      reviewRequired: PROVISION_REVIEW_CODES.includes(code),
       detail: { source, ...(e.received ? { received: e.received } : {}), ...(e.confirmations != null ? { confirmations: e.confirmations, required: e.required } : {}), ...(e.detail ? { detail: e.detail } : {}) },
     }).catch(() => {})
     throw e

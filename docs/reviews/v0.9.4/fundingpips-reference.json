@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "scope": "informational-and-isolated-simulation-only",
+  "verifiedAt": "2026-11-30",
+  "primaryObjectives": "https://fundingpips.com/trading-objectives",
+  "primaryObjectivesResult": "HTTP 403; do not infer undiscounted base prices from historical/promotional snippets.",
+  "models": [
+    {
+      "id": "standard",
+      "name": "2 Step Standard",
+      "openfundPlan": "standard",
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "targetsPct": [
+        8,
+        5
+      ],
+      "dailyLossPct": [
+        3,
+        5
+      ],
+      "maxLossPct": 10,
+      "drawdown": "static",
+      "minimumDays": "3 per phase; 0 with the 3% daily-loss variant",
+      "forexLeverage": 100,
+      "rewards": "Weekly 60%; biweekly 80%; on-demand 100%",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403"
+    },
+    {
+      "id": "one-step-flex",
+      "name": "1 Step Flex",
+      "openfundPlan": "one-phase",
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "targetsPct": [
+        12
+      ],
+      "dailyLossPct": [
+        2,
+        3
+      ],
+      "maxLossPct": 12,
+      "drawdown": "static",
+      "minimumDays": "0",
+      "forexLeverage": 100,
+      "rewards": "Biweekly 80%; on-demand 100%",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/34501697434385-1-Step-Flex",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403",
+      "evaluationLeverage": {
+        "forex": 100,
+        "metals": 30,
+        "energies": 10,
+        "indices": 20,
+        "crypto": 2
+      },
+      "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+    },
+    {
+      "id": "two-step-pro",
+      "name": "2 Step Pro",
+      "openfundPlan": null,
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000,
+        200000
+      ],
+      "targetsPct": [
+        6,
+        6
+      ],
+      "dailyLossPct": [
+        3
+      ],
+      "maxLossPct": 6,
+      "drawdown": "static",
+      "minimumDays": "0 for current new/reset accounts; historical account terms differ",
+      "forexLeverage": 100,
+      "rewards": "Weekly 80%; on-demand 100%",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/34502027344017-2-Step-Pro-Model",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403",
+      "evaluationLeverage": {
+        "forex": 100,
+        "metals": 30,
+        "energies": 10,
+        "indices": 20,
+        "crypto": 2
+      },
+      "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+    },
+    {
+      "id": "two-step-flex",
+      "name": "2 Step Flex",
+      "openfundPlan": null,
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "targetsPct": [
+        10,
+        8
+      ],
+      "dailyLossPct": [
+        4
+      ],
+      "maxLossPct": 12,
+      "drawdown": "static",
+      "minimumDays": "1 for 80% split; 3 profitable days at 0.5% for 95% variant",
+      "forexLeverage": 100,
+      "rewards": "Biweekly 80% or 95% variant; terms selected at purchase",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/47835196271249-2-Step-Flex",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403",
+      "evaluationLeverage": {
+        "forex": 100,
+        "metals": 30,
+        "energies": 10,
+        "indices": 20,
+        "crypto": 2
+      },
+      "leverageCaveat": "Master crypto temporarily 1x; Master metals/indices/energies have dynamic tiers; swing/swap-free variants differ."
+    },
+    {
+      "id": "zero",
+      "name": "Zero",
+      "openfundPlan": "instant",
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000,
+        200000
+      ],
+      "targetsPct": [],
+      "dailyLossPct": [
+        3
+      ],
+      "maxLossPct": 5,
+      "drawdown": "trailing; locks at starting balance after 5% profit",
+      "minimumDays": "7 profitable days per rolling 30 days",
+      "forexLeverage": 50,
+      "rewards": "Biweekly 95%; model-specific consistency/news restrictions",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/34502157694865-FundingPips-Zero",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403",
+      "evaluationLeverage": {
+        "forex": 50,
+        "metals": 10,
+        "energies": 10,
+        "indices": 10,
+        "crypto": 2
+      }
+    },
+    {
+      "id": "one-step-labs",
+      "name": "1 Step Labs",
+      "openfundPlan": null,
+      "sizesUsd": null,
+      "targetsPct": [
+        5
+      ],
+      "dailyLossPct": [
+        1
+      ],
+      "maxLossPct": 3,
+      "drawdown": "end-of-day trailing; locks at starting balance",
+      "minimumDays": "0",
+      "forexLeverage": 100,
+      "rewards": "Daily 85%; 3% profit threshold; 1000 USD profit cap per request; 200 USD daily profit requirement",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/53187088949777-1-Step-Labs",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": null,
+      "priceVerification": "unverified-main-price-page-403",
+      "evaluationLeverage": {
+        "forex": 100,
+        "metals": 30,
+        "energies": 10,
+        "indices": 20,
+        "crypto": 2
+      },
+      "sizeCaveat": "Source gives 100000 USD worked examples; complete size range not verified. Rules apply from 2026-11-19."
+    },
+    {
+      "id": "free-trial",
+      "name": "Free Trial",
+      "openfundPlan": "free-trial",
+      "sizesUsd": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "targetsPct": [
+        8,
+        5
+      ],
+      "dailyLossPct": [
+        5
+      ],
+      "maxLossPct": 10,
+      "drawdown": "static for Standard variant; Pro variant uses 6% static and 3% daily",
+      "minimumDays": "Selected parent model; Standard 3; Pro 0 in current article",
+      "forexLeverage": null,
+      "rewards": "No rewards or conversion to Master; 14 calendar days per phase; one active trial",
+      "source": "https://help.fundingpips.com/hc/en-us/articles/45363484760209-Free-Trial",
+      "verifiedAt": "2026-11-30",
+      "basePricesUsd": 0,
+      "priceVerification": "verified-free",
+      "variantCaveat": "Pro trial additionally offers 200000 USD and 6%/6% targets. Leverage follows selected parent model; no standalone rate inferred."
+    }
+  ],
+  "discrepancies": [
+    "Current fetched Pro article says zero minimum days; an older indexed extract said two. Historical pre-2026-08-26 account terms remain distinct.",
+    "Current Flex article says 10%/8% and 80% variant; the explicitly labelled Legacy Rules page says 10%/6% and 85%. Do not combine generations.",
+    "Current footer additionally links 1 Step Lite and 2 Step Lite. Their unverified terms are outside this seven-row historical mapping.",
+    "Openfund has four active catalog entries, not seven offers. This reference adds no sellable plan and changes no snapshot.",
+    "Openfund reference leverage is not adopted: its own Prop caps remain 50x conventional assets, 20x BTC/ETH and 15x other crypto."
+  ]
+}

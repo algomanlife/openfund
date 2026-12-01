@@ -86,14 +86,17 @@ test('a warning bar is announced as an alert', async () => {
   assert.ok(await waitFor(() => view.getByRole('alert')))
 })
 
-test('when no content source answers, only the Persian Iran-access bar is shown', async () => {
+test('an outage never resurrects the retired regional-access announcement', async () => {
   mockFetch([['site_campaigns', () => ({ status: 503, body: {} })]])
-  const fa = await show('fa', '/fa/home')
-  const aside = await waitFor(() => fa.getByRole('complementary'))
-  assert.match(aside.textContent, /ایران/)
-  assert.equal(fa.getByRole('link').getAttribute('href'), 'https://openfi.live/')
-  assert.equal(fa.getByRole('link').getAttribute('rel'), 'noopener noreferrer')
-  await cleanup()
-  const en = await show('en', '/en/home')
-  assert.ok(!en.queryByRole('complementary'))
+  for (const locale of ['fa', 'en']) {
+    const view = await show(locale, `/${locale}/home`)
+    assert.ok(!view.queryByRole('complementary'))
+    await cleanup()
+  }
+})
+
+test('the retired seed is excluded even when the CMS still publishes it', async () => {
+  campaigns = [bar({ internal_name: 'iran-access-fa' })]
+  const view = await show('fa', '/fa/home')
+  assert.ok(!view.queryByRole('complementary'))
 })

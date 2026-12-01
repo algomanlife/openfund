@@ -17,8 +17,7 @@
  *  - content sources (ADR 0033): the same-origin `/cms` path of the backend
  *    serves the CMS's own published answer, or its last-known-good snapshot
  *    with `X-Openfund-Content: snapshot` when the CMS is unreachable. The
- *    Iran runtime reads it first; GLOBAL reads the CMS directly and uses
- *    `/cms` only when that fails. Snapshots are real published content.
+ *    application reads the CMS directly and uses `/cms` when that fails. Snapshots are real published content.
  */
 import { supersedeRetired } from './retiredCopy'
 import type { ChallengePlan, LegacyPreset } from '../data/challengePlans'
@@ -60,11 +59,10 @@ const CACHE_TTL = 20_000
 function sameOriginCms(): string {
   return typeof location !== 'undefined' && /^https?:$/.test(location.protocol) ? `${location.origin}/cms` : ''
 }
-const iranRegion = () => publicRuntimeConfig().region === 'IRAN'
 
-/** Base URL for CMS assets: the same-origin path on the Iran runtime. */
+/** Base URL for CMS assets on the configured public CMS. */
 export function directusUrl(): string {
-  return iranRegion() ? sameOriginCms() || configuredCmsUrl() : configuredCmsUrl()
+  return configuredCmsUrl()
 }
 
 async function fetchData<T>(base: string, path: string, timeout: number): Promise<T | null> {
@@ -91,8 +89,8 @@ async function getJson<T>(path: string, timeout = TIMEOUT_MS): Promise<T | null>
   const cached = cache.get(path)
   if (cached && Date.now() - cached.at < CACHE_TTL) return cached.value as T
   const direct = configuredCmsUrl(), local = sameOriginCms()
-  /* IRAN: same-origin first (it carries the snapshot); GLOBAL: CMS first, same-origin as fallback */
-  const sources = (iranRegion() ? [local, direct] : [direct, local]).filter((v, i, a) => v && a.indexOf(v) === i)
+  /* Published CMS first, same-origin last-known-good snapshot as fallback. */
+  const sources = [direct, local].filter((v, i, a) => v && a.indexOf(v) === i)
   for (const base of sources) {
     const data = supersedeRetired(await fetchData<T>(base, path, timeout))
     if (data != null) { cache.set(path, { at: Date.now(), value: data }); return data }

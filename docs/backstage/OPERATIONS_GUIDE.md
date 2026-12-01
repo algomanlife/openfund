@@ -216,3 +216,17 @@ authoritative backend to report the GLOBAL region in connected mode.
 To withdraw the operations UI, stop the Backstage service and remove its
 custom domain through the reviewed deployment procedure. The original
 backend and Directus continue to own the business records.
+
+
+## Fee refund settlement evidence
+
+The existing `POST /admin/rewards/fee-refunds/:id/paid` records an already-sent
+transfer; it never sends funds. `payoutRef` must be a transaction hash. The
+reward-payout verifier requires a finalized Arbitrum One DAI transfer from the
+configured treasury, for the exact recorded fee refund amount, to the recorded
+user wallet, after the refund obligation was created. Evidence, actor, immutable
+transaction claim and financial audit are committed atomically under the refund
+row lock. An identical retry is idempotent; a different hash for an already-paid
+refund conflicts. One hash cannot settle another refund or reward. Missing RPC,
+unfinalized or mismatching evidence leaves the obligation pending. Historical
+manual records remain unchanged and are not retroactively called verified.

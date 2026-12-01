@@ -103,8 +103,9 @@ async function measureStatic(entry, length) {
 }
 
 // Live: PineTS stream over a mutable bar array, the same provider contract
-// vela-pinets' makeLiveProvider implements, polled at 5 ms so latency is
-// dominated by computation rather than the browser's 1 s poll interval.
+// vela-pinets' makeLiveProvider implements. The requested poll is 5 ms;
+// measured wall time includes upstream stream scheduling and throttling.
+// Report CPU separately instead of treating update latency as computation.
 async function measureLive(entry, length) {
   const base = syntheticBars(length + ticks);
   const bars = base.slice(0, length).map(bar => ({ ...bar }));
@@ -186,7 +187,8 @@ async function measureTogether(length) {
 const report = {
   generatedAt: new Date().toISOString(), ref: ref ?? 'working-tree',
   environment: { node: process.version, platform: `${os.platform()} ${os.arch()}`, cpu: os.cpus()[0]?.model, cores: os.cpus().length, gcExposed: typeof globalThis.gc === 'function' },
-  method: { fixture: 'syntheticBars(seed=7), 1m, regimes up/down/volatile/flat', runs, ticks, sizes, liveSizes },
+  method: { fixture: 'syntheticBars(seed=7), 1m, regimes up/down/volatile/flat', runs, ticks, sizes, liveSizes,
+    requestedPollIntervalMs: 5, liveTiming: 'Wall-clock update latency includes upstream scheduling/throttling; tickCpuMs measures process CPU separately. Not production or provider latency.' },
   indicators: {}, together: [],
 };
 for (const entry of catalog) {

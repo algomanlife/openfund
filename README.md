@@ -10,11 +10,11 @@
 [![Deployed version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fopenfi.cloud%2Fversion&query=%24.version&label=deployed&color=82e7bd&labelColor=060808)](https://openfi.cloud/version)
 [![CI](https://github.com/algomanlife/openfund/actions/workflows/ci.yml/badge.svg)](https://github.com/algomanlife/openfund/actions/workflows/ci.yml)
 [![Security scans](https://github.com/algomanlife/openfund/actions/workflows/security.yml/badge.svg)](https://github.com/algomanlife/openfund/actions/workflows/security.yml)
-[![Languages](https://img.shields.io/badge/languages-fa%20%C2%B7%20ar%20%C2%B7%20en%20%C2%B7%20ru%20%C2%B7%20zh--CN-82e7bd?labelColor=060808)](#regions)
-[![Regions](https://img.shields.io/badge/regions-GLOBAL%20%C2%B7%20IRAN-82e7bd?labelColor=060808)](#regions)
+[![Languages](https://img.shields.io/badge/languages-8-82e7bd?labelColor=060808)](#regions)
+[![Regions](https://img.shields.io/badge/regions-GLOBAL-82e7bd?labelColor=060808)](#regions)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-82e7bd?labelColor=060808)](LICENSE)
 
-[**Website**](https://openfi.cloud) · [Iran site](https://openfi.live) · [Documentation](docs/README.md) · [Live status](docs/status/README.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[**Website**](https://openfi.cloud) · [Documentation](docs/README.md) · [Live status](docs/status/README.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -122,7 +122,7 @@ per-capability evidence is in the feature register below.
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/compass.svg" width="26" height="26" alt="compass icon" />&nbsp;<b><a href="docs/decisions/0052-site-search.md">Site search</a></b><ul><li>Command palette with Ctrl/⌘+K and /, in eight locales</li><li>Persian and Arabic normalization, typo tolerance and synonyms</li><li>Published content only, one index per region</li><li>Anonymous search analytics in Backstage</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/route.svg" width="26" height="26" alt="route icon" />&nbsp;<b><a href="docs/decisions/0051-migration-to-openfund.md">Migration to Openfund</a></b><ul><li>Proof of funded account and payouts reviewed, with no identity step (no KYC)</li><li>Single-use pass: normal price, funded-stage start</li><li>Private, encrypted evidence storage with retention</li><li>Editable firm list and rules</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/award.svg" width="26" height="26" alt="award icon" />&nbsp;<b><a href="docs/decisions/0050-openfund-premium-league.md">Openfund Premium League</a></b><ul><li>30-day demo competition with daily, maximum-loss and consistency rules</li><li>Email-verified registration, one entry per wallet</li><li>Frozen standings, owner-gated awards and review signals</li><li>Original prize artwork and rank badges</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/scale.svg" width="26" height="26" alt="scale icon" />&nbsp;<b><a href="docs/decisions/0054-funded-trader-agreement.md">Trading objectives</a></b><ul><li>Every objective with the real numbers of each plan and size</li><li>Cards link to their rulebook section</li><li>Wallet-signed funded-trader agreement</li><li>Worked pass and fail scenarios</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/flask.svg" width="26" height="26" alt="flask icon" />&nbsp;<b><a href="docs/decisions/0055-labs-limited-drops.md">Labs drops</a></b><ul><li>Numbered drops with limited inventory</li><li>Never oversold: reservations under a row lock</li><li>Rules shown are the rules enforced</li><li>Archive with the real number sold</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/sliders.svg" width="26" height="26" alt="sliders icon" />&nbsp;<b><a href="docs/backstage/OPERATIONS_GUIDE.md">Backstage operations</a></b><ul><li>Final-pass review and suspension decisions</li><li>Payment investigation, coupons, payouts</li><li>Partners, finance, risk board and audit</li><li>Owner re-authentication for privileged actions</li><li>Bug bounty rewards and a consent-only hall of fame</li></ul></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/edit.svg" width="26" height="26" alt="edit icon" />&nbsp;<b><a href="docs/backstage/UNIVERSAL_VISUAL_EDITING.md">Editorial CMS</a></b><ul><li>Directus owns public editorial copy</li><li>Visual editing mapped to collection and field</li><li>Draft previews stay inside the editor</li><li>Financial collections are never editable</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/pulse.svg" width="26" height="26" alt="pulse icon" />&nbsp;<b><a href="docs/integrations/OPEN_ORACLE.md">Open Oracle pricing service</a></b><ul><li>One composite price per market from Gains, Hyperliquid and GMX</li><li>Price-confirmed cross-provider equivalences, never ticker guesses</li><li>Demo engine executes only on fresh, agreeing composites</li><li>Public REST and SSE API, live on GLOBAL since v0.9.0</li></ul></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/edit.svg" width="26" height="26" alt="edit icon" />&nbsp;<b><a href="docs/backstage/UNIVERSAL_VISUAL_EDITING.md">Editorial CMS</a></b><ul><li>Directus owns public editorial copy</li><li>Global CMS with a published snapshot fallback; retired regional notices excluded</li><li>Visual editing mapped to collection and field</li><li>Draft previews stay inside the editor</li><li>Financial collections are never editable</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/pulse.svg" width="26" height="26" alt="pulse icon" />&nbsp;<b><a href="docs/integrations/OPEN_ORACLE.md">Open Oracle pricing service</a></b><ul><li>One composite price per market from Gains, Hyperliquid and GMX</li><li>Price-confirmed cross-provider equivalences, never ticker guesses</li><li>Demo engine executes only on fresh, agreeing composites</li><li>Public REST and SSE API, live on GLOBAL since v0.9.0</li></ul></td></tr>
 </table>
 
 <!-- /features -->
@@ -131,7 +131,7 @@ per-capability evidence is in the feature register below.
 
 ## <img src="docs/assets/readme/icons/globe.svg" width="30" height="30" alt="globe icon" /> Languages and regions
 
-One reviewed source serves two independently operated regions in five
+One reviewed source serves one global Render runtime in eight
 interface languages. Every page lives under an explicit locale path
 (`/fa/home`, `/zh-CN/markets`, …) with `hreflang` alternates. The country
 signal never decides authorization, payments or account access
@@ -139,14 +139,14 @@ signal never decides authorization, payments or account access
 
 <!-- regions -->
 
-<img src="docs/assets/readme/regions.svg" width="100%" alt="Five interface languages and two operating regions" />
+<img src="docs/assets/readme/regions.svg" width="100%" alt="8 interface languages and 1 operating region(s)" />
 
 **Which language a visitor sees**
 
 1. A locale in the URL always wins.
 2. Otherwise the language the visitor picked in the menu.
 3. Otherwise a first-visit default from the visitor's verified country.
-4. Otherwise English. Choosing a language never changes the region.
+4. Otherwise English. Language selection never changes infrastructure.
 
 <!-- /regions -->
 
@@ -161,11 +161,11 @@ evidence. A merge is not production until `/version` reports it.
 
 <!-- status:summary -->
 
-**Current status** (verified 2026-11-29; canonical: [docs/status](docs/status/README.md)):
+**Current status** (updated 2026-11-30; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
 - Latest official release: **v0.9.3** (`2d511a8`, 2026-11-29).
-- GLOBAL (Render) Web/API runs v0.9.3 `2d511a8`; IRAN (Liara) web runs v0.6.5 `a87804a` (built as unofficial).
-- Purchases: enabled in GLOBAL, disabled in IRAN; owner purchase acceptance open (see the purchases row in docs/status).
+- GLOBAL (Render) Web/API: last verified 2026-11-29, v0.9.3 `2d511a8`. Retired-region observations are historical in [docs/status](docs/status/README.md).
+- Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported testnet contracts, simulation, security review and management activation).
 - Desktop: Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification.
 
@@ -250,8 +250,8 @@ lifecycles, reward splits, treasury allocation and partner programs are in
 
 ## <img src="docs/assets/readme/icons/topology.svg" width="30" height="30" alt="topology icon" /> Technical architecture
 
-One reviewed source serves two independently operated regions; each runs the
-API and web app from one origin so session cookies stay first-party.
+One global Render runtime serves the API and web app from the same origin
+so session cookies stay first-party ([ADR 0071](docs/decisions/0071-single-global-region.md)).
 
 ```mermaid
 flowchart TB
@@ -264,10 +264,6 @@ flowchart TB
     CMS["Directus"]
     DB[("PostgreSQL")]
     BS["Backstage · owner console"]
-  end
-  subgraph Iran["IRAN — Liara"]
-    APIIR["Same release · regional runtime"]
-    DBIR[("PostgreSQL")]
   end
   subgraph Providers["Public market data"]
     Gains["Gains Network · catalog, candles, prices"]
@@ -285,9 +281,6 @@ flowchart TB
   GMX --> Oracle
   Oracle -->|"usable composites only"| API
   API --> HL
-  APIIR --> DBIR
-  APIIR --> Oracle
-  API <-.->|"signed sync · one home region per account"| APIIR
 ```
 
 | Principle | What it means |
@@ -296,7 +289,7 @@ flowchart TB
 | Read-only analytics | Radar, Heatmap and Footprint cannot mutate accounts, trading or payments |
 | Own price authority | Open Oracle composites drive the demo engine and every displayed price; divergent, stale or closed prices never execute, and `MARKET_PRICE_SOURCE=gains` is the emergency fallback |
 | Content isolation | Directus never writes financial tables |
-| One origin per region | API and SPA share an origin; cookies stay first-party |
+| One global origin | API and SPA share one Render origin; cookies stay first-party |
 
 Details: [architecture](docs/architecture/ARCHITECTURE.md) ·
 [infrastructure, test map and security controls](docs/architecture/PLATFORM_REFERENCE.md) ·
@@ -373,11 +366,11 @@ tokens are in the [design system](docs/design/DESIGN_SYSTEM.md#typography-and-fo
 | **Wallet** | <img src="https://img.shields.io/badge/RainbowKit-2.2.11-7B3FE4?style=for-the-badge&logo=rainbow&logoColor=white&labelColor=0c1412" alt="RainbowKit 2.2.11" /> <img src="https://img.shields.io/badge/wagmi-2.19.5-1C1B1B?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="wagmi 2.19.5" /> <img src="https://img.shields.io/badge/viem-2.58.8-FFC517?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="viem 2.58.8" /> <img src="https://img.shields.io/badge/Arbitrum%20One-SIWE-28A0F0?style=for-the-badge&logo=arbitrum&logoColor=white&labelColor=0c1412" alt="Arbitrum One SIWE" /> |
 | **Charts** | <img src="https://img.shields.io/badge/Vela-0.10.19-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela 0.10.19" /> <img src="https://img.shields.io/badge/Vela%20Pine%20addon-0.3.5-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela Pine addon 0.3.5" /> <img src="https://img.shields.io/badge/PineTS-0.13.1-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="PineTS 0.13.1" /> |
 | **Market data and pricing** | <img src="https://img.shields.io/badge/Open%20Oracle-GAACP%20v1%20service-82E7BD?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="Open Oracle GAACP v1 service" /> <img src="https://img.shields.io/badge/Gains%20Network-API%20%C2%B7%20candles%20and%20metadata-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Gains Network API · candles and metadata" /> <img src="https://img.shields.io/badge/Hyperliquid-public%20API-82E7BD?style=for-the-badge&logo=liquibase&logoColor=white&labelColor=0c1412" alt="Hyperliquid public API" /> <img src="https://img.shields.io/badge/GMX-public%20API-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="GMX public API" /> <img src="https://img.shields.io/badge/Bitpin-Iran%20ticker-00D890?style=for-the-badge&logo=bitcoin&logoColor=white&labelColor=0c1412" alt="Bitpin Iran ticker" /> |
-| **Backend** | <img src="https://img.shields.io/badge/Node.js-26-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0c1412" alt="Node.js 26" /> <img src="https://img.shields.io/badge/Express-5.3.0-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=0c1412" alt="Express 5.3.0" /> <img src="https://img.shields.io/badge/pg-8.13.1-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="pg 8.13.1" /> <img src="https://img.shields.io/badge/decimal.js-10.6.0-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white&labelColor=0c1412" alt="decimal.js 10.6.0" /> <img src="https://img.shields.io/badge/ws-8.23.0-FFFFFF?style=for-the-badge&logo=socketdotio&logoColor=white&labelColor=0c1412" alt="ws 8.23.0" /> |
+| **Backend** | <img src="https://img.shields.io/badge/Node.js-26-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0c1412" alt="Node.js 26" /> <img src="https://img.shields.io/badge/Express-5.3.0-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=0c1412" alt="Express 5.3.0" /> <img src="https://img.shields.io/badge/pg-8.13.1-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="pg 8.13.1" /> <img src="https://img.shields.io/badge/decimal.js-10.6.0-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white&labelColor=0c1412" alt="decimal.js 10.6.0" /> <img src="https://img.shields.io/badge/ws-8.23.1-FFFFFF?style=for-the-badge&logo=socketdotio&logoColor=white&labelColor=0c1412" alt="ws 8.23.1" /> |
 | **Data** | <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="PostgreSQL 17" /> <img src="https://img.shields.io/badge/Directus-11.17.4-6644FF?style=for-the-badge&logo=directus&logoColor=white&labelColor=0c1412" alt="Directus 11.17.4" /> |
 | **On-chain records** | <img src="https://img.shields.io/badge/Arbitrum%20Sepolia-certificates%20and%20trade%20ledger-28A0F0?style=for-the-badge&logo=arbitrum&logoColor=white&labelColor=0c1412" alt="Arbitrum Sepolia certificates and trade ledger" /> <img src="https://img.shields.io/badge/ERC--721%20%2F%20ERC--5192-soulbound%20NFT-627EEA?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="ERC-721 / ERC-5192 soulbound NFT" /> <img src="https://img.shields.io/badge/Solidity-0.8.28-363636?style=for-the-badge&logo=solidity&logoColor=white&labelColor=0c1412" alt="Solidity 0.8.28" /> <img src="https://img.shields.io/badge/Foundry-forge%20test-F7931A?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Foundry forge test" /> |
 | **Desktop** | <img src="https://img.shields.io/badge/Electron-45.3.2-47848F?style=for-the-badge&logo=electron&logoColor=white&labelColor=0c1412" alt="Electron 45.3.2" /> <img src="https://img.shields.io/badge/electron--builder-26.18.0-47848F?style=for-the-badge&logo=electron&logoColor=white&labelColor=0c1412" alt="electron-builder 26.18.0" /> |
-| **Delivery** | <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white&labelColor=0c1412" alt="GitHub Actions CI" /> <img src="https://img.shields.io/badge/Render-GLOBAL-46E3B7?style=for-the-badge&logo=render&logoColor=white&labelColor=0c1412" alt="Render GLOBAL" /> <img src="https://img.shields.io/badge/Liara-IRAN-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=0c1412" alt="Liara IRAN" /> <img src="https://img.shields.io/badge/Cloudflare-edge-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0c1412" alt="Cloudflare edge" /> |
+| **Delivery** | <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white&labelColor=0c1412" alt="GitHub Actions CI" /> <img src="https://img.shields.io/badge/Render-GLOBAL-46E3B7?style=for-the-badge&logo=render&logoColor=white&labelColor=0c1412" alt="Render GLOBAL" /> <img src="https://img.shields.io/badge/Cloudflare-edge-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0c1412" alt="Cloudflare edge" /> |
 | **Typography** | <img src="https://img.shields.io/badge/Ubuntu-Latin-E95420?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=0c1412" alt="Ubuntu Latin" /> <img src="https://img.shields.io/badge/Dastkhat-Persian%2FArabic-82E7BD?style=for-the-badge&logo=googlefonts&logoColor=white&labelColor=0c1412" alt="Dastkhat Persian/Arabic" /> |
 
 Versions are read from the package manifests when the README is generated.
@@ -499,7 +492,7 @@ new documents appear here automatically.
 | <img src="docs/assets/readme/icons/coins.svg" width="20" height="20" alt="coins icon" /> | [Economy and partner programs](docs/README.md#economy-and-partner-programs) | [Economy overview](docs/economy/README.md) · [Business model and operations overview](docs/economy/BUSINESS_MODEL.md) · [Business model in detail](docs/economy/BUSINESS_DETAIL.md) · +4 more |
 | <img src="docs/assets/readme/icons/bolt.svg" width="20" height="20" alt="bolt icon" /> | [Payments](docs/README.md#payments) | [Payment verification and recovery](docs/payments/VERIFICATION.md) · [Payment activation checklist](docs/payments/ACTIVATION.md) · [SIWE and DePay domain check](docs/payments/DOMAIN_READINESS.md) · +7 more |
 | <img src="docs/assets/readme/icons/package.svg" width="20" height="20" alt="package icon" /> | [Protocol (dormant)](docs/README.md#protocol-dormant) | [Overview](docs/protocol/OVERVIEW.md) · [Architecture](docs/protocol/ARCHITECTURE.md) · [Development](docs/protocol/DEVELOPMENT.md) · +1 more |
-| <img src="docs/assets/readme/icons/link.svg" width="20" height="20" alt="link icon" /> | [Integrations](docs/README.md#integrations) | [Open Oracle](docs/integrations/OPEN_ORACLE.md) · [Oracle architecture](docs/architecture/OPEN_ORACLE_ARCHITECTURE.md) · [GAACP methodology](docs/research/OPEN_ORACLE_METHODOLOGY.md) · +24 more |
+| <img src="docs/assets/readme/icons/link.svg" width="20" height="20" alt="link icon" /> | [Integrations](docs/README.md#integrations) | [Open Oracle](docs/integrations/OPEN_ORACLE.md) · [Oracle architecture](docs/architecture/OPEN_ORACLE_ARCHITECTURE.md) · [GAACP methodology](docs/research/OPEN_ORACLE_METHODOLOGY.md) · +25 more |
 | <img src="docs/assets/readme/icons/server.svg" width="20" height="20" alt="server icon" /> | [Deployment](docs/README.md#deployment) | [Unified releases](docs/deployment/RELEASES.md) · [Release and deployment checklists](docs/deployment/CHECKLISTS.md) · [Operations and monitoring](docs/operations/README.md) · +7 more |
 | <img src="docs/assets/readme/icons/terminal.svg" width="20" height="20" alt="terminal icon" /> | [Development](docs/README.md#development) | [Local setup](docs/development/LOCAL_DEVELOPMENT.md) · [Developer portal source](docs/developer-portal/README.md) · [Testing and CI](docs/development/TESTING.md) · +13 more |
 | <img src="docs/assets/readme/icons/shield.svg" width="20" height="20" alt="shield icon" /> | [Security](docs/README.md#security) | [Reporting policy](SECURITY.md) · [Architecture and release gates](docs/security/SECURITY.md) · [November 2026 assessment](docs/security/SECURITY-AUDIT-2026-11.md) · +3 more |
@@ -530,6 +523,7 @@ own terms:
 
 | Component | License |
 | --- | --- |
+| Forex Factory scraper, ehsanrs2 | GPL-3.0 |
 | Vela charting library | Apache-2.0 + NOTICE |
 | Vela Pine addon | AGPL-3.0-only |
 | PineTS | AGPL-3.0-only |
@@ -576,6 +570,8 @@ Generated from [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the authoritati
 | Second-region (Liara) deployment paths: `deploy-liara-iran*.yml` workflows, `infra/liara-iran*`, `scripts/liara/`, `.liaraignore` and the geographic-redirect readiness script | retired | One global region on Render — [ADR 0071](docs/decisions/0071-single-global-region.md) |
 | Challenges page wallet showcase with illustrative demo wallets (`WalletShowcase.tsx`, `wallet-showcase.css`, its unit and browser tests) | retired | None — owner decision: public pages show real data or nothing |
 | Regional synchronization, account handoff and runtime modes in the backend: `regional-sync.js`, `regional-admin.js`, `regional-ownership.js`, `edge-client-ip.js`, the `/sync/v1`, `/admin/regional` and `/accounts/remote` routes and the `sync` role | retired | One global region; `region.js` accepts only `GLOBAL` — [ADR 0071](docs/decisions/0071-single-global-region.md) |
+| Geographic runtime redirect generation and region-choice cookie middleware (ADR 0071) | retired | Single canonical Render origin; country selects a language only |
+| Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | retired | Single GLOBAL runtime and published CMS snapshot fallback |
 
 Generated from [docs/development/RETIRED.json](docs/development/RETIRED.json); details and reference counts in [RETIRED.md](docs/development/RETIRED.md).
 

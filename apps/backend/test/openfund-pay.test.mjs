@@ -21,7 +21,8 @@ import { verifyAndConfirm, purchaseRoutes, watcherSettle, confirmPurchase, recon
 import { paymentAdminRoutes } from '../payments-admin.js'
 import { createPaymentWatcher, escalatePendingPayments, reviewOverduePartialOrders, paymentMetrics } from '../payment-watcher.js'
 import { derivePaymentStatus, PAYMENT_STATUS_CODES } from '../payment-status.js'
-import { unitsToMicros, microsToUnits, formatMicros, usdToMicros, setPaymentMethod, paymentMethodSettings } from '../payment-ledger.js'
+import { financialInputs } from '../financial-position.js'
+import { unitsToMicros, microsToUnits, formatMicros, usdToMicros, setPaymentMethod, paymentMethodSettings, settleVerifiedPayment, PROVISION_REVIEW_CODES } from '../payment-ledger.js'
 
 const DB = process.env.DATABASE_URL || ''
 if (!/test|audit|_ci/.test(DB)) throw new Error('Use an isolated test DATABASE_URL')
@@ -239,6 +240,7 @@ test('P05 three partial payments aggregate to the exact total', async () => {
 })
 
 test('P06 overpayment: order total allocated, excess recorded as a refund liability, never revenue', async () => {
+  const beforeLiabilities = usdToMicros((await financialInputs(pool)).obligations.otherLiabilities)
   const c = await customer(), o = await order(c)
   const tx = BASE.transfer({ from: c.wallet, units: 12_000_000n })
   const r = await pay(c, o, tx, 8453)
@@ -248,6 +250,8 @@ test('P06 overpayment: order total allocated, excess recorded as a refund liabil
   assert.equal((await one(`SELECT total_usd FROM invoices WHERE purchase_order_id=$1`, [o.id])).total_usd, '10.80')
   const a = await one(`SELECT classification, review_status FROM payment_attempts WHERE purchase_order_id=$1`, [o.id])
   assert.deepEqual([a.classification, a.review_status], ['overpayment', 'open'])
+  assert.equal(usdToMicros((await financialInputs(pool)).obligations.otherLiabilities) - beforeLiabilities, 1200000n,
+    'excess is excluded from allocatable capital exactly once')
 })
 
 test('P07/P21 manual EVM payment from another wallet never auto-confirms', async () => {
@@ -393,6 +397,39 @@ test('P20 two concurrent verification workers: exactly-once allocation and provi
   assert.ok(results.some(r => r.status === 'fulfilled' && r.value.outcome === 'provisioned'))
   assert.equal(await challenges(o.id), 1); assert.equal(await invoices(o.id), 1)
   assert.equal(await n(`SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1`, [o.id]), 1)
+})
+
+test('R3 changed provisioning eligibility preserves verified evidence for review and rolls back attempted credit', async () => {
+  for (const reason of PROVISION_REVIEW_CODES) {
+    const beforeLiabilities = usdToMicros((await financialInputs(pool)).obligations.otherLiabilities)
+    const c = await customer(), o = await order(c), txHash = hash()
+    const result = await settleVerifiedPayment(pool, {
+      orderId: o.id, userId: c.userId, source: 'manual',
+      evidence: { chainId: 8453, txHash, tokenAddress: BASE_TOKEN, tokenDecimals: 6,
+        amount: '10800000', fromAddress: c.wallet, toAddress: BASE_TREASURY,
+        blockNumber: '100', blockHash: hash(), blockTimestamp: new Date().toISOString(), confirmations: 12, route: 'erc20' },
+      provision: async client => {
+        await client.query("UPDATE purchase_orders SET status='paid',paid_at=now() WHERE id=$1", [o.id])
+        if (reason === 'migration_pass_reserved') {
+          // A real PostgreSQL constraint error aborts the subtransaction;
+          // the savepoint must restore it before writing review evidence.
+          await client.query("DO $$ BEGIN RAISE unique_violation USING CONSTRAINT='uq_purchase_orders_migration_pass'; END $$")
+        }
+        throw Object.assign(new Error(reason), { status: 409 })
+      },
+    })
+    assert.equal(result.outcome, reason)
+    const saved = await one('SELECT status,review_status,verification_code,usd_micros FROM payment_transactions WHERE chain_id=8453 AND tx_hash=$1', [txHash])
+    assert.deepEqual([saved.status, saved.review_status, saved.verification_code, saved.usd_micros], ['verified', 'open', reason, '10800000'])
+    assert.equal((await orderRow(o.id)).status, 'pending')
+    assert.equal(await challenges(o.id), 0)
+    assert.equal(await invoices(o.id), 0)
+    assert.equal(await n('SELECT count(*) n FROM payments WHERE purchase_order_id=$1', [o.id]), 0)
+    assert.equal(await n('SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1', [o.id]), 0)
+    assert.equal(await n("SELECT count(*) n FROM payment_events WHERE purchase_order_id=$1 AND kind='review_required'", [o.id]), 1)
+    assert.equal(usdToMicros((await financialInputs(pool)).obligations.otherLiabilities) - beforeLiabilities, 10800000n,
+      'verified but unallocated value remains reserved while eligibility is reviewed')
+  }
 })
 
 test('P22 manual Solana payment: the order Memo attributes it; no EVM sender rule', async () => {

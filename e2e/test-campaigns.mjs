@@ -2,10 +2,10 @@
  *
  * Real Directus 11.17.4 with the bootstrap schema, the restricted Backstage
  * editor token, the local backend and the built site:
- *  - the seeded Persian Iran bar: fa only, above the header, CTA openfi.live
+ *  - a test-created Persian bar: fa only, above the header, an external CTA
  *    in a new tab, close persists for the session, no overflow on mobile;
  *  - Backstage edits and publishes a bar and a popup; the site updates with
- *    no deploy (and through the /cms snapshot used by IRAN);
+ *    no deploy (and through the global /cms snapshot fallback);
  *  - the popup: delay, hidden-tab pause, a non-blocking corner card (no
  *    backdrop, no scroll lock, no focus theft), Escape and close button, focus
  *    return, session cap, not on checkout, coupon CTA into checkout;
@@ -46,8 +46,22 @@ const adminApi = (path, body) => fetch(new URL('/admin' + path, site), { method:
 {
   const auth = { Authorization: `Bearer ${process.env.BACKSTAGE_DIRECTUS_TOKEN}`, 'Content-Type': 'application/json' }
   const listed = await (await fetch(new URL('/items/site_campaigns?fields=id,internal_name&limit=-1&filter[status][_neq]=archived', cms), { headers: auth })).json()
-  for (const c of listed.data ?? []) if (/^(en-notice|spring|terminal-warning)-/.test(c.internal_name))
+  for (const c of listed.data ?? []) if (/^(fa-notice|en-notice|spring|terminal-warning)-/.test(c.internal_name))
     await fetch(new URL(`/items/site_campaigns/${c.id}`, cms), { method: 'PATCH', headers: auth, body: JSON.stringify({ status: 'archived' }) })
+}
+// Do not depend on a production bootstrap announcement. All fixture writes
+// target the loopback disposable CMS guarded above, using its restricted role.
+const barName = `fa-notice-${tag}`
+{
+  const headers = { Authorization: `Bearer ${process.env.BACKSTAGE_DIRECTUS_TOKEN}`, 'Content-Type': 'application/json' }
+  const retired = await (await fetch(new URL('/items/site_campaigns?fields=id&filter[internal_name][_eq]=iran-access-fa', cms), { headers })).json()
+  ok('bootstrap does not recreate the retired regional-access announcement', Array.isArray(retired.data) && retired.data.length === 0)
+  const created = await fetch(new URL('/items/site_campaigns', cms), { method: 'POST', headers, body: JSON.stringify({
+    internal_name: barName, status: 'published', active: true, placement: 'announcement_bar', style: 'mint',
+    priority: 100, locales: ['fa'], regions: ['GLOBAL'], pages: ['all'], cta_url: 'https://example.test/calendar', frequency: 'session',
+    translations: [{ language_code: 'fa', headline: 'اطلاعیهٔ آزمایشی', cta_label: 'مطالعهٔ اطلاعیه' }],
+  }) })
+  ok('restricted test editor publishes the synthetic Persian announcement', created.ok, `HTTP ${created.status}`)
 }
 const browser = await chromium.launch()
 const errors = []
@@ -68,14 +82,14 @@ const bar = page => page.locator('aside.of-announcement')
 async function openSite(page, path) { await page.goto(new URL(path, site).href, { waitUntil: 'load' }); await page.waitForTimeout(1500) }
 
 try {
-  /* ---------- A. the seeded Persian Iran-access bar ---------- */
+  /* ---------- A. the isolated Persian announcement fixture ---------- */
   {
     const { context, page } = await fresh()
     await openSite(page, '/fa/home')
     await bar(page).waitFor({ timeout: 15000 })
-    const cta = bar(page).getByRole('link', { name: 'ورود به اوپن‌فاند ایران' })
-    ok('fa: bar shows the Iran CTA', await cta.count() === 1)
-    ok('fa: CTA opens https://openfi.live/ in a new tab safely', await cta.getAttribute('href') === 'https://openfi.live/' && await cta.getAttribute('target') === '_blank' && (await cta.getAttribute('rel')).includes('noopener'))
+    const cta = bar(page).getByRole('link', { name: 'مطالعهٔ اطلاعیه' })
+    ok('fa: bar shows the fixture CTA', await cta.count() === 1)
+    ok('fa: external fixture CTA opens in a new tab safely', await cta.getAttribute('href') === 'https://example.test/calendar' && await cta.getAttribute('target') === '_blank' && (await cta.getAttribute('rel')).includes('noopener'))
     const box = await bar(page).boundingBox(), header = await page.locator('header').first().boundingBox()
     ok('fa: bar sits above the header without overlapping it', box && header && box.y + box.height <= header.y + 1, `${box?.y}+${box?.height} vs ${header?.y}`)
     ok('fa: bar is right-to-left', await bar(page).getAttribute('dir') === 'rtl')
@@ -83,7 +97,7 @@ try {
     for (const locale of ['en', 'ar', 'ru', 'zh-CN']) {
       await openSite(page, `/${locale}/home`)
       /* other announcements may exist for this locale; the Persian bar must not */
-      const leaked = await page.evaluate(() => [...document.querySelectorAll('aside.of-announcement')].some(a => a.lang === 'fa' || a.querySelector('a[href="https://openfi.live/"]')))
+      const leaked = await page.evaluate(() => [...document.querySelectorAll('aside.of-announcement')].some(a => a.lang === 'fa' || a.querySelector('a[href="https://example.test/calendar"]')))
       ok(`${locale}: the fa-only bar is not shown`, !leaked)
     }
     await shot(page, 'announcement-hidden-en-desktop')
@@ -119,12 +133,12 @@ try {
   const dialog = bs.getByRole('dialog')
   await nav('Announcement banners')
   await bs.getByRole('heading', { name: 'Announcement banners', level: 1 }).waitFor()
-  const row = bs.getByRole('row').filter({ hasText: 'iran-access-fa' })
+  const row = bs.getByRole('row').filter({ hasText: barName })
   await row.waitFor()
-  ok('Backstage lists the seeded bar as published and live', /Published/.test(await row.innerText()) && /Live/.test(await row.innerText()))
+  ok('Backstage lists the test bar as published and live', /Published/.test(await row.innerText()) && /Live/.test(await row.innerText()))
   await row.getByRole('button', { name: 'Edit' }).click()
   const faCopy = dialog.locator('fieldset.locale-copy[data-locale="fa"]')
-  const newText = `اطلاعیهٔ آزمایشی ${tag}: نسخهٔ ایرانی اوپن‌فاند در دسترس است.`
+  const newText = `اطلاعیهٔ آزمایشی ${tag}: محتوای آزمون به‌روز شد.`
   await faCopy.getByLabel('Headline').fill(newText)
   ok('Backstage preview renders the bar RTL with the new copy', (await dialog.locator('.pv-bar[dir="rtl"]').innerText()).includes(tag))
   await shot(bs, 'backstage-announcement-edit')
@@ -136,7 +150,7 @@ try {
     await bar(page).waitFor({ timeout: 15000 })
     ok('the site shows the edited bar without a deploy', (await bar(page).innerText()).includes(tag))
     const snapshot = await (await fetch(new URL('/cms/items/site_campaigns?fields=internal_name,translations.headline', site))).json()
-    ok('the IRAN content path (/cms snapshot) serves the published bar', JSON.stringify(snapshot).includes(tag))
+    ok('the global content snapshot serves the published bar', JSON.stringify(snapshot).includes(tag))
     await context.close()
   }
 
@@ -168,7 +182,7 @@ try {
   await dialog.getByLabel('Internal name (a-z, 0-9, -)').fill(`spring-${tag}`)
   const langs = dialog.locator('fieldset.choices').filter({ hasText: 'Languages' })
   await langs.getByLabel('English').check()
-  await dialog.locator('fieldset.choices').filter({ hasText: 'Regions' }).getByLabel('IRAN').uncheck()
+  ok('single-region editor has no infrastructure selector', await dialog.locator('fieldset.choices').filter({ hasText: 'Regions' }).count() === 0)
   await dialog.getByLabel('Button destination (https:// or /path)').fill('/en/checkout?plan=standard')
   await dialog.getByLabel('Coupon code (reference)').fill(code)
   await dialog.getByLabel('Coupon code (reference)').blur()

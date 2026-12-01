@@ -12,12 +12,12 @@
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { ZONES, DNS, SETTINGS, canonicalRule, geoRule } from '../../infra/cloudflare/policy.mjs'
+import { ZONES, DNS, SETTINGS, canonicalRule } from '../../infra/cloudflare/policy.mjs'
 
 /** the rules each zone must carry, with their expected enabled state */
 export function expectedRules() {
   return {
-    'openfi.cloud': [canonicalRule('openfi.cloud'), geoRule({ enabled: false })],
+    'openfi.cloud': [canonicalRule('openfi.cloud')],
     'openfund.cloud': [canonicalRule('openfund.cloud')],
   }
 }

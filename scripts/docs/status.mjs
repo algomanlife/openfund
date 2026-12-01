@@ -28,12 +28,16 @@ const latest = status.release?.latestOfficial
 if (!latest || !/^\d+\.\d+\.\d+$/.test(latest.version) || latest.tag !== 'v' + latest.version || !SHA.test(latest.commit) || !evidenceOk(latest.evidence))
   fail('status.json: release.latestOfficial needs version, tag v<version>, a 40-character commit and evidence')
 for (const [key, env] of Object.entries(status.environments ?? {})) {
+  if (env.historical !== undefined && typeof env.historical !== 'boolean') fail(`status.json: ${key}.historical must be true or false`)
+  if (key === 'global' && env.historical === true) fail('status.json: the active global environment cannot be historical')
   for (const s of env.services ?? []) {
     if (!s.id || !s.provider || !s.role) fail(`status.json: ${key} service needs id, provider and role`)
     if (s.commit !== null && !SHA.test(s.commit ?? '')) fail(`status.json: ${key}/${s.id} commit must be a full SHA or null`)
     if (!ISO_TIME.test(s.verifiedAt ?? '') || !evidenceOk(s.evidence)) fail(`status.json: ${key}/${s.id} needs verifiedAt (UTC ISO) and resolvable evidence`)
   }
 }
+/* Keep the retired environment's evidence, but never present it as active. */
+const historical = env => status.environments[env]?.historical === true
 const ENVS = ['global', 'iran'], FLAGS = ['deployed', 'enabled', 'verified', 'accepted']
 for (const f of status.features ?? []) {
   if (!f.name || !['planned', 'in_development', 'implemented', 'merged'].includes(f.source)) fail(`status.json: feature ${f.name ?? '?'} needs a name and a source state`)
@@ -83,14 +87,14 @@ function page() {
   for (const env of Object.values(status.environments)) for (const s of env.services)
     lines.push(`| ${env.label} | \`${s.id}\` | ${s.role} | ${cell(s.version)} | ${short(s.commit)} | ${s.official === null ? '—' : yes(s.official)} | ${s.verifiedAt.slice(0, 16).replace('T', ' ')} UTC | ${link(s.evidence)} | ${cell(s.note)} |`)
   if (status.environments.local?.note) lines.push('', `Local / Test: ${status.environments.local.note}`)
-  lines.push('', '## Features', '', 'Each region is recorded separately. *Deployed* means the code runs there; *Enabled* that the runtime turns it on; *Verified* that it was observed working; *Accepted* that the owner accepted it in production.', '',
+  lines.push('', '## Features', '', 'Active and explicitly historical environments are recorded separately. Historical rows preserve past observations and are not current runtime claims. *Deployed*, *Enabled*, *Verified* and *Accepted* describe the evidence at its recorded time.', '',
     '| Feature | Source | Release | Region | Deployed | Enabled | Verified | Accepted | Detail | Remaining blocker | Evidence |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |')
   for (const f of status.features) for (const env of ENVS) {
     const s = f[env]
-    lines.push(`| ${env === 'global' ? f.name : ''} | ${env === 'global' ? f.source : ''} | ${env === 'global' ? cell(f.release) : ''} | ${env.toUpperCase()} | ${yes(s.deployed)} | ${yes(s.enabled)} | ${yes(s.verified)} | ${yes(s.accepted)} | ${cell(s.detail)} | ${cell(s.blocker)} | ${link(s.evidence)} (${s.verifiedAt.slice(0, 10)}) |`)
+    lines.push(`| ${env === 'global' ? f.name : ''} | ${env === 'global' ? f.source : ''} | ${env === 'global' ? cell(f.release) : ''} | ${env.toUpperCase()}${historical(env) ? ' (historical)' : ''} | ${yes(s.deployed)} | ${yes(s.enabled)} | ${yes(s.verified)} | ${yes(s.accepted)} | ${cell(s.detail)} | ${cell(s.blocker)} | ${link(s.evidence)} (${s.verifiedAt.slice(0, 10)}) |`)
   }
-  const owner = status.features.flatMap(f => ENVS.filter(e => f[e].enabled && !f[e].accepted).map(e => `${f.name} (${e.toUpperCase()})`))
+  const owner = status.features.flatMap(f => ENVS.filter(e => !historical(e) && f[e].enabled && !f[e].accepted).map(e => `${f.name} (${e.toUpperCase()})`))
   lines.push('', '## Awaiting owner acceptance', '', ...owner.map(x => `- ${x}`), '', '## Updating this page', '',
     '1. Re-verify the runtime fact (for example `node scripts/release/regions-status.mjs`, `GET /version`, `/ready`, `/purchases/plans`).',
     '2. Edit `docs/status/status.json`, including `verifiedAt` and `evidence`.',
@@ -100,15 +104,14 @@ function page() {
 const START = '<!-- status:summary -->', END = '<!-- /status:summary -->'
 function summary() {
   const web = status.environments.global.services.find(s => s.role === 'Web/API')
-  const iran = status.environments.iran.services.find(s => s.role === 'Web/API')
   const pay = status.features.find(f => f.name.startsWith('Challenge purchases'))
   const live = status.features.find(f => f.name.startsWith('Live order execution'))
   const desk = status.features.find(f => f.name.startsWith('Open Trade desktop'))
   return [START, '',
-    `**Current status** (verified ${status.updatedAt}; canonical: [docs/status](docs/status/README.md)):`, '',
+    `**Current status** (updated ${status.updatedAt}; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):`, '',
     `- Latest official release: **${latest.tag}** (\`${latest.commit.slice(0, 7)}\`, ${latest.publishedAt}).`,
-    `- GLOBAL (Render) Web/API runs ${web.version ? 'v' + web.version : 'an unversioned build'} \`${web.commit.slice(0, 7)}\`; IRAN (Liara) web runs ${iran.version ? 'v' + iran.version : 'an unversioned build'} \`${iran.commit.slice(0, 7)}\`${iran.official ? '' : ' (built as unofficial)'}.`,
-    `- Purchases: ${pay.global.enabled ? 'enabled' : 'disabled'} in GLOBAL, ${pay.iran.enabled ? 'enabled' : 'disabled'} in IRAN; owner purchase acceptance ${pay.global.accepted ? 'accepted' : 'open (see the purchases row in docs/status)'}.`,
+    `- GLOBAL (Render) Web/API: last verified ${web.verifiedAt.slice(0, 10)}, ${web.version ? 'v' + web.version : 'an unversioned build'} \`${web.commit.slice(0, 7)}\`. Retired-region observations are historical in [docs/status](docs/status/README.md).`,
+    `- Purchases: ${pay.global.enabled ? 'enabled' : 'disabled'} in GLOBAL; owner purchase acceptance ${pay.global.accepted ? 'accepted' : 'open (see the purchases row in docs/status)'}.`,
     `- Live execution: ${live.global.enabled ? 'enabled' : 'disabled'} (${String(live.global.blocker).replace(/\.$/, "")}).`,
     `- Desktop: ${desk.global.detail}`, '', END].join('\n')
 }
@@ -181,7 +184,7 @@ if (process.argv.includes('--check')) {
     if (!existsSync(join(root, path)) || read(path) !== text) fail(`${path}: out of date with docs/status/status.json; run node scripts/docs/status.mjs`)
   }
   if (errors.length) { console.error(errors.map(e => '✖ ' + e).join('\n')); process.exit(1) }
-  console.log(`Status OK: ${latest.tag}, ${status.features.length} features × ${ENVS.length} regions, ${CURRENT.length} current documents checked.`)
+  console.log(`Status OK: ${latest.tag}, ${status.features.length} features × ${ENVS.length} environment records (including history), ${CURRENT.length} current documents checked.`)
 } else {
   for (const [path, text] of Object.entries(outputs)) writeFileSync(join(root, path), text)
   if (errors.length) { console.error(errors.map(e => '✖ ' + e).join('\n')); process.exit(1) }

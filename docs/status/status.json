@@ -1,7 +1,7 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "release": {
     "latestOfficial": {
       "version": "0.9.3",
@@ -11,10 +11,10 @@
       "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.9.3"
     },
     "next": {
-      "version": null,
+      "version": "0.9.4",
       "candidateCommit": null,
-      "state": "planned",
-      "note": "No next version is allocated yet. Open after v0.9.3: the Directus database role switch (OF-2026-11-12; plan verified, apply pending owner backup and confirmation) and the IRAN region update.",
+      "state": "in_development",
+      "note": "Engineering, stability, security and architecture consolidation is in progress. No final candidate, release, deployment or independent acceptance is established.",
       "evidence": "https://github.com/algomanlife/openfund/compare/v0.9.3...main"
     }
   },
@@ -61,7 +61,7 @@
       ]
     },
     "iran": {
-      "label": "IRAN — Liara",
+      "label": "Historical IRAN — retired by ADR 0071",
       "services": [
         {
           "id": "openfund-iran",
@@ -87,7 +87,8 @@
           "verifiedAt": "2026-11-18T07:40:00Z",
           "evidence": "Liara API GET /v1/projects/openfund-iran-worker"
         }
-      ]
+      ],
+      "historical": true
     },
     "local": {
       "label": "Local / Test",

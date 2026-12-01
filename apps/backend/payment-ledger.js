@@ -28,6 +28,12 @@
 import { toUnits } from './payment-verification.js'
 
 export const MICROS = 1_000_000n
+/* Published assessment R3: a proven transfer whose entitlement changed must
+   retain its evidence for review without crediting an ineligible order. */
+export const PROVISION_REVIEW_CODES = Object.freeze([
+  'controlled_order_invalid', 'entitlement_order_invalid', 'entitlement_order_mismatch',
+  'migration_order_invalid', 'migration_pass_invalid', 'migration_pass_reserved',
+])
 const fail = (status, error, extra = {}) => Object.assign(new Error(error), { status, ...extra })
 
 /** exact decimal USD string → micro-USD bigint */
@@ -232,6 +238,7 @@ export async function settleVerifiedPaymentTx(client, { orderId, userId = null, 
   const excess = micros - toOrder
   const orderUnits = excess === 0n ? units : microsToUnits(toOrder, decimals)
   const excessUnits = units - orderUnits
+  await client.query('SAVEPOINT payment_allocation_provision')
 
   /* the confirmed payment of record (one row per settling transaction) */
   const payment = (await client.query(
@@ -249,12 +256,26 @@ export async function settleVerifiedPaymentTx(client, { orderId, userId = null, 
 
   const received = before.received + toOrder
   if (received >= price) {
-    const result = await provision(client, { order, paymentId: payment.id, payerAddress: evidence.fromAddress, source })
+    let result
+    try {
+      result = await provision(client, { order, paymentId: payment.id, payerAddress: evidence.fromAddress, source })
+    } catch (error) {
+      const code = error.code === '23505' && error.constraint === 'uq_purchase_orders_migration_pass'
+        ? 'migration_pass_reserved' : error.message
+      if (!PROVISION_REVIEW_CODES.includes(code)) throw error
+      // Undo this attempt's credit/provisioning only. The verified transfer
+      // and its audit observation precede the savepoint and remain durable.
+      await client.query('ROLLBACK TO SAVEPOINT payment_allocation_provision')
+      await client.query('RELEASE SAVEPOINT payment_allocation_provision')
+      return review(code, 'verified payment requires eligibility review before provisioning')
+    }
+    await client.query('RELEASE SAVEPOINT payment_allocation_provision')
     await paymentEvent(client, { orderId, transactionId: tx.id, kind: 'order_settled', actor: who,
       detail: { transactions: before.transactions + 1, challengeId: result.challengeId, invoiceNumber: result.invoiceNumber } })
     return { outcome: 'provisioned', replayed: false, orderId, transactionId: tx.id, paymentId: payment.id, ...result,
       ...summarize({ ...order, status: 'paid' }, await orderTotals(client, orderId)) }
   }
+  await client.query('RELEASE SAVEPOINT payment_allocation_provision')
   await client.query(
     `UPDATE purchase_orders SET lifecycle_state='partially_paid',
             partial_deadline_at = coalesce(partial_deadline_at, now() + make_interval(hours => $2))

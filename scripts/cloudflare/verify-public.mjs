@@ -1,14 +1,8 @@
 #!/usr/bin/env node
-/**
- * Public, credential-free verification of the domain policy (ADR 0043).
- * Real HTTPS requests from wherever this runs; it cannot prove geographic
- * routing (that needs a probe inside the country), and it does not try to.
- *
- *   node scripts/cloudflare/verify-public.mjs [--iran-aliases]   # exit 1 on any failure
- *
- * --iran-aliases also requires the Liara-side 301s (needs a release with
- * canonical-host.js deployed to openfund-iran and its env set).
- */
+/** Credential-free checks for the single Render site's domain policy.
+ * node scripts/cloudflare/verify-public.mjs [--retired-aliases]
+ * Retired aliases require owner-applied DNS/TLS/301 changes (ADR 0071).
+ * This script never changes infrastructure or follows redirects. */
 import https from 'node:https'
 import tls from 'node:tls'
 
@@ -48,34 +42,37 @@ export const CASES = [
   /* a document navigation to an API path is not a page: not redirected either */
   { url: 'https://openfund.cloud/trading/state', statusNot: [301, 302, 307, 308] },
   { url: 'http://openfi.cloud/fa/home', status: 301, location: 'https://openfi.cloud/fa/home' },
-  { url: 'https://openfi.live/fa/home', status: 200 },
   { url: 'https://cms.openfi.cloud/server/health', status: 200 },
   { url: 'https://backstage.openfi.cloud/', statusNot: [301, 302, 307, 308, 502, 503] },
 ]
-export const IRAN_ALIAS_CASES = [
-  { url: 'https://iran.openfi.cloud/fa/challenges?plan=25k', status: 301, location: 'https://openfi.live/fa/challenges?plan=25k' },
-  { url: 'https://iran.openfund.cloud/en/home', status: 301, location: 'https://openfi.live/en/home' },
-  { url: 'https://www.openfi.live/', status: 301, location: 'https://openfi.live/' },
-  { url: 'https://iran.openfi.cloud/version', status: 200 },
-  { url: 'https://iran.openfi.cloud/trading/state', headers: FETCH, statusNot: [301, 302, 307, 308] },
-]
-export const TLS_HOSTS = ['openfi.cloud', 'www.openfi.cloud', 'openfund.cloud', 'www.openfund.cloud', 'openfi.live', 'iran.openfi.cloud', 'iran.openfund.cloud', 'www.openfi.live', 'cms.openfi.cloud', 'backstage.openfi.cloud']
+export const RETIRED_ALIAS_CASES = ['openfi.live', 'www.openfi.live', 'iran.openfi.cloud', 'iran.openfund.cloud'].map(host => ({
+  url: `https://${host}/fa/challenges?plan=25k&ref=a%2Fb`, status: 301, location: 'https://openfi.cloud/fa/challenges?plan=25k&ref=a%2Fb',
+}))
+export const TLS_HOSTS = ['openfi.cloud', 'www.openfi.cloud', 'openfund.cloud', 'www.openfund.cloud', 'cms.openfi.cloud', 'backstage.openfi.cloud']
+
+/** A network failure is never success for a negative status assertion. */
+export function matchesCase(expected, response) {
+  return Number.isInteger(response.status) && response.status >= 100 && response.status <= 599
+    && (expected.status ? response.status === expected.status : !expected.statusNot.includes(response.status))
+    && (!expected.location || response.location === expected.location)
+}
 
 async function main() {
-  const cases = [...CASES, ...(process.argv.includes('--iran-aliases') ? IRAN_ALIAS_CASES : [])]
+  const cases = [...CASES, ...(process.argv.includes('--retired-aliases') ? RETIRED_ALIAS_CASES : [])]
   let failed = 0
   for (const c of cases) {
     let r
     try { r = await (c.url.startsWith('http:') ? new Promise((resolve, reject) => import('node:http').then(({ default: http }) => {
       const u = new URL(c.url); http.get({ host: u.hostname, path: u.pathname + u.search, headers: { accept: 'text/html' } }, res => { res.resume(); resolve({ status: res.statusCode, location: res.headers.location ?? null }) }).on('error', reject)
     })) : get(c.url, { method: c.method, headers: c.headers })) } catch (e) { r = { status: `error ${e.message}` } }
-    const ok = (c.status ? r.status === c.status : !c.statusNot.includes(r.status)) && (!c.location || r.location === c.location)
+    const ok = matchesCase(c, r)
     if (!ok) failed++
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${(c.method || 'GET').padEnd(4)} ${c.headers === FETCH ? 'fetch' : 'nav  '} ${c.url} → ${r.status}${r.location ? ' ' + r.location : ''}`)
   }
-  for (const h of TLS_HOSTS) {
+  for (const h of [...TLS_HOSTS, ...(process.argv.includes('--retired-aliases') ? RETIRED_ALIAS_CASES.map(c => new URL(c.url).hostname) : [])]) {
     const v = await certOk(h)
-    console.log(`${v === 'valid' ? 'ok  ' : 'warn'} TLS  ${h}: ${v}`)
+    if (v !== 'valid') failed++
+    console.log(`${v === 'valid' ? 'ok  ' : 'FAIL'} TLS  ${h}: ${v}`)
   }
   console.log(failed ? `${failed} failure(s)` : 'domain policy verified')
   process.exit(failed ? 1 : 0)

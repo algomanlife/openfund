@@ -2,11 +2,11 @@
 
 Openfund includes or depends on third-party software. Each component keeps its
 own license. The files below are the authoritative texts, preserved
-unmodified. PineTS details: [docs/legal/PINETS.md](docs/legal/PINETS.md). This index adds no license terms. Openfund's own code currently
-has **no published license** ([Licensing](docs/legal/LICENSING.md), [decision document](docs/legal/LICENSE_DECISION.md)).
+unmodified. PineTS details: [docs/legal/PINETS.md](docs/legal/PINETS.md). This index adds no license terms. Openfund's own code is licensed under **Apache-2.0** ([Licensing](docs/legal/LICENSING.md), [decision document](docs/legal/LICENSE_DECISION.md)).
 
 | Component | License | Notice / license text |
 | --- | --- | --- |
+| Forex Factory scraper, ehsanrs2 | GPL-3.0; separate Python process; Openfund runner GPL-3.0-only | [License](third_party/forexfactory-scraper/LICENSE), [pinned source and hashes](third_party/forexfactory-scraper/PROVENANCE.json), [runner source](scripts/calendar/forexfactory.py) |
 | Vela charting library, LuxAlgo | Apache-2.0 + NOTICE (visible attribution requirement) | [vendor/vela/LICENSE](vendor/vela/LICENSE), [vendor/vela/NOTICE](vendor/vela/NOTICE), shipped as [Vela-Apache-2.0.txt](apps/web-react/public/assets/notices/Vela-Apache-2.0.txt) and [Vela-NOTICE.txt](apps/web-react/public/assets/notices/Vela-NOTICE.txt) |
 | Vela Pine addon (`@luxalgo/vela-pinets`) | AGPL-3.0-only | [Vela-PineTS-AGPL-3.0.txt](apps/web-react/public/assets/notices/Vela-PineTS-AGPL-3.0.txt); source: <https://github.com/LuxAlgo/Vela-pinets> |
 | PineTS | AGPL-3.0-only | [PineTS-AGPL-3.0.txt](apps/web-react/public/assets/notices/PineTS-AGPL-3.0.txt); source: <https://github.com/LuxAlgo/PineTS> |
@@ -44,3 +44,8 @@ limits are documented in [Open Oracle](docs/integrations/OPEN_ORACLE.md). No
 provider SDK or source is copied. TypeScript 6.0.3 is a package-local
 development-only Apache-2.0 dependency, not an application runtime dependency.
 External publication remains disabled pending provider usage-term verification.
+
+The pinned Forex Factory subset includes one reversible diagnostic-text patch:
+[patch](third_party/forexfactory-scraper/patches/0001-parse-diagnostic-html.patch).
+Upstream and effective hashes are distinguished in its provenance manifest.
+The patch retains GPL-3.0 and uses Python's HTML parser rather than regex HTML filtering.

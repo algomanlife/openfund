@@ -1,0 +1,447 @@
+{
+  "generatedAt": "2026-12-01T05:46:07.405Z",
+  "ref": "working-tree",
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "darwin arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "gcExposed": true
+  },
+  "method": {
+    "fixture": "syntheticBars(seed=7), 1m, regimes up/down/volatile/flat",
+    "runs": 3,
+    "ticks": 30,
+    "sizes": [
+      500,
+      2000,
+      5000,
+      10000
+    ],
+    "liveSizes": [
+      2000
+    ],
+    "requestedPollIntervalMs": 5,
+    "liveTiming": "Wall-clock update latency includes upstream scheduling/throttling; tickCpuMs measures process CPU separately. Not production or provider latency."
+  },
+  "indicators": {
+    "Open Algo V5": {
+      "static": [
+        {
+          "bars": 500,
+          "inputs": 76,
+          "prepareMs": 56.391375,
+          "initMs": 120.33308300000004,
+          "initSamplesMs": [
+            251.71733400000002,
+            120.33308300000004,
+            115.94112500000006
+          ],
+          "cpuMs": 166.528,
+          "peakHeapDeltaMB": 33.63129425048828,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 15,
+            "lines": 0,
+            "boxes": 0,
+            "labels": 6,
+            "fills": 6,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 2000,
+          "inputs": 76,
+          "prepareMs": 52.63074999999992,
+          "initMs": 388.8107500000001,
+          "initSamplesMs": [
+            518.672917,
+            388.8107500000001,
+            388.3722499999999
+          ],
+          "cpuMs": 517.802,
+          "peakHeapDeltaMB": 49.266883850097656,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 15,
+            "lines": 0,
+            "boxes": 0,
+            "labels": 25,
+            "fills": 6,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 5000,
+          "inputs": 76,
+          "prepareMs": 48.12875000000008,
+          "initMs": 892.2361249999999,
+          "initSamplesMs": [
+            1052.5015839999996,
+            880.6318339999998,
+            892.2361249999999
+          ],
+          "cpuMs": 1289.276,
+          "peakHeapDeltaMB": 101.60266876220703,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 15,
+            "lines": 0,
+            "boxes": 0,
+            "labels": 50,
+            "fills": 6,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 10000,
+          "inputs": 76,
+          "prepareMs": 46.63362500000039,
+          "initMs": 1841.8437920000006,
+          "initSamplesMs": [
+            2211.5411669999994,
+            1841.8437920000006,
+            1738.5982909999984
+          ],
+          "cpuMs": 2546.942,
+          "peakHeapDeltaMB": 148.58910369873047,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 15,
+            "lines": 0,
+            "boxes": 0,
+            "labels": 50,
+            "fills": 6,
+            "tables": 0,
+            "linefills": 0
+          }
+        }
+      ],
+      "live": [
+        {
+          "bars": 2000,
+          "initialMs": 469.76237500000025,
+          "events": 61,
+          "tick": {
+            "p50": 1009.8037500000028,
+            "p95": 1011.9026250000024,
+            "p99": 1021.1989580000009,
+            "max": 1021.1989580000009
+          },
+          "tickCpuMs": {
+            "p50": 3.491,
+            "p95": 7.586,
+            "p99": 79.435,
+            "max": 79.435
+          },
+          "candle": {
+            "p50": 9.358250000001135,
+            "p95": 11.633584000002884,
+            "p99": 25.33795800000007,
+            "max": 25.33795800000007
+          },
+          "heapGrowthAfterUpdatesMB": 2.381072998046875
+        }
+      ]
+    },
+    "Price Action Concepts": {
+      "static": [
+        {
+          "bars": 500,
+          "inputs": 49,
+          "prepareMs": 55.78137499999866,
+          "initMs": 145.4464999999982,
+          "initSamplesMs": [
+            330.3453750000044,
+            145.4464999999982,
+            139.37804199999664
+          ],
+          "cpuMs": 188.84,
+          "peakHeapDeltaMB": 42.203765869140625,
+          "secondaryRequests": 3,
+          "secondaryTimeframes": [
+            "240",
+            "15",
+            "D"
+          ],
+          "drawings": {
+            "series": 2,
+            "lines": 30,
+            "boxes": 12,
+            "labels": 22,
+            "fills": 0,
+            "tables": 2,
+            "linefills": 1
+          }
+        },
+        {
+          "bars": 2000,
+          "inputs": 49,
+          "prepareMs": 43.0434580000001,
+          "initMs": 560.9566249999989,
+          "initSamplesMs": [
+            748.6920410000021,
+            544.2900840000002,
+            560.9566249999989
+          ],
+          "cpuMs": 755.291,
+          "peakHeapDeltaMB": 68.4081039428711,
+          "secondaryRequests": 3,
+          "secondaryTimeframes": [
+            "240",
+            "15",
+            "D"
+          ],
+          "drawings": {
+            "series": 2,
+            "lines": 102,
+            "boxes": 18,
+            "labels": 89,
+            "fills": 0,
+            "tables": 2,
+            "linefills": 2
+          }
+        },
+        {
+          "bars": 5000,
+          "inputs": 49,
+          "prepareMs": 42.61762499999895,
+          "initMs": 1316.0999579999989,
+          "initSamplesMs": [
+            1485.3457089999938,
+            1316.0999579999989,
+            1302.9599999999991
+          ],
+          "cpuMs": 1674.901,
+          "peakHeapDeltaMB": 134.59716033935547,
+          "secondaryRequests": 3,
+          "secondaryTimeframes": [
+            "240",
+            "15",
+            "D"
+          ],
+          "drawings": {
+            "series": 2,
+            "lines": 244,
+            "boxes": 18,
+            "labels": 231,
+            "fills": 0,
+            "tables": 2,
+            "linefills": 2
+          }
+        },
+        {
+          "bars": 10000,
+          "inputs": 49,
+          "prepareMs": 41.21050000000105,
+          "initMs": 2593.0164579999982,
+          "initSamplesMs": [
+            2909.4160000000047,
+            2593.0164579999982,
+            2570.0473340000026
+          ],
+          "cpuMs": 3109.002,
+          "peakHeapDeltaMB": 207.73623657226562,
+          "secondaryRequests": 3,
+          "secondaryTimeframes": [
+            "240",
+            "15",
+            "D"
+          ],
+          "drawings": {
+            "series": 2,
+            "lines": 473,
+            "boxes": 18,
+            "labels": 460,
+            "fills": 0,
+            "tables": 2,
+            "linefills": 2
+          }
+        }
+      ],
+      "live": [
+        {
+          "bars": 2000,
+          "initialMs": 677.6419999999998,
+          "events": 61,
+          "tick": {
+            "p50": 1018.071082999988,
+            "p95": 1021.7310410000064,
+            "p99": 1022.1572079999969,
+            "max": 1022.1572079999969
+          },
+          "tickCpuMs": {
+            "p50": 12.556,
+            "p95": 104.989,
+            "p99": 106.825,
+            "max": 106.825
+          },
+          "candle": {
+            "p50": 14.870249999999942,
+            "p95": 19.27462500000547,
+            "p99": 19.616666000001715,
+            "max": 19.616666000001715
+          },
+          "heapGrowthAfterUpdatesMB": -16.592994689941406
+        }
+      ]
+    },
+    "Smart Money Concepts": {
+      "static": [
+        {
+          "bars": 500,
+          "inputs": 52,
+          "prepareMs": 30.21083300000464,
+          "initMs": 53.79312499999651,
+          "initSamplesMs": [
+            148.06566699998803,
+            53.79312499999651,
+            53.685624999998254
+          ],
+          "cpuMs": 68.648,
+          "peakHeapDeltaMB": 31.4041748046875,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 1,
+            "lines": 9,
+            "boxes": 4,
+            "labels": 9,
+            "fills": 0,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 2000,
+          "inputs": 52,
+          "prepareMs": 24.219958000001498,
+          "initMs": 229.6180000000022,
+          "initSamplesMs": [
+            312.8866249999992,
+            226.24008399999002,
+            229.6180000000022
+          ],
+          "cpuMs": 313.921,
+          "peakHeapDeltaMB": 51.771995544433594,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 1,
+            "lines": 96,
+            "boxes": 5,
+            "labels": 96,
+            "fills": 0,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 5000,
+          "inputs": 52,
+          "prepareMs": 24.62391700000444,
+          "initMs": 638.970250000013,
+          "initSamplesMs": [
+            711.8226250000007,
+            631.505541999999,
+            638.970250000013
+          ],
+          "cpuMs": 776.743,
+          "peakHeapDeltaMB": 84.37212371826172,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 1,
+            "lines": 285,
+            "boxes": 5,
+            "labels": 285,
+            "fills": 0,
+            "tables": 0,
+            "linefills": 0
+          }
+        },
+        {
+          "bars": 10000,
+          "inputs": 52,
+          "prepareMs": 23.985333000004175,
+          "initMs": 1588.2324170000065,
+          "initSamplesMs": [
+            1588.2324170000065,
+            1582.5186669999966,
+            1724.4615829999966
+          ],
+          "cpuMs": 1987.063,
+          "peakHeapDeltaMB": 146.1715850830078,
+          "secondaryRequests": 0,
+          "secondaryTimeframes": [],
+          "drawings": {
+            "series": 1,
+            "lines": 500,
+            "boxes": 5,
+            "labels": 500,
+            "fills": 0,
+            "tables": 0,
+            "linefills": 0
+          }
+        }
+      ],
+      "live": [
+        {
+          "bars": 2000,
+          "initialMs": 333.8773749999964,
+          "events": 61,
+          "tick": {
+            "p50": 1008.1679169999989,
+            "p95": 1010.3430840000074,
+            "p99": 1026.0926250000048,
+            "max": 1026.0926250000048
+          },
+          "tickCpuMs": {
+            "p50": 2.235,
+            "p95": 53.504,
+            "p99": 69.254,
+            "max": 69.254
+          },
+          "candle": {
+            "p50": 6.973333999994793,
+            "p95": 9.717291999986628,
+            "p99": 11.3674580000079,
+            "max": 11.3674580000079
+          },
+          "heapGrowthAfterUpdatesMB": -35.208160400390625
+        }
+      ]
+    }
+  },
+  "together": [
+    {
+      "bars": 500,
+      "wallMs": 737.1781250000058,
+      "cpuMs": 985.462,
+      "peakHeapDeltaMB": 21.682968139648438,
+      "secondaryRequests": 3
+    },
+    {
+      "bars": 2000,
+      "wallMs": 1513.3208339999983,
+      "cpuMs": 1950.208,
+      "peakHeapDeltaMB": 50.835174560546875,
+      "secondaryRequests": 3
+    },
+    {
+      "bars": 5000,
+      "wallMs": 3319.7575839999918,
+      "cpuMs": 4134.545,
+      "peakHeapDeltaMB": 143.54503631591797,
+      "secondaryRequests": 3
+    }
+  ],
+  "scope": "Synthetic Node benchmark, no production capacity or native platform acceptance claim"
+}

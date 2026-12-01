@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-11-30T15:10:57.991Z",
+  "retainedHeap": [
+    {
+      "round": 0,
+      "heapUsed": 38375680,
+      "retainedObservations": 256,
+      "retainedCandles": 5
+    },
+    {
+      "round": 1,
+      "heapUsed": 38395192,
+      "retainedObservations": 256,
+      "retainedCandles": 7
+    },
+    {
+      "round": 2,
+      "heapUsed": 38395416,
+      "retainedObservations": 256,
+      "retainedCandles": 9
+    },
+    {
+      "round": 3,
+      "heapUsed": 38403488,
+      "retainedObservations": 256,
+      "retainedCandles": 11
+    },
+    {
+      "round": 4,
+      "heapUsed": 38313624,
+      "retainedObservations": 256,
+      "retainedCandles": 13
+    }
+  ],
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4"
+  },
+  "workload": "Synthetic offline workload; not provider throughput, network latency, production capacity or absolute price accuracy.",
+  "results": [
+    {
+      "name": "synthetic_inventory_registration",
+      "count": 10000,
+      "durationMs": 11.955167000000017,
+      "operationsPerSecond": 836458.4116641771,
+      "heapDeltaBytes": 11463888,
+      "rssBytes": 65263088,
+      "cpuUserMs": 17.194,
+      "cpuSystemMs": 1.729
+    },
+    {
+      "name": "triple_composite",
+      "count": 20000,
+      "durationMs": 1483.274958,
+      "operationsPerSecond": 13483.676706149852,
+      "heapDeltaBytes": 1639752,
+      "rssBytes": 81140744,
+      "cpuUserMs": 1547.647,
+      "cpuSystemMs": 22.99
+    },
+    {
+      "name": "normalization",
+      "count": 100000,
+      "durationMs": 8.44600000000014,
+      "operationsPerSecond": 11839924.224484766,
+      "heapDeltaBytes": 6526160,
+      "rssBytes": 81255432,
+      "cpuUserMs": 14.658,
+      "cpuSystemMs": 0.342
+    },
+    {
+      "name": "three_timeframe_candle_generation",
+      "count": 20000,
+      "durationMs": 354.9084170000001,
+      "operationsPerSecond": 56352.56601986984,
+      "heapDeltaBytes": 3603504,
+      "rssBytes": 73948168,
+      "cpuUserMs": 395.115,
+      "cpuSystemMs": 6.337
+    },
+    {
+      "name": "causal_replay",
+      "count": 3000,
+      "durationMs": 73.29991600000017,
+      "operationsPerSecond": 40927.74130873483,
+      "heapDeltaBytes": 9735376,
+      "rssBytes": 76733832,
+      "cpuUserMs": 86.884,
+      "cpuSystemMs": 2.994
+    },
+    {
+      "name": "10000_single_source_markets_batch_evaluation",
+      "count": 10000,
+      "durationMs": 166.70350000000008,
+      "operationsPerSecond": 59986.742929812484,
+      "heapDeltaBytes": 36704544,
+      "rssBytes": 151455456,
+      "cpuUserMs": 208.738,
+      "cpuSystemMs": 14.646
+    }
+  ]
+}
