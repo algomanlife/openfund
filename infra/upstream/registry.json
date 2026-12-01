@@ -503,7 +503,7 @@
       "official_source": "https://github.com/websockets/ws",
       "license": "MIT",
       "installed": {
-        "version": "8.23.0",
+        "version": "8.23.1",
         "lockfile": "apps/backend/package-lock.json",
         "package": "ws"
       },
@@ -526,7 +526,7 @@
       },
       "compatibility": {
         "status": "current",
-        "evidence": "market-data contract tests (node --test apps/backend/test/market-data-contract.test.mjs) and the backend suite on 8.23.0"
+        "evidence": "PR #284: ws 8.23.1 patch update; current-head market-data and backend Actions acceptance required."
       },
       "last_upgrade": "see lockfile history",
       "tests": [
@@ -618,4 +618,3 @@
     }
   ]
 }
-
