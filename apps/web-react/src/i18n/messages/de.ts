@@ -65,7 +65,6 @@ export const de: Record<string, string> = {
   'Data center & infrastructure': 'Rechenzentrum & Infrastruktur',
   'Payment & Collection System': 'Zahlungs- & Inkassosystem',
   'International Cloud Infrastructure': 'Internationale Cloud-Infrastruktur',
-  'Iranian Cloud Infrastructure': 'Iranische Cloud-Infrastruktur',
   'Iranian market data & market depth': 'Iranische Marktdaten & Markttiefe',
   'Blockchain and distributed ledger of records': 'Blockchain und verteiltes Register für Aufzeichnungen',
   'Inactive / In Development': 'Inaktiv / In Entwicklung',

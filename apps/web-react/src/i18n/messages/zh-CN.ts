@@ -65,7 +65,6 @@ export const zhCN: Record<string, string> = {
   'Data center & infrastructure': '数据中心与基础设施',
   'Payment & Collection System': '支付与收款系统',
   'International Cloud Infrastructure': '国际云基础设施',
-  'Iranian Cloud Infrastructure': '伊朗云基础设施',
   'Iranian market data & market depth': '伊朗市场数据与市场深度',
   'Blockchain and distributed ledger of records': '区块链与分布式记录账本',
   'Inactive / In Development': '未启用 / 开发中',

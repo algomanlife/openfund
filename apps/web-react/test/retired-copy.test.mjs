@@ -54,3 +54,13 @@ test('exact stale purchase-open CMS defaults become conditional without overwrit
     assert.equal(supersedeRetired(old + ' edited'), old + ' edited')
   }
 })
+
+test('no translation dictionary still describes the retired Liara / Iran hosting (ADR 0071)', () => {
+  const root = new URL('../', import.meta.url)
+  const files = ['public/translations.json',
+    ...['ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].flatMap(l => [`src/i18n/content/${l}.json`, `src/i18n/messages/${l}.ts`])]
+  for (const file of files) {
+    const text = readFileSync(new URL(file, root), 'utf8')
+    assert.doesNotMatch(text, /hosted on Liara|on Liara\b|Iran infrastructure|Iranian Cloud Infrastructure|زیرساخت ابری ایران/i, file)
+  }
+})
