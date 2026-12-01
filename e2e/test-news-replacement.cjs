@@ -44,6 +44,11 @@ async function awaitBrowser() { return chromium.launch(process.env.CHROME_PATH ?
     assert.ok((await first.locator('td').nth(3).innerText()).includes(data.events[0].title));
     for (const [column, field] of [[4, 'actual'], [5, 'forecast'], [6, 'previous']])
      assert.equal(await first.locator('td').nth(column).innerText(), String(data.events[0][field] ?? '—'));
+    const populated = data.events.findIndex(event => ['actual', 'forecast', 'previous'].every(field => event[field] != null));
+    assert.ok(populated >= 0, 'fresh real retrieval must contain a release with all three values');
+    const release = root.locator('.calendar-scroll tbody tr').nth(populated);
+    for (const [column, field] of [[4, 'actual'], [5, 'forecast'], [6, 'previous']])
+     assert.equal(await release.locator('td').nth(column).innerText(), String(data.events[populated][field]), 'populated ' + field + ' survives actual browser rendering');
     assert.ok(await root.locator('.calendar-scroll tbody td:nth-child(4)').count() > 0, 'genuine economic events rendered');
     assert.equal(await root.locator('.calendar-metadata a').innerText(), 'Forex Factory');
     assert.match(await root.locator('.calendar-metadata a').getAttribute('href'), /^https:\/\/www\.forexfactory\.com\/calendar/);

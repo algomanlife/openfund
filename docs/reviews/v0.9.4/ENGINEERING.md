@@ -586,3 +586,10 @@ before entering the workspace; no OHLC value, symbol or timestamp is changed
 or invented, and the >100-bars assertions remain. Explicit external mode
 retains the default multi-market journey. An ordinary public Gains request
 returned HTTP 403 locally; no access restriction was bypassed.
+
+All four native OS installer/UI jobs passed on 76c426da, including macOS
+x64/ARM64, Windows and Linux. The presentation suite then exposed its old
+three-link primary-menu expectation. Its strict ordered expectation now
+includes the newly requested internal news link. The real-news browser test
+also compares a genuinely populated Actual/Forecast/Previous release,
+in addition to the first event (which may be an untimed-value speech).

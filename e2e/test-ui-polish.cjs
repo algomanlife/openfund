@@ -246,7 +246,7 @@ async function walletDisclosureFits(page){
    await page.goto(BASE+`/${locale}/faq`);await page.waitForTimeout(300);await page.locator('#navigation').waitFor({state:'attached'});
    const expectedNavigation = {
     /* the Openfund gateway leads the header */
-    primary: ['home', 'markets', 'rulebook'],
+    primary: ['home', 'markets', 'news', 'rulebook'],
     /* Trading challenges is a mega-menu group (item C of the second batch) */
     challenges: ['challenges', 'checkout', 'trading-objectives', 'labs', 'migrate', 'tournament', 'airdrop', 'rulebook'],
     economy: ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'],
