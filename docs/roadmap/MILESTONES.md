@@ -180,3 +180,7 @@ session calendars and policies.
 ## Task FP acceptance
 
 In Progress: independent official-source fixture, cumulative tier boundary calculations, all size-mode caps, commission constants and old/new snapshot regression tests. Merge requires full backend, web, product-rules and documentation checks on the exact PR head; production rollout is outside scope.
+
+## Task SP acceptance
+
+Completed in source; local verification, unmerged and not deployed. Depends on the existing support queue, shared PostgreSQL rate limiter and authenticated wallet inbox. Acceptance covers anonymous submission → operator reply → public reference lookup, closed and multi-page reads, per-field private-data exclusion, uniform malformed/unknown 404, the configured IP budget stopping thread queries, unchanged authenticated replies, and browser lookup in all eight locales with RTL. Review and merge are required; release and deployment are outside this task. [Decision](../decisions/0075-public-support-reference.md).

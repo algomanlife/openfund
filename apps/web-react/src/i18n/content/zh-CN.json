@@ -4701,5 +4701,16 @@
   "New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.": "新的 Standard 和 One-phase 评估：外汇100倍、金属30倍、能源10倍、指数20倍、加密货币2倍。Instant基础：外汇50倍、金属/能源/指数10倍、加密货币2倍。Standard和One-phase的Master加密货币杠杆为1倍。Master金属、能源和指数按50/30/25/20/10/5倍的分层累进计算保证金。现有账户保留原有冻结条款。",
   "Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.": "Standard和One-phase：外汇和金属每手5美元。Instant：每手7美元。能源和指数：零佣金。加密货币：手数×价格×0.04%。现有账户保留原有冻结条款。",
   "3% safety cushion": "3%安全缓冲",
-  "Largest loss must not exceed largest win": "最大亏损不得超过最大盈利"
+  "Largest loss must not exceed largest win": "最大亏损不得超过最大盈利",
+  "Conversation not found. Check your reference number.": "未找到对话。请检查您的参考编号。",
+  "Could not load the conversation. Please try again.": "无法加载对话。请重试。",
+  "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.": "输入参考编号以阅读对话。持有此编号的任何人都可以阅读；请妥善保密。",
+  "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.": "请对参考编号保密。在下方查询栏输入编号，即可在不连接钱包的情况下阅读您的请求和我们的回复。",
+  "Loading conversation…": "正在加载对话…",
+  "Look up a support request": "查询支持请求",
+  "Open your wallet inbox": "打开您的钱包收件箱",
+  "Read conversation": "阅读对话",
+  "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "在此使用参考编号阅读回复，无需钱包。持有此编号的任何人都可以阅读对话，因此请妥善保密。登录后发送的请求也会显示在该钱包的收件箱中。系统不会发送电子邮件。标有 * 的字段为必填项。",
+  "Submitter": "请求提交者",
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "此视图仅供阅读。要发送新消息，请连接钱包并登录。您可以在收件箱中回复与该钱包关联的请求。"
 }

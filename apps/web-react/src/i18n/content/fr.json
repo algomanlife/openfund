@@ -5030,5 +5030,16 @@
   "New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.": "Nouvelles évaluations Standard et One-phase : forex 100×, métaux 30×, énergies 10×, indices 20×, crypto 2×. Base Instant : forex 50×, métaux/énergies/indices 10×, crypto 2×. Crypto Master Standard et One-phase : 1×. Les métaux, énergies et indices Master utilisent une marge cumulative par tranches de 50/30/25/20/10/5×. Les comptes antérieurs conservent leurs conditions figées.",
   "Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.": "Standard et One-phase : forex et métaux, 5 USD par lot. Instant : 7 USD par lot. Énergies et indices : sans commission. Crypto : lots × prix × 0,04 %. Les comptes antérieurs conservent leurs conditions figées.",
   "3% safety cushion": "Réserve de sécurité de 3 %",
-  "Largest loss must not exceed largest win": "La perte maximale ne doit pas dépasser le gain maximal"
+  "Largest loss must not exceed largest win": "La perte maximale ne doit pas dépasser le gain maximal",
+  "Conversation not found. Check your reference number.": "Conversation introuvable. Vérifiez votre numéro de référence.",
+  "Could not load the conversation. Please try again.": "Impossible de charger la conversation. Veuillez réessayer.",
+  "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.": "Saisissez votre numéro de référence pour lire la conversation. Toute personne disposant de ce numéro peut la lire ; gardez-le confidentiel.",
+  "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.": "Gardez votre numéro de référence confidentiel. Saisissez-le dans le champ de recherche ci-dessous pour lire votre demande et nos réponses sans portefeuille.",
+  "Loading conversation…": "Chargement de la conversation…",
+  "Look up a support request": "Rechercher une demande d’assistance",
+  "Open your wallet inbox": "Ouvrir la boîte de réception de votre portefeuille",
+  "Read conversation": "Lire la conversation",
+  "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "Lisez les réponses ici avec votre numéro de référence, sans portefeuille. Toute personne disposant de ce numéro peut lire la conversation ; gardez-le donc confidentiel. Les demandes envoyées après connexion figurent aussi dans la boîte de réception de ce portefeuille. Aucun e-mail n’est envoyé. Les champs marqués d’un * sont obligatoires.",
+  "Submitter": "Auteur de la demande",
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "Cette vue est en lecture seule. Pour publier un nouveau message, connectez un portefeuille et identifiez-vous avec celui-ci. Vous pouvez répondre dans la boîte de réception aux demandes liées à ce portefeuille."
 }

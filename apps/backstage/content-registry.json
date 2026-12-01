@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5144,
+    "uniqueRecords": 5153,
     "mappedCalls": 2408,
     "exceptions": 67,
     "validationFindings": 0,
@@ -2200,7 +2200,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 122,
+          "line": 141,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3649,7 +3649,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 90,
+          "line": 109,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5381,7 +5381,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 130,
+          "line": 149,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6938,7 +6938,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 120,
+          "line": 139,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -8071,7 +8071,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 132,
+          "line": 151,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -8432,7 +8432,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 96,
+          "line": 115,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13634,7 +13634,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 125,
+          "line": 144,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13789,7 +13789,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 133,
+          "line": 152,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15164,7 +15164,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 128,
+          "line": 147,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15851,7 +15851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 100,
+          "line": 119,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17980,7 +17980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 113,
+          "line": 132,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18262,26 +18262,6 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 46,
           "page": "migration",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.28304e8f4817a46b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند.",
-      "en": "We store your request securely. Replies appear in your message thread, which you open with the wallet that is signed in when you send it. Fields marked * are required.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 67,
-          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -19726,6 +19706,26 @@
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2b486b0dcfb912d9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خواندن گفت‌وگو",
+      "en": "Read conversation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 91,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -22787,7 +22787,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 110,
+          "line": 129,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23230,7 +23230,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 99,
+          "line": 118,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27742,6 +27742,26 @@
       ]
     },
     {
+      "key": "react.3d23cbf4b98b29d4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بارگذاری گفت‌وگو ممکن نشد. لطفاً دوباره تلاش کن.",
+      "en": "Could not load the conversation. Please try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 94,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3d2ab2fe7e183ba4",
       "namespace": "react",
       "area": "Website",
@@ -29265,6 +29285,26 @@
       ]
     },
     {
+      "key": "react.407e9d7cde8fed56",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این بخش فقط خواندنی است. برای ارسال پیام جدید، کیف پول را متصل کن و وارد شو. می‌توانی در صندوق پیام به درخواست‌های مرتبط با همان کیف پول پاسخ بدهی.",
+      "en": "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 95,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.407eb9cb16862543",
       "namespace": "react",
       "area": "Website",
@@ -30336,6 +30376,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.43942a8906929c31",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پیگیری درخواست پشتیبانی",
+      "en": "Look up a support request",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 89,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -35516,7 +35576,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 126,
+          "line": 145,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37949,7 +38009,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 107,
+          "line": 126,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38810,7 +38870,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 127,
+          "line": 146,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38990,7 +39050,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 95,
+          "line": 114,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41055,7 +41115,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 91,
+          "line": 110,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43443,8 +43503,15 @@
       "en": "Waiting for your reply",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 103,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 52,
@@ -45880,7 +45947,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 112,
+          "line": 131,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50172,7 +50239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 116,
+          "line": 135,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53525,7 +53592,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 93,
+          "line": 112,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61258,6 +61325,26 @@
       ]
     },
     {
+      "key": "react.8d568abcfd38d460",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شمارهٔ پیگیری‌ات را محرمانه نگه دار. آن را در بخش پیگیری زیر وارد کن تا درخواست و پاسخ‌های ما را بدون کیف پول بخوانی.",
+      "en": "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 82,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8d5c6deba2b25369",
       "namespace": "react",
       "area": "Website",
@@ -63340,7 +63427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 94,
+          "line": 113,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63501,7 +63588,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 134,
+          "line": 153,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63801,7 +63888,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 115,
+          "line": 134,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64679,6 +64766,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9597e97436848508",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در حال بارگذاری گفت‌وگو…",
+      "en": "Loading conversation…",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 92,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -67894,7 +68001,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 124,
+          "line": 143,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71837,7 +71944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 109,
+          "line": 128,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75248,26 +75355,6 @@
       ]
     },
     {
-      "key": "react.ad91605a63be2c40",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود.",
-      "en": "Your reference number is below. Keep it for follow-up; our reply appears in your message thread.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 82,
-          "page": "company",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.ad932e86be237d60",
       "namespace": "react",
       "area": "Website",
@@ -75531,8 +75618,15 @@
       "en": "Openfund support",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 99,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 156,
@@ -76308,8 +76402,15 @@
       "en": "New",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 102,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 51,
@@ -76510,6 +76611,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.afea050e2baaae28",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گفت‌وگو پیدا نشد. شمارهٔ پیگیری را بررسی کن.",
+      "en": "Conversation not found. Check your reference number.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 93,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -77580,7 +77701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 129,
+          "line": 148,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78584,6 +78705,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 457,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b5a8f5d1b1a05105",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شمارهٔ پیگیری را برای خواندن گفت‌وگو وارد کن. هرکس این شماره را داشته باشد می‌تواند آن را بخواند؛ محرمانه نگهش دار.",
+      "en": "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 90,
+          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -80078,8 +80219,15 @@
       "en": "Support conversation",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 98,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 146,
@@ -83135,7 +83283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 111,
+          "line": 130,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83912,8 +84060,15 @@
       "en": "In progress",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 102,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 51,
@@ -86794,6 +86949,13 @@
           "line": 42,
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 96,
+          "page": "company",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -89917,7 +90079,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 114,
+          "line": 133,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90000,6 +90162,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 418,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d1305c5fc381d437",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخ‌ها را همین‌جا با شمارهٔ پیگیری و بدون کیف پول بخوان. هرکس این شماره را داشته باشد می‌تواند گفت‌وگو را بخواند؛ پس آن را محرمانه نگه دار. درخواست‌هایی که هنگام ورود ارسال می‌کنی در صندوق همان کیف پول هم نمایش داده می‌شوند. ایمیلی ارسال نمی‌شود. فیلدهای ستاره‌دار الزامی‌اند.",
+      "en": "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 67,
+          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -90125,7 +90307,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 101,
+          "line": 120,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92586,7 +92768,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 92,
+          "line": 111,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94262,6 +94444,26 @@
       ]
     },
     {
+      "key": "react.dae61d3168d4cfb3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن صندوق کیف پول",
+      "en": "Open your wallet inbox",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 97,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.db06f39cf13fea52",
       "namespace": "react",
       "area": "Global Content",
@@ -94869,7 +95071,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 97,
+          "line": 116,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96559,7 +96761,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 121,
+          "line": 140,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97643,8 +97845,15 @@
       "en": "Resolved",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 103,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 52,
@@ -101095,8 +101304,15 @@
       "en": "Closed",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 103,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
           "line": 52,
@@ -103207,7 +103423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 106,
+          "line": 125,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103307,7 +103523,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 131,
+          "line": 150,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106660,6 +106876,26 @@
       ]
     },
     {
+      "key": "react.f8d369db01a2ed2d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فرستندهٔ درخواست",
+      "en": "Submitter",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/contactContent.ts",
+          "line": 100,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f8d65a2b7245f4cf",
       "namespace": "react",
       "area": "Global Content",
@@ -106732,7 +106968,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 105,
+          "line": 124,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107809,7 +108045,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 98,
+          "line": 117,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108232,7 +108468,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/contactContent.ts",
-          "line": 108,
+          "line": 127,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110789,7 +111025,7 @@
     },
     {
       "component": "apps/web-react/src/features/company/Contact.tsx",
-      "line": 192,
+      "line": 193,
       "page": "company",
       "route": "/:locale/*",
       "reason": "aria-hidden-not-rendered-copy",
@@ -110797,7 +111033,7 @@
     },
     {
       "component": "apps/web-react/src/features/company/Contact.tsx",
-      "line": 253,
+      "line": 254,
       "page": "company",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -110805,7 +111041,7 @@
     },
     {
       "component": "apps/web-react/src/features/company/Contact.tsx",
-      "line": 288,
+      "line": 289,
       "page": "company",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",
