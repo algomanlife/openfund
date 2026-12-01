@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { intlLocale } from '../../i18n/locales'
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -62,7 +63,7 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
     <div className="of-dashboard-heading">
       <div>
         <span className="of-eyebrow">{t("ارزیابی چالش", "Challenge evaluation")}</span>
-        <h2>{view.planName}</h2>
+        <h2>{planDisplayName(locale, view.planName)}</h2>
         <bdi>{status}{stage}</bdi>
       </div>
       {view.status === "created" && <button className="of-challenge-start" onClick={start} disabled={starting}>

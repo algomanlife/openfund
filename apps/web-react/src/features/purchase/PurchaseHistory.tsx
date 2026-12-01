@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { dirOf, normalizeLocale, pickRecord, intlLocale } from '../../i18n/locales'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -85,7 +86,7 @@ export default function PurchaseHistory() {
           <tbody>
             {rows.map(o => (
               <tr key={o.id}>
-                <td><Link to={`/${locale}/checkout?order=${o.id}`}><b>{pickRecord(locale, planBySlug(o.plan_slug)?.name) || o.plan_name}</b></Link></td>
+                <td><Link to={`/${locale}/checkout?order=${o.id}`}><b>{planDisplayName(locale, { slug: planBySlug(o.plan_slug) ? o.plan_slug : null, name: o.plan_name })}</b></Link></td>
                 <td dir="ltr">{fmtMoney(o.account_size_usd)}</td>
                 <td dir="ltr">{fmtMoney(o.price_usd)}{o.coupon_code ? <small className="of-purchase-coupon"> ({o.coupon_code} −{fmtMoney(o.discount_usd || 0)})</small> : null}</td>
                 <td>

@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { dirOf, intlLocale, normalizeLocale, pick } from '../../i18n/locales'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -158,7 +159,7 @@ export default function WithdrawalsPage() {
         <h3>{t('بررسی ارزیابی‌های قبول‌شده', 'Passed evaluation review')}</h3>
         <ul className="of-reward-list">
           {status.reviews.map(r => <li key={r.id}>
-            <span>{r.planName}{r.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(r.accountSizeUsd)}</bdi></span>
+            <span>{planDisplayName(locale, r.planName)}{r.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(r.accountSizeUsd)}</bdi></span>
             <span className={`of-status-pill of-status-${r.review === 'approved' ? 'approved' : r.review === 'rejected' ? 'cancelled' : 'pending'}`}>
               {r.review === 'approved' ? t('تأییدشده — حساب فاندشدهٔ دمو فعال است', 'Approved — funded demo account active')
                 : r.review === 'rejected' ? t('ردشده', 'Rejected') : t('در انتظار بررسی دستی', 'Awaiting manual review')}
@@ -171,7 +172,7 @@ export default function WithdrawalsPage() {
       </section>}
 
       {status && (status.awaitingCycle || []).map(a => <section className="of-reward-block" key={a.id}>
-        <h3>{a.planName}{a.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(a.accountSizeUsd)}</bdi> — {t('انتخاب چرخهٔ پاداش', 'Choose your reward cycle')}</h3>
+        <h3>{planDisplayName(locale, a.planName)}{a.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(a.accountSizeUsd)}</bdi> — {t('انتخاب چرخهٔ پاداش', 'Choose your reward cycle')}</h3>
         <p className="of-page-note">{t('حساب فاندشدهٔ دموی تو آماده است. یک چرخهٔ پاداش را یک بار انتخاب کن؛ حساب پس از انتخاب فعال می‌شود و چرخه دیگر تغییر نمی‌کند.',
           'Your funded demo account is ready. Choose one reward cycle, once: the account starts after the choice and the cycle can never be changed.')}</p>
         <fieldset className="of-reward-cycles">
@@ -185,7 +186,7 @@ export default function WithdrawalsPage() {
       </section>)}
 
       {status && status.funded.map(f => <section className="of-reward-block" key={f.id}>
-        <h3>{f.planName}{f.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(f.accountSizeUsd)}</bdi> — {t('موجودی', 'Balance')} <bdi dir="ltr">{fmtMoney(f.balance)}</bdi></h3>
+        <h3>{planDisplayName(locale, f.planName)}{f.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(f.accountSizeUsd)}</bdi> — {t('موجودی', 'Balance')} <bdi dir="ltr">{fmtMoney(f.balance)}</bdi></h3>
         <dl className="of-reward-checks">
           <div><dt>{t('موجودی خالص', 'Equity')}</dt><dd>{f.equity == null ? '—' : fmtMoney(f.equity)}</dd></div>
           <div><dt>{checkLabel.profit}</dt><dd>{fmtMoney(f.realizedPnl)}</dd></div>
@@ -239,7 +240,7 @@ export default function WithdrawalsPage() {
                 <tr key={w.id}>
                   <td dir="ltr">{fmtMoney(w.amount_usd)}</td>
                   <td><span className={`of-status-pill of-status-${STATUS_CLASS[w.status] || 'pending'}`}>{statusLabel[w.status] || w.status}</span></td>
-                  <td>{w.plan_name || '—'}{w.test_mode && ` · ${testLabel}`}</td>
+                  <td>{w.plan_name ? planDisplayName(locale, w.plan_name) : '—'}{w.test_mode && ` · ${testLabel}`}</td>
                   <td>{fmtDate(w.requested_at)}</td>
                   <td>{fmtDate(w.reviewed_at)}</td>
                   <td dir="ltr">{w.status === 'paid' ? (w.payout_ref || '—') : '—'}</td>

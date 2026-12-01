@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url'
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
 import QRCode from 'qrcode'
 import { publicOrigin } from './public-origin.js'
+import { planHalves } from '../../packages/openfund-certificates/plan-name.mjs'
 import { CERTIFICATE_SIZE, PALETTES, drawCertificate } from '../../packages/openfund-certificates/paint.mjs'
 
 /* the source tree has public/assets; the release payload ships the built react/assets */
@@ -71,7 +72,7 @@ export async function renderCertificateImage(row, { origin = publicOrigin() } = 
   const canvas = createCanvas(CERTIFICATE_SIZE, CERTIFICATE_SIZE)
   drawCertificate({ canvas, createCanvas, mark, qr, kind: row.kind, locale: 'en',
     /* the issued state: a later revocation never changes the recorded image */
-    certificate: { serial: row.serial, kind: row.kind, status: 'valid', holder: row.holder, plan: row.plan,
+    certificate: { serial: row.serial, kind: row.kind, status: 'valid', holder: row.holder, plan: planHalves(row.plan).en || 'Challenge account',
       amount: String(row.amount), currency: row.currency, issuedAt: new Date(row.issued_at).toISOString() },
     t: key => CERTIFICATE_IMAGE_COPY[key],
     /* CSS picks the 400 face for weight 500; Skia keeps one face per family

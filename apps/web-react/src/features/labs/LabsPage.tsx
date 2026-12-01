@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
@@ -88,7 +89,7 @@ export default function LabsPage() {
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
   const drops = data && data !== 'error' ? data : null
   const active = drops?.current[0] ?? null
-  const planName = (name: string) => (locale === 'fa' ? name.split(' — ')[0] : name.split(' — ').pop()) || name
+  const planName = (name: string) => planDisplayName(locale, name)
 
   return <InformationShell page="labs" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
     <section className="lb-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>

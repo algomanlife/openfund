@@ -1,3 +1,4 @@
+import { planDisplayName } from '../../data/planNames'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
@@ -111,7 +112,7 @@ export default function TradingObjectivesPage() {
   const stages = useMemo(() => (r ? progression(r) : ['evaluation', 'verification', 'wallet', 'agreement', 'funded'] as const), [r])
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
   /* the catalog name is "fa — en"; show the reader's half (as checkout does) */
-  const planName = (p: Plan) => (locale === 'fa' ? p.names?.fa : p.names?.en) || (locale === 'fa' ? p.name.split(' — ')[0] : p.name.split(' — ').pop()) || p.name
+  const planName = (p: Plan) => planDisplayName(locale, p)
   const stageLabel = { evaluation: c.sEvaluation, verification: c.sVerification, wallet: c.sWallet, agreement: c.sAgreement, funded: c.sFunded }
 
   return <InformationShell page="trading-objectives" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>

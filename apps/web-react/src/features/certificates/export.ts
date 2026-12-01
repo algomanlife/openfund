@@ -1,5 +1,6 @@
 import QRCode from 'qrcode'
 import { CERTIFICATE_SIZE, drawCertificate } from '../../../../../packages/openfund-certificates/paint.mjs'
+import { planDisplayName } from '../../data/planNames'
 import { pickRecord, type AppLocale } from '../../i18n/locales'
 import { certificateCopy as copy, type Certificate, type CertificateKind } from './content'
 export const verificationUrl = (serial: string, locale: AppLocale) => new URL(`/${locale}/certificate-verification?serial=${encodeURIComponent(serial)}`, window.location.origin).href
@@ -31,7 +32,8 @@ export async function paintCertificate(canvas: HTMLCanvasElement, certificate: C
     qr = document.createElement('canvas')
     await QRCode.toCanvas(qr, verificationUrl(certificate.serial, locale), { width: 300, margin: 2, errorCorrectionLevel: 'M' })
   }
-  drawCertificate({ canvas, mark, qr, certificate, kind, locale,
+  drawCertificate({ canvas, mark, qr, kind, locale,
+    certificate: certificate && { ...certificate, plan: planDisplayName(locale, certificate.plan) },
     createCanvas: (width, height) => { const layer = document.createElement('canvas'); layer.width = width; layer.height = height; return layer },
     t: (key: keyof typeof copy) => pickRecord(locale, copy[key]),
     fontStack: () => `'Dastkhat Certificate', 'Ubuntu Certificate', system-ui, sans-serif` })

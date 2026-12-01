@@ -39,8 +39,10 @@ function wrap(ctx, text, max) {
   if (current) lines.push(current)
   return lines
 }
-const money = (amount, currency) => {
-  const value = Number(amount).toLocaleString('en-US', { minimumFractionDigits: Number(amount) % 1 ? 2 : 0, maximumFractionDigits: 2 })
+/* amounts and dates use the same digits as the language of the certificate */
+const numberLocale = locale => locale === 'fa' ? 'fa-IR' : locale === 'en' ? 'en-GB' : locale
+const money = (amount, currency, locale) => {
+  const value = Number(amount).toLocaleString(numberLocale(locale), { minimumFractionDigits: Number(amount) % 1 ? 2 : 0, maximumFractionDigits: 2 })
   /* LRI…PDI keeps the currency sign on the correct side inside RTL lines */
   return '⁦' + (currency === 'USD' ? `$${value}` : `${value} ${currency}`) + '⁩'
 }
@@ -126,12 +128,12 @@ export function drawCertificate({ canvas, createCanvas, mark, qr, certificate, k
     y = paragraph(t(`${kind}Body`), y, 2.25 * u, '#eef5f1', 700, 74 * u) + 1.8 * u
     const label = `${t('accountSize')}:`
     ctx.font = font(3.4 * u)
-    if (certificate) line(`${label} ${money(certificate.amount, certificate.currency)}  ·  ⁨${certificate.plan}⁩`, y, 3.2 * u, p.soft)
+    if (certificate) line(`${label} ${money(certificate.amount, certificate.currency, locale)}  ·  ⁨${certificate.plan}⁩`, y, 3.2 * u, p.soft)
     else { line(label, y, 3.4 * u, p.soft); bar(S / 2, y + 4.2 * u, 16 * u, 3.6 * u, p.accent + '44') }
   } else {
     line(t('totalPayout'), y, 4.2 * u, p.soft)
     y += 10 * u
-    if (certificate) line(money(certificate.amount, certificate.currency), y, 10 * u, p.accent, 700)
+    if (certificate) line(money(certificate.amount, certificate.currency, locale), y, 10 * u, p.accent, 700)
     else bar(S / 2, y - 3.4 * u, 26 * u, 8 * u, p.accent + '44')
     if (certificate) line(certificate.plan, y + 5 * u, 2.6 * u, p.soft)
   }
@@ -145,7 +147,7 @@ export function drawCertificate({ canvas, createCanvas, mark, qr, certificate, k
   ctx.font = font(2.2 * u); ctx.fillStyle = '#ffffffcc'
   ctx.textAlign = rtl ? 'right' : 'left'
   ctx.save(); ctx.direction = 'ltr'; ctx.textAlign = rtl ? 'right' : 'left'; ctx.fillText('openfund.cloud', rtl ? S - 7 * u : 7 * u, fy); ctx.restore()
-  const date = (s) => new Date(s).toLocaleDateString(locale === 'fa' ? 'fa-IR' : locale === 'en' ? 'en-GB' : locale, { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' })
+  const date = (s) => new Date(s).toLocaleDateString(numberLocale(locale), { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' })
   ctx.textAlign = rtl ? 'left' : 'right'
   const dateX = rtl ? 7 * u : S - 7 * u
   if (certificate) ctx.fillText(`${t('issueDate')}: ${date(certificate.issuedAt)}`, dateX, fy)
