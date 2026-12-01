@@ -75,7 +75,7 @@ test('the public page lists no unreleased app downloads and eight service credit
   const doc = new JSDOM(read('apps/web-react/src/pages/landing-body.html')).window.document
   assert.equal(doc.querySelectorAll('#desktop, .desktop-btns').length, 0)
   assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 8)
-  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'TradingView', 'GMX', 'Render', 'Bitpin', 'Hyperliquid', 'Arbitrum Sepolia'])
+  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'Forex Factory', 'GMX', 'Render', 'Bitpin', 'Hyperliquid', 'Arbitrum Sepolia'])
   /* ADR 0063: the on-chain records network, official logomark (unchanged Offchain Labs SVG) */
   const arbitrum = doc.querySelector('.credits-row a[href="https://sepolia.arbiscan.io"]')
   assert.ok(arbitrum.querySelector('img[src="assets/arbitrum-logo.svg"]'))

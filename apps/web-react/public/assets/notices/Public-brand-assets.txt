@@ -23,10 +23,9 @@ The VELA_MARK_SVG Morning Star mark is taken from upstream's identity-kit
 paths with its original viewBox; currentColor is resolved to native black
 on the common neutral logo canvas. See Vela-Apache-2.0.txt and Vela-NOTICE.txt.
 
-TradingView: tradingview-mark.svg uses the unchanged official mark path from
-the existing tradingview-logo.svg (last path), with a tight mark-only viewBox.
-https://www.tradingview.com/branding/
-See TradingView-logo-LICENSE.txt. The existing wordmark asset is preserved.
+Economic calendar icon: economic-calendar.svg is an original Openfund line
+icon for the Forex Factory source link, not a third-party provider logo.
+The existing TradingView wordmark licence remains with its retained source asset.
 Gains and Render: existing official vector files and colors remain unchanged.
 https://gains.trade/  https://render.com/brand
 
@@ -39,7 +38,7 @@ https://bitpin.ir/assets/logo/bitpin.svg  https://bitpin.ir
 Displayed as a market-data credit only; it does not indicate a commercial
 agreement or a live integration status. Bitpin trademark/brand guidelines apply.
 
-All footer service logos (Gains, Vela, TradingView, GMX, Render, Liara,
+All footer service icons (Gains, Vela, Forex Factory, GMX, Render, Liara,
 Bitpin, Hyperliquid) use one neutral wrapper; no CSS color filters. DePay
 remains the checkout payment widget and is no longer listed in the footer.
 Community destinations remain owner-configured. No Telegram, Discord or

@@ -262,7 +262,7 @@ async function walletDisclosureFits(page){
    /* the Resources banner is a container (owner fix 3): its main link plus three desktop platform badges */
    check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`]));
    check(prefix+' desktop platform badges', JSON.stringify(await page.locator('#website-resources a.mega-platform').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify(['macos', 'windows', 'linux'].map(p => `/${locale}/apps#download-${p}`)));
-   const tv=page.locator('.credits-row a[href="https://www.tradingview.com/news/"]');await tv.waitFor();
+   const tv=page.locator('.credits-row a[href="https://www.forexfactory.com/calendar"]');await tv.waitFor();
    check(prefix+' TradingView description',(await tv.innerText()).includes(locale==='fa'?'اطلاعات و اخبار بازارها':'Market Data & News'));
    check(prefix+' redundant external label removed',!(/منبع خارجی|External resource/.test(await tv.innerText())));
    check(prefix+' eight service references incl. Render, Bitpin, Hyperliquid and Arbitrum Sepolia',await page.locator('.credits-row .render-credit').count()===8&&await page.locator('.credits-row a[href="https://hyperliquid.xyz"]').count()===1&&await page.locator('.credits-row a[href="https://bitpin.ir"]').count()===1&&await page.locator('.credits-row a[href="https://render.com"]').count()===1&&await page.locator('.credits-row a[href="https://liara.ir"]').count()===0);

@@ -14,7 +14,7 @@ export const SITE_LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 
 /** route → locales that publish it (the whitepaper is a fa/en publication) */
 export const PUBLIC_SITE_ROUTES = [
-  'home', 'challenges', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access',
+  'home', 'challenges', 'news', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access',
   'ambassador', 'governance', 'faq', 'tools', 'learn', 'learn/glossary', 'referral', 'whitepaper', 'campaign', 'about', 'contact', 'apps', 'roadmap', 'developers', 'bug-bounty', 'airdrop', 'smart-contracts', 'terms', 'privacy',
   'tournament', 'tournament/terms', 'trading-objectives', 'labs', 'migrate', 'certificate-verification',
 ]

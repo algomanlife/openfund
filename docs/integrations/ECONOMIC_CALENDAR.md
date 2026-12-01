@@ -140,3 +140,20 @@ first such error. Forecast/Previous and Actual are only values observed at the
 source, never inferred. Missing descriptions are not invented; any descriptions
 provided by the source or editorial translations remain text-only. Native
 editorial review is still separate acceptance.
+
+
+## Website and terminal news replacement
+
+The website menu links to /:locale/news for every supported locale. The page
+and the existing terminal News tab share the same same-origin calendar panel,
+localized events, filter behavior and theme tokens. The old news provider’s
+footer destination and script/frame CSP origins are removed. Historic decisions
+retain their dated implementation description.
+
+The real-source workflow builds the complete application, starts the backend
+on its disposable PostgreSQL database and runs e2e/test-news-replacement.cjs.
+It checks the rendered website and terminal iframe in eight locales, both
+themes, desktop/mobile layouts, actual/forecast/previous values against the
+real API response, attribution and absence of old news requests. No calendar
+request is intercepted and no synthetic event is substituted. Source access
+restrictions cause real-data acceptance to fail; they are not bypassed.

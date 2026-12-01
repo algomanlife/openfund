@@ -7564,6 +7564,54 @@
       "capturedAt": "2026-11-28T18:41:30.455827+00:00",
       "state": "English gateway on a phone: hero line, black hole in the system plane, three actions and the sound toggle.",
       "sha256": "a5af2f366d97cb95dce754bfe8a60fe2e18cd183f4435e5b035f1cff350c6f09"
+    },
+    {
+      "file": "news-replacement/news-fa.png",
+      "route": "/fa/news",
+      "viewport": {
+        "width": 1200,
+        "height": 630
+      },
+      "session": "anonymous; no wallet connected",
+      "capturedAt": "2026-12-01T09:57:13.877692+00:00",
+      "state": "Actual built React application on loopback; genuine previously retrieved Forex Factory observations via read-only in-memory view. Cache staleness remains visible. This is presentation evidence, not fresh upstream or PostgreSQL acceptance.",
+      "sha256": "3fecb1b06ae02f642336dec2442d7cbbad67a5d918ac6d539099c0bdbad8e509"
+    },
+    {
+      "file": "news-replacement/news-en.png",
+      "route": "/en/news",
+      "viewport": {
+        "width": 1200,
+        "height": 630
+      },
+      "session": "anonymous; no wallet connected",
+      "capturedAt": "2026-12-01T09:57:14.294592+00:00",
+      "state": "Actual built React application on loopback; genuine previously retrieved Forex Factory observations via read-only in-memory view. Cache staleness remains visible. This is presentation evidence, not fresh upstream or PostgreSQL acceptance.",
+      "sha256": "c5e312dff8da6694925adfe14bca6d9e13b8efe5856dc3c76e8244141f77e45f"
+    },
+    {
+      "file": "news-replacement/terminal-fa.png",
+      "route": "/fa/prop/trade",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "session": "anonymous; no wallet connected",
+      "capturedAt": "2026-12-01T09:58:22.423258+00:00",
+      "state": "Actual built React application on loopback; genuine previously retrieved Forex Factory observations via read-only in-memory view. Cache staleness remains visible. This is presentation evidence, not fresh upstream or PostgreSQL acceptance.",
+      "sha256": "8904245b0d0ca2103a51dad2bf2308895c99e591e0d97dabd4ea4ac189e3b052"
+    },
+    {
+      "file": "news-replacement/news-ar-mobile.png",
+      "route": "/ar/news",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous; no wallet connected",
+      "capturedAt": "2026-12-01T09:58:33.022919+00:00",
+      "state": "Actual built React application on loopback; genuine previously retrieved Forex Factory observations via read-only in-memory view. Cache staleness remains visible. This is presentation evidence, not fresh upstream or PostgreSQL acceptance.",
+      "sha256": "8dafff6fc7f909be4661dea6ebaf3e674753658f33f7f8fba1197a336489b24c"
     }
   ],
   "finalIntegration": {

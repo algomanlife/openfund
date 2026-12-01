@@ -536,3 +536,23 @@ verified paid reference prices; security acceptance; native indicator/device,
 editorial and accessibility review; and final owner release readiness. Source
 implementation, merged CI, production rollout and independent acceptance are
 separate milestones. This record does not mark all nineteen workstreams complete.
+
+
+## Complete news surface replacement follow-up
+
+The public route /:locale/news and its desktop/mobile navigation links now
+share the actual Forex Factory panel with the existing terminal News tab.
+The obsolete news footer destination/icon and news script/frame CSP origins
+are removed. Shared calendar styling preserves both themes and RTL.
+
+Local production build, full TypeScript and strict leaves passed. Browser
+inspection of the actual built React routes verified 198 genuine previously
+retrieved events on the Persian website and terminal News tab; Arabic light
+theme at 390 px retained RTL without document overflow. These captures use a
+read-only in-memory view of the prior real retrieval, visibly marked stale;
+they do not establish fresh retrieval or database persistence. The real-source
+Actions job now builds the full app and runs the website/terminal browser
+test on its actual freshly scraped PostgreSQL cache. Exact-head CI remains
+required. Native Chromium launch hit a macOS Mach port restriction locally;
+the available app browser supplied the visual inspection without changing
+system security settings.

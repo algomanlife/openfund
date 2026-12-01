@@ -106,7 +106,7 @@ const { EDITORIAL_ROUTES } = compileModule('src/cms/editorialRoutes.ts')
 const { EDITORIAL_SURFACES, FORBIDDEN_EDITORIAL_COLLECTIONS, EDITORIAL_LOCALES } = compileModule('src/cms/editorialSurfaces.ts')
 const VIEW_AREAS = {
   'root-redirect': [], home: ['home'], challenges: ['global'], 'payout-operations': ['purchase'], checkout: ['purchase'],
-  campaign: ['campaign'], markets: ['markets'], rulebook: ['rulebook'], transparency: ['transparency'],
+  campaign: ['campaign'], news: ['news'], markets: ['markets'], rulebook: ['rulebook'], transparency: ['transparency'],
   governance: ['governance'], 'governance-new': ['governance'], 'governance-workspace': ['governance'], 'governance-proposal': ['governance'],
   'economy-redirect': [], 'revenue-model': ['economy'], 'live-market-access': ['economy'], ambassador: ['partners'], coach: ['partners'],
   whitepaper: ['whitepaper'], 'certificate-verification': ['certificates'], applications: ['applications'], roadmap: ['roadmap'], tournament: ['tournament'], 'trading-objectives': ['objectives'], labs: ['labs'], 'bug-bounty': ['bounty'], airdrop: ['airdrop'], 'smart-contracts': ['contracts'], terms: ['legal'], privacy: ['legal'], migrate: ['migration'], search: ['search'],

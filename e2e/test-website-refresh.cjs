@@ -196,7 +196,7 @@ async function realThemeClicks(browser) {
       check(`${tag} images load`, await page.locator('.credits-row img,.community-button img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0)));
       check(`${tag} official images preserve geometry`, await page.locator('.credits-row img,.community-button img').evaluateAll(images => images.every(img => getComputedStyle(img).objectFit === 'contain')));
       const destinations = await page.locator('.credits-row > a').evaluateAll(links => links.map(a => a.href));
-      check(`${tag} truthful service destinations`, ['https://gains.trade/', 'https://www.tradingview.com/news/', 'https://gmx.io/'].every(url => destinations.includes(url)));
+      check(`${tag} truthful service destinations`, ['https://gains.trade/', 'https://www.forexfactory.com/calendar', 'https://gmx.io/'].every(url => destinations.includes(url)));
       check(`${tag} GMX market-data description`, (await page.locator('.credits-row a[href="https://gmx.io/"]').innerText()).includes(locale === 'fa' ? 'داده‌های بازار' : 'Market data'));
       /* owner decision 2026-11-29: Shiraz and the Iran address appear in the Persian version only */
       const creditText = await page.locator('footer .footer-love').innerText()

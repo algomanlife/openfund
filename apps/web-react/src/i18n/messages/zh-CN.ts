@@ -1,6 +1,10 @@
 /* Simplified Chinese interface strings, keyed by the English source text.
    Trading symbols, tickers, currency codes and numbers are never translated. */
 export const zhCN: Record<string, string> = {
+  "Economic news": "经济新闻",
+  "Historical and upcoming economic events from Forex Factory.": "来自 Forex Factory 的历史及即将公布的经济事件。",
+  "Forex Factory economic calendar": "Forex Factory 经济日历",
+  "Economic events from Forex Factory.": "来自 Forex Factory 的经济事件。",
   '1 phase': '1 个阶段',
   '2 phases': '2 个阶段',
   '100% monthly': '100% 每月',

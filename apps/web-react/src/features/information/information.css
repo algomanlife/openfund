@@ -221,7 +221,6 @@ html[lang=en] .information-page .info-hero h1{font-size:58px;letter-spacing:-2px
 .openfund-header .navlinks > a, .openfund-header .resources-toggle { white-space:nowrap; }
 .openfund-header .nav-actions { min-width:0; gap:8px; }
 .openfund-header #wallet-root { flex:0 0 auto; }
-.tradingview-credit small { font-size:10px; opacity:.75; }
 /* Width-aware navigation (navigation.ts fitNavigation): the header measures
    whether every label and action fits on one row; when they do not, it uses
    the menu button. The 1000px rule below is the no-script fallback. The
