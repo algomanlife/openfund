@@ -17,6 +17,8 @@ import DirArrow from '../../ui/DirArrow'
 
 type Locale = import('../../i18n/locales').AppLocale
 
+const cycleName = { weekly: text('Weekly', 'هفتگی'), biweekly: text('Bi-weekly', 'دوهفته‌ای'), on_demand: text('On demand', 'درخواستی') }
+
 function CatalogTable({ locale, plans }: { locale: Locale; plans: ChallengePlan[] }) {
   const pct = (v: number) => `${number(v, locale)}${pick(locale, '٪', '%')}`
   const sizesList = (sizes: number[]) => sizes.map(s => number(s, locale)).join(' / ')
@@ -27,9 +29,9 @@ function CatalogTable({ locale, plans }: { locale: Locale; plans: ChallengePlan[
     `${pct(p.dailyLossPct)} / ${pct(p.maxTotalLossPct)}${p.drawdownMode === 'trailing' ? pick(locale, ' شناور', ' trailing') : ''}`
   const split = (p: ChallengePlan) => p.free
     ? text('None (trial)', 'ندارد (تست)')[locale]
-    : `${pct(p.profitSplitPct)}${p.profitSplitMonthlyPct ? ` · ${pct(p.profitSplitMonthlyPct)}${pick(locale, ' ماهانه', ' monthly')}` : ''}`
+    : p.rewardCycles.map(c => `${cycleName[c.key][locale]} ${pct(c.splitPct)}`).join(' · ')
   return <section className="rule-section" id="configurations" tabIndex={-1}>
-    <div className="rule-section-meta"><span className="section-number">{number(0, locale, { minimumIntegerDigits: 2 })} /</span><span className="pill status-draft">{labels.draft[locale]}</span></div>
+    <div className="rule-section-meta"><span className="section-number">{number(0, locale, { minimumIntegerDigits: 2 })} /</span></div>
     <h2>{text('Challenge configurations', 'ترکیب‌های چلنج')[locale]}</h2>
     <p>{text('The configurations below are the published product structure — the same catalog that renders the landing builder and the comparison table. Terms are conditions of the challenge; fee values are the published nominal prices.',
       'ترکیب‌های زیر ساختار منتشرشدهٔ محصول‌اند — همان فهرستی که حساب‌ساز و جدول مقایسهٔ صفحهٔ چلنج‌ها را می‌سازد. شرایط، شرایطِ همان چلنج‌اند و مبالغ، قیمت‌های اسمی منتشرشده.')[locale]}</p>
@@ -101,8 +103,6 @@ export default function Rulebook() {
       accent={meta?.subtitle[locale] || ''}
       intro={intro}>
       <div className="info-hero-meta">
-        <span className="pill">{labels.draft[locale]}</span>
-        <span>{labels.updated[locale]}</span>
         <span>{number(sections.length, locale)} {text('sections', 'بخش')[locale]}</span>
       </div>
       <div className="hero-actions">
@@ -141,7 +141,7 @@ export default function Rulebook() {
         </select></label>
 
         {sections.map((section, i) => <section className="rule-section" id={section.id} key={section.id} tabIndex={-1} aria-labelledby={`${section.id}-heading`}>
-          <div className="rule-section-meta"><span className="section-number">{number(i + 1, locale, { minimumIntegerDigits: 2 })} /</span><span className={`pill status-${section.status}`}>{labels[section.status][locale]}</span></div>
+          <div className="rule-section-meta"><span className="section-number">{number(i + 1, locale, { minimumIntegerDigits: 2 })} /</span></div>
           <h2 id={`${section.id}-heading`}><a href={`#${section.id}`} onClick={e => { e.preventDefault(); jumpTo(section.id) }}>{section.title[locale]}</a></h2>
           {section.paragraphs.map((p, index) => <p key={index}>{p[locale]}</p>)}
           {section.formula && <div className="formula-block"><span>{text('Condition formula · terms of record', 'فرمول شرایط · شرایط مرجع')[locale]}</span><pre dir="ltr">{section.formula}</pre></div>}

@@ -106,7 +106,7 @@ export default function WithdrawalsPage() {
     try {
       const r = await apiFetch(`/rewards/accounts/${id}/cycle`, { method: 'POST', body: JSON.stringify({ cycle }) })
       if (!r.ok) setError(t('ثبت چرخهٔ پاداش ناموفق بود.', 'Could not save the reward cycle.'))
-      else setNotice(t('چرخهٔ پاداش ثبت شد و حساب فاندشدهٔ دمو فعال است. این انتخاب دیگر تغییر نمی‌کند.', 'Reward cycle saved and the funded demo account is active. This choice cannot be changed.'))
+      else setNotice(t('چرخهٔ پاداش ثبت شد و حساب فاندشدهٔ شبیه‌سازی‌شده فعال است. این انتخاب دیگر تغییر نمی‌کند.', 'Reward cycle saved and the funded simulated account is active. This choice cannot be changed.'))
       await load()
     } finally { setBusy(false) }
   }
@@ -161,20 +161,20 @@ export default function WithdrawalsPage() {
           {status.reviews.map(r => <li key={r.id}>
             <span>{planDisplayName(locale, r.planName)}{r.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(r.accountSizeUsd)}</bdi></span>
             <span className={`of-status-pill of-status-${r.review === 'approved' ? 'approved' : r.review === 'rejected' ? 'cancelled' : 'pending'}`}>
-              {r.review === 'approved' ? t('تأییدشده — حساب فاندشدهٔ دمو فعال است', 'Approved — funded demo account active')
+              {r.review === 'approved' ? t('تأییدشده — حساب فاندشدهٔ شبیه‌سازی‌شده فعال است', 'Approved — funded simulated account active')
                 : r.review === 'rejected' ? t('ردشده', 'Rejected') : t('در انتظار بررسی دستی', 'Awaiting manual review')}
             </span>
             {r.review === 'rejected' && r.note && <small>{r.note}</small>}
           </li>)}
         </ul>
-        <p className="of-page-note">{t('هر ارزیابی قبول‌شده پیش از فعال‌شدن حساب فاندشدهٔ دمو به‌صورت دستی بررسی می‌شود. این حساب با موجودی مجازی اولیه شروع می‌شود و سرمایهٔ واقعی تخصیص نمی‌یابد.',
-          'Every passed evaluation is reviewed manually before a funded demo account is activated. That account restarts at the starting virtual balance; no real trading capital is allocated.')}</p>
+        <p className="of-page-note">{t('هر ارزیابی قبول‌شده پیش از فعال‌شدن حساب فاندشدهٔ شبیه‌سازی‌شدهٔ به‌صورت دستی بررسی می‌شود. این حساب با موجودی مجازی اولیه شروع می‌شود و سرمایهٔ واقعی تخصیص نمی‌یابد.',
+          'Every passed evaluation is reviewed manually before a funded simulated account is activated. That account restarts at the starting virtual balance; no real trading capital is allocated.')}</p>
       </section>}
 
       {status && (status.awaitingCycle || []).map(a => <section className="of-reward-block" key={a.id}>
         <h3>{planDisplayName(locale, a.planName)}{a.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(a.accountSizeUsd)}</bdi> — {t('انتخاب چرخهٔ پاداش', 'Choose your reward cycle')}</h3>
-        <p className="of-page-note">{t('حساب فاندشدهٔ دموی تو آماده است. یک چرخهٔ پاداش را یک بار انتخاب کن؛ حساب پس از انتخاب فعال می‌شود و چرخه دیگر تغییر نمی‌کند.',
-          'Your funded demo account is ready. Choose one reward cycle, once: the account starts after the choice and the cycle can never be changed.')}</p>
+        <p className="of-page-note">{t('حساب فاندشدهٔ شبیه‌سازی‌شدهٔ تو آماده است. یک چرخهٔ پاداش را یک بار انتخاب کن؛ حساب پس از انتخاب فعال می‌شود و چرخه دیگر تغییر نمی‌کند.',
+          'Your funded simulated account is ready. Choose one reward cycle, once: the account starts after the choice and the cycle can never be changed.')}</p>
         <fieldset className="of-reward-cycles">
           <legend className="sr-only">{t('چرخهٔ پاداش', 'Reward cycle')}</legend>
           {a.cycles.map(c => <label key={c.key} data-selected={choice[a.id] === c.key}>

@@ -27,7 +27,8 @@ test('no source ships a retired default and every replacement is a current defau
   /* a current default built from a template (the Rulebook leverage paragraph
      with the ceilings filled in) is checked against the rendered seed */
   const strings = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []
-  const rendered = new Set(strings(load('../src/features/rulebook/content.ts').ruleSections))
+  /* seeds whose figures are filled in from the catalog are checked as rendered */
+  const rendered = new Set(['../src/features/rulebook/content.ts', '../src/cms/seed/learning/pathC.ts', '../src/cms/seed/faqContent.ts', '../src/cms/seed/faqSiteContent.ts'].flatMap(file => Object.values(load(file)).flatMap(strings)))
   const localized = new Set(['ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].flatMap(locale => Object.values(JSON.parse(readFileSync(new URL(`../src/i18n/content/${locale}.json`, import.meta.url), 'utf8')))))
   const missing = [...RETIRED_COPY.values()].filter(current => !flat.includes(current) && !rendered.has(current) && !localized.has(current))
   assert.deepEqual(missing, [])

@@ -15,7 +15,7 @@ export const legalSeed: LegalSeed[] = [
     docType: 'simulated-environment',
     title: text('Simulated trading environment', 'محیط معاملاتی شبیه‌سازی‌شده'),
     paragraphs: [
-      text('Accounts in this model are demo accounts operating exclusively in a simulated trading environment. No actual trades are executed in live financial markets through these accounts. Services are for educational and evaluation purposes.', 'حساب‌های معرفی‌شده در این مدل، حساب‌های آزمایشی در محیط معاملاتی شبیه‌سازی‌شده‌اند. در این حساب‌ها معاملهٔ واقعی در بازارهای مالی انجام نمی‌شود. هدف این خدمات، آموزش و ارزیابی عملکرد است.'),
+      text('Accounts in this model are simulated accounts operating exclusively in a simulated trading environment. No actual trades are executed in live financial markets through these accounts. Services are for educational and evaluation purposes.', 'حساب‌های معرفی‌شده در این مدل، حساب‌های آزمایشی در محیط معاملاتی شبیه‌سازی‌شده‌اند. در این حساب‌ها معاملهٔ واقعی در بازارهای مالی انجام نمی‌شود. هدف این خدمات، آموزش و ارزیابی عملکرد است.'),
     ],
   },
   {

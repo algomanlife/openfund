@@ -1,7 +1,7 @@
 /* Openfund Premium League page (ADR 0050): renders in five locales with the
  * right direction and both themes; no horizontal overflow from 360 to
  * 1920 px; the count shown is the API's real count of verified registrations
- * (never invented); registration is closed ("opens soon") unless the API says
+ * (never invented); registration is closed ("Registration is by wallet") unless the API says
  * it is open; motion runs only while a section is on screen and the tab is
  * visible, animates transform/opacity only, and stops under reduced motion;
  * the terms page shows only a published document. */
@@ -47,7 +47,7 @@ const open = async (page, route) => {
       await open(page, '/en/tournament')
       if (api?.registration) {
         const text = await page.locator('#register').textContent()
-        ok('registration state follows the API', api.registration.open ? /Connect wallet|Sign in with your wallet/.test(text) : /Registration opens soon|Registration is closed/.test(text), text.slice(0, 120))
+        ok('registration state follows the API', api.registration.open ? /Connect wallet|Sign in with your wallet/.test(text) : /Registration is by wallet|Registration is closed/.test(text), text.slice(0, 120))
         if (!api.leaderboard && !api.standings) ok('the count shown is the real count from the API', (await page.locator('.tl-section .tl-big').last().textContent()).trim() === new Intl.NumberFormat('en-US').format(api.registered))
       }
       ok('the podium is not live while off screen', !(await page.evaluate(() => { const b = document.querySelector('.tl-podium').getBoundingClientRect(); return b.top > innerHeight && !!document.querySelector('.tl-podium[data-live]') })))

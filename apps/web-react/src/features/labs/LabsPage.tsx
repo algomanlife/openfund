@@ -57,14 +57,14 @@ const c = {
   soldOf: text('${s} of ${n} sold', '${s} از ${n} فروخته شد'),
   faq: text('Questions', 'پرسش‌ها'),
   q1: text('Are Labs accounts real money?', 'آیا حساب‌های آزمایشگاه پول واقعی هستند؟'),
-  a1: text('No. Like every Openfund challenge, Labs accounts are simulated demo accounts. Rewards follow the published payout rules of the drop.', 'خیر. مانند همهٔ چلنج‌های اوپن‌فاند، حساب‌های آزمایشگاه حساب‌های دموی شبیه‌سازی‌شده هستند. پاداش‌ها طبق قوانین برداشت منتشرشدهٔ همان دراپ پرداخت می‌شوند.'),
+  a1: text('No. Like every Openfund challenge, Labs accounts are simulated accounts. Rewards follow the published payout rules of the drop.', 'خیر. مانند همهٔ چلنج‌های اوپن‌فاند، حساب‌های آزمایشگاه حساب‌های شبیه‌سازی‌شده هستند. پاداش‌ها طبق قوانین برداشت منتشرشدهٔ همان دراپ پرداخت می‌شوند.'),
   q2: text('Can a drop’s rules change after I buy?', 'آیا قوانین دراپ پس از خرید تغییر می‌کند؟'),
   a2: text('No. Your account keeps the rules it was bought with, even if a later drop uses different ones.', 'خیر. حساب تو قوانین زمان خرید را حفظ می‌کند، حتی اگر دراپ بعدی قوانین دیگری داشته باشد.'),
   q3: text('What happens if I do not pay?', 'اگر پرداخت نکنم چه می‌شود؟'),
   a3: text('Your order reserves one account until it expires. After that the account returns to the drop for someone else.', 'سفارش تو تا زمان انقضا یک حساب را رزرو می‌کند. پس از آن حساب برای دیگران به دراپ برمی‌گردد.'),
   q4: text('Why are some rules missing from Labs?', 'چرا بعضی قوانین در آزمایشگاه نیست؟'),
   a4: text('A drop can only use rules the evaluation engine enforces. Rules it cannot enforce yet are refused when the drop is published.', 'هر دراپ فقط می‌تواند از قوانینی استفاده کند که موتور ارزیابی اجرا می‌کند. قوانینی که هنوز اجرا نمی‌شوند هنگام انتشار دراپ پذیرفته نمی‌شوند.'),
-  disclaimer: text('Simulated demo accounts. Past drops do not predict future results.', 'حساب‌های دموی شبیه‌سازی‌شده. دراپ‌های گذشته نشان‌دهندهٔ نتایج آینده نیستند.'),
+  disclaimer: text('Simulated accounts. Past drops do not predict future results.', 'حساب‌های شبیه‌سازی‌شده. دراپ‌های گذشته نشان‌دهندهٔ نتایج آینده نیستند.'),
 }
 
 export interface Drop { slug: string; name: string; number: number; status: 'open' | 'coming_soon' | 'sold_out' | 'closed'; inventory: number; sold: number; reserved: number; available: number

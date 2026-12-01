@@ -111,6 +111,56 @@
         "lead": "سرمایه نباید مرز توانایی تو باشد.در اوپن‌فاند، عملکردت را در یک ارزیابی روشن نشان بده و مسیر دسترسی به حساب تأمین سرمایه‌شده را آغاز کن."
       }
     },
+    "news": {
+      "en": {
+        "title": "Economic news | Openfund",
+        "description": "Historical and upcoming economic events from Forex Factory.",
+        "h1": "Economic news",
+        "lead": "Historical and upcoming economic events from Forex Factory."
+      },
+      "es": {
+        "title": "Noticias económicas | Openfund",
+        "description": "Eventos económicos históricos y próximos de Forex Factory.",
+        "h1": "Noticias económicas",
+        "lead": "Eventos económicos históricos y próximos de Forex Factory."
+      },
+      "fr": {
+        "title": "Actualités économiques | Openfund",
+        "description": "Événements économiques passés et à venir de Forex Factory.",
+        "h1": "Actualités économiques",
+        "lead": "Événements économiques passés et à venir de Forex Factory."
+      },
+      "de": {
+        "title": "Wirtschaftsnachrichten | Openfund",
+        "description": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory.",
+        "h1": "Wirtschaftsnachrichten",
+        "lead": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory."
+      },
+      "ru": {
+        "title": "Экономические новости | Openfund",
+        "description": "Прошедшие и предстоящие экономические события Forex Factory.",
+        "h1": "Экономические новости",
+        "lead": "Прошедшие и предстоящие экономические события Forex Factory."
+      },
+      "zh-CN": {
+        "title": "经济新闻 | Openfund",
+        "description": "来自 Forex Factory 的历史及即将公布的经济事件。",
+        "h1": "经济新闻",
+        "lead": ""
+      },
+      "ar": {
+        "title": "الأخبار الاقتصادية | Openfund",
+        "description": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory.",
+        "h1": "الأخبار الاقتصادية",
+        "lead": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory."
+      },
+      "fa": {
+        "title": "اخبار اقتصادی | Openfund",
+        "description": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری.",
+        "h1": "اخبار اقتصادی",
+        "lead": "صرفاً اطلاع‌رسانی؛ قوانین خبری معامله از پوشش جداگانهٔ تأییدشده استفاده می‌کنند."
+      }
+    },
     "markets": {
       "en": {
         "title": "Markets | Openfund",
@@ -496,7 +546,7 @@
         "title": "FAQ | Openfund",
         "description": "关于 Openfund 产品、挑战条款、支付、推荐、交易终端和透明度的解答。",
         "h1": "问题解答 用通俗的话说",
-        "lead": "答案中出现的数字是已发布的挑战正式条款。本版本未启用购买激活、资助账户和支付——尚未决定的事项，答案会明确说明。"
+        "lead": "答案中出现的数字是已发布的挑战正式条款。每个方案的购买资格在结账时核实；本版本未启用资助账户支付——尚未决定的事项，答案会明确说明。"
       },
       "ar": {
         "title": "FAQ | Openfund",
@@ -1244,13 +1294,13 @@
         "title": "Openfund Premium League | Openfund",
         "description": "A 30-day competition in analysis and risk.",
         "h1": "Openfund Premium League",
-        "lead": "Thirty trading days on a $125,000 demo account. Daily loss 5%, maximum loss 10%, consistency 35%. The highest final equity wins."
+        "lead": "Thirty trading days on a $125,000 simulated account. Daily loss 5%, maximum loss 10%, consistency 35%. The highest final equity wins."
       },
       "es": {
         "title": "Openfund Premium League | Openfund",
         "description": "Una competencia de 30 días de análisis y riesgo.",
         "h1": "Openfund Premium League",
-        "lead": "Treinta días de trading en una cuenta demo de $125,000. Pérdida diaria 5%, pérdida máxima 10%, consistencia 35%. Gana el mayor patrimonio final."
+        "lead": "Treinta días de trading en una cuenta simulada de $125,000. Pérdida diaria 5%, pérdida máxima 10%, consistencia 35%. Gana el mayor patrimonio final."
       },
       "fr": {
         "title": "Openfund Premium League | Openfund",
@@ -1262,7 +1312,7 @@
         "title": "Openfund Premium League | Openfund",
         "description": "Ein 30-tägiger Wettbewerb in Analyse und Risiko.",
         "h1": "Openfund Premium League",
-        "lead": "Dreißig Handelstage auf einem Demokonto über $125,000. Tagesverlust 5 %, maximaler Verlust 10 %, Konsistenz 35 %. Die höchste End-Equity gewinnt."
+        "lead": "Dreißig Handelstage auf einem Simulationskonto über $125,000. Tagesverlust 5 %, maximaler Verlust 10 %, Konsistenz 35 %. Die höchste End-Equity gewinnt."
       },
       "ru": {
         "title": "Премьер-лига Openfund | Openfund",
@@ -1286,7 +1336,7 @@
         "title": "لیگ برتر اوپن‌فاند | Openfund",
         "description": "رقابت ۳۰ روزه در تحلیل و مدیریت ریسک.",
         "h1": "لیگ برتر اوپن‌فاند",
-        "lead": "سی روز معاملاتی روی حساب دموی ۱۲۵٬۰۰۰ دلاری. ضرر روزانه ۵٪، حداکثر ضرر ۱۰٪، ثبات ۳۵٪. بالاترین ارزش نهایی برنده است."
+        "lead": "سی روز معاملاتی روی حساب شبیه‌سازی‌شدهٔ ۱۲۵٬۰۰۰ دلاری. ضرر روزانه ۵٪، حداکثر ضرر ۱۰٪، ثبات ۳۵٪. بالاترین ارزش نهایی برنده است."
       }
     },
     "tournament/terms": {
@@ -1424,7 +1474,7 @@
         "title": "Openfund 实验室 | Openfund",
         "description": "我们会不时发布一小批规则特别的挑战。每期发售都有固定数量的账户、销售窗口和每个钱包的限额。",
         "h1": "采用实验性规则的限量发售",
-        "lead": "不是。与所有 Openfund 挑战一样，实验室账户是模拟演示账户。奖励遵循本期发售公布的出金规则。"
+        "lead": ""
       },
       "ar": {
         "title": "مختبر أوبن‌فاند | Openfund",
@@ -1537,56 +1587,6 @@
         "description": "شمارهٔ گواهی را وارد کنید یا پیوند کد QR آن را باز کنید. نیازی به اتصال کیف پول نیست.",
         "h1": "راستی‌آزمایی گواهی",
         "lead": "شمارهٔ گواهی را وارد کنید یا پیوند کد QR آن را باز کنید. نیازی به اتصال کیف پول نیست."
-      }
-    },
-    "news": {
-      "en": {
-        "title": "Economic news | Openfund",
-        "description": "Historical and upcoming economic events from Forex Factory.",
-        "h1": "Economic news",
-        "lead": "Historical and upcoming economic events from Forex Factory."
-      },
-      "fa": {
-        "title": "اخبار اقتصادی | Openfund",
-        "description": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری.",
-        "h1": "اخبار اقتصادی",
-        "lead": "رویدادهای اقتصادی گذشته و پیش رو از فارکس فکتوری."
-      },
-      "ar": {
-        "title": "الأخبار الاقتصادية | Openfund",
-        "description": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory.",
-        "h1": "الأخبار الاقتصادية",
-        "lead": "الأحداث الاقتصادية السابقة والقادمة من Forex Factory."
-      },
-      "ru": {
-        "title": "Экономические новости | Openfund",
-        "description": "Прошедшие и предстоящие экономические события Forex Factory.",
-        "h1": "Экономические новости",
-        "lead": "Прошедшие и предстоящие экономические события Forex Factory."
-      },
-      "zh-CN": {
-        "title": "经济新闻 | Openfund",
-        "description": "来自 Forex Factory 的历史及即将公布的经济事件。",
-        "h1": "经济新闻",
-        "lead": "来自 Forex Factory 的历史及即将公布的经济事件。"
-      },
-      "es": {
-        "title": "Noticias económicas | Openfund",
-        "description": "Eventos económicos históricos y próximos de Forex Factory.",
-        "h1": "Noticias económicas",
-        "lead": "Eventos económicos históricos y próximos de Forex Factory."
-      },
-      "fr": {
-        "title": "Actualités économiques | Openfund",
-        "description": "Événements économiques passés et à venir de Forex Factory.",
-        "h1": "Actualités économiques",
-        "lead": "Événements économiques passés et à venir de Forex Factory."
-      },
-      "de": {
-        "title": "Wirtschaftsnachrichten | Openfund",
-        "description": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory.",
-        "h1": "Wirtschaftsnachrichten",
-        "lead": "Vergangene und bevorstehende Wirtschaftsereignisse von Forex Factory."
       }
     }
   }

@@ -64,7 +64,7 @@ export const contactUi = {
 
 export const formCopy = {
   title: text('Send a support request', 'ارسال درخواست پشتیبانی'),
-  intro: text('We store your request securely and reply by email. Fields marked * are required.', 'درخواستت به‌صورت امن ذخیره می‌شود و از طریق ایمیل پاسخ می‌دهیم. فیلدهای ستاره‌دار الزامی‌اند.'),
+  intro: text('We store your request securely. Replies appear in your message thread, which you open with the wallet that is signed in when you send it. Fields marked * are required.', 'درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند.'),
   name: text('Full name', 'نام و نام خانوادگی'),
   email: text('Email address', 'نشانی ایمیل'),
   department: text('Department', 'واحد'),
@@ -79,7 +79,7 @@ export const formCopy = {
   submit: text('Send request', 'ارسال درخواست'),
   sending: text('Sending…', 'در حال ارسال…'),
   successTitle: text('Request received', 'درخواست دریافت شد'),
-  successBody: text('Your reference number is below. Keep it for follow-up; our team replies by email. We do not send automatic confirmation emails yet.', 'شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ تیم ما از طریق ایمیل پاسخ می‌دهد. فعلاً ایمیل تأیید خودکار ارسال نمی‌کنیم.'),
+  successBody: text('Your reference number is below. Keep it for follow-up; our reply appears in your message thread.', 'شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود.'),
   reference: text('Reference', 'شمارهٔ پیگیری'),
   another: text('Send another request', 'ارسال درخواست دیگر'),
   charCount: text('characters', 'نویسه'),
