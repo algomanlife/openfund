@@ -33,7 +33,7 @@ free margin = max(0, equity − used margin)
 
 Opening validation also caps usable margin by cash balance minus used margin and includes the opening fee. Unrealized profit does not create additional reusable cash collateral. Missing or older-than-five-second marks produce unknown valuation fields and block unsafe execution. Leverage is bounded using market metadata and account checks.
 
-Fee percentages on margin × leverage are BTC/ETH **0.035%**, other crypto **0.05%**, forex **0.012%**, and fallback **0.06%**, per side. The spread is **0%** on every market (execution guarantee, ADR 0069; until 2026-11-29 it was 0.005% for BTC/ETH and forex, 0.02% for commodities and 0.01% by default). These are repository simulation policy, not current venue fees. [Source](../../apps/backend/trading-math.js).
+Historical snapshots and the Free Trial retain fee percentages on margin × leverage: BTC/ETH **0.035%**, other crypto **0.05%**, forex **0.012%**, and fallback **0.06%**, per side. The spread is **0%** on every market (execution guarantee, ADR 0069; until 2026-11-29 it was 0.005% for BTC/ETH and forex, 0.02% for commodities and 0.01% by default). These are repository simulation policy, not current venue fees. [Source](../../apps/backend/trading-math.js).
 
 Liquidation solves the simulation's maintenance condition using executable exit spread and closing fee; default maintenance collateral is 10% of margin (`SIM_MAINT_PCT`). Limit and stop orders fill at their target price, also when the price gaps through it. Stop-loss and take-profit close at their own level, also on a gap (including news); liquidation and plan-rule breaches close at the mark. There is no depth-based slippage, funding or borrowing accumulator, multi-collateral settlement, or Gains v10 contract parity.
 
@@ -102,3 +102,7 @@ See [Unified accounts](UNIFIED_ACCOUNTS.md) for the separate zero-equity permane
 [Engine audit](../audits/PROP_ENGINE_AUDIT.md) ·
 [ADR 0012](../decisions/0012-challenge-pass-settlement-and-trading-days.md) ·
 [Prop guide](../trading/PROP.md)
+
+## New paid snapshot terms
+
+[ADR 0072](../decisions/0072-fundingpips-parity.md) supersedes the global leverage table for new paid rules version 4. The legacy table remains only for previously issued accounts and the Free Trial. Preview, submission, pending fills and partial closes must share the frozen terms. Markets with no FundingPips class (stocks and other commodities) stay tradable under the Openfund ceilings and percentage commission (owner decision D2).

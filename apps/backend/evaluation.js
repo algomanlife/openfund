@@ -1,4 +1,3 @@
-import { FUNDED_PAYOUT_VERSION } from './funded-policy.js'
 /**
  * Openfund challenge evaluation engine (v0.3.1 soft launch).
  *
@@ -48,9 +47,10 @@ import { normalizeModelPolicy } from './model-rules.js'
  *  3 — owner decisions D1–D8: model, reward cycles, inactivity, conduct
  *      rules (open risk, trade ideas, profitable days, news, holding), the
  *      purchased daily-loss variant and no plan-wide leverage cap.
+ *  4 — FundingPips parity, with a new-snapshot gate (ADR 0072).
  *  Older snapshots stay valid and immutable: a rule a snapshot does not
  *  carry is not applied to that account. */
-export const RULES_VERSION = 3
+export const RULES_VERSION = 4
 /** Day boundary 00:00 UTC+3 (fixed offset, no DST) — published rule of record. */
 export const DAY_UTC3_OFFSET_MS = 3 * 60 * 60 * 1000
 
@@ -75,6 +75,7 @@ export function normalizeRules(planConfiguration = {}, { dailyLossVariant = 'def
   const dailyLossPct = reduced ? num(c.dailyLossPctAlt) : (num(c.dailyLossPct) ?? num(c.maxDailyLossPct))
   const rules = {
     rulesVersion: RULES_VERSION,
+    fpParityVersion: 1,
     phases: num(c.phases) ?? 0,
     phase1TargetPct: num(c.phase1TargetPct),
     phase2TargetPct: num(c.phase2TargetPct),
@@ -88,7 +89,7 @@ export function normalizeRules(planConfiguration = {}, { dailyLossVariant = 'def
     timeLimitDays: num(c.timeLimitDays),
     trialDaysPerPhase: num(c.trialDaysPerPhase),
     /* D6: null = Openfund leverage ceilings only (no plan-wide cap) */
-    referenceLeverageX: num(c.referenceLeverageX),
+    referenceLeverageX: c.referenceLeverageX && typeof c.referenceLeverageX === 'object' ? { ...c.referenceLeverageX } : num(c.referenceLeverageX),
     consistencyPct: num(c.consistencyPct),
     profitableDaysPer30: num(c.profitableDaysPer30),
     profitSplitPct: num(c.profitSplitPct),
@@ -165,8 +166,9 @@ export function evaluateRules({ rules, stage = 1, startingBalance, balance, equi
     const peak = D(trailing?.peakEquity ?? starting)
     let floor = starting.times(D(1).minus(pct))
     if (peak.gt(starting)) floor = Decimal_max(floor, peak.minus(starting.times(pct)))
+    if (rules.fpParityVersion >= 1 && rules.trailingLockAtProfitPct > 0 && floor.gt(starting)) floor = starting
     if (rules.trailingLockAtProfitPct > 0 && peak.gte(starting.times(D(1).plus(D(rules.trailingLockAtProfitPct).div(100))))) {
-      floor = Decimal_max(floor, starting) /* breakeven lock */
+      floor = Number(rules.fpParityVersion) >= 1 ? starting : Decimal_max(floor, starting) /* frozen legacy terms retain their floor */
     }
     metrics.trailing = { peak: peak.toFixed(2), floor: floor.toFixed(2), locked: floor.gte(starting) }
     if (eq.lte(floor)) violations.push({ rule: 'trailing_loss_breach', detail: { ...metrics.trailing, equity: eq.toFixed(2) } })
@@ -293,7 +295,7 @@ export class ChallengeService {
     if (!locked) throw Object.assign(new Error('challenge_not_found'), { status: 404 })
     if (locked.status === 'started') return locked
     if (locked.status !== 'created') throw Object.assign(new Error(`challenge_${locked.status}_not_startable`), { status: 409 })
-    if (locked.rules_snapshot?.fundedPayoutVersion === FUNDED_PAYOUT_VERSION && !locked.reward_cycle)
+    if (locked.rules_snapshot?.fundedPayoutVersion === 'funded-v1' && !locked.reward_cycle)
       throw Object.assign(new Error('reward_cycle_required'), { status: 409 })
     const account = await this.provisionTx(client, locked)
     /* re-read: provisioning just froze the rules snapshot */
@@ -362,6 +364,14 @@ export class ChallengeService {
            peak_equity = GREATEST(challenge_trailing.peak_equity, excluded.peak_equity),
            updated_at = now()`,
         [challenge.id, D(equity).toFixed(10), D(equity).toFixed(10)])
+    }
+    if (rules.fpParityVersion >= 1 && rules.drawdownMode === 'trailing') {
+      const starting = D(challenge.account_size_usd)
+      await client.query(`UPDATE challenge_trailing SET
+        trailing_floor = CASE WHEN locked_breakeven OR peak_equity >= $2::numeric * (1 + $4::numeric / 100)
+          THEN $2::numeric ELSE LEAST($2::numeric, GREATEST($2::numeric * (1 - $3::numeric / 100), peak_equity - $2::numeric * $3::numeric / 100)) END,
+        locked_breakeven = locked_breakeven OR peak_equity >= $2::numeric * (1 + $4::numeric / 100)
+        WHERE challenge_id=$1`, [challenge.id, starting.toFixed(10), rules.maxTotalLossPct, rules.trailingLockAtProfitPct])
     }
     return row
   }

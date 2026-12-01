@@ -14,7 +14,6 @@
  * the plan's normal funded rules; 1 starts a normal evaluation.
  */
 import { randomBytes } from 'node:crypto'
-import { FUNDED_PAYOUT_VERSION, FUNDED_PAYOUT_CYCLES } from './funded-policy.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
 export const ENTITLEMENT_SOURCES = ['admin', 'tournament', 'migration']
@@ -65,16 +64,6 @@ export async function entitlementForOrderTx(client, order) {
 /** Funded-stage snapshot for a start_stage 0 entitlement: the plan's normal
  *  funded rules, built exactly like the reward review's funded activation
  *  (rewards.js), without an introducing-broker attribution. */
-export function fundedEntitlementSnapshot(rules, { orderCreatedAt, fundedPolicyFrom = process.env.FUNDED_PAYOUT_V1_FROM } = {}) {
-  const snapshot = { ...rules, funded: true }
-  const v3 = Number(rules.rulesVersion) >= 3
-  if (v3 && /^\d{4}-\d{2}-\d{2}$/.test(fundedPolicyFrom || '') && orderCreatedAt) {
-    const cutoff = new Date(`${fundedPolicyFrom}T00:00:00.000Z`)
-    if (Number.isFinite(+cutoff) && +new Date(orderCreatedAt) >= +cutoff) {
-      snapshot.fundedPayoutVersion = FUNDED_PAYOUT_VERSION
-      snapshot.rewardCycles = FUNDED_PAYOUT_CYCLES
-      snapshot.fundedIb = null
-    }
-  }
-  return snapshot
+export function fundedEntitlementSnapshot(rules) {
+  return { ...rules, funded: true }
 }

@@ -106,7 +106,6 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 
 The terminal News tab reads the same-origin informational calendar; it no longer loads the third-party TradingView calendar widget. The historical CSP allowances are retained for compatibility pending a separate CSP usage review. See [calendar contract](../integrations/ECONOMIC_CALENDAR.md).
 | `FUNDED_AGREEMENT_FROM` | openfund | Optional UTC date (YYYY-MM-DD). Funded accounts created on or after it must sign the funded-trader agreement with their wallet before the first trade ([ADR 0054](../decisions/0054-funded-trader-agreement.md)). Unset = not required, so accounts already trading are never blocked retroactively. Set it once the funded-trader terms are published. |
-| `FUNDED_PAYOUT_V1_FROM` | openfund | Optional owner-approved purchase cutoff (UTC YYYY-MM-DD) for the new funded payout terms. Leave unset until approved sales terms are published. |
 | `TREASURY_WALLET_ADDRESS` | openfund | public Openfund Treasury address read by the backend scheduler. Unset = `Not configured`; allocatable capital stays `Unknown`. Never a private key or seed phrase. See [Treasury](../economy/TREASURY.md). |
 | `TREASURY_CHAIN_ID` | openfund | treasury chain id (supported: 1, 42161, 8453, 11155111, 421614); defaults to `PURCHASE_PAYMENT_CHAIN` |
 | `TREASURY_ASSETS` | openfund | JSON list of `{symbol, address \| "native", decimals, priceFeed?}`; an asset without a valid Chainlink `priceFeed` is shown unpriced and excluded from the USD total |

@@ -1,3 +1,4 @@
+import { FP_REFERENCE_LEVERAGE, type ReferenceLeverage } from './leveragePolicy'
 /* ============================================================
    Openfund challenge plan catalog — SINGLE SOURCE OF TRUTH
    ------------------------------------------------------------
@@ -16,7 +17,7 @@
    that verified research; nothing is invented here.
    NOT adopted (unverifiable or platform-specific): 2-Step Pro /
    2-Step Flex pricing (blocked sources — see the research matrix),
-   per-platform lot caps, and platform restrictions.
+   platform restrictions. Task FP adopts the lot caps for new paid snapshots (ADR 0072).
 
    Status contract (publication discipline):
    - 'published'  → shown on the landing and in the Rulebook. The
@@ -116,8 +117,8 @@ export interface ChallengePlan {
   trialDaysPerPhase?: number | null
   /** fee refund policy */
   refundPolicy: 'none' | 'fourth-reward'
-  /** plan leverage cap; null = Openfund leverage ceilings only (D6) */
-  referenceLeverageX: number | null
+  /** Asset-class reference matrix for new paid snapshots; null retains the legacy policy. */
+  referenceLeverageX: number | ReferenceLeverage | null
   /** catalog version of these terms (rules snapshot v3 = owner decisions D1–D8).
    *  v4 (2026-11-29) changes no term: it makes `npm run seed-plans` replace
    *  rows still holding the retired 5× referenceLeverageX (ADR 0061), because
@@ -163,8 +164,8 @@ export const challengePlans: ChallengePlan[] = [
     timeLimitDays: null,
     trialDaysPerPhase: null,
     refundPolicy: 'fourth-reward',
-    referenceLeverageX: null,
-    catalogVersion: 4,
+    referenceLeverageX: FP_REFERENCE_LEVERAGE['standard'],
+    catalogVersion: 5,
     model: 'standard',
     rewardCycles: [
       { key: 'weekly', splitPct: 60, firstAfterDays: 7, everyDays: 7, consistencyPct: null, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -201,8 +202,8 @@ export const challengePlans: ChallengePlan[] = [
     timeLimitDays: null,
     trialDaysPerPhase: null,
     refundPolicy: 'none',
-    referenceLeverageX: null,
-    catalogVersion: 4,
+    referenceLeverageX: FP_REFERENCE_LEVERAGE['one-phase'],
+    catalogVersion: 5,
     model: 'one-step',
     rewardCycles: [
       { key: 'biweekly', splitPct: 80, firstAfterDays: 14, everyDays: 14, consistencyPct: null, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -239,8 +240,8 @@ export const challengePlans: ChallengePlan[] = [
     timeLimitDays: null,
     trialDaysPerPhase: null,
     refundPolicy: 'none',
-    referenceLeverageX: null,
-    catalogVersion: 4,
+    referenceLeverageX: FP_REFERENCE_LEVERAGE['instant'],
+    catalogVersion: 5,
     model: 'instant',
     rewardCycles: [
       { key: 'biweekly', splitPct: 95, firstAfterDays: 14, everyDays: 14, consistencyPct: 15, profitableDays: null, profitableDayPct: null, strikeLossPct: null },
@@ -276,7 +277,7 @@ export const challengePlans: ChallengePlan[] = [
     trialDaysPerPhase: 14,
     refundPolicy: 'none',
     referenceLeverageX: null,
-    catalogVersion: 4,
+    catalogVersion: 5,
     model: 'trial',
     rewardCycles: [
     ],
@@ -358,7 +359,7 @@ export function serializeForLegacy(plans: ChallengePlan[]): Record<string, Legac
       profitableDays: p.profitableDaysPer30 ?? null,
       consistency: p.consistencyPct ?? null,
       timeLimitDays: p.timeLimitDays,
-      leverage: p.referenceLeverageX ?? 50,
+      leverage: typeof p.referenceLeverageX === 'number' ? p.referenceLeverageX : p.referenceLeverageX?.forex ?? 50,
       refund: p.refundPolicy,
     }
   }

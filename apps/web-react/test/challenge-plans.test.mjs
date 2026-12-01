@@ -130,7 +130,7 @@ test('backend seed stays in sync with the catalog (contract compatibility)', () 
 
 test('owner decisions D1–D8 (catalog v3): reward cycles, leverage, variants, conduct', () => {
   const std = planBySlug('standard'), one = planBySlug('one-phase'), inst = planBySlug('instant'), trial = planBySlug('free-trial')
-  for (const p of [std, one, inst, trial]) assert.equal(p.catalogVersion, 4)
+  for (const p of [std, one, inst, trial]) assert.equal(p.catalogVersion, 5)
   const cyc = p => p.rewardCycles.map(c => `${c.key}:${c.splitPct}`)
   assert.deepEqual(cyc(std), ['weekly:60', 'biweekly:80', 'on_demand:100'])
   assert.deepEqual(cyc(one), ['biweekly:80', 'on_demand:100'])
@@ -148,7 +148,10 @@ test('owner decisions D1–D8 (catalog v3): reward cycles, leverage, variants, c
     assert.deepEqual([p.conduct.holding.mode, p.conduct.holding.stage], ['auto_close_daily', 'funded'])
   }
   for (const p of [std, one, inst]) assert.equal(p.inactivityDays, 30)
-  for (const p of [std, one, inst, trial]) assert.equal(p.referenceLeverageX, null, 'D6: no plan-wide leverage cap')
+  assert.deepEqual(std.referenceLeverageX, {forex:100,metals:30,energies:10,indices:20,crypto:2})
+  assert.deepEqual(one.referenceLeverageX,std.referenceLeverageX)
+  assert.deepEqual(inst.referenceLeverageX,{forex:50,metals:10,energies:10,indices:10,crypto:2})
+  assert.equal(trial.referenceLeverageX,null)
   assert.deepEqual([std.dailyLossPctAlt, one.dailyLossPctAlt], [3, 2])
   for (const p of [std, one, inst, trial]) assert.equal(p.dailyLossVariantPriceUsd, null, 'D7: no approved variant price yet')
   assert.equal(std.refundPolicy, 'fourth-reward'); assert.equal(one.refundPolicy, 'none'); assert.equal(inst.refundPolicy, 'none')

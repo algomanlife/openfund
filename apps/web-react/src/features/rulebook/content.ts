@@ -1,7 +1,6 @@
 import { pick } from '../../i18n/locales'
 import { text as t, number as n, type Localized } from '../information/content'
 import { publishedPlans, type ChallengePlan, type RewardCycle } from '../../data/challengePlans'
-import { PROP_LEVERAGE_CEILINGS as L } from '../../data/leveragePolicy'
 import { LOCALES, type AppLocale } from '../../i18n/locales'
 
 export interface RuleTable { caption: Localized; columns: Localized[]; rows: Localized[][] }
@@ -122,8 +121,7 @@ export const ruleSections: RuleSection[] = [
     t('Check the terminal for the current instrument and trading status. A market-data listing is not a guarantee of availability under a future paid plan or evidence of real on-chain execution.', 'نماد و وضعیت فعلی معامله را در ترمینال بررسی کن. حضور در فهرست داده، تضمین دسترسی در پلن پولی آینده یا مدرک اجرای واقعی آن‌چین نیست.'),
   ] },
   { id: 'leverage', title: t('Leverage and exposure', 'اهرم و اندازهٔ موقعیت'), status: 'current', paragraphs: [
-    t(`Challenge accounts use the Openfund leverage ceilings: BTC and ETH up to ${L.btcEth}×, other crypto up to ${L.crypto}×, forex up to ${L.forex}×, stocks up to ${L.stocks}×, commodities up to ${L.commodities}× and indices up to ${L.indices}×. A lower limit of the market itself always applies. These ceilings apply to every challenge account, including challenges sold before these terms.`,
-      `حساب‌های چلنج از سقف‌های اهرم اوپن‌فاند پیروی می‌کنند: بیت‌کوین و اتریوم تا ${L.btcEth} برابر، سایر رمزارزها تا ${L.crypto} برابر، فارکس تا ${L.forex} برابر، سهام تا ${L.stocks} برابر، کالاها تا ${L.commodities} برابر و شاخص‌ها تا ${L.indices} برابر. سقفِ کمترِ خودِ بازار همیشه اعمال می‌شود. این سقف‌ها برای همهٔ حساب‌های چلنج اعمال می‌شود، از جمله چلنج‌هایی که پیش از این شرایط فروخته شده‌اند.`),
+    t('New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.', 'ارزیابی جدید استاندارد و تک‌مرحله‌ای: فارکس ۱۰۰، فلزات ۳۰، انرژی ۱۰، شاخص ۲۰ و رمزارز ۲ برابر. پایهٔ آنی: فارکس ۵۰، فلزات و انرژی و شاخص ۱۰ و رمزارز ۲ برابر. رمزارز مستر استاندارد و تک‌مرحله‌ای ۱ برابر است. مارجین فلزات و انرژی و شاخص مستر با پله‌های تجمعی ۵۰/۳۰/۲۵/۲۰/۱۰/۵ محاسبه می‌شود. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'),
     t('Leverage increases notional exposure for the same margin and amplifies both profit and loss.', 'اهرم ارزش اسمی موقعیت را برای وجه تضمین یکسان افزایش می‌دهد و سود و زیان را بزرگ‌تر می‌کند.'),
   ], formula: 'Notional exposure = margin × leverage\nQuantity = notional exposure / execution price' },
   { id: 'funded', title: t('Funded-account framework', 'چارچوب حساب فاندشده'), status: 'current', paragraphs: [
@@ -138,7 +136,7 @@ export const ruleSections: RuleSection[] = [
   ] },
   { id: 'fees', title: t('Fees and costs', 'کارمزد و هزینه‌ها'), status: 'draft', paragraphs: [
     t('Each challenge carries a one-time evaluation fee, published per account size in the catalog. Standard refunds the fee with the fourth reward; One-phase, Instant and the Free Trial do not refund it (the trial charges nothing).', 'هر چلنج هزینهٔ ارزیابی یک‌باره دارد که در فهرست، برای هر اندازهٔ حساب منتشر شده است. «استاندارد» هزینه را با چهارمین برداشت بازمی‌گرداند؛ «تک‌مرحله‌ای»، «آنی» و «تست رایگان» بازپرداخت ندارند (تست رایگان اصلاً هزینه ندارد).'),
-    t('The demo’s documented per-side fee tiers are 0.035% for BTC/ETH, 0.05% for other crypto and 0.012% for forex, with a 0.06% fallback for other classes. These simulation settings are not a commercial fee schedule. Taxes, recurring charges and payout fees remain subject to the final agreement.', 'رده‌های مستندِ کارمزد دمو در هر سمت: ۰٫۰۳۵٪ برای بیت‌کوین و اتریوم، ۰٫۰۵٪ برای سایر رمزارزها و ۰٫۰۱۲٪ برای فارکس؛ سایر دسته‌ها ۰٫۰۶٪. این تنظیمات شبیه‌سازی، تعرفهٔ تجاری نیستند. مالیات، هزینهٔ دوره‌ای و کارمزد برداشت تابع قرارداد نهایی است.'),
+    t('Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.', 'استاندارد و تک‌مرحله‌ای: فارکس و فلزات ۵ دلار در هر لات. آنی: ۷ دلار در هر لات. انرژی و شاخص‌ها: بدون کمیسیون. رمزارز: لات × قیمت × ۰٫۰۴٪. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'),
   ] },
   { id: 'payouts', title: t('Payouts and profit sharing', 'برداشت و تقسیم سود'), status: 'current', paragraphs: [
     t('Rewards are a share of the realized net profit of a funded simulated account and are reviewed and paid manually; a reward is never shown as paid before its payout reference is recorded. When a request is made the account must have no open position or pending order; the requested profit leaves the account, and a rejected or cancelled request returns it.', 'پاداش سهمی از سود خالص تحقق‌یافتهٔ یک حساب فاندشدهٔ شبیه‌سازی‌شده است و به‌صورت دستی بررسی و پرداخت می‌شود؛ هیچ پاداشی پیش از ثبت مرجع پرداخت، پرداخت‌شده نمایش داده نمی‌شود. هنگام درخواست، حساب نباید موقعیت باز یا سفارش در انتظار داشته باشد؛ سود درخواست‌شده از حساب خارج می‌شود و درخواستِ ردشده یا لغوشده آن را بازمی‌گرداند.'),

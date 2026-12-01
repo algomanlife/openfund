@@ -3523,3 +3523,6 @@ ALTER TABLE support_messages DROP CONSTRAINT IF EXISTS support_messages_locale_c
 ALTER TABLE support_messages ADD CONSTRAINT support_messages_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));
 ALTER TABLE search_query_stats DROP CONSTRAINT IF EXISTS search_query_stats_locale_check;
 ALTER TABLE search_query_stats ADD CONSTRAINT search_query_stats_locale_check CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'));
+
+-- Frozen commission model for new positions; NULL preserves historical fees.
+ALTER TABLE trading_positions ADD COLUMN IF NOT EXISTS commission_model text;

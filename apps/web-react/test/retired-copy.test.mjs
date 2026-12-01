@@ -33,14 +33,14 @@ test('no source ships a retired default and every replacement is a current defau
   assert.deepEqual(missing, [])
 })
 
-test('ADR 0061: a Rulebook row still holding the first-seeded 5× leverage paragraph shows the final ceilings', () => {
+test('ADR 0072: old Rulebook defaults show the model/phase matrix and retain tiered 5x margin', () => {
   const rows = [...RETIRED_COPY.keys()].filter(old => /up to 5×|تا ۵ برابر/.test(old))
   assert.equal(rows.length, 2, 'the English and Persian first-seeded paragraphs')
   const section = load('../src/features/rulebook/content.ts').ruleSections.find(s => s.id === 'leverage')
   for (const [i, old] of rows.entries()) {
     const shown = supersedeRetired({ translations: [{ paragraphs: [old] }] }).translations[0].paragraphs[0]
     assert.equal(shown, section.paragraphs[0][i === 0 ? 'en' : 'fa'])
-    assert.doesNotMatch(shown, /(?<![\d۰-۹])(5×|۵ برابر)/)
+    assert.doesNotMatch(shown, /plan leverage up to 5×|اهرمِ پلنی تا ۵ برابر/)
   }
 })
 

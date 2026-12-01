@@ -54,6 +54,8 @@ export default function WithdrawalsPage() {
     profit: t('سود خالص تحقق‌یافته', 'Realized net profit'),
     minimum_request: t('حداقل مبلغ درخواست', 'Minimum request'),
     waiting_period: t('دورهٔ انتظار', 'Waiting period'),
+    safety_cushion: t('حاشیهٔ امن ۳٪', '3% safety cushion'),
+    biggest_loss_vs_win: t('بزرگ‌ترین زیان بیشتر از بزرگ‌ترین سود نباشد', 'Largest loss must not exceed largest win'),
     consistency: t('امتیاز ثبات', 'Consistency score'),
     profitable_days: t('روزهای سودده', 'Profitable days'),
     cycle: t('چرخهٔ پاداش', 'Reward cycle'),
@@ -120,6 +122,8 @@ export default function WithdrawalsPage() {
   const fmtMoney = (v: string | number) => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   const checkDetail = (c: Check) => {
     if (c.key === 'waiting_period' && !c.ok) return c.opensAt ? `${t('باز می‌شود', 'opens')} ${fmtDate(String(c.opensAt))}` : t('پس از اولین معامله', 'after the first funded trade')
+    if (c.key === 'safety_cushion') return fmtMoney(String(c.cushion))
+    if (c.key === 'biggest_loss_vs_win') return `${fmtMoney(String(c.biggestLoss))} ≤ ${fmtMoney(String(c.biggestWin))}`
     if (c.key === 'minimum_request') return fmtMoney(String(c.minimum))
     if (c.key === 'consistency') return `${c.sharePct}% / ${c.limitPct}%`
     if (c.key === 'profitable_days') return `${c.count} / ${c.required}`

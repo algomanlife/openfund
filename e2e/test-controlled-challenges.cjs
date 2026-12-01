@@ -127,11 +127,11 @@ async function main() {
       }
       /* each row: pin the clock, try to open, expect success (then close) or the exact refusal */
       const boundaries = async (id, matrix) => {
-        const { demo_account_id: account } = await row('SELECT demo_account_id FROM openfund_challenges WHERE id=$1', [id])
+        const { demo_account_id: account, stage } = await row('SELECT demo_account_id,stage FROM openfund_challenges WHERE id=$1', [id])
         for (const [name, at, refusal] of matrix) {
           await pinClock(at)
           await inject(50000)
-          const r = await send('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', order_type: 'market', margin: 500, leverage: 10 })
+          const r = await send('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', order_type: 'market', margin: profile === 'standard' && stage === 0 ? 5000 : 2500, leverage: profile === 'standard' && stage === 0 ? 1 : 2 })
           if (refusal) {
             assert.deepEqual({ status: r.status, error: r.data.error }, { status: 400, error: refusal }, `${name} @ ${at}`)
           } else {
@@ -151,10 +151,10 @@ async function main() {
       }
 
       const trade = async id => {
-        const account = await row('SELECT demo_account_id FROM openfund_challenges WHERE id=$1', [id])
+        const account = await row('SELECT demo_account_id,stage FROM openfund_challenges WHERE id=$1', [id])
         await inject(50000)
         const opened = await post('/trading/order?account=' + account.demo_account_id, {
-          market: 'BTC/USD', side: 'long', order_type: 'market', margin: 500, leverage: 10,
+          market: 'BTC/USD', side: 'long', order_type: 'market', margin: account.stage === 0 ? 5000 : 2500, leverage: account.stage === 0 ? 1 : 2,
         })
         assert.ok(opened.position, JSON.stringify(opened))
         await inject(51400)

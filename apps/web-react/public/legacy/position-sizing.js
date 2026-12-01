@@ -79,19 +79,65 @@
 
   /* ---------- canonical conversions (mirror the engine) ---------- */
   /** quantity the engine derives from collateral: margin × lev / price, ROUND_DOWN */
-  function quantityFromCollateral({ collateral, leverage, price, quantityPrecision }) {
+  function quantityFromCollateral({ collateral, leverage, price, quantityPrecision, tiers, contractSize }) {
     const c = parse(collateral), l = parse(String(leverage)), p = parse(price);
     if (!isPos(c) || !isPos(l) || !isPos(p)) return null;
     const places = Number.isInteger(quantityPrecision) ? quantityPrecision : 10;
+    if (tiers) return tieredQuantity(c, p, parse(contractSize), tiers, places);
     return text(div(mul(c, l), p, places, 'down'), places);
   }
   /** collateral (USD, cents) that covers `quantity` at `price` and `leverage`:
       quantity × price / leverage rounded UP to 0.01 so the canonical order is
       never smaller than the requested size before the engine's own rounding. */
-  function collateralFromQuantity({ quantity, leverage, price }) {
+  function collateralFromQuantity(order) { return requiredMargin(order, 2); }
+  /** the margin the engine requires for `quantity`, rounded UP (10 decimals as booked) */
+  function requiredMargin({ quantity, leverage, price, tiers, contractSize }, places = 10) {
     const q = parse(quantity), l = parse(String(leverage)), p = parse(price);
     if (!isPos(q) || !isPos(l) || !isPos(p)) return null;
-    return text(div(mul(q, p), l, 2, 'up'), 2);
+    if (tiers) return tieredMargin(q, p, parse(contractSize), tiers, places);
+    return text(div(mul(q, p), l, places, 'up'), places);
+  }
+
+  /* ---------- cumulative margin tiers (mirror apps/backend/fp-policy.js) ----------
+     Each volume band has its own leverage: margin = sum(band lots x contract x
+     price / band leverage). Weights are SCALE / leverage, so every step before
+     the final rounding is exact (300 is a multiple of 50, 30, 25, 20, 10, 5). */
+  const SCALE = 300n, int = n => ({ n: BigInt(n), s: 0 });
+  const add = (a, b) => { const s = Math.max(a.s, b.s); return { n: a.n * pow10(s - a.s) + b.n * pow10(s - b.s), s }; };
+  const sub = (a, b) => add(a, { n: -b.n, s: b.s });
+  /* bands in base units: [upper bound or null, weight] */
+  const bands = (tiers, contract) => tiers.map(([end, lev]) => [end == null ? null : mul(parse(end), contract), int(SCALE / BigInt(lev))]);
+  function tieredMargin(q, p, contract, tiers, places) {
+    if (!isPos(contract)) return null;
+    let from = int(0), weighted = int(0);
+    for (const [end, weight] of bands(tiers, contract)) {
+      const upto = end == null || cmp(q, end) < 0 ? q : end;
+      weighted = add(weighted, mul(sub(upto, from), weight));
+      if (cmp(upto, q) === 0) break;
+      from = end;
+    }
+    return text(div(mul(weighted, p), int(SCALE), places, 'up'), places);
+  }
+  function tieredQuantity(c, p, contract, tiers, places) {
+    if (!isPos(contract)) return null;
+    /* remaining budget in (margin x SCALE); a band costs units x price x weight */
+    let from = int(0), budget = mul(c, int(SCALE));
+    for (const [end, weight] of bands(tiers, contract)) {
+      const unit = mul(p, weight), cost = end == null ? null : mul(sub(end, from), unit);
+      if (cost && cmp(budget, cost) >= 0) { budget = sub(budget, cost); from = end; continue; }
+      /* floor((from x unit + budget) / unit): exact, rounded down once */
+      return text(div(add(mul(from, unit), budget), unit, places, 'down'), places);
+    }
+    return null;
+  }
+  /** what the ticket shows for an order: the quantity, its notional, the margin
+      the engine requires and the leverage that margin amounts to */
+  function ticketFigures({ mode, quantity, collateral, leverage, price, quantityPrecision, tiers, contractSize }) {
+    const q = mode === 'collateral' ? quantityFromCollateral({ collateral, leverage, price, quantityPrecision, tiers, contractSize }) : quantity;
+    const margin = q && requiredMargin({ quantity: q, leverage, price, tiers, contractSize });
+    if (!margin || !isPos(parse(margin))) return null;
+    const value = mul(parse(q), parse(price));
+    return { quantity: q, margin, notional: text(value), effectiveLeverage: text(div(value, parse(margin), 1, 'down'), 1) };
   }
   function notional({ collateral, leverage }) {
     const c = parse(collateral), l = parse(String(leverage));
@@ -154,7 +200,7 @@
     const contract = parse(base.contractSize), grid = { n: 1n, s: precision };
     let step = { n: 1n, s: 2 };
     for (let i = 0; i < 12 && !multipleOf(mul(step, contract), grid); i++) step = step.s > 0 ? { n: 1n, s: step.s - 1 } : { n: step.n * 10n, s: 0 };
-    return { available: true, contractSize: base.contractSize, unit: base.unit, baseUnit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: null,
+    return { available: true, contractSize: base.contractSize, unit: base.unit, baseUnit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: groupOf(meta) === 'stocks' || base.source === 'openfund:commodity_unit' ? null : groupOf(meta) === 'crypto' ? '1' : '20',
       quantityPrecision: precision, source: base.source };
   }
   /** quantity = lots × contractSize (requires an available spec; lots on the step grid) */
@@ -187,7 +233,7 @@
 
   global.OpenfundPositionSizing = {
     parse: s => { const d = parse(s); return d ? text(d) : null; },
-    quantityFromCollateral, collateralFromQuantity, notional, quantityOnGrid,
+    quantityFromCollateral, collateralFromQuantity, requiredMargin, ticketFigures, notional, quantityOnGrid,
     lotSpec, quantityFromLots, lotsFromQuantity, lotsFloor
   };
 })(typeof window !== 'undefined' ? window : globalThis);

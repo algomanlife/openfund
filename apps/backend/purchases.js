@@ -310,9 +310,35 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
       await client.query(`UPDATE migration_passes SET status='redeemed', redeemed_at=now(), purchase_order_id=$2 WHERE id=$1`, [p.id, orderId])
       migrationPass = p
     }
+    /* Brand Ambassador commission: recognized in THIS transaction, so it
+       exists exactly when the payment is confirmed. Idempotent (UNIQUE
+       indexes); an unexpected error is isolated by a savepoint and audited
+       for reconciliation instead of blocking the customer's provisioning. */
+    if (!controlled) {
+      await client.query('SAVEPOINT ambassador_commission')
+      try {
+        /* a zero-payment order has no confirmed payment, so it earns no
+           commission (recognizeCommissionTx records 'zero_amount') */
+        await recognizeCommissionTx(client, { orderId, userId, paymentId, payerAddress })
+        await client.query('RELEASE SAVEPOINT ambassador_commission')
+      } catch (e) {
+        await client.query('ROLLBACK TO SAVEPOINT ambassador_commission')
+        await client.query(`INSERT INTO financial_audit_log (actor, action, entity, entity_id, after) VALUES ('system','commission_recognition_error','purchase_order',$1,$2)`,
+          [orderId, JSON.stringify({ error: String(e.message).slice(0, 200) })])
+      }
+    }
+
     let rules = controlledRules(normalizeRules(planConfiguration, { dailyLossVariant: order.daily_loss_variant || 'default' }), controlled)
     const fundedStart = entitlement?.start_stage === 0 || !!migrationPass
     if (fundedStart) rules = fundedEntitlementSnapshot(rules, { orderCreatedAt: order.created_at })
+    if (rules.fpParityVersion >= 1 && !controlled && (fundedStart || rules.model === 'instant')) {
+      const { rows: [ib] } = paymentId ? await client.query(
+        `SELECT q.id AS evidence_id, q.ambassador_user_id FROM referral_commissions q
+           JOIN ambassador_profiles p ON p.user_id=q.ambassador_user_id AND p.status='active'
+          WHERE q.purchase_order_id=$1 AND q.referred_user_id=$2 AND q.entry_type='earned' AND q.payment_id=$3`,
+        [orderId, userId, paymentId]) : { rows: [] }
+      rules = { ...rules, fundedIb: ib ?? null }
+    }
 
     const challenge = (await client.query(
       `INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, purchase_order_id, rules_snapshot, stage)
@@ -350,24 +376,6 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
       `INSERT INTO invoices (purchase_order_id, user_id, number, total_usd)
        VALUES ($1,$2,'OF-' || to_char(now(),'YYYY') || '-' || lpad(nextval('invoice_number_seq')::text,6,'0'),$3) RETURNING id, number`,
       [orderId, userId, order.price_usd])).rows[0]
-
-    /* Brand Ambassador commission: recognized in THIS transaction, so it
-       exists exactly when the payment is confirmed. Idempotent (UNIQUE
-       indexes); an unexpected error is isolated by a savepoint and audited
-       for reconciliation instead of blocking the customer's provisioning. */
-    if (!controlled) {
-      await client.query('SAVEPOINT ambassador_commission')
-      try {
-        /* a zero-payment order has no confirmed payment, so it earns no
-           commission (recognizeCommissionTx records 'zero_amount') */
-        await recognizeCommissionTx(client, { orderId, userId, paymentId, payerAddress })
-        await client.query('RELEASE SAVEPOINT ambassador_commission')
-      } catch (e) {
-        await client.query('ROLLBACK TO SAVEPOINT ambassador_commission')
-        await client.query(`INSERT INTO financial_audit_log (actor, action, entity, entity_id, after) VALUES ('system','commission_recognition_error','purchase_order',$1,$2)`,
-          [orderId, JSON.stringify({ error: String(e.message).slice(0, 200) })])
-      }
-    }
 
     await client.query(
       `INSERT INTO trading_events (account_id, kind, detail) SELECT id,'challenge_provisioned',$2 FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'`,

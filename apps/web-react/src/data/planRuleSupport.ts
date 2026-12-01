@@ -65,7 +65,7 @@ export const planRuleSupport: Record<keyof ChallengePlan, RuleSupportEntry> = {
   timeLimitDays: { support: 'enforced', note: 'Challenge expiry at start time.' },
   trialDaysPerPhase: { support: 'enforced', note: 'Free Trial expiry per phase.' },
   refundPolicy: { support: 'reward', note: "'fourth-reward': the fee paid on the originating order is added to the fourth reward request." },
-  referenceLeverageX: { support: 'enforced', note: 'D6: null = only the Openfund leverage ceilings (BTC/ETH 20×, other crypto 15×, forex/stocks/commodities/indices 50×) and market limits apply. A number would cap every market.' },
+  referenceLeverageX: { support: 'enforced', note: 'New paid snapshots freeze the FundingPips model matrix (ADR 0072). Historical snapshots retain their issued policy; a numeric legacy cap only lowers its ceiling.' },
   catalogVersion: { support: 'presentation', note: 'Version of the published terms; rules snapshot v3 = owner decisions D1–D8.' },
   model: { support: 'enforced', note: 'Reference model frozen into the snapshot.' },
   rewardCycles: { support: 'reward', note: 'D1: the trader selects one cycle once when the funded account is activated (immutable); split, timing, consistency, profitable days and strikes per cycle.' },

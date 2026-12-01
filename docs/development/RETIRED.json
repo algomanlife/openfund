@@ -334,6 +334,22 @@
         ],
         "scope": "active"
       }
+    },
+    {
+      "id": "alternate-funded-payout",
+      "item": "Alternate new-sale funded payout schedule",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-01",
+      "replacement": "Purchased model reward cycles; ADR 0072",
+      "note": "Issued historical snapshots remain readable; no new terms override.",
+      "gate": {
+        "files": [
+          "^apps/backend/funded-policy\\.js$"
+        ],
+        "text": [],
+        "scope": "active"
+      }
     }
   ]
 }

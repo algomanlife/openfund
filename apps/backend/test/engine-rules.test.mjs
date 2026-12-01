@@ -75,10 +75,7 @@ test('trailing drawdown floor (5%, breakeven lock at +5%) never decreases', () =
   assert.equal(floor('99000'), '95000.00', 'a peak below start never lowers the floor')
   assert.equal(floor('103000'), '98000.00')
   assert.equal(floor('105000'), '100000.00')
-  /* Current implementation keeps trailing above breakeven (floor = peak − 5%·start).
-     Whether "locks at breakeven" should freeze the floor at 100,000 is an
-     open product decision recorded in the engine audit; this pins today's behavior. */
-  assert.equal(floor('108000'), '103000.00')
+  assert.equal(floor('108000'), '100000.00', 'the breakeven lock is permanent')
   assert.deepEqual(ruleNames(ev(r, { equity: '98000', dayBasis: '200000', trailing: { peakEquity: '103000' } })), ['trailing_loss_breach'])
   assert.equal(ev(r, { equity: '98000.01', dayBasis: '200000', trailing: { peakEquity: '103000' } }).status, 'none')
 })

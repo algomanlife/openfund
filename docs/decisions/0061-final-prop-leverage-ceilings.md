@@ -1,5 +1,7 @@
 # ADR 0061 — The Openfund leverage ceilings are final for every Prop account
 
+Superseded for newly provisioned paid accounts by [ADR 0072](0072-fundingpips-parity.md). Historical snapshots retain their issued interpretation.
+
 - Status: Accepted by the owner (2026-11-27).
 - Amends: [ADR 0025](0025-prop-leverage-sizing-and-economic-calendar.md) (Prop
   leverage ceilings) and owner decision D6 (rules snapshot v3).

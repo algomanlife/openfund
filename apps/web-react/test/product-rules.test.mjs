@@ -92,7 +92,12 @@ test('D6: the published leverage ceilings are the ones the engine enforces', asy
   const { PROP_LEVERAGE_POLICY: engine } = await import('../../backend/prop-leverage.js')
   assert.equal(shown.btcEth, engine.majors['BTC/USD']); assert.equal(shown.btcEth, engine.majors['ETH/USD'])
   for (const g of ['crypto', 'forex', 'stocks', 'indices', 'commodities']) assert.equal(shown[g], engine.groups[g], g)
-  for (const p of publishedPlans()) assert.equal(p.referenceLeverageX, null, `${p.slug}: no plan-wide cap under catalog v3`)
+  const { FP_BASE_LEVERAGE, FP_LEVERAGE, FP_TIERS } = await import('../../backend/fp-policy.js')
+  const { FP_REFERENCE_LEVERAGE, FP_MASTER_LEVERAGE, FP_DYNAMIC_TIERS } = load('../src/data/leveragePolicy.ts')
+  assert.deepEqual(FP_REFERENCE_LEVERAGE, FP_BASE_LEVERAGE)
+  for (const [model, matrix] of Object.entries(FP_MASTER_LEVERAGE)) assert.deepEqual(matrix, FP_LEVERAGE[model].master)
+  assert.deepEqual(FP_DYNAMIC_TIERS, FP_TIERS)
+  for (const p of publishedPlans()) assert.deepEqual(p.referenceLeverageX, FP_BASE_LEVERAGE[p.slug] ?? null, `${p.slug}: authoritative model matrix`)
 
 })
 

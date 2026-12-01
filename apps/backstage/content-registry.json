@@ -2,9 +2,9 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5163,
-    "mappedCalls": 2416,
-    "exceptions": 64,
+    "uniqueRecords": 5153,
+    "mappedCalls": 2410,
+    "exceptions": 63,
     "validationFindings": 0,
     "reviewedExclusions": 51
   },
@@ -1097,7 +1097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 70,
+          "line": 67,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1291,7 +1291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 60,
+          "line": 59,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -1331,7 +1331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 183,
+          "line": 162,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1371,7 +1371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 174,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1654,26 +1654,6 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 151,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.011f5739e1dab45d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند در نبود IB واجد شرایط",
-      "en": "Openfund without eligible IB",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 170,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -2026,7 +2006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 116,
+          "line": 113,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2280,7 +2260,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 243,
+          "line": 247,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2320,7 +2300,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -2987,7 +2967,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 94,
+          "line": 91,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3007,7 +2987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 111,
+          "line": 110,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -3221,7 +3201,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 187,
+          "line": 184,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3388,7 +3368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 92,
+          "line": 94,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3435,7 +3415,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -3989,7 +3969,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 60,
+          "line": 62,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -4269,7 +4249,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 101,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4329,7 +4309,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 47,
+          "line": 46,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -4744,7 +4724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 124,
+          "line": 123,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -4913,7 +4893,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 255,
+          "line": 256,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5007,7 +4987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 90,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5441,7 +5421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 102,
+          "line": 101,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -5541,7 +5521,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 190,
+          "line": 187,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6109,7 +6089,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6209,7 +6189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 37,
+          "line": 36,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6443,7 +6423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 108,
+          "line": 107,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -7059,7 +7039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 191,
+          "line": 189,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -7186,7 +7166,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 163,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7630,14 +7610,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 64,
+          "line": 66,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 28,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -8118,7 +8098,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 105,
+          "line": 107,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8158,7 +8138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 205,
+          "line": 209,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8465,7 +8445,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 105,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9283,7 +9263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9392,26 +9372,6 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 121,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.1377ffb1618e5e8b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "۷ روز",
-      "en": "7 days",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 173,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -10037,7 +9997,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 92,
+          "line": 89,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10486,7 +10446,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 195,
+          "line": 192,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10673,7 +10633,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 121,
+          "line": 120,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -10733,7 +10693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 156,
+          "line": 157,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11309,7 +11269,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 143,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11323,14 +11283,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 153,
+          "line": 151,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -11697,7 +11657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 214,
+          "line": 211,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11837,7 +11797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 135,
+          "line": 133,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -12164,7 +12124,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
+          "line": 96,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12231,7 +12191,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 82,
+          "line": 81,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -12432,7 +12392,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 91,
+          "line": 88,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12492,7 +12452,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 205,
+          "line": 209,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -12652,7 +12612,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 202,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12692,7 +12652,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 219,
+          "line": 220,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13193,7 +13153,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 175,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13413,14 +13373,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -13722,7 +13682,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 64,
+          "line": 63,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -13742,7 +13702,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 41,
+          "line": 40,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -13762,7 +13722,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 203,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14309,7 +14269,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 175,
+          "line": 176,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15397,7 +15357,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -15417,7 +15377,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 142,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15984,7 +15944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 107,
+          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16244,7 +16204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 104,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16924,7 +16884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 150,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16984,7 +16944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 159,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17293,7 +17253,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -17413,7 +17373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 227,
+          "line": 231,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -17613,7 +17573,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17733,7 +17693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 173,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17857,6 +17817,26 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2728565af2f90f5c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حاشیهٔ امن ۳٪",
+      "en": "3% safety cushion",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 57,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -18013,7 +17993,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 173,
+          "line": 171,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -18153,7 +18133,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 112,
+          "line": 111,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -18313,7 +18293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 100,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -18393,7 +18373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 171,
+          "line": 169,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -18960,7 +18940,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 256,
+          "line": 257,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19321,7 +19301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 92,
+          "line": 89,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19895,7 +19875,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 125,
+          "line": 122,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20036,7 +20016,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 172,
+          "line": 169,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20337,7 +20317,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 226,
+          "line": 230,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -20351,7 +20331,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -20598,7 +20578,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 176,
+          "line": 174,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -20898,7 +20878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 70,
+          "line": 67,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20966,26 +20946,6 @@
       ]
     },
     {
-      "key": "react.2e518b5727cc431d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "این جدول سیاست برنامه‌ریزی‌شده برای حساب‌های تازه فعال‌شده را نشان می‌دهد. حساب‌های موجود تابع شرایط زمان صدور خود هستند. کارکنان هر درخواست را بررسی و تسویهٔ دستی تأییدشده را ثبت می‌کنند.",
-      "en": "These terms describe the planned policy for newly activated accounts. Existing accounts follow their issued terms. Staff review each request and record verified manual settlement.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 164,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.2e571243cf34a1d5",
       "namespace": "react",
       "area": "Website",
@@ -21018,7 +20978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 202,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21118,7 +21078,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 65,
+          "line": 64,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -21212,7 +21172,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -21292,7 +21252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 215,
+          "line": 212,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21314,13 +21274,6 @@
         {
           "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
           "line": 133,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 168,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21619,26 +21572,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.2f669601cae090e1",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "چرخه",
-      "en": "Cycle",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 167,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -22293,7 +22226,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 88,
+          "line": 87,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -22954,6 +22887,20 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 151,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 152,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
           "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
@@ -22961,21 +22908,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 154,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 155,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 184,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -23163,7 +23096,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 71,
+          "line": 68,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23223,7 +23156,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 192,
+          "line": 190,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -23531,7 +23464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 69,
+          "line": 68,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -24019,7 +23952,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 67,
+          "line": 66,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -24394,7 +24327,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 199,
+          "line": 203,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24615,36 +24548,16 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 133,
+          "line": 137,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 144,
+          "line": 148,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.3527c092a71be0b2",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "چرخه‌های طرح فاندد جدید ۷، ۱۴ یا ۲۱ روزه یا ماهانه‌اند. سهم معامله‌گر به ترتیب ۷۵٪، ۸۵٪، ۹۰٪ و ۱۰۰٪ است. سهم باقی‌مانده به IB منتسبِ واجد شرایط می‌رسد و برای حساب‌های بدون IB واجد شرایط، سهم اوپن‌فاند است. حساب‌های فعلی شرایط زمان صدور را حفظ می‌کنند و فعال‌سازی برای خریدهای جدید نیاز به تأیید شرایط فروش دارد.",
-      "en": "The new funded plan schedules rewards every 7, 14 or 21 days or monthly. Trader shares are 75%, 85%, 90% and 100%. The remaining share belongs to a qualifying attributed IB, or to Openfund for accounts without one. Existing accounts retain their issued terms. Activation for new purchases requires approved sales terms.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 66,
-          "page": "global",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -24822,7 +24735,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 195,
+          "line": 192,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24942,7 +24855,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 72,
+          "line": 69,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25022,7 +24935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 124,
+          "line": 121,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25402,7 +25315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 190,
+          "line": 169,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25442,7 +25355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 196,
+          "line": 193,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25664,7 +25577,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 106,
+          "line": 105,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -26421,7 +26334,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 93,
+          "line": 90,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27043,7 +26956,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 142,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27378,7 +27291,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 160,
+          "line": 164,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27418,7 +27331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 95,
+          "line": 92,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27452,7 +27365,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 207,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27741,7 +27654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 122,
+          "line": 121,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -27941,7 +27854,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 128,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28409,7 +28322,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 186,
+          "line": 190,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28449,7 +28362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 144,
+          "line": 145,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28469,7 +28382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 109,
+          "line": 106,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28709,7 +28622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 57,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -28749,7 +28662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 216,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29117,7 +29030,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 48,
+          "line": 47,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -29504,7 +29417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 191,
+          "line": 195,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29621,26 +29534,6 @@
           "line": 120,
           "page": "global",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.41655c25bc52718d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "رده‌های مستندِ کارمزد دمو در هر سمت: ۰٫۰۳۵٪ برای بیت‌کوین و اتریوم، ۰٫۰۵٪ برای سایر رمزارزها و ۰٫۰۱۲٪ برای فارکس؛ سایر دسته‌ها ۰٫۰۶٪. این تنظیمات شبیه‌سازی، تعرفهٔ تجاری نیستند. مالیات، هزینهٔ دوره‌ای و کارمزد برداشت تابع قرارداد نهایی است.",
-      "en": "The demo’s documented per-side fee tiers are 0.035% for BTC/ETH, 0.05% for other crypto and 0.012% for forex, with a 0.06% fallback for other classes. These simulation settings are not a commercial fee schedule. Taxes, recurring charges and payout fees remain subject to the final agreement.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 141,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         }
       ]
@@ -29858,7 +29751,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 180,
+          "line": 184,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29882,26 +29775,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.41b922b90803b5bf",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "IB واجد شرایط",
-      "en": "Eligible IB",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 169,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -30058,7 +29931,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 174,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30098,7 +29971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 117,
+          "line": 114,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30138,7 +30011,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 116,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30426,7 +30299,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -30606,7 +30479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 207,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30813,7 +30686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 200,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30913,7 +30786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 149,
+          "line": 150,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31013,7 +30886,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 130,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31821,7 +31694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 171,
+          "line": 168,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32201,7 +32074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 205,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32575,7 +32448,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 99,
+          "line": 98,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -33549,7 +33422,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 145,
+          "line": 149,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34130,7 +34003,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 61,
+          "line": 63,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34330,7 +34203,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 217,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34739,7 +34612,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 88,
+          "line": 90,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34814,26 +34687,6 @@
       ]
     },
     {
-      "key": "react.4cdab9c2cb818e9c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "حساب‌های اوپن‌فاند حساب‌های شبیه‌سازی‌شدهٔ سمت سرورند که با قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شوند: حساب تست رایگان یا چلنج با اندازهٔ انتخاب‌شده شروع می‌شود، بدون واریز، برداشت، شارژ یا بازنشانی — و سود شبیه‌سازی‌شده طلبِ مالی هیچ‌کس نیست. حساب‌های چلنج از سقف‌های اهرم اوپن‌فاند پیروی می‌کنند — بیت‌کوین و اتریوم ۲۰×، سایر رمزارزها ۱۵×، فارکس، سهام، شاخص‌ها و کالاها ۵۰× — و سقفِ کمترِ خودِ بازار همیشه اعمال می‌شود؛ پس سقف هر بازار را در ترمینال بخوانید.",
-      "en": "Openfund accounts are server-side simulated accounts priced from live Open Oracle prices: a Free Trial or challenge account starts at its chosen size, with no deposits, withdrawals, refills or resets — and a simulated profit is not money owed to anyone. Challenge accounts use the Openfund leverage ceilings — BTC and ETH 20x, other crypto 15x, forex, stocks, indices and commodities 50x — and a lower limit of the market itself always applies, so read each market’s maximum in the terminal.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
-          "line": 127,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.4ce38533da899375",
       "namespace": "react",
       "area": "Website",
@@ -34886,7 +34739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -34960,7 +34813,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 100,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35528,7 +35381,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 104,
+          "line": 103,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -35756,7 +35609,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 90,
+          "line": 87,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36090,7 +35943,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
+          "line": 96,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36237,7 +36090,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 188,
+          "line": 186,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -36752,7 +36605,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 145,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37949,7 +37802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 171,
+          "line": 175,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38129,7 +37982,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38310,7 +38163,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 62,
+          "line": 64,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38390,7 +38243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 143,
+          "line": 141,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -38750,7 +38603,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 165,
+          "line": 169,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39390,7 +39243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 101,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39675,7 +39528,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 93,
+          "line": 92,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -41208,7 +41061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 193,
+          "line": 190,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41869,7 +41722,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 135,
+          "line": 139,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42825,7 +42678,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 229,
+          "line": 233,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43012,7 +42865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 71,
+          "line": 68,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43246,7 +43099,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 184,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -43847,7 +43700,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 125,
+          "line": 122,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43966,15 +43819,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 174,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 64,
+          "line": 66,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44074,7 +43920,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 120,
+          "line": 119,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -44134,7 +43980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 211,
+          "line": 215,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44194,7 +44040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 213,
+          "line": 217,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44781,7 +44627,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 197,
+          "line": 194,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44942,28 +44788,28 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 65,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 28,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 153,
+          "line": 151,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 154,
+          "line": 152,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -44990,7 +44836,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 74,
+          "line": 73,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -45472,7 +45318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 186,
+          "line": 183,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46053,14 +45899,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 185,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -46100,7 +45946,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 190,
+          "line": 194,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46180,7 +46026,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 94,
+          "line": 91,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47074,7 +46920,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 92,
+          "line": 94,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47368,7 +47214,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 137,
+          "line": 135,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47508,15 +47354,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 174,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 65,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47936,14 +47775,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47963,7 +47802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 211,
+          "line": 208,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47983,7 +47822,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 188,
+          "line": 186,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -48043,7 +47882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 62,
+          "line": 61,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -48203,7 +48042,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 217,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48914,7 +48753,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 162,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49323,7 +49162,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 59,
+          "line": 58,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -49557,7 +49396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 60,
+          "line": 59,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -49871,7 +49710,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 58,
+          "line": 60,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50292,7 +50131,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 57,
+          "line": 59,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51314,7 +51153,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 85,
+          "line": 84,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -51474,7 +51313,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 228,
+          "line": 232,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51962,7 +51801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 136,
+          "line": 133,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52223,7 +52062,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 159,
+          "line": 163,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52263,7 +52102,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 143,
+          "line": 144,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52912,26 +52751,6 @@
       ]
     },
     {
-      "key": "react.78a13e7c9f671ff2",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اصطکاک باید پیش از قابل‌قبول شدنِ یک روز کم شود، پس ارزش دارد دقیق باشی که این اعداد متعلق به چه چیزی‌اند. محیطِ معاملاتیِ شبیه‌سازی‌شدهٔ این نسخه از مقادیرِ مستندِ شبیه‌سازی استفاده می‌کند: ۰٫۰۳۵٪ برای taker، ۰٫۰۵٪ برای maker، ۰٫۰۱۲٪ برای funding و اسپرد ۰٫۰۰۵٪ تا ۰٫۰۲٪ بسته به بازار. این‌ها شبیه‌ساز را توصیف می‌کنند، نه تعرفهٔ یک صرافی، و کارمزدِ تجاری نیستند.",
-      "en": "Friction has to be subtracted before a day looks acceptable, so it is worth being precise about which numbers are whose. The simulated trading environment in this release uses documented simulation values - a 0.035% taker setting, a 0.05% maker setting, a 0.012% funding setting and a spread of 0.005% to 0.02% depending on the market. Those describe the simulator, not a venue’s price list, and they are not commercial fees.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
-          "line": 536,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.78c5f53a2c646692",
       "namespace": "react",
       "area": "Global Content",
@@ -53244,7 +53063,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 107,
+          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53264,7 +53083,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 106,
+          "line": 108,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53284,7 +53103,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 154,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53404,7 +53223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 147,
+          "line": 148,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53919,7 +53738,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 163,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53959,7 +53778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -54186,7 +54005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 103,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54447,7 +54266,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 176,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55356,7 +55175,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 89,
+          "line": 86,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55443,7 +55262,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 224,
+          "line": 228,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55610,7 +55429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 62,
+          "line": 61,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -56144,7 +55963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 143,
+          "line": 140,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56605,7 +56424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 164,
+          "line": 162,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -56807,7 +56626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 106,
+          "line": 103,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56974,7 +56793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 129,
+          "line": 127,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -57128,7 +56947,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 184,
+          "line": 188,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58044,14 +57863,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 217,
+          "line": 221,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 220,
+          "line": 224,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58111,7 +57930,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 219,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58238,7 +58057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 217,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58598,7 +58417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 184,
+          "line": 163,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58705,7 +58524,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 197,
+          "line": 201,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58765,7 +58584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 46,
+          "line": 45,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -58805,7 +58624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 116,
+          "line": 115,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -58933,26 +58752,6 @@
       ]
     },
     {
-      "key": "react.882614f168ce81cb",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "۱۴ روز",
-      "en": "14 days",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 173,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.8834f4834d1f5d45",
       "namespace": "react",
       "area": "Global Content",
@@ -59025,7 +58824,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 144,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59279,7 +59078,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 152,
+          "line": 153,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59339,7 +59138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 158,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60821,7 +60620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 164,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61570,7 +61369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 91,
+          "line": 88,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61610,7 +61409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 57,
+          "line": 56,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -61964,7 +61763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 50,
+          "line": 49,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -62358,7 +62157,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 154,
+          "line": 155,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62438,7 +62237,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 86,
+          "line": 83,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62993,7 +62792,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 196,
+          "line": 193,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63173,7 +62972,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 199,
+          "line": 203,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64061,7 +63860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 216,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64748,7 +64547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 51,
+          "line": 50,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64915,7 +64714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 129,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65035,7 +64834,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 53,
+          "line": 52,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -65135,7 +64934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 144,
+          "line": 142,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -65155,7 +64954,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 109,
+          "line": 108,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -65275,7 +65074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 169,
+          "line": 167,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -65355,7 +65154,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 86,
+          "line": 83,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65856,7 +65655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 210,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66058,6 +65857,26 @@
       ]
     },
     {
+      "key": "react.98416b5b251107cb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بزرگ‌ترین زیان بیشتر از بزرگ‌ترین سود نباشد",
+      "en": "Largest loss must not exceed largest win",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 58,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.98487a5093e3754e",
       "namespace": "react",
       "area": "Global Content",
@@ -66190,14 +66009,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 59,
+          "line": 61,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 174,
+          "line": 178,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -66465,7 +66284,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 119,
+          "line": 120,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66505,7 +66324,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 146,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67052,7 +66871,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 31,
+          "line": 30,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -67373,14 +67192,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 65,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 28,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -67920,7 +67739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 182,
+          "line": 183,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68121,7 +67940,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 148,
+          "line": 152,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -68255,7 +68074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 106,
+          "line": 103,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68275,7 +68094,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 136,
+          "line": 134,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -68415,7 +68234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 106,
+          "line": 103,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68696,7 +68515,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 170,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69431,7 +69250,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69832,7 +69651,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 104,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70059,7 +69878,21 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 30,
+          "line": 29,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 184,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -70073,21 +69906,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 188,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 188,
+          "line": 186,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -70554,7 +70373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 144,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70614,7 +70433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 178,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70961,7 +70780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 177,
+          "line": 175,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -71041,7 +70860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 57,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -71395,7 +71214,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 105,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71675,7 +71494,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 217,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71715,7 +71534,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 201,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72164,7 +71983,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 218,
+          "line": 219,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72178,14 +71997,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 155,
+          "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -72472,7 +72291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 115,
+          "line": 116,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72552,7 +72371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 204,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72672,7 +72491,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 218,
+          "line": 222,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73033,7 +72852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 89,
+          "line": 91,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73402,7 +73221,7 @@
         },
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 181,
+          "line": 182,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73416,14 +73235,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 154,
+          "line": 152,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -73530,7 +73349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 130,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73684,7 +73503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 173,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73764,7 +73583,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 173,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74126,7 +73945,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 121,
+          "line": 122,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75076,7 +74895,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -75096,7 +74915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 172,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75345,7 +75164,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 146,
+          "line": 147,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75445,7 +75264,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 205,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75519,7 +75338,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 72,
+          "line": 69,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75559,7 +75378,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -75603,26 +75422,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.adb3fa88f1576f4c",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "دموی شبیه‌سازی‌شده یک سیاستِ مستندِ کارمزد و اسپرد دارد، نه کارمزدِ صرافیِ تجاری: کارمزد تیکر ۰٫۰۳۵٪، کارمزد میکر ۰٫۰۵٪، نرخ تأمین مالی ۰٫۰۱۲٪ و اسپرد ۰٫۰۰۵٪ تا ۰٫۰۲٪ بسته به بازار. کارمزد واقعیِ معامله نهایی نشده و تابع قرارداد نهایی است.",
-      "en": "The simulated demo applies a documented fee and spread policy, not commercial venue fees: a taker fee of 0.035%, a maker fee of 0.05%, a funding rate of 0.012% and a spread of 0.005% to 0.02% depending on the market. Real trading fees are not finalized and will follow the final agreement.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
-          "line": 246,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -76234,7 +76033,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 199,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76254,7 +76053,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 120,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76557,14 +76356,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -76638,7 +76437,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 63,
+          "line": 62,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -76698,7 +76497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 170,
+          "line": 174,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76798,7 +76597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76858,7 +76657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 122,
+          "line": 124,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77345,7 +77144,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 167,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77425,7 +77224,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 79,
+          "line": 76,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77645,7 +77444,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 74,
+          "line": 76,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -78240,7 +78039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 160,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78340,7 +78139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 171,
+          "line": 168,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78360,7 +78159,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 162,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78380,7 +78179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -78400,7 +78199,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 61,
+          "line": 60,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -78747,7 +78546,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 118,
+          "line": 119,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78827,7 +78626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 203,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78867,7 +78666,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 192,
+          "line": 196,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -78981,7 +78780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 124,
+          "line": 121,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79041,7 +78840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 126,
+          "line": 123,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79061,7 +78860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 155,
+          "line": 156,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79490,7 +79289,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 153,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80053,7 +79852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 127,
+          "line": 125,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -80715,7 +80514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 100,
+          "line": 97,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80775,7 +80574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 204,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80936,7 +80735,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 101,
+          "line": 98,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81097,7 +80896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 68,
+          "line": 67,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -81137,7 +80936,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 146,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81237,7 +81036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 155,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81277,7 +81076,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 161,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81417,7 +81216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 160,
+          "line": 164,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -81497,7 +81296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 158,
+          "line": 155,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81537,7 +81336,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 91,
+          "line": 90,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -81677,7 +81476,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 216,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81812,7 +81611,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 127,
+          "line": 124,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81852,7 +81651,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 97,
+          "line": 94,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82841,7 +82640,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 129,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83508,7 +83307,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 105,
+          "line": 104,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83568,7 +83367,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 63,
+          "line": 62,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83655,7 +83454,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83882,7 +83681,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 140,
+          "line": 138,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -84024,26 +83823,6 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 152,
           "page": "company",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.c201b1e102a1f35f",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "حداکثر اهرمِ هر بازار از خوراکِ بازارِ Gains Network می‌آید و سقف‌های اوپن‌فاند بر آن اعمال می‌شود: بیت‌کوین و اتریوم ۲۰ برابر، سایر رمزارزها ۱۵ برابر، فارکس، سهام، کالاها و شاخص‌ها ۵۰ برابر. مقدار کمتر اعمال می‌شود. این سقف‌ها برای همهٔ حساب‌های چلنج اعمال می‌شود، از جمله چلنج‌هایی که پیش از این شرایط فروخته شده‌اند.",
-      "en": "Each market’s maximum leverage comes from the Gains Network market feed and is capped by Openfund’s ceilings: BTC and ETH 20×, other crypto 15×, forex, stocks, commodities and indices 50×. The lower of the two applies. These ceilings apply to every challenge account, including challenges sold before these terms.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
-          "line": 259,
-          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -84197,26 +83976,6 @@
       ]
     },
     {
-      "key": "react.c2b58a15a1bed53f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "از ۱٬۰۰۰ دای سود واجد شرایط در چرخهٔ ۷روزه، تریدر ۷۵۰ دای و IB واجد شرایط ۲۵۰ دای دریافت می‌کنند. اگر IB واجد شرایط وجود نداشته باشد، ۲۵۰ دای سهم اوپن‌فاند است. معرفی عادی می‌تواند طبق شرایط خودش کمیسیون خرید داشته باشد. سهم IB از پرداخت فاندد تنها پس از تأیید پرداخت تریدر واجد شرایط تسویه می‌شود.",
-      "en": "On 1,000 DAI of eligible profit in a 7-day cycle, the trader receives 750 DAI and the eligible IB receives 250 DAI. If there is no eligible IB, Openfund retains 250 DAI. An ordinary referral may earn a purchase commission under its own terms. An IB may qualify separately for funded payout participation after the trader payment is verified.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 181,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.c2b5fa1ea4397684",
       "namespace": "react",
       "area": "User Dashboard",
@@ -84249,7 +84008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 128,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84269,7 +84028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 183,
+          "line": 162,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84389,7 +84148,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 215,
+          "line": 212,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84759,7 +84518,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 201,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84906,7 +84665,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -85026,7 +84785,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 90,
+          "line": 87,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85366,7 +85125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 102,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85621,7 +85380,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 65,
+          "line": 64,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -86035,7 +85794,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 76,
+          "line": 75,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -86482,7 +86241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 126,
+          "line": 123,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86582,7 +86341,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 102,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86803,14 +86562,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -87172,7 +86931,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 136,
+          "line": 140,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -87869,7 +87628,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 95,
+          "line": 92,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88037,7 +87796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 187,
+          "line": 166,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88077,7 +87836,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 179,
+          "line": 177,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -88137,7 +87896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 59,
+          "line": 58,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -88512,7 +88271,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 133,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88973,7 +88732,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 157,
+          "line": 158,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89113,9 +88872,43 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 118,
+          "line": 115,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.cef14c131616bb0d",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "استاندارد و تک‌مرحله‌ای: فارکس و فلزات ۵ دلار در هر لات. آنی: ۷ دلار در هر لات. انرژی و شاخص‌ها: بدون کمیسیون. رمزارز: لات × قیمت × ۰٫۰۴٪. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.",
+      "en": "Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
+          "line": 246,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
+          "line": 536,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 139,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         }
       ]
@@ -89273,7 +89066,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 117,
+          "line": 116,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -89634,7 +89427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 176,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90751,7 +90544,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 197,
+          "line": 194,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90838,7 +90631,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 79,
+          "line": 78,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -90878,7 +90671,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 137,
+          "line": 134,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92065,7 +91858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 105,
+          "line": 102,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92356,7 +92149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 120,
+          "line": 121,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92376,7 +92169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 175,
+          "line": 173,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -92610,7 +92403,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -92925,7 +92718,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 139,
+          "line": 137,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -93501,7 +93294,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 181,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -93681,7 +93474,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 107,
+          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94032,7 +93825,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 172,
+          "line": 170,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -94513,7 +94306,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 131,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94653,7 +94446,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 143,
+          "line": 140,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94861,7 +94654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 57,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -95529,7 +95322,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 199,
+          "line": 203,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -95709,7 +95502,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 103,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96004,7 +95797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 175,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97253,6 +97046,40 @@
       ]
     },
     {
+      "key": "react.e1505a90ce1cb638",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ارزیابی جدید استاندارد و تک‌مرحله‌ای: فارکس ۱۰۰، فلزات ۳۰، انرژی ۱۰، شاخص ۲۰ و رمزارز ۲ برابر. پایهٔ آنی: فارکس ۵۰، فلزات و انرژی و شاخص ۱۰ و رمزارز ۲ برابر. رمزارز مستر استاندارد و تک‌مرحله‌ای ۱ برابر است. مارجین فلزات و انرژی و شاخص مستر با پله‌های تجمعی ۵۰/۳۰/۲۵/۲۰/۱۰/۵ محاسبه می‌شود. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.",
+      "en": "New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
+          "line": 259,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
+          "line": 127,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 124,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.e1652d205ac3a506",
       "namespace": "react",
       "area": "Website",
@@ -97312,7 +97139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 151,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97352,7 +97179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 200,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97932,7 +97759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -97952,7 +97779,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 178,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98179,7 +98006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 130,
+          "line": 128,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -98299,7 +98126,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 216,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98606,7 +98433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 90,
+          "line": 89,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -99253,7 +99080,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 157,
+          "line": 155,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -99493,7 +99320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 90,
+          "line": 92,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -99533,7 +99360,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 178,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -99553,7 +99380,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 103,
+          "line": 100,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99987,7 +99814,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 131,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100261,7 +100088,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 81,
+          "line": 78,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100481,7 +100308,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 154,
+          "line": 158,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100924,7 +100751,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 164,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101224,7 +101051,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 190,
+          "line": 188,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -101591,7 +101418,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 172,
+          "line": 169,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101651,7 +101478,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 102,
+          "line": 99,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101811,7 +101638,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 163,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102065,7 +101892,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 56,
+          "line": 55,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -102165,14 +101992,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 98,
+          "line": 95,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 104,
+          "line": 101,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102426,7 +102253,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 127,
+          "line": 124,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102546,7 +102373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 148,
+          "line": 149,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102586,7 +102413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 131,
+          "line": 129,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -102927,7 +102754,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 99,
+          "line": 96,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103010,7 +102837,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 225,
+          "line": 229,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103679,7 +103506,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 174,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103859,7 +103686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 187,
+          "line": 166,
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103879,7 +103706,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 151,
+          "line": 149,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104413,7 +104240,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 96,
+          "line": 95,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104800,7 +104627,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 64,
+          "line": 63,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104967,7 +104794,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/challengePlans.ts",
-          "line": 144,
+          "line": 145,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105275,7 +105102,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 122,
+          "line": 124,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105362,7 +105189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 109,
+          "line": 106,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105402,7 +105229,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 188,
+          "line": 186,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -106897,7 +106724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 188,
+          "line": 185,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107177,7 +107004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 118,
+          "line": 117,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -107199,26 +107026,6 @@
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
           "line": 14,
           "page": "transparency",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.f9367566b2a4be62",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سیاست پرداخت حساب فاندد",
-      "en": "Funded payout policy",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
-          "line": 163,
-          "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -107604,21 +107411,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 61,
+          "line": 60,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 166,
+          "line": 164,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 179,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -107852,7 +107659,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 148,
+          "line": 152,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108107,7 +107914,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 115,
+          "line": 114,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -108321,7 +108128,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 25,
+          "line": 24,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -108563,7 +108370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 80,
+          "line": 77,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108750,7 +108557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 156,
+          "line": 153,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109210,7 +109017,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 215,
+          "line": 212,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109397,7 +109204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 192,
+          "line": 196,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109732,7 +109539,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 219,
+          "line": 216,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109772,7 +109579,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 245,
+          "line": 249,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -110139,7 +109946,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
-          "line": 83,
+          "line": 80,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110756,7 +110563,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 67,
+      "line": 69,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -110764,7 +110571,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 68,
+      "line": 70,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -110772,7 +110579,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 73,
+      "line": 72,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110780,7 +110587,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 74,
+      "line": 73,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110788,7 +110595,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 75,
+      "line": 74,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110796,7 +110603,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 76,
+      "line": 75,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110804,7 +110611,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 80,
+      "line": 79,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110812,7 +110619,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 86,
+      "line": 85,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110820,7 +110627,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 94,
+      "line": 93,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110828,7 +110635,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 100,
+      "line": 99,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110836,15 +110643,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 125,
-      "page": "rulebook",
-      "route": "/:locale/rulebook",
-      "reason": "dynamic-pair",
-      "expression": "t(`Challenge accounts use the Openfund leverage ceilings: BTC and ETH up to ${L.btcEth}×, other crypto up to ${L.crypto}×, forex up to ${L.forex}×, stocks up to ${L.stocks}×, commodities up to ${L.com"
-    },
-    {
-      "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 132,
+      "line": 130,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110852,7 +110651,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 145,
+      "line": 143,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110860,7 +110659,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 147,
+      "line": 145,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110868,7 +110667,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 149,
+      "line": 147,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110876,7 +110675,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 158,
+      "line": 156,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110884,7 +110683,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 160,
+      "line": 158,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110892,7 +110691,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 162,
+      "line": 160,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110900,7 +110699,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 167,
+      "line": 165,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",

@@ -74,8 +74,14 @@
           "timeLimitDays": null,
           "trialDaysPerPhase": null,
           "refundPolicy": "fourth-reward",
-          "referenceLeverageX": null,
-          "catalogVersion": 4,
+          "referenceLeverageX": {
+            "forex": 100,
+            "metals": 30,
+            "energies": 10,
+            "indices": 20,
+            "crypto": 2
+          },
+          "catalogVersion": 5,
           "model": "standard",
           "rewardCycles": [
             {
@@ -338,8 +344,14 @@
           "timeLimitDays": null,
           "trialDaysPerPhase": null,
           "refundPolicy": "none",
-          "referenceLeverageX": null,
-          "catalogVersion": 4,
+          "referenceLeverageX": {
+            "forex": 100,
+            "metals": 30,
+            "energies": 10,
+            "indices": 20,
+            "crypto": 2
+          },
+          "catalogVersion": 5,
           "model": "one-step",
           "rewardCycles": [
             {
@@ -718,8 +730,14 @@
           "timeLimitDays": null,
           "trialDaysPerPhase": null,
           "refundPolicy": "none",
-          "referenceLeverageX": null,
-          "catalogVersion": 4,
+          "referenceLeverageX": {
+            "forex": 50,
+            "metals": 10,
+            "energies": 10,
+            "indices": 10,
+            "crypto": 2
+          },
+          "catalogVersion": 5,
           "model": "instant",
           "rewardCycles": [
             {
@@ -1007,7 +1025,7 @@
           "trialDaysPerPhase": 14,
           "refundPolicy": "none",
           "referenceLeverageX": null,
-          "catalogVersion": 4,
+          "catalogVersion": 5,
           "model": "trial",
           "rewardCycles": [],
           "inactivityDays": null,

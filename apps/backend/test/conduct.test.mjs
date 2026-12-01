@@ -262,11 +262,13 @@ test('C11 funded Standard: open positions are closed in the daily holding window
 test('C12 D6/ADR 0061 leverage: every challenge uses the Openfund ceilings; the retired 5× snapshot cap is released', () => {
   const meta = s => md.marketMeta(s)
   const v3 = normalizeRules(plans.standard.configuration)
-  assert.equal(v3.referenceLeverageX, null)
+  assert.deepEqual(v3.referenceLeverageX, {forex:100,metals:30,energies:10,indices:20,crypto:2})
   assert.equal(propMaxLeverage(meta('BTC/USD'), 'BTC/USD', v3.referenceLeverageX ?? 100), 20)
   assert.equal(propMaxLeverage(meta('EUR/USD'), 'EUR/USD', v3.referenceLeverageX ?? 100), 50)
   assert.equal(propMaxLeverage({ ...meta('BTC/USD'), symbol: 'SOL/USD', base: 'SOL' }, 'SOL/USD', 100), 15)
-  const legacy = { ...v3, rulesVersion: 2, referenceLeverageX: 5 }
+  assert.equal(propMaxLeverage(meta('BTC/USD'), 'BTC/USD', null, v3), 2)
+  assert.equal(propMaxLeverage(meta('EUR/USD'), 'EUR/USD', null, v3), 100)
+  const legacy = { ...v3, rulesVersion: 2, fpParityVersion: undefined, referenceLeverageX: 5 }
   assert.equal(planLeverageCap(legacy), null, 'a v1/v2 snapshot no longer carries its retired 5× cap')
   assert.equal(propMaxLeverage(meta('EUR/USD'), 'EUR/USD', planLeverageCap(legacy) ?? 100), 50)
 })
