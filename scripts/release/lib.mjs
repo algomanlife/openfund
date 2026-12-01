@@ -83,7 +83,8 @@ export function run(command, args = [], options = {}) {
 export function releasePayloadFiles() {
   return git('ls-files', 'apps/backend', 'packages/openfund-footprint/src', 'packages/open-oracle/src',
     'packages/plan-validation', 'packages/site-search',
-    'third_party/luxalgo-trade-journal', 'LICENSE', 'NOTICE', 'render.yaml').split('\n').filter(Boolean);
+    'third_party/luxalgo-trade-journal', 'third_party/forexfactory-scraper', 'scripts/calendar',
+    'LICENSE', 'NOTICE', 'render.yaml').split('\n').filter(Boolean);
 }
 /** Relative imports in the shipped backend that resolve outside the payload. */
 export function payloadImportProblems(files = releasePayloadFiles()) {

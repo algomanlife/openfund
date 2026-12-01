@@ -2,6 +2,8 @@
 
 Openfund is a trading technology startup building a connected Prop and Perpetual ecosystem. This index separates product intent, current implementation and future delivery. Start with the [Product Overview](product/OVERVIEW.md), [Feature Status](product/FEATURE_STATUS.md), [System Architecture](architecture/ARCHITECTURE.md) and [Roadmap](../ROADMAP.md).
 
+The v0.9.4 consolidation is tracked in the [engineering checklist](reviews/v0.9.4/ENGINEERING.md).
+
 ## Canonical sources
 
 Each kind of fact has one maintained home; every other page links to it
@@ -9,7 +11,7 @@ instead of repeating it. Historical reviews keep their original wording.
 
 | Fact | Canonical source |
 | --- | --- |
-| Current release, per-environment deployment, activation and owner acceptance (GLOBAL / IRAN / local) | [Status](status/README.md), generated from [`status/status.json`](status/status.json) and validated by `npm run docs:check` |
+| Current release, per-environment deployment, activation and owner acceptance (GLOBAL / local; retired-region history retained) | [Status](status/README.md), generated from [`status/status.json`](status/status.json) and validated by `npm run docs:check` |
 | Capability status (Completed / In Progress / Planned / Blocked) | [Feature Status](product/FEATURE_STATUS.md) |
 | Milestones, dependencies and acceptance criteria | [Milestones](roadmap/MILESTONES.md) (phase summary: [ROADMAP.md](../ROADMAP.md)) |
 | Deployed version and commit | `/version` on the running service and the [release runbook](deployment/RELEASES.md), never hand-edited docs |
@@ -66,11 +68,11 @@ instead of repeating it. Historical reviews keep their original wording.
 
 [Open Oracle](integrations/OPEN_ORACLE.md) · [Oracle architecture](architecture/OPEN_ORACLE_ARCHITECTURE.md) · [GAACP methodology](research/OPEN_ORACLE_METHODOLOGY.md) · [Oracle validation](research/OPEN_ORACLE_VALIDATION.md) · [Oracle market coverage](research/OPEN_ORACLE_MARKET_COVERAGE.md)
 
-[Gains VOB and Trades](integrations/GAINS_DEPTH.md) · [Trade Radar and Heatmap](integrations/HYPERLIQUID_RADAR.md) · [Gains Network](integrations/GAINS.md) · [Upstream dependency registry](integrations/UPSTREAM_REGISTRY.md) · [Dependency governance](development/DEPENDENCY_GOVERNANCE.md) · [Upstream isolation and patch registry](integrations/UPSTREAM_DEPENDENCIES.md) · [Vela upgrade protection](integrations/VELA_UPGRADE.md) · [Gains upgrade protection](integrations/GAINS_UPGRADE.md) · [Vela](integrations/VELA.md) · [Markets](integrations/MARKETS_PAGE.md) · [Upstream provenance](integrations/UPSTREAM.md) · [Directus backstage](backstage/README.md) · [Content coverage](backstage/CONTENT_COVERAGE.md) · [Terminal editorial content](backstage/TERMINAL_CONTENT.md) · [CMS permissions](backstage/PERMISSIONS.md) · [Admin guide](backstage/ADMIN_GUIDE.md) · [Content model](backstage/CONTENT_MODEL.md) · [Translations](backstage/TRANSLATIONS.md) · [User management](backstage/USER_MANAGEMENT.md) · [Directus 12 assessment](backstage/DIRECTUS_12_ASSESSMENT.md) · [Backup and restore](backstage/BACKUP_RESTORE.md) · [Upstream update automation](integrations/UPSTREAM_AUTOMATION.md)
+[Informational economic calendar](integrations/ECONOMIC_CALENDAR.md) · [Gains VOB and Trades](integrations/GAINS_DEPTH.md) · [Trade Radar and Heatmap](integrations/HYPERLIQUID_RADAR.md) · [Gains Network](integrations/GAINS.md) · [Upstream dependency registry](integrations/UPSTREAM_REGISTRY.md) · [Dependency governance](development/DEPENDENCY_GOVERNANCE.md) · [Upstream isolation and patch registry](integrations/UPSTREAM_DEPENDENCIES.md) · [Vela upgrade protection](integrations/VELA_UPGRADE.md) · [Gains upgrade protection](integrations/GAINS_UPGRADE.md) · [Vela](integrations/VELA.md) · [Markets](integrations/MARKETS_PAGE.md) · [Upstream provenance](integrations/UPSTREAM.md) · [Directus backstage](backstage/README.md) · [Content coverage](backstage/CONTENT_COVERAGE.md) · [Terminal editorial content](backstage/TERMINAL_CONTENT.md) · [CMS permissions](backstage/PERMISSIONS.md) · [Admin guide](backstage/ADMIN_GUIDE.md) · [Content model](backstage/CONTENT_MODEL.md) · [Translations](backstage/TRANSLATIONS.md) · [User management](backstage/USER_MANAGEMENT.md) · [Directus 12 assessment](backstage/DIRECTUS_12_ASSESSMENT.md) · [Backup and restore](backstage/BACKUP_RESTORE.md) · [Upstream update automation](integrations/UPSTREAM_AUTOMATION.md)
 
 ## Deployment
 
-[Unified releases](deployment/RELEASES.md) · [Release and deployment checklists](deployment/CHECKLISTS.md) · [Operations and monitoring](operations/README.md) · [Render runbook](deployment/RENDER.md) · [Environment](deployment/ENVIRONMENT.md) · [Database](deployment/DATABASE.md) · [Rollback and recovery](deployment/ROLLBACK.md) · [Iran edge on Liara](deployment/LIARA_IRAN.md) · [Directus migration runbook](deployment/DIRECTUS_MIGRATION_RUNBOOK.md) · [Blueprint](../render.yaml)
+[Unified releases](deployment/RELEASES.md) · [Release and deployment checklists](deployment/CHECKLISTS.md) · [Operations and monitoring](operations/README.md) · [Render runbook](deployment/RENDER.md) · [Environment](deployment/ENVIRONMENT.md) · [Database](deployment/DATABASE.md) · [Rollback and recovery](deployment/ROLLBACK.md) · [Historical Iran deployment](deployment/LIARA_IRAN.md) · [Directus migration runbook](deployment/DIRECTUS_MIGRATION_RUNBOOK.md) · [Blueprint](../render.yaml)
 
 ## Development
 

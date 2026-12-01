@@ -51,9 +51,9 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 if (!app.requestSingleInstanceLock()) app.quit();
-const regions = REGIONS; /* canonical regional origins (ADR 0043) */
+const regions = REGIONS; /* single canonical origin (ADR 0071) */
 type Region = keyof typeof regions;
-let region: Region = "international";
+const region: Region = "international";
 async function probe(url: string) {
   const start = performance.now();
   try {
@@ -76,7 +76,6 @@ let build: { version: string; sha: string; channel: string; signed: boolean } = 
   channel: "development",
   signed: false,
 };
-const iranApproved = () => process.env.OPEN_TRADE_IRAN_APPROVED === "1";
 /** Reads a response body with a hard byte limit instead of buffering it whole. */
 async function readLimited(response: Response, max = MAX_RESPONSE_BYTES) {
   if (!response.body) return "";
@@ -292,8 +291,8 @@ app.whenReady().then(async () => {
   build.version = app.getVersion();
   try {
     const saved = JSON.parse(await readFile(configPath(), "utf8"));
-    region = saved.region === "iran" ? "iran" : "international";
-    if (region === "iran" && !iranApproved()) region = "international";
+    // Retire saved regional routing and its session without losing window bounds.
+    if (saved.region === "iran") await clearToken();
     origin = regions[region];
     bounds = {
       width: Math.max(960, Math.min(3000, Number(saved.width) || 1440)),
@@ -460,8 +459,7 @@ app.whenReady().then(async () => {
   let measurements: ReturnType<typeof measureRegions> | undefined;
   let measuredAt = 0;
   async function measureRegions() {
-    const [international, iran] = await Promise.all([probe(regions.international), probe(regions.iran)]);
-    return { international, iran, iranEnabled: iranApproved() };
+    return { international: await probe(origin) };
   }
   handle("regions", () => {
     if (!measurements || Date.now() - measuredAt >= 30_000) {
@@ -469,15 +467,6 @@ app.whenReady().then(async () => {
       measurements = measureRegions();
     }
     return measurements;
-  });
-  handle("select-region", async (value: unknown) => {
-    if (value !== "international" && value !== "iran") throw new Error("Unknown server region");
-    if (value === "iran" && !iranApproved()) throw new Error("Iran server is not enabled for trading");
-    if (region === value && origin === regions[value]) return;
-    await clearToken();
-    region = value;
-    origin = regions[value];
-    await writeFile(configPath(), JSON.stringify({ region, ...bounds }), { mode: 0o600 });
   });
   handle("request", api);
   handle("stream", (account) => {

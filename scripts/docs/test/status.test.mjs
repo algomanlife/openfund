@@ -106,3 +106,31 @@ test('a newer tag than the recorded latest release fails when tags are available
   assert.equal(code, 1)
   assert.match(out, new RegExp(`latestOfficial is v${esc(LATEST)} but v${esc(NEXT)} exists`))
 })
+
+test('historical environments retain evidence without appearing in active acceptance', () => {
+  const { code, out } = fixture((edit, root) => {
+    edit('docs/status/status.json', json('', v => {
+      v.environments.iran.historical = true
+      Object.assign(v.features[0].iran, { deployed: true, enabled: true, verified: false, accepted: false })
+    }))
+    const render = spawnSync(process.execPath, [script], { env: { ...process.env, STATUS_ROOT: root }, encoding: 'utf8' })
+    assert.equal(render.status, 0, render.stdout + render.stderr)
+    const page = readFileSync(join(root, 'docs/status/README.md'), 'utf8')
+    assert.match(page, /IRAN \(historical\)/)
+    assert.ok(!page.split('## Awaiting owner acceptance')[1].split('## Updating this page')[0].includes('(IRAN)'))
+    const summary = readFileSync(join(root, 'README.md'), 'utf8').split('<!-- status:summary -->')[1].split('<!-- /status:summary -->')[0]
+    assert.match(summary, /Retired-region observations are historical/)
+    assert.ok(!summary.includes('IRAN (Liara) web runs'))
+  })
+  assert.equal(code, 0, out)
+})
+
+test('historical markers must be boolean and cannot hide the active global environment', () => {
+  const { code, out } = fixture(edit => edit('docs/status/status.json', json('', v => {
+    v.environments.iran.historical = 'true'
+    v.environments.global.historical = true
+  })))
+  assert.equal(code, 1)
+  assert.match(out, /iran.historical must be true or false/)
+  assert.match(out, /active global environment cannot be historical/)
+})

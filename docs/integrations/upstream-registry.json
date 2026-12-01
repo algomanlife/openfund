@@ -147,7 +147,7 @@
         "packages/openfund-gains-adapter",
         "dist/gains-adapter.js (generated mirror)"
       ],
-      "vendoring": "None — runtime HTTP/WebSocket calls. Chart acceptance tests use the recorded fixture packages/openfund-charts/test/fixtures/gains-btc-usd.json.",
+      "vendoring": "None \u2014 runtime HTTP/WebSocket calls. Chart acceptance tests use the recorded fixture packages/openfund-charts/test/fixtures/gains-btc-usd.json.",
       "localModifications": "n/a",
       "usedAtRuntime": true,
       "tests": [
@@ -164,7 +164,7 @@
     },
     {
       "id": "luxalgo-journal-core",
-      "name": "LuxAlgo Trade Journal — journal-core only",
+      "name": "LuxAlgo Trade Journal \u2014 journal-core only",
       "category": "analytics",
       "upstream": "https://github.com/LuxAlgo/trade-journal",
       "license": "MIT (third_party/luxalgo-trade-journal/LICENSE)",
@@ -456,7 +456,42 @@
         "Unverified economic equivalences remain source-scoped.",
         "External redistribution is disabled until usage rights are verified."
       ]
+    },
+    {
+      "id": "forexfactory-scraper",
+      "name": "Forex Factory calendar scraper",
+      "category": "economic-calendar",
+      "upstream": "https://github.com/ehsanrs2/forexfactory-scraper",
+      "license": "GPL-3.0; separate interpreter process; integration runner GPL-3.0-only",
+      "version": "3fefefd14307df704629b4db85e23275c36c97e3",
+      "commit": "3fefefd14307df704629b4db85e23275c36c97e3",
+      "pins": [
+        {
+          "file": "third_party/forexfactory-scraper/PROVENANCE.json",
+          "pattern": "3fefefd14307df704629b4db85e23275c36c97e3"
+        }
+      ],
+      "locations": [
+        "third_party/forexfactory-scraper/",
+        "scripts/calendar/",
+        "apps/backend/forexfactory.js"
+      ],
+      "vendoring": "Unmodified Python source subset with upstream license, README and SHA-256 provenance manifest.",
+      "localModifications": "None in upstream files. GPL integration runner supplies bounded ordinary HTTP transport, JSON export parsing and guarded HTML retrieval.",
+      "usedAtRuntime": true,
+      "tests": [
+        "node --test apps/backend/test/forexfactory.test.mjs",
+        "python3 -m unittest discover -s scripts/calendar",
+        "Forex Factory real calendar retrieval workflow"
+      ],
+      "updateProcedure": "Review a pinned upstream commit, regenerate provenance hashes, run interpreter, cache and real-data tests.",
+      "risks": [
+        "Forex Factory HTML can return 403; no verification bypass is provided.",
+        "The weekly export may omit Actual and historical windows. Never invent missing observations.",
+        "HTML timezone must be explicitly established before ingesting wall-clock timestamps.",
+        "Software license does not grant data redistribution rights."
+      ],
+      "truth": "Real source wired and scheduled. Runtime retrieval and historical/Actual completeness require recorded live Actions evidence; no completion claimed."
     }
   ]
 }
-

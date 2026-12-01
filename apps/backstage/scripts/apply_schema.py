@@ -533,7 +533,7 @@ def main():
     ensure_field('site_campaigns', 'locales', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
         'options': choice(('fa', 'فارسی'), ('en', 'English'), ('ar', 'العربية'), ('ru', 'Русский'), ('zh-CN', '简体中文'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'))}, schema={})
     ensure_field('site_campaigns', 'regions', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
-        'options': choice(('GLOBAL', 'GLOBAL'), ('IRAN', 'IRAN'))}, schema={})
+        'options': choice(('GLOBAL', 'GLOBAL'))}, schema={})
     ensure_field('site_campaigns', 'pages', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
         'options': choice(('all', 'All public pages'), ('home', 'Home'), ('challenges', 'Challenges'), ('information', 'Information pages'))}, schema={})
     ensure_field('site_campaigns', 'image_desktop', 'uuid', meta={'interface': 'file-image', 'special': ['file']}, schema={})
@@ -581,7 +581,7 @@ def main():
     ensure_field('site_guides', 'pages', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
         'options': choice(('terminal', 'Trading terminal'))}, schema={})
     ensure_field('site_guides', 'regions', 'json', meta={'interface': 'select-multiple-checkbox', 'special': ['cast-json'],
-        'options': choice(('GLOBAL', 'GLOBAL'), ('IRAN', 'IRAN'))}, schema={})
+        'options': choice(('GLOBAL', 'GLOBAL'))}, schema={})
     ensure_field('site_guides', 'cookie_days', 'integer', meta={'interface': 'input', 'note': '"Don\'t show again" lifetime in days (1 to 730)'},
         schema={'default_value': 365})
     ensure_collection('site_guide_steps', {'sort_field': 'sort', 'icon': 'slideshow', 'note': 'مراحل راهنمای ترمینال'})
@@ -608,18 +608,9 @@ def main():
     campaign_media_folder = media[0]['id'] if media else req('POST', f'{base}/folders', token, {'name': 'campaign-media'})['data']['id']
     print(f'folder campaign-media: {"exists" if media else "created"}')
 
-    # The Persian Iran-access announcement (replaces the long all-locale
-    # notice). Created only when absent: an editor's later changes are kept.
-    iran_bar = req('GET', f"{base}/items/site_campaigns?filter[internal_name][_eq]=iran-access-fa&fields=id&limit=1", token)['data']
-    if not iran_bar:
-        req('POST', f'{base}/items/site_campaigns', token, {
-            'internal_name': 'iran-access-fa', 'status': 'published', 'active': True, 'placement': 'announcement_bar',
-            'style': 'mint', 'priority': 100, 'locales': ['fa'], 'regions': ['GLOBAL'], 'pages': ['all'],
-            'cta_url': 'https://openfi.live/', 'frequency': 'session',
-            'translations': [{'language_code': 'fa', 'headline': 'از داخل ایران وصل می‌شوید؟ نسخهٔ ایرانی اوپن‌فاند روی زیرساخت داخلی در دسترس است.',
-                              'cta_label': 'ورود به اوپن‌فاند ایران'}],
-        })
-        print('seed: site_campaigns iran-access-fa (announcement bar, fa only)')
+    # ADR 0071: never recreate the retired regional-access announcement.
+    # Existing editor-owned records are preserved; the public client excludes
+    # that known seed without writing or deleting CMS content.
 
     # The terminal guide seed: two steps recorded from Openfund's own
     # terminal (scripts/guides/record-terminal-guide.mjs). Created only when
@@ -642,7 +633,7 @@ def main():
             steps.append(row)
         req('POST', f'{base}/items/site_guides', token, {
             'internal_name': 'terminal-basics', 'status': 'published', 'active': True, 'version': 1,
-            'pages': ['terminal'], 'regions': ['GLOBAL', 'IRAN'], 'cookie_days': 365, 'steps': steps,
+            'pages': ['terminal'], 'regions': ['GLOBAL'], 'cookie_days': 365, 'steps': steps,
         })
         print(f'seed: site_guides terminal-basics ({len(steps)} steps, published and active)')
     # ---------------- bug bounty program (ADR 0057) -------------------------

@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/ehsanrs2/forexfactory-scraper",
+  "commit": "3fefefd14307df704629b4db85e23275c36c97e3",
+  "license": "GPL-3.0",
+  "method": "Pinned Python source subset with one documented reversible HTML text extraction patch; separate interpreter process.",
+  "files": {
+    "LICENSE": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052",
+    "README.md": "92bc36531e6902532a81a47cb666bfd4ab4c9c5e0b5bfd1264c810fafe5496e5",
+    "src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/forexfactory/__init__.py": "4b6fdd3b0d09e4423c90e41ed64f5aee66bc26d6fc468f9d5846dcccdc51d7d2",
+    "src/forexfactory/cache_validation.py": "5e5073e8f5a391164989ea421886ac410dc21d24c789d610ccc6ff36b5e48dbf",
+    "src/forexfactory/csv_util.py": "6e8e4c1058fa1295c399449109e4efb31c19458e3804a96a4e6e356334856382",
+    "src/forexfactory/date_logic.py": "d2ba18ebc404a62b32eec7d8d9e1747efdd10b508cd58739bb6b5a84bdc48499",
+    "src/forexfactory/incremental.py": "d7ce009c80fa6f61318436015f6f5bd92d941cf7374d9fb6adfe2eaa35d29550",
+    "src/forexfactory/main.py": "1234041eec1b5760023aa30b451150286fe57412bf53ed282b405a2f48954389",
+    "src/forexfactory/normalizer.py": "e4276d8e017adc1cea602cb321e77dfc04626ceffbeead67e6c10a4b5b8ba715",
+    "src/forexfactory/page_detection.py": "63cced026406a28168d7c456d2001d63e3086b8d1c60de31d49e3f78aeb30ed0",
+    "src/forexfactory/providers/__init__.py": "162ffa38cb13dc471336c885670183f713f4b29e9bcaf627361bae0f657130c9",
+    "src/forexfactory/providers/base.py": "dbf1c7911b5fb842f4d2ad18298d1de5f69f128d2c50702f13d31342814217d0",
+    "src/forexfactory/providers/forexfactory_export.py": "674be115591c095a3ec19099f446c5b1c494c298faf12b7fe3653ee88436ca15",
+    "src/forexfactory/providers/forexfactory_html.py": "0f25b78379c2df293d2c81eec6161f098250bfc7bce8ad7f5aa73dc589cc7284",
+    "src/forexfactory/providers/http.py": "7f02c53b8227ee349d32658734d8cf06b104f760f0156aee4bdfeaa72dc7bd4d",
+    "src/forexfactory/providers/saved_html.py": "d72f290136ff93823b3f443a133bd883bc4af48b48d5520b2c38f6ba3e574c19",
+    "patches/0001-parse-diagnostic-html.patch": "0cbcba3d71259042cad5007a9df6002a377c6db5fdeb390255a7ed2fda332faa"
+  },
+  "upstream_files": {
+    "src/forexfactory/providers/http.py": "10f196775fbdd47ea651d3a6b13eb86e1b295ad6225b615351652903a7dfd1ec"
+  },
+  "patches": [
+    {
+      "path": "patches/0001-parse-diagnostic-html.patch",
+      "reason": "Replace incomplete script/style regex filtering with the standard HTML parser for diagnostic plain text. CodeQL alert; no scan suppression."
+    }
+  ]
+}

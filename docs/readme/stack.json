@@ -50,7 +50,6 @@
     { "layer": "Delivery", "items": [
       { "name": "GitHub Actions", "version": "CI", "logo": "githubactions", "color": "2088FF" },
       { "name": "Render", "version": "GLOBAL", "logo": "render", "color": "46E3B7" },
-      { "name": "Liara", "version": "IRAN", "logo": "docker", "color": "2496ED" },
       { "name": "Cloudflare", "version": "edge", "logo": "cloudflare", "color": "F38020" }
     ] },
     { "layer": "Typography", "items": [

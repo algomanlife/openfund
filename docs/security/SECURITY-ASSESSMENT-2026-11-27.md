@@ -48,13 +48,13 @@ testable without a deployed stack.
 |---|---|---|---|
 | R1 | High | The `content` role could configure tournament prizes and issue them (funded accounts, coupons), a back door to owner-only entitlements | Fixed: tournaments are owner-only |
 | R2 | Medium | Role checks were case-sensitive while Express routes are not (`/ADMIN/OPERATORS` skipped the owner-only check for reads) | Fixed: paths are lower-cased before the role check |
-| R3 | Medium | A payment proven on chain whose migration pass, controlled order or entitlement became invalid before provisioning rolled back without opening a review | Open: needs a review outcome for these codes and a reservation of the migration pass; tracked for the next release |
+| R3 | Medium | A payment proven on chain whose migration pass, controlled order or entitlement became invalid before provisioning rolled back without opening a review | Implemented in candidate: verified evidence retained with review outcome and savepoint rollback, including migration-pass unique reservation errors; disposable PostgreSQL regressions passed, not released or deployed |
 | R4 | Medium | `finance` could change payment settings and associate an unmatched deposit with any order | Fixed: both are owner-only |
 | R5 | Medium | Closing a live allocation checked for open trades outside a transaction, racing a new live order | Fixed: one transaction with the allocation locked |
 | R6 | Medium | Bootstrap mode (no operators yet) trusts the actor name | Accepted until the owner creates the first operator; an owner action in this report |
 | R7 | Low | Changing an operator named with other letter case returned a 500 | Fixed: case-insensitive match |
 | R8 | Low | Two owners could remove each other at the same moment, leaving no owner | Fixed: changes are serialized with an advisory lock |
-| R9 | Low | Fee-refund "paid" accepts any payout reference | Open: to use the payout verifier and claims like reward payouts |
+| R9 | Low | Fee-refund "paid" accepts any payout reference | Implemented on candidate: shared finalized DAI verifier, immutable cross-purpose hash claim, atomic audit and idempotent retry; disposable PostgreSQL acceptance pending |
 | R10 | Low | A payout RPC check runs while row locks are held | Open (performance; bounded by the RPC timeout) |
 | R11 | Low | Non-reward withdrawal decisions recorded no operator | Fixed: the verified operator is recorded and audited |
 | R12 | Low | A malformed user id, an out-of-range chain id and an unbounded discrepancy id reached database casts (500) | Fixed: validated as 400/404 |

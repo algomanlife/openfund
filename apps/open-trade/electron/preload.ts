@@ -6,7 +6,6 @@ contextBridge.exposeInMainWorld(
   Object.freeze({
     config: () => call("config"),
     regions: () => call("regions"),
-    selectRegion: (region: string) => call("select-region", region),
     request: (v: unknown) => call("request", v),
     connectivity: () => call("connectivity"),
     stream: (account: string | null) => call("stream", account),

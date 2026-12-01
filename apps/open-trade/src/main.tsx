@@ -324,7 +324,7 @@ function App() {
     observer.observe(element);
     return () => observer.disconnect();
   }, [ticketDock, ticket, focus, account, explore]);
-  const [regions, setRegions] = useState<{international: number | null; iran: number | null; iranEnabled: boolean} | null>(null);
+  const [regions, setRegions] = useState<{international: number | null} | null>(null);
   useEffect(() => {
     if (account || explore) return;
     let active = true;
@@ -1126,31 +1126,9 @@ function App() {
           <div className="orbit o2" />
           <div className="orbit o3" />
           <section className={"launch glass scene-" + (busy ? "wallet" : network === "online" ? "online" : "offline")}>
-            <label className="region-selector">{t("Server region", "منطقهٔ سرور")}
-              <select aria-label={t("Server region", "منطقهٔ سرور")} value={config.region || "international"} disabled={busy || !!pending}
-                onChange={async (event) => {
-                  try {
-                    await bridge.selectRegion(event.target.value);
-                    setUser(null); setAccounts([]); setAccount(null);
-                    setConfig(await bridge.config());
-                    setNetwork(await bridge.connectivity());
-                  } catch (error) { setNotice(String(error)); }
-                }}>
-                <option value="international">{t("International", "بین‌المللی")}</option>
-                <option value="iran" disabled={!regions?.iranEnabled || regions.iran === null}>{t("Iran", "ایران")}</option>
-              </select>
-            </label>
-            <p className="region-status" aria-label={t("API latency", "تأخیر سرور")}>{(["international", "iran"] as const).map((key) => (
-              <span key={key}>{key === "iran" ? t("Iran", "ایران") : t("International", "بین‌المللی")} · <bdi>{regions ? regions[key] === null ? t("Unavailable", "ناموجود") : regions[key] + " ms" : t("Checking", "در حال بررسی")}</bdi></span>
-            ))}</p>
-            {regions && !regions.iranEnabled && (
-              <p className="region-note muted">
-                {t(
-                  "The Iran region is not enabled for this build. Accounts stay on the international service.",
-                  "منطقهٔ ایران برای این نسخه فعال نیست. حساب‌ها روی سرویس بین‌المللی می‌مانند.",
-                )}
-              </p>
-            )}
+            <p className="region-status" aria-label={t("API latency", "تأخیر سرور")}>
+              <span>{t("International", "بین‌المللی")} · <bdi>{regions ? regions.international === null ? t("Unavailable", "ناموجود") : regions.international + " ms" : t("Checking", "در حال بررسی")}</bdi></span>
+            </p>
             <img className="emblem" src="./assets/mark-mint.svg" alt="Openfund" />
             <p className="eyebrow">OPEN TRADE / OPENFUND</p>
             <h1>

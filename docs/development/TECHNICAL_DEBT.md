@@ -54,3 +54,24 @@ This is the register of the [Engineering Modernization Program](../decisions/006
    the integration suite on a disposable database
    ([Testing](TESTING.md)).
 4. Update the item here with its status, pull request and measured result.
+
+
+## v0.9.4 continuation — 2026-11-30
+
+- TD-03: callback regressions D2-D5/M4 now await their exact persisted result
+  rather than a fixed positive-completion delay. Negative late-delivery windows
+  and strict final assertions remain. Actual Actions failures are recorded in
+  the engineering execution record; no retry/timeout increase masks them.
+- TD-05: the informational calendar adds DOM interaction coverage for localized
+  controls, safe provider text, stale/unavailable states and obsolete responses.
+- TD-06: tsconfig.strict-leaves.json applies full strict mode to interpolation,
+  Persian terminology and Prop leverage display leaves without pulling the
+  application graph into that migration. Both the existing full app check and
+  this additional check run through typecheck in Actions. No ts-ignore, error
+  suppression or weakened global flag was added. Broader strict migration stays
+  open; no new whole-app error-count claim is made.
+- TD-10: new calendar normalization, localization and subprocess scheduling are
+  separate leaf modules. Existing engine/purchases extraction remains planned;
+  it is not claimed completed by adding this boundary.
+- TD-12: new calendar configuration is documented and the environment contract
+  continues to reject undocumented backend variables.

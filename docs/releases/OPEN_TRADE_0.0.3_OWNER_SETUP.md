@@ -22,7 +22,6 @@ Secrets go only into GitHub **environment secrets** (Settings → Environments).
 | --- | --- | --- | --- |
 | `OPEN_TRADE_WALLETCONNECT_PROJECT_ID` (32 hex chars) | **Public** application identifier | GitHub repository **variable** (Settings → Variables); embedded in `out/config.json` at build | Connect Wallet is disabled with "Wallet connection is unavailable in this build"; charts and restored sessions still work |
 | `OPEN_TRADE_BACKEND` | Public | Workflow env (fixed `https://openfi.cloud`) | Defaults to `https://openfi.cloud`. Packaged builds refuse any non-canonical origin and exit with an error |
-| `OPEN_TRADE_IRAN_APPROVED=1` | Public operator flag (runtime env) | Only after the Iran runtime shares accounts and trading state (ADR 0043) | Iran option stays disabled with an explanation |
 | `OPEN_TRADE_CHANNEL` | Public | Workflow input (`internal`, `beta`, `stable`) | `internal`: unsigned build named `internal-unsigned` |
 | `OPEN_TRADE_MAC_CSC_LINK` | **Secret** (base64 `.p12` of the Developer ID Application certificate + key) | Environment secret `open-trade-signing` | Signed macOS job fails before packaging |
 | `OPEN_TRADE_MAC_CSC_KEY_PASSWORD` | **Secret** | same | same |
@@ -103,15 +102,14 @@ attached to the release; Open Trade does not claim signed Linux packages.
 - Reviewed Arabic, Russian and Simplified Chinese desktop strings: approve
   entries from `apps/open-trade/src/i18n-desktop/drafts/` into `reviewed/`.
 - Real-device acceptance sign-off (wallet, installers, upgrade).
-- Iran region readiness.
 - Explicit public-release authorization.
 
 ## 8. What needs approval or payment
 
 Apple membership, Windows signing service/certificate and any Reown paid plan
 cost money. Creating GitHub environments, dispatching a signed run,
-publishing the draft release and enabling `OPEN_TRADE_IRAN_APPROVED` require
-the owner.
+publishing a release requires the owner. The retired regional enable flag
+has no effect; current desktop builds use one global origin (ADR 0071).
 
 ## 9. What agents can do without the owner
 

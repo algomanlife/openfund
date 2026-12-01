@@ -1,0 +1,3 @@
+# Interpreter-only dependencies of the pinned GPL scraper subset.
+python-dateutil==2.8.2
+six==1.17.0

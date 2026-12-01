@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "src/i18n/template.ts",
+    "src/i18n/terminology.ts",
+    "src/data/leveragePolicy.ts"
+  ]
+}

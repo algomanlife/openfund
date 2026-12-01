@@ -26,7 +26,6 @@ export const PAGE_EXACT = Object.freeze([
 /* ---- expression tree ---- */
 const and = (...of) => ({ t: 'and', of })
 const or = (...of) => ({ t: 'or', of })
-const not = x => ({ t: 'not', x })
 const pathEq = v => ({ t: 'pathEq', v })
 const pathPrefix = v => ({ t: 'pathPrefix', v })
 const methodIn = v => ({ t: 'methodIn', v })
@@ -34,10 +33,6 @@ const hostIn = v => ({ t: 'hostIn', v })
 const headerEq = (name, v) => ({ t: 'headerEq', name, v })
 const headerAbsent = name => ({ t: 'headerAbsent', name })
 const headerContains = (name, v) => ({ t: 'headerContains', name, v })
-const country = v => ({ t: 'country', v })
-const cookieContains = v => ({ t: 'cookieContains', v })
-const queryContains = v => ({ t: 'queryContains', v })
-
 export const documentNavigation = (methods = ['GET', 'HEAD']) => and(
   methodIn(methods),
   or(headerEq('sec-fetch-dest', 'document'), and(headerAbsent('sec-fetch-dest'), headerContains('accept', 'text/html'))),
@@ -50,14 +45,8 @@ export const pagePath = () => or(
 /** browser navigation on an alias host → canonical origin (301) */
 export const canonicalCondition = hosts => and(hostIn(hosts), documentNavigation(), pagePath())
 
-/** IR visitors' navigation on openfi.cloud → openfi.live (302, gated) */
-export const geoCondition = () => and(
-  hostIn(['openfi.cloud']), country('IR'), documentNavigation(['GET']), pagePath(),
-  not(cookieContains('of-region=global')), not(cookieContains('openfund_session=')), not(queryContains('region=global')),
-)
-
 /* ---- evaluation (the backend) ----
-   req: { method, host, path, query, headers (lower-case names), cookie, country } */
+   req: { method, host, path, headers (lower-case names) } */
 export function evaluate(node, req) {
   const header = name => { const v = req.headers?.[name]; return v == null ? null : Array.isArray(v) ? v.join(',') : String(v) }
   switch (node.t) {
@@ -71,9 +60,6 @@ export function evaluate(node, req) {
     case 'headerEq': return header(node.name) === node.v
     case 'headerAbsent': return header(node.name) === null
     case 'headerContains': return (header(node.name) ?? '').includes(node.v)
-    case 'country': return req.country === node.v
-    case 'cookieContains': return String(req.cookie ?? req.headers?.cookie ?? '').includes(node.v)
-    case 'queryContains': return String(req.query ?? '').includes(node.v)
     default: throw Error(`unknown node ${node.t}`)
   }
 }
@@ -92,9 +78,6 @@ export function toCloudflare(node) {
     case 'headerEq': return `any(http.request.headers[${q(node.name)}][*] eq ${q(node.v)})`
     case 'headerAbsent': return `not any(http.request.headers.names[*] eq ${q(node.name)})`
     case 'headerContains': return `any(http.request.headers[${q(node.name)}][*] contains ${q(node.v)})`
-    case 'country': return `ip.src.country eq ${q(node.v)}`
-    case 'cookieContains': return `http.cookie contains ${q(node.v)}`
-    case 'queryContains': return `http.request.uri.query contains ${q(node.v)}`
     default: throw Error(`unknown node ${node.t}`)
   }
 }

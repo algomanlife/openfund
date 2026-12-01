@@ -15,7 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { releaseDiagnostics } from './release.js'
 import { runtimeConfigScript, runtimeCmsUrl } from './runtime-config.js'
-import { canonicalHostMiddleware, canonicalConfig, regionChoiceMiddleware } from './canonical-host.js'
+import { canonicalHostMiddleware, canonicalConfig } from './canonical-host.js'
 import { trustedCountryMiddleware, countryResolver, ingressReport, cloudflareClientIpMiddleware } from './geo-trust.js'
 import { loadIpDatabase } from './geo-ipdb.js'
 import { defaultLocale, fallbackLocale } from './geo-locale.js'
@@ -59,6 +59,8 @@ import { trialRoutes } from './trials.js'
 import { ChainRecorder, chainRecordRoutes } from './chain-records.js'
 import { createRadar, radarRoutes } from './radar.js'
 import { calendarAdminRoutes, ConductService } from './conduct.js'
+import { informationalCalendarRoutes } from './economic-calendar.js'
+import { forexFactoryCalendar, startForexFactoryRefresh } from './forexfactory.js'
 import { createTestClock } from './test-clock.js'
 import { createFootprintService } from './footprint/service.js'
 import { couponAdminRoutes } from './coupons.js'
@@ -118,16 +120,13 @@ const asyncRoute = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch
 const app = express()
 app.disable('x-powered-by')
 app.set('trust proxy', 1)
-/* ADR 0043: browser navigation on a region's alias host → 301 to its
+/* ADR 0071: browser navigation on an alias host → 301 to the single
    canonical origin (machine paths and non-GET methods are never redirected) */
 app.use(canonicalHostMiddleware(process.env))
-/* ADR 0043: the visitor country comes from one configured source (Cloudflare
-   hop on GLOBAL; IP database on IRAN once its ingress hop is measured). The
-   raw CF-IPCountry header is removed either way. */
+/* The trusted visitor country selects a default language only. The raw
+   CF-IPCountry header is removed before routing (ADR 0043 / ADR 0071). */
 const geoCountry = countryResolver(process.env, { loadDb: async p => loadIpDatabase(p) })
 app.use(trustedCountryMiddleware(geoCountry))
-/* ADR 0043: `?region=global|iran` is remembered so geographic routing respects it */
-app.use(regionChoiceMiddleware({ secure: cfg.prod }))
 /* GLOBAL behind Cloudflare: the visitor IP from CF-Connecting-IP, only when the
    connecting hop is a Cloudflare address (OF-2026-11-08/-19); before every limiter */
 app.use(cloudflareClientIpMiddleware())
@@ -922,19 +921,19 @@ app.use(airdropRoutes({ pool, requireAuth, limit, audit }))
 app.use('/admin/airdrop', airdropAdminRoutes({ pool, audit }))
 const migrationPurgeTimer = setInterval(() => { purgeMigrationFiles(pool, migrationStorage).catch(e => console.error('[migration] purge', e.message)) }, 3_600_000)
 migrationPurgeTimer.unref()
-/* Openfund Premium League (GLOBAL owns tournament accounts; IRAN answers 404) */
+/* Openfund Premium League on the single global runtime. */
 const emailSender = createEmailSender(process.env)
-if (region.region === 'GLOBAL') {
-  await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e.message))
-  app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }))
-  app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
-}
+await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e.message))
+app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }))
+app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
+const informationalCalendar = forexFactoryCalendar({ pool })
+app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool, service: informationalCalendar }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
-/* same-origin public CMS content with a last-known-good snapshot (primary on IRAN, fallback on GLOBAL) */
+/* same-origin public CMS content with a last-known-good snapshot on the single runtime */
 const cmsSnapshot = cmsSnapshotRoutes({ pool, origin: cmsSnapshotOrigin(process.env) })
 app.use('/cms', limit(240), cmsSnapshot)
 /* Open Oracle (ADR 0059): Openfund's own composite prices from Gains, Hyperliquid and GMX.
@@ -954,7 +953,7 @@ if (oracleSettings.source === 'open-oracle') {
 const oracleApi = oracleRoutes({ Router: express.Router, oracle: () => oracle, limit,
   marketApi: testMode ? null : oracleMarketData({ markets: () => marketData.markets, oracle: () => oracle, upstream: oracleSettings.upstream }) })
 app.use(oracleApi)
-/* site search: published-only index per region (IRAN builds its own) and anonymous counts */
+/* site search: one published-only index and anonymous counts */
 app.use(siteSearchRoutes({ pool, cms: cmsSnapshot, marketData, limit }))
 app.use('/admin/search', siteSearchAdminRoutes({ pool }))
 /* terminal Funding and Details tabs: documented Gains reads plus our own hourly funding samples */
@@ -1005,6 +1004,7 @@ async function readiness() {
   return {
     release: releaseCommit(),
     api: { ok: true }, database: { ok: db },
+    informationalCalendar: informationalCalendar.health(),
     engine: { role: hasRole(region, 'engine'), running: !!engine.running, lastPassAgeMs: engine.lastPassAt ? now - engine.lastPassAt : null },
     marketData: { role: hasRole(region, 'market-data'), markets: marketData.markets.size, freshMarks: fresh, newestMarkAgeMs: newest ? now - newest : null,
                   execution: fresh > 0 ? 'available_for_fresh_markets' : 'suspended_no_authoritative_marks',
@@ -1103,6 +1103,9 @@ try {
    GLOBAL default enables every role, so Render starts exactly what it did. */
 console.log(`[region] ${region.region}, roles: ${region.roles.join(', ') || '(none)'}`)
 if (hasRole(region, 'market-data')) marketData.bootstrap().catch(e => console.error('[market-data] bootstrap failed', e.message))
+const stopCalendarRefresh = startForexFactoryRefresh(informationalCalendar, {
+  enabled: hasRole(region, 'market-data') && process.env.SIM_TEST_MODE !== '1',
+})
 if (oracle) { oracle.start(); console.log(`[open-oracle] ${oracle instanceof OracleMirror ? `mirroring ${oracleSettings.upstream}` : 'pricing service started'}`) }
 else console.log(`[open-oracle] not running (price source: ${oracleSettings.source}${hasRole(region, 'market-data') ? '' : ', no market-data role and no OPEN_ORACLE_UPSTREAM'})`)
 if (hasRole(region, 'engine')) engine.start(1000)
@@ -1172,7 +1175,7 @@ if (hasRole(region, 'treasury')) treasury.start()
 /* Premium League: provision accounts at the start, sample equity for the
    leaderboard every 5 minutes, and mark the competition finished once every
    account has been settled by the engine at the end */
-const tournamentTimer = region.region === 'GLOBAL' && hasRole(region, 'engine') ? setInterval(() => {
+const tournamentTimer = hasRole(region, 'engine') ? setInterval(() => {
   provisionAtStart(pool).then(() => sampleEquity(pool, marketData)).catch(e => console.error('[tournament]', e.message))
 }, Math.max(Number(process.env.TOURNAMENT_SAMPLE_INTERVAL_MS) || 300_000, 5_000)) : null
 tournamentTimer?.unref()
@@ -1197,6 +1200,6 @@ let shuttingDown=false
 /* site search analytics: twelve-month retention, checked daily */
 const searchPruneTimer = setInterval(() => { pruneSearchStats(pool).catch(e => console.error('[search] prune', e.message)) }, 86_400_000)
 searchPruneTimer.unref()
-const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
+const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();stopCalendarRefresh();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
 process.on('SIGTERM', shutdown)
 process.on('SIGINT', shutdown)

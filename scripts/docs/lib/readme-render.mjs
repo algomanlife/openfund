@@ -246,7 +246,7 @@ export function renderBlocks(d = loadData()) {
   const frows = []; for (let i = 0; i < d.features.length; i += 2) frows.push('<tr>' + d.features.slice(i, i + 2).map(cell).join('') + '</tr>')
   b.features = block('features', ['<table>', ...frows, '</table>'])
 
-  b.regions = block('regions', [`<img src="${ASSET_DIR}/regions.svg" width="100%" alt="Five interface languages and two operating regions" />`, '', '**Which language a visitor sees**', '', ...d.regions.rules.map((r, i) => `${i + 1}. ${r}`)])
+  b.regions = block('regions', [`<img src="${ASSET_DIR}/regions.svg" width="100%" alt="${d.regions.languages.length} interface languages and ${d.regions.regions.length} operating region(s)" />`, '', '**Which language a visitor sees**', '', ...d.regions.rules.map((r, i) => `${i + 1}. ${r}`)])
 
   b.business = block('business', [`<img src="${ASSET_DIR}/lifecycle.svg" width="100%" alt="Challenge lifecycle: ${d.business.lifecycle.map(s => s.title).join(', ')}" />`, '',
     '| Revenue | Costs |', '| --- | --- |', ...Array.from({ length: Math.max(d.business.revenue.length, d.business.costs.length) }, (_, i) => `| ${d.business.revenue[i] ?? ''} | ${d.business.costs[i] ?? ''} |`)])

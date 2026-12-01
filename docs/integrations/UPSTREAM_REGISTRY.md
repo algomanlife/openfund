@@ -25,6 +25,7 @@ The process for changing any of these is in [Dependency governance](../developme
 | Open Trade desktop runtime and packager | Electron 45.3.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.0 | Electron MIT | yes | apps/open-trade/ |
 | Dastkhat font (Persian UI face) and Dastkhat Arabic | 1.210 | SIL OFL 1.1, no Reserved Font Name | yes | apps/web-react/public/assets/fonts/dastkhat |
 | Open Oracle research data providers and compiler | GAACP v1; TypeScript 6.0.3 | Provider data and redistribution rights unverified | no | packages/open-oracle/ |
+| Forex Factory calendar scraper | 3fefefd14307df704629b4db85e23275c36c97e3 | GPL-3.0 | yes | third_party/forexfactory-scraper/ |
 
 ## Details
 
@@ -228,3 +229,18 @@ The process for changing any of these is in [Dependency governance](../developme
 - **Tests:** npm --prefix packages/open-oracle test; npm --prefix packages/open-oracle run typecheck; npm --prefix packages/open-oracle run validate:live
 - **Update procedure:** Review official price semantics, timestamps, schemas and terms; rerun deterministic tests and public-data conformance before changing configuration versions.
 - **Risks:** Live provider access was unavailable during implementation. Unverified economic equivalences remain source-scoped. External redistribution is disabled until usage rights are verified.
+
+### Forex Factory calendar scraper
+
+- **Upstream:** https://github.com/ehsanrs2/forexfactory-scraper
+- **License:** GPL-3.0; separate interpreter process; integration runner GPL-3.0-only
+- **Pinned version:** 3fefefd14307df704629b4db85e23275c36c97e3
+- **Source commit:** 3fefefd14307df704629b4db85e23275c36c97e3
+- **Where:** third_party/forexfactory-scraper/; scripts/calendar/; apps/backend/forexfactory.js
+- **Vendoring method:** Unmodified Python source subset with upstream license, README and SHA-256 provenance manifest.
+- **Local Openfund modifications:** None in upstream files. GPL integration runner supplies bounded ordinary HTTP transport, JSON export parsing and guarded HTML retrieval.
+- **Used by the running application:** yes
+- **Integration status (verified from code):** Real source wired and scheduled. Runtime retrieval and historical/Actual completeness require recorded live Actions evidence; no completion claimed.
+- **Tests:** node --test apps/backend/test/forexfactory.test.mjs; python3 -m unittest discover -s scripts/calendar; Forex Factory real calendar retrieval workflow
+- **Update procedure:** Review a pinned upstream commit, regenerate provenance hashes, run interpreter, cache and real-data tests.
+- **Risks:** Forex Factory HTML can return 403; no verification bypass is provided. The weekly export may omit Actual and historical windows. Never invent missing observations. HTML timezone must be explicitly established before ingesting wall-clock timestamps. Software license does not grant data redistribution rights.

@@ -12,9 +12,9 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `MIGRATION_DATABASE_URL` | openfund (API) | R | SEC | Not in `render.yaml`. Only for the optional runtime-role split: the owner/migration connection used by `migrate.js` and `seed-plans.js`, while `DATABASE_URL` points at the DML-only `openfund_runtime` role ([database roles](../security/DATABASE_ROLES.md)). Unset = both use `DATABASE_URL` |
 | `DB_CLIENT` / `DB_CONNECTION_STRING` | openfund-cms | R | PUB / SEC | `pg` + a `sync: false` secret: the internal connection string of the least-privilege `openfund_directus` role, never the `openfund-db` owner credential ([database roles](../security/DATABASE_ROLES.md), OF-2026-11-12). Directus does not consume the API's `DATABASE_URL` variable |
 | `PORT` | both web services | R | PUB | set by Render (Directus and Express both honor it) |
-| `NODE_VERSION` | openfund | B | PUB | `22` (matches `apps/backend` engines) |
+| `NODE_VERSION` | openfund | B | PUB | `26` (matches `apps/backend` engines) |
 | `NODE_ENV` | openfund | R | PUB | `production` (enables Secure cookies) |
-| `ALLOWED_DOMAINS` | openfund | R | PUB | Blueprint value: `openfund-our6.onrender.com,openfi.cloud,openfund.cloud,iran.openfund.cloud`. These are exact SIWE message hosts; the validator requires exactly these four and rejects any removal, addition or a `fromService` replacement. `iran.openfund.cloud` is the Iran edge on Liara ([ADR 0031](../decisions/0031-iran-edge-on-liara.md)), which proxies this same service. Redirect-only `www.*` hosts need no entry. The live service must be rechecked after an approved Blueprint sync; see [Render › Production domains](RENDER.md#production-domains). |
+| `ALLOWED_DOMAINS` | openfund | R | PUB | Blueprint value: `openfund-our6.onrender.com,openfi.cloud,openfund.cloud,iran.openfund.cloud`. These are exact SIWE message hosts; the validator requires exactly these four and rejects any removal, addition or a `fromService` replacement. `iran.openfund.cloud` is a retained historical SIWE host, not an active peer runtime (ADR 0071). Changing trusted sign-in hosts requires a separate reviewed compatibility decision. Redirect-only `www.*` hosts need no entry. The live service must be rechecked after an approved Blueprint sync; see [Render › Production domains](RENDER.md#production-domains). |
 | `VITE_DIRECTUS_HOST` | openfund | R | PUB | `fromService: openfund-cms / envVarKey: RENDER_EXTERNAL_HOSTNAME`; runtime fallback when `CMS_PUBLIC_URL` is unset |
 | `KEY`, `SECRET` | openfund-cms | R | SEC | `generateValue: true` (created once at first apply) |
 | `WEBSOCKETS_ENABLED`, `CORS_ENABLED`, `CORS_ORIGIN`, `CORS_METHODS`, `MAX_PAYLOAD_SIZE` | openfund-cms | R | PUB | Directus hardening (public read-only API) |
@@ -34,14 +34,14 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 
 | Variable | Service | Value / meaning |
 | :--- | :--- | :--- |
-| `PUBLIC_ORIGIN` | openfund (Blueprint), Liara web (`stack.json`) | The region's canonical website origin: `https://openfi.cloud` (GLOBAL), `https://openfi.live` (IRAN). Used for sitemap and robots, and as the redirect target. Bare `https` origin only |
-| `CANONICAL_ALIAS_HOSTS` | openfund (Blueprint), Liara web (`stack.json`) | Hosts whose browser navigation (GET/HEAD outside machine paths) answers 301 to `PUBLIC_ORIGIN` with path and query. GLOBAL: `openfund.cloud,www.openfund.cloud,www.openfi.cloud` (Cloudflare redirects them first). IRAN: `www.openfi.live,iran.openfund.cloud,iran.openfi.cloud` |
-| `GOOGLE_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`); optional on Liara web | Google Search Console verification token (the `content` of its HTML-tag method). When set, every public page carries `<meta name="google-site-verification">`. Public value, not a secret; empty by default |
-| `BING_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`); optional on Liara web | Optional Bing Webmaster Tools token, written as `<meta name="msvalidate.01">` on every public page. Public value; empty by default |
+| `PUBLIC_ORIGIN` | openfund (Blueprint) | The single canonical website origin: `https://openfi.cloud` (ADR 0071). Used for sitemap and robots, and as the redirect target. Bare `https` origin only |
+| `CANONICAL_ALIAS_HOSTS` | openfund (Blueprint) | Hosts whose browser document navigation to a known page (GET/HEAD) answers 301 to `PUBLIC_ORIGIN` with path and query: `openfund.cloud,www.openfund.cloud,www.openfi.cloud,openfi.live,www.openfi.live,iran.openfi.cloud,iran.openfund.cloud`. Former hostnames require owner-applied DNS/TLS changes. APIs, callbacks, streams and assets are never redirected by this middleware. Country and retired `region` parameters do not change the destination |
+| `GOOGLE_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`) | Google Search Console verification token (the `content` of its HTML-tag method). When set, every public page carries `<meta name="google-site-verification">`. Public value, not a secret; empty by default |
+| `BING_SITE_VERIFICATION` | openfund (Blueprint, `sync: false`) | Optional Bing Webmaster Tools token, written as `<meta name="msvalidate.01">` on every public page. Public value; empty by default |
 | `GEO_COUNTRY_SOURCE` | backend | `cloudflare` (default): `CF-IPCountry` from a Cloudflare hop. `ip-database`: IPv4/IPv6 lookup of the platform-written visitor address. Needs `GEO_CLIENT_HOP` and `GEOIP_DB_PATH`; never reads `CF-IPCountry` |
 | `GEO_CLIENT_HOP` | backend (with `ip-database`) | `X-Forwarded-For` position, from the right, where the platform writes the visitor. Measure it with `GET /runtime/ingress` on the real ingress; there is no default |
 | `GEOIP_DB_PATH` | backend (with `ip-database`) | Path of an IP-to-country CSV (`start,end,country`, plain or `.gz`), for example DB-IP Lite (CC BY 4.0, attribution required). The owner chooses and licenses the dataset |
-| `GEO_FALLBACK_LOCALE` | Liara web (`stack.json`) | Default language when no trusted visitor country exists. Unset = `en`. IRAN sets `fa`: Liara is not behind Cloudflare, and only Iranian traffic is routed there |
+| `GEO_FALLBACK_LOCALE` | backend | Default language when no trusted visitor country exists. Unset = `en`. Accepts a supported locale; never selects a runtime or redirects a visitor |
 
 ## Prompted at first blueprint apply (`sync: false` — never in Git)
 
@@ -55,6 +55,7 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `CHAIN_RECORDS_CERTIFICATE_ADDRESS`, `CHAIN_RECORDS_LEDGER_ADDRESS` | openfund | Public. Deployed `OpenfundCertificate` and `OpenfundTradeLedger` addresses. Required when enabled |
 | `CHAIN_RECORDS_CHAIN_ID`, `CHAIN_RECORDS_RPC_URL`, `CHAIN_RECORDS_EXPLORER_URL` | openfund | Optional. Default `421614`, `https://sepolia-rollup.arbitrum.io/rpc`, `https://sepolia.arbiscan.io` |
 | `CHAIN_RECORDS_MIN_BALANCE_ETH`, `CHAIN_RECORDS_BATCH`, `CHAIN_RECORDS_MAX_ATTEMPTS` | openfund | Optional tuning: low-balance warning (default `0.01`), records per pass (default 10, max 50), attempts before a record is marked failed (default 20) |
+| `CALENDAR_SCRAPER_PYTHON` | openfund | Optional executable override, default `python3`. The provider is fixed to owner-selected Forex Factory. Render build installs pinned Python dependencies into `.calendar-python`. A separate scraper process refreshes every 15 minutes and persists informational observations. Never establishes commercial news-rule coverage. See [calendar contract](../integrations/ECONOMIC_CALENDAR.md) |
 | `CMS_SNAPSHOT_ORIGIN` | openfund | Optional. Origin that the same-origin `/cms` content path reads server-to-server (public role only) and snapshots as last-known-good content. Default: `CMS_PUBLIC_URL`. See [ADR 0033](../decisions/0033-regional-authority-and-synchronization.md) |
 | `PUBLIC_URL` | openfund-cms | e.g. `https://openfund-cms.onrender.com` |
 | `CMS_PUBLIC_URL` | openfund | Preferred public browser CMS origin, e.g. `https://cms.openfi.cloud`. Credential-free HTTPS origin; served by `/react/runtime-config.js`. When set (or derived from `VITE_DIRECTUS_HOST`), the site adds exactly this origin to `frame-ancestors` and omits `X-Frame-Options`, so the Directus Studio visual editor can frame it ([ADR 0038](../decisions/0038-universal-visual-editing.md)); no other origin may frame the site. |
@@ -84,7 +85,7 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `VITE_DEPAY_WIDGET_URL` | openfund (runtime, public) | optional override: an externally hosted widget bundle (https). Unset = the vendored, same-origin `@depay/widgets` bundle ([ADR 0026](../decisions/0026-dedicated-checkout-vendored-depay-widget-and-chart-position-tool.md)), which needs no CSP change |
 | `VITE_DEPAY_WIDGET_INTEGRITY` | openfund (runtime, public) | Subresource Integrity hash (`sha384-…`) of the override bundle; used only with `VITE_DEPAY_WIDGET_URL`. The vendored bundle's hash is compiled into the frontend |
 | `VITE_DEPAY_INTEGRATION_ID` | openfund (runtime, public) | public DePay integration id created at app.depay.com. Enables the **Pay with DePay** button on `/:locale/checkout`; payments still require a complete settlement chain (`PURCHASE_PAYMENT_CHAINS`) |
-| `MIGRATION_STORAGE_ENDPOINT`, `MIGRATION_STORAGE_BUCKET`, `MIGRATION_STORAGE_REGION` | openfund | private S3-compatible storage for Migration to Openfund evidence ([ADR 0051](../decisions/0051-migration-to-openfund.md)): https origin, a bucket with public access blocked, and the signing region. Objects are written with server-side encryption (AES256); reviewers get download-only links that expire within 15 minutes; files are deleted after the retention period. Until every `MIGRATION_STORAGE_*` value is set, the request form says "opening soon" and stores nothing. The IRAN runtime sets its own values on Liara so its users' files stay in that region. |
+| `MIGRATION_STORAGE_ENDPOINT`, `MIGRATION_STORAGE_BUCKET`, `MIGRATION_STORAGE_REGION` | openfund | private S3-compatible storage for Migration to Openfund evidence ([ADR 0051](../decisions/0051-migration-to-openfund.md)): https origin, a bucket with public access blocked, and the signing region. Objects are written with server-side encryption (AES256); reviewers get download-only links that expire within 15 minutes; files are deleted after the retention period. Until every `MIGRATION_STORAGE_*` value is set, the request form says "opening soon" and stores nothing. The single global runtime owns this storage configuration. |
 | `MIGRATION_STORAGE_ACCESS_KEY_ID`, `MIGRATION_STORAGE_SECRET_ACCESS_KEY` | openfund | **secrets**, entered by the owner: a key limited to that bucket (put, get, delete). |
 | `MIGRATION_STORAGE_PATH_STYLE` | openfund | `1` for providers that need path-style URLs; unset for virtual-hosted style (AWS). |
 | `EMAIL_PROVIDER` | openfund | `resend` (blueprint) or `log` (local development and tests only; refused when `NODE_ENV=production`). Transactional email for Premium League registration codes ([ADR 0050](../decisions/0050-openfund-premium-league.md)). |
@@ -103,7 +104,7 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `CSP_EXTRA_SCRIPT_SRC` | openfund | optional comma-separated https origins (no paths, no wildcards) added to `script-src`. Needed only for an external `VITE_DEPAY_WIDGET_URL`; the vendored widget is same-origin |
 | `CSP_EXTRA_FRAME_SRC` | openfund | optional comma-separated https origins added to `frame-src` for the approved DePay widget |
 
-The application CSP (HTML documents only) always allows `https://widgets.tradingview-widget.com` in `script-src` and `https://www.tradingview-widget.com` in `frame-src` for the terminal's News & Information tab (official TradingView Economic Calendar widget, [ADR 0025](../decisions/0025-prop-leverage-sizing-and-economic-calendar.md)). No environment variable is involved.
+The terminal News tab reads the same-origin informational calendar; it no longer loads the third-party TradingView calendar widget. The historical CSP allowances are retained for compatibility pending a separate CSP usage review. See [calendar contract](../integrations/ECONOMIC_CALENDAR.md).
 | `FUNDED_AGREEMENT_FROM` | openfund | Optional UTC date (YYYY-MM-DD). Funded accounts created on or after it must sign the funded-trader agreement with their wallet before the first trade ([ADR 0054](../decisions/0054-funded-trader-agreement.md)). Unset = not required, so accounts already trading are never blocked retroactively. Set it once the funded-trader terms are published. |
 | `FUNDED_PAYOUT_V1_FROM` | openfund | Optional owner-approved purchase cutoff (UTC YYYY-MM-DD) for the new funded payout terms. Leave unset until approved sales terms are published. |
 | `TREASURY_WALLET_ADDRESS` | openfund | public Openfund Treasury address read by the backend scheduler. Unset = `Not configured`; allocatable capital stays `Unknown`. Never a private key or seed phrase. See [Treasury](../economy/TREASURY.md). |
@@ -190,8 +191,7 @@ be changed in Settings. They are not backend secrets or Render variables. Electr
 React, Vite, WalletConnect and electron-builder are separately locked under
 `apps/open-trade`. No new backend runtime dependency or service is added.
 
-Open Trade 0.0.3: packaged builds accept only `https://openfi.cloud` and
-`https://openfi.live` for `OPEN_TRADE_BACKEND`. `OPEN_TRADE_CHANNEL`
+Open Trade: packaged builds accept only `https://openfi.cloud` for `OPEN_TRADE_BACKEND`; the retired regional origin is refused by packaged desktop builds. `OPEN_TRADE_CHANNEL`
 (`internal` default, `beta`, `stable`) selects unsigned or signed packaging.
 Signing credentials and their names are listed in the
 [owner setup](../releases/OPEN_TRADE_0.0.3_OWNER_SETUP.md); they are GitHub
@@ -225,10 +225,18 @@ is condensed in a short-lived child process (`radar-board-worker.js`,
 | `BACKSTAGE_ORIGIN` | Exact browser origin for Backstage. |
 | `BACKSTAGE_BACKEND_ORIGIN` | Exact origin of the authoritative GLOBAL backend. |
 | `RENDER_GIT_COMMIT` (Backstage) | Set by Render. Backstage reports it on `/health`, so the release deployment can verify that Backstage runs the released commit |
-| `BACKSTAGE_IRAN_ORIGIN` | Blueprint value `https://openfi.live`. The System view reads the IRAN runtime's public `/runtime/status`, `/ready` and `/version` beside GLOBAL's. No credential, cookie or actor header is sent, and redirects are not followed ([ADR 0043](../decisions/0043-canonical-domains-geo-routing-and-locale.md)). |
 | `BACKSTAGE_DIRECTUS_ORIGIN` | Exact origin of the existing Directus editor. |
 | `BACKSTAGE_OWNER` | Break-glass owner identity, 2 to 50 ASCII characters, signing in with `BACKSTAGE_PASSWORD_VERIFIER`. Other people sign in as named operators (`npm --prefix apps/backend run operator`); once operators exist, create this name as an `owner` operator too. |
 | `BACKSTAGE_PASSWORD_VERIFIER` | Secret salted scrypt verifier generated by the Backstage provisioning command. |
 | `BACKSTAGE_BACKEND_TOKEN` | Server-held operator API bearer token for the selected backend. |
 
 See the [Backstage operations guide](../backstage/OPERATIONS_GUIDE.md).
+
+### Delivery and informational feed health
+
+Resend requires a nonempty provider message ID before a send is recorded as
+accepted; acceptance is not delivery. Missing configuration, rejected requests
+and malformed responses remain errors. Production cannot use the log adapter.
+Readiness exposes informational calendar age, refresh state and failures without
+provider secrets. An unavailable informational calendar does not change the
+commercial verified-news gate or make the entire service unready.

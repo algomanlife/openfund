@@ -83,3 +83,19 @@ stateDiagram-v2
 - Refunds and administrative corrections are appended (`payment_adjustments`,
   `payment_attempts.review_*`, `financial_audit_log`). Historical purchase
   records are never rewritten. Pricing columns are immutable (trigger).
+
+
+## Verified payment with changed provisioning eligibility — R3
+
+A transfer can be proven while its migration pass or internal entitlement has
+become ineligible. The ledger now retains the verified transfer and opens a
+review instead of discarding its evidence. A savepoint rolls back this attempt's
+allocation, payment and provisioning writes before the review is appended. It
+does not mutate historical committed ledger rows or relax eligibility.
+
+The exact migration-pass reservation unique constraint also produces review;
+other database errors still roll back the whole operation and remain retryable.
+The attempt is rejected with its precise business code and an open review, not
+reported paid. Synthetic tests assert no challenge, invoice, credited payment
+or allocation remains, while the verified value and review audit survive.
+No production transaction was reconciled or balance changed to test this path.

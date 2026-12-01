@@ -215,6 +215,34 @@ test('N1 notifications dedupe, challenge-event relay and read receipts', async (
   assert.equal((await call('GET', '/notifications', {})).status, 401)
 })
 
+test('N2 notification pagination preserves timestamp ties and cursor ownership', async () => {
+  const ids = Array.from({ length: 61 }, () => crypto.randomUUID())
+  let foreign
+  try {
+    await pool.query(`INSERT INTO notifications (id, user_id, kind, payload, created_at)
+      SELECT id, $1, 'support_reply', '{}'::jsonb, '2050-01-01T00:00:00Z'::timestamptz FROM unnest($2::uuid[]) AS id`, [trader.id, ids])
+    foreign = (await pool.query(`INSERT INTO notifications (user_id,kind,payload,created_at)
+      VALUES ($1,'support_reply','{}'::jsonb,'2051-01-01T00:00:00Z') RETURNING id`, [otherTrader.id])).rows[0].id
+    const first = await call('GET', '/notifications', { user: trader.id })
+    assert.equal(first.status, 200)
+    assert.equal(first.data.notifications.length, 30)
+    const second = await call('GET', '/notifications?before=' + first.data.notifications.at(-1).id, { user: trader.id })
+    assert.equal(second.data.notifications.length, 30)
+    const third = await call('GET', '/notifications?before=' + second.data.notifications.at(-1).id, { user: trader.id })
+    const seen = [...first.data.notifications, ...second.data.notifications, ...third.data.notifications].map(n => n.id).filter(id => ids.includes(id))
+    assert.equal(seen.length, 61)
+    assert.equal(new Set(seen).size, 61)
+    assert.deepEqual([...seen].sort().reverse(), seen, 'stable descending UUID order within timestamp ties')
+    const otherCursor = await call('GET', '/notifications?before=' + foreign, { user: trader.id })
+    assert.deepEqual(otherCursor.data.notifications, [], 'a cursor from another user must disclose no rows')
+    const marked = await call('POST', '/notifications/read', { user: trader.id, body: { ids: [foreign] } })
+    assert.equal(marked.data.marked, 0)
+    assert.equal((await pool.query('SELECT read_at FROM notifications WHERE id=$1', [foreign])).rows[0].read_at, null)
+  } finally {
+    await pool.query('DELETE FROM notifications WHERE id=ANY($1::uuid[])', [[...ids, ...(foreign ? [foreign] : [])]])
+  }
+})
+
 test('A1 unified audit viewer merges both trails with filters', async () => {
   await pool.query(`INSERT INTO audit_log (action, user_id, details) VALUES ('ops_probe_action', $1, '{"a":1}'::jsonb)`, [trader.id])
   await pool.query(`INSERT INTO financial_audit_log (actor, action, entity, entity_id, before, after)

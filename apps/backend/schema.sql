@@ -1841,6 +1841,14 @@ CREATE TRIGGER trg_openfund_challenges_cycle_lock BEFORE UPDATE OF reward_cycle,
 -- D8: verified economic calendar. Events are imported by an operator from a
 -- licensed source together with the period the import fully covers; news
 -- rules are only enforced for times inside verified coverage.
+-- Public informational observations are deliberately separate from verified
+-- operator coverage. This cache must never establish commercial eligibility.
+CREATE TABLE IF NOT EXISTS informational_calendar_cache (
+  provider_key text PRIMARY KEY CHECK (provider_key ~ '^[a-f0-9]{64}$'),
+  payload jsonb NOT NULL CHECK (jsonb_typeof(payload) = 'object'),
+  fetched_at timestamptz NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS economic_calendar_coverage (
   id           bigserial PRIMARY KEY,
   source       text NOT NULL CHECK (char_length(source) BETWEEN 2 AND 80),
@@ -1895,6 +1903,8 @@ CREATE TABLE IF NOT EXISTS fee_refunds (
   created_at         timestamptz NOT NULL DEFAULT now(),
   paid_at            timestamptz
 );
+-- New settlements require finalized on-chain evidence; legacy rows are retained.
+ALTER TABLE fee_refunds ADD COLUMN IF NOT EXISTS payment_evidence jsonb;
 
 -- Certificate identities and immutable issuance snapshots: no financial authority.
 CREATE TABLE IF NOT EXISTS certificate_identities (

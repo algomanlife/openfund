@@ -424,7 +424,7 @@ test('D2 callback: invalid signature rejected; duplicate deliveries and retries 
   assert.equal((await depayPost('/purchases/depay/callback', body, depaySign('tampered'))).status, 401)
   const rs = await Promise.all(Array.from({ length: 5 }, () => depayPost('/purchases/depay/callback', body)))
   assert.ok(rs.every(r => r.status === 200))
-  await settle()
+  await until(async () => (await orderRow(o.id)).lifecycle_state === 'provisioned')
   const row = await orderRow(o.id)
   assert.equal(row.lifecycle_state, 'provisioned')
   for (const [t, n] of [['payments', 1], ['openfund_challenges', 1], ['invoices', 1], ['payment_attempts', 1]])
@@ -447,15 +447,22 @@ test('D3 callback validation: unconfigured chain ignored; wrong receiver / wrong
   chain = { mode: 'wrong_receiver' }
   const wrong = callbackBody(u, o, { receiver: rndAddr() })
   assert.equal((await depayPost('/purchases/depay/callback', wrong)).data.recorded, true)
-  await settle()
+  await until(async () => {
+    const attempt = (await pool.query('SELECT status FROM payment_attempts WHERE tx_hash=$1', [wrong.transaction])).rows[0]
+    return attempt && attempt.status !== 'pending'
+  })
   assert.equal((await pool.query(`SELECT outcome FROM depay_events WHERE tx_hash=$1`, [wrong.transaction])).rows[0].outcome, 'hint_registered:wrong_receiver')
   let a = (await pool.query(`SELECT * FROM payment_attempts WHERE tx_hash=$1`, [wrong.transaction])).rows[0]
   assert.deepEqual([a.status, a.classification, a.review_status], ['rejected', 'wrong_receiver', 'open'])
   chain = { mode: 'insufficient' }
   const under = callbackBody(u, o)
-  await depayPost('/purchases/depay/callback', under); await settle()
+  await depayPost('/purchases/depay/callback', under)
+  await until(async () => {
+    const attempt = (await pool.query('SELECT status FROM payment_attempts WHERE tx_hash=$1', [under.transaction])).rows[0]
+    return attempt && attempt.status !== 'pending'
+  })
   a = (await pool.query(`SELECT * FROM payment_attempts WHERE tx_hash=$1`, [under.transaction])).rows[0]
-  assert.deepEqual([a.status, a.classification], ['rejected', 'underpayment'])
+  assert.deepEqual([a.status, a.classification, a.review_status], ['rejected', 'underpayment', 'open'])
   assert.equal((await orderRow(o.id)).status, 'pending', 'never paid by a callback alone')
   /* order identity: the signed order id decides whose order is paid — a
      payment for someone else's order credits THAT order, never the payer's */
@@ -491,7 +498,7 @@ test('D4 events: attempt/processing only mark detection, failed is recorded, suc
   /* succeeded arrives BEFORE processing (out of order) */
   chain = { mode: 'rpc_down' }
   assert.equal((await depayPost('/purchases/depay/events', { ...base, status: 'succeeded' })).status, 200)
-  await settle()
+  await until(async () => (await pool.query('SELECT error_code FROM payment_attempts WHERE tx_hash=$1', [base.transaction])).rows[0]?.error_code === 'rpc_unavailable')
   let row = await orderRow(o.id)
   assert.deepEqual([row.status, row.lifecycle_state], ['pending', 'payment_detected'], 'RPC down: detected, not paid')
   const a = (await pool.query(`SELECT * FROM payment_attempts WHERE tx_hash=$1`, [base.transaction])).rows[0]
@@ -521,7 +528,7 @@ test('D5 database failure during a callback returns 500 so DePay retries; the re
   try { assert.equal((await depayPost('/purchases/depay/callback', body)).status, 500) }
   finally { await pool.query('DROP TRIGGER commerce_test_fail ON depay_events') }
   assert.equal((await depayPost('/purchases/depay/callback', body)).status, 200)
-  await settle()
+  await until(async () => (await orderRow(o.id)).lifecycle_state === 'provisioned')
   assert.equal((await orderRow(o.id)).lifecycle_state, 'provisioned')
 })
 
@@ -692,7 +699,7 @@ test('M4 Solana: signatures stay case-sensitive, verification is non-EVM, and th
   const sig = solSig()
   const body = { ...callbackBody(u, o), blockchain: 'solana', transaction: sig, sender: SOL_RECEIVER.split('').reverse().join(''), receiver: SOL_RECEIVER, token: SOL_MINT }
   assert.equal((await depayPost('/purchases/depay/callback', body)).data.recorded, true)
-  await settle()
+  await until(async () => (await orderRow(o.id)).lifecycle_state === 'provisioned')
   const pay = (await pool.query('SELECT chain_id, tx_hash, blockchain FROM payments WHERE purchase_order_id=$1', [o.id])).rows[0]
   assert.deepEqual(pay, { chain_id: 501, tx_hash: sig, blockchain: 'solana' })
   /* invalid Solana signature format */

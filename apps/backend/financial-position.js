@@ -14,6 +14,13 @@ export async function financialInputs(db) {
       (SELECT coalesce(sum(amount_usd),0) FROM settlement_records WHERE status <> 'completed') AS live_shares,
       (SELECT coalesce(sum(amount_usd),0) FROM verified_expenses WHERE status='verified' AND payment_status='unpaid') AS expenses,
       (SELECT coalesce(sum(amount_usd),0) FROM financial_obligations WHERE status='open') AS other,
+      (SELECT coalesce(sum(amount_usd),0) FROM fee_refunds WHERE status='pending') AS fee_refunds,
+      (SELECT ceil((
+        (SELECT coalesce(sum(usd_micros),0) FROM payment_refund_liabilities WHERE status <> 'refund_confirmed')
+        + (SELECT coalesce(sum(greatest(t.usd_micros - coalesce(
+            (SELECT sum(a.usd_micros) FROM payment_allocations a WHERE a.transaction_id=t.id),0),0)),0)
+           FROM payment_transactions t WHERE t.status='verified')
+      ) / 10000.0) / 100) AS payment_refunds,
       (SELECT coalesce(sum((eligibility->'distribution'->>'ib')::numeric),0) FROM withdrawal_requests
         WHERE status='paid' AND coalesce(ib_settlement->>'status','')<>'paid') AS funded_ib`)
   const reserves = { operational: null, risk: null, other: null }
@@ -23,7 +30,7 @@ export async function financialInputs(db) {
       (SELECT coalesce(sum(amount_usd),0) FROM capital_allocations WHERE status IN ('active','halted')) AS allocated,
       (SELECT coalesce(sum(collateral_usd),0) FROM live_trades WHERE status IN ('submitted','open','closing','reconcile_required')) AS open_margin`)
   return {
-    obligations: { traderRewardsApprovedUnpaid: o.trader_rewards, ambassadorCommissionsUnpaid: o.commissions, liveProfitSharesUnsettled: o.live_shares, expensesPayable: o.expenses, otherLiabilities: D(o.other).plus(o.funded_ib).toFixed(2) },
+    obligations: { traderRewardsApprovedUnpaid: o.trader_rewards, ambassadorCommissionsUnpaid: o.commissions, liveProfitSharesUnsettled: o.live_shares, expensesPayable: o.expenses, otherLiabilities: D(o.other).plus(o.funded_ib).plus(o.fee_refunds).plus(o.payment_refunds).toFixed(2) },
     reserves,
     allocations: { allocatedUsd: a.allocated, openMarginUsd: a.open_margin },
   }

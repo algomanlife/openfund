@@ -71,11 +71,11 @@ test('configured community settings can neither replace Telegram nor add Discord
   }
 })
 
-test('the public page lists no unreleased app downloads and nine service credits including both cloud infrastructures, Bitpin, Hyperliquid and Arbitrum Sepolia', () => {
+test('the public page lists no unreleased app downloads and eight service credits including Render, Bitpin, Hyperliquid and Arbitrum Sepolia', () => {
   const doc = new JSDOM(read('apps/web-react/src/pages/landing-body.html')).window.document
   assert.equal(doc.querySelectorAll('#desktop, .desktop-btns').length, 0)
-  assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 9)
-  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'TradingView', 'GMX', 'Render', 'Liara', 'Bitpin', 'Hyperliquid', 'Arbitrum Sepolia'])
+  assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 8)
+  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'TradingView', 'GMX', 'Render', 'Bitpin', 'Hyperliquid', 'Arbitrum Sepolia'])
   /* ADR 0063: the on-chain records network, official logomark (unchanged Offchain Labs SVG) */
   const arbitrum = doc.querySelector('.credits-row a[href="https://sepolia.arbiscan.io"]')
   assert.ok(arbitrum.querySelector('img[src="assets/arbitrum-logo.svg"]'))
@@ -88,7 +88,7 @@ test('the public page lists no unreleased app downloads and nine service credits
   assert.equal(hyperliquid.querySelector('.service-description').textContent, 'داده‌های بازار و عمق نقدینگی')
   assert.equal(doc.querySelectorAll('.credits-row img[src="assets/vela-logo.svg"]').length, 1)
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://render.com"] img[src="assets/render-logo.svg"]').length, 1)
-  assert.equal(doc.querySelectorAll('.credits-row a[href="https://liara.ir"] img[src="assets/liara-logo.svg"]').length, 1)
+  assert.equal(doc.querySelectorAll('.credits-row a[href="https://liara.ir"] img[src="assets/liara-logo.svg"]').length, 0)
 })
 
 test('owned styles remove logo recoloring and support shared reduced motion', () => {

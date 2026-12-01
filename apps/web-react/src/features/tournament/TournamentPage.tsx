@@ -5,7 +5,6 @@ import { text, tx } from '../information/content'
 import { intlLocale, pickFormat, type AppLocale } from '../../i18n/locales'
 import { apiFetch, backendUrl, useSession } from '../../session/useOpenfundSession'
 import DirArrow from '../../ui/DirArrow'
-import { publicRuntimeConfig } from '../../config/runtime'
 import { BADGES, Badge } from './art'
 import { NeonCoupon, PRIZE_ICONS, PrizeWall } from './prizeWall'
 import { PREMIUM_LEAGUE_START, PREMIUM_LEAGUE_TRADING_DAYS, tradingEnd } from './schedule'
@@ -137,12 +136,10 @@ export default function TournamentPage() {
   const date = (iso: string) => new Intl.DateTimeFormat(`${intlLocale(locale)}-u-ca-gregory`, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(iso)) + ' UTC'
   const [league, setLeague] = useState<League>(FALLBACK)
   const [loaded, setLoaded] = useState(false)
-  const iran = publicRuntimeConfig().region === 'IRAN'
   const load = useCallback(async () => {
-    if (iran) { setLoaded(true); return }
     try { const r = await fetch(`${backendUrl()}/tournaments/${SLUG}`, { credentials: 'include' }); if (r.ok) setLeague(await r.json()) } catch { /* bundled schedule stays */ }
     setLoaded(true)
-  }, [iran])
+  }, [])
   useEffect(() => { void load() }, [load])
   const now = useNow()
   const before = now < Date.parse(league.startsAt)
@@ -242,8 +239,7 @@ export default function TournamentPage() {
         : <div className="tl-card"><p className="tl-big">{num(league.registered)}</p><p>{pickFormat(locale, '${n} معامله‌گر تاکنون ثبت‌نام کرده‌اند.', '${n} traders registered so far.', { n: num(league.registered) })}</p><p className="tl-note">{t(c.leaderboardLater)}</p></div>}
     </section>
 
-    {iran ? <section className="container tl-section" id="register"><div className="tl-card"><h3>{t(c.regionUnavailable)}</h3><p>{t(c.regionUnavailableBody)}</p></div></section>
-      : <Registration league={league} loaded={loaded} t={t} locale={locale} onChange={load} num={num} />}
+    <Registration league={league} loaded={loaded} t={t} locale={locale} onChange={load} num={num} />
 
     <section className="container tl-section" aria-labelledby="tl-faq">
       <h2 id="tl-faq">{t(c.faqTitle)}</h2>

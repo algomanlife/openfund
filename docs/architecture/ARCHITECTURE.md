@@ -1,5 +1,16 @@
 # System architecture
 
+## Current infrastructure contract
+
+[ADR 0071](../decisions/0071-single-global-region.md) defines one global
+runtime on Render and the canonical website `https://openfi.cloud`. Country
+selects only an initial language. Former regional hostnames are compatibility
+aliases; their DNS/TLS/301 rollout requires external verification. Database
+ownership fences and historical rows remain intact. The v0.9.4 routing slice
+is tracked in the [engineering checklist](../reviews/v0.9.4/ENGINEERING.md).
+
+## Historical baseline — November 2026 (superseded)
+
 P0 audit correction: the earlier mutable 8080 preview lost its frontend manifest and was unversioned. Clean-context real clicks verify white light canvases, not the owner Opera profile (permission unavailable). Final candidate hashes, pipeline outcomes and canonical extracted-archive captures are tracked in [P0 evidence](../../docs/assets/screenshots/manifest.json). Historical captures and prior matched-runtime claims do not identify the final build. Official v0.2.0 and integrated base `d05b4b8` remain unchanged; owner acceptance is open.
 
 Integrated source baseline: `d05b4b88fc2776e09bf1a701254ac229e8145a7f`, including merged PR #42. Official v0.2.0 remains `561e7f3101f3a43376068d9bba1a87c30e2b7d71` (PR #40/#41); PR #42 is implemented but unreleased. The community/native-light-theme addendum is locally captured and UNRELEASED; local white-theme refinement acceptance is verified; official review and deployment remain open. [Current evidence](../reviews/community-theme/DELIVERY.md). The application is a React frontend and Node.js API with persistent Prop simulation, Gains read integrations, SIWE and editorial Directus. [Feature Status](../product/FEATURE_STATUS.md) records delivery boundaries.
@@ -41,7 +52,7 @@ flowchart TB
 | `packages/cms-client/` | Shared CMS contract; actual React client lives in app source |
 | `packages/openfund-ui/`, `apps/web/`, `apps/terminal/` | Ownership/contract directories; not additional deployed applications |
 | `vendor/`, `third_party/` | Preserved upstream sources, attribution and analytical core provenance |
-| `react/` | Tracked historical build plus output of the current Vite build; Render rebuilds from `apps/web-react/` |
+| `react/` | Generated Vite output, never tracked; Render rebuilds from `apps/web-react/` |
 
 The root package orchestrates commands and repository tooling. Applications install from their own lockfiles. `packages/openfund-protocol/` already contains dormant Solidity source, tests and provenance; it is not connected to operational venue routing.
 

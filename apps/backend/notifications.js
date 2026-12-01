@@ -114,7 +114,8 @@ export function notificationRoutes({ pool, requireAuth, limit = () => (req, res,
     const before = uuid.test(String(req.query.before || '')) ? req.query.before : null
     const { rows } = await pool.query(
       `SELECT id, kind, payload, read_at, created_at FROM notifications
-        WHERE user_id=$1 AND ($2::uuid IS NULL OR created_at < (SELECT created_at FROM notifications WHERE id=$2 AND user_id=$1))
+        WHERE user_id=$1 AND ($2::uuid IS NULL OR (created_at, id) <
+          (SELECT created_at, id FROM notifications WHERE id=$2 AND user_id=$1))
         ORDER BY created_at DESC, id DESC LIMIT 30`, [req.user.user_id, before])
     const { rows: [{ unread }] } = await pool.query(
       `SELECT count(*)::int AS unread FROM notifications WHERE user_id=$1 AND read_at IS NULL`, [req.user.user_id])

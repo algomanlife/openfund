@@ -1,0 +1,67 @@
+name: Forex Factory real calendar retrieval
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  pull_request:
+    paths:
+      - scripts/calendar/**
+      - third_party/forexfactory-scraper/**
+      - apps/backend/forexfactory.js
+      - .github/workflows/forexfactory-calendar.yml
+permissions:
+  contents: read
+jobs:
+  actual-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: openfund_calendar_ci
+          POSTGRES_USER: openfund_ci
+          POSTGRES_PASSWORD: openfund_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U openfund_ci -d openfund_calendar_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_calendar_ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install pinned scraper interpreter dependencies
+        run: python3 -m pip install --disable-pip-version-check --target .calendar-python -r scripts/calendar/requirements.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+      - name: Scraper adapter regressions
+        env:
+          PYTHONPATH: .calendar-python
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s scripts/calendar -p 'test_*.py' -v
+      - name: Retrieve actual past and upcoming Forex Factory events
+        env:
+          PYTHONPATH: .calendar-python
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p output/forexfactory
+          python3 scripts/calendar/forexfactory.py --from "$(date -u -d '30 days ago' +%F)" --to "$(date -u -d '14 days' +%F)" --evidence output/forexfactory/actual-retrieval.json > output/forexfactory/events.json
+      - name: Validate real observations and all-locale title coverage
+        run: node scripts/calendar/summarize-real.mjs output/forexfactory/actual-retrieval.json
+      - name: Install locked acceptance dependencies and migrate disposable schema
+        run: |
+          npm ci
+          npm ci --prefix apps/backend
+          npm --prefix apps/backend run migrate
+      - name: Verify real cache restart and all-locale terminal rendering
+        run: node scripts/calendar/verify-real-cache.mjs output/forexfactory/actual-retrieval.json
+      - name: Preserve genuine retrieval evidence including restrictions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: forexfactory-real-retrieval
+          path: output/forexfactory/
+          retention-days: 7

@@ -98,10 +98,11 @@ an isolated database and `SIM_TEST_MODE=1`. Never use a production account for t
 
 ### Version 0.0.2 beta
 
-The startup region selector reports HTTPS health round-trip times. International
-is the default. Iran stays disabled until its endpoint is healthy and operators
-explicitly enable it with `OPEN_TRADE_IRAN_APPROVED=1` after confirming shared
-accounts and trading state. WalletConnect uses
+The startup screen reports the configured global API health round-trip time.
+ADR 0071 removes infrastructure selection and peer probing. Saved retired-region
+settings normalize to the global origin while preserving window bounds and
+clearing the old session. Packaged builds accept only https://openfi.cloud.
+WalletConnect uses
 `OPEN_TRADE_WALLETCONNECT_PROJECT_ID` from launch or build configuration.
 
 Quick Trade opens in the top-right corner of the chart area; drag its header

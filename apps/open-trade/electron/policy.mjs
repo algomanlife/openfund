@@ -75,22 +75,21 @@ export function trustedFrame(url) {
 
 /* ---- 0.0.3: configuration, response, link and update policy ---- */
 
-/** Canonical regional backends (ADR 0043). A packaged build talks only to these. */
+/** Single canonical backend (ADR 0071); packaged builds cannot select retired infrastructure. */
 export const REGIONS = Object.freeze({
   international: "https://openfi.cloud",
-  iran: "https://openfi.live",
 });
 const LOOPBACK = ["localhost", "127.0.0.1", "[::1]"];
 
 /** Backend origin for this process. Packaged builds accept only the canonical
- * regional origins; development builds also accept loopback HTTP and any
+ * global origin; development builds also accept loopback HTTP and any
  * HTTPS origin (for an isolated staging backend). Invalid values throw. */
 export function resolveBackend(value, { packaged }) {
   const origin = backendOrigin(value);
   if (!packaged) return origin;
   if (Object.values(REGIONS).includes(origin)) return origin;
   throw new Error(
-    "Packaged builds connect only to the canonical Openfund regions.",
+    "Packaged builds connect only to the canonical Openfund origin.",
   );
 }
 
