@@ -52,7 +52,7 @@ export default function NewsPage() {
     return () => { active = false; panel?.destroy() }
   }, [locale])
   return <InformationShell page="news" description={pickRecord(locale, newsDescription)}>
-    <section className="container news-page">
+    <section className="container news-page" id="top">
       <h1>{pickRecord(locale, heading)}</h1>
       <p>{pickRecord(locale, newsDescription)}</p>
       <div ref={status} className="news-state" role="status" aria-live="polite" />

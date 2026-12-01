@@ -48,7 +48,7 @@ export default function SearchPage() {
   const tabs: (SearchKind | null)[] = [null, ...KIND_ORDER.filter(k => counts[k] > 0 || k === kind)]
 
   return <InformationShell page="search" description={t(c.intro)} title={`${q ? `${q} · ` : ''}${t(c.title)} | Openfund`}>
-    <section className="of-search-page container">
+    <section className="of-search-page container" id="top">
       <h1 ref={heading} tabIndex={-1}>{t(c.title)}</h1>
       <p className="of-search-page-intro">{t(c.intro)}</p>
       <form role="search" className="of-search-page-form" onSubmit={e => { e.preventDefault(); rememberSearch(draft); go({ q: draft.trim(), page: 1 }) }}>

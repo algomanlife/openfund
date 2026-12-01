@@ -462,7 +462,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const orderClosed = order && !orderOpen && !(receipt && receipt.status === 'paid')
 
   const body = (
-      <section className={embedded ? 'of-co of-co--embedded' : 'of-co'} dir={dirOf(locale)}>
+      <section className={embedded ? 'of-co of-co--embedded' : 'of-co'} id={embedded ? undefined : 'top'} dir={dirOf(locale)}>
         <header className="of-co-head">
           {embedded ? <h2>{t('خرید چلنج', 'Buy a Challenge')}</h2> : <h1>{t('خرید چلنج', 'Buy a Challenge')}</h1>}
           <ol className="of-co-steps" aria-label={t('مراحل خرید', 'Checkout steps')}>
