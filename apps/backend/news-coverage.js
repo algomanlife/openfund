@@ -1,0 +1,115 @@
+/**
+ * Trading-rule calendar from the Forex Factory retrieval (ADR 0074).
+ *
+ * Every successful refresh writes the retrieved events into economic_events
+ * and the window that was really retrieved into economic_calendar_coverage.
+ * Those are the only tables the news rules and the sales gate read (conduct.js);
+ * no rule, window or plan changes here.
+ *
+ *  - restricted = the source marks the event High. Medium and Low never are.
+ *  - Coverage is the unbroken run of successfully retrieved windows around the
+ *    retrieval time. A failed or skipped week ends it.
+ *  - Where a week's HTML page was retrieved only its timed events count: the
+ *    JSON export gives tentative and all-day entries an invented clock time.
+ *  - One row per event and one coverage row per unbroken history: a repeated
+ *    pass changes nothing, a revised time updates the event in place, and an
+ *    event the source withdrew keeps its row but is no longer restricted.
+ */
+import { createHash } from 'node:crypto'
+import { calendarInstant, normalizeCalendarEvent } from './economic-calendar.js'
+
+export const NEWS_SOURCE = 'Forex Factory'
+/* its own name in the rule tables: an operator import is never touched */
+export const RULE_SOURCE = 'Forex Factory (automatic)'
+const ACTOR = 'system:forexfactory-refresh'
+const WEEK = 7 * 86_400_000, MONDAY = 4 * 86_400_000 /* 1970-01-05 */
+const weekOf = at => Math.floor((at - MONDAY) / WEEK)
+const iso = t => new Date(t).toISOString()
+
+/** The retrieved windows, ordered: [{ html, from, to }] in epoch ms. */
+export function retrievedWindows(data) {
+  return (Array.isArray(data?.windows) ? data.windows : []).slice(0, 30)
+    .map(w => ({ html: w.source === 'forexfactory-html', from: Date.parse(calendarInstant(w.from)), to: Date.parse(calendarInstant(w.to)) }))
+    .filter(w => w.from < w.to).sort((a, b) => a.from - b.from || a.to - b.to)
+}
+
+/** The unbroken run of windows that contains `at`, or null. */
+export function coverageWindow(windows, at) {
+  let run = null
+  for (const w of windows) {
+    if (run && w.from <= run.to) run.to = Math.max(run.to, w.to)
+    else {
+      if (run && at >= run.from && at < run.to) break
+      run = { from: w.from, to: w.to }
+    }
+  }
+  return run && at >= run.from && at < run.to ? run : null
+}
+
+/** Rule events of one retrieval inside `run`. */
+export function ruleEvents(data, windows, run) {
+  const html = windows.filter(w => w.html)
+  const rows = new Map()
+  for (const raw of data.events) {
+    const e = normalizeCalendarEvent(raw, { name: NEWS_SOURCE }), at = Date.parse(e.startsAt)
+    if (at < run.from || at >= run.to || !['high', 'medium', 'low'].includes(e.impact)) continue
+    if (raw.source !== 'forexfactory-html' && html.some(w => at >= w.from && at < w.to)) continue
+    rows.set(e.id, { title: e.title.slice(0, 200), currency: e.currency, impact: e.impact, restricted: e.impact === 'high', startsAt: e.startsAt,
+      kind: /\b(speaks|speech|testifies|press conference|hearings?)\b/i.test(e.title) ? 'speech' : 'release' })
+  }
+  /* the source has no event id: nth occurrence of a title in its week, so a
+     time revision inside the week updates the same row */
+  const seen = new Map()
+  return [...rows.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt)).map(e => {
+    const key = `${e.currency}|${e.title}|${weekOf(Date.parse(e.startsAt))}`, n = seen.get(key) ?? 0
+    seen.set(key, n + 1)
+    return { ...e, externalId: createHash('sha256').update(`${key}|${n}`).digest('hex') }
+  })
+}
+
+/** Apply one successful retrieval; returns what was written, or null when nothing can be proven. */
+export async function applyNewsRetrieval(pool, data) {
+  if (data?.source?.name !== NEWS_SOURCE || !Array.isArray(data.events)) return null
+  const generatedAt = Date.parse(calendarInstant(data.generatedAt))
+  const windows = retrievedWindows(data), run = coverageWindow(windows, generatedAt)
+  if (!run) return null
+  const events = ruleEvents(data, windows, run)
+  if (!events.length) return null /* an empty calendar is never proof that nothing is scheduled */
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['openfund:news-coverage'])
+    const history = (await client.query(
+      `SELECT id, covers_from, covers_to, imported_at FROM economic_calendar_coverage
+        WHERE source=$1 AND actor=$2 AND covers_from <= $4 AND covers_to >= $3 ORDER BY covers_from FOR UPDATE`,
+      [RULE_SOURCE, ACTOR, iso(run.from), iso(run.to)])).rows
+    /* a slower process must not overwrite a newer pass */
+    if (history.some(r => new Date(r.imported_at).getTime() > generatedAt)) { await client.query('ROLLBACK'); return null }
+    await client.query(
+      `INSERT INTO economic_events AS e (source, external_id, title, currency, kind, impact, restricted, starts_at)
+       SELECT $1, x.* FROM jsonb_to_recordset($2::jsonb) AS x("externalId" text, title text, currency text, kind text, impact text, restricted boolean, "startsAt" timestamptz)
+       ON CONFLICT (source, external_id) DO UPDATE SET title=EXCLUDED.title, currency=EXCLUDED.currency, kind=EXCLUDED.kind,
+         impact=EXCLUDED.impact, restricted=EXCLUDED.restricted, starts_at=EXCLUDED.starts_at, imported_at=now()
+       WHERE (e.kind, e.impact, e.restricted, e.starts_at) IS DISTINCT FROM (EXCLUDED.kind, EXCLUDED.impact, EXCLUDED.restricted, EXCLUDED.starts_at)`,
+      [RULE_SOURCE, JSON.stringify(events)])
+    const withdrawn = (await client.query(
+      `UPDATE economic_events SET restricted=false, imported_at=now()
+        WHERE source=$1 AND restricted AND starts_at >= $2 AND starts_at < $3 AND NOT external_id = ANY($4)`,
+      [RULE_SOURCE, iso(run.from), iso(run.to), events.map(e => e.externalId)])).rowCount
+    /* earlier passes keep their proven past; the end is always this pass's */
+    const from = Math.min(run.from, ...history.map(r => new Date(r.covers_from).getTime()))
+    const total = (await client.query('SELECT count(*)::int AS n FROM economic_events WHERE source=$1 AND starts_at >= $2 AND starts_at < $3',
+      [RULE_SOURCE, iso(from), iso(run.to)])).rows[0].n
+    if (history.length) {
+      await client.query('UPDATE economic_calendar_coverage SET covers_from=$2, covers_to=$3, event_count=$4, imported_at=$5 WHERE id=$1',
+        [history[0].id, iso(from), iso(run.to), total, iso(generatedAt)])
+      await client.query('DELETE FROM economic_calendar_coverage WHERE id = ANY($1)', [history.slice(1).map(r => r.id)])
+    } else {
+      await client.query('INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor, imported_at) VALUES ($1,$2,$3,$4,$5,$6)',
+        [RULE_SOURCE, iso(from), iso(run.to), total, ACTOR, iso(generatedAt)])
+    }
+    await client.query('COMMIT')
+    return { from: iso(from), to: iso(run.to), events: events.length, restricted: events.filter(e => e.restricted).length, withdrawn }
+  } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error }
+  finally { client.release() }
+}

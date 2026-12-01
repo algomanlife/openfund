@@ -4,8 +4,9 @@ Forex Factory is the owner-selected provider. The actual
 [ehsanrs2/forexfactory-scraper](https://github.com/ehsanrs2/forexfactory-scraper)
 is pinned at `3fefefd14307df704629b4db85e23275c36c97e3` in
 `third_party/forexfactory-scraper/`. No further provider selection is needed.
-This informational integration cannot establish commercial news-rule coverage,
-prices, fills or evaluation decisions.
+The calendar display is informational. The same retrieval also feeds the
+trading-rule calendar ([below](#trading-rule-calendar), ADR 0074); it never sets
+prices or fills.
 
 ## Real retrieval and scheduling
 
@@ -59,7 +60,7 @@ interpreting local times as UTC. The actual source may declare
 `America/Los_Angeles`; its date-specific daylight-saving offset is preserved by
 the upstream normalizer. Missing, conflicting or invalid timezone names are
 refused. JSON entries require their own explicit offset. Incomplete windows stay
-labelled incomplete and never grant commercial eligibility.
+labelled incomplete; rule coverage comes only from the proven windows below.
 
 ## API, persistence and display
 
@@ -85,8 +86,15 @@ snapshots cannot replace good observations.
 Responses distinguish ready, stale and unavailable, exposing attribution,
 retrieval diagnostics, timestamps and coverage. Initial failure returns 503.
 An old generated snapshot remains stale after retrieval. The API uses the existing
-distributed rate limit and no-store. Neither `economic_events` nor
-`economic_calendar_coverage` is written.
+distributed rate limit and no-store.
+
+## Trading-rule calendar
+
+Every successful refresh also writes the retrieved events to `economic_events`
+and the proven window to `economic_calendar_coverage` under the source
+`Forex Factory (automatic)` (`apps/backend/news-coverage.js`,
+[ADR 0074](../decisions/0074-news-rule-calendar.md)). Only High impact is
+restricted. The rules, the news windows and the plans are unchanged.
 
 The terminal uses existing workspace colors, light/dark themes and responsive
 RTL styles. Filters and column labels have eight translations in the existing
@@ -109,7 +117,8 @@ licenses when distributing. Software licensing and data terms are separate.
 
 Offline Node tests cover normalization, timestamps, identity, caching, stale
 data, restrictions, translations, scheduling and subprocess boundaries.
-PostgreSQL tests assert persistence and isolation from commercial calendar tables.
+PostgreSQL tests assert persistence, the rule calendar, its coverage and the
+sales gate (`news-coverage.test.mjs`).
 DOM tests cover safe rendering, filters, localization, stale/unavailable states
 and obsolete responses. Python tests execute the actual reference parser on
 clearly labelled synthetic fixtures; only live runs establish real retrieval.
