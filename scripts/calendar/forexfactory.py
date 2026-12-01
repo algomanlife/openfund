@@ -78,8 +78,36 @@ forexfactory_export.fetch_url = fetch_url
 _parse_calendar_html = forexfactory_html.parse_calendar_html
 
 
+# The days the last parsed page actually showed: (timezone, sorted local dates).
+page_days = None
+
+
+def source_days(html, zone):
+    """Local dates the page declares, including days without an event."""
+    tz = ZoneInfo(zone)
+    return sorted({datetime.fromtimestamp(int(value), tz).date()
+                   for value in re.findall(r'''data-day-dateline=["'](\d{9,11})["']''', html)})
+
+
+def page_window(week, week_end, start, end):
+    """The instants one page proves, or None. The page must show the requested
+    week as seven consecutive days; a shorter or different page proves nothing."""
+    if page_days is None:
+        return None
+    zone, days = page_days
+    if days != [week.date() + timedelta(days=n) for n in range(7)]:
+        return None
+    # The upstream provider keeps local dates up to week_end only.
+    last = min(days[-1], week_end.date())
+    midnight = lambda day: datetime(day.year, day.month, day.day, tzinfo=ZoneInfo(zone)).astimezone(timezone.utc)
+    low, high = max(start, midnight(days[0])), min(end, midnight(last + timedelta(days=1)))
+    return (low, high) if low < high else None
+
+
 def parse_source_html(html, base_url, fallback_date, _requested_timezone):
+    global page_days
     zone = source_timezone(html)
+    page_days = (zone, source_days(html, zone))
     return _parse_calendar_html(html, base_url, fallback_date.replace(tzinfo=ZoneInfo(zone)), zone)
 
 
@@ -108,7 +136,8 @@ def verify_source():
 def retrieve(start, end, historical=True):
     """The ordinary public export is independent of the HTML site's access.
     Never solve challenges, spoof cookies or call private/export mirrors."""
-    events, observations = [], []
+    global page_days
+    events, observations, windows = [], [], []
     try:
         response = fetch_url(EXPORT)
         if response.status_code >= 300:
@@ -127,6 +156,11 @@ def retrieve(start, end, historical=True):
             parsed = normalize_events(raw, "UTC", default_source="forexfactory-export")
             events.extend(parsed)
             observations.append({"source": EXPORT, "status": response.status_code, "events": len(parsed)})
+            # The export states no boundaries: it proves the span between its
+            # first and last event and nothing beyond.
+            instants = sorted(datetime.fromisoformat(row["datetime_utc"]) for row in parsed if row.get("datetime_utc"))
+            if instants and max(start, instants[0]) < min(end, instants[-1]):
+                windows.append({"source": "forexfactory-export", "from": max(start, instants[0]).isoformat(), "to": min(end, instants[-1]).isoformat()})
     except HTTPError as error:
         observations.append({"source": EXPORT, "status": error.code, "reason": "upstream_access_restricted"})
     except Exception as error:
@@ -136,11 +170,15 @@ def retrieve(start, end, historical=True):
         # the first restriction/error rather than retrying or bypassing it.
         for week in forexfactory_html.iter_weeks(start, end - timedelta(microseconds=1)):
             source = "https://www.forexfactory.com/calendar?week=" + forexfactory_html._ff_date(week)
+            page_days = None
             try:
                 week_end = min(week + timedelta(days=7), end) - timedelta(microseconds=1)
                 parsed = ForexFactoryHtmlProvider(timeout=10).fetch_events(week, week_end, "UTC")
                 events.extend(parsed)
                 observations.append({"source": source, "status": 200, "events": len(parsed)})
+                window = page_window(week, week_end, start, end) if parsed else None
+                if window:
+                    windows.append({"source": "forexfactory-html", "from": window[0].isoformat(), "to": window[1].isoformat()})
             except Exception as error:
                 reason = getattr(error, "reason", type(error).__name__)
                 observations.append({"source": source, "reason": reason if isinstance(reason, str) else type(reason).__name__, "detail": str(error)[:200]})
@@ -162,6 +200,8 @@ def retrieve(start, end, historical=True):
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
         "coverage": {"from": start.isoformat(), "to": end.isoformat(), "complete": False},
         "events": list(selected.values()), "retrieval": observations,
+        # Windows that were really retrieved; trading-rule coverage uses only these.
+        "windows": windows,
     }
 
 

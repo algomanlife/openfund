@@ -6,8 +6,8 @@
  * signal. It only acts on snapshots that carry the rule (older snapshots are
  * never given new obligations).
  *
- * Calendar: news rules use operator-imported events from a licensed source,
- * and only inside verified coverage (economic_calendar_coverage). Outside
+ * Calendar: news rules use the retrieved Forex Factory events (ADR 0074) and
+ * any operator import, and only inside verified coverage (economic_calendar_coverage). Outside
  * coverage a news rule is never enforced from incomplete data; plans whose
  * terms depend on it are not sold while coverage is missing (salesReadiness).
  */

@@ -76,3 +76,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0069 — Business model: a trader-performance firm with guaranteed execution](0069-trader-performance-business-model.md)
 - [0070 — Delivery pipeline: one test run per pull request, parallel backend parts](0070-one-test-run-per-pull-request.md)
 - [0071 — One global region on Render](0071-single-global-region.md)
+- [0074 — Trading-rule calendar from the Forex Factory retrieval](0074-news-rule-calendar.md)

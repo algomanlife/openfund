@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import { forexFactoryCalendar } from '../../apps/backend/forexfactory.js'
+import { RULE_SOURCE, coverageWindow, retrievedWindows, ruleEvents } from '../../apps/backend/news-coverage.js'
+import { ConductService } from '../../apps/backend/conduct.js'
 import { normalizeCalendarSnapshot } from '../../apps/backend/economic-calendar.js'
 const requireBackend = createRequire(new URL('../../apps/backend/package.json', import.meta.url))
 const { Pool } = requireBackend('pg')
@@ -17,8 +19,6 @@ assert.equal(data.source.name, 'Forex Factory')
 assert.ok(data.events.some(e => e.actual !== null), 'Actual observations must be genuinely retrieved for full acceptance')
 const pool = new Pool({ connectionString: url.href })
 const unchanged = async () => (await pool.query(`SELECT
-  (SELECT count(*) FROM economic_events)::text AS news,
-  (SELECT count(*) FROM economic_calendar_coverage)::text AS coverage,
   (SELECT count(*) FROM payment_transactions)::text AS payments`)).rows[0]
 const locales = ['en','fa','ar','ru','zh-CN','es','fr','de']
 let calendar
@@ -59,11 +59,28 @@ try {
     } finally { dom.window.close() }
   }
   restored.stop()
-  assert.deepEqual(await unchanged(), before, 'Informational acceptance must not write financial or verified-news coverage tables')
+  assert.deepEqual(await unchanged(), before, 'The calendar never writes financial tables')
+  /* trading-rule calendar (ADR 0074): exactly the proven window and its events */
+  const rulesOf = async () => ({
+    events: (await pool.query('SELECT external_id, impact, restricted, starts_at FROM economic_events WHERE source=$1 ORDER BY external_id', [RULE_SOURCE])).rows,
+    coverage: (await pool.query('SELECT id, covers_from, covers_to, event_count FROM economic_calendar_coverage WHERE source=$1', [RULE_SOURCE])).rows })
+  const parsed = JSON.parse(raw), windows = retrievedWindows(parsed), run = coverageWindow(windows, Date.parse(parsed.generatedAt))
+  assert.ok(run, 'the real retrieval must prove a window around now')
+  const expected = ruleEvents(parsed, windows, run), rules = await rulesOf()
+  assert.equal(rules.events.length, expected.length)
+  assert.ok(rules.events.some(e => e.impact === 'high') && rules.events.some(e => e.impact !== 'high'))
+  assert.ok(rules.events.every(e => e.restricted === (e.impact === 'high')), 'only High is restricted')
+  assert.deepEqual(rules.coverage.map(c => [c.covers_from.getTime(), c.covers_to.getTime(), c.event_count]), [[run.from, run.to, expected.length]])
+  const salesReady = (await new ConductService(pool).readiness()).newsCalendar
+  const again = forexFactoryCalendar({ pool, now: () => Date.now() + 600_000, execute: async () => ({ stdout: raw }) })
+  await again.events(range); again.stop()
+  assert.deepEqual(await rulesOf(), rules, 'a repeated pass writes no duplicate event or coverage row')
   const evidence = { generatedAt:new Date().toISOString(), source:data.source, events:first.events.length,
     actualObservations:first.events.filter(e => e.actual !== null).length, locales,
     persistentRestartVerified:true, terminalDOMVerified:true, numericalValuesPreserved:true,
-    verifiedForTrading:false, financialAndCoverageTablesUnchanged:true }
+    financialTablesUnchanged:true,
+    tradingRules: { from: new Date(run.from).toISOString(), to: new Date(run.to).toISOString(), events: expected.length,
+      restricted: expected.filter(e => e.restricted).length, salesReady, repeatedPassUnchanged: true } }
   fs.writeFileSync(file.replace(/\.json$/, '-cache-acceptance.json'), JSON.stringify(evidence,null,2) + '\n')
   console.log(JSON.stringify(evidence,null,2))
 } finally { calendar?.stop(); await pool.end() }

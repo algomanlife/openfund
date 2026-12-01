@@ -1,5 +1,6 @@
 /* Informational calendar boundary. No imports from conduct, payments or the
-   engine: this cache can never establish commercial news-rule coverage. */
+   engine: this cache never establishes news-rule coverage. The retrieval that
+   fills it also feeds the rule tables separately (news-coverage.js). */
 import { createHash } from 'node:crypto'
 import { calendarTitleTranslations } from './calendar-localization.js'
 

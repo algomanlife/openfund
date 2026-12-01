@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Task NW: every successful Forex Factory refresh feeds the trading-rule calendar with the proven window, so news-dependent plans are available exactly while the calendar covers them; only High impact is restricted and no rule changes ([ADR 0074](docs/decisions/0074-news-rule-calendar.md)).
+
 - Show selected-plan availability from the authoritative public catalog, clear obsolete claims on request failure, preserve conditional checkout review and replace exact stale purchase-open CMS defaults across eight locales. Add an isolated seven-model field comparison without changing commercial offers or account rules.
 
 - Make native desktop chart acceptance reproducible with the existing recorded Gains fixture on a read-only loopback transport; retain explicit external-data mode and all chart/security assertions.
