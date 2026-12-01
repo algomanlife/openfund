@@ -1,0 +1,55 @@
+name: Isolated simulated engine load
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/ops/engine-load.mjs
+      - apps/backend/engine.js
+      - apps/backend/trading-math.js
+      - .github/workflows/engine-load.yml
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: openfund_engine_load_test
+          POSTGRES_USER: openfund_ci
+          POSTGRES_PASSWORD: openfund_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U openfund_ci -d openfund_engine_load_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_engine_load_test
+      OPENFUND_ALLOW_ENGINE_LOAD_FIXTURES: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+      - run: npm ci --prefix apps/backend
+      - name: Refuse unsafe CLI targets before connection
+        run: node --test scripts/ops/test/engine-load.test.mjs
+      - name: Migrate only the empty disposable database
+        run: npm --prefix apps/backend run migrate
+      - name: Measure actual engine passes and account views
+        run: |
+          mkdir -p output/engine-load
+          node scripts/ops/engine-load.mjs 50 200 1000 2000 > output/engine-load/measurement.json
+          node -e "const r=require('./output/engine-load/measurement.json');if(!r.financialTablesUnchanged||r.results.length!==4||r.results.some(s=>s.accounts!==s.openPositions))process.exit(1)"
+      - name: Refuse reusing a database that now contains accounts
+        run: |
+          node --input-type=module -e "import {spawnSync} from 'node:child_process'; const r=spawnSync(process.execPath,['scripts/ops/engine-load.mjs','50'],{encoding:'utf8',env:process.env}); if(r.status!==1||!r.stderr.includes('Refuse a database with existing user/account records')) throw Error('Nonempty database guard did not refuse');"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: isolated-engine-load
+          path: output/engine-load/measurement.json
+          retention-days: 7

@@ -464,3 +464,23 @@ The complete three-indicator/Pine suite passed 20 cases; all 29 existing
 Backstage cases passed. Chart benchmark measurements are retained separately.
 Live wall time includes upstream stream scheduling/throttling; process CPU is
 reported separately and neither is presented as production provider latency.
+
+
+## Merged stabilization and isolated engine profiling follow-up
+
+PR #282 merged at 8da1ce9d9ba3122aa3a47e2db5f4712fa383041d after all 52
+head check runs completed with no failure. The exact tested head was
+496d45f78c7388d3d88d3aec87da024838d517fa. PRs #283 and #284 were already
+merged. No release publication, production migration or deployment occurred.
+
+Follow-up branch agent/codex/v0.9.4-engine-load measures the existing engine on
+a dedicated native PostgreSQL 17 database at 50, 200, 1000 and 2000 simulated
+accounts. It refuses remote/shared/nonempty targets and requires an explicit
+fixture flag. All financial-domain tables from the existing privilege registry
+are fingerprinted before/after; only seeded configuration may start nonempty.
+Open position counts are checked against SQL rather than reported from requested
+fixture sizes. Environment, pool size, three manually awaited loop passes and
+sequential state-view timing are reported; this is not 2000 concurrent users,
+live-market capacity or a production SLO. Actual native measurements await Actions;
+local CLI safety regressions passed. Local PostgreSQL shared-memory restrictions
+remain an environment limitation.

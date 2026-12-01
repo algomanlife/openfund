@@ -240,3 +240,17 @@ and malformed responses remain errors. Production cannot use the log adapter.
 Readiness exposes informational calendar age, refresh state and failures without
 provider secrets. An unavailable informational calendar does not change the
 commercial verified-news gate or make the entire service unready.
+
+
+### Disposable engine load measurement
+
+`OPENFUND_ALLOW_ENGINE_LOAD_FIXTURES=1` enables only the offline measurement CLI
+`scripts/ops/engine-load.mjs`. It is not a Render application setting. The CLI
+requires a loopback database name ending `_load_test`, no pre-existing users,
+accounts or financial records, and strictly increasing sizes of 1–2500. It
+creates simulated accounts and deterministic-price positions, measures actual
+engine passes/state views and verifies financial tables remain unchanged.
+Results describe this isolated workload; they are not concurrent authenticated
+user capacity, live-market throughput or a production SLO. Native PostgreSQL 17
+measurement runs in its dedicated Actions job because local shared-memory
+permissions prevent initializing the local server.
