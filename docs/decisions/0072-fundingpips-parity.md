@@ -26,6 +26,10 @@ original opening/closing fee calculation, including partial closes.
   lot bands ending at 0.05/0.10/0.15/0.25/0.50 use 50/30/25/20/10,
   then 5 above 0.50. These are marginal volume bands, not a whole-order ratio.
   The scalar order leverage does not replace this automatic calculation.
+  The ticket, the review dialog, Quick Trade and positions never present one ratio for
+  these orders: they show the tier boundaries, the required margin of the entered size
+  and the leverage that margin amounts to. The browser mirrors the calculation exactly
+  (`position-sizing.js`, parity tests at every boundary).
 - Per-trade maximum: 20 lots; crypto 1. Quantity and collateral modes are
   converted to lots before validation.
 - Every market Open Oracle serves is tradable (owner decision D2, 2026-12-01).

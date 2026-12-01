@@ -804,23 +804,20 @@ function App() {
     );
   function orderBody(side: string) {
     const sizing = window.OpenfundPositionSizing;
-    let collateral = margin;
+    let size: { margin: string } | { size_mode: "lots"; lots: string } = { margin };
     if (mode === "lots") {
       const spec = sizing.lotSpec(meta, selected.symbol),
         q = sizing.quantityFromLots(margin, spec);
       if (!q.ok) throw new Error(q.reason);
-      collateral = sizing.collateralFromQuantity({
-        quantity: q.quantity,
-        leverage,
-        price: String(price?.mark),
-      });
+      /* lots are sent as lots: a flat ratio would understate tiered Master margin */
+      size = { size_mode: "lots", lots: margin };
     }
-    if (!collateral || Number(collateral) <= 0) throw new Error("Invalid size");
+    if (!margin || Number(margin) <= 0) throw new Error("Invalid size");
     return {
       market: selected.symbol,
       side,
       order_type: "market",
-      margin: collateral,
+      ...size,
       leverage: Number(leverage),
       sl: sl ? Number(sl) : null,
       tp: tp ? Number(tp) : null,
