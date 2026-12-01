@@ -29,7 +29,7 @@ import { propMaxLeverage, planLeverageCap } from './prop-leverage.js'
 import { contractSpec, quantityFromLots, CONTRACT_SPEC_MODEL } from './contract-specs.js'
 import Decimal from 'decimal.js'
 
-import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountMetrics, closingFee } from './trading-math.js'
+import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountEquity, accountMetrics, closingFee } from './trading-math.js'
 import { ChallengeService, evaluateRules, normalizeRules, countTradingDays } from './evaluation.js'
 import { ConductService } from './conduct.js'
 import { assertAgreement } from './funded-agreement.js'
@@ -1119,12 +1119,18 @@ export class Engine {
       `INSERT INTO trading_ledger (account_id, user_id, event, position_id, amount, balance_after, meta)
        VALUES ($1,$2,'open_fee',$3,$4,$5,$6)`,
       [acc.id, orow.user_id, pos.id, fee.negated().toFixed(10), newBal.toFixed(10),
-       JSON.stringify({ market: orow.market, side: orow.side, leverage: lev, entry: price })])
+       JSON.stringify({ market: orow.market, side: orow.side, leverage: lev, entry: price, equity: await this.#equityTx(c, acc.id, newBal) })])
     await c.query(`INSERT INTO trading_events (account_id, kind, detail) VALUES ($1,'order_filled',$2)`,
       [acc.id, JSON.stringify({ order: orow.id, position: pos.id, market: orow.market, entry: price, qty: qty.toFixed(10) })])
 
     const filled = (await c.query('SELECT * FROM trading_orders WHERE id=$1', [orow.id])).rows[0]
     return { ok: true, order: filled, position: this.#positionView(pos), pending: false }
+  }
+
+  /* equity recorded with a ledger row (ADR 0073); null when a mark is not fresh */
+  async #equityTx(c, accountId, balance) {
+    const open = (await c.query("SELECT market, side, quantity, entry_price FROM trading_positions WHERE account_id=$1 AND status='open'", [accountId])).rows
+    return accountEquity(balance, open, this.md)
   }
 
   async #positionById(id) {
@@ -1482,7 +1488,7 @@ export class Engine {
        VALUES ($1,$2,$3,$4,$5,$6,$7)`,
       [acc.id, pos.user_id, reason === 'liquidation' ? 'liquidation' : 'close', pos.id,
        net.toFixed(10), newBal.toFixed(10),
-       JSON.stringify({ market: pos.market, side: pos.side, entry: entry.toString(), exit: price, reason, parent_position_id:pos.parent_position_id || null, allocated_open_fee:pos.open_fee })])
+       JSON.stringify({ market: pos.market, side: pos.side, entry: entry.toString(), exit: price, reason, parent_position_id:pos.parent_position_id || null, allocated_open_fee:pos.open_fee, equity: await this.#equityTx(c, acc.id, newBal) })])
     await c.query(`INSERT INTO trading_events (account_id, kind, detail) VALUES ($1,'position_closed',$2)`,
       [acc.id, JSON.stringify({ position: pos.id, market: pos.market, reason, entry: entry.toString(), exit: price, net: net.toFixed(10) })])
 

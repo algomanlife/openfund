@@ -44,7 +44,7 @@ import { issuedCycleBoundary } from './issued-cycle.js'
  * All money is Decimal; every transition runs under row locks.
  */
 import { Router } from 'express'
-import { D, accountMetrics } from './trading-math.js'
+import { D, accountEquity, accountMetrics } from './trading-math.js'
 import { mountPayoutThreads } from './payout-threads.js'
 import { financialAudit } from './financial-audit.js'
 import { payoutHash, payoutVerifier } from './payout-settlement.js'
@@ -279,12 +279,13 @@ export async function shiftRiskBasis(client, challenge, newBalance, delta) {
   }
 }
 
-async function adjustBalance(client, challenge, acc, delta, event, meta) {
+async function adjustBalance(client, challenge, acc, delta, event, meta, md) {
   const next = D(acc.balance).plus(delta)
+  const open = (await client.query(`SELECT market, side, quantity, entry_price FROM trading_positions WHERE account_id=$1 AND status='open'`, [acc.id])).rows
   await client.query('UPDATE demo_accounts SET balance=$2, updated_at=now() WHERE id=$1', [acc.id, next.toFixed(10)])
   await client.query(
     `INSERT INTO trading_ledger (account_id, user_id, event, amount, balance_after, meta) VALUES ($1,$2,$3,$4,$5,$6)`,
-    [acc.id, acc.user_id, event, delta.toFixed(10), next.toFixed(10), JSON.stringify(meta)])
+    [acc.id, acc.user_id, event, delta.toFixed(10), next.toFixed(10), JSON.stringify({ ...meta, equity: accountEquity(next, open, md) })])
   await shiftRiskBasis(client, challenge, next, delta)
   return next
 }
@@ -301,12 +302,12 @@ export async function lockRewardReversalAccount(client, withdrawalId, userId = n
 }
 
 /** Re-credit the profit of a rejected / cancelled reward request (inside a transaction). */
-export async function reverseRewardTx(client, w, reason) {
+export async function reverseRewardTx(client, w, reason, md = null) {
   if (w.kind !== 'reward' || !w.gross_profit_usd) return
   const challenge = (await client.query('SELECT * FROM openfund_challenges WHERE id=$1 FOR UPDATE', [w.challenge_id])).rows[0]
   const acc = challenge && (await client.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [challenge.demo_account_id])).rows[0]
   if (!acc) return
-  await adjustBalance(client, challenge, acc, D(w.gross_profit_usd), 'reward_reversal', { withdrawalId: w.id, reason })
+  await adjustBalance(client, challenge, acc, D(w.gross_profit_usd), 'reward_reversal', { withdrawalId: w.id, reason }, md)
   await ChallengeService.event(client, challenge.id, 'reward_reversed', { withdrawalId: w.id, amount: w.gross_profit_usd, reason })
 }
 
@@ -436,7 +437,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
         `INSERT INTO withdrawal_requests (user_id, challenge_id, amount_usd, note, kind, reward_cycle, gross_profit_usd, split_pct, fee_refund_usd, eligibility, recipient_wallet, test_mode)
          VALUES ($1,$2,$3,$4,'reward',$5,$6,$7,0,$8,$9,$10) RETURNING id, requested_at`,
         [req.user.user_id, c.id, amount.toFixed(2), note || null, decision.cycle, decision.grossProfit, decision.splitPct, JSON.stringify(decision), recipient, testMode])
-      await adjustBalance(client, c, ctx.acc, D(decision.grossProfit).negated(), 'reward_withdrawal', { withdrawalId: w.id, cycle: decision.cycle, splitPct: decision.splitPct })
+      await adjustBalance(client, c, ctx.acc, D(decision.grossProfit).negated(), 'reward_withdrawal', { withdrawalId: w.id, cycle: decision.cycle, splitPct: decision.splitPct }, md)
       await ChallengeService.event(client, c.id, 'reward_requested', { withdrawalId: w.id, grossProfit: decision.grossProfit, reward: decision.reward, deducted: decision.deducted ?? '0.00', cycle: decision.cycle })
       await financialAudit(client, `user:${c.user_id}`, 'withdrawal_requested', 'withdrawal', w.id, null,
         { challengeId: c.id, amount: decision.reward, testMode, distribution: decision.distribution ?? null })
@@ -459,7 +460,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
       const w = (await client.query(`SELECT * FROM withdrawal_requests WHERE id=$1 AND user_id=$2 FOR UPDATE`, [req.params.id, req.user.user_id])).rows[0]
       if (!w || w.status !== 'requested') throw fail(409, 'withdrawal_not_cancellable')
       await client.query(`UPDATE withdrawal_requests SET status='cancelled', reviewed_at=now() WHERE id=$1`, [w.id])
-      await reverseRewardTx(client, w, 'cancelled_by_customer')
+      await reverseRewardTx(client, w, 'cancelled_by_customer', md)
       await client.query('COMMIT')
       await audit('withdrawal_cancelled', req.user.user_id, req, { withdrawalId: w.id })
       res.json({ ok: true })

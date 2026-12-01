@@ -953,7 +953,7 @@ app.use('/admin/search', siteSearchAdminRoutes({ pool }))
 /* terminal Funding and Details tabs: documented Gains reads plus our own hourly funding samples */
 app.use(marketFundingRoutes({ pool, marketData, limit }))
 app.use('/admin/backstage', backstageReads({ pool }))
-app.use('/admin', adminRoutes({ pool, audit, claimPayout: createPayoutClaimClient() }))
+app.use('/admin', adminRoutes({ pool, audit, claimPayout: createPayoutClaimClient(), md: marketData }))
 
 /* Public, read-only: region, fixed mode and this process's roles. */
 app.get('/runtime/status', (req, res) => { res.set('Cache-Control', 'no-store').json(statusBody(region)) })

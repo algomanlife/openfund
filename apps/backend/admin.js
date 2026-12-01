@@ -47,7 +47,7 @@ const PAGE = (v, def, max) => {
 import { adminAuth, adminActor } from './admin-auth.js'
 export { adminAuth, adminActor } from './admin-auth.js'
 
-export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient() }) {
+export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient(), md = null }) {
   const router = Router()
   router.use(adminAuth)
   mountPayoutThreads(router, { pool, operator: true })
@@ -275,7 +275,7 @@ export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), clai
         await financialAudit(client, actor, `withdrawal_${spec.to}`, 'withdrawal', w.id, { status: w.status },
           { status: spec.to, amount: w.amount_usd, recipient, testMode: w.test_mode, reason: note ?? null, payment: evidence })
       }
-      if (spec.to === 'rejected') await reverseRewardTx(client, w, 'rejected_by_operator')
+      if (spec.to === 'rejected') await reverseRewardTx(client, w, 'rejected_by_operator', md)
       const feeRefund = spec.to === 'paid' ? await onRewardPaidTx(client, { ...w, status: 'paid' }, actor) : null
       /* in-app notification of the decision (idempotent; non-financial) */
       const notificationKind = { approved: 'payout_approved', rejected: 'payout_rejected', paid: 'payout_paid', simulated_settled: 'payout_simulated' }[spec.to]

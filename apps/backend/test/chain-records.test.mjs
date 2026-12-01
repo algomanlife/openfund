@@ -16,7 +16,13 @@ import { keccak256, stringToBytes } from 'viem'
 import {
   fixedPoint, uuidBytes16, recordId, tokenIdOf, certificateArgs, statusArgs, tradeArgs,
   chainRecordsConfig, ChainRecorder, chainRecordRoutes, CERTIFICATE_KINDS, TRADE_ACTIONS,
+  accountArgs, imageArgs, ACCOUNT_EVENTS,
 } from '../chain-records.js'
+import { createHash, randomUUID } from 'node:crypto'
+import { Engine } from '../engine.js'
+import { ChallengeService, normalizeRules } from '../evaluation.js'
+import { syncCertificates } from '../certificates.js'
+import { PLAN_SEEDS } from '../plan-catalog.js'
 
 /* ---------------------------------------------------------------- pure */
 
@@ -231,5 +237,186 @@ test('R9 public chain reads share a rate limit before database work', async () =
     server.closeAllConnections()
     await new Promise(resolve => server.close(resolve))
     await configureRateLimitStore(null)
+  }
+})
+
+/* ------------------------------------------------ account state and images (ADR 0073) */
+
+const DB = { skip: !runDb && 'needs an isolated test DATABASE_URL' }
+
+test('R10 account and image arguments', () => {
+  const id = '44444444-4444-4444-4444-444444444444'
+  const row = { record_key: 'account:ledger:7', payload: { event: 'partial_close', challengeId: id, accountId: id, positionId: null,
+    amount: '-3.5000000000', balanceAfter: '24996.5000000000', usedMargin: '100.0000000001', equity: '-1.2500000000', at: '2026-12-01T10:00:00Z' } }
+  const [state] = accountArgs(row)
+  assert.deepEqual(state, { recordId: recordId('account:ledger:7'), challengeId: uuidBytes16(id), accountId: uuidBytes16(id), positionId: uuidBytes16(null),
+    eventType: 3, equityKnown: true, at: BigInt(Date.parse('2026-12-01T10:00:00Z') / 1000),
+    amount: -35000000000n, balanceAfter: 249965000000000n, usedMargin: 1000000000001n, equity: -12500000000n })
+  const [unknown] = accountArgs({ ...row, payload: { ...row.payload, equity: null } })
+  assert.deepEqual([unknown.equityKnown, unknown.equity], [false, 0n], 'an unknown equity is never recorded as a value')
+  assert.throws(() => accountArgs({ ...row, payload: { ...row.payload, event: 'other' } }))
+  assert.throws(() => accountArgs({ ...row, payload: { ...row.payload, usedMargin: null } }))
+  assert.deepEqual(imageArgs({ payload: { certificateKey: 'cert:trial:a' } }, '0x12'), [tokenIdOf('cert:trial:a'), '0x12'])
+  assert.deepEqual(Object.values(ACCOUNT_EVENTS), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+  assert.deepEqual(chainRecordsConfig({ CHAIN_RECORDS_ENABLED: '1', CHAIN_RECORDS_IMAGE_ADDRESS: 'x', CHAIN_RECORDS_ACCOUNT_ADDRESS: 'y' }).problems.filter(p => /IMAGE|ACCOUNT/.test(p)),
+    ['CHAIN_RECORDS_IMAGE_ADDRESS', 'CHAIN_RECORDS_ACCOUNT_ADDRESS'])
+})
+
+/* the real engine on synthetic marks */
+function simulation() {
+  const meta = symbol => ({ symbol, base: symbol.split('/')[0], quote: 'USD', group: 'forex', maxLeverage: 100, sizePrecision: 8 })
+  const metas = new Map(['EUR/USD', 'GBP/USD'].map(m => [m, meta(m)])), marks = new Map([['EUR/USD', 1.1], ['GBP/USD', 1.3]]), stale = new Set()
+  const md = { markets: metas, marketMeta: m => metas.get(m), mark: m => ({ mark: String(marks.get(m)), at: Date.now() - (stale.has(m) ? 60_000 : 0) }),
+    tradeable: m => stale.has(m) ? { ok: false, reason: 'stale_price' } : { ok: true, mark: String(marks.get(m)), meta: metas.get(m) } }
+  return { engine: new Engine(pool, md), marks, stale }
+}
+async function provision({ free = false } = {}) {
+  const user = (await pool.query('INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id', [privateKeyToAccount(generatePrivateKey()).address.toLowerCase()])).rows[0].id
+  const configuration = PLAN_SEEDS.find(p => p.slug === 'standard').configuration
+  const plan = (await pool.query('INSERT INTO challenge_plans (slug, name, configuration) VALUES ($1,$2,$3) RETURNING id', [`acct-${randomUUID()}`, 'account test', configuration])).rows[0].id
+  const order = free ? null : (await pool.query(`INSERT INTO purchase_orders (user_id, challenge_plan_id, account_size_usd, price_usd, status, paid_at) VALUES ($1,$2,25000,216,'paid',now()) RETURNING id`, [user, plan])).rows[0].id
+  const rules = { ...normalizeRules(configuration), conduct: {}, free }
+  const c = (await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, purchase_order_id)
+    VALUES ($1,$2,'created',25000,1,$3,$4) RETURNING *`, [user, plan, JSON.stringify(rules), order])).rows[0]
+  const db = await pool.connect()
+  try { await db.query('BEGIN'); await new ChallengeService(pool).startTx(db, c); await db.query('COMMIT') } finally { db.release() }
+  return { user, challenge: c.id, order, account: (await pool.query('SELECT demo_account_id FROM openfund_challenges WHERE id=$1', [c.id])).rows[0].demo_account_id }
+}
+const states = async account => (await pool.query(`SELECT * FROM chain_records WHERE kind='account' AND payload->>'accountId'=$1 ORDER BY id`, [account])).rows
+const accountRow = async id => (await pool.query('SELECT balance, used_margin FROM demo_accounts WHERE id=$1', [id])).rows[0]
+
+test('R11 provisioning, open, partial close, close and liquidation each queue the exact account state', DB, async () => {
+  for (const free of [false, true]) {
+    const f = await provision({ free }), sim = simulation()
+    const first = (await states(f.account))[0]
+    assert.deepEqual([first.challenge_id, first.payload.event, first.payload.amount, first.payload.balanceAfter, first.payload.usedMargin, first.payload.equity],
+      [f.challenge, 'provision', '25000.0000000000', '25000.0000000000', '0.0000000000', '25000.0000000000'])
+    const order = { market: 'EUR/USD', side: 'long', order_type: 'market', margin: 100, leverage: 50 }
+    const check = async (event, count, unrealized) => {
+      const rows = await states(f.account), p = rows.at(-1).payload, acc = await accountRow(f.account)
+      assert.equal(rows.length, count); assert.equal(p.event, event)
+      assert.equal(p.balanceAfter, acc.balance); assert.equal(p.usedMargin, acc.used_margin)
+      if (unrealized != null) assert.ok(Math.abs(Number(p.equity) - Number(acc.balance) - unrealized) < 1e-6, `${event} equity ${p.equity}`)
+      return p
+    }
+    const open = await sim.engine.submitOrder(f.user, order, randomUUID(), f.account)
+    assert.equal(open.ok, true, open.reason)
+    assert.equal((await check('open', 2, 0)).positionId, open.position.id)
+    sim.marks.set('EUR/USD', 1.102)
+    await sim.engine.closePosition(f.user, open.position.id, { fraction: '0.5', idempotencyKey: randomUUID() })
+    const left = Number((await pool.query('SELECT quantity FROM trading_positions WHERE id=$1', [open.position.id])).rows[0].quantity)
+    await check('partial_close', 3, left * 0.002)
+    await sim.engine.closePosition(f.user, open.position.id, { idempotencyKey: randomUUID() })
+    await check('close', 4, 0)
+    const risky = await sim.engine.submitOrder(f.user, order, randomUUID(), f.account)
+    assert.equal(risky.ok, true, risky.reason)
+    sim.marks.set('EUR/USD', 1.08)
+    sim.engine.running = true; await sim.engine.loop(); sim.engine.running = false; await sim.engine.stop()
+    assert.equal((await pool.query('SELECT status FROM trading_positions WHERE id=$1', [risky.position.id])).rows[0].status, 'liquidated')
+    await check('liquidation', 6, 0)
+    assert.equal(new Set((await states(f.account)).map(r => r.record_key)).size, 6)
+  }
+})
+
+test('R12 equity is recorded as unknown when an open position has no fresh mark', DB, async () => {
+  const f = await provision(), sim = simulation()
+  const order = market => ({ market, side: 'long', order_type: 'market', margin: 100, leverage: 10 })
+  const a = await sim.engine.submitOrder(f.user, order('EUR/USD'), randomUUID(), f.account)
+  await sim.engine.submitOrder(f.user, order('GBP/USD'), randomUUID(), f.account)
+  sim.stale.add('GBP/USD')
+  await sim.engine.closePosition(f.user, a.position.id, { idempotencyKey: randomUUID() })
+  const last = (await states(f.account)).at(-1)
+  assert.equal(last.payload.event, 'close'); assert.equal(last.payload.equity, null)
+  assert.equal(accountArgs(last)[0].equityKnown, false)
+  await sim.engine.stop()
+})
+
+test('R13 the record commits or rolls back with its cause, and no balance change escapes', DB, async () => {
+  const f = await provision(), before = (await states(f.account)).length
+  const db = await pool.connect()
+  try {
+    await db.query('BEGIN')
+    await db.query('UPDATE demo_accounts SET balance=balance-1 WHERE id=$1', [f.account])
+    await db.query(`INSERT INTO trading_ledger (account_id,user_id,event,amount,balance_after) VALUES ($1,$2,'reward_withdrawal',-1,24999)`, [f.account, f.user])
+    await db.query('ROLLBACK')
+    assert.equal((await states(f.account)).length, before, 'a rolled-back change leaves no record')
+    await db.query('BEGIN')
+    await db.query('UPDATE demo_accounts SET balance=balance-10 WHERE id=$1', [f.account])
+    await db.query('UPDATE demo_accounts SET balance=balance+3, used_margin=5 WHERE id=$1', [f.account])
+    await db.query('COMMIT')
+  } finally { db.release() }
+  const rows = await states(f.account)
+  assert.equal(rows.length, before + 1, 'one adjustment for the transaction, with its final state')
+  assert.deepEqual([rows.at(-1).payload.event, rows.at(-1).payload.balanceAfter, rows.at(-1).payload.usedMargin], ['adjustment', '24993.0000000000', '5.0000000000'])
+  await pool.query('UPDATE demo_accounts SET updated_at=now() WHERE id=$1', [f.account])
+  assert.equal((await states(f.account)).length, before + 1)
+  const g = await fixture({ controlled: true })
+  await pool.query('UPDATE demo_accounts SET balance=balance-1 WHERE id=$1', [g.account])
+  await pool.query(`INSERT INTO trading_ledger (account_id,user_id,event,amount,balance_after) VALUES ($1,$2,'close',-1,24999)`, [g.account, g.user.id])
+  assert.equal((await states(g.account)).length, 0, 'controlled acceptance accounts are never recorded')
+})
+
+const full = { ...cfg, imageAddress: '0x' + '3'.repeat(40), accountAddress: '0x' + '4'.repeat(40) }
+/* the write-once semantics of the contracts: a repeated id or token is a no-op */
+function contractChain() {
+  const ids = new Set(), sent = []
+  let n = 0
+  return { sent, count: () => ids.size, clients: { operator: '0x' + '9'.repeat(40),
+    wallet: { writeContract: async call => { sent.push(call); ids.add(`${call.address}:${call.functionName === 'record' ? call.args[0].recordId : call.args[call.functionName === 'issue' ? 1 : 0]}`); return '0x' + (++n).toString(16).padStart(64, '0') } },
+    public: { waitForTransactionReceipt: async () => ({ status: 'success', blockNumber: 1n }), getBalance: async () => 10n ** 17n } } }
+}
+
+test('R14 account and image rows wait for their address without delaying others; a retry duplicates nothing', DB, async () => {
+  await pool.query(`UPDATE chain_records SET status='confirmed' WHERE status <> 'confirmed'`)
+  const f = await provision(), chain = contractChain()
+  await new ChainRecorder({ pool, config: cfg, clients: chain.clients, log: { warn() {}, error() {} } }).tick()
+  assert.deepEqual((await records(f.challenge)).map(r => [r.kind, r.status]).sort(), [['account', 'pending'], ['certificate', 'confirmed']])
+  const recorder = new ChainRecorder({ pool, config: full, clients: chain.clients, log: { warn() {}, error() {} } })
+  assert.equal(await recorder.tick(), 1)
+  assert.equal(chain.sent.at(-1).address, full.accountAddress)
+  const count = chain.count()
+  await pool.query(`UPDATE chain_records SET status='pending', next_attempt_at=now() WHERE challenge_id=$1`, [f.challenge])
+  assert.equal(await recorder.tick(), 2, 'every record was sent again')
+  assert.equal(chain.count(), count, 'recordCount unchanged')
+  assert.equal((await recorder.status()).contracts.account, full.accountAddress)
+})
+
+test('R15 the certificate image is stored at issuance, its hash is recorded, and tokenURI serves both', DB, async () => {
+  const f = await provision(), origin = process.env.PUBLIC_ORIGIN
+  process.env.PUBLIC_ORIGIN = 'https://openfi.cloud'
+  await pool.query('INSERT INTO certificate_identities (user_id, display_name) VALUES ($1,$2)', [f.user, 'Synthetic Trader'])
+  await Promise.all([syncCertificates(pool, f.user), syncCertificates(pool, f.user)])
+  const cert = (await pool.query('SELECT * FROM certificates WHERE user_id=$1', [f.user])).rows
+  assert.equal(cert.length, 1)
+  const stored = (await pool.query('SELECT * FROM certificate_images WHERE serial=$1', [cert[0].serial])).rows
+  assert.equal(stored.length, 1)
+  const key = `cert:purchase:${f.order}`, hash = '0x' + createHash('sha256').update(stored[0].bytes).digest('hex')
+  assert.equal(stored[0].sha256, hash)
+  await assert.rejects(pool.query(`UPDATE certificate_images SET bytes='x' WHERE serial=$1`, [cert[0].serial]), 'the image of record is append-only')
+  await syncCertificates(pool, f.user)
+  assert.equal((await pool.query('SELECT 1 FROM chain_records WHERE record_key=$1', [`image:${key}`])).rowCount, 1)
+  await pool.query(`UPDATE chain_records SET status='confirmed' WHERE challenge_id IS DISTINCT FROM $1`, [f.challenge])
+  const chain = contractChain(), recorder = new ChainRecorder({ pool, config: full, clients: chain.clients, log: { warn() {}, error() {} } })
+  await recorder.tick()
+  const sent = chain.sent.find(c => c.functionName === 'recordImage')
+  assert.deepEqual([sent.address, ...sent.args], [full.imageAddress, tokenIdOf(key), hash], 'the hash sent on chain is the hash of the stored bytes')
+  const app = express(); app.use(chainRecordRoutes({ pool, recorder }))
+  const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve))
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`, hex = '0x' + tokenIdOf(key).toString(16).padStart(64, '0')
+    const metadata = await (await fetch(`${base}/chain/certificates/${hex}`)).json()
+    assert.equal(metadata.image, `https://openfi.cloud/chain/certificates/${hex}/image.png`)
+    assert.equal(metadata.image_data_hash, hash)
+    const image = await fetch(base + new URL(metadata.image).pathname)
+    assert.equal(image.headers.get('content-type'), 'image/png')
+    assert.equal('0x' + createHash('sha256').update(Buffer.from(await image.arrayBuffer())).digest('hex'), metadata.image_data_hash)
+    assert.equal((await fetch(`${base}/chain/certificates/0x${'0'.repeat(64)}/image.png`)).status, 404)
+    await pool.query(`UPDATE certificates SET status='revoked', revoked_at=now() WHERE serial=$1`, [cert[0].serial])
+    const revoked = await (await fetch(`${base}/chain/certificates/${hex}`)).json()
+    assert.equal(revoked.image, undefined); assert.equal(revoked.image_data_hash, hash)
+    assert.equal((await fetch(`${base}/chain/certificates/${hex}/image.png`)).status, 410, 'a revoked certificate no longer discloses its holder')
+  } finally {
+    server.closeAllConnections(); await new Promise(resolve => server.close(resolve))
+    if (origin === undefined) delete process.env.PUBLIC_ORIGIN; else process.env.PUBLIC_ORIGIN = origin
   }
 })

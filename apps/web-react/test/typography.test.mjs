@@ -35,6 +35,8 @@ const OWNED_SCRIPTS = [
   'apps/web-react/public/legacy/vela-bridge.js',
   'packages/openfund-charts/src/vela-bridge.js',
   'apps/web-react/src/features/certificates/export.ts',
+  'packages/openfund-certificates/paint.mjs',
+  'apps/backend/certificate-image.js',
   'apps/backstage/operations/server.js',
   'apps/open-trade/scripts/prepare.mjs',
 ]
@@ -140,7 +142,14 @@ test('canvas surfaces name Dastkhat for Persian glyphs', () => {
   assert.equal(read('apps/web-react/public/legacy/vela-bridge.js'), read('packages/openfund-charts/src/vela-bridge.js'))
   const certificate = read('apps/web-react/src/features/certificates/export.ts')
   assert.match(certificate, /new FontFace\('Dastkhat Certificate', `url\(\$\{import\.meta\.env\.BASE_URL\}assets\/fonts\/dastkhat\/Dastkhat-Variable\.woff2\)`/)
-  assert.match(certificate, /px 'Dastkhat Certificate', 'Ubuntu Certificate',/)
+  /* the drawing is shared with the server image (ADR 0073): the stack is passed in and used for every text */
+  assert.match(certificate, /fontStack: \(\) => `'Dastkhat Certificate', 'Ubuntu Certificate',/)
+  const paint = read('packages/openfund-certificates/paint.mjs')
+  assert.match(paint, /`\$\{weight\} \$\{size\}px \$\{fontStack\(weight\)\}`/)
+  assert.ok([...paint.matchAll(/ctx\.font = (\w+)\(/g)].every(m => m[1] === 'font') && !/ctx\.font = ['"`]/.test(paint), 'no text bypasses the stack')
+  const server = read('apps/backend/certificate-image.js')
+  assert.match(server, /fonts\/dastkhat\/Dastkhat-Variable\.woff2', 'Dastkhat Certificate'/)
+  assert.match(server, /fontStack: weight => `'Ubuntu Certificate \$\{weight < 600 \? 400 : 700\}', 'Dastkhat Certificate'`/)
 })
 
 test('Backstage and Open Trade reach the same files from their own origin', () => {
