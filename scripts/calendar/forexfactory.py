@@ -86,6 +86,18 @@ def parse_source_html(html, base_url, fallback_date, _requested_timezone):
 forexfactory_html.parse_calendar_html = parse_source_html
 
 
+def normalize_timed_html_events(events, tzname, default_source=""):
+    # Date ranges, tentative releases and all-day labels have no exact instant.
+    # Do not let dateutil guess an offset from strings such as "18th-24th" or
+    # invent midnight for them. Coverage remains explicitly incomplete.
+    clock = re.compile(r"^(?:(?:0?[1-9]|1[0-2]):[0-5][0-9](?:am|pm)|(?:[01]?[0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?)$", re.I)
+    timed = [row for row in events if clock.fullmatch(str(row.get("time", "")).strip())]
+    return normalize_events(timed, tzname, default_source=default_source)
+
+
+forexfactory_html.normalize_events = normalize_timed_html_events
+
+
 def verify_source():
     manifest = json.loads((VENDOR / "PROVENANCE.json").read_text())
     for name, digest in manifest["files"].items():
@@ -120,14 +132,19 @@ def retrieve(start, end, historical=True):
     except Exception as error:
         observations.append({"source": EXPORT, "reason": type(error).__name__, "detail": str(error)[:200]})
     if historical:
-        try:
-            # Ordinary scraper HTML provider for the explicitly requested range.
-            # It stops on verification/access denial. No browser challenge solver.
-            parsed = ForexFactoryHtmlProvider(timeout=10).fetch_events(start, end, "UTC")
-            events.extend(parsed)
-            observations.append({"source": "https://www.forexfactory.com/calendar", "events": len(parsed)})
-        except Exception as error:
-            observations.append({"source": "https://www.forexfactory.com/calendar", "reason": getattr(error, "reason", type(error).__name__), "detail": str(error)[:200]})
+        # Keep successful real weeks when a later page is unavailable. Stop on
+        # the first restriction/error rather than retrying or bypassing it.
+        for week in forexfactory_html.iter_weeks(start, end - timedelta(microseconds=1)):
+            source = "https://www.forexfactory.com/calendar?week=" + forexfactory_html._ff_date(week)
+            try:
+                week_end = min(week + timedelta(days=7), end) - timedelta(microseconds=1)
+                parsed = ForexFactoryHtmlProvider(timeout=10).fetch_events(week, week_end, "UTC")
+                events.extend(parsed)
+                observations.append({"source": source, "status": 200, "events": len(parsed)})
+            except Exception as error:
+                reason = getattr(error, "reason", type(error).__name__)
+                observations.append({"source": source, "reason": reason if isinstance(reason, str) else type(reason).__name__, "detail": str(error)[:200]})
+                break
     selected = {}
     for event in events:
         try:

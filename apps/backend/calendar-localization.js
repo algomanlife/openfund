@@ -1,7 +1,9 @@
 /* Curated economic terminology, not inferred event data. Proper names and
    observation values stay unchanged. Unknown source copy remains explicit. */
+import { historicalTerms } from './calendar-historical-terms.js'
 const locales = ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const dictionary = {
+  ...historicalTerms,
   'Parliamentary Election': ['انتخابات پارلمانی','الانتخابات البرلمانية','Парламентские выборы','议会选举','Elecciones parlamentarias','Élections législatives','Parlamentswahl'],
   'CPI': ['شاخص قیمت مصرف‌کننده','مؤشر أسعار المستهلك','Индекс потребительских цен','消费者价格指数','Índice de precios al consumidor','Indice des prix à la consommation','Verbraucherpreisindex'],
   'PPI': ['شاخص قیمت تولیدکننده','مؤشر أسعار المنتجين','Индекс цен производителей','生产者价格指数','Índice de precios al productor','Indice des prix à la production','Erzeugerpreisindex'],
@@ -60,6 +62,17 @@ const dictionary = {
   'Meetings': ['نشست‌ها','اجتماعات','Заседания','会议','Reuniones','Réunions','Sitzungen'],
 }
 const modifiers = {
+  Advance: ['پیش‌برآورد','أولي','Предварительный','初步','Avance','Estimation anticipée','Erstschätzung'],
+  Revised: ['بازبینی‌شده','مراجع','Пересмотренный','修正','Revisado','Révisé','Revidiert'],
+  Flash: ['برآورد سریع','تقدير سريع','Экспресс-оценка','初步快报','Avance rápido','Estimation flash','Schnellschätzung'],
+  Trimmed: ['میانگین تعدیل‌شده','متوسط مشذب','Усечённый','截尾均值','Media recortada','Moyenne tronquée','Getrimmter Mittelwert'],
+  'Trimmed Mean': ['میانگین تعدیل‌شده','متوسط مشذب','Усечённое среднее','截尾均值','Media recortada','Moyenne tronquée','Getrimmter Mittelwert'],
+  Common: ['مشترک','مشترك','Общий','共同','Común','Commun','Gemeinsam'],
+  Median: ['میانه','وسيط','Медианный','中位数','Mediana','Médian','Median'],
+  National: ['ملی','وطني','Национальный','全国','Nacional','National','National'],
+  Tokyo: ['توکیو','طوكيو','Токио','东京','Tokio','Tokyo','Tokio'],
+  Belgian: ['بلژیک','بلجيكا','Бельгия','比利时','Bélgica','Belgique','Belgien'],
+  Quarterly: ['فصلی','ربع سنوي','Квартальный','季度','Trimestral','Trimestriel','Vierteljährlich'],
   German: ['آلمان','ألمانيا','Германия','德国','Alemania','Allemagne','Deutschland'],
   Italian: ['ایتالیا','إيطاليا','Италия','意大利','Italia','Italie','Italien'],
   French: ['فرانسه','فرنسا','Франция','法国','Francia','France','Frankreich'],
@@ -71,6 +84,11 @@ const modifiers = {
   'Flash Estimate': ['برآورد اولیه','تقدير أولي','Предварительная оценка','初步估值','Estimación inicial','Estimation rapide','Schnellschätzung'],
 }
 const roles = {
+  'Gov Council Member': ['عضو شورای حکام','عضو مجلس المحافظين','Член совета управляющих','理事会成员','Miembro del consejo de gobierno','Membre du conseil des gouverneurs','Mitglied des Zentralbankrats'],
+  'Gov Board Member': ['عضو هیئت حکام','عضو مجلس الإدارة','Член правления','理事会成员','Miembro de la junta de gobierno','Membre du directoire','Direktoriumsmitglied'],
+  'Deputy Gov': ['معاون رئیس بانک مرکزی','نائب محافظ البنك المركزي','Заместитель главы ЦБ','央行副行长','Subgobernador','Sous-gouverneur','Stellvertretender Zentralbankchef'],
+  'Assist Gov': ['دستیار رئیس بانک مرکزی','مساعد محافظ البنك المركزي','Помощник главы ЦБ','央行助理行长','Gobernador adjunto','Gouverneur adjoint','Assistierender Zentralbankchef'],
+  'Chairman': ['رئیس','رئيس','Председатель','主席','Presidente','Président','Vorsitzender'],
   'Gov': ['رئیس بانک مرکزی','محافظ البنك المركزي','Глава центрального банка','央行行长','Gobernador','Gouverneur','Zentralbankchef'],
   'President': ['رئیس','رئيس','Президент','行长','Presidente','Président','Präsident'],
   'Member': ['عضو','عضو','Член','委员','Miembro','Membre','Mitglied'],
@@ -81,19 +99,26 @@ export function calendarTitleTranslations(title) {
   if (typeof title !== 'string') return {}
   let value = title, period = '', trailing = null
   const parts = []
-  const frequency = value.match(/ (m\/m|y\/y|q\/q|q\/y)$/)
+  const frequency = value.match(/ (m\/m|y\/y|q\/q|q\/y|3m\/3m|3m\/y|ytd\/y)$/)
   if (frequency) { period = frequency[1]; value = value.slice(0, -frequency[0].length) }
   for (;;) {
-    const key = Object.keys(modifiers).find(k => k !== 'Flash Estimate' && value.startsWith(k + ' '))
+    const key = Object.keys(modifiers).filter(k => k !== 'Flash Estimate').sort((a,b) => b.length - a.length).find(k => value.startsWith(k + ' '))
     if (!key) break
     parts.push(modifiers[key]); value = value.slice(key.length + 1)
   }
   if (value.endsWith(' Flash Estimate')) { trailing = modifiers['Flash Estimate']; value = value.slice(0, -15) }
-  const speech = value.match(/^(BOJ|ECB|RBA|MPC|FOMC|Buba) (Gov|President|Member) (.+) Speaks$/)
+  const speech = value.match(/^(?:(BOJ|BOC|BOE|RBNZ|SNB|ECB|RBA|MPC|FOMC|Buba|Fed) )?(Gov Council Member|Gov Board Member|Deputy Gov|Assist Gov|Gov|President|Chairman|Member) (.+) Speaks$/)
   let prefix = ''
+  const maturity = value.match(/^(\d+-y) (Bond Auction|Loan Prime Rate)$/)
+  if (maturity) { prefix = maturity[1]; value = maturity[2] }
   if (!dictionary[value] && !speech) {
-    const brand = value.match(/^(OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM) (.+)$/)
+    const brand = value.match(/^(S&P\/CS Composite-20|Cleveland Fed|Empire State|BusinessNZ|Richmond|Westpac|Rightmove|Sentix|Philly Fed|OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM|CBI|ifo|GfK|UBS|CB|RBNZ|BOC|BOJ|RBA|FOMC|ECB|BOE|SNB|MPC|Lloyds|SECO|NAB|NFIB|RICS|HMRC|EU|ZEW|NAHB|TIC|Buba|NBB|NBS|FPC|BSI|Tankan) (.+)$/)
     if (brand) { prefix = brand[1]; value = brand[2] }
+  }
+  while (!dictionary[value] && !speech) {
+    const key = Object.keys(modifiers).filter(k => k !== 'Flash Estimate').sort((a,b) => b.length - a.length).find(k => value.startsWith(k + ' '))
+    if (!key) break
+    parts.push(modifiers[key]); value = value.slice(key.length + 1)
   }
   if (!dictionary[value] && !speech) return {}
   return Object.fromEntries(locales.map((locale, i) => [locale,

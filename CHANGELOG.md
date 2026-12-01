@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
+
 - **Stabilization candidate, not deployed:** real attributed Forex Factory feed
   retrieval, persistent informational cache and eight-locale terminal; historical
   HTML access and populated Actual remain unverified. Composite notification
@@ -1451,6 +1453,8 @@ Historical entries describe their original changes, including past UI copy. They
 Notable changes are recorded here. Dates should use ISO 8601.
 
 ## Unreleased
+
+- **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
 
 - **Stabilization candidate, not deployed:** real attributed Forex Factory feed
   retrieval, persistent informational cache and eight-locale terminal; historical

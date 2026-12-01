@@ -6,7 +6,7 @@ import { FUNDED_PAYOUT_VERSION, FUNDED_PAYOUT_CYCLES, fundedPayoutBoundary } fro
  *                                          └► rejected (final, recorded)
  *   funded-demo account ──(trader picks the reward cycle once)──► active
  *   funded account (Instant or funded-demo) ──► eligible ──► reward request
- *        requested → approved → paid (manual payout reference)
+ *        requested → approved → paid (verified finalized transfer)
  *                  └► rejected / cancelled (profit re-credited)
  *   4th paid reward of a Standard lineage ──► fee refund (exactly once)
  *
@@ -40,13 +40,15 @@ import { FUNDED_PAYOUT_VERSION, FUNDED_PAYOUT_CYCLES, fundedPayoutBoundary } fro
  *  - D5: when the FOURTH reward of a lineage whose snapshot says
  *    `refundPolicy: 'fourth-reward'` is marked paid, a fee refund equal to the
  *    price actually paid on the originating order is created (unique per
- *    order and per withdrawal) and paid out manually with its own reference.
+ *    order and per withdrawal). Recording payment requires its own verified transfer.
  * All money is Decimal; every transition runs under row locks.
  */
 import { Router } from 'express'
 import { D, accountMetrics } from './trading-math.js'
 import { mountPayoutThreads } from './payout-threads.js'
 import { financialAudit } from './financial-audit.js'
+import { payoutHash, payoutVerifier } from './payout-settlement.js'
+import { createPayoutClaimClient } from './payout-claims.js'
 import { ChallengeService, normalizeRules, DAY_UTC3_OFFSET_MS } from './evaluation.js'
 import { adminAuth, adminActor } from './admin-auth.js'
 import { strikeAdjustedSplit, tradeIdeas, newsDeductions } from './model-rules.js'
@@ -461,7 +463,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
 }
 
 /** Operator routes: final-pass reviews, the funded-demo transition and fee refunds. */
-export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool), fundedPolicyFrom = process.env.FUNDED_PAYOUT_V1_FROM }) {
+export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool), fundedPolicyFrom = process.env.FUNDED_PAYOUT_V1_FROM, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient() }) {
   const router = Router()
   router.use(adminAuth)
   router.get('/reviews', wrap(async (req, res) => {
@@ -535,7 +537,8 @@ export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool
       throw e
     } finally { client.release() }
   }))
-  /* D5 fee refunds: listed and marked paid (manual payout reference) */
+  /* D5: record a finalized treasury transfer using the same verifier/claim
+     policy as reward payouts. This endpoint never sends money. */
   router.get('/fee-refunds', wrap(async (req, res) => {
     const { rows } = await pool.query(
       `SELECT f.*, u.wallet_address FROM fee_refunds f JOIN openfund_users u ON u.id=f.user_id ORDER BY f.created_at DESC LIMIT 200`)
@@ -544,16 +547,36 @@ export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool
   router.post('/fee-refunds/:id/paid', wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'refund_not_found')
     const actor = adminActor(req)
-    const ref = typeof req.body?.payoutRef === 'string' ? req.body.payoutRef.trim() : ''
-    if (!ref || ref.length > 200) throw fail(400, 'payout_ref_required')
-    const { rows: [r] } = await pool.query(
-      `UPDATE fee_refunds SET status='paid', payout_ref=$2, paid_at=now(), actor=$3 WHERE id=$1 AND status='pending' RETURNING *`, [req.params.id, ref, actor])
-    if (!r) {
-      const cur = (await pool.query('SELECT status FROM fee_refunds WHERE id=$1', [req.params.id])).rows[0]
-      if (!cur) throw fail(404, 'refund_not_found')
-      return res.json({ ok: true, duplicate: true, status: cur.status })
-    }
-    res.json({ ok: true, status: 'paid' })
+    const ref = typeof req.body?.payoutRef === 'string' ? req.body.payoutRef.trim().toLowerCase() : ''
+    if (!payoutHash.test(ref)) throw fail(400, 'payout_transaction_hash_required')
+    const client = await pool.connect()
+    try {
+      await client.query('BEGIN')
+      const { rows: [refund] } = await client.query('SELECT * FROM fee_refunds WHERE id=$1 FOR UPDATE', [req.params.id])
+      if (!refund) throw fail(404, 'refund_not_found')
+      if (refund.status === 'paid') {
+        if (refund.payout_ref?.toLowerCase() !== ref) throw fail(409, 'refund_already_paid')
+        await client.query('COMMIT')
+        return res.json({ ok: true, duplicate: true, status: 'paid' })
+      }
+      const used = await client.query(`SELECT 1 FROM withdrawal_requests WHERE lower(payout_ref)=$1 AND status='paid'
+        UNION ALL SELECT 1 FROM fee_refunds WHERE lower(payout_ref)=$1 AND status='paid' LIMIT 1`, [ref])
+      if (used.rowCount) throw fail(409, 'payout_transaction_already_recorded')
+      const { rows: [user] } = await client.query('SELECT wallet_address FROM openfund_users WHERE id=$1 FOR SHARE', [refund.user_id])
+      await client.query(`SELECT openfund_assert_account_writable(c.demo_account_id)
+        FROM openfund_challenges c WHERE c.id=$1 AND c.demo_account_id IS NOT NULL`, [refund.challenge_id])
+      const evidence = { ...await verifyPayout({ hash: ref, recipient: user?.wallet_address, amount: refund.amount_usd, approvedAt: refund.created_at }), recordedBy: actor }
+      await claimPayout(client, { hash: ref, requestId: refund.id })
+      await client.query(`UPDATE fee_refunds SET status='paid', payout_ref=$2, payment_evidence=$3, paid_at=now(), actor=$4 WHERE id=$1`,
+        [refund.id, ref, evidence, actor])
+      await financialAudit(client, actor, 'fee_refund_paid', 'fee_refund', refund.id, { status: 'pending' },
+        { status: 'paid', amount: refund.amount_usd, recipient: user.wallet_address, payment: evidence })
+      await client.query('COMMIT')
+      res.json({ ok: true, status: 'paid' })
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {})
+      throw error
+    } finally { client.release() }
   }))
   router.use((err, req, res, next) => {
     if (!err?.status || err.status >= 500) return next(err)

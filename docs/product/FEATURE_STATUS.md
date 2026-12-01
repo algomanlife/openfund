@@ -444,3 +444,13 @@ current-head CI validation. Seven reference models and synthetic Oracle reports
 are recorded in the [execution record](../reviews/v0.9.4/ENGINEERING.md).
 No production capacity, signed-desktop device acceptance, external email delivery,
 unverified commercial price or complete closure of the security assessment is claimed.
+
+
+**Candidate verification update (2026-12-01):** complete real Forex Factory
+retrieval now verifies historical/upcoming events and populated Actual: 614
+events, 316 Actual, all titles translated in the eight-locale terminal contract.
+See the dated integration evidence; earlier observations above are historical.
+Instant coverage remains incomplete for untimed releases. CI independently
+checks real cache persistence/restart and terminal rendering. R9 fee-refund
+settlement now requires finalized exact-amount evidence and a unique transaction
+claim; current-head database acceptance is required before merge. No deployment.

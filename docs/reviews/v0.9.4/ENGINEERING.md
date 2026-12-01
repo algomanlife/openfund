@@ -30,11 +30,11 @@ rules, historical financial records, localization and disabled execution gates.
 | Workstream | Status | Evidence and next action |
 | --- | --- | --- |
 | 01 Single-region architecture | IMPLEMENTED | Canonical routing, CMS/Backstage/desktop retirement and regression suites implemented. External DNS and deployment acceptance are owner operations. |
-| 02 Calendar and terminal news | IN PROGRESS | Real pinned Forex Factory retrieval verified 106 events with Forecast/Previous and eight-locale translations. Populated Actual and historical HTML access remain unverified; source restrictions are preserved. |
+| 02 Calendar and terminal news | TESTED | Complete local actual runner verified 614 events, including 316 Actual, all titles localized; historical and upcoming source pages returned 200. CI adds real PostgreSQL restart and terminal DOM acceptance. Untimed releases remain explicitly outside instant coverage. |
 | 03 Rulebook/catalog consistency | IMPLEMENTED | Seven primary-source reference models and generated comparison recorded. Paid base prices unavailable (403) remain null; active commercial catalog and frozen rules unchanged. |
 | 04 Backend/database security | IN PROGRESS | Published OF04/09/11/12 assessments reviewed. Compatible dependency fixes only; wallet major migration and Directus entitlement/permission acceptance remain open. |
 | 05 Payment/ledger integrity | TESTED | R3 known provisioning failures retain verified evidence with savepoint rollback. Full disposable PostgreSQL regression passed at d98d42e; added liability assertions require fresh CI. |
-| 06 Payout/treasury/accounting | IN PROGRESS | Conservative pending refund and verified unallocated obligations added to capital summary. No settlement or financial activation. Published R9 manual refund evidence remains open. |
+| 06 Payout/treasury/accounting | IN PROGRESS | Conservative pending refund and verified unallocated obligations added to capital summary. No settlement or financial activation. R9 now uses finalized payout verification, shared unique hash claims, atomic evidence/audit and concurrent reuse regressions; current-head PostgreSQL acceptance pending. |
 | 07 Backstage security/quality | IN PROGRESS | Single backend and named role isolation tested in Actions. Full security acceptance remains open; no production credential changes performed. |
 | 08 Open Oracle | TESTED | 64 pure cases passed; synthetic benchmark and calibration reports recorded with workload/environment. No production latency or concurrent-user capacity inferred. |
 | 09 Indicators/chart quality | IN PROGRESS | Provenance, unavailable volume handling and worker bounds reviewed; baseline Web CI passed. Independent native reference-platform conformance remains unverified. |
@@ -408,3 +408,41 @@ error. New winter/summer parser regressions require the actual CI interpreter.
 The recovery job failed before the drill because the Ubuntu apt catalog lacked
 postgresql-client-17. Client commands now use the same postgres:17-alpine image
 as the service, under the runner UID, preserving the complete restore check.
+
+
+## Historical acceptance and R9 settlement correction
+
+Real source inspection reproduced a dateutil ValueError on the untimed
+`18th-24th` source label. The transport still uses the actual upstream provider;
+the adapter normalizes only explicit clocks, preserving IANA/DST conversion and
+marking coverage incomplete. Retrieval now keeps successful prior weeks if a
+later page times out; URLError.reason is converted into a serializable diagnostic
+instead of serializing an exception object. Nine Python cases passed locally.
+The complete actual runner then retrieved 614 events with 316 Actual values and
+all titles translated; the structured evidence records hashes and environment.
+A broader saved-HTML parser observation had 798 in-window events and 389 Actual;
+that separate window is not confused with the 614-event full runner result.
+
+Published R9 is implemented using the same existing finalized Arbitrum DAI
+verifier as rewards. Exact amount, treasury, recipient and creation-time evidence
+are required before the refund is marked paid. A row lock, immutable shared
+transaction claim and audit commit atomically. Invalid/arbitrary references,
+unfinalized receipts, reused reward/refund hashes and conflicting retries are
+rejected. New regressions retain identical retry idempotency, exercise two
+concurrent obligations, and verify evidence/claim/audit rollback. No funds sent.
+Legacy paid records and the fourth-reward entitlement policy remain unchanged.
+
+Local environment update: locked root/backend/web installs now succeed. Full
+TypeScript plus strict leaves, backend lint, 70 backend static tests, 21
+calendar/footer/Radar/Heatmap DOM/unit tests, docs:check and production web build
+passed. An initial Radar invocation used repository-root cwd and failed to find
+its relative source paths; the unchanged suite passed from its documented app
+cwd. PostgreSQL initdb was attempted but shared-memory creation was denied; no
+local database was created. Docker daemon is absent. Required database tests
+therefore continue in Actions, without weakening or skipping assertions.
+
+Owner-authorized merges: #283 at 3f1a3c0352fd6ba091445e10f1fb97e0ab2fe7e9;
+#284 at 3322b76a1961b9bc8da1a9be07dbe66f673ce9c3, both after their checks passed.
+The candidate incorporates their exact dependency updates and current main as
+a merge parent, retaining this branch's test additions and generated README.
+No branch protection, release or deployment control was changed.

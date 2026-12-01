@@ -54,7 +54,7 @@ testable without a deployed stack.
 | R6 | Medium | Bootstrap mode (no operators yet) trusts the actor name | Accepted until the owner creates the first operator; an owner action in this report |
 | R7 | Low | Changing an operator named with other letter case returned a 500 | Fixed: case-insensitive match |
 | R8 | Low | Two owners could remove each other at the same moment, leaving no owner | Fixed: changes are serialized with an advisory lock |
-| R9 | Low | Fee-refund "paid" accepts any payout reference | Open: to use the payout verifier and claims like reward payouts |
+| R9 | Low | Fee-refund "paid" accepts any payout reference | Implemented on candidate: shared finalized DAI verifier, immutable cross-purpose hash claim, atomic audit and idempotent retry; disposable PostgreSQL acceptance pending |
 | R10 | Low | A payout RPC check runs while row locks are held | Open (performance; bounded by the RPC timeout) |
 | R11 | Low | Non-reward withdrawal decisions recorded no operator | Fixed: the verified operator is recorded and audited |
 | R12 | Low | A malformed user id, an out-of-range chain id and an unbounded discrepancy id reached database casts (500) | Fixed: validated as 400/404 |

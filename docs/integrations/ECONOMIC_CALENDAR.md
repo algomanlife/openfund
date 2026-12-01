@@ -117,3 +117,26 @@ clearly labelled synthetic fixtures; only live runs establish real retrieval.
 Status: IN PROGRESS. Weekly-source availability is observed; application runtime,
 historical/Actual collection, full event translation and independent device
 acceptance are not yet all verified. The informational integration is not complete.
+
+
+## Verified historical retrieval — 2026-12-01
+
+A complete ordinary HTTPS runner invocation for 2026-11-01 through 2026-12-15
+retrieved 614 real events: 446 past and 168 upcoming at observation, including
+316 Actual, 320 Forecast and 443 Previous values. Every title passed the
+seven-added-locale gate (English remains original). Weekly JSON and all eight
+requested ordinary HTML pages returned 200. This supersedes the earlier access
+observation without implying unrestricted future access. See the
+[recorded counts and implementation hashes](../reviews/v0.9.4/forexfactory-real-retrieval.json).
+The local interpreter was Python 3.14.5/dateutil 2.9; CI separately installs the
+pinned dateutil 2.8.2 and verifies actual PostgreSQL cache restart and terminal
+DOM rendering in all eight locales. No sampled event list is a production feed.
+
+The source includes untimed labels such as `18th-24th`, tentative and all-day
+releases. They are omitted from this instant-based API rather than converted to
+a guessed midnight or timezone. Coverage stays explicitly incomplete. Valid
+weeks survive a later timeout or restriction; further HTML requests stop at the
+first such error. Forecast/Previous and Actual are only values observed at the
+source, never inferred. Missing descriptions are not invented; any descriptions
+provided by the source or editorial translations remain text-only. Native
+editorial review is still separate acceptance.

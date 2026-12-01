@@ -69,9 +69,9 @@
     "express-rate-limit": "^8.7.5",
     "pg": "^8.13.1",
     "viem": "^2.58.8",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "eslint": "^10.15.0"
+    "eslint": "^10.16.0"
   }
 }

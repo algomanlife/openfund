@@ -1903,6 +1903,8 @@ CREATE TABLE IF NOT EXISTS fee_refunds (
   created_at         timestamptz NOT NULL DEFAULT now(),
   paid_at            timestamptz
 );
+-- New settlements require finalized on-chain evidence; legacy rows are retained.
+ALTER TABLE fee_refunds ADD COLUMN IF NOT EXISTS payment_evidence jsonb;
 
 -- Certificate identities and immutable issuance snapshots: no financial authority.
 CREATE TABLE IF NOT EXISTS certificate_identities (

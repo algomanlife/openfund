@@ -7,6 +7,26 @@ from src.forexfactory.providers.http import HttpResult
 
 
 class ForexFactoryAdapter(unittest.TestCase):
+    def test_later_timeout_preserves_prior_real_observations_and_serializable_diagnostics(self):
+        import json
+        from urllib.error import URLError
+        event = {"datetime_utc": "2035-03-01T12:30:00+00:00", "event": "Synthetic retention only", "currency": "USD", "actual": "0"}
+        response = HttpResult(runner.EXPORT, 200, runner.EXPORT, "application/json", "[]")
+        with patch.object(runner, "fetch_url", return_value=response), patch.object(runner.ForexFactoryHtmlProvider, "fetch_events", side_effect=[[event], URLError(TimeoutError("timed out"))]) as provider:
+            result = runner.retrieve(datetime(2035, 3, 1, tzinfo=timezone.utc), datetime(2035, 3, 20, tzinfo=timezone.utc))
+        self.assertEqual(provider.call_count, 2, "stop after the first upstream error")
+        self.assertEqual(result["events"], [event])
+        self.assertEqual(result["retrieval"][-1]["reason"], "TimeoutError")
+        json.dumps(result)
+
+    def test_ambiguous_source_time_labels_never_abort_timed_historical_events(self):
+        rows = [{"date": "2026-12-18", "time": time, "currency": "GBP", "event": "Synthetic time only", "actual": "0"}
+                for time in ["18th-24th", "All Day", "Tentative", "", "24:30", "8:30am"]]
+        result = runner.normalize_timed_html_events(rows, "America/Los_Angeles")
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["datetime_utc"], "2026-12-18T16:30:00+00:00")
+        self.assertEqual(result[0]["actual"], "0")
+
     def test_explicit_iana_source_timezone_preserves_winter_and_summer_instants(self):
         for day, expected in [("2035-01-15", "16:30:00+00:00"), ("2035-07-16", "15:30:00+00:00")]:
             html = "<script>var settings = {timezone_name: 'America/Los_Angeles'};</script>" + "<table><tr class='calendar__row'><td class='calendar__time'>8:30am</td><td class='calendar__currency'>USD</td><td class='calendar__event'>Synthetic timezone only</td><td class='calendar__actual'>0</td></tr></table>"

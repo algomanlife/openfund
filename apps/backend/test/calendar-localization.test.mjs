@@ -30,3 +30,15 @@ test('editor-provided event translations override terminology; unknown text rema
   assert.deepEqual([event.actual, event.forecast, event.previous], ['0', '2.10%', '-1K'])
   assert.deepEqual(calendarTitleTranslations('Unrecognized synthetic indicator'), {})
 })
+test('observed historical title forms translate across every supported added locale', () => {
+  for (const title of ['BOJ Core CPI y/y', 'German ifo Business Climate', 'S&P/CS Composite-20 HPI y/y',
+    'RBA Deputy Gov Hauser Speaks', 'Gov Council Member Gravelle Speaks', 'President Trump Speaks',
+    'Revised UoM Inflation Expectations', 'German 30-y Bond Auction', '5-y Loan Prime Rate',
+    'Index of Services 3m/3m', 'Fixed Asset Investment ytd/y', 'Trimmed Mean CPI m/m', 'SNB Quarterly Bulletin']) {
+    const translations = calendarTitleTranslations(title)
+    assert.equal(Object.keys(translations).length, 7, title)
+    assert.ok(Object.values(translations).every(v => v.trim() && v !== title), title)
+  }
+  assert.match(calendarTitleTranslations('RBA Deputy Gov Hauser Speaks').fa, /Hauser/)
+  assert.match(calendarTitleTranslations('BOJ Core CPI y/y').fa, /BOJ/)
+})

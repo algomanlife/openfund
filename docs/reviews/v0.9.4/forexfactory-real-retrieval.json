@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-01T05:31:02.838Z",
+  "events": 614,
+  "past": 446,
+  "upcoming": 168,
+  "withActual": 316,
+  "withForecast": 320,
+  "withPrevious": 443,
+  "translatedEvents": 614,
+  "untranslatedTitles": [],
+  "retrieval": [
+    {
+      "source": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+      "status": 200,
+      "reason": null,
+      "events": 107
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=oct26.2026",
+      "status": 200,
+      "reason": null,
+      "events": 102
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=nov02.2026",
+      "status": 200,
+      "reason": null,
+      "events": 109
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=nov09.2026",
+      "status": 200,
+      "reason": null,
+      "events": 105
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=nov16.2026",
+      "status": 200,
+      "reason": null,
+      "events": 120
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=nov23.2026",
+      "status": 200,
+      "reason": null,
+      "events": 81
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=nov30.2026",
+      "status": 200,
+      "reason": null,
+      "events": 90
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=dec07.2026",
+      "status": 200,
+      "reason": null,
+      "events": 85
+    },
+    {
+      "source": "https://www.forexfactory.com/calendar?week=dec14.2026",
+      "status": 200,
+      "reason": null,
+      "events": 15
+    }
+  ],
+  "coverage": {
+    "from": "2026-11-01T00:00:00.000Z",
+    "to": "2026-12-15T00:00:00.000Z",
+    "complete": false
+  },
+  "evidenceKind": "Actual ordinary HTTPS retrieval through the pinned scraper, not synthetic fixtures",
+  "sourceCommit": "3fefefd14307df704629b4db85e23275c36c97e3",
+  "interpreter": "Python 3.14.5 with python-dateutil 2.9.0.post0 locally; pinned CI interpreter dependencies are separately required",
+  "rawEnvelopeSha256": "672ce0e82ed295c3d99ed36643992a4fb17e6d43ad4cd1a1dc0e4e3c59f38a43",
+  "implementationSha256": {
+    "scripts/calendar/forexfactory.py": "59e50926d60a7c5ffb2c825bb0e4482bf0d337aca367b6aaf1e861812dfcbebe",
+    "apps/backend/calendar-localization.js": "bf5f17ac538cb284e8a93065d71ffd15a4d12fc782a07be7bfe4f54d69a0ee76",
+    "apps/backend/calendar-historical-terms.js": "7ca4f03c79af9d420fba6a3f52313e04021ab66cc913ed43a8cbe347abadcf58"
+  }
+}

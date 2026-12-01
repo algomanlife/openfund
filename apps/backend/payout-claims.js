@@ -1,5 +1,5 @@
 /* Payout transaction claims: one settlement transaction hash pays exactly one
-   withdrawal request. With one global region (ADR 0071) the claim is a local
+   settlement obligation (reward, IB share or fee refund). With one global region (ADR 0071) the claim is a local
    insert; the former cross-region claim over the sync API was removed. */
 const fail = (status, message) => Object.assign(new Error(message), { status })
 
