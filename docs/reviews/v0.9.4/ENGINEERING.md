@@ -556,3 +556,24 @@ test on its actual freshly scraped PostgreSQL cache. Exact-head CI remains
 required. Native Chromium launch hit a macOS Mach port restriction locally;
 the available app browser supplied the visual inspection without changing
 system security settings.
+
+
+### Desktop acceptance transport regression
+
+Actual main job logs 142487154016, 142487153911 and 142487153846 show
+HTTP 502 replies followed by the unchanged 45-second loaded-bars assertion.
+Dependency installation succeeded. Native UI acceptance was coupled to the
+public deployment rather than an isolated fixture. The test now serves the
+existing recorded Gains bars through the unchanged desktop public read bridge
+on loopback, refusing every write and unavailable private/stream endpoint.
+No production application, origin allowlist, IPC policy or candle assertion
+is relaxed. Explicit external mode remains available; generated-signature
+financial acceptance retains its separate isolated-backend requirement.
+Six transport/bridge tests passed locally; native OS acceptance requires CI.
+
+The real-source job for news head 370fc03b4790bfae76e3128b52f109eb85f267bb
+passed all 32 rendered website/terminal locale-theme cases without mocking
+calendar requests: https://github.com/algomanlife/openfund/actions/runs/46623276850/job/142558298151.
+A separate workflow lint finding was the unused backend-wait loop counter;
+the loop now uses that counter to fail explicitly on its final attempt.
+Full exact-head checks remain necessary after the follow-up changes.

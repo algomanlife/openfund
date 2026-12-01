@@ -3,17 +3,21 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { recordedMarketServer } from './fixtures/market-server.mjs';
 await mkdir("artifacts", { recursive: true });
 const started = Date.now();
 const userData = await mkdtemp(path.join(tmpdir(), "open-trade-test-"));
+const fixture = !process.env.TEST_BACKEND_URL && process.env.OPEN_TRADE_LIVE_DATA !== '1'
+  ? await recordedMarketServer() : null;
+console.log('Native chart data:', fixture ? 'recorded Gains fixture, read-only loopback; no live-provider acceptance' : 'explicit external/test backend');
 const app = await electron.launch({
   args: [".", `--user-data-dir=${userData}`],
   env: {
     ...process.env,
     OPEN_TRADE_BACKEND:
-      process.env.OPEN_TRADE_BACKEND || "https://openfi.cloud",
+      fixture?.origin || process.env.OPEN_TRADE_BACKEND || "https://openfi.cloud",
   },
-});
+}).catch(async error => { await fixture?.close(); throw error; });
 const page = await app.firstWindow();
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
@@ -186,10 +190,11 @@ try {
   );
   await writeFile(
     "artifacts/measurements.json",
-    JSON.stringify({ startupMs, metrics, errors }, null, 2),
+    JSON.stringify({ startupMs, metrics, errors, marketData: fixture ? "recorded-read-only-fixture" : "explicit-external-backend" }, null, 2),
   );
   assert.deepEqual(errors, []);
+  if (fixture) assert.ok(fixture.reads.includes("/api/oracle/markets/BTC-USD/candles"), "native renderer must actually load the recorded bars through the public bridge");
   console.log(JSON.stringify({ startupMs, metrics, errors }));
 } finally {
-  await app.close();
+  try { await app.close(); } finally { await fixture?.close(); }
 }

@@ -2,8 +2,8 @@ name: Open Trade desktop
 # Stages (each a separate job or step so a failure names its stage):
 #   1-4  checks: unit, type check, Electron security policy, i18n, packaging plan
 #   7    gains-contract: backend Gains read-contract tests (fixtures, no live API)
-#   3,5  desktop: build + real-OS Electron UI acceptance (Vela charts use live
-#        Gains public market data; failures there are reported as diagnostics)
+#   3,5  desktop: build + real-OS Electron UI acceptance (recorded read-only
+#        chart transport; live provider acceptance remains separate)
 #   10   desktop: internal unsigned package + SHA-256 + integrity verification
 #   11   signed: owner-dispatched signing/notarization + signature verification
 #   12   release-draft: owner-dispatched DRAFT GitHub Release (never published here)
@@ -68,7 +68,7 @@ jobs:
       - name: Type check
         run: npm run typecheck --prefix apps/open-trade
       - name: Unit tests (model, release plan)
-        run: node --test tests/desktop-model.test.mjs tests/release-plan.test.mjs
+        run: node --test tests/desktop-model.test.mjs tests/release-plan.test.mjs tests/market-server.test.mjs tests/public-oracle.test.mjs
         working-directory: apps/open-trade
       - name: Electron security policy
         run: npm run test:security --prefix apps/open-trade
