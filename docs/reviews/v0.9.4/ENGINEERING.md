@@ -577,3 +577,12 @@ calendar requests: https://github.com/algomanlife/openfund/actions/runs/46623276
 A separate workflow lint finding was the unused backend-wait loop counter;
 the loop now uses that counter to fail explicitly on its final attempt.
 Full exact-head checks remain necessary after the follow-up changes.
+
+The first fixture-native attempt exposed a workload mismatch: desktop defaults
+are four symbols at one hour, but the existing recording contains only 501
+BTC/USD one-minute bars. It produced fewer than 100 aggregated hourly bars.
+The fixture journey now explicitly persists four BTC/USD one-minute views
+before entering the workspace; no OHLC value, symbol or timestamp is changed
+or invented, and the >100-bars assertions remain. Explicit external mode
+retains the default multi-market journey. An ordinary public Gains request
+returned HTTP 403 locally; no access restriction was bypassed.

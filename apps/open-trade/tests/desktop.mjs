@@ -28,6 +28,18 @@ try {
   await page
     .getByRole("button", { name: "Explore charts", exact: true })
     .waitFor();
+  if (fixture) {
+    // The existing recording contains BTC/USD minute bars, not four markets
+    // or hourly history. Configure the test's real persisted workspace to
+    // match that recording; never relabel its symbol or invent timestamps.
+    await page.evaluate(() => {
+      const value = JSON.stringify({ layout: 1, charts: Array.from({ length: 4 }, () => ({ symbol: "BTC/USD", timeframe: "1" })) });
+      localStorage.setItem("ot-workspace-prop", value);
+      localStorage.setItem("ot-workspace-perpetual", value);
+    });
+    await page.reload();
+    await page.getByRole("button", { name: "Explore charts", exact: true }).waitFor();
+  }
   /* The welcome DOM can be ready before the hidden BrowserWindow is shown.
      Capture only after the application's own show event and two paint frames. */
   await app.evaluate(async ({ BrowserWindow }) => {

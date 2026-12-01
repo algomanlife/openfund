@@ -93,7 +93,9 @@ are the only two faces and ship with their license texts (the retired Irancell f
 startup, the security preferences, Vela canvases, four charts, settings, RTL/light
 mode and resizing. Default chart data is the existing recorded Gains fixture,
 served by a read-only loopback backend through the unchanged public Oracle
-bridge. This separates native UI acceptance from production/upstream availability;
+bridge. The fixture journey uses four BTC/USD one-minute views matching
+the actual recording; it is not multi-market or hourly-history acceptance.
+This separates native UI acceptance from production/upstream availability;
 it does not certify live provider access. OPEN_TRADE_LIVE_DATA=1 opts into the
 previous external-data journey and preserves its candle assertions. It saves
 genuine captures and process measurements in
