@@ -232,6 +232,18 @@ export class InformationalCalendar {
     return this.view(filters)
   }
 
+  health() {
+    const ageMs = this.snapshot ? Math.max(0, this.now() - Math.min(this.fetchedAt, Date.parse(this.snapshot.generatedAt))) : null
+    return {
+      scope: 'informational', configured: Boolean(this.url), pending: Boolean(this.pending),
+      state: !this.snapshot ? 'unavailable' : this.providerFailed || ageMs >= TTL ? 'stale' : 'ready',
+      events: this.snapshot?.events.length ?? 0, ageMs,
+      lastSuccessfulAt: this.fetchedAt === null ? null : new Date(this.fetchedAt).toISOString(),
+      lastAttemptAt: this.lastAttempt === null ? null : new Date(this.lastAttempt).toISOString(),
+      refreshFailed: this.providerFailed,
+    }
+  }
+
   view(filters) {
     const snapshot = this.snapshot
     if (!snapshot) return { state: 'unavailable', scope: 'informational', events: [], coverage: null, source: null, lastSuccessfulAt: null, ageMs: null }

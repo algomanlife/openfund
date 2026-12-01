@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
@@ -57,11 +58,31 @@ def extract_title(html: str) -> str:
     return normalize_text(unescape(match.group(1))) if match else ""
 
 
+class _BodyText(HTMLParser):
+    """Extract diagnostic text; never use regex substitutions as HTML filtering."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.hidden is None and tag in ("script", "style"):
+            self.hidden = tag
+
+    def handle_endtag(self, tag):
+        if tag == self.hidden:
+            self.hidden = None
+
+    def handle_data(self, data):
+        if self.hidden is None:
+            self.parts.append(data)
+
+
 def body_text(html: str) -> str:
-    text = re.sub(r"<script\b.*?</script>", " ", html, flags=re.I | re.S)
-    text = re.sub(r"<style\b.*?</style>", " ", text, flags=re.I | re.S)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return normalize_text(unescape(text))
+    parser = _BodyText()
+    parser.feed(html)
+    parser.close()
+    return normalize_text(" ".join(parser.parts))
 
 
 def discover_export_links(html: str, base_url: str) -> list[str]:

@@ -2,7 +2,7 @@
   "repository": "https://github.com/ehsanrs2/forexfactory-scraper",
   "commit": "3fefefd14307df704629b4db85e23275c36c97e3",
   "license": "GPL-3.0",
-  "method": "Unmodified Python source subset and upstream notices; separate interpreter process.",
+  "method": "Pinned Python source subset with one documented reversible HTML text extraction patch; separate interpreter process.",
   "files": {
     "LICENSE": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052",
     "README.md": "92bc36531e6902532a81a47cb666bfd4ab4c9c5e0b5bfd1264c810fafe5496e5",
@@ -19,7 +19,17 @@
     "src/forexfactory/providers/base.py": "dbf1c7911b5fb842f4d2ad18298d1de5f69f128d2c50702f13d31342814217d0",
     "src/forexfactory/providers/forexfactory_export.py": "674be115591c095a3ec19099f446c5b1c494c298faf12b7fe3653ee88436ca15",
     "src/forexfactory/providers/forexfactory_html.py": "0f25b78379c2df293d2c81eec6161f098250bfc7bce8ad7f5aa73dc589cc7284",
-    "src/forexfactory/providers/http.py": "10f196775fbdd47ea651d3a6b13eb86e1b295ad6225b615351652903a7dfd1ec",
-    "src/forexfactory/providers/saved_html.py": "d72f290136ff93823b3f443a133bd883bc4af48b48d5520b2c38f6ba3e574c19"
-  }
+    "src/forexfactory/providers/http.py": "7f02c53b8227ee349d32658734d8cf06b104f760f0156aee4bdfeaa72dc7bd4d",
+    "src/forexfactory/providers/saved_html.py": "d72f290136ff93823b3f443a133bd883bc4af48b48d5520b2c38f6ba3e574c19",
+    "patches/0001-parse-diagnostic-html.patch": "0cbcba3d71259042cad5007a9df6002a377c6db5fdeb390255a7ed2fda332faa"
+  },
+  "upstream_files": {
+    "src/forexfactory/providers/http.py": "10f196775fbdd47ea651d3a6b13eb86e1b295ad6225b615351652903a7dfd1ec"
+  },
+  "patches": [
+    {
+      "path": "patches/0001-parse-diagnostic-html.patch",
+      "reason": "Replace incomplete script/style regex filtering with the standard HTML parser for diagnostic plain text. CodeQL alert; no scan suppression."
+    }
+  ]
 }

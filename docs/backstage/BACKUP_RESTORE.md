@@ -66,3 +66,15 @@ A restore is accepted only when every check passes. Starting a **newer** Directu
 | Production | not performed | requires owner approval and credentials |
 
 [Migration runbook](../deployment/DIRECTUS_MIGRATION_RUNBOOK.md) · [Assessment](DIRECTUS_12_ASSESSMENT.md) · [Database](../deployment/DATABASE.md) · [Rollback and recovery](../deployment/ROLLBACK.md)
+
+## Consistent application recovery drill
+
+`scripts/ops/backup-drill.mjs` requires the locked backend dependencies (`pg`)
+and PostgreSQL client tools matching the server major. It exports one read-only
+repeatable-read snapshot, passes it to `pg_dump`, and compares restored row
+counts and column/constraint fingerprints against that same snapshot. Concurrent
+writes cannot invalidate the expected counts. The destination must be a new
+local database; an existing database is refused. Protect the dump as confidential.
+The required CI recovery job uses PostgreSQL 17, migrates twice, inserts synthetic
+records concurrently, and retains only the synthetic report. A CI drill does
+not establish production media consistency, production RPO/RTO, or capacity.

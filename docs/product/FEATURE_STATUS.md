@@ -425,3 +425,22 @@ Branch `agent/claude/v0.6.5-modernization`; **merged via #122 and part of every 
 | Responsive, RTL/LTR and accessibility launch matrix | In Progress (merged via #162, released in v0.8.0 and deployed on GLOBAL (`/version` checked 2026-11-23)) | `e2e/test-responsive-matrix.cjs` over the built app: 10 widths × 5 locales × 2 themes × 16 public and terminal routes. It checks overflow, clipped controls, drawer side and closing, console errors and axe. The defects it found are fixed. All checks pass locally against a static host with no backend or CMS. CI job `Responsive matrix` added; first CI run pending. Not verified against a live backend or CMS content, or on real devices |
 | Release versioning for v0.6.5 | In Progress | Tooling accepts an owner-approved 0.6.x after v0.5.0 (tested); no tag created |
 
+
+## Additional v0.9.4 candidate work
+
+**Implemented in the work branch, not deployed:** the actual pinned Forex
+Factory scraper, scheduled persistent caching, attributed terminal events in
+eight locales, composite notification pagination, and retained verified payment
+evidence when provisioning needs review. Baseline commit d98d42e passed Actions
+build/test workflows, but its separate CodeQL result found an HTML-filtering
+issue; the candidate replaces that filtering with a parser and requires fresh CI.
+Real retrieval verified 106 events, including Forecast and Previous; populated
+Actual and historical HTML access remain unverified. The informational feed is
+not complete and never supplies commercial news-rule coverage.
+
+Recovery snapshot consistency, pending refund liabilities, calendar health,
+email acceptance validation and strict TypeScript leaves have been added for
+current-head CI validation. Seven reference models and synthetic Oracle reports
+are recorded in the [execution record](../reviews/v0.9.4/ENGINEERING.md).
+No production capacity, signed-desktop device acceptance, external email delivery,
+unverified commercial price or complete closure of the security assessment is claimed.

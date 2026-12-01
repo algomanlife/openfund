@@ -933,7 +933,7 @@ app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: expre
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
-/* same-origin public CMS content with a last-known-good snapshot (primary on IRAN, fallback on GLOBAL) */
+/* same-origin public CMS content with a last-known-good snapshot on the single runtime */
 const cmsSnapshot = cmsSnapshotRoutes({ pool, origin: cmsSnapshotOrigin(process.env) })
 app.use('/cms', limit(240), cmsSnapshot)
 /* Open Oracle (ADR 0059): Openfund's own composite prices from Gains, Hyperliquid and GMX.
@@ -953,7 +953,7 @@ if (oracleSettings.source === 'open-oracle') {
 const oracleApi = oracleRoutes({ Router: express.Router, oracle: () => oracle, limit,
   marketApi: testMode ? null : oracleMarketData({ markets: () => marketData.markets, oracle: () => oracle, upstream: oracleSettings.upstream }) })
 app.use(oracleApi)
-/* site search: published-only index per region (IRAN builds its own) and anonymous counts */
+/* site search: one published-only index and anonymous counts */
 app.use(siteSearchRoutes({ pool, cms: cmsSnapshot, marketData, limit }))
 app.use('/admin/search', siteSearchAdminRoutes({ pool }))
 /* terminal Funding and Details tabs: documented Gains reads plus our own hourly funding samples */
@@ -1004,6 +1004,7 @@ async function readiness() {
   return {
     release: releaseCommit(),
     api: { ok: true }, database: { ok: db },
+    informationalCalendar: informationalCalendar.health(),
     engine: { role: hasRole(region, 'engine'), running: !!engine.running, lastPassAgeMs: engine.lastPassAt ? now - engine.lastPassAt : null },
     marketData: { role: hasRole(region, 'market-data'), markets: marketData.markets.size, freshMarks: fresh, newestMarkAgeMs: newest ? now - newest : null,
                   execution: fresh > 0 ? 'available_for_fresh_markets' : 'suspended_no_authoritative_marks',

@@ -29,6 +29,7 @@ export const GENERATORS = [
   { name: 'site search sources', write: ['scripts/search/build-sources.mjs'], check: ['scripts/search/build-sources.mjs', '--check'] },
   { name: 'runtime status pages', write: ['scripts/docs/status.mjs'], check: ['scripts/docs/status.mjs', '--check'] },
   { name: 'retired register', write: ['scripts/docs/check-retired.mjs', '--write'], check: ['scripts/docs/check-retired.mjs'] },
+  { name: 'rulebook research comparison', write: ['scripts/reviews/rulebook-reference.mjs', '--write'], check: ['scripts/reviews/rulebook-reference.mjs', '--check'] },
   { name: 'README blocks and graphics', write: ['scripts/docs/check-readme.mjs', '--write'], check: ['scripts/docs/check-readme.mjs'] },
 ];
 

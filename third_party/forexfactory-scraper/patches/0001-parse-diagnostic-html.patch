@@ -1,0 +1,34 @@
+--- a/src/forexfactory/providers/http.py
++++ b/src/forexfactory/providers/http.py
+@@ -5,0 +6 @@
++from html.parser import HTMLParser
+@@ -59,0 +61,20 @@
++class _BodyText(HTMLParser):
++    """Extract diagnostic text; never use regex substitutions as HTML filtering."""
++    def __init__(self):
++        super().__init__(convert_charrefs=True)
++        self.hidden = None
++        self.parts = []
++
++    def handle_starttag(self, tag, attrs):
++        if self.hidden is None and tag in ("script", "style"):
++            self.hidden = tag
++
++    def handle_endtag(self, tag):
++        if tag == self.hidden:
++            self.hidden = None
++
++    def handle_data(self, data):
++        if self.hidden is None:
++            self.parts.append(data)
++
++
+@@ -61,4 +82,4 @@
+-    text = re.sub(r"<script\b.*?</script>", " ", html, flags=re.I | re.S)
+-    text = re.sub(r"<style\b.*?</style>", " ", text, flags=re.I | re.S)
+-    text = re.sub(r"<[^>]+>", " ", text)
+-    return normalize_text(unescape(text))
++    parser = _BodyText()
++    parser.feed(html)
++    parser.close()
++    return normalize_text(" ".join(parser.parts))

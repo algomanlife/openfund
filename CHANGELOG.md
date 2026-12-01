@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Stabilization candidate, not deployed:** real attributed Forex Factory feed
+  retrieval, persistent informational cache and eight-locale terminal; historical
+  HTML access and populated Actual remain unverified. Composite notification
+  pagination and retained verified-payment evidence have Actions regressions.
+- **Recovery and accounting:** consistent-snapshot backup drill in isolated CI,
+  informational calendar health, conservative pending-refund/unallocated-value
+  liabilities and truthful email acceptance. Full current-head CI is required.
+- **Review tooling:** strict TypeScript leaf modules, seven-model primary-source
+  rulebook research with unverified prices explicitly null, synthetic Oracle
+  measurements, and a documented upstream HTML parser correction. No financial
+  activation, release publication or production deployment.
+
 - **Retired runtime removed from application paths.** Backstage no longer
   probes a regional peer or offers infrastructure selectors. CMS fallback,
   terminal guides and league presentation use the global runtime; old
@@ -1439,6 +1451,18 @@ Historical entries describe their original changes, including past UI copy. They
 Notable changes are recorded here. Dates should use ISO 8601.
 
 ## Unreleased
+
+- **Stabilization candidate, not deployed:** real attributed Forex Factory feed
+  retrieval, persistent informational cache and eight-locale terminal; historical
+  HTML access and populated Actual remain unverified. Composite notification
+  pagination and retained verified-payment evidence have Actions regressions.
+- **Recovery and accounting:** consistent-snapshot backup drill in isolated CI,
+  informational calendar health, conservative pending-refund/unallocated-value
+  liabilities and truthful email acceptance. Full current-head CI is required.
+- **Review tooling:** strict TypeScript leaf modules, seven-model primary-source
+  rulebook research with unverified prices explicitly null, synthetic Oracle
+  measurements, and a documented upstream HTML parser correction. No financial
+  activation, release publication or production deployment.
 
 - **Final leverage ceilings for every Prop account (ADR 0061).** BTC and ETH 20×, other crypto 15×, forex, stocks, indices and commodities 50×, with a lower market limit always applying, are now the only leverage rule for every challenge. The 5× cap that challenges sold before rules v3 carried is released (`planLeverageCap` in `apps/backend/prop-leverage.js`; frozen snapshots are not rewritten). The Rulebook, the FAQ, the leverage learning note, the challenge catalog and the product rules no longer mention a 5× reference leverage or a kept older limit, in five locales; published CMS copy still equal to the old default shows the new one.
 

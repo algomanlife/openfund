@@ -153,6 +153,31 @@ test('frozen feed timestamps remain stale after a successful fetch', async () =>
   assert.equal((await service.events(range)).state, 'stale')
 })
 
+test('readiness diagnostics distinguish cold start, pending refresh, success and outage without credentials', async () => {
+  let clock = NOW, release, available = true
+  const service = new InformationalCalendar({ pool: database(), url: 'https://example.test/private-feed?key=synthetic-secret', now: () => clock,
+    fetch: async () => {
+      if (!available) return new Response('', { status: 503 })
+      await new Promise(resolve => { release = resolve })
+      return response(feed())
+    } })
+  assert.equal(service.health().state, 'unavailable')
+  const pending = service.events(range)
+  while (!release) await new Promise(resolve => setImmediate(resolve))
+  assert.equal(service.health().pending, true)
+  release(); await pending
+  assert.equal(service.health().state, 'ready')
+  assert.equal(service.health().events, 1)
+  clock += 600000; available = false; await service.events(range)
+  const health = service.health()
+  assert.equal(health.state, 'stale')
+  assert.equal(health.refreshFailed, true)
+  assert.equal(health.ageMs, 600000)
+  assert.equal(health.pending, false)
+  assert.ok(!JSON.stringify(health).includes('synthetic-secret'))
+  assert.equal(health.scope, 'informational')
+})
+
 test('approved event translations are selected while original text and numerical values remain available', async () => {
   const service = new InformationalCalendar({ pool: database(), url: 'https://example.test/feed', now: () => NOW,
     fetch: async () => response(feed({ events: [row({ titles: { fa: 'شاخص آزمایشی' }, descriptions: { fa: 'شرح آزمایشی' } })] })) })

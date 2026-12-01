@@ -12,9 +12,9 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `MIGRATION_DATABASE_URL` | openfund (API) | R | SEC | Not in `render.yaml`. Only for the optional runtime-role split: the owner/migration connection used by `migrate.js` and `seed-plans.js`, while `DATABASE_URL` points at the DML-only `openfund_runtime` role ([database roles](../security/DATABASE_ROLES.md)). Unset = both use `DATABASE_URL` |
 | `DB_CLIENT` / `DB_CONNECTION_STRING` | openfund-cms | R | PUB / SEC | `pg` + a `sync: false` secret: the internal connection string of the least-privilege `openfund_directus` role, never the `openfund-db` owner credential ([database roles](../security/DATABASE_ROLES.md), OF-2026-11-12). Directus does not consume the API's `DATABASE_URL` variable |
 | `PORT` | both web services | R | PUB | set by Render (Directus and Express both honor it) |
-| `NODE_VERSION` | openfund | B | PUB | `22` (matches `apps/backend` engines) |
+| `NODE_VERSION` | openfund | B | PUB | `26` (matches `apps/backend` engines) |
 | `NODE_ENV` | openfund | R | PUB | `production` (enables Secure cookies) |
-| `ALLOWED_DOMAINS` | openfund | R | PUB | Blueprint value: `openfund-our6.onrender.com,openfi.cloud,openfund.cloud,iran.openfund.cloud`. These are exact SIWE message hosts; the validator requires exactly these four and rejects any removal, addition or a `fromService` replacement. `iran.openfund.cloud` is the Iran edge on Liara ([ADR 0031](../decisions/0031-iran-edge-on-liara.md)), which proxies this same service. Redirect-only `www.*` hosts need no entry. The live service must be rechecked after an approved Blueprint sync; see [Render › Production domains](RENDER.md#production-domains). |
+| `ALLOWED_DOMAINS` | openfund | R | PUB | Blueprint value: `openfund-our6.onrender.com,openfi.cloud,openfund.cloud,iran.openfund.cloud`. These are exact SIWE message hosts; the validator requires exactly these four and rejects any removal, addition or a `fromService` replacement. `iran.openfund.cloud` is a retained historical SIWE host, not an active peer runtime (ADR 0071). Changing trusted sign-in hosts requires a separate reviewed compatibility decision. Redirect-only `www.*` hosts need no entry. The live service must be rechecked after an approved Blueprint sync; see [Render › Production domains](RENDER.md#production-domains). |
 | `VITE_DIRECTUS_HOST` | openfund | R | PUB | `fromService: openfund-cms / envVarKey: RENDER_EXTERNAL_HOSTNAME`; runtime fallback when `CMS_PUBLIC_URL` is unset |
 | `KEY`, `SECRET` | openfund-cms | R | SEC | `generateValue: true` (created once at first apply) |
 | `WEBSOCKETS_ENABLED`, `CORS_ENABLED`, `CORS_ORIGIN`, `CORS_METHODS`, `MAX_PAYLOAD_SIZE` | openfund-cms | R | PUB | Directus hardening (public read-only API) |
@@ -85,7 +85,7 @@ to the browser, SEC = secret, never in Git · **owner** = which Render service
 | `VITE_DEPAY_WIDGET_URL` | openfund (runtime, public) | optional override: an externally hosted widget bundle (https). Unset = the vendored, same-origin `@depay/widgets` bundle ([ADR 0026](../decisions/0026-dedicated-checkout-vendored-depay-widget-and-chart-position-tool.md)), which needs no CSP change |
 | `VITE_DEPAY_WIDGET_INTEGRITY` | openfund (runtime, public) | Subresource Integrity hash (`sha384-…`) of the override bundle; used only with `VITE_DEPAY_WIDGET_URL`. The vendored bundle's hash is compiled into the frontend |
 | `VITE_DEPAY_INTEGRATION_ID` | openfund (runtime, public) | public DePay integration id created at app.depay.com. Enables the **Pay with DePay** button on `/:locale/checkout`; payments still require a complete settlement chain (`PURCHASE_PAYMENT_CHAINS`) |
-| `MIGRATION_STORAGE_ENDPOINT`, `MIGRATION_STORAGE_BUCKET`, `MIGRATION_STORAGE_REGION` | openfund | private S3-compatible storage for Migration to Openfund evidence ([ADR 0051](../decisions/0051-migration-to-openfund.md)): https origin, a bucket with public access blocked, and the signing region. Objects are written with server-side encryption (AES256); reviewers get download-only links that expire within 15 minutes; files are deleted after the retention period. Until every `MIGRATION_STORAGE_*` value is set, the request form says "opening soon" and stores nothing. The IRAN runtime sets its own values on Liara so its users' files stay in that region. |
+| `MIGRATION_STORAGE_ENDPOINT`, `MIGRATION_STORAGE_BUCKET`, `MIGRATION_STORAGE_REGION` | openfund | private S3-compatible storage for Migration to Openfund evidence ([ADR 0051](../decisions/0051-migration-to-openfund.md)): https origin, a bucket with public access blocked, and the signing region. Objects are written with server-side encryption (AES256); reviewers get download-only links that expire within 15 minutes; files are deleted after the retention period. Until every `MIGRATION_STORAGE_*` value is set, the request form says "opening soon" and stores nothing. The single global runtime owns this storage configuration. |
 | `MIGRATION_STORAGE_ACCESS_KEY_ID`, `MIGRATION_STORAGE_SECRET_ACCESS_KEY` | openfund | **secrets**, entered by the owner: a key limited to that bucket (put, get, delete). |
 | `MIGRATION_STORAGE_PATH_STYLE` | openfund | `1` for providers that need path-style URLs; unset for virtual-hosted style (AWS). |
 | `EMAIL_PROVIDER` | openfund | `resend` (blueprint) or `log` (local development and tests only; refused when `NODE_ENV=production`). Transactional email for Premium League registration codes ([ADR 0050](../decisions/0050-openfund-premium-league.md)). |
@@ -191,8 +191,7 @@ be changed in Settings. They are not backend secrets or Render variables. Electr
 React, Vite, WalletConnect and electron-builder are separately locked under
 `apps/open-trade`. No new backend runtime dependency or service is added.
 
-Open Trade 0.0.3: packaged builds accept only `https://openfi.cloud` and
-`https://openfi.live` for `OPEN_TRADE_BACKEND`. `OPEN_TRADE_CHANNEL`
+Open Trade: packaged builds accept only `https://openfi.cloud` for `OPEN_TRADE_BACKEND`; the retired regional origin is refused by packaged desktop builds. `OPEN_TRADE_CHANNEL`
 (`internal` default, `beta`, `stable`) selects unsigned or signed packaging.
 Signing credentials and their names are listed in the
 [owner setup](../releases/OPEN_TRADE_0.0.3_OWNER_SETUP.md); they are GitHub
@@ -232,3 +231,12 @@ is condensed in a short-lived child process (`radar-board-worker.js`,
 | `BACKSTAGE_BACKEND_TOKEN` | Server-held operator API bearer token for the selected backend. |
 
 See the [Backstage operations guide](../backstage/OPERATIONS_GUIDE.md).
+
+### Delivery and informational feed health
+
+Resend requires a nonempty provider message ID before a send is recorded as
+accepted; acceptance is not delivery. Missing configuration, rejected requests
+and malformed responses remain errors. Production cannot use the log adapter.
+Readiness exposes informational calendar age, refresh state and failures without
+provider secrets. An unavailable informational calendar does not change the
+commercial verified-news gate or make the entire service unready.

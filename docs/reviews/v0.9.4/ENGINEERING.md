@@ -29,25 +29,25 @@ rules, historical financial records, localization and disabled execution gates.
 
 | Workstream | Status | Evidence and next action |
 | --- | --- | --- |
-| 01 Single-region architecture | IN PROGRESS | ADR 0071 stages A/B already exist in baseline. Routing slice implemented and regression-tested; frontend/CMS, Backstage, residual configuration and remaining current documentation still require retirement. |
-| 02 Calendar and terminal news | IN PROGRESS | Independent informational cache and eight-locale terminal implemented; 15 offline backend tests passed. PostgreSQL and DOM regressions are required in Actions. Live provider acceptance remains external. |
-| 03 Rulebook/catalog consistency | NOT STARTED | Verify seven reference models and source dates; keep commercial prices and frozen account rules unchanged. |
-| 04 Backend/database security | NOT STARTED | Read cited assessments; reproduce eligible findings on disposable records and databases. |
-| 05 Payment/ledger integrity | IN PROGRESS | Read November 18 incidents, current lifecycle and ledger. Corrected callback waits; implemented published R3 review retention with savepoint regression cases. Disposable DB acceptance pending Actions. |
-| 06 Payout/treasury/accounting | NOT STARTED | Inspect arithmetic, authorization, evidence and duplicate controls without settlement. |
-| 07 Backstage security/quality | NOT STARTED | Review roles, sessions, step-up and historical regional dashboard before removal. |
-| 08 Open Oracle | NOT STARTED | Review public adapters, confidence, disagreement, cache and SSE behavior. |
-| 09 Indicators/chart quality | NOT STARTED | Review provenance, deterministic conformance and lifecycle fixtures. |
-| 10 Open Trade desktop | IN PROGRESS | Removed peer origin, probes, selector and enable flag; saved retired sessions clear while bounds survive. 28 unit cases passed locally; one socket case blocked EPERM. Installers and device acceptance remain CI/owner validation. |
-| 11 Notifications | IN PROGRESS | Fixed skipped timestamp ties in owned cursor pagination; added 61-row disposable DB regression and cross-user read checks. External delivery remains separate infrastructure. |
-| 12 Reliability/recovery | NOT STARTED | Measure isolated health/load/recovery; do not infer concurrent-user capacity. |
-| 13 Localization/accessibility | NOT STARTED | Baseline locale inventory is eight; full review/native validation not performed. |
-| 14 Technical debt | NOT STARTED | Review debt baseline before safe behavior-preserving changes. |
-| 15 Tests/CI | IN PROGRESS | Routing and Cloudflare offline regression slice executed; full dependency-backed suite and workflows not yet verified. |
-| 16 Licensing/dependencies | NOT STARTED | No dependency versions changed or legal conclusions made. |
-| 17 Dormant/future capabilities | NOT STARTED | Preserve dormant source and disabled financial execution. |
-| 18 Final documentation | IN PROGRESS | Routing contracts, generated README/status, retirement register and bilingual developer fallback updated for this slice only. Final repository-wide modernization remains open. |
-| 19 Release readiness | NOT STARTED | No final candidate, artifact, official release or deployment. |
+| 01 Single-region architecture | IMPLEMENTED | Canonical routing, CMS/Backstage/desktop retirement and regression suites implemented. External DNS and deployment acceptance are owner operations. |
+| 02 Calendar and terminal news | IN PROGRESS | Real pinned Forex Factory retrieval verified 106 events with Forecast/Previous and eight-locale translations. Populated Actual and historical HTML access remain unverified; source restrictions are preserved. |
+| 03 Rulebook/catalog consistency | IMPLEMENTED | Seven primary-source reference models and generated comparison recorded. Paid base prices unavailable (403) remain null; active commercial catalog and frozen rules unchanged. |
+| 04 Backend/database security | IN PROGRESS | Published OF04/09/11/12 assessments reviewed. Compatible dependency fixes only; wallet major migration and Directus entitlement/permission acceptance remain open. |
+| 05 Payment/ledger integrity | TESTED | R3 known provisioning failures retain verified evidence with savepoint rollback. Full disposable PostgreSQL regression passed at d98d42e; added liability assertions require fresh CI. |
+| 06 Payout/treasury/accounting | IN PROGRESS | Conservative pending refund and verified unallocated obligations added to capital summary. No settlement or financial activation. Published R9 manual refund evidence remains open. |
+| 07 Backstage security/quality | IN PROGRESS | Single backend and named role isolation tested in Actions. Full security acceptance remains open; no production credential changes performed. |
+| 08 Open Oracle | TESTED | 64 pure cases passed; synthetic benchmark and calibration reports recorded with workload/environment. No production latency or concurrent-user capacity inferred. |
+| 09 Indicators/chart quality | IN PROGRESS | Provenance, unavailable volume handling and worker bounds reviewed; baseline Web CI passed. Independent native reference-platform conformance remains unverified. |
+| 10 Open Trade desktop | IN PROGRESS | Canonical global origin and saved-session migration implemented; installer Actions passed at d98d42e. Signing and device acceptance remain unverified. |
+| 11 Notifications | IMPLEMENTED | Composite owned cursors and cross-user isolation passed Actions; email malformed-success/acceptance semantics have four passing local tests. No external delivery claimed. |
+| 12 Reliability/recovery | IMPLEMENTED | Readiness diagnostics and exported snapshot restore comparison added. New PostgreSQL 17 CI drill runs concurrent synthetic writes. Current-head result required; no production restore or capacity claim. |
+| 13 Localization/accessibility | IN PROGRESS | All 91 distinct observed event titles translated across eight locales; RTL/theme/responsive calendar tests passed baseline Actions. Native editorial and full accessibility acceptance remain open. |
+| 14 Technical debt | IN PROGRESS | Strict TypeScript leaf modules added alongside full project check; state-based async payment assertions retained. Broader TypeScript/monolith debt is not declared resolved. |
+| 15 Tests/CI | IN PROGRESS | d98d42e build/test workflows passed, but separate CodeQL reported incomplete upstream HTML filtering. Parser correction and subsequent changes require fresh complete check-run acceptance. |
+| 16 Licensing/dependencies | IN PROGRESS | Pinned GPL scraper provenance, source hashes and reversible HTML parser patch recorded. No unsupported dependency overrides or licence conclusions; known major-migration requirements remain. |
+| 17 Dormant/future capabilities | TESTED | Five dormancy guards passed; dormant protocol remains outside install/build/test/deploy paths. Financial execution gates remain disabled. |
+| 18 Final documentation | IN PROGRESS | English contracts, bilingual developer fallback, research, measurements, recovery, environment and generated README updated. All 18 README sections and 173 images retained. |
+| 19 Release readiness | NOT READY | Owner authorized merging green reviewed PRs on December 1. No release or deployment authorized. Upstream access, outstanding assessment and acceptance gaps prevent declaring the entire 19-workstream task complete. |
 
 ## First increment — single-origin routing
 
@@ -368,3 +368,30 @@ value and review evidence, pending order, and no challenge, invoice, credited
 payment or allocation. Local JS syntax passed; the full disposable-database
 payment suite in Actions is required for acceptance. No actual payment, refund,
 payout, settlement or customer transaction was used.
+
+
+## December 1 candidate and dependency PR validation
+
+The complete check-run list, rather than workflow conclusions alone, exposed a
+separate high CodeQL annotation at third_party/forexfactory-scraper/src/forexfactory/providers/http.py.
+The upstream script/style regular expressions missed whitespace-bearing closing
+tags. The candidate uses Python HTMLParser for diagnostic text, documents its
+reversible GPL patch and both original/effective hashes, and tests spaced,
+case-varied and unterminated script/style input. No CodeQL suppression is added.
+The full Python suite requires python-dateutil, unavailable locally, and remains
+required in the live-source Actions job. This corrects the earlier incomplete
+all-green observation at d98d42e: build/test workflows passed, CodeQL did not.
+
+PR #284 logs showed registry:ws 8.23.0 disagreed with its 8.23.1 lockfile and
+manifest-derived README versions were stale. Its follow-up synchronizes metadata
+and regenerates README; it does not relax registry or generated-file gates.
+PR #283 (Mermaid 12.4.0) passed all checks and was merged by owner instruction.
+
+Candidate local checks: 20 calendar/email cases passed, seven-model comparison
+validation passed, and docs:write preserved 18 README sections and 173 images.
+Locked dependency-backed builds, TypeScript and PostgreSQL validation run in
+Actions; local missing packages are recorded environment limits, not source bugs.
+Recovery uses a shared exported read-only snapshot for dump/counts/schema and
+streams its checksum. Capital obligations include pending fee refunds,
+unconfirmed payment refund cases and verified unallocated value, with conservative
+upward cent rounding; no business price, eligibility or frozen rule changes.

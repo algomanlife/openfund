@@ -32,3 +32,11 @@ class ForexFactoryAdapter(unittest.TestCase):
         for url in ["http://127.0.0.1/", "https://example.test/feed", "https://www.forexfactory.com/private"]:
             with self.assertRaisesRegex(RuntimeError, "Unapproved"):
                 runner.fetch_url(url)
+
+    def test_diagnostic_text_parses_script_style_closures_and_entities(self):
+        from src.forexfactory.providers.http import body_text
+        for end in ["</script>", "</script >", "</SCRIPT\t>", "</script\n>"]:
+            self.assertEqual(body_text("<p>Visible &amp; safe</p><script>hidden" + end + "<b>tail</b>"), "Visible & safe tail")
+        self.assertEqual(body_text("<style>hidden</style ><p>visible</p>"), "visible")
+        self.assertEqual(body_text("before<script>unterminated"), "before")
+        self.assertEqual(body_text("<p>&lt;script&gt;text&lt;/script&gt;</p>"), "<script>text</script>")

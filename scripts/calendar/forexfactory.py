@@ -19,7 +19,7 @@ from src.forexfactory.providers.forexfactory_export import ForexFactoryExportPro
 from src.forexfactory.providers.forexfactory_html import ForexFactoryHtmlProvider
 from src.forexfactory.normalizer import normalize_events
 from src.forexfactory.providers import forexfactory_html, forexfactory_export
-from src.forexfactory.providers.http import HttpResult
+from src.forexfactory.providers.http import HttpResult, classify_http_calendar, extract_title
 from src.forexfactory.providers.base import ProviderError
 
 EXPORT = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
@@ -46,9 +46,15 @@ def fetch_url(url, headers=None, timeout=15):
         result = HttpResult(url, response.code, response.geturl(), response.headers.get("Content-Type", ""), body.decode("utf-8", "replace"))
         if url != EXPORT and response.code >= 300:
             raise ProviderError("upstream_http_" + str(response.code), "Forex Factory HTML returned HTTP " + str(response.code))
+        if url != EXPORT:
+            issue = classify_http_calendar(result)
+            if issue:
+                raise ProviderError(issue, "Forex Factory HTML returned " + issue)
         if url != EXPORT and not re.search(r'''(?:timezone|time_zone|timeZone)["']?\s*[:=]\s*["'](?:UTC|Etc/UTC)["']''', result.text):
             # FF defaults timezone by visitor country. Never silently reinterpret
             # an unconfirmed HTML time as UTC, even for informational display.
+            markers = re.findall(r".{0,30}(?:timezone|time_zone|timeZone|data-timestamp|gmtOffset).{0,100}", result.text)[:8]
+            print(json.dumps({"sourceDiagnostic": {"title": extract_title(result.text), "timezoneMarkers": markers}}), file=sys.stderr)
             raise ProviderError("source_timezone_unverified", "HTML source did not establish UTC timezone")
         return result
 
