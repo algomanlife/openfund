@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
+
 - **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
 
 - **Stabilization candidate, not deployed:** real attributed Forex Factory feed
@@ -1453,6 +1455,8 @@ Historical entries describe their original changes, including past UI copy. They
 Notable changes are recorded here. Dates should use ISO 8601.
 
 ## Unreleased
+
+- **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
 
 - **Fee refund evidence:** record finalized exact-amount Arbitrum DAI transfers with shared unique transaction claims and atomic audit; reject arbitrary references, premature evidence and cross-obligation reuse. Historical records remain intact.
 
