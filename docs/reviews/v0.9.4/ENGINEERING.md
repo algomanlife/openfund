@@ -442,7 +442,25 @@ local database was created. Docker daemon is absent. Required database tests
 therefore continue in Actions, without weakening or skipping assertions.
 
 Owner-authorized merges: #283 at 3f1a3c0352fd6ba091445e10f1fb97e0ab2fe7e9;
-#284 at 3322b76a1961b9bc8da1a9be07dbe66f673ce9c3, both after their checks passed.
+PR #284 at 3322b76a1961b9bc8da1a9be07dbe66f673ce9c3, both after their checks passed.
 The candidate incorporates their exact dependency updates and current main as
 a merge parent, retaining this branch's test additions and generated README.
 No branch protection, release or deployment control was changed.
+
+
+At adaf38374633661a5ac7a56909517f38aa6f7af2 the real-data Actions job passed
+with 614 events and 317 Actual values, actual PostgreSQL cache restart and terminal
+DOM acceptance across every locale. Backend API logs confirmed the R3 accounting
+assertions, R9 exact-evidence lifecycle and concurrent refund claim test passed.
+The final IB test correctly rejected its hash 43: the new concurrency fixture
+had already claimed the same synthetic hash. Refund fixtures now use a separate
+random namespace; intentional reward/refund reuse assertions remain. The IB
+case additionally checks HTTP status before reading settlement, exposing future
+errors precisely. Production uniqueness and verification controls are unchanged.
+Web failed Markdown lint on a line beginning with a PR number; its prose is
+corrected and Markdown/language checks passed without rule suppression.
+
+The complete three-indicator/Pine suite passed 20 cases; all 29 existing
+Backstage cases passed. Chart benchmark measurements are retained separately.
+Live wall time includes upstream stream scheduling/throttling; process CPU is
+reported separately and neither is presented as production provider latency.

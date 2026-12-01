@@ -48,7 +48,7 @@ testable without a deployed stack.
 |---|---|---|---|
 | R1 | High | The `content` role could configure tournament prizes and issue them (funded accounts, coupons), a back door to owner-only entitlements | Fixed: tournaments are owner-only |
 | R2 | Medium | Role checks were case-sensitive while Express routes are not (`/ADMIN/OPERATORS` skipped the owner-only check for reads) | Fixed: paths are lower-cased before the role check |
-| R3 | Medium | A payment proven on chain whose migration pass, controlled order or entitlement became invalid before provisioning rolled back without opening a review | Open: needs a review outcome for these codes and a reservation of the migration pass; tracked for the next release |
+| R3 | Medium | A payment proven on chain whose migration pass, controlled order or entitlement became invalid before provisioning rolled back without opening a review | Implemented in candidate: verified evidence retained with review outcome and savepoint rollback, including migration-pass unique reservation errors; disposable PostgreSQL regressions passed, not released or deployed |
 | R4 | Medium | `finance` could change payment settings and associate an unmatched deposit with any order | Fixed: both are owner-only |
 | R5 | Medium | Closing a live allocation checked for open trades outside a transaction, racing a new live order | Fixed: one transaction with the allocation locked |
 | R6 | Medium | Bootstrap mode (no operators yet) trusts the actor name | Accepted until the owner creates the first operator; an owner action in this report |

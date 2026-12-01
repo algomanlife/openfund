@@ -77,10 +77,12 @@ async function trade(userId, challengeId, trades) {
 }
 const hashPrefix = randomBytes(31).toString('hex')
 const hash = n => '0x' + hashPrefix + n.toString(16).padStart(2, '0')
+const refundHashPrefix = randomBytes(31).toString('hex')
+const refundHash = n => '0x' + refundHashPrefix + n.toString(16).padStart(2, '0')
 const refundVerificationCalls = []
 const verifyRefund = async input => {
   refundVerificationCalls.push(input)
-  if (input.hash === hash(41)) throw Object.assign(new Error('payout_not_finalized'), { status: 409 })
+  if (input.hash === refundHash(41)) throw Object.assign(new Error('payout_not_finalized'), { status: 409 })
   return { transactionHash: input.hash, recipient: input.recipient, amount: input.amount, finality: 'finalized', transactionAt: new Date().toISOString() }
 }
 const recordPaid = (id, n) => call('POST', `/admin/withdrawals/${id}/review`, { admin: true, body: { action: 'paid', payoutRef: hash(n) } })
@@ -307,10 +309,10 @@ test('R10 D5: the Standard fee refund is created exactly once, when the fourth r
   const refundPath = `/admin/rewards/fee-refunds/${refunds[0].id}/paid`
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: 'refund-0001' } })).status, 400)
   assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: hash(13) } })).status, 409, 'a paid reward cannot also pay its fee refund')
-  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: hash(41) } })).status, 409, 'unfinalized evidence cannot settle')
+  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(41) } })).status, 409, 'unfinalized evidence cannot settle')
   assert.equal((await pool.query('SELECT status FROM fee_refunds WHERE id=$1', [refunds[0].id])).rows[0].status, 'pending')
-  assert.equal((await pool.query('SELECT count(*)::int n FROM payout_transaction_claims WHERE tx_hash=$1', [hash(41)])).rows[0].n, 0)
-  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: hash(40) } })).data.status, 'paid')
+  assert.equal((await pool.query('SELECT count(*)::int n FROM payout_transaction_claims WHERE tx_hash=$1', [refundHash(41)])).rows[0].n, 0)
+  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(40) } })).data.status, 'paid')
   const recorded = (await pool.query('SELECT * FROM fee_refunds WHERE id=$1', [refunds[0].id])).rows[0]
   assert.equal(recorded.payment_evidence.finality, 'finalized')
   assert.equal(recorded.payment_evidence.amount, '80.00')
@@ -318,12 +320,12 @@ test('R10 D5: the Standard fee refund is created exactly once, when the fourth r
   assert.equal(verification.amount, '80.00')
   assert.equal(verification.recipient, (await pool.query('SELECT wallet_address FROM openfund_users WHERE id=$1', [user])).rows[0].wallet_address)
   assert.equal(new Date(verification.approvedAt).getTime(), new Date(refunds[0].created_at).getTime())
-  assert.equal((await pool.query('SELECT request_id FROM payout_transaction_claims WHERE tx_hash=$1', [hash(40)])).rows[0].request_id, refunds[0].id)
+  assert.equal((await pool.query('SELECT request_id FROM payout_transaction_claims WHERE tx_hash=$1', [refundHash(40)])).rows[0].request_id, refunds[0].id)
   const attempts = refundVerificationCalls.length
-  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: hash(40) } })).data.duplicate, true)
+  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(40) } })).data.duplicate, true)
   assert.equal(refundVerificationCalls.length, attempts, 'identical retry does not reverify')
-  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: hash(42) } })).status, 409)
-  assert.equal((await recordPaid(duplicatePayment.id, 40)).status, 409, 'a fee-refund hash cannot also pay a reward')
+  assert.equal((await call('POST', refundPath, { admin: true, body: { payoutRef: refundHash(42) } })).status, 409)
+  assert.equal((await call('POST', `/admin/withdrawals/${duplicatePayment.id}/review`, { admin: true, body: { action: 'paid', payoutRef: refundHash(40) } })).status, 409, 'a fee-refund hash cannot also pay a reward')
   assert.equal((await pool.query("SELECT count(*)::int n FROM financial_audit_log WHERE entity='fee_refund' AND entity_id=$1 AND action='fee_refund_paid'", [refunds[0].id])).rows[0].n, 1)
   const view = await call('GET', '/rewards/status', { user })
   assert.equal(view.data.funded.find(f => f.id === fundedId).feeRefund.status, 'paid')
@@ -342,7 +344,7 @@ test('one finalized transaction cannot settle concurrent independent fee refund 
       VALUES ($1,$2,$3,$4,80) RETURNING id`, [order.id, final.id, user, withdrawal.id])).rows[0]
     refunds.push(refund.id)
   }
-  const results = await Promise.all(refunds.map(id => call('POST', `/admin/rewards/fee-refunds/${id}/paid`, { admin: true, body: { payoutRef: hash(43) } })))
+  const results = await Promise.all(refunds.map(id => call('POST', `/admin/rewards/fee-refunds/${id}/paid`, { admin: true, body: { payoutRef: refundHash(43) } })))
   assert.deepEqual(results.map(r => r.status).sort(), [200, 409])
   const rows = (await pool.query('SELECT * FROM fee_refunds WHERE id=ANY($1::uuid[])', [refunds])).rows
   assert.equal(rows.filter(r => r.status === 'paid' && r.payment_evidence?.finality === 'finalized').length, 1)
@@ -350,7 +352,7 @@ test('one finalized transaction cannot settle concurrent independent fee refund 
   assert.ok(pending)
   assert.equal(pending.payment_evidence, null)
   assert.equal(pending.payout_ref, null)
-  const claims = (await pool.query('SELECT * FROM payout_transaction_claims WHERE tx_hash=$1', [hash(43)])).rows
+  const claims = (await pool.query('SELECT * FROM payout_transaction_claims WHERE tx_hash=$1', [refundHash(43)])).rows
   assert.equal(claims.length, 1)
   assert.equal(claims[0].request_id, rows.find(r => r.status === 'paid').id)
 })
@@ -480,6 +482,8 @@ test('funded IB entitlement becomes independently payable after verified trader 
   assert.equal(approved.data.settlement.amount, '150.00')
   assert.equal(approved.data.settlement.status, 'approved')
   assert.equal((await settle('paid', hash(42))).status, 409)
-  assert.equal((await settle('paid', hash(43))).data.settlement.status, 'paid')
+  const paid = await settle('paid', hash(43))
+  assert.equal(paid.status, 200, JSON.stringify(paid.data))
+  assert.equal(paid.data.settlement.status, 'paid')
   assert.equal((await settle('paid', hash(43))).data.settlement.status, 'paid')
 })
