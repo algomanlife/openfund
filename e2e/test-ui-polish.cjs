@@ -283,7 +283,7 @@ async function walletDisclosureFits(page){
      await whiteCanvas(page,'.of-co,.of-co-card',theme);await readableText(page,'.of-co',theme);
     }
    }
-   await page.goto(BASE+`/${locale}/faq`);await tv.waitFor();
+   await page.goto(BASE+`/${locale}/faq`);await calendar.waitFor();
    check(prefix+' GMX identification',await page.locator('.credits-row a[href="https://gmx.io/"]').count()===1);
    if(width===1440&&!connected){const file=`footer-${locale}-${theme}.png`;await page.locator('.credits-row').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));await page.screenshot({animations:'disabled',path:path.join(OUT,file)});screenshots.push({file,fixture:'none'})}
    for(const product of ['prop','perpetual']){
