@@ -1,6 +1,6 @@
 # v0.9.4 engineering execution record
 
-Date: 2026-11-30. Classification: Engineering, Stability, Security & Architecture Consolidation.
+Started: 2026-11-30. Updated: 2026-12-01. Classification: Engineering, Stability, Security & Architecture Consolidation.
 
 ## Baseline and boundaries
 
@@ -26,24 +26,26 @@ Date: 2026-11-30. Classification: Engineering, Stability, Security & Architectur
 The vocabulary below describes this task only. A source change or green test
 is not independent acceptance. All remaining work must preserve frozen account
 rules, historical financial records, localization and disabled execution gates.
+This checklist is current; subsequent increment logs retain their original
+observations, including environment restrictions that were later resolved.
 
 | Workstream | Status | Evidence and next action |
 | --- | --- | --- |
 | 01 Single-region architecture | IMPLEMENTED | Canonical routing, CMS/Backstage/desktop retirement and regression suites implemented. External DNS and deployment acceptance are owner operations. |
-| 02 Calendar and terminal news | TESTED | Complete local actual runner verified 614 events, including 316 Actual, all titles localized; historical and upcoming source pages returned 200. CI adds real PostgreSQL restart and terminal DOM acceptance. Untimed releases remain explicitly outside instant coverage. |
+| 02 Calendar and terminal news | TESTED | Actual retrieval verified 614 events, historical and upcoming; local run had 316 Actual and subsequent Actions run had 317. Real PostgreSQL restart and terminal DOM acceptance passed across eight locales. Untimed releases remain explicitly outside instant coverage. |
 | 03 Rulebook/catalog consistency | IMPLEMENTED | Seven primary-source reference models and generated comparison recorded. Paid base prices unavailable (403) remain null; active commercial catalog and frozen rules unchanged. |
 | 04 Backend/database security | IN PROGRESS | Published OF04/09/11/12 assessments reviewed. Compatible dependency fixes only; wallet major migration and Directus entitlement/permission acceptance remain open. |
-| 05 Payment/ledger integrity | TESTED | R3 known provisioning failures retain verified evidence with savepoint rollback. Full disposable PostgreSQL regression passed at d98d42e; added liability assertions require fresh CI. |
-| 06 Payout/treasury/accounting | IN PROGRESS | Conservative pending refund and verified unallocated obligations added to capital summary. No settlement or financial activation. R9 now uses finalized payout verification, shared unique hash claims, atomic evidence/audit and concurrent reuse regressions; current-head PostgreSQL acceptance pending. |
+| 05 Payment/ledger integrity | TESTED | R3 known provisioning failures retain verified evidence with savepoint rollback. PostgreSQL regression and added liability assertions passed on the merged stabilization head. |
+| 06 Payout/treasury/accounting | IN PROGRESS | Conservative refund/unallocated liabilities and finalized R9 refund verification, shared unique hash claims, atomic audit and concurrent reuse regressions passed PostgreSQL CI. No settlement performed. The published low-priority RPC/row-lock performance concern remains open. |
 | 07 Backstage security/quality | IN PROGRESS | Single backend and named role isolation tested in Actions. Full security acceptance remains open; no production credential changes performed. |
 | 08 Open Oracle | TESTED | 64 pure cases passed; synthetic benchmark and calibration reports recorded with workload/environment. No production latency or concurrent-user capacity inferred. |
-| 09 Indicators/chart quality | IN PROGRESS | Provenance, unavailable volume handling and worker bounds reviewed; baseline Web CI passed. Independent native reference-platform conformance remains unverified. |
-| 10 Open Trade desktop | IN PROGRESS | Canonical global origin and saved-session migration implemented; installer Actions passed at d98d42e. Signing and device acceptance remain unverified. |
+| 09 Indicators/chart quality | IN PROGRESS | Twenty Pine/indicator cases and merged Web CI passed; provenance, unavailable volume handling and worker bounds reviewed. Independent native reference-platform conformance remains unverified. |
+| 10 Open Trade desktop | IN PROGRESS | Canonical global origin and saved-session migration implemented; installer Actions passed on the merged stabilization head. Signing and device acceptance remain unverified. |
 | 11 Notifications | IMPLEMENTED | Composite owned cursors and cross-user isolation passed Actions; email malformed-success/acceptance semantics have four passing local tests. No external delivery claimed. |
-| 12 Reliability/recovery | IMPLEMENTED | Readiness diagnostics and exported snapshot restore comparison added. New PostgreSQL 17 CI drill runs concurrent synthetic writes. Current-head result required; no production restore or capacity claim. |
+| 12 Reliability/recovery | TESTED | PostgreSQL 17 exported-snapshot backup/restore drill passed with concurrent writes. Isolated actual-engine profiling passed at 50/200/1000/2000 simulated accounts with unchanged financial fingerprints. At 2000 positions the loop median was 4845.1 ms; this does not establish a one-second loop SLO or concurrent-user capacity. |
 | 13 Localization/accessibility | IN PROGRESS | All 91 distinct observed event titles translated across eight locales; RTL/theme/responsive calendar tests passed baseline Actions. Native editorial and full accessibility acceptance remain open. |
 | 14 Technical debt | IN PROGRESS | Strict TypeScript leaf modules added alongside full project check; state-based async payment assertions retained. Broader TypeScript/monolith debt is not declared resolved. |
-| 15 Tests/CI | IN PROGRESS | d98d42e build/test workflows passed, but separate CodeQL reported incomplete upstream HTML filtering. Parser correction and subsequent changes require fresh complete check-run acceptance. |
+| 15 Tests/CI | TESTED | All 52 stabilization-head and 42 engine-profile-head check runs completed without failures, including separate CodeQL results. Expected publication/deployment jobs skipped. Required checks were preserved. Future changes require their own exact-head CI. |
 | 16 Licensing/dependencies | IN PROGRESS | Pinned GPL scraper provenance, source hashes and reversible HTML parser patch recorded. No unsupported dependency overrides or licence conclusions; known major-migration requirements remain. |
 | 17 Dormant/future capabilities | TESTED | Five dormancy guards passed; dormant protocol remains outside install/build/test/deploy paths. Financial execution gates remain disabled. |
 | 18 Final documentation | IN PROGRESS | English contracts, bilingual developer fallback, research, measurements, recovery, environment and generated README updated. All 18 README sections and 173 images retained. |
@@ -70,7 +72,7 @@ Status: TESTED within offline policy scope; implementation is not released or de
 - Database schema, migrations, ownership fences, account snapshots, commercial
   pricing, leverage, treasury and execution gates are unchanged.
 
-## Validation
+## Historical first-increment validation
 
 Executed with Node.js 26.13.0. Results are scoped to this work branch.
 
@@ -108,7 +110,7 @@ The initial routing invocation failed because of an incorrect test import;
 that import was corrected and the complete scoped command rerun successfully.
 No failure was hidden by skipping a meaningful test.
 
-## Remaining blockers and acceptance
+## Historical first-increment blockers and acceptance
 
 - Full Express geo tests, application suites, Blueprint validation, TypeScript,
   frontend build and full candidate build require the locked dependencies.
@@ -481,9 +483,10 @@ are fingerprinted before/after; only seeded configuration may start nonempty.
 Open position counts are checked against SQL rather than reported from requested
 fixture sizes. Environment, pool size, three manually awaited loop passes and
 sequential state-view timing are reported; this is not 2000 concurrent users,
-live-market capacity or a production SLO. Actual native measurements await Actions;
+live-market capacity or a production SLO. Actual native measurements passed Actions;
 local CLI safety regressions passed. Local PostgreSQL shared-memory restrictions
-remain an environment limitation.
+remain an environment limitation, while locked npm installs, web build, full
+TypeScript and documentation checks subsequently succeeded locally.
 
 
 First native engine-load run completed all requested account sizes and financial
@@ -492,3 +495,44 @@ diagnostics were mixed into redirected stdout. The CLI now has an explicit
 --out report path; production engine logging and logic are unchanged. The
 workflow validates that separate JSON artifact, and CLI argument regressions
 cover malformed output options before any database connection.
+
+## December 1 exact-head acceptance
+
+| PR | Tested head | Merge commit | Completed checks |
+| --- | --- | --- | --- |
+| [282](https://github.com/algomanlife/openfund/pull/282) | `496d45f78c7388d3d88d3aec87da024838d517fa` | `8da1ce9d9ba3122aa3a47e2db5f4712fa383041d` | 52; no failures |
+| [287](https://github.com/algomanlife/openfund/pull/287) | `3983d422a4f4e24771da8ab943baa4ce707ab3c3` | `504045482075250f08a7881044ac78a8d676556f` | 42; no failures |
+
+PRs [283](https://github.com/algomanlife/openfund/pull/283) and
+[284](https://github.com/algomanlife/openfund/pull/284) also merged at
+`3f1a3c0352fd6ba091445e10f1fb97e0ab2fe7e9` and
+`3322b76a1961b9bc8da1a9be07dbe66f673ce9c3`, respectively.
+Skipped release-publication and deployment jobs were expected: the owner
+prohibited intermediate publication and deployment. No production acceptance
+is inferred from these merges.
+
+The [native engine measurement job](https://github.com/algomanlife/openfund/actions/runs/46589917014/job/142444939880)
+ran PostgreSQL 17, the unchanged engine and deterministic synthetic marks on an
+isolated runner. Each account had one actual SQL position. Financial-domain
+fingerprints were unchanged; a second invocation refused the nonempty database.
+Three sequential engine passes were measured per size; state reads were also
+sequential, with a sample capped at 100 accounts.
+
+| Accounts / positions | Loop median (ms) | Loop range (ms) | State p95 (ms) | State samples |
+| --- | --- | --- | --- | --- |
+| 50 | 135.8 | 130.9–138.5 | 2.4 | 50 |
+| 200 | 479.9 | 474.6–514.5 | 2.8 | 100 |
+| 1000 | 2376.4 | 2349.2–2383.5 | 2.3 | 100 |
+| 2000 | 4845.1 | 4799.6–4874.9 | 2.2 | 100 |
+
+The measured serial risk loop remains a capacity constraint. These observations
+do not establish concurrent HTTP throughput, upstream feed latency, production
+hardware performance or an accepted production SLO. The downloadable workflow
+artifact retains the full environment and measurement report.
+
+Outstanding acceptance remains explicit: compatible wallet dependency migration;
+Directus licence/permission compatibility and owner-controlled credential rollout;
+verified paid reference prices; security acceptance; native indicator/device,
+editorial and accessibility review; and final owner release readiness. Source
+implementation, merged CI, production rollout and independent acceptance are
+separate milestones. This record does not mark all nineteen workstreams complete.
