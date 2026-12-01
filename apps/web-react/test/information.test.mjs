@@ -69,3 +69,14 @@ test('every rule section has matching bilingual content and unique anchors', () 
   /* implemented and enforced by the server (owner decisions D1–D8, ADR 0029) */
   for (const id of ['funded', 'payouts', 'conduct']) assert.equal(ruleSections.find(s => s.id === id).status, 'current')
 })
+
+test('every page inside InformationShell gives the footer "back to top" link a #top target', () => {
+  const { readdirSync } = require('node:fs')
+  const { join } = require('node:path')
+  const root = fileURLToPath(new URL('../src', import.meta.url))
+  const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : /\.tsx$/.test(e.name) ? [join(dir, e.name)] : [])
+  const pages = walk(root).filter(file => readFileSync(file, 'utf8').includes('<InformationShell'))
+  assert.ok(pages.length > 20, 'the page scan found the information pages')
+  const missing = pages.filter(file => !/id="top"|id=\{[^}]*'top'\}|<Hero[\s>]/.test(readFileSync(file, 'utf8')))
+  assert.deepEqual(missing.map(file => file.slice(root.length + 1)), [])
+})
