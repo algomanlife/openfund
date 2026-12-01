@@ -22,6 +22,10 @@ export function fpAssetClass(meta, market) {
 }
 const fpModel = model => model === 'one-step' ? 'one-phase' : model
 export const fpEnabled = rules => rules?.fpParityVersion >= 1 && Object.hasOwn(FP_LEVERAGE, fpModel(rules.model))
+/* Owner decision D2 (2026-12-01): every market Open Oracle serves is tradable.
+ * FundingPips terms govern only a market with a defined class mapping; any
+ * other market keeps the Openfund leverage ceiling, fee and size rules. */
+export const fpApplies = (rules, meta, market) => fpEnabled(rules) && fpAssetClass(meta, market) != null
 export const fpMaster = rules => rules?.funded || rules?.model === 'instant'
 export function fpLeverageCap(meta, market, rules) {
   const matrix = FP_LEVERAGE[fpModel(rules.model)]?.[fpMaster(rules) ? 'master' : 'evaluation']
@@ -51,17 +55,21 @@ function tierLots(margin, contractSize, price) {
   }
   return lots
 }
+/** Commission of a mapped market; null when no FundingPips class applies (the percentage fee governs). */
 export function fpCommission(meta, market, quantity, price, model) {
   const spec = contractSpec(meta, market), asset = fpAssetClass(meta, market)
-  if (!spec.available || !asset) fail('fp_instrument_unavailable')
+  if (!asset) return null
+  if (!spec.available) fail('fp_instrument_unavailable')
   const lots = D(quantity).div(spec.contractSize)
   if (asset === 'crypto') return lots.times(price).times('0.0004')
   return ['forex','metals'].includes(asset) ? lots.times(model === 'instant' ? 7 : 5) : D(0)
 }
-/** One calculation for preview, submission and pending fills in every size mode. */
+/** One calculation for preview, submission and pending fills in every size mode;
+ *  null when no FundingPips class applies (the Openfund path governs). */
 export function fpOrderEconomics({ meta, market, rules, price, leverage, quantity = null, margin = null }) {
   const spec = contractSpec(meta, market), asset = fpAssetClass(meta, market)
-  if (!spec.available || !asset) fail('fp_instrument_unavailable')
+  if (!asset) return null
+  if (!spec.available) fail('fp_instrument_unavailable')
   const dynamic = fpDynamic(rules, asset)
   let qty = quantity == null ? (dynamic ? tierLots(margin, spec.contractSize, price).times(spec.contractSize) : D(margin).times(leverage).div(price)) : D(quantity)
   qty = qty.toDecimalPlaces(spec.quantityPrecision, Decimal.ROUND_DOWN)

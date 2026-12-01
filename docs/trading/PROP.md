@@ -105,4 +105,4 @@ See [Unified accounts](UNIFIED_ACCOUNTS.md) for the separate zero-equity permane
 
 ## New paid snapshot terms
 
-[ADR 0072](../decisions/0072-fundingpips-parity.md) supersedes the global leverage table for new paid rules version 4. The legacy table remains only for previously issued accounts and the Free Trial. Preview, submission, pending fills and partial closes must share the frozen terms.
+[ADR 0072](../decisions/0072-fundingpips-parity.md) supersedes the global leverage table for new paid rules version 4. The legacy table remains only for previously issued accounts and the Free Trial. Preview, submission, pending fills and partial closes must share the frozen terms. Markets with no FundingPips class (stocks and other commodities) stay tradable under the Openfund ceilings and percentage commission (owner decision D2).

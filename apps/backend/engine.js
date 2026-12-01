@@ -1,4 +1,4 @@
-import { fpEnabled, fpOrderEconomics } from './fp-policy.js'
+import { fpApplies, fpEnabled, fpOrderEconomics } from './fp-policy.js'
 /**
  * Openfund demo trading engine — server-authoritative simulation.
  *
@@ -52,7 +52,7 @@ function requestedSize(req, meta, market, precision, rules = null) {
   if (mode === 'lots') {
     spec = contractSpec(meta, market)
     if (!spec.available) throw sizeError('lots_unavailable')
-    const r = quantityFromLots(String(req.lots ?? ''), fpEnabled(rules) ? spec : { ...spec, lotMax: null })
+    const r = quantityFromLots(String(req.lots ?? ''), fpApplies(rules, meta, market) ? spec : { ...spec, lotMax: null })
     if (!r.ok) throw sizeError(r.reason)
     quantity = r.quantity; lots = String(req.lots)
   } else quantity = String(req.quantity ?? '')
@@ -723,7 +723,7 @@ export class Engine {
     const size=requestedSize(req,t.meta,req.market,spec.quantityPrecision,fpRules)
     if (size) { margin=marginFor(size.quantity,entry,leverage); if (margin.lt(SIM.MIN_MARGIN)) fail('instrument_minimum_size'); if (margin.gt('100000000')) fail('invalid_order_size') }
     if(margin.lt(spec.minMargin) || margin.times(leverage).lt(spec.minNotional))fail('instrument_minimum_size')
-    const economics = fpEnabled(fpRules) ? fpOrderEconomics({ meta: t.meta, market: req.market, rules: fpRules, price: entry, leverage, quantity: size?.quantity, margin }) : null
+    const economics = fpApplies(fpRules, t.meta, req.market) ? fpOrderEconomics({ meta: t.meta, market: req.market, rules: fpRules, price: entry, leverage, quantity: size?.quantity, margin }) : null
     if (economics) margin = economics.margin
     const notional=economics?.notional ?? margin.times(leverage), fee=economics?.fee ?? notional.times(feePct(t.meta,req.market)).div(100)
     if (a.free_margin === null || margin.plus(fee).gt(a.free_margin) || margin.plus(fee).gt(D(a.balance).minus(a.used_margin))) fail('insufficient_margin')
@@ -889,7 +889,7 @@ export class Engine {
     if (order.order_type !== "market" && !order.target_price)
       return reject("target_price_required");
     let fpEconomics = null
-    if (fpEnabled(rules)) {
+    if (fpApplies(rules, t.meta, order.market)) {
       try {
         fpEconomics = fpOrderEconomics({ meta: t.meta, market: order.market, rules, price: order.order_type === 'market' ? t.mark : order.target_price, leverage: order.leverage, quantity: size?.quantity, margin: order.margin })
         order.margin = fpEconomics.margin
@@ -1006,7 +1006,7 @@ export class Engine {
             order.target_price?.toFixed(10) || null,
             order.sl_price?.toFixed(10) || null,
             order.tp_price?.toFixed(10) || null,
-            JSON.stringify({ requested: req, mark: t.mark, size, fpRules: fpEnabled(rules) ? { fpParityVersion: 1, model: rules.model, funded: rules.funded || challenge.stage === 0 || !!challenge.funded_from_challenge_id } : null }),
+            JSON.stringify({ requested: req, mark: t.mark, size, fpRules: fpEconomics ? { fpParityVersion: 1, model: rules.model, funded: rules.funded || challenge.stage === 0 || !!challenge.funded_from_challenge_id } : null }),
           ],
         );
         const orow = orows[0];

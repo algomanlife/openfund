@@ -44,9 +44,10 @@ function fpCategory(meta, market) {
   /* strictest of: market limit, Prop policy ceiling, optional plan limit */
   function maxLeverage(meta, market, planLimit, rules) {
     const model = rules?.model === 'one-step' ? 'one-phase' : rules?.model;
-    if (rules?.fpParityVersion >= 1 && FP[model]) {
+    /* a market without a FundingPips class keeps the Openfund ceiling (owner decision D2) */
+    const asset = fpCategory(meta, market);
+    if (rules?.fpParityVersion >= 1 && FP[model] && asset) {
       const matrix = FP[model][rules.funded || rules.model === 'instant' ? 'master' : 'evaluation'];
-      const asset = fpCategory(meta, market);
       return Math.min(Number(meta?.maxLeverage || 100), matrix?.[asset] || 0);
     }
     const limits = [Number((meta && meta.maxLeverage) || 100), cap(meta, market)];

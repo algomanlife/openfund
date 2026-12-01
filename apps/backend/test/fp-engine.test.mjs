@@ -14,9 +14,11 @@ test('FP engine: preview, market and pending fills, partial close, caps and old 
   const metas=new Map([
     ['EUR/USD',{symbol:'EUR/USD',base:'EUR',quote:'USD',group:'forex',maxLeverage:1000,sizePrecision:8}],
     ['ETH/USD',{symbol:'ETH/USD',base:'ETH',quote:'USD',group:'crypto',maxLeverage:1000,sizePrecision:8,pricePrecision:2}],
+    ['AAPL/USD',{symbol:'AAPL/USD',base:'AAPL',quote:'USD',group:'stocks',maxLeverage:1000,sizePrecision:8}],
+    ['WHEAT/USD',{symbol:'WHEAT/USD',base:'WHEAT',quote:'USD',group:'commodities',maxLeverage:1000,sizePrecision:8}],
     ['SPX/USD',{symbol:'SPX/USD',base:'SPX',quote:'USD',group:'indices',maxLeverage:1000,sizePrecision:8}],
   ])
-  const marks=new Map([['EUR/USD',1.1],['ETH/USD',2600],['SPX/USD',30000]])
+  const marks=new Map([['EUR/USD',1.1],['ETH/USD',2600],['SPX/USD',30000],['AAPL/USD',200],['WHEAT/USD',500]])
   const md={markets:metas,marketMeta:s=>metas.get(s),mark:s=>({mark:String(marks.get(s)),at:Date.now()}),tradeable:s=>({ok:true,mark:String(marks.get(s)),meta:metas.get(s)})}
   const engine=new Engine(pool,md), service=new ChallengeService(pool)
   const ids=[]
@@ -42,6 +44,32 @@ test('FP engine: preview, market and pending fills, partial close, caps and old 
     assert.equal(Number(closeRows[0].close_fee),2.5)
     const excess=await engine.submitOrder(a.user,{market:'ETH/USD',side:'long',margin:2601,leverage:2},crypto.randomUUID(),a.account)
     assert.equal(excess.ok,false);assert.equal(excess.reason,'above_lot_max')
+    /* D2: markets without a FundingPips class trade under the Openfund terms, on every account stage */
+    for (const account of [a, await create(true), await create(true,false,true)]) for (const market of ['AAPL/USD','WHEAT/USD']) {
+      const order={market,side:'long',order_type:'market',margin:100,leverage:50}
+      const view=await engine.previewOrder(account.user,order,account.account)
+      assert.equal(view.required_margin,'100');assert.equal(Number(view.open_fee),3)
+      const filled=await engine.submitOrder(account.user,order,crypto.randomUUID(),account.account)
+      assert.equal(filled.ok,true,filled.reason)
+      const row=(await pool.query('SELECT * FROM trading_positions WHERE id=$1',[filled.position.id])).rows[0]
+      assert.equal(Number(row.margin),100);assert.equal(Number(row.open_fee),3);assert.equal(row.commission_model,null)
+      await engine.closePosition(account.user,row.id,{fraction:'0.5',idempotencyKey:crypto.randomUUID()})
+      const slice=(await pool.query("SELECT * FROM trading_positions WHERE parent_position_id=$1",[row.id])).rows[0]
+      assert.equal(Number(slice.close_fee),1.5);assert.equal(slice.commission_model,null)
+      await engine.closePosition(account.user,row.id,{idempotencyKey:crypto.randomUUID()})
+      const over=await engine.submitOrder(account.user,{...order,leverage:51},crypto.randomUUID(),account.account)
+      assert.equal(over.ok,false);assert.equal(over.reason,'leverage_exceeded')
+    }
+    const wheat=await create()
+    const lots=await engine.submitOrder(wheat.user,{market:'WHEAT/USD',side:'long',order_type:'market',size_mode:'lots',lots:'25',leverage:50},crypto.randomUUID(),wheat.account)
+    assert.equal(lots.ok,true,lots.reason);assert.equal(Number(lots.position.quantity),25)
+    const resting=await engine.submitOrder(wheat.user,{market:'AAPL/USD',side:'long',order_type:'limit',target_price:200,margin:100,leverage:50},crypto.randomUUID(),wheat.account)
+    assert.equal(resting.pending,true)
+    engine.running=true;await engine.loop();engine.running=false
+    const hit=(await pool.query("SELECT * FROM trading_positions WHERE account_id=$1 AND market='AAPL/USD'",[wheat.account])).rows[0]
+    assert.ok(hit,'a pending stock order fills');assert.equal(Number(hit.open_fee),3);assert.equal(hit.commission_model,null)
+    const capped=await engine.submitOrder(a.user,{...req,lots:'21'},crypto.randomUUID(),a.account).catch(e=>({ok:false,reason:e.message}))
+    assert.equal(capped.ok,false);assert.equal(capped.reason,'above_lot_max')
     const m=await create(true)
     const tierReq={market:'SPX/USD',side:'long',size_mode:'quantity',quantity:'0.5',leverage:50,order_type:'limit',target_price:30000}
     const tierPreview=await engine.previewOrder(m.user,tierReq,m.account)

@@ -27,8 +27,13 @@ original opening/closing fee calculation, including partial closes.
   then 5 above 0.50. These are marginal volume bands, not a whole-order ratio.
   The scalar order leverage does not replace this automatic calculation.
 - Per-trade maximum: 20 lots; crypto 1. Quantity and collateral modes are
-  converted to lots before validation. Unclassified instruments have no
-  invented FundingPips ratio and are unavailable to new parity accounts.
+  converted to lots before validation.
+- Every market Open Oracle serves is tradable (owner decision D2, 2026-12-01).
+  FundingPips parity covers price, rules and leverage, not the instrument
+  list. A market with no FundingPips class (stocks, and commodities outside
+  the metals and energy lists) keeps the Openfund leverage ceiling
+  (`prop-leverage.js`), the percentage commission (`feePct`) and no lot
+  ceiling, and its positions carry a NULL commission model.
 - Forex/metals commission is 5 USD per lot for Standard/One-phase and 7 for
   Instant; energies/indices zero; crypto lots times entry price times 0.04%.
   Existing open/close accounting retains one charge per leg. Position records

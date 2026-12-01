@@ -466,4 +466,4 @@ prices and variant review. This is not production rollout evidence.
 
 ## FundingPips parity — task FP
 
-Completed in source (local verification; not deployed): rules version 4 gates model/phase leverage, cumulative Master margin, lot caps, per-model commission, Instant reward cushion and largest-loss eligibility, permanent trailing lock, and removal of the alternate new-sale payout schedule. Existing snapshots are not rewritten. See [ADR 0072](../decisions/0072-fundingpips-parity.md).
+Completed in source (local verification; not deployed): rules version 4 gates model/phase leverage, cumulative Master margin, lot caps, per-model commission, Instant reward cushion and largest-loss eligibility, permanent trailing lock, and removal of the alternate new-sale payout schedule. Markets with no FundingPips class (stocks and other commodities) stay tradable with the Openfund leverage ceiling and percentage commission. Existing snapshots are not rewritten. See [ADR 0072](../decisions/0072-fundingpips-parity.md).

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import { FP_BASE_LEVERAGE, FP_LEVERAGE, FP_TIERS, fpCommission, tierMargin, fpOrderEconomics } from '../fp-policy.js'
-import { propMaxLeverage } from '../prop-leverage.js'
+import { propMaxLeverage, PROP_LEVERAGE_POLICY } from '../prop-leverage.js'
 import { normalizeRules, evaluateRules } from '../evaluation.js'
 import { cycleEligibility, shiftRiskBasis } from '../rewards.js'
 import { contractSpec } from '../contract-specs.js'
-import { D } from '../trading-math.js'
+import { D, closingFee, feePct } from '../trading-math.js'
 import { PLAN_SEEDS } from '../plan-catalog.js'
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/fundingpips/2026-12-01.json', import.meta.url)))
 const meta = (group, base) => ({ group, base, symbol: `${base}/USD`, quote: 'USD', sizePrecision: 8, pricePrecision: 2, maxLeverage: 1000 })
@@ -29,6 +29,25 @@ test('FP1–3: official base and phase matrices, catalog and browser agree field
       assert.equal(ctx.window.OpenfundPropLeverage.maxLeverage(m,m.symbol,null,rules(actualModel,funded)), expected)
     }
   }
+})
+test('D2: a market without a FundingPips class keeps Openfund leverage, fee and size rules', () => {
+  const ctx = { window: {} }
+  vm.runInNewContext(fs.readFileSync(new URL('../../web-react/public/legacy/prop-leverage.js', import.meta.url), 'utf8'), ctx)
+  for (const m of [meta('stocks','AAPL'), meta('commodities','WHEAT')]) {
+    const cap = PROP_LEVERAGE_POLICY.groups[m.group]
+    for (const r of [rules('standard'), rules('standard',true), rules('one-phase'), rules('instant',true)]) {
+      assert.equal(propMaxLeverage(m,m.symbol,null,r), cap)
+      assert.equal(ctx.window.OpenfundPropLeverage.maxLeverage(m,m.symbol,null,r), cap)
+      assert.equal(propMaxLeverage({...m,maxLeverage:7},m.symbol,null,r), 7, 'the market limit still wins')
+      assert.equal(fpOrderEconomics({meta:m,market:m.symbol,rules:r,price:200,leverage:10,margin:100}), null)
+    }
+    assert.equal(fpCommission(m,m.symbol,1,200,'standard'), null)
+    assert.equal(contractSpec(m,m.symbol).lotMax, null)
+    const md={marketMeta:()=>m}, p={market:m.symbol,margin:100,leverage:10,quantity:5,entry_price:200}
+    const legacy=D(1000).times(feePct(m,m.symbol)).div(100).toString()
+    for (const commission_model of [null,'standard']) assert.equal(closingFee({...p,commission_model},md).toString(), legacy)
+  }
+  for (const m of Object.values(assets)) assert.ok(contractSpec(m,m.symbol).lotMax, 'mapped classes keep their lot ceiling')
 })
 test('FP3: cumulative margin uses hand-calculated tier boundary amounts, including above the last tier', () => {
   for (const [lots, expected] of [['0.05','30'],['0.10','80'],['0.15','140'],['0.25','290'],['0.50','1040'],['0.60','1640']]) {

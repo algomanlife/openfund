@@ -60,9 +60,11 @@ test('every USD-quoted market has an Openfund lot; other quotes have none', () =
     [{ symbol: 'HG/USD', base: 'HG', quote: 'USD', group: 'commodities', sizePrecision: 0 }, '25000', 'lb', '0.01'],
     [{ symbol: 'CORN/USD', base: 'CORN', quote: 'USD', group: 'commodities', sizePrecision: 1 }, '1', 'CORN', '0.1'],
   ]
+  /* only a market with a FundingPips class carries a lot ceiling (owner decision D2) */
+  const LOT_MAX = m => m.group === 'stocks' || m.base === 'CORN' ? null : m.group === 'crypto' ? '1' : '20'
   for (const [meta, size, unit, step] of rows) {
     const s = spec(meta)
-    assert.deepEqual([s.available, s.contractSize, s.baseUnit, s.lotMin, s.lotStep, s.lotMax], [true, size, unit, step, step, meta.group === 'crypto' ? '1' : '20'], meta.symbol)
+    assert.deepEqual([s.available, s.contractSize, s.baseUnit, s.lotMin, s.lotStep, s.lotMax], [true, size, unit, step, step, LOT_MAX(meta)], meta.symbol)
   }
   assert.deepEqual(spec({ symbol: 'USD/JPY', base: 'USD', quote: 'JPY', group: 'forex', sizePrecision: 3 }), { available: false, reason: 'non_usd_quote' })
   assert.deepEqual(spec({ symbol: 'X/USD', base: 'X', quote: 'USD', group: 'bonds' }), { available: false, reason: 'unsupported_instrument' })

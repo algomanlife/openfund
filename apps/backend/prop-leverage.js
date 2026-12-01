@@ -1,4 +1,4 @@
-import { fpEnabled, fpLeverageCap } from './fp-policy.js'
+import { fpApplies, fpLeverageCap } from './fp-policy.js'
 /**
  * Historical Prop maximum leverage policy, with the new snapshot gate.
  *
@@ -54,7 +54,7 @@ export function propLeverageCap(meta, market) {
  * the engine (instrumentSpec rejects them), so a null cap never widens access.
  */
 export function propMaxLeverage(meta, market, planLimit = null, rules = null) {
-  if (fpEnabled(rules)) return Math.min(Number(meta?.maxLeverage || 100), fpLeverageCap(meta, market, rules));
+  if (fpApplies(rules, meta, market)) return Math.min(Number(meta?.maxLeverage || 100), fpLeverageCap(meta, market, rules));
   const limits = [Number(meta?.maxLeverage || 100), propLeverageCap(meta, market)];
   if (planLimit != null && Number.isFinite(Number(planLimit)) && Number(planLimit) > 0) limits.push(Number(planLimit));
   return Math.floor(Math.min(...limits.filter((v) => v != null && Number.isFinite(v) && v > 0)));
