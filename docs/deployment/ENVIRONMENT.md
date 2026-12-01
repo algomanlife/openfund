@@ -258,3 +258,7 @@ permissions prevent initializing the local server.
 Use `--out output/engine-load/measurement.json` for the machine-readable report;
 existing engine diagnostics remain on their normal console streams. Redirecting
 all stdout to a JSON file would mix diagnostics with report data.
+
+## Backend WebSocket dependency
+
+The backend keeps its direct `ws` dependency and a scoped `viem` override on `^8.23.1`, so wallet transport does not install a vulnerable nested 8.21.0 copy ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). This adds no environment variable or service. Preserve the production audit gate and lockfile integrity.

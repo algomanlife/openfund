@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin viem’s backend WebSocket transport to the existing patched `ws` 8.23.1 range, removing the vulnerable nested 8.21.0 copy and restoring the unchanged production dependency audit gate (GHSA-37g9-w4hg-h9qr).
+
 - Task SP: read a complete support conversation by reference number without a wallet, including anonymous requests and closed threads. The eight-locale Contact page adds read-only lookup; wallet inbox replies stay authenticated. A shared PostgreSQL IP budget, uniform misses and the existing trader projection protect the new read API. No email, schema change or deployment.
 
 - Task CT: public content is final and published. The Rulebook has no draft or planned section; reward cycles and plan leverage (also the landing's former fixed 5×) come from the challenge catalog; Terms and Privacy name all eight locales; the demo-account, monthly-path, commercial-launch and email-reply texts are gone, also from the guide, its subtitles and the server-rendered page text. `final-content.test.mjs` guards this in every locale. No rule, price or percentage changes; the Directus rows that need an Owner-approved refresh are in [CT_DIRECTUS_ROWS.md](docs/reviews/v0.9.4/CT_DIRECTUS_ROWS.md).
