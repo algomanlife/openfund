@@ -6,6 +6,8 @@ import { manifest } from './manifest.mjs';
 import { verify } from './verify.mjs';
 import { runParallel, parseJobs } from '../ci/run-parallel.mjs';
 import { coveredByCiOnPr } from './pr-coverage.mjs';
+import yaml from 'js-yaml';
+import { chainRecordsProblems } from '../../infra/render/chain-records-gate.mjs';
 import { runtimeCmsUrl } from '../../apps/backend/runtime-config.js';
 const candidate = process.argv.includes('--candidate');
 if (Number(process.versions.node.split('.')[0]) !== 26) throw Error('Release builds require Node.js 26.');
@@ -146,6 +148,8 @@ try {
   // Preserve the relative paths used by the backend and its shared runtime modules.
   const missing=payloadImportProblems();
   if(missing.length)throw Error('Release payload is incomplete:\n'+missing.join('\n'));
+  const recording=chainRecordsProblems(yaml.load(fs.readFileSync(path.join(root,'render.yaml'),'utf8')),releasePayloadFiles());
+  if(recording.length)throw Error('On-chain recording guard:\n'+recording.join('\n'));
   for(const file of releasePayloadFiles()) {
     if(/(?:^|\/)(?:\.env(?:\.|$)|node_modules\/)/.test(file))throw Error('Unsafe payload path.');
     const target=path.join(payload,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,file),target);
