@@ -1,3 +1,4 @@
+import { fpCommission } from './fp-policy.js'
 /** Openfund simulation v1. Decimal-only valuation shared by engine and portfolio.
  * This is an isolated virtual-DAI policy, not a reproduction of Gains v10 fees. */
 import Decimal from 'decimal.js'
@@ -22,7 +23,7 @@ export const spreadPct = () => '0'
 export const withSpread = (price, side, dir, meta, symbol) =>
   D(price).times(D(1).plus(D(spreadPct(meta, symbol)).div(100).times((side === 'long') === (dir === 'open') ? 1 : -1)))
 export const pnl = (qty, entry, mark, side) => D(qty).times(D(mark).minus(entry)).times(side === 'long' ? 1 : -1)
-export const closingFee = (p, md) => D(p.margin).times(p.leverage).times(feePct(md.marketMeta(p.market), p.market)).div(100)
+export const closingFee = (p, md) => p.commission_model ? fpCommission(md.marketMeta(p.market), p.market, p.quantity, p.entry_price, p.commission_model) : D(p.margin).times(p.leverage).times(feePct(md.marketMeta(p.market), p.market)).div(100)
 export function freshMark(md, market) {
   const m = md.mark(market)
   /* `blocked`: an Open Oracle composite whose sources diverge or whose market is closed (never executable) */

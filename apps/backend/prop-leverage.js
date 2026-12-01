@@ -1,5 +1,6 @@
+import { fpEnabled, fpLeverageCap } from './fp-policy.js'
 /**
- * Prop-only maximum leverage policy.
+ * Historical Prop maximum leverage policy, with the new snapshot gate.
  *
  * The practice engine (engine.js) serves Prop accounts only; Perpetual reads
  * Gains directly and never reaches this module. The policy is a ceiling that
@@ -16,8 +17,8 @@
  * The browser copy lives in apps/web-react/public/legacy/prop-leverage.js;
  * test/prop-leverage.test.mjs asserts both tables are identical.
  *
- * Owner decision 2026-11-27 (ADR 0061): these ceilings are final for every
- * Prop account. The 5× plan cap that rules snapshots before v3 recorded is
+ * Owner decision 2026-11-27 (ADR 0061): these ceilings remain for pre-parity accounts. New paid snapshots
+ * use the FundingPips model/phase matrices (ADR 0072). The 5× plan cap that rules snapshots before v3 recorded is
  * released (planLeverageCap below); a plan published at v3 or later may still
  * set a stricter referenceLeverageX, which only ever lowers the ceiling.
  */
@@ -52,7 +53,8 @@ export function propLeverageCap(meta, market) {
  * ceiling and an optional plan limit. Unknown categories are not tradeable in
  * the engine (instrumentSpec rejects them), so a null cap never widens access.
  */
-export function propMaxLeverage(meta, market, planLimit = null) {
+export function propMaxLeverage(meta, market, planLimit = null, rules = null) {
+  if (fpEnabled(rules)) return Math.min(Number(meta?.maxLeverage || 100), fpLeverageCap(meta, market, rules));
   const limits = [Number(meta?.maxLeverage || 100), propLeverageCap(meta, market)];
   if (planLimit != null && Number.isFinite(Number(planLimit)) && Number(planLimit) > 0) limits.push(Number(planLimit));
   return Math.floor(Math.min(...limits.filter((v) => v != null && Number.isFinite(v) && v > 0)));

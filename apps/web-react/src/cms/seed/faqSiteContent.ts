@@ -243,7 +243,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'terminal-fees', category: 'terminal', sort: 3,
     question: text('Are there fees or spreads in the terminal?', 'در ترمینال کارمزد یا اسپرد هست؟'),
-    answer: text('The simulated demo applies a documented fee and spread policy, not commercial venue fees: a taker fee of 0.035%, a maker fee of 0.05%, a funding rate of 0.012% and a spread of 0.005% to 0.02% depending on the market. Real trading fees are not finalized and will follow the final agreement.', 'دموی شبیه‌سازی‌شده یک سیاستِ مستندِ کارمزد و اسپرد دارد، نه کارمزدِ صرافیِ تجاری: کارمزد تیکر ۰٫۰۳۵٪، کارمزد میکر ۰٫۰۵٪، نرخ تأمین مالی ۰٫۰۱۲٪ و اسپرد ۰٫۰۰۵٪ تا ۰٫۰۲٪ بسته به بازار. کارمزد واقعیِ معامله نهایی نشده و تابع قرارداد نهایی است.'),
+    answer: text('Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.', 'استاندارد و تک‌مرحله‌ای: فارکس و فلزات ۵ دلار در هر لات. آنی: ۷ دلار در هر لات. انرژی و شاخص‌ها: بدون کمیسیون. رمزارز: لات × قیمت × ۰٫۰۴٪. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'),
     links: [
       { target: { kind: 'lesson', slug: 'fees-slippage-open-interest' }, label: text('Fees and slippage', 'کارمزد و لغزش قیمت') },
       { target: { kind: 'glossary', slug: 'slippage' }, label: text('Slippage', 'لغزش قیمت') },
@@ -256,7 +256,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'terminal-leverage', category: 'terminal', sort: 5,
     question: text('How is leverage applied per market?', 'اهرم چگونه برای هر بازار اعمال می‌شود؟'),
-    answer: text('Each market’s maximum leverage comes from the Gains Network market feed and is capped by Openfund’s ceilings: BTC and ETH 20×, other crypto 15×, forex, stocks, commodities and indices 50×. The lower of the two applies. These ceilings apply to every challenge account, including challenges sold before these terms.', 'حداکثر اهرمِ هر بازار از خوراکِ بازارِ Gains Network می‌آید و سقف‌های اوپن‌فاند بر آن اعمال می‌شود: بیت‌کوین و اتریوم ۲۰ برابر، سایر رمزارزها ۱۵ برابر، فارکس، سهام، کالاها و شاخص‌ها ۵۰ برابر. مقدار کمتر اعمال می‌شود. این سقف‌ها برای همهٔ حساب‌های چلنج اعمال می‌شود، از جمله چلنج‌هایی که پیش از این شرایط فروخته شده‌اند.'),
+    answer: text('New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.', 'ارزیابی جدید استاندارد و تک‌مرحله‌ای: فارکس ۱۰۰، فلزات ۳۰، انرژی ۱۰، شاخص ۲۰ و رمزارز ۲ برابر. پایهٔ آنی: فارکس ۵۰، فلزات و انرژی و شاخص ۱۰ و رمزارز ۲ برابر. رمزارز مستر استاندارد و تک‌مرحله‌ای ۱ برابر است. مارجین فلزات و انرژی و شاخص مستر با پله‌های تجمعی ۵۰/۳۰/۲۵/۲۰/۱۰/۵ محاسبه می‌شود. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'),
     links: [
       { target: { kind: 'tool', slug: 'leverage-margin' }, label: text('Leverage and margin', 'اهرم و وجه تضمین') },
       { target: { kind: 'glossary', slug: 'leverage' }, label: text('Leverage', 'اهرم') },

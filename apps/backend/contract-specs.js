@@ -20,8 +20,7 @@
  *                       meaningful size
  *
  * Minimum and step: 0.01 lot, raised to the smallest lot step whose size is
- * on the market's quantity grid (sizePrecision). No upper lot limit beyond
- * the engine's own size and margin limits. Only USD-quoted markets: the
+ * on the market's quantity grid (sizePrecision). The per-trade ceiling is 20 lots, or 1 lot for crypto. Only USD-quoted markets: the
  * engine values positions in USD and refuses other quote currencies.
  * Pure string/BigInt decimals; no dependencies. */
 
@@ -102,7 +101,7 @@ function baseContract(meta, market) {
 
 /**
  * The lot definition for a market's catalog metadata.
- * @returns {{available: true, contractSize: string, unit: string, lotMin: string, lotStep: string, lotMax: null, quantityPrecision: number, source: string} | {available: false, reason: string}}
+ * @returns {{available: true, contractSize: string, unit: string, lotMin: string, lotStep: string, lotMax: string, quantityPrecision: number, source: string} | {available: false, reason: string}}
  */
 export function contractSpec(meta, market) {
   if (!meta || typeof meta !== 'object') return { available: false, reason: 'unknown_market' }
@@ -115,7 +114,7 @@ export function contractSpec(meta, market) {
   /* the smallest lot step from 0.01, 0.1, 1, 10 … whose size is on the quantity grid */
   let step = { n: 1n, s: 2 }
   for (let i = 0; i < 12 && !multipleOf(mul(step, contract), grid); i++) step = step.s > 0 ? { n: 1n, s: step.s - 1 } : { n: step.n * 10n, s: 0 }
-  return { available: true, contractSize: base.contractSize, unit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: null,
+  return { available: true, contractSize: base.contractSize, unit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: groupOf(meta) === 'crypto' ? '1' : '20',
     quantityPrecision: precision, source: base.source }
 }
 

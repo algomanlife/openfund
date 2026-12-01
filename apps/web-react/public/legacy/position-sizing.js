@@ -154,7 +154,7 @@
     const contract = parse(base.contractSize), grid = { n: 1n, s: precision };
     let step = { n: 1n, s: 2 };
     for (let i = 0; i < 12 && !multipleOf(mul(step, contract), grid); i++) step = step.s > 0 ? { n: 1n, s: step.s - 1 } : { n: step.n * 10n, s: 0 };
-    return { available: true, contractSize: base.contractSize, unit: base.unit, baseUnit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: null,
+    return { available: true, contractSize: base.contractSize, unit: base.unit, baseUnit: base.unit, lotMin: text(step), lotStep: text(step), lotMax: groupOf(meta) === 'crypto' ? '1' : '20',
       quantityPrecision: precision, source: base.source };
   }
   /** quantity = lots × contractSize (requires an available spec; lots on the step grid) */

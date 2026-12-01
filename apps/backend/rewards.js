@@ -1,4 +1,4 @@
-import { FUNDED_PAYOUT_VERSION, FUNDED_PAYOUT_CYCLES, fundedPayoutBoundary } from './funded-policy.js'
+import { issuedCycleBoundary } from './issued-cycle.js'
 /**
  * Openfund — reward lifecycle after an evaluation (simulated accounts only).
  *
@@ -125,7 +125,7 @@ export function legacyEligibility({ terms, cycle = 'biweekly', startingBalance, 
  * deductions: [{ kind:'news'|'strike', amount }] — profit not paid.
  */
 export function cycleEligibility({ rules, cycleKey, startingBalance, balance, openPositions = 0, pendingOrders = 0, firstFillAt = null,
-  lastRequestAt = null, activatedAt = null, dailyNet = [], strikes = 0, deductions = [], newsVerified = true, now = Date.now() }) {
+  lastRequestAt = null, activatedAt = null, tradeNets = [], dailyNet = [], strikes = 0, deductions = [], newsVerified = true, now = Date.now() }) {
   const { checks, add } = checker()
   const cycle = (rules.rewardCycles || []).find(c => c.key === cycleKey)
   const starting = D(startingBalance), profit = D(balance).minus(starting)
@@ -134,11 +134,12 @@ export function cycleEligibility({ rules, cycleKey, startingBalance, balance, op
   add('flat_account', openPositions === 0 && pendingOrders === 0, { openPositions, pendingOrders })
   add('profit', profit.gt(0), { profit: profit.toFixed(2) })
   const minimum = starting.times(D(rules.minPayoutPct || 0)).div(100)
-  add('minimum_request', profit.gte(minimum) && profit.gt(0), { minimum: minimum.toFixed(2) })
+  const reserved = rules.fpParityVersion >= 1 && rules.model === 'instant' ? starting.times('0.03') : D(0)
+  add('minimum_request', profit.minus(reserved).gte(minimum) && profit.gt(0), { minimum: minimum.toFixed(2) })
   if (rules.controlledTest && cycle) {
     add('waiting_period', true, { from: 'controlled_test' })
-  } else if (rules.fundedPayoutVersion === FUNDED_PAYOUT_VERSION && cycle) {
-    const opensAt = fundedPayoutBoundary(activatedAt, cycle, lastRequestAt)
+  } else if (rules.fundedPayoutVersion === 'funded-v1' && cycle) {
+    const opensAt = issuedCycleBoundary(activatedAt, cycle, lastRequestAt)
     add('waiting_period', !!opensAt && +opensAt <= now, { opensAt: opensAt?.toISOString() ?? null, from: 'funded_activation' })
   } else if (cycle?.firstAfterDays != null) {
     const waitDays = lastRequestAt ? cycle.everyDays : cycle.firstAfterDays
@@ -159,10 +160,17 @@ export function cycleEligibility({ rules, cycleKey, startingBalance, balance, op
   if (rules.conduct?.news?.mode === 'deduct' && isFundedStage(rules)) add('news_calendar_verified', newsVerified)
   const split = cycle ? strikeAdjustedSplit(cycle.splitPct, cycle.strikeLossPct ? strikes : 0) : 0
   const deducted = deductions.reduce((s, d) => s.plus(D(d.amount)), D(0))
-  const basis = profit.minus(deducted)
+  const cushion = rules.fpParityVersion >= 1 && rules.model === 'instant' ? starting.times('0.03') : D(0)
+  if (cushion.gt(0)) {
+    add('safety_cushion', profit.minus(deducted).gt(cushion), { cushion: cushion.toFixed(2) })
+    const biggestWin = tradeNets.reduce((v, n) => D(n).gt(v) ? D(n) : v, D(0))
+    const biggestLoss = tradeNets.reduce((v, n) => D(n).negated().gt(v) ? D(n).negated() : v, D(0))
+    add('biggest_loss_vs_win', biggestWin.gt(0) && biggestLoss.lte(biggestWin), { biggestWin: biggestWin.toFixed(2), biggestLoss: biggestLoss.toFixed(2) })
+  }
+  const basis = profit.minus(deducted).minus(cushion)
   let reward = basis.gt(0) ? basis.times(D(split)).div(100) : D(0)
   if (rules.payoutCapPct > 0) { const cap = starting.times(D(rules.payoutCapPct)).div(100); if (reward.gt(cap)) reward = cap }
-  return { eligible: checks.every(c => c.ok), cycle: cycleKey ?? null, checks, splitPct: split, grossProfit: profit.toFixed(2),
+  return { eligible: checks.every(c => c.ok), cycle: cycleKey ?? null, checks, splitPct: split, grossProfit: profit.minus(cushion).gt(0) ? profit.minus(cushion).toFixed(2) : '0.00', safetyCushion: cushion.toFixed(2),
     deducted: deducted.toFixed(2), deductions, reward: reward.toDecimalPlaces(2, 1).toFixed(2), termsSource: 'rules_snapshot' }
 }
 
@@ -217,8 +225,8 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
   const cycle = (rules.rewardCycles || []).find(c => c.key === cycleKey)
   /* positions closed in this reward cycle (after the previous request) */
   const since = prior.last ?? challenge.started_at
-  const positions = (await positionNets(client, acc.id, md, null, { closedOnly: true }))
-    .filter(p => p.closed_at && new Date(p.closed_at) > new Date(since))
+  const completedTrades = await positionNets(client, acc.id, md, null, { closedOnly: true })
+  const positions = completedTrades.filter(p => p.closed_at && new Date(p.closed_at) > new Date(since))
   const deductions = []
   let newsVerified = true
   if (rules.conduct?.news?.mode === 'deduct' && isFundedStage(rules) && positions.length) {
@@ -244,23 +252,26 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
       }
     }
   }
-  return { ...base, legacy: false, rules, cycleKey, strikes, deductions, newsVerified, activatedAt: challenge.started_at }
+  const tradeNets = rules.fpParityVersion >= 1 && rules.model === 'instant'
+    ? (await client.query(`SELECT (r.realized_pnl - r.open_fee + coalesce((SELECT sum(ch.realized_pnl - ch.open_fee)
+        FROM trading_positions ch WHERE ch.parent_position_id=r.id),0))::text AS net FROM trading_positions r
+        WHERE r.account_id=$1 AND r.parent_position_id IS NULL AND r.status IN ('closed','liquidated')`, [acc.id])).rows.map(p => p.net)
+    : []
+  return { ...base, legacy: false, rules, cycleKey, strikes, deductions, newsVerified, tradeNets, activatedAt: challenge.started_at }
 }
 
 const decide = ctx => ctx.legacy ? legacyEligibility({ ...ctx, cycle: ctx.cycle }) : cycleEligibility(ctx)
 
 /** Move the day basis and trailing state with a balance change of `delta`. */
-async function shiftRiskBasis(client, challenge, newBalance, delta) {
+export async function shiftRiskBasis(client, challenge, newBalance, delta) {
   const today = new Date(Date.now() + DAY_UTC3_OFFSET_MS).toISOString().slice(0, 10)
   await client.query(
     `UPDATE challenge_equity_days SET day_start_balance = day_start_balance + $3, day_start_equity = day_start_equity + $3,
             basis = basis + $3, peak_equity = peak_equity + $3, last_equity = last_equity + $3, updated_at = now()
       WHERE challenge_id=$1 AND day=$2`, [challenge.id, today, delta.toFixed(10)])
-  /* OPEN OWNER DECISION D9: the reference says the Instant trailing limit
-     does not reset after a reward. Literally applied, a breakeven-locked floor
-     equals the post-reward balance and the account breaches at once. Until
-     decided, trailing restarts from the post-reward balance. */
-  if ((challenge.rules_snapshot?.drawdownMode ?? 'static') === 'trailing' && delta.lt(0)) {
+  /* Previously issued snapshots retain their historical reward adjustment. New
+     snapshots never change the all-time trailing state after a reward. */
+  if (!challenge.rules_snapshot?.fpParityVersion && (challenge.rules_snapshot?.drawdownMode ?? 'static') === 'trailing' && delta.lt(0)) {
     const pct = D(challenge.rules_snapshot.maxTotalLossPct || 0).div(100)
     await client.query(
       `UPDATE challenge_trailing SET peak_equity=$2, trailing_floor=$3, locked_breakeven=false, updated_at=now() WHERE challenge_id=$1`,
@@ -410,14 +421,14 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
       if (!amount.gt(0)) throw fail(409, 'reward_amount_too_small')
       const { wallet_address: recipient } = (await client.query('SELECT wallet_address FROM openfund_users WHERE id=$1 FOR SHARE', [c.user_id])).rows[0]
       const testMode = !!c.rules_snapshot?.controlledTest
-      if (!testMode && ctx.rules?.fundedPayoutVersion === FUNDED_PAYOUT_VERSION) {
+      if (!testMode && (ctx.rules?.fpParityVersion >= 1 || ctx.rules?.fundedPayoutVersion === 'funded-v1')) {
         const basis = D(decision.grossProfit).minus(decision.deducted ?? 0)
         const capBase = D(ctx.rules.payoutCapPct || 0).gt(0)
           ? D(ctx.startingBalance).times(ctx.rules.payoutCapPct).div(decision.splitPct) : basis
         const distributable = (basis.lte(capBase) ? basis : capBase).toDecimalPlaces(2, 1)
         const remainder = distributable.minus(amount)
         const ib = c.rules_snapshot.fundedIb
-        decision.distribution = { policy: FUNDED_PAYOUT_VERSION, distributable: distributable.toFixed(2),
+        decision.distribution = { policy: ctx.rules.fundedPayoutVersion ?? 'fundingpips-parity-v1', distributable: distributable.toFixed(2),
           trader: amount.toFixed(2), ib: (ib ? remainder : D(0)).toFixed(2),
           retained: (ib ? D(0) : remainder).toFixed(2), ibEvidence: ib ?? null }
       }
@@ -463,7 +474,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
 }
 
 /** Operator routes: final-pass reviews, the funded-demo transition and fee refunds. */
-export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool), fundedPolicyFrom = process.env.FUNDED_PAYOUT_V1_FROM, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient() }) {
+export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool), verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient() }) {
   const router = Router()
   router.use(adminAuth)
   router.get('/reviews', wrap(async (req, res) => {
@@ -504,19 +515,14 @@ export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool
            account waits for the trader's one-time reward-cycle choice before it
            starts; older snapshots start at once (no cycle choice existed). */
         const snapshot = { ...c.rules_snapshot, funded: true }
-        if (isV3(snapshot) && /^\d{4}-\d{2}-\d{2}$/.test(fundedPolicyFrom || '')) {
-          const cutoff = new Date(`${fundedPolicyFrom}T00:00:00.000Z`)
+        if (snapshot.fpParityVersion >= 1) {
           const sale = await originOrder(client, c)
-          if (sale?.created_at && Number.isFinite(+cutoff) && cutoff.toISOString().slice(0, 10) === fundedPolicyFrom && +new Date(sale.created_at) >= +cutoff) {
-            snapshot.fundedPayoutVersion = FUNDED_PAYOUT_VERSION
-            snapshot.rewardCycles = FUNDED_PAYOUT_CYCLES
-            const { rows: [ib] } = snapshot.controlledTest ? { rows: [] } : await client.query(
-              `SELECT q.id AS evidence_id, q.ambassador_user_id FROM referral_commissions q
-                 JOIN ambassador_profiles p ON p.user_id=q.ambassador_user_id AND p.status='active'
-                WHERE q.purchase_order_id=$1 AND q.referred_user_id=$2 AND q.entry_type='earned'
-                  AND q.payment_id IS NOT NULL`, [sale.id, c.user_id])
-            snapshot.fundedIb = sale.status === 'paid' ? ib ?? null : null
-          }
+          const { rows: [ib] } = snapshot.controlledTest || !sale ? { rows: [] } : await client.query(
+            `SELECT q.id AS evidence_id, q.ambassador_user_id FROM referral_commissions q
+               JOIN ambassador_profiles p ON p.user_id=q.ambassador_user_id AND p.status='active'
+              WHERE q.purchase_order_id=$1 AND q.referred_user_id=$2 AND q.entry_type='earned'
+                AND q.payment_id IS NOT NULL`, [sale.id, c.user_id])
+          snapshot.fundedIb = sale?.status === 'paid' ? ib ?? null : null
         }
         funded = (await client.query(
           `INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, parent_challenge_id, funded_from_challenge_id)

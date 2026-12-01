@@ -62,7 +62,7 @@ test('every USD-quoted market has an Openfund lot; other quotes have none', () =
   ]
   for (const [meta, size, unit, step] of rows) {
     const s = spec(meta)
-    assert.deepEqual([s.available, s.contractSize, s.baseUnit, s.lotMin, s.lotStep, s.lotMax], [true, size, unit, step, step, null], meta.symbol)
+    assert.deepEqual([s.available, s.contractSize, s.baseUnit, s.lotMin, s.lotStep, s.lotMax], [true, size, unit, step, step, meta.group === 'crypto' ? '1' : '20'], meta.symbol)
   }
   assert.deepEqual(spec({ symbol: 'USD/JPY', base: 'USD', quote: 'JPY', group: 'forex', sizePrecision: 3 }), { available: false, reason: 'non_usd_quote' })
   assert.deepEqual(spec({ symbol: 'X/USD', base: 'X', quote: 'USD', group: 'bonds' }), { available: false, reason: 'unsupported_instrument' })

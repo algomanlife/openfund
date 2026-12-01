@@ -68,7 +68,7 @@ const c = {
 
 interface Cycle { key: string; splitPct: number | null; everyDays: number | null }
 export interface Rules { phases: number; phaseTargetsPct: number[]; dailyLossPct: number; maxTotalLossPct: number; drawdownMode: string; trailingLockAtProfitPct: number | null
-  minTradingDays: number; consistencyPct: number | null; profitSplitPct: number | null; rewardCycles: Cycle[] | null; refundPolicy: string; referenceLeverageX: number | null
+  minTradingDays: number; consistencyPct: number | null; profitSplitPct: number | null; rewardCycles: Cycle[] | null; refundPolicy: string; referenceLeverageX: number | Record<string, number> | null
   conduct: { news: { windowMin?: number } | null; holding: { mode?: string } | null } }
 interface Plan { slug: string; name: string; names?: { en: string | null; fa: string | null } | null; accountSizesUsd: number[]; free?: boolean; rules?: Rules }
 
@@ -199,7 +199,7 @@ export function ObjectiveCards({ r, size, locale, role = 'tabpanel' }: { r: Rule
       <ul className="ob-cycles">{r.rewardCycles.map(x => <li key={x.key}><b dir="ltr">{x.splitPct != null ? pct(x.splitPct) : '—'}</b> · {x.everyDays ? f(c.cycleEvery, { n: nf(x.everyDays) }) : t(c.cycleOnDemand)}</li>)}</ul>
     </Card> : null}
     <Card kind="conduct" title={t(c.conduct)} anchor="conduct" locale={locale} t={t}>
-      <p>{r.referenceLeverageX ? f(c.leverage, { x: nf(r.referenceLeverageX) }) : t(c.leverageNone)}</p>
+      <p>{r.referenceLeverageX ? f(c.leverage, { x: nf(typeof r.referenceLeverageX === 'object' ? r.referenceLeverageX.forex : r.referenceLeverageX) }) : t(c.leverageNone)}</p>
       <p>{r.conduct?.news ? f(c.news, { min: nf(r.conduct.news.windowMin ?? 0) }) : t(c.newsNone)}</p>
       <p>{r.conduct?.holding ? t(c.weekend) : t(c.weekendNone)}</p>
     </Card>

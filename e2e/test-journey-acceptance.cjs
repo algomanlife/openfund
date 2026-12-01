@@ -78,7 +78,7 @@ async function main() {
       await call('/challenges/' + id + '/start', {})
       const account = (await call('/challenges/' + id)).data?.accountId
       await call('/internal/inject-price', { symbol: 'BTC/USD', price: 50000 })
-      const open = await call('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', margin: 2000, leverage: 5 })
+      const open = await call('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', margin: 4000, leverage: 2 })
       check(`${label}: position opens on the challenge account`, open.status === 200, JSON.stringify(open.data).slice(0, 200))
       await call('/internal/inject-price', { symbol: 'BTC/USD', price: dropTo })
       await page.goto(BASE + '/en/prop/dashboard?account=' + id)
@@ -92,9 +92,9 @@ async function main() {
       const later = await call('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', margin: 100, leverage: 1 })
       check(`${label}: trading is refused after the failure`, later.status >= 400, `${later.status} ${JSON.stringify(later.data)}`)
     }
-    /* 0.2 BTC: −200 breaches the 3 % daily limit (150) but not the 12 % maximum (600) */
+    /* 0.16 BTC: −160 breaches the 3 % daily limit (150) but not the 12 % maximum (600) */
     await failCase('daily loss', 49000, 'daily_loss_breach', 'maximum_loss_breach')
-    /* −800 breaches both; the maximum-loss rule must be recorded */
+    /* −640 breaches both; the maximum-loss rule must be recorded */
     await failCase('maximum loss', 46000, 'maximum_loss_breach')
 
     /* ---------- J5 minimum trading days gate the phase pass ----------
@@ -107,15 +107,15 @@ async function main() {
       const account = (await call('/challenges/' + id)).data?.accountId
       const roundTrip = async (exit) => {
         await call('/internal/inject-price', { symbol: 'BTC/USD', price: 50000 })
-        const open = await call('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', margin: 2000, leverage: 5 })
+        const open = await call('/trading/order?account=' + account, { market: 'BTC/USD', side: 'long', margin: 4000, leverage: 2 })
         await call('/internal/inject-price', { symbol: 'BTC/USD', price: exit })
         const closed = await call('/trading/positions/' + open.data?.position?.id + '/close?account=' + account, { fraction: 1 })
         return open.status === 200 && closed.status === 200
       }
       const backdate = days => pool.query(`UPDATE trading_positions SET opened_at = opened_at - ($2::int * interval '1 day')
         WHERE account_id=$1 AND opened_at > now() - interval '1 hour'`, [account, days])
-      /* +2,400 per BTC on 0.2 BTC ≈ +480 gross: above the 8 % phase-1 target (400) */
-      check('trading days: a target-reaching trade fills and closes', await roundTrip(52400))
+      /* +2,600 per BTC on 0.16 BTC ≈ +416 gross: above the 8 % phase-1 target (400) */
+      check('trading days: a target-reaching trade fills and closes', await roundTrip(52600))
       const view = (await call('/challenges/' + id)).data
       check('trading days: target reached on day 1 does not pass (1 of 3 days)', await status(id) === 'started' && view?.metrics?.tradingDays === 1, JSON.stringify(view?.metrics || {}).slice(0, 200))
       await page.goto(BASE + '/en/prop/dashboard?account=' + id)

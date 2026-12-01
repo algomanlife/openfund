@@ -50,6 +50,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
       marginUsed: Number(a.used_margin), upnl: n(a.unrealized_pnl),
       realized: Number(a.realized_pnl),
       /* challenge plan leverage limit (stricter limits always win) */
+      fpTerms: a.risk_policy?.fp_terms ?? null,
       planLeverage: a.risk_policy?.challenge_rules ? n(a.risk_policy.plan_leverage) : null,
       positionCount: state.positions.length, orderCount: state.orders.length
     }

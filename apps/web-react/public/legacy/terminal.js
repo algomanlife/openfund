@@ -152,7 +152,7 @@ const I18N = {
     'cat.all': 'همه',
     'sb.live': 'زنده', 'sb.reconnecting': 'اتصال مجدد…', 'sb.connecting': 'در حال اتصال…', 'sb.stale': 'قدیمی',
     'asm.title': 'مفروضات دمو',
-    'asm.fees': '<b>کارمزد:</b> کارمزد taker ثابت ۰٫۰۵٪ از Notional در باز و بستن. کارمزد maker صفر.',
+    'asm.fees': '<b>کارمزد:</b> کمیسیون تابع مدل حساب و ابزار است. مقدار کارمزد در پیش‌نمایش سرور نمایش داده می‌شود.',
     'asm.margin': '<b>Margin:</b> مارجین اولیه = Notional ÷ اهرم. حالت Cross، بدون مارجین جزئی.',
     'asm.liq': '<b>Liquidation:</b> ساده‌شده — Entry × (۱ ∓ (۱/اهرم − ۰٫۵٪ نگهداشت)). صرافی‌های واقعی از نگهداشت پلکانی استفاده می‌کنند.',
     'asm.exec': '<b>اجرا:</b> سفارش Market در قیمت Open Oracle و بدون Slippage انجام می‌شود؛ فقط وقتی منابع قیمت به‌روز و هم‌خوان‌اند. سفارش‌های Limit و Stop با عبور قیمت از قیمت تریگر فعال می‌شوند.',
@@ -279,7 +279,7 @@ const EN = {
   'sb.version': 'Openfund Terminal v1.0', 'sb.support': 'Support',
   'sb.live': 'Live', 'sb.reconnecting': 'Reconnecting…', 'sb.connecting': 'Connecting…', 'sb.stale': 'stale',
   'asm.title': 'Demo assumptions',
-  'asm.fees': '<b>Fees:</b> flat 0.05% taker fee on notional at open and close. Maker fee 0%.',
+  'asm.fees': '<b>Fees:</b> account model and instrument determine commission. The server preview shows the charge.',
   'asm.margin': '<b>Margin:</b> initial margin = notional / leverage. Cross mode, no partial margin.',
   'asm.liq': '<b>Liquidation:</b> simplified — entry × (1 ∓ (1/leverage − 0.5% maintenance)). Real venues use tiered maintenance margins.',
   'asm.exec': '<b>Execution:</b> market orders fill at the Open Oracle price with zero slippage, only while the price sources are fresh and agree. Limit and stop orders trigger when the price crosses the trigger price.',
@@ -1031,7 +1031,7 @@ function maxLeverage(){
   const marketMax = Math.floor(Number(m.maxLeverage));
   if (!isPropTerminal() || !window.OpenfundPropLeverage) return Number.isFinite(marketMax) && marketMax >= 1 ? marketMax : null;
   const plan = (window.__ofServerTP || tp)?.getAccount?.()?.planLeverage ?? null;
-  const v = window.OpenfundPropLeverage.maxLeverage(m, S.marketId, plan);
+  const v = window.OpenfundPropLeverage.maxLeverage(m, S.marketId, plan, (window.__ofServerTP || tp)?.getAccount?.()?.fpTerms);
   return Number.isFinite(v) && v >= 1 ? v : null;
 }
 function leverageCapNote(max){

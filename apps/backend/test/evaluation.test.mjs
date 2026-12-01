@@ -152,7 +152,7 @@ await inject(MKT, 50000)
     before.data.challenges.some(c => c.id === ch.id && c.status === 'created'))
   const view = (await j('GET', '/challenges/' + ch.id, null, cookie1)).data
   ok('challenge view carries frozen rules snapshot',
-    view.rules?.dailyLossPct === 100 && view.rules?.phase1TargetPct === 12 && view.rules?.rulesVersion === 3)
+    view.rules?.dailyLossPct === 100 && view.rules?.phase1TargetPct === 12 && view.rules?.rulesVersion === 4)
 
   /* trading on a not-yet-started challenge is impossible: no account yet */
   const early = await order(cookie1, randomUUID(), { market: MKT, side: 'long', margin: 100, leverage: 1 })
@@ -345,11 +345,12 @@ await inject(MKT, 50000)
   const acc = (await statusOf(ch.id)).demo_account_id
   await inject(MKT, 50000)
   await order(cookie1, acc, { market: MKT, side: 'long', margin: 2000, leverage: 5 })
-  await inject(MKT, 52500)  /* peak ≈ 5611 → floor ≈ 5361.5 (> starting) */
+  await inject(MKT, 52500)  /* new trailing terms lock permanently at the 5000 starting size */
   await sleep(2500)         /* let the loop record the peak */
   const trail = (await pool.query('SELECT * FROM challenge_trailing WHERE challenge_id=$1', [ch.id])).rows[0]
   ok('trailing peak recorded', trail && Number(trail.peak_equity) > 5490, JSON.stringify(trail))
-  await inject(MKT, 51000)  /* equity ≈ 5196 ≤ floor 5361.5 → trailing breach */
+  ok('new trailing floor locks at starting size', Number(trail.trailing_floor) === 5000 && trail.locked_breakeven)
+  await inject(MKT, 49000)  /* equity below the permanent 5000 floor → trailing breach */
   const row = await pollStatus(ch.id, 'failed')
   ok('trailing drawdown breach → challenge FAILED', row.status === 'failed', `status=${row.status}`)
   const ev = (await pool.query(`SELECT detail FROM challenge_events WHERE challenge_id=$1 AND kind='violation' ORDER BY id DESC LIMIT 1`, [ch.id])).rows[0]

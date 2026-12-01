@@ -102,7 +102,7 @@ const tradingDay = () => {
 const controlledEngine = new Engine(pool, prices, { conduct: new ConductService(pool, { now: tradingDay }) })
 const challengeService = new ChallengeService(pool)
 app.use(rewardRoutes({ pool, requireAuth, md: prices }))
-app.use('/admin/rewards', rewardAdminRoutes({ pool, fundedPolicyFrom: '2020-01-01' }))
+app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 let payoutVerifierCalls = 0
 app.use('/admin', adminRoutes({ pool, audit: async () => {}, verifyPayout: async () => { payoutVerifierCalls++; throw new Error('unexpected_verification') } }))
 app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.status ? err.message : 'internal', ...(err.status ? {} : { detail: err.message }) }))
@@ -850,6 +850,9 @@ test('controlled checkout and both Prop lineages use the real evaluation, review
 
   // Constant market-day fixture for the real engine; generated marks never reach a venue.
   const trade = async (user, c, exit, { margin = 500, leverage = 10, sl } = {}) => {
+    const allowedLeverage = c.rules_snapshot.model === 'standard' && c.stage === 0 ? 1 : 2
+    margin = margin * leverage / allowedLeverage
+    leverage = allowedLeverage
     prices.value = '50000'
     const opened = await controlledEngine.submitOrder(user.id, {
       market: 'BTC/USD', side: 'long', order_type: 'market', margin, leverage, ...(sl ? { sl } : {}),
@@ -928,7 +931,7 @@ test('controlled checkout and both Prop lineages use the real evaluation, review
         VALUES ($1,$2,'close',40,$3,now()-make_interval(days => $4))`,
       [instant.demo_account_id, instantOwner.id, SIZE + (daysAgo + 1) * 40, daysAgo])
     } else {
-      const positionId = await trade(instantOwner, instant, 51400, { margin: 300, leverage: 5, sl: 49000 })
+      const positionId = await trade(instantOwner, instant, 51400, { margin: 500, leverage: 5, sl: 49000 })
       await pool.query(`UPDATE trading_ledger SET ts=ts-make_interval(days => $2) WHERE position_id=$1`, [positionId, daysAgo])
     }
   }
@@ -971,10 +974,10 @@ const seedPlans = () => execFileSync(process.execPath, [fileURLToPath(new URL('.
 const stored = async slug => (await pool.query(`SELECT configuration FROM challenge_plans WHERE slug=$1`, [slug])).rows[0].configuration
 const store = (slug, configuration) => pool.query(`UPDATE challenge_plans SET configuration=$2 WHERE slug=$1`, [slug, JSON.stringify(configuration)])
 
-test('every catalog plan is at catalog v4 with no plan leverage cap', () => {
+test('every catalog plan is at catalog v5 with the model matrix', () => {
   for (const { slug, configuration } of PLAN_SEEDS) {
-    assert.equal(configuration.catalogVersion, 4, slug)
-    assert.equal(configuration.referenceLeverageX, null, slug)
+    assert.equal(configuration.catalogVersion, 5, slug)
+    assert.deepEqual(configuration.referenceLeverageX, slug === 'free-trial' ? null : {forex:slug === 'instant' ? 50 : 100,metals:slug === 'instant' ? 10 : 30,energies:10,indices:slug === 'instant' ? 10 : 20,crypto:2}, slug)
   }
 })
 
@@ -985,14 +988,14 @@ test('a row still holding the retired 5× at v3 is replaced; a newer owner edit 
     await store('standard', { ...catalog, catalogVersion: 3, referenceLeverageX: 5 })
     seedPlans()
     const replaced = await stored('standard')
-    assert.equal(replaced.referenceLeverageX, null)
-    assert.equal(replaced.catalogVersion, 4)
+    assert.deepEqual(replaced.referenceLeverageX, {forex:100,metals:30,energies:10,indices:20,crypto:2})
+    assert.equal(replaced.catalogVersion, 5)
 
-    await store('standard', { ...catalog, catalogVersion: 5, referenceLeverageX: 10 })
+    await store('standard', { ...catalog, catalogVersion: 6, referenceLeverageX: 10 })
     seedPlans()
     const kept = await stored('standard')
     assert.equal(kept.referenceLeverageX, 10, 'an owner edit at a higher version stays')
-    assert.equal(kept.catalogVersion, 5)
+    assert.equal(kept.catalogVersion, 6)
   } finally {
     await store('standard', { ...catalog, catalogVersion: 3 }); seedPlans()
   }

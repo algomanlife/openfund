@@ -1,0 +1,82 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import pg from 'pg'
+import { Engine } from '../engine.js'
+import { ChallengeService, normalizeRules } from '../evaluation.js'
+import { shiftRiskBasis } from '../rewards.js'
+import { D } from '../trading-math.js'
+import { PLAN_SEEDS } from '../plan-catalog.js'
+const url=process.env.DATABASE_URL
+if (!/test|audit|_ci/.test(url || '')) throw Error('Use a disposable test DATABASE_URL')
+test('FP engine: preview, market and pending fills, partial close, caps and old snapshots', async () => {
+  const pool=new pg.Pool({connectionString:url})
+  const metas=new Map([
+    ['EUR/USD',{symbol:'EUR/USD',base:'EUR',quote:'USD',group:'forex',maxLeverage:1000,sizePrecision:8}],
+    ['ETH/USD',{symbol:'ETH/USD',base:'ETH',quote:'USD',group:'crypto',maxLeverage:1000,sizePrecision:8,pricePrecision:2}],
+    ['SPX/USD',{symbol:'SPX/USD',base:'SPX',quote:'USD',group:'indices',maxLeverage:1000,sizePrecision:8}],
+  ])
+  const marks=new Map([['EUR/USD',1.1],['ETH/USD',2600],['SPX/USD',30000]])
+  const md={markets:metas,marketMeta:s=>metas.get(s),mark:s=>({mark:String(marks.get(s)),at:Date.now()}),tradeable:s=>({ok:true,mark:String(marks.get(s)),meta:metas.get(s)})}
+  const engine=new Engine(pool,md), service=new ChallengeService(pool)
+  const ids=[]
+  try {
+    const {rows:[plan]}=await pool.query("SELECT id FROM challenge_plans WHERE slug='standard'")
+    const create=async(funded=false,old=false,instant=false)=>{
+      const {rows:[u]}=await pool.query('INSERT INTO openfund_users(wallet_address) VALUES($1) RETURNING id',['0x'+crypto.randomBytes(20).toString('hex')]);ids.push(u.id)
+      const snapshot=normalizeRules({...PLAN_SEEDS.find(p=>p.slug===(instant?'instant':'standard')).configuration,conduct:{}})
+      snapshot.funded=funded;snapshot.conduct={};if(old){delete snapshot.fpParityVersion;snapshot.rulesVersion=3;snapshot.referenceLeverageX=null}
+      const {rows:[c]}=await pool.query(`INSERT INTO openfund_challenges(user_id,challenge_plan_id,status,account_size_usd,stage,rules_snapshot) VALUES($1,$2,'created',100000,$3,$4) RETURNING *`,[u.id,plan.id,funded?0:1,JSON.stringify(snapshot)])
+      const db=await pool.connect();try{await db.query('BEGIN');await service.startTx(db,c);await db.query('COMMIT')}finally{db.release()}
+      const challenge=(await pool.query('SELECT * FROM openfund_challenges WHERE id=$1',[c.id])).rows[0]
+      return {user:u.id,account:challenge.demo_account_id,challenge}
+    }
+    const a=await create()
+    const req={market:'EUR/USD',side:'long',order_type:'market',size_mode:'lots',lots:'1',leverage:100}
+    const preview=await engine.previewOrder(a.user,req,a.account)
+    assert.equal(preview.open_fee,'5');assert.equal(preview.required_margin,'1100')
+    const opened=await engine.submitOrder(a.user,req,crypto.randomUUID(),a.account)
+    assert.equal(opened.ok,true);assert.equal(Number(opened.position.open_fee),5)
+    await engine.closePosition(a.user,opened.position.id,{fraction:'0.5',idempotencyKey:crypto.randomUUID()})
+    const closeRows=(await pool.query("SELECT close_fee FROM trading_positions WHERE account_id=$1 AND status<>'open'",[a.account])).rows
+    assert.equal(Number(closeRows[0].close_fee),2.5)
+    const excess=await engine.submitOrder(a.user,{market:'ETH/USD',side:'long',margin:2601,leverage:2},crypto.randomUUID(),a.account)
+    assert.equal(excess.ok,false);assert.equal(excess.reason,'above_lot_max')
+    const m=await create(true)
+    const tierReq={market:'SPX/USD',side:'long',size_mode:'quantity',quantity:'0.5',leverage:50,order_type:'limit',target_price:30000}
+    const tierPreview=await engine.previewOrder(m.user,tierReq,m.account)
+    assert.equal(tierPreview.required_margin,'1040');assert.equal(tierPreview.open_fee,'0')
+    const pending=await engine.submitOrder(m.user,tierReq,crypto.randomUUID(),m.account)
+    assert.equal(pending.pending,true)
+    engine.running=true
+    await engine.loop()
+    engine.running=false
+    const pos=(await pool.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'",[m.account])).rows[0]
+    assert.ok(pos);assert.equal(Number(pos.margin),1040);assert.equal(Number(pos.quantity),0.5)
+    const old=await create(false,true)
+    const legacy=await engine.previewOrder(old.user,{market:'ETH/USD',side:'long',margin:100,leverage:20},old.account)
+    assert.equal(legacy.open_fee,'0.7')
+    const instant=await create(true,false,true)
+    const beforeSnapshot=JSON.stringify(instant.challenge.rules_snapshot)
+    await service.observeEquityTx(pool,instant.challenge,'105000','105000')
+    const locked=(await pool.query('SELECT * FROM challenge_trailing WHERE challenge_id=$1',[instant.challenge.id])).rows[0]
+    assert.equal(Number(locked.trailing_floor),100000);assert.equal(locked.locked_breakeven,true)
+    await shiftRiskBasis(pool,instant.challenge,103000,D(-2000))
+    const afterReward=(await pool.query('SELECT * FROM challenge_trailing WHERE challenge_id=$1',[instant.challenge.id])).rows[0]
+    assert.equal(afterReward.trailing_floor,locked.trailing_floor);assert.equal(afterReward.peak_equity,locked.peak_equity);assert.equal(afterReward.locked_breakeven,true)
+    await service.observeEquityTx(pool,instant.challenge,'150000','150000')
+    const later=(await pool.query('SELECT * FROM challenge_trailing WHERE challenge_id=$1',[instant.challenge.id])).rows[0]
+    assert.equal(later.trailing_floor,locked.trailing_floor);assert.equal(later.locked_breakeven,true)
+    assert.equal(JSON.stringify((await pool.query('SELECT rules_snapshot FROM openfund_challenges WHERE id=$1',[instant.challenge.id])).rows[0].rules_snapshot),beforeSnapshot)
+
+  } finally {
+    await engine.stop()
+    for(const id of ids) {
+      await pool.query('DELETE FROM trading_ledger WHERE user_id=$1',[id])
+      await pool.query('DELETE FROM position_close_requests WHERE account_id IN (SELECT id FROM demo_accounts WHERE user_id=$1)',[id])
+      await pool.query('DELETE FROM trading_positions WHERE user_id=$1',[id])
+      await pool.query('DELETE FROM trading_orders WHERE user_id=$1',[id])
+    }
+    await pool.end()
+  }
+})

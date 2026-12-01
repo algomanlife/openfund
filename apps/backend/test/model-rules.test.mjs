@@ -136,7 +136,7 @@ test('M12 strike system: 2 strikes halve the split, 3 → 20%, 4 → none', () =
 
 test('M13 rules snapshot v3 carries the approved model policy; older terms are untouched', () => {
   const std = normalizeRules(PLAN_SEEDS.find(p => p.slug === 'standard').configuration)
-  assert.equal(std.rulesVersion, 3); assert.equal(std.model, 'standard'); assert.equal(std.referenceLeverageX, null)
+  assert.equal(std.rulesVersion, 4); assert.equal(std.model, 'standard'); assert.deepEqual(std.referenceLeverageX, {forex:100,metals:30,energies:10,indices:20,crypto:2})
   assert.deepEqual(std.rewardCycles.map(c => c.key), ['weekly', 'biweekly', 'on_demand'])
   assert.equal(std.dailyLossVariant, 'default'); assert.equal(std.minTradingDays, 3)
   const reduced = normalizeRules(PLAN_SEEDS.find(p => p.slug === 'standard').configuration, { dailyLossVariant: 'reduced' })

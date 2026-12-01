@@ -134,3 +134,7 @@ catalog version is higher. It runs on every API start (`render.yaml`
 `startCommand`, enforced by `npm run validate:blueprint`), so a catalog version
 bump reaches production with the next deploy. Catalog v4 (2026-11-29) changes no
 term; it replaces rows that still held the retired 5× reference leverage.
+
+## Task FP financial boundary
+
+New paid rules snapshots use [ADR 0072](../decisions/0072-fundingpips-parity.md). Catalog leverage is an asset-class matrix. Previous snapshots retain their original interpretation. No new payout-cycle table overrides the model catalog.

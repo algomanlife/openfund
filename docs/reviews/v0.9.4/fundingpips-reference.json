@@ -240,6 +240,7 @@
     "Current Flex article says 10%/8% and 80% variant; the explicitly labelled Legacy Rules page says 10%/6% and 85%. Do not combine generations.",
     "Current footer additionally links 1 Step Lite and 2 Step Lite. Their unverified terms are outside this seven-row historical mapping.",
     "Openfund has four active catalog entries, not seven offers. This reference adds no sellable plan and changes no snapshot.",
-    "Openfund reference leverage is not adopted: its own Prop caps remain 50x conventional assets, 20x BTC/ETH and 15x other crypto."
-  ]
+    "Task FP adopts official model/phase leverage for new paid snapshots (ADR 0072); historical snapshots retain issued terms."
+  ],
+  "caveats": []
 }

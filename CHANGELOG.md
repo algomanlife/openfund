@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Task FP: new paid snapshots adopt model/phase leverage, cumulative Master margin,
+  lot caps and commission; Instant reward cushion and largest-trade eligibility;
+  permanent trailing lock. Preserve historical snapshots and remove the alternate
+  new-sale funded payout override. Source only; no deployment.
+
+
 - Show selected-plan availability from the authoritative public catalog, clear obsolete claims on request failure, preserve conditional checkout review and replace exact stale purchase-open CMS defaults across eight locales. Add an isolated seven-model field comparison without changing commercial offers or account rules.
 
 - Make native desktop chart acceptance reproducible with the existing recorded Gains fixture on a read-only loopback transport; retain explicit external-data mode and all chart/security assertions.

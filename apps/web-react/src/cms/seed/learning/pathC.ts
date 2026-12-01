@@ -534,8 +534,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'Friction has to be subtracted before a day looks acceptable, so it is worth being precise about which numbers are whose. The simulated trading environment in this release uses documented simulation values - a 0.035% taker setting, a 0.05% maker setting, a 0.012% funding setting and a spread of 0.005% to 0.02% depending on the market. Those describe the simulator, not a venue’s price list, and they are not commercial fees.',
-            'اصطکاک باید پیش از قابل‌قبول شدنِ یک روز کم شود، پس ارزش دارد دقیق باشی که این اعداد متعلق به چه چیزی‌اند. محیطِ معاملاتیِ شبیه‌سازی‌شدهٔ این نسخه از مقادیرِ مستندِ شبیه‌سازی استفاده می‌کند: ۰٫۰۳۵٪ برای taker، ۰٫۰۵٪ برای maker، ۰٫۰۱۲٪ برای funding و اسپرد ۰٫۰۰۵٪ تا ۰٫۰۲٪ بسته به بازار. این‌ها شبیه‌ساز را توصیف می‌کنند، نه تعرفهٔ یک صرافی، و کارمزدِ تجاری نیستند.'
+            'Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.',
+            'استاندارد و تک‌مرحله‌ای: فارکس و فلزات ۵ دلار در هر لات. آنی: ۷ دلار در هر لات. انرژی و شاخص‌ها: بدون کمیسیون. رمزارز: لات × قیمت × ۰٫۰۴٪. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'
           )
         },
         {

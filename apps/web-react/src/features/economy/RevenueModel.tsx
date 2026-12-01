@@ -159,27 +159,6 @@ export default function RevenueModel() {
         </div>
         <p className="econ-source">{t('The live figures for each item are on the Transparency page; this page explains the model and never shows them as scenario output.', 'اعداد واقعی هر مورد در صفحهٔ شفافیت است؛ این صفحه مدل را توضیح می‌دهد و آن‌ها را به‌عنوان خروجی سناریو نشان نمی‌دهد.')[locale]} <Link className="text-link" to={`/${locale}/transparency`}>{labels.transparency[locale]} <DirArrow kind="external" /></Link></p>
       </section>
-      <section className="econ-section" id="payout-policy">
-        <h2>{t('Funded payout policy', 'سیاست پرداخت حساب فاندد')[locale]}</h2>
-        <p>{t('These terms describe the planned policy for newly activated accounts. Existing accounts follow their issued terms. Staff review each request and record verified manual settlement.', 'این جدول سیاست برنامه‌ریزی‌شده برای حساب‌های تازه فعال‌شده را نشان می‌دهد. حساب‌های موجود تابع شرایط زمان صدور خود هستند. کارکنان هر درخواست را بررسی و تسویهٔ دستی تأییدشده را ثبت می‌کنند.')[locale]}</p>
-        <div className="info-table-wrap"><table>
-          <thead><tr>
-            <th scope="col">{t('Cycle', 'چرخه')[locale]}</th>
-            <th scope="col">{t('Trader', 'معامله‌گر')[locale]}</th>
-            <th scope="col">{t('Eligible IB', 'IB واجد شرایط')[locale]}</th>
-            <th scope="col">{t('Openfund without eligible IB', 'اوپن‌فاند در نبود IB واجد شرایط')[locale]}</th>
-          </tr></thead>
-          <tbody>{([
-            [t('7 days', '۷ روز'), 75], [t('14 days', '۱۴ روز'), 85],
-            [t('21 days', '۲۱ روز'), 90], [t('Monthly', 'ماهانه'), 100],
-          ] as const).map(([cycle, trader]) => <tr key={cycle.en}>
-            <th scope="row">{cycle[locale]}</th>
-            {[trader, 100 - trader, 100 - trader].map((share, index) =>
-              <td key={index}>{number(share / 100, locale, { style: 'percent' })}</td>)}
-          </tr>)}</tbody>
-        </table></div>
-        <p>{t('On 1,000 DAI of eligible profit in a 7-day cycle, the trader receives 750 DAI and the eligible IB receives 250 DAI. If there is no eligible IB, Openfund retains 250 DAI. An ordinary referral may earn a purchase commission under its own terms. An IB may qualify separately for funded payout participation after the trader payment is verified.', 'از ۱٬۰۰۰ دای سود واجد شرایط در چرخهٔ ۷روزه، تریدر ۷۵۰ دای و IB واجد شرایط ۲۵۰ دای دریافت می‌کنند. اگر IB واجد شرایط وجود نداشته باشد، ۲۵۰ دای سهم اوپن‌فاند است. معرفی عادی می‌تواند طبق شرایط خودش کمیسیون خرید داشته باشد. سهم IB از پرداخت فاندد تنها پس از تأیید پرداخت تریدر واجد شرایط تسویه می‌شود.')[locale]}</p>
-      </section>
       <section className="econ-section" id="research"><div className="section-top"><div><span className="eyebrow">06 / {t('INDUSTRY RESEARCH', 'پژوهش صنعت')[locale]}</span><h2>{t('Single firms, not averages.', 'آمار یک شرکت، نه میانگین صنعت.')[locale]}</h2></div></div>
         <p className="econ-msg">{t('Prop-trading firms rarely publish audited outcome data. Each figure below belongs to one publisher, scope and definition, and must not be read as an industry average.', 'شرکت‌های پراپ به‌ندرت دادهٔ حسابرسی‌شدهٔ نتایج منتشر می‌کنند. هر عدد زیر متعلق به یک ناشر، دامنه و تعریف مشخص است و نباید میانگین صنعت تلقی شود.')[locale]}</p>
         <ol className="econ-sources">{SOURCES.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name[locale]}</a><br />{s.note[locale]}</li>)}</ol>

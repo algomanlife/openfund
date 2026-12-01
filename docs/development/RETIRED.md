@@ -27,6 +27,7 @@ Registry updated **2026-12-01**. Status meanings:
 | Geographic runtime redirect generation and region-choice cookie middleware (ADR 0071) | code | retired | 2026-11-30 | Single canonical Render origin; country selects a language only | 0 |
 | Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | code | retired | 2026-11-30 | Single GLOBAL runtime and published CMS snapshot fallback | 0 |
 | TradingView news widget, footer news destination and widget CSP permissions | code | retired | 2026-12-01 | Forex Factory /:locale/news and the existing terminal News tab | 0 |
+| Alternate new-sale funded payout schedule | code | retired | 2026-12-01 | Purchased model reward cycles; ADR 0072 | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -46,6 +47,7 @@ for other statuses it counts the files still in the tree.
 - **geographic-runtime-selection** — Removal is implemented on the v0.9.4 work branch. Regression fixtures may name old cookies and rules to ensure they cannot affect routing. DNS/TLS changes and other stage C surfaces remain pending.
 - **regional-application-selection** — Existing CMS region metadata and known historical seed records remain preserved; clients exclude retired-only content. Database ownership fences remain.
 - **tradingview-news** — Historical news decisions remain dated. Third-party chart-library notices retain their legal authority.
+- **alternate-funded-payout** — Issued historical snapshots remain readable; no new terms override.
 
 ## Historical paths
 

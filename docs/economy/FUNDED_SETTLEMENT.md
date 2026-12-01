@@ -39,24 +39,10 @@ regional handoffs carry the thread with its withdrawal.
 
 ## Policy for new activations
 
-| Cycle | Trader | Eligible attributed IB | Openfund without eligible IB |
-| --- | ---: | ---: | ---: |
-| 7 days | 75% | 25% | 25% |
-| 14 days | 85% | 15% | 15% |
-| 21 days | 90% | 10% | 10% |
-| Monthly | 100% | 0% | 0% |
 
-The public Economy scenario estimates trader and IB obligations from the
-same profit pool. Its modeled 59% treasury and 41% operating allocations
-use sales less modeled refunds. They do not post journal entries.
-
-Fixed-day boundaries are 7, 14 or 21 UTC days from activation. Monthly
-boundaries repeat the activation day and time in UTC. If a month lacks that
-day, its last day applies. The next month uses the original anniversary.
-The next request opens at the first boundary after the prior live request.
-The backend freezes the new catalog on eligible funded accounts and locks
-selection before account activation. Until the owner approves the sales
-terms and sets `FUNDED_PAYOUT_V1_FROM`, existing catalog terms apply.
+New accounts retain the purchased model cycles and splits (Standard 60/80/100,
+One-phase 80/100, Instant 95). No alternate new-sale schedule applies.
+Issued historical cycle arrays remain readable. See [ADR 0072](../decisions/0072-fundingpips-parity.md).
 
 ## IB settlement
 
