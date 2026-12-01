@@ -484,3 +484,11 @@ sequential state-view timing are reported; this is not 2000 concurrent users,
 live-market capacity or a production SLO. Actual native measurements await Actions;
 local CLI safety regressions passed. Local PostgreSQL shared-memory restrictions
 remain an environment limitation.
+
+
+First native engine-load run completed all requested account sizes and financial
+fingerprint checks, then its artifact parse failed because existing engine
+diagnostics were mixed into redirected stdout. The CLI now has an explicit
+--out report path; production engine logging and logic are unchanged. The
+workflow validates that separate JSON artifact, and CLI argument regressions
+cover malformed output options before any database connection.

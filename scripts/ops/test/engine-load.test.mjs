@@ -9,6 +9,8 @@ test('load CLI refuses remote, ambiguous, unauthorized and invalid-size targets 
     { url:'postgres://synthetic@example.test/openfund_load_test', allow:'1', args:['50'], error:/disposable loopback/ },
     { url:'postgres://synthetic@127.0.0.1:55999/production', allow:'1', args:['50'], error:/disposable loopback/ },
     { url:safe, allow:'0', args:['50'], error:/explicitly enabled/ },
+    { url:safe, allow:'1', args:['50','--out'], error:/output path/ },
+    { url:safe, allow:'1', args:['50','--out','unused.json','200'], error:/output path/ },
     ...[['0'],['2501'],['1.5'],['10','10'],['50','20'],['NaN']].map(args => ({ url:safe, allow:'1', args, error:/strictly increasing/ })),
   ]
   for (const c of cases) {

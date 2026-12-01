@@ -8,7 +8,7 @@
  *
  *   OPENFUND_ALLOW_ENGINE_LOAD_FIXTURES=1 \
  *     DATABASE_URL=postgres://localhost:5432/<name>_load_test \
- *     node scripts/ops/engine-load.mjs 200 1000 2500 > load.json
+ *     node scripts/ops/engine-load.mjs 200 1000 2500 --out load.json
  */
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID, randomBytes } from 'node:crypto';
 import os from 'node:os';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const backend = createRequire(path.join(root, 'apps/backend/package.json'));
@@ -26,7 +26,11 @@ const { Engine } = await import(path.join(root, 'apps/backend/engine.js'));
 const url = new URL(process.env.DATABASE_URL || 'postgres://invalid');
 if (!['localhost', '127.0.0.1'].includes(url.hostname) || !/_load_test$/.test(url.pathname)
   || process.env.OPENFUND_ALLOW_ENGINE_LOAD_FIXTURES !== '1') throw Error('Use an explicitly enabled disposable loopback *_load_test database.');
-const sizes = process.argv.slice(2).map(Number);
+const args = process.argv.slice(2), outputIndex = args.indexOf('--out');
+if (outputIndex >= 0 && (outputIndex !== args.length - 2 || !args[outputIndex + 1] || args[outputIndex + 1].startsWith('--')))
+  throw Error('An output path must follow --out as the final argument.');
+const output = outputIndex < 0 ? null : args[outputIndex + 1];
+const sizes = (outputIndex < 0 ? args : args.slice(0, outputIndex)).map(Number);
 if (!sizes.length || sizes.some((n, i) => !Number.isSafeInteger(n) || n < 1 || n > 2500 || (i > 0 && n <= sizes[i - 1])))
   throw Error('Use strictly increasing account counts from 1 through 2500.');
 
@@ -102,11 +106,16 @@ for (const size of sizes) {
 }
 engine.running = false;
 assert.deepEqual(await financialSnapshot(), financialBefore, 'All classified financial table contents must remain unchanged');
-console.log(JSON.stringify({ measuredAt: new Date().toISOString(), node: process.version,
+const report = { measuredAt: new Date().toISOString(), node: process.version,
   environment: { cpu: os.cpus()[0]?.model, cores: os.cpus().length, platform: os.platform(),
     postgres: (await pool.query('SELECT version() AS v')).rows[0].v, poolMax: 10 },
   scope: 'Disposable simulated accounts and deterministic prices; not simultaneous authenticated users, live-market capacity or a production SLO',
   financialTablesUnchanged: true, checkedFinancialTables: financialTables,
   loopIntervalMs: 1000, loopExecution: 'Three manually awaited passes per size; scheduled cadence is not measured',
-  stateSampleMode: 'Sequential reads after the manual passes', markets: MARKETS, results }, null, 2));
+  stateSampleMode: 'Sequential reads after the manual passes', markets: MARKETS, results };
+const json = JSON.stringify(report, null, 2) + '\n';
+// Engine diagnostics remain visible. Write the machine-readable report to its
+// own file so existing engine console output cannot corrupt an artifact.
+if (output) writeFileSync(output, json, { mode: 0o600 });
+else process.stdout.write(json);
 } finally { engine.running = false; try { await engine.stop(); } finally { await pool.end(); } }

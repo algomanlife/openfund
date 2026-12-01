@@ -254,3 +254,7 @@ Results describe this isolated workload; they are not concurrent authenticated
 user capacity, live-market throughput or a production SLO. Native PostgreSQL 17
 measurement runs in its dedicated Actions job because local shared-memory
 permissions prevent initializing the local server.
+
+Use `--out output/engine-load/measurement.json` for the machine-readable report;
+existing engine diagnostics remain on their normal console streams. Redirecting
+all stdout to a JSON file would mix diagnostics with report data.
