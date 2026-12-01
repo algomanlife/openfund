@@ -136,7 +136,8 @@
         "Pay with Wallet and manual transfer",
         "On-chain verification of token, amount and finality",
         "Ledger with partial payments and refunds",
-        "Exactly-once challenge activation; stranded payments reconciled automatically"
+        "Exactly-once challenge activation; stranded payments reconciled automatically",
+        "Selected-plan availability from the current backend catalog; checkout review remains separate from order eligibility"
       ]
     },
     {
@@ -234,7 +235,7 @@
       "href": "docs/backstage/UNIVERSAL_VISUAL_EDITING.md",
       "items": [
         "Directus owns public editorial copy",
-      "Global CMS with a published snapshot fallback; retired regional notices excluded",
+        "Global CMS with a published snapshot fallback; retired regional notices excluded",
         "Visual editing mapped to collection and field",
         "Draft previews stay inside the editor",
         "Financial collections are never editable"

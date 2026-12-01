@@ -6,6 +6,7 @@
   "include": [
     "src/i18n/template.ts",
     "src/i18n/terminology.ts",
-    "src/data/leveragePolicy.ts"
+    "src/data/leveragePolicy.ts",
+    "src/features/purchase/availability.ts"
   ]
 }

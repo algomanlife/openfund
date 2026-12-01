@@ -21,7 +21,7 @@
    Status contract (publication discipline):
    - 'published'  → shown on the landing and in the Rulebook. The
                     commercial terms are the product's published
-                    specification. Challenge purchases are open
+                    specification. Purchase availability is checked per plan in checkout
                     (owner decision 2026-11-30); funded-account
                     payouts are not enabled yet.
    - 'draft'      → internal candidate only; never rendered.

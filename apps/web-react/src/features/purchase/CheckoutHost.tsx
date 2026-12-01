@@ -1,7 +1,10 @@
-import { normalizeLocale, pick } from '../../i18n/locales'
+import { normalizeLocale } from '../../i18n/locales'
 const currentUiLocale = () => normalizeLocale((window as any).ofUiLang ?? (window as any).ofLang, 'fa')
 import { useEffect, useState } from 'react'
 import { apiFetch } from '../../session/useOpenfundSession'
+import { planAvailability } from './availability'
+import { availabilityNote, reviewLabel } from './availabilityCopy'
+import { pickRecord } from '../../i18n/locales'
 import { arrowSvg } from '../../ui/arrows'
 import '../../ui/dir-arrow.css'
 
@@ -10,26 +13,36 @@ import '../../ui/dir-arrow.css'
  * dedicated checkout page (/:locale/checkout).
  *
  * The legacy page's own summary dialog (#selection-dialog, the
- * "start challenge" review) stays
- * untouched. When its confirm button (#dialog-done) is clicked AND the backend
- * reports payments enabled, the customer is taken to the checkout page with the
- * builder's current selection (active preset + #account-value). The legacy files
- * themselves are never modified — the hook is added from the React side.
+ * "start challenge" review) is retained. When its review button is clicked,
+ * the customer is taken to the checkout review page with the
+ * builder's current selection (active preset + #account-value). Availability
+ * presentation is refreshed from the public backend catalog.
  *
  * Also exposes window.__ofOpenCheckout(slug, size) for programmatic use and
- * re-labels the legacy dialog note/button when purchasing is actually enabled.
+ * presents selected-plan availability from the current backend catalog.
+ * Navigation creates no order; checkout and the backend enforce eligibility.
  */
 interface CheckoutRequest { planSlug: string, accountSize: number }
 
 export function CheckoutHost() {
   const [checkout, setCheckout] = useState<CheckoutRequest | null>(null)
-  const [paymentsEnabled, setPaymentsEnabled] = useState(false)
+  const [catalog, setCatalog] = useState<unknown>(undefined)
 
-  /* probe purchase availability (cheap; unauthenticated returns the catalog gate) */
+  /* Public authoritative catalog only: never infer sales readiness from CMS. */
   useEffect(() => {
-    void apiFetch('/purchases/plans').then(r => {
-      if (r.ok) setPaymentsEnabled(!!r.data?.paymentsEnabled)
-    }).catch(() => {})
+    let active = true, sequence = 0
+    const refresh = async () => {
+      const attempt = ++sequence
+      try {
+        const response = await apiFetch('/purchases/plans', { cache: 'no-store' })
+        if (active && attempt === sequence) setCatalog(response.ok ? response.data : null)
+      } catch { if (active && attempt === sequence) setCatalog(null) }
+    }
+    void refresh()
+    const timer = setInterval(() => { if (!document.hidden) void refresh() }, 60000)
+    const focus = () => { void refresh() }
+    addEventListener('focus', focus)
+    return () => { active = false; sequence++; clearInterval(timer); removeEventListener('focus', focus) }
   }, [])
 
   /* programmatic entry point */
@@ -41,32 +54,40 @@ export function CheckoutHost() {
     return () => { if (w.__ofOpenCheckout) delete w.__ofOpenCheckout }
   }, [])
 
-  /* re-label the legacy dialog when purchasing is enabled (fa/en via ofLang) */
+  /* Keep the selected plan's actual state visible as the builder changes. */
   useEffect(() => {
-    if (!paymentsEnabled) return
     const relabel = () => {
       const root = document.getElementById('builder')
       if (!root?.isConnected) return
-      /* displayed locale (ofUiLang: fa/en/ar/ru/zh-CN) */
       const locale = currentUiLocale()
-      const note = document.querySelector('#selection-dialog .dialog-note') as HTMLElement | null
+      const slug = document.querySelector<HTMLElement>('.account-presets [data-preset].active')?.dataset.preset || ''
+      const state = planAvailability(catalog, slug)
+      const message = pickRecord(locale, availabilityNote[state])
+      for (const selector of ['#selection-dialog .dialog-note', '.sample-note', '#challenge-order p:last-child']) {
+        const node = document.querySelector<HTMLElement>(selector)
+        if (!node) continue
+        if (node.textContent !== message) node.textContent = message
+        node.dataset.availability = state
+      }
       const done = document.getElementById('dialog-done')
-      const sample = document.querySelector('.sample-note') as HTMLElement | null
-      const orderNote = document.querySelector('#challenge-order p:last-child') as HTMLElement | null
-      if (note) note.textContent = pick(locale, 'با ادامه، سفارش پرداخت روی زنجیره ایجاد و پس از تأیید سرور، حساب چالش فعال می‌شود.', 'Continuing creates a server-priced order; the challenge account is provisioned after on-chain payment is verified.')
-      if (done) { done.textContent = pick(locale, 'ادامه و پرداخت', 'Continue to payment'); done.insertAdjacentHTML('beforeend', ` ${arrowSvg('forward')}`) }
-      if (sample) sample.textContent = pick(locale, 'هزینهٔ ارزیابی یک‌باره است. پرداخت روی زنجیره انجام و پس از تأیید سرور، چالش فعال می‌شود؛ حساب فاندشده با سهم سود تا ۸۰٪ — و در چلنج آنی تا ۹۵٪.', 'The evaluation fee is one-time. Payment settles on-chain; the challenge activates after server verification. Funded accounts carry up to an 80% profit split — 95% on the Instant challenge.')
-      if (orderNote) orderNote.textContent = pick(locale, 'پس از پرداخت و تأیید، چالش فعال می‌شود.', 'The challenge activates after payment is verified.')
+      const label = pickRecord(locale, reviewLabel)
+      if (done && done.textContent?.trim() !== label) {
+        done.textContent = label
+        done.insertAdjacentHTML('beforeend', ` ${arrowSvg('forward')}`)
+      }
     }
     relabel()
-    const timer = setInterval(relabel, 2000) /* legacy re-renders (locale switch, CMS) may restore old labels */
+    const observer = new MutationObserver(relabel)
+    for (const selector of ['#builder', '#selection-dialog']) {
+      const root = document.querySelector(selector)
+      if (root) observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
+    }
     addEventListener('of-language', relabel)
-    return () => { clearInterval(timer); removeEventListener('of-language', relabel) }
-  }, [paymentsEnabled])
+    return () => { observer.disconnect(); removeEventListener('of-language', relabel) }
+  }, [catalog])
 
   /* intercept the legacy dialog confirm button */
   useEffect(() => {
-    if (!paymentsEnabled) return
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
       if (target?.id !== 'dialog-done') return
@@ -79,7 +100,7 @@ export function CheckoutHost() {
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
-  }, [paymentsEnabled])
+  }, [])
 
   /* one checkout implementation: the dedicated page. A full document
      navigation, because leaving the legacy landing runtime reloads anyway. */

@@ -593,3 +593,26 @@ three-link primary-menu expectation. Its strict ordered expectation now
 includes the newly requested internal news link. The real-news browser test
 also compares a genuinely populated Actual/Forecast/Previous release,
 in addition to the first event (which may be an untimed-value speech).
+
+
+## Selected-plan availability and isolated reference comparison
+
+The legacy bridge previously inferred purchase readiness from paymentsEnabled
+alone. It now displays the exact selected plan’s authoritative catalog state,
+uses no-store reads, refreshes on focus and rejects obsolete response ordering.
+Failure clears the prior claim. Review navigation creates no order; backend
+financial controls and checkout eligibility are unchanged. Exact former
+purchase-open defaults are mapped conditionally in all eight locales, while
+editor changes and remaining financial disclosures are retained.
+
+Actual React/DOM tests cover changing selection, failed refresh and older
+responses; the classifier is added to the full-strict leaf slice. Local
+checkout tests passed 15 cases, market/retired-copy tests 19, public-content
+tests 49, plan/reference tests 10 and full plus strict-leaf TypeScript passed.
+
+The isolated comparison retains every seven-model source observation and
+each complete mapped catalog configuration. It reports absent Pro/Flex/Labs
+models, direct differences and explicit unverified/variant-review fields.
+Paid source prices remain unverified; no active price, leverage, offer,
+purchase control or rules_snapshot is changed. Mutation/drift fixtures
+assert that the commercial seeds remain untouched.

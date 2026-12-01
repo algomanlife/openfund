@@ -8,7 +8,7 @@ import type { LearningPathContent } from '../../contentTypes'
  *  stay inside the verified set - Prop Trading today runs one server-side
  *  simulated account (since ADR 0062 a requested Free Trial or a purchased challenge, not an automatic demo) and
  *  priced from live Open Oracle prices, with no deposits, withdrawals,
- *  refills or resets; challenge purchases are open (owner decision 2026-11-30)
+ *  refills or resets; purchase availability is checked per plan in checkout (owner decision 2026-11-30)
  *  while funded-account payouts are not enabled in this release, so every
  *  figure quoted below is a published term of record. NOT imported by the app
  *  at runtime. */
@@ -104,8 +104,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Openfund status: challenge purchases are open, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.',
-            'وضعیت اوپن‌فاند: خریدِ چلنج باز است، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.'
+            'Openfund status: purchase availability is checked per plan in checkout, funded-account payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Open Oracle prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.',
+            'وضعیت اوپن‌فاند: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، برداشتِ حساب فاندشده در این نسخه فعال نیست و پیش از عرضه، قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. آنچه امروز کار می‌کند یک حسابِ شبیه‌سازی‌شدهٔ free_demo در سمت سرور است، به ازای هر کاربر یکی، یک‌بار با ۱۰۰٬۰۰۰ دای مجازی تأمین شده و از قیمت زندهٔ Open Oracle قیمت‌گذاری می‌شود؛ بدون واریز، برداشت، شارژِ مجدد یا بازنشانی. سودِ دمو پولی نیست که به معامله‌گر بدهکار باشند، و معاملهٔ دمو واجدِ شرایط شدن برای حساب فاندشده را اثبات نمی‌کند. هر عددی در این مسیر، شرطِ منتشرشده و مرجع است.'
           )
         },
         { type: 'h2', text: text('Read the stage as a list of conditions', 'مرحله را فهرستی از شرایط بخوان') },
@@ -225,8 +225,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'All four structures above are published terms of record for Openfund; challenge purchases are open, while funded-account payouts are not enabled in this release. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.',
-            'همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ خریدِ چلنج باز است، اما برداشتِ حساب فاندشده در این نسخه فعال نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.'
+            'All four structures above are published terms of record for Openfund; purchase availability is checked per plan in checkout, while funded-account payouts are not enabled in this release. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.',
+            'همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده در این نسخه فعال نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.'
           )
         },
         {
@@ -320,8 +320,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Challenge purchases are open, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.',
-            'هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. خریدِ چلنج باز است و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.'
+            'Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Purchase availability is checked per plan in checkout, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.',
+            'هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.'
           )
         },
         {
@@ -433,8 +433,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Nothing in this lesson is active in the current release: challenge purchases are open, but funded-account payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.',
-            'هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: خریدِ چلنج باز است، اما برداشتِ حساب فاندشده فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.'
+            'Nothing in this lesson is active in the current release: purchase availability is checked per plan in checkout, but funded-account payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.',
+            'هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.'
           )
         },
         { type: 'h2', text: text('Turning the conditions into a routine', 'تبدیلِ شرایط به یک روتین') },

@@ -1,5 +1,6 @@
 /* Generates informational research only. Never imported by commercial code. */
 import fs from 'node:fs'
+import { compareReferenceCatalog } from './catalog-reference-diff.mjs'
 const input = 'docs/reviews/v0.9.4/fundingpips-reference.json'
 const output = 'docs/reviews/v0.9.4/RULEBOOK_COMPARISON.md'
 const reference = JSON.parse(fs.readFileSync(input, 'utf8'))
@@ -33,7 +34,21 @@ const lines = [
   '', 'Machine-readable source: [fundingpips-reference.json](fundingpips-reference.json).',
   'Regenerate with node scripts/reviews/rulebook-reference.mjs --write; --check rejects drift.', '',
 ]
+const comparison = compareReferenceCatalog(reference)
+lines.push('## Field comparison against the existing catalog', '',
+  'All seven source observations and complete mapped catalog configurations are retained in [catalog-reference-diff.json](catalog-reference-diff.json).',
+  'DIFFERENT describes an observed difference, not authority to alter Openfund. Unverified prices stay unverified; textual variants require review.', '',
+  '| Reference model | Existing catalog model | Observed differences | Unverified / variant review |',
+  '| --- | --- | --- | --- |',
+  ...comparison.models.map(row => '| ' + row.reference.name + ' | ' + (row.catalog?.slug ?? 'NO CATALOG MODEL') + ' | ' +
+    (row.catalog ? row.fields.filter(f => f.status === 'DIFFERENT').map(f => f.field).join(', ') || 'No direct numeric difference' : 'Entire model absent; no sellable offer created') + ' | ' +
+    (row.catalog ? row.fields.filter(f => !['MATCH', 'DIFFERENT'].includes(f.status)).map(f => f.field + ': ' + f.status).join(', ') : 'All reference fields retained for isolated review') + ' |'), '')
 const rendered = lines.join('\n')
-if (process.argv.includes('--write')) fs.writeFileSync(output, rendered)
-else if (fs.readFileSync(output, 'utf8') !== rendered) throw Error('Rulebook reference report is stale')
-console.log('Seven-model informational reference and provenance validated')
+const comparisonFile = 'docs/reviews/v0.9.4/catalog-reference-diff.json'
+const comparisonText = JSON.stringify(comparison, null, 2) + '\n'
+if (process.argv.includes('--write')) { fs.writeFileSync(output, rendered); fs.writeFileSync(comparisonFile, comparisonText) }
+else {
+  if (fs.readFileSync(output, 'utf8') !== rendered) throw Error('Rulebook reference report is stale')
+  if (fs.readFileSync(comparisonFile, 'utf8') !== comparisonText) throw Error('Catalog comparison is stale')
+}
+console.log('Seven-model isolated source/catalog comparison and provenance validated')

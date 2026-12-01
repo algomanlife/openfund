@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show selected-plan availability from the authoritative public catalog, clear obsolete claims on request failure, preserve conditional checkout review and replace exact stale purchase-open CMS defaults across eight locales. Add an isolated seven-model field comparison without changing commercial offers or account rules.
+
 - Make native desktop chart acceptance reproducible with the existing recorded Gains fixture on a read-only loopback transport; retain explicit external-data mode and all chart/security assertions.
 
 - Replace remaining public news destinations with the internal Forex Factory news page and the shared terminal News tab; remove obsolete news CSP allowances and add actual rendered all-locale browser acceptance.

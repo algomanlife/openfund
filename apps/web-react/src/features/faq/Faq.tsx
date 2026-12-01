@@ -111,8 +111,8 @@ export default function Faq() {
       <aside className="info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{text(
-          'Numbers that appear in the answers are the published challenge terms of record. Challenge purchases are open; funded-account payouts are not enabled in this release — where something is not decided yet, the answer says so.',
-          'عددهای پرسش‌ها همان شرایط منتشرشده و مرجع چلنج‌هاست. خرید چلنج باز است؛ برداشت از حساب فاندشده در این نسخه فعال نیست — و هرجا هنوز تصمیمی نیست، پاسخ همان را می‌گوید.')[locale]}</p>
+          'Numbers that appear in the answers are the published challenge terms of record. Purchase availability is checked per plan in checkout; funded-account payouts are not enabled in this release — where something is not decided yet, the answer says so.',
+          'عددهای پرسش‌ها همان شرایط منتشرشده و مرجع چلنج‌هاست. دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود؛ برداشت از حساب فاندشده در این نسخه فعال نیست — و هرجا هنوز تصمیمی نیست، پاسخ همان را می‌گوید.')[locale]}</p>
       </aside>
 
       <div className="faq-layout" ref={containerRef}>

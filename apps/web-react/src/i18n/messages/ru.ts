@@ -1,6 +1,12 @@
 /* Russian interface strings, keyed by the English source text. Trading
    symbols, tickers, currency codes and numbers are never translated. */
 export const ru: Record<string, string> = {
+  "Checking this plan\u2019s availability\u2026": "Проверяем доступность этого плана…",
+  "Availability could not be verified. Check current requirements in checkout.": "Доступность не подтверждена. Проверьте текущие условия на странице покупки.",
+  "This plan is unavailable under the current eligibility checks. Checkout shows the reasons.": "Этот план недоступен по текущим проверкам условий. Причины указаны на странице покупки.",
+  "Payments are disabled on the server. Checkout remains available for reviewing this plan.": "Платежи отключены на сервере. План можно просмотреть на странице покупки.",
+  "Review this plan in checkout. The server verifies price and eligibility before an order is created.": "Проверьте план на странице покупки. Сервер проверит цену и условия до создания заказа.",
+  "Review plan": "Проверить план",
   "Economic news": "Экономические новости",
   "Historical and upcoming economic events from Forex Factory.": "Прошедшие и предстоящие экономические события Forex Factory.",
   "Forex Factory economic calendar": "Экономический календарь Forex Factory",
