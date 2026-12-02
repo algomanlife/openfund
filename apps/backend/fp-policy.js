@@ -3,6 +3,7 @@
  * and positions keep their original financial interpretation. */
 import Decimal from 'decimal.js'
 import { contractSpec } from './contract-specs.js'
+import { COMMISSION, perLotUsd } from '../../packages/openfund-commission/index.mjs'
 const D = v => new Decimal(v)
 export const FP_LEVERAGE = Object.freeze({
   standard: { evaluation: { forex: 100, metals: 30, energies: 10, indices: 20, crypto: 2 }, master: { forex: 100, metals: 50, energies: 50, indices: 50, crypto: 1 } },
@@ -63,8 +64,9 @@ export function fpCommission(meta, market, quantity, price, model) {
   if (!asset) return null
   if (!spec.available) fail('fp_instrument_unavailable')
   const lots = D(quantity).div(spec.contractSize)
-  if (asset === 'crypto') return lots.times(price).times('0.0004')
-  return ['forex','metals'].includes(asset) ? lots.times(model === 'instant' ? 7 : 5) : D(0)
+  /* the schedule the Rulebook publishes (packages/openfund-commission, OPS NEW2) */
+  if (asset === 'crypto') return lots.times(price).times(D(COMMISSION.cryptoNotionalPct).div(100))
+  return COMMISSION.perLotClasses.includes(asset) ? lots.times(perLotUsd(model)) : D(0)
 }
 /** One calculation for preview, submission and pending fills in every size mode;
  *  null when no FundingPips class applies (the Openfund path governs). */

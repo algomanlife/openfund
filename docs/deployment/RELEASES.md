@@ -181,6 +181,11 @@ At the 19:52 UTC checkpoint, the v0.2.0 official manifest reports frontend hash 
 
 Release artifacts also include `verification.json`, `SHA256SUMS` and release status notes. Deployment reports are separate immutable workflow artifacts; a published package is never silently relabelled as deployed. HTTP diagnostics expose build metadata only.
 
+`npm run ops:identity` (OPS I1, read-only) compares the newest release tag, `main`, `/version`, the served web
+manifest, Backstage `/health`, CMS health, `render.yaml` and `docs/status/status.json`, and separates implemented,
+tested, merged, released, deployed and verified. It never reports a manifest commit as deployed without runtime
+evidence and names a stale manifest explicitly ([OPS_I1.md](../reviews/v0.9.4/OPS_I1.md)).
+
 ## GitHub and Render configuration
 
 ### Verified candidate deployment without publication
