@@ -129,8 +129,9 @@ export const chainReady = c => {
  * and what else blocks DePay. Names and missing-field labels only — never a
  * secret value (RPC URLs and keys are reported as present/absent).
  */
-export function paymentReadinessReport(env = process.env) {
+export function paymentReadinessReport(env = process.env, { methods = null } = {}) {
   const problems = []
+  const depayNewPayments = methods?.depay?.enabled ?? env.PAYMENT_DEPAY_NEW_PAYMENTS === 'true'
   const multiRpcLabel = env.PURCHASE_PAYMENT_CHAINS ? 'rpc (PURCHASE_RPC_URLS)' : 'rpc (PURCHASE_RPC_URL)'
   const chains = paymentChains().map(c => {
     const missing = []
@@ -138,7 +139,7 @@ export function paymentReadinessReport(env = process.env) {
     if (!c.token && (isProd() || c.solana)) missing.push('token')
     if (!c.rpcUrl && isProd()) missing.push(multiRpcLabel)
     const warnings = []
-    if (!c.solana && c.token && !c.routers.length) warnings.push('no DePay router configured: DePay router/swap payments will be rejected (unapproved_contract)')
+    if (depayNewPayments && !c.solana && c.token && !c.routers.length) warnings.push('no DePay router configured: DePay router/swap payments will be rejected (unapproved_contract)')
     return { blockchain: c.blockchain || String(c.chainId), ready: chainReady(c), missing, warnings }
   })
   const multi = Array.isArray(parseJson(env.PURCHASE_PAYMENT_CHAINS, 'PURCHASE_PAYMENT_CHAINS'))
@@ -148,12 +149,13 @@ export function paymentReadinessReport(env = process.env) {
     problems.push('legacy PURCHASE_PAYMENT_RECEIVER/_TOKEN/_DECIMALS are ignored because PURCHASE_PAYMENT_CHAINS is set')
   if (!multi && env.PURCHASE_PAYMENT_DECIMALS && env.PURCHASE_PAYMENT_TOKEN)
     problems.push('PURCHASE_PAYMENT_DECIMALS must equal the token contract decimals (USDC = 6); a mismatch rejects every payment')
-  const verifyKey = !!depayVerifyKey(), configKey = !!pem(env.DEPAY_CONFIG_PRIVATE_KEY)
-  if (!verifyKey) problems.push('DEPAY_VERIFY_PUBLIC_KEY missing: DePay configuration/callback/events endpoints stay 404')
-  if (!configKey) problems.push('DEPAY_CONFIG_PRIVATE_KEY missing: the DePay dynamic configuration endpoint stays 404')
+  const verifyKey = !!pem(env.DEPAY_VERIFY_PUBLIC_KEY || env.DEPAY_CALLBACK_PUBLIC_KEY), configKey = !!pem(env.DEPAY_CONFIG_PRIVATE_KEY)
+  if (depayNewPayments && !verifyKey) problems.push('DEPAY_VERIFY_PUBLIC_KEY missing: DePay configuration/callback/events endpoints stay 404')
+  if (depayNewPayments && !configKey) problems.push('DEPAY_CONFIG_PRIVATE_KEY missing: the DePay dynamic configuration endpoint stays 404')
   const ready = chains.some(c => c.ready)
   if (!ready) problems.push('no settlement chain is complete: purchases are disabled and every DePay endpoint answers 404')
-  return { paymentsEnabled: ready, depayEndpoints: ready && verifyKey, depayConfiguration: ready && verifyKey && configKey, chains, problems }
+  return { paymentsEnabled: ready, depayNewPayments, depayEndpoints: ready && verifyKey, depayConfiguration: ready && verifyKey && configKey,
+    legacyDepay: { verificationKeyPresent: verifyKey, configurationKeyPresent: configKey }, chains, problems }
 }
 
 /** legacy single-chain view (first configured chain) + the full chain list */

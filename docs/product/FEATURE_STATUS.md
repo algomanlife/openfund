@@ -472,3 +472,10 @@ prices and variant review. This is not production rollout evidence.
 ## FundingPips parity — task FP
 
 Completed in source (local verification; not deployed): rules version 4 gates model/phase leverage, cumulative Master margin, lot caps, per-model commission, Instant reward cushion and largest-loss eligibility, permanent trailing lock, and removal of the alternate new-sale payout schedule. Markets with no FundingPips class (stocks and other commodities) stay tradable with the Openfund leverage ceiling and percentage commission. Existing snapshots are not rewritten. See [ADR 0072](../decisions/0072-fundingpips-parity.md).
+
+## OPS NEW1 Rulebook catalog boundary
+
+Completed in source, locally rendered in eight locales; unmerged and not deployed.
+The configurations block is rendered once from the published catalog. A Directus
+`trading_rules` row with the same stable key cannot introduce another financial
+block after the Owner O2 refresh. [Evidence](../reviews/v0.9.4/OPS_NEW1.md).

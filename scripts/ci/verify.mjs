@@ -35,6 +35,7 @@ export function jobs({ build = false } = {}) {
     { label: 'import cycles', env: {}, command: node, args: ['scripts/ci/check-cycles.mjs'] },
     { label: 'ci scripts', env: {}, command: node, args: ['--test', 'scripts/ci/*.test.mjs'] },
     { label: 'release', env: {}, command: 'npm', args: ['run', '--silent', 'test:release'] },
+    { label: 'launch diagnostics', env: {}, command: node, args: ['--test', 'scripts/ops/test/launch-check.test.mjs'] },
     { label: 'charts', env: {}, command: 'npm', args: ['run', '--silent', 'test:charts'] },
     { label: 'footprint', env: {}, command: 'npm', args: ['run', '--silent', 'test:footprint'] },
     { label: 'blueprint', env: {}, command: 'npm', args: ['run', '--silent', 'validate:blueprint'] },
