@@ -68,7 +68,8 @@ before(async () => {
   await pool.query(`INSERT INTO support_messages (reference, full_name, email, department, subject, message, locale, user_id, privacy_consent_at)
     VALUES ($1,'C8 Fixture','c8@example.com','support','Private question','A private support question about my account balance.','en',$2,now())`, [a.ref, a.user])
   assert.equal((await call('PUT', '/chart/workspaces/c8/BTC_USD', { cookie: cookieA, body: { data: { secret: 'c8-a-drawing' }, baseRevision: 0 } })).status, 200)
-  const firm = await row(`INSERT INTO migration_firms (name) VALUES ($1) RETURNING id`, ['C8 firm ' + crypto.randomUUID().slice(0, 8)])
+  /* inactive: the fixture firm never appears in the public firm list other suites assert on */
+  const firm = await row(`INSERT INTO migration_firms (name, status) VALUES ($1, 'inactive') RETURNING id`, ['C8 firm ' + crypto.randomUUID().slice(0, 8)])
   a.migration = (await row(`INSERT INTO migration_requests (user_id, firm_id, claimed_max_size_usd) VALUES ($1,$2,50000) RETURNING id, status`, [a.user, firm.id])).id
   a.link = (await row(`INSERT INTO trader_coach_links (trader_user_id, coach_user_id) VALUES ($1,$2) RETURNING id`, [a.user, a.coach])).id
 })
