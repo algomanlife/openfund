@@ -61,6 +61,7 @@
     "test:browser:polish": "node e2e/test-ui-polish.cjs",
     "test:browser:website": "node e2e/test-website-refresh.cjs",
     "test:browser:arrows": "node e2e/test-dir-arrows.cjs",
+    "test:browser:keyboard": "node e2e/test-keyboard-focus.cjs",
     "test:browser:footer-banner": "node e2e/test-footer-banner.cjs",
     "test:browser:trading-objectives": "node e2e/test-trading-objectives.cjs",
     "test:browser:labs": "node e2e/test-labs.cjs",
