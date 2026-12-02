@@ -127,6 +127,15 @@ Before the fix, the HTTP finding test failed on the shared credential ("a
 Directus administrator could still pass a challenge"). After `apply`, all 12
 tests pass.
 
+### Per-table proof (OPS C5)
+
+The CMS-security job also executes `SELECT`, `INSERT`, `UPDATE`, `DELETE` and
+`TRUNCATE` as the Directus role against every table in
+`infra/postgres/cms-privileges.json` (rolled back), requires `42501` for each
+statement the policy does not grant, and reads every backend table over Directus
+HTTP anonymously and as an administrator. The protected tables Directus may read
+are a frozen, reviewed list of 10; see [OPS_C5.md](../reviews/v0.9.4/OPS_C5.md).
+
 ## Deployment (owner action)
 
 The steps change the production database and the Render configuration, so
