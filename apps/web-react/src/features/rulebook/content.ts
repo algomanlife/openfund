@@ -2,6 +2,7 @@ import { pick } from '../../i18n/locales'
 import { text as t, number as n, type Localized } from '../information/content'
 import { publishedPlans, type ChallengePlan, type RewardCycle } from '../../data/challengePlans'
 import { leverageParagraph } from '../../data/planCopy'
+import { commissionParagraph, legacyCommissionParagraph } from '../../data/commissionCopy'
 import { LOCALES, type AppLocale } from '../../i18n/locales'
 
 export interface RuleTable { caption: Localized; columns: Localized[]; rows: Localized[][] }
@@ -137,7 +138,8 @@ export const ruleSections: RuleSection[] = [
   ] },
   { id: 'fees', title: t('Fees and costs', 'کارمزد و هزینه‌ها'), status: 'current', paragraphs: [
     t('Each challenge carries a one-time evaluation fee, published per account size in the catalog. Standard refunds the fee with the fourth reward; One-phase, Instant and the Free Trial do not refund it (the trial charges nothing).', 'هر چلنج هزینهٔ ارزیابی یک‌باره دارد که در فهرست، برای هر اندازهٔ حساب منتشر شده است. «استاندارد» هزینه را با چهارمین برداشت بازمی‌گرداند؛ «تک‌مرحله‌ای»، «آنی» و «تست رایگان» بازپرداخت ندارند (تست رایگان اصلاً هزینه ندارد).'),
-    t('Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.', 'استاندارد و تک‌مرحله‌ای: فارکس و فلزات ۵ دلار در هر لات. آنی: ۷ دلار در هر لات. انرژی و شاخص‌ها: بدون کمیسیون. رمزارز: لات × قیمت × ۰٫۰۴٪. حساب‌های قبلی تابع شرایط ثابت زمان صدور هستند.'),
+    /* from the engine's schedule (packages/openfund-commission, OPS NEW2) */
+    commissionParagraph, legacyCommissionParagraph,
   ] },
   { id: 'payouts', title: t('Payouts and profit sharing', 'برداشت و تقسیم سود'), status: 'current', paragraphs: [
     t('Rewards are a share of the realized net profit of a funded simulated account and are reviewed and paid manually; a reward is never shown as paid before its payout reference is recorded. When a request is made the account must have no open position or pending order; the requested profit leaves the account, and a rejected or cancelled request returns it.', 'پاداش سهمی از سود خالص تحقق‌یافتهٔ یک حساب فاندشدهٔ شبیه‌سازی‌شده است و به‌صورت دستی بررسی و پرداخت می‌شود؛ هیچ پاداشی پیش از ثبت مرجع پرداخت، پرداخت‌شده نمایش داده نمی‌شود. هنگام درخواست، حساب نباید موقعیت باز یا سفارش در انتظار داشته باشد؛ سود درخواست‌شده از حساب خارج می‌شود و درخواستِ ردشده یا لغوشده آن را بازمی‌گرداند.'),
