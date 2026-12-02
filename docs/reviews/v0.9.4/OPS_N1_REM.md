@@ -29,6 +29,11 @@ nonempty-database refusal checks remain.
 ## Measurement status
 
 Pending exact-head CI measurement. No new number or limit is claimed here.
+The first CI run (46850905223) correctly failed the all-stops assertion: the
+fixture had retained the prior size's 101.5 mark, so later short entries
+were 101.5 and their stops at 102.515 did not cross the intended 102 gap.
+Resetting fixture marks to entry 100 before each grow step makes the documented
+scenario exact. The assertion is retained; no engine behavior changes.
 Local initdb cannot allocate shared memory (Operation not permitted); loopback
 psql also fails with Operation not permitted. The PR remains a draft until its
 four sizes and simultaneous-exit measurements are retrieved from CI and recorded.

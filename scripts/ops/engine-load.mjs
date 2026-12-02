@@ -127,6 +127,7 @@ if (kind === 'challenge') assert.ok(MODELS.every(m => plans[m]), 'Every paid mod
 engine.running = true;
 for (const size of sizes) {
   const setup = process.hrtime.bigint();
+  for (const market of MARKETS) md.set(market, 100);
   await grow(size);
   const setupMs = ms(setup);
   const passes = [];
