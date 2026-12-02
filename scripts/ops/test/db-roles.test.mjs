@@ -59,6 +59,20 @@ test('a protected table granted a write is rejected by the policy check', () => 
   assert.match(checkPolicy(missing, backend).join('\n'), /withdrawal_requests: backend table missing/);
 });
 
+/* OPS C5: the protected tables Directus may read are a reviewed, closed list.
+   Adding a read grant on any other protected table fails here until reviewed;
+   every other protected table must be "none". */
+const PROTECTED_READABLE = ['audit_log', 'coupon_redemptions', 'demo_accounts', 'openfund_challenges', 'purchase_order_events', 'purchase_orders',
+  'trading_events', 'trading_ledger', 'trading_orders', 'trading_positions'].sort();
+test('C5: Directus reads no protected table outside the reviewed Data Studio list', () => {
+  const readable = Object.entries(policy.tables).filter(([, e]) => e.protected && e.cms !== 'none').map(([t]) => t).sort();
+  assert.deepEqual(readable, PROTECTED_READABLE);
+  for (const t of readable) assert.deepEqual(Object.keys(policy.tables[t].cms), ['select'], `${t}: read-only`);
+  for (const t of ['admin_operator_sessions', 'admin_operators', 'certificate_images', 'withdrawal_requests', 'payment_transactions', 'auth_sessions', 'siwe_nonces'])
+    if (policy.tables[t]) assert.equal(policy.tables[t].cms, 'none', `${t} must be invisible to Directus`);
+  assert.ok(policy.tables.admin_operator_sessions && policy.tables.certificate_images, 'FIX8/CH tables are classified');
+});
+
 /* ---------------------------------------------------------- database -- */
 const pg = createRequire(path.join(root, 'apps/backend/package.json'))('pg');
 async function withClient(url, fn) { const c = new pg.Client({ connectionString: url }); await c.connect(); try { return await fn(c); } finally { await c.end(); } }
@@ -184,6 +198,66 @@ async function directus(method, p, token, body) {
   return { status: r.status, body: text ? JSON.parse(text) : null };
 }
 const adminToken = async () => (await directus('POST', '/auth/login', null, { email: process.env.DIRECTUS_ADMIN_EMAIL, password: process.env.DIRECTUS_ADMIN_PASSWORD })).body.data.access_token;
+
+/* OPS C5: per-table proof, executed as the Directus role. Every backend table
+   classified "none" refuses SELECT, INSERT, UPDATE, DELETE and TRUNCATE; a
+   table with grants refuses every statement its policy does not grant. Each
+   statement runs in a rolled-back transaction so nothing is changed. */
+const quote = t => '"' + t.replaceAll('"', '""') + '"';
+async function attempt(c, sql) {
+  await c.query('BEGIN');
+  try { await c.query(sql); return 'allowed'; }
+  catch (e) { return e.code === '42501' ? 'denied' : `error:${e.code}`; }
+  finally { await c.query('ROLLBACK'); }
+}
+test('C5 database: per table, the Directus role is refused everything its policy does not grant', { skip: !dbReady && 'no local CI database' }, async () => {
+  const columns = await withClient(OWNER, async c => Object.fromEntries(await Promise.all(backend.map(async t =>
+    [t, (await c.query(`SELECT attname FROM pg_attribute WHERE attrelid = $1::regclass AND attnum > 0 AND NOT attisdropped AND attgenerated = '' AND attidentity <> 'a' ORDER BY attnum`, [t])).rows.map(r => r.attname)]))));
+  const results = await withClient(CMS, async c => {
+    const out = {};
+    for (const t of backend) {
+      const col = quote(columns[t][0]);
+      out[t] = {
+        select: await attempt(c, `SELECT 1 FROM ${quote(t)} LIMIT 1`),
+        insert: await attempt(c, `INSERT INTO ${quote(t)} DEFAULT VALUES`),
+        update: await attempt(c, `UPDATE ${quote(t)} SET ${col} = ${col} WHERE false`),
+        delete: await attempt(c, `DELETE FROM ${quote(t)} WHERE false`),
+        truncate: await attempt(c, `TRUNCATE ${quote(t)}`),
+      };
+    }
+    return out;
+  });
+  const problems = [];
+  for (const t of backend) {
+    const e = policy.tables[t], g = e.cms === 'none' ? {} : e.cms, r = results[t];
+    /* a statement the policy does not grant (fully, for INSERT/UPDATE) must be denied */
+    const expectDenied = { select: !g.select, insert: !g.insert, update: !g.update, delete: g.delete !== true, truncate: true };
+    for (const [a, must] of Object.entries(expectDenied)) if (must && r[a] !== 'denied') problems.push(`${t}: ${a.toUpperCase()} was ${r[a]}, expected denied`);
+    if (g.select === '*' && r.select !== 'allowed') problems.push(`${t}: granted SELECT was ${r.select}`);
+  }
+  assert.deepEqual(problems, []);
+  const none = backend.filter(t => policy.tables[t].cms === 'none');
+  assert.ok(none.length > 100, `only ${none.length} tables classified none`);
+  for (const t of ['admin_operator_sessions', 'certificate_images']) assert.equal(results[t].select, 'denied', `${t} readable by Directus`);
+});
+
+test('C5 Directus: without a token no backend table is readable, and an administrator reads only the granted ones', { skip: !directusReady && 'no local Directus' }, async () => {
+  /* the published plan catalog is public product data: the website reads it
+     from Directus (fetchCmsPlans). It is the only backend table the public
+     role may read, and it is neither protected nor private. */
+  const PUBLIC_CATALOG = ['challenge_plans'];
+  for (const t of PUBLIC_CATALOG) assert.ok(policy.tables[t] && !policy.tables[t].protected && policy.tables[t].domain === 'catalog', `${t} is public catalog data`);
+  const token = await adminToken();
+  const problems = [];
+  for (const t of backend) {
+    const anonymous = await directus('GET', `/items/${t}?limit=1`);
+    if (anonymous.status === 200 && !PUBLIC_CATALOG.includes(t)) problems.push(`${t}: public read returned 200`);
+    if (policy.tables[t].cms !== 'none') continue;
+    const admin = await directus('GET', `/items/${t}?limit=1`, token);
+    if (admin.status === 200) problems.push(`${t}: administrator read returned 200 for a table Directus may not read`);
+  }
+  assert.deepEqual(problems, []);
+});
 
 test('Directus admin: the original finding (PATCH a challenge to passed) is no longer reproducible', { skip: !directusReady && 'no local Directus' }, async () => {
   const s = await seed();
