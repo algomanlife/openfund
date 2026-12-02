@@ -44,3 +44,14 @@ with the C1 upgrade and the C6 review, not here.
   `/en/rulebook`, `/en/governance`, `/en/checkout`, `/fa/about`, `/en/developers`,
   `/en/apps`, `/en/prop/dashboard`, `/en/prop/trade` → 200, content rendered, no
   page errors.
+
+## Follow-up: styles that came only with a page
+
+CI (Linux fonts) found a 43 px horizontal overflow on `/en/search` at 360 px.
+The shared `.sr-only` utility was defined only in page stylesheets
+(applications, migration, purchase), which used to sit in the entry CSS. With
+lazy routes, `/search` loaded none of them, so its visually-hidden label took
+252 px and squeezed the input to 10 px (on main it is 272 px). The utility now
+lives in the always-loaded `styles/design-system.css`. After the fix, the
+search page at 360 px has no overflow even with a wider forced font, and
+`test-site-search.cjs` passes 31/31 locally.
