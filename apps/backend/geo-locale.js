@@ -52,8 +52,8 @@ export function localeForCountry(country) {
 }
 
 /** The locale used when no trusted country is available. Default `en`;
- *  a region whose traffic has no geolocation source (IRAN on Liara is not
- *  behind Cloudflare) may set GEO_FALLBACK_LOCALE. */
+ *  a region whose traffic has no geolocation source may set GEO_FALLBACK_LOCALE
+ *  (dormant since ADR 0071: the one global region is behind Cloudflare). */
 export function fallbackLocale(env = process.env) {
   const v = env.GEO_FALLBACK_LOCALE
   if (v == null || v === '') return 'en'
