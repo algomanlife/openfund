@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS H3/H5: regional residue audit — the unused Liara logo and its 11 stale k6 recording entries are removed, the `ip-database` country source is recorded as dormant (no deployment sets it), and current documents that still described an active Liara region are updated or labelled Historical.
+- OPS Q1: the fast web unit tests render the header and footer in all eight locales and fail when a destination matches no route or an `#anchor` has no target, instead of surfacing only in the ~20-minute release package gates.
 - OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
 
