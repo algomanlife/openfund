@@ -2,7 +2,7 @@
 
 <!-- Generated from docs/development/RETIRED.json by `node scripts/docs/check-retired.mjs --write`; edit the JSON, not this page. -->
 
-Registry updated **2026-12-01**. Status meanings:
+Registry updated **2026-12-02**. Status meanings:
 
 - **retired** — Removed. Zero active references allowed; history may still name it.
 - **legacy-only pending removal** — Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.
@@ -28,6 +28,7 @@ Registry updated **2026-12-01**. Status meanings:
 | Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | code | retired | 2026-11-30 | Single GLOBAL runtime and published CMS snapshot fallback | 0 |
 | TradingView news widget, footer news destination and widget CSP permissions | code | retired | 2026-12-01 | Forex Factory /:locale/news and the existing terminal News tab | 0 |
 | Alternate new-sale funded payout schedule | code | retired | 2026-12-01 | Purchased model reward cycles; ADR 0072 | 0 |
+| Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | code | retired | 2026-12-02 | Backstage **Payout requests** — the only operator console | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -48,6 +49,7 @@ for other statuses it counts the files still in the tree.
 - **regional-application-selection** — Existing CMS region metadata and known historical seed records remain preserved; clients exclude retired-only content. Database ownership fences remain.
 - **tradingview-news** — Historical news decisions remain dated. Third-party chart-library notices retain their legal authority.
 - **alternate-funded-payout** — Issued historical snapshots remain readable; no new terms override.
+- **public-payout-operations-page** — It asked for the Backstage service token in a browser and could not obtain the per-operator credential FIX8 requires, so it stopped working once operators were enabled (OPS NEW3).
 
 ## Historical paths
 
