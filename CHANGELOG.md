@@ -20,6 +20,8 @@
 - OPS A3: one read-only `npm run launch:check` report for payment configuration, chain/RPC/decimals, schema checks, news coverage, workers and accepted Terms provenance; disabled new DePay payments no longer require DePay keys.
 - Extend browser `ws` overrides to patched 7.5.14 and 8.23.1 releases within their existing major versions, fixing the shipping Trivy findings without adding exceptions or lowering severity.
 
+- OPS N1-rem: measure both trial and paid challenge accounts at 50/200/1000/2000 scale with 20 closed-history rows per account and a simultaneous fresh-price stop burst; assert exact stop fills, exactly-once closes, replay stability and ledger/balance reconciliation. No production capacity is inferred.
+
 - Forget position, entry and execution-marker drawing IDs together when restoring or clearing the chart. Reused user drawing IDs stay visible and persist to their wallet workspace instead of being filtered as stale overlays. Add a regression for restore and clear paths.
 
 - Pin viem’s backend WebSocket transport to the existing patched `ws` 8.23.1 range, removing the vulnerable nested 8.21.0 copy and restoring the unchanged production dependency audit gate (GHSA-37g9-w4hg-h9qr).
