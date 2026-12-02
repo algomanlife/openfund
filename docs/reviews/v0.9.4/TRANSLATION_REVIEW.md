@@ -116,3 +116,14 @@ Every English source string whose translation in ar, ru, zh-CN, es, fr or de was
 | 108 | chosen once | ar, ru, zh-CN, es, fr, de |
 | 109 | has enrolled in the Openfund Challenge and begun a disciplined evaluation of their trading skill in a simulated environment. | ru, es |
 | 110 | has successfully completed the Openfund Challenge — demonstrating the skill and consistency required for an Openfund performance account. | ru, es |
+
+## OPS NEW2 additions (2026-12-02, not reviewed)
+
+Two Rulebook §16 strings are generated in all six added locales from the shared commission schedule
+(`apps/web-react/src/data/commissionCopy.ts`). They are AI-written and need the same native review.
+
+| # | English source | Locales |
+| --- | --- | --- |
+| N2-1 | Trading commission is charged when a position opens and again when it closes. Standard and One-phase: forex and metals $5 per lot… | ar, ru, zh-CN, es, fr, de |
+| N2-2 | Accounts issued before these terms keep their frozen commission: BTC and ETH 0.035%, other crypto 0.05%, forex 0.012% and other markets… | ar, ru, zh-CN, es, fr, de |
+

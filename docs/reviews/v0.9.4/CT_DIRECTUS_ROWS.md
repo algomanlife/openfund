@@ -30,3 +30,10 @@ text visible inside the frames was not re-recorded.
 Conditions: an approved content operator, a database backup, and a review of the
 rows before `seed_production_content.mjs --refresh` (it overwrites **every**
 editor change in its collections, so a per-row edit is safer).
+
+**OPS NEW2 (2026-12-02):** the §16 `fees` row no longer decides the published
+commission. The page renders the commission statements from
+`packages/openfund-commission` (the schedule the engine charges) and does not
+render a row paragraph or table that states a commission, so a stale row cannot
+contradict the engine. Refreshing the row (O2) is still recommended so Directus
+itself holds the current text, but it is no longer a blocker for §16.
