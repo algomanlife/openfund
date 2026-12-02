@@ -3,6 +3,9 @@
 ## Unreleased
 
 - OPS H3/H5: regional residue audit — the unused Liara logo and its 11 stale k6 recording entries are removed, the `ip-database` country source is recorded as dormant (no deployment sets it), and current documents that still described an active Liara region are updated or labelled Historical.
+- OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
+- OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
+
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
 
 - Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).

@@ -184,3 +184,10 @@ In Progress: independent official-source fixture, cumulative tier boundary calcu
 ## Task SP acceptance
 
 Completed in source; locally verified, not deployed. Depends on the existing support queue, shared PostgreSQL rate limiter and authenticated wallet inbox. Acceptance covers anonymous submission → operator reply → public reference lookup, closed and multi-page reads, per-field private-data exclusion, uniform malformed/unknown 404, the configured IP budget stopping thread queries, unchanged authenticated replies, and browser lookup in all eight locales with RTL. Review and merge are required; release and deployment are outside this task. [Decision](../decisions/0075-public-support-reference.md).
+
+## OPS NEW1 acceptance
+
+Completed in local component scope: one configurations section and one TOC
+destination in eight locales despite duplicate CMS rows. Depends on the published
+challenge catalog; Owner O2 refresh, exact-head CI, review and deployment remain
+separate. [Evidence](../reviews/v0.9.4/OPS_NEW1.md).
