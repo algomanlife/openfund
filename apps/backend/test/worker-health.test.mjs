@@ -30,7 +30,7 @@ test('N4 nothing ever reported: every worker is unknown or idle, and no alert fi
 
 test('N4 recent activity everywhere: running', { skip }, async () => {
   await client.query(`INSERT INTO payment_monitor_cursors (chain_id, receiver, token_address, last_success_at) VALUES (421614,'0xr','0xt',${ago(1)})`)
-  await client.query(`INSERT INTO notification_relay_state (relay, last_event, updated_at) VALUES ('challenge_events', 0, ${ago(1)})`)
+  await client.query(`INSERT INTO notification_relay_state (relay, last_event, updated_at) VALUES ('challenge_events', (SELECT COALESCE(max(id), 0) FROM challenge_events), ${ago(1)})`) /* other suites' events in the shared test DB are not backlog */
   await client.query(`INSERT INTO informational_calendar_cache (provider_key, payload, fetched_at) VALUES ($1, '{}', ${ago(10)})`, ['a'.repeat(64)])
   await client.query(`INSERT INTO chain_records (record_key, kind, payload, created_at) VALUES ('n4-1','trade','{}',${ago(1)})`)
   const w = byWorker(await workerHealth(client))
