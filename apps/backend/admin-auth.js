@@ -4,13 +4,14 @@
  * admin.js re-exports both for existing importers. */
 import crypto from 'node:crypto'
 import { OPERATOR_NAME, operatorsBootstrap, roleAllows, verifyCredential } from './admin-operators.js'
+import { limiter } from './rate-limit-store.js'
 
 /* the admin API is disabled until the operator sets ADMIN_API_TOKEN.
    The token authenticates the Backstage service. The person is proved by a
    short-lived credential that only that operator's own password check issues
    (X-Admin-Operator-Token, FIX8); the service token alone cannot act as any
    operator, and X-Admin-Actor, when sent, must name the same operator. */
-export async function adminAuth(req, res, next) {
+async function authenticateAdmin(req, res, next) {
   const expected = process.env.ADMIN_API_TOKEN || null
   if (!expected) return res.status(404).json({ error: 'not_found' })
   const provided = String((req.headers.authorization || '').replace(/^Bearer\s+/i, ''))
@@ -45,6 +46,12 @@ export function auditDetails(req, details = {}) {
   const o = req?.adminOperator
   return o && !o.bootstrap ? { ...details, verifiedOperator: o.username, operatorSession: o.session } : details
 }
+
+/* every admin request is rate limited before its credential is looked up
+   (FIX8 made the check a database read); Backstage is one client, so the
+   ceiling is generous */
+const adminLimit = limiter('admin.api', { windowMs: 60_000, limit: 1200, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'rate_limited' } })
+export const adminAuth = [adminLimit, authenticateAdmin]
 
 /**
  * Named operator for financial decisions: the operator adminAuth verified
