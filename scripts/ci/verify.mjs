@@ -37,6 +37,7 @@ export function jobs({ build = false } = {}) {
     { label: 'release', env: {}, command: 'npm', args: ['run', '--silent', 'test:release'] },
     { label: 'launch diagnostics', env: {}, command: node, args: ['--test', 'scripts/ops/test/launch-check.test.mjs'] },
     { label: 'chain latency arithmetic', env: {}, command: node, args: ['--test', 'scripts/ops/test/chain-latency.test.mjs'] },
+    { label: 'release identity comparison', env: {}, command: node, args: ['--test', 'scripts/ops/test/identity.test.mjs'] },
     { label: 'charts', env: {}, command: 'npm', args: ['run', '--silent', 'test:charts'] },
     { label: 'footprint', env: {}, command: 'npm', args: ['run', '--silent', 'test:footprint'] },
     { label: 'blueprint', env: {}, command: 'npm', args: ['run', '--silent', 'validate:blueprint'] },

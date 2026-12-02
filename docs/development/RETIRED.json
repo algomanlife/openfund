@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -348,6 +348,24 @@
           "^apps/backend/funded-policy\\.js$"
         ],
         "text": [],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "public-payout-operations-page",
+      "item": "Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-02",
+      "replacement": "Backstage **Payout requests** — the only operator console",
+      "note": "It asked for the Backstage service token in a browser and could not obtain the per-operator credential FIX8 requires, so it stopped working once operators were enabled (OPS NEW3).",
+      "gate": {
+        "files": [
+          "(^|/)PayoutOperations\\.tsx$"
+        ],
+        "text": [
+          "\\bPayoutOperations\\b"
+        ],
         "scope": "active"
       }
     }
