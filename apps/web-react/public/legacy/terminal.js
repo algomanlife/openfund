@@ -2186,9 +2186,11 @@ function velaRestoreDrawings(){
     if (doc && doc.drawings) {
       vc.chart.drawings.fromJSON(doc);
       /* fromJSON replaced every drawing (overlays included) and Vela may
-         reuse their ids: forget the overlay mapping so a user drawing is
+         reuse their ids: forget every managed mapping so a user drawing is
          never mistaken for an overlay; the next sync rebuilds them */
       posDrawings.clear();
+      entryDrawings.clear();
+      execMarkers.clear();
       }
     velaRestored = true;   /* allow saves from now on */
     const conf = JSON.parse(chartStore.get(VELA_CONF_KEY) || 'null');
@@ -2204,6 +2206,8 @@ function velaClearDrawings(){
   if (!vc || !vc.chart || !vc.chart.drawings) return;
   try { vc.chart.drawings.fromJSON({ drawings: [] }) } catch(e){}
   posDrawings.clear();
+  entryDrawings.clear();
+  execMarkers.clear();
 }
 
 /* ============================================================

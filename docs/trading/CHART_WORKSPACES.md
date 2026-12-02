@@ -49,6 +49,8 @@ keys, signatures, session material or any authentication token.
   by the first wallet that signs in on that browser with an empty server
   workspace.
 
+Replacing the drawing store clears all host-managed ID maps: position boxes, entry boundaries and execution markers. Vela can reuse an ID after `fromJSON`; keeping any old map could hide a new user drawing and exclude it from the saved workspace. The regression in `chart-protection.test.mjs` verifies that a restored user line survives this collision and remains persistable, and that explicit clearing resets every map.
+
 ## Live position risk/reward overlay
 
 Each open position on the selected symbol that has a Stop Loss and/or a Take

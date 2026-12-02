@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Forget position, entry and execution-marker drawing IDs together when restoring or clearing the chart. Reused user drawing IDs stay visible and persist to their wallet workspace instead of being filtered as stale overlays. Add a regression for restore and clear paths.
+
 - Pin viem’s backend WebSocket transport to the existing patched `ws` 8.23.1 range, removing the vulnerable nested 8.21.0 copy and restoring the unchanged production dependency audit gate (GHSA-37g9-w4hg-h9qr).
 
 - Task SP: read a complete support conversation by reference number without a wallet, including anonymous requests and closed threads. The eight-locale Contact page adds read-only lookup; wallet inbox replies stay authenticated. A shared PostgreSQL IP budget, uniform misses and the existing trader projection protect the new read API. No email, schema change or deployment.
