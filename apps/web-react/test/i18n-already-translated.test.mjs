@@ -25,3 +25,22 @@ test('O1 a genuinely untranslated English sentence is still reported', async () 
   assert.equal(translateSource('de', source), source)
   assert.ok(missesFor('de').includes(source))
 })
+
+test('O1 composites joined from translated parts are not reported again', async () => {
+  for (const locale of ['de', 'fr', 'es']) {
+    await ensureLocaleContent(locale)
+    const weekly = translateSource(locale, 'Weekly'), crypto = translateSource(locale, 'Crypto'), fee = translateSource(locale, 'Evaluation fee')
+    for (const composite of [`${weekly} 60% · ${crypto} 2×`, `${fee}: $80`, `Forex 100× · ${crypto} 2×`]) {
+      const before = missesFor(locale).length
+      assert.equal(translateSource(locale, composite), composite)
+      assert.equal(missesFor(locale).length, before, `${locale}: "${composite}" was reported as untranslated`)
+    }
+  }
+})
+
+test('O1 a composite with an untranslated English part is still reported', async () => {
+  await ensureLocaleContent('de')
+  const composite = `${translateSource('de', 'Weekly')} 60% · Totally untranslated English words 80%`
+  translateSource('de', composite)
+  assert.ok(missesFor('de').includes(composite))
+})

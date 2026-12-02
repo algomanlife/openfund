@@ -123,7 +123,15 @@ function alreadyTranslated(locale: Added, text: string) {
     for (const dict of [DICTIONARIES[locale], CONTENT[locale] || {}]) for (const v of Object.values(dict)) if (typeof v === 'string') set.add(v.trim())
     translatedIndex[locale] = entry = { size, set }
   }
-  return entry.set.has(text.trim())
+  const whole = text.trim()
+  if (entry.set.has(whole)) return true
+  /* composites the legacy builder joins from translated parts ("5% (nachlaufend)",
+     "Forex 100× · Krypto 2×", "Bewertungsgebühr: $80"): every part, numbers removed,
+     must itself be a translation or language-neutral; plain English never passes */
+  const parts = whole.split(/\s*(?:[·|:;()]|\s—\s)\s*/)
+    .map(p => p.replace(/(?:^|\s)[$€£]?[\d.,]+(?:\s?[%×x]|[KkMm])?(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+  return parts.length > 0 && (parts.length > 1 || parts[0] !== whole) && parts.every(p => entry.set.has(p) || isLanguageNeutral(p))
 }
 
 /** English source → text for an added locale; misses are reported and shown in English. */

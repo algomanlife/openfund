@@ -37,3 +37,17 @@ dictionary entries for "Depth denomination" now match it, as de already did.
 `test-responsive-navigation.cjs` (not run by CI or the release build) fails on
 **fa**, the first locale, at the menu button before reaching any new locale — a
 pre-existing problem, not changed here.
+
+## Follow-up after merging main (composite strings)
+
+After main was merged into this branch, the release locale matrix failed on
+`/challenges` in es, fr and de. The legacy challenge builder joins translated
+parts into one text node, for example `5% (nachlaufend)`,
+`Forex 100× · Krypto 2×` and `Bewertungsgebühr: $80`. The DOM pass then sent
+the whole string to `translateSource`, and the exact-match guard did not
+recognise it.
+
+The guard now also accepts a composite when every part is a known translation
+or language-neutral (numbers removed, split on `· | : ; ( )`). A composite with
+an English part is still reported (`test/i18n-already-translated.test.mjs`,
+4 cases). Locally, es/fr/de desktop passed 780/780.
