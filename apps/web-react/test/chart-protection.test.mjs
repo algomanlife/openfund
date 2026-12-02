@@ -4,6 +4,40 @@ import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 const source = readFileSync(new URL('../public/legacy/terminal.js', import.meta.url), 'utf8')
 const submit = source.slice(source.indexOf('function submitPositionRisk('), source.indexOf('/* save drawings whenever'))
+
+test('replacing the drawing store forgets every managed ID so reused user IDs remain persistable', () => {
+  const start = source.indexOf('const VELA_DRAW_KEY =')
+  const end = source.indexOf('/* ============================================================', source.indexOf('function velaClearDrawings(){'))
+  const managed = source.indexOf('function managedDrawingIds(){')
+  const user = { id: 'dw-3', type: 'hline', anchors: [{ time: 1, price: 12345 }] }
+  for (const action of ['restore', 'clear']) {
+    let drawings = [], persisted
+    const ctx = {
+      posDrawings: new Map([['position', 'dw-1']]),
+      entryDrawings: new Map([['entry', { id: 'dw-2' }]]),
+      execMarkers: new Map([['execution', { id: 'dw-3' }]]),
+      S: { marketId: 'BTC/USD' },
+      document: { documentElement: { dataset: { theme: 'dark' } } },
+      window: { addEventListener() {}, OpenfundChartWorkspace: {
+        getLocal: key => key.startsWith('of-vela-drawings-') ? JSON.stringify({ drawings: [user] }) : null,
+        setLocal: (key, value) => { if (key.startsWith('of-vela-drawings-')) persisted = JSON.parse(value) },
+        saveSymbol() {}, saveSettings() {},
+      } },
+      vc: { setTheme() {}, chart: { renderer: {}, drawings: {
+        fromJSON: doc => { drawings = doc.drawings }, toJSON: () => ({ drawings }),
+      } } },
+    }
+    vm.createContext(ctx)
+    vm.runInContext(source.slice(managed, source.indexOf('\n}', managed) + 2) + '\n' + source.slice(start, end), ctx)
+    if (action === 'restore') {
+      ctx.velaRestoreDrawings()
+      ctx.velaSaveDrawings()
+      assert.deepEqual(persisted.drawings, [user], 'a restored user ID must not collide with an old execution marker')
+    } else ctx.velaClearDrawings()
+    for (const name of ['posDrawings', 'entryDrawings', 'execMarkers']) assert.equal(ctx[name].size, 0, `${action}: ${name}`)
+  }
+})
+
 function rig(result = { ok: true }) {
   const requests = [], messages = [], timers = [], updates = []
   const p = { id: 'p', market: 'BTC/USD', sl: 95, tp: 110 }

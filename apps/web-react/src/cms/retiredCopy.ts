@@ -1079,19 +1079,19 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "درخواستت به‌صورت امن ذخیره می‌شود و از طریق ایمیل پاسخ می‌دهیم. فیلدهای ستاره‌دار الزامی‌اند.",
-    "درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند."
+    "پاسخ‌ها را همین‌جا با شمارهٔ پیگیری و بدون کیف پول بخوان. هرکس این شماره را داشته باشد می‌تواند گفت‌وگو را بخواند؛ پس آن را محرمانه نگه دار. درخواست‌هایی که هنگام ورود ارسال می‌کنی در صندوق همان کیف پول هم نمایش داده می‌شوند. ایمیلی ارسال نمی‌شود. فیلدهای ستاره‌دار الزامی‌اند."
   ],
   [
     "We store your request securely and reply by email. Fields marked * are required.",
-    "We store your request securely. Replies appear in your message thread, which you open with the wallet that is signed in when you send it. Fields marked * are required."
+    "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required."
   ],
   [
     "شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ تیم ما از طریق ایمیل پاسخ می‌دهد. فعلاً ایمیل تأیید خودکار ارسال نمی‌کنیم.",
-    "شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود."
+    "شمارهٔ پیگیری‌ات را محرمانه نگه دار. آن را در بخش پیگیری زیر وارد کن تا درخواست و پاسخ‌های ما را بدون کیف پول بخوانی."
   ],
   [
     "Your reference number is below. Keep it for follow-up; our team replies by email. We do not send automatic confirmation emails yet.",
-    "Your reference number is below. Keep it for follow-up; our reply appears in your message thread."
+    "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet."
   ],
   [
     "ثبت‌نام پس از انتشار قوانین مسابقه و فعال شدن تأیید ایمیل باز می‌شود. تا آن زمان اطلاعاتی دریافت نمی‌شود.",
@@ -1590,6 +1590,10 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
     "آنچه خودتان می‌فرستید: پیام‌های تماس و پشتیبانی همراه نشانی ایمیلی که وارد می‌کنید، ایمیل ثبت‌نام در لیگ برتر، درخواست‌های همکاری و، برای درخواست مهاجرت، نام روی حساب شما در آن شرکت و مدارک برداشتی که بارگذاری می‌کنید.",
     "آنچه خودتان می‌فرستید: پیام‌های تماس و پشتیبانی همراه نشانی ایمیلی که وارد می‌کنید، درخواست‌های همکاری و، برای درخواست مهاجرت، نام روی حساب شما در آن شرکت و مدارک برداشتی که بارگذاری می‌کنید."
   ],
+  ["We store your request securely. Replies appear in your message thread, which you open with the wallet that is signed in when you send it. Fields marked * are required.", "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required."],
+  ["درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند.", "پاسخ‌ها را همین‌جا با شمارهٔ پیگیری و بدون کیف پول بخوان. هرکس این شماره را داشته باشد می‌تواند گفت‌وگو را بخواند؛ پس آن را محرمانه نگه دار. درخواست‌هایی که هنگام ورود ارسال می‌کنی در صندوق همان کیف پول هم نمایش داده می‌شوند. ایمیلی ارسال نمی‌شود. فیلدهای ستاره‌دار الزامی‌اند."],
+  ["Your reference number is below. Keep it for follow-up; our reply appears in your message thread.", "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet."],
+  ["شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود.", "شمارهٔ پیگیری‌ات را محرمانه نگه دار. آن را در بخش پیگیری زیر وارد کن تا درخواست و پاسخ‌های ما را بدون کیف پول بخوانی."],
 ])
 
 /** Replaces retired default strings anywhere in a CMS response (exact matches only). */

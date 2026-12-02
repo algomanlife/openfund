@@ -2,7 +2,7 @@
 
 Source only. Nothing here was deployed, released, tagged or run against
 production. Every measurement is local, on disposable PostgreSQL databases with
-synthetic accounts and prices. Decision record: [ADR 0075](../../decisions/0075-operator-credentials-and-batched-monitoring.md).
+synthetic accounts and prices. Decision record: [ADR 0076](../../decisions/0076-operator-credentials-and-batched-monitoring.md).
 
 ## FIX3 — monitoring pass at up to 2,000 open positions
 

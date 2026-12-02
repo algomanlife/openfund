@@ -4723,5 +4723,16 @@
   "Payment method and timing are not approved yet, so we cannot state a schedule or a percentage. Reward settlement will be defined in the final program terms.": "لم تُعتمد بعد طريقة الدفع وتوقيته، لذا لا يمكننا ذكر جدول أو نسبة. ستُحدَّد تسوية المكافآت في الشروط النهائية للبرنامج.",
   "Published terms allow repeated payouts on each reward cycle while you stay within the loss limits, with no lifetime payout cap published. The consistency conditions and first-payout timing above still apply. Each payout is reviewed and transferred manually, with a target of 24 hours.": "تسمح الشروط المنشورة بدفعات متكررة في كل دورة مكافآت ما دمت ضمن حدود الخسارة، دون سقف منشور للمدفوعات مدى الحياة. وتظل شروط الاتساق وتوقيت الدفعة الأولى المذكورة أعلاه سارية. ويُراجع كل سحب ويُحوَّل يدويًا، والهدف 24 ساعة.",
   "The published model charges a one-time evaluation fee, and Standard refunds it with the fourth reward. Whether any recurring fee or payout fee applies to a funded account is not finalized and will follow the final agreement.": "يفرض النموذج المنشور رسوم تقييم لمرة واحدة، ويردّها القياسي مع المكافأة الرابعة. لم يُحسم بعد ما إذا كانت أي رسوم متكررة أو رسوم دفع تنطبق على الحساب الممول، وستتبع الاتفاقية النهائية.",
-  "Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it.": "لم تُنشر بعد شروط التداول حول طلب معلّق، لذا لا نذكر ما إذا كان التداول متوقفًا أو مسموحًا. ستحددها الاتفاقية النهائية ذات الإصدار."
+  "Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it.": "لم تُنشر بعد شروط التداول حول طلب معلّق، لذا لا نذكر ما إذا كان التداول متوقفًا أو مسموحًا. ستحددها الاتفاقية النهائية ذات الإصدار.",
+  "Conversation not found. Check your reference number.": "لم يتم العثور على المحادثة. تحقّق من الرقم المرجعي.",
+  "Could not load the conversation. Please try again.": "تعذّر تحميل المحادثة. يُرجى المحاولة مجددًا.",
+  "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.": "أدخل الرقم المرجعي لقراءة المحادثة. يمكن لأي شخص يحمل هذا الرقم قراءتها؛ احتفظ به سرًا.",
+  "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.": "احتفظ بالرقم المرجعي سرًا. أدخله في حقل البحث أدناه لقراءة طلبك وردودنا دون محفظة.",
+  "Loading conversation…": "جارٍ تحميل المحادثة…",
+  "Look up a support request": "البحث عن طلب دعم",
+  "Open your wallet inbox": "فتح صندوق رسائل محفظتك",
+  "Read conversation": "قراءة المحادثة",
+  "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "اقرأ الردود هنا باستخدام الرقم المرجعي دون محفظة. يمكن لأي شخص يحمل الرقم قراءة المحادثة، لذا احتفظ به سرًا. تظهر الطلبات المُرسلة أثناء تسجيل الدخول أيضًا في صندوق رسائل تلك المحفظة. لا يُرسل أي بريد إلكتروني. الحقول المعلّمة بنجمة * مطلوبة.",
+  "Submitter": "مقدّم الطلب",
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "هذا العرض للقراءة فقط. لإرسال رسالة جديدة، اربط محفظة وسجّل الدخول بها. يمكنك الرد في صندوق الرسائل على الطلبات المرتبطة بتلك المحفظة."
 }

@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-- Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0075](docs/decisions/0075-operator-credentials-and-batched-monitoring.md).
+- Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).
+- Extend browser `ws` overrides to patched 7.5.14 and 8.23.1 releases within their existing major versions, fixing the shipping Trivy findings without adding exceptions or lowering severity.
+
+- Forget position, entry and execution-marker drawing IDs together when restoring or clearing the chart. Reused user drawing IDs stay visible and persist to their wallet workspace instead of being filtered as stale overlays. Add a regression for restore and clear paths.
+
+- Pin viem’s backend WebSocket transport to the existing patched `ws` 8.23.1 range, removing the vulnerable nested 8.21.0 copy and restoring the unchanged production dependency audit gate (GHSA-37g9-w4hg-h9qr).
+
+- Task SP: read a complete support conversation by reference number without a wallet, including anonymous requests and closed threads. The eight-locale Contact page adds read-only lookup; wallet inbox replies stay authenticated. A shared PostgreSQL IP budget, uniform misses and the existing trader projection protect the new read API. No email, schema change or deployment.
 
 - Task CT: public content is final and published. The Rulebook has no draft or planned section; reward cycles and plan leverage (also the landing's former fixed 5×) come from the challenge catalog; Terms and Privacy name all eight locales; the demo-account, monthly-path, commercial-launch and email-reply texts are gone, also from the guide, its subtitles and the server-rendered page text. `final-content.test.mjs` guards this in every locale. No rule, price or percentage changes; the Directus rows that need an Owner-approved refresh are in [CT_DIRECTUS_ROWS.md](docs/reviews/v0.9.4/CT_DIRECTUS_ROWS.md).
 

@@ -1,4 +1,4 @@
-# ADR 0075 — Operator credentials and the batched monitoring pass
+# ADR 0076 — Operator credentials and the batched monitoring pass
 
 - Status: Accepted by the owner (task FIX, FIX3 and FIX8, 2026-12-02); source only, not deployed.
 - Extends: [ADR 0027](0027-trading-stream-fan-out-and-engine-loop-isolation.md) (loop pool) and the named operators of the 2026-11-27 assessment (OF-2026-11-22).

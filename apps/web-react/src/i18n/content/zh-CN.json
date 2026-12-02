@@ -4723,5 +4723,16 @@
   "Payment method and timing are not approved yet, so we cannot state a schedule or a percentage. Reward settlement will be defined in the final program terms.": "支付方式和时间尚未获批，所以我们无法给出时间表或比例。奖励结算将在最终计划条款中规定。",
   "Published terms allow repeated payouts on each reward cycle while you stay within the loss limits, with no lifetime payout cap published. The consistency conditions and first-payout timing above still apply. Each payout is reviewed and transferred manually, with a target of 24 hours.": "已发布条款允许在每个奖励周期重复支付，只要你保持在亏损限额之内，且未公布终身支付上限。上文所述的一致性条件和首次支付时间仍然适用。每笔出金都会经过审核并手动转账，目标为 24 小时内。",
   "The published model charges a one-time evaluation fee, and Standard refunds it with the fourth reward. Whether any recurring fee or payout fee applies to a funded account is not finalized and will follow the final agreement.": "已发布的模式收取一次性评估费，标准挑战在第四次奖励时退还。资助账户是否适用任何经常性费用或支付费用尚未最终确定，将以最终协议为准。",
-  "Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it.": "关于支付申请处理期间的交易条件尚未公布，所以我们不说明交易是暂停还是允许。这将由最终的带版本号协议规定。"
+  "Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it.": "关于支付申请处理期间的交易条件尚未公布，所以我们不说明交易是暂停还是允许。这将由最终的带版本号协议规定。",
+  "Conversation not found. Check your reference number.": "未找到对话。请检查您的参考编号。",
+  "Could not load the conversation. Please try again.": "无法加载对话。请重试。",
+  "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.": "输入参考编号以阅读对话。持有此编号的任何人都可以阅读；请妥善保密。",
+  "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.": "请对参考编号保密。在下方查询栏输入编号，即可在不连接钱包的情况下阅读您的请求和我们的回复。",
+  "Loading conversation…": "正在加载对话…",
+  "Look up a support request": "查询支持请求",
+  "Open your wallet inbox": "打开您的钱包收件箱",
+  "Read conversation": "阅读对话",
+  "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "在此使用参考编号阅读回复，无需钱包。持有此编号的任何人都可以阅读对话，因此请妥善保密。登录后发送的请求也会显示在该钱包的收件箱中。系统不会发送电子邮件。标有 * 的字段为必填项。",
+  "Submitter": "请求提交者",
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "此视图仅供阅读。要发送新消息，请连接钱包并登录。您可以在收件箱中回复与该钱包关联的请求。"
 }

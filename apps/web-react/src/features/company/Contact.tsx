@@ -7,6 +7,7 @@ import { fetchCmsContactEmails, type CmsContactEmails, type ContactDepartment } 
 import { OFFICIAL_TELEGRAM_URL } from '../community/TelegramCommunity'
 import { contactHero, contactMeta, contactUi, departments, formCopy as F, formErrors as E, helpCopy, locationCopy } from './contactContent'
 import ShirazMap from './ShirazMap'
+import ContactThreadLookup from './ContactThreadLookup'
 import './company.css'
 import DirArrow from '../../ui/DirArrow'
 
@@ -290,6 +291,7 @@ export default function Contact() {
     </div>
 
     <div className="container co-body">
+      <ContactThreadLookup locale={locale} />
       {/* the office address and map are shown in the Persian version only (owner decision, 2026-11-29) */}
       {locale === 'fa' && <section className="co-section co-location" aria-labelledby="location-title">
         <h2 id="location-title">{tx(locale, locationCopy.title)}</h2>

@@ -171,6 +171,11 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
 .co-contact-body>.co-safety{grid-area:safety;margin:0!important}
 .co-contact-teams{grid-area:teams}
 .co-form-card{grid-area:form}
+.co-public-thread{margin-block-start:24px;min-width:0;overflow-wrap:anywhere}
+.co-public-thread ol{list-style:none;padding:0;display:grid;gap:16px}
+.co-public-thread li{padding:16px;border:1px solid var(--line);border-radius:12px}
+.co-public-thread li p{white-space:pre-wrap;overflow-wrap:anywhere}
+.co-thread-lookup input{width:100%;max-width:28rem;min-height:44px}
 .co-telegram-card{grid-area:telegram;border-style:dashed}
 .co-contact-teams h2,.co-form-card h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.35;margin:0 0 12px;color:var(--white)}
 #contact-form{scroll-margin-top:calc(85px + 1.25rem)}
