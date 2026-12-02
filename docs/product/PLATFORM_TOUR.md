@@ -316,12 +316,10 @@ there is no flash of another language.
 
 **Typography.** Two faces only: Ubuntu (general/Latin) and Dastkhat (Persian/Arabic). Policy, tokens and the one shared `@font-face` file: [design system](../design/DESIGN_SYSTEM.md#typography-and-font-tokens).
 
-**Regions.** `openfi.cloud` (alias `openfund.cloud`) is the GLOBAL site on
-Render; `openfi.live` is the Iran site on Liara. Choosing a language never
-changes the region. An automatic redirect of Iranian visitors to `openfi.live`
-exists as a disabled rule and stays off until every gate in ADR 0043 passes
-and the owner approves; `node scripts/ops/geo-redirect-readiness.mjs` reports
-the gates read-only.
+**Regions.** `openfi.cloud` (alias `openfund.cloud`) is the only site, served by one
+global region on Render ([ADR 0071](../decisions/0071-single-global-region.md)). Choosing a language never changes the region.
+Historical: `openfi.live` and the `iran.*` hosts were an Iran site on Liara until
+2026-11-29; they now redirect permanently to `openfi.cloud`.
 
 ## Payments architecture
 

@@ -1,5 +1,5 @@
 /**
- * Split web/worker engine (ADR 0043 §Iran pricing): on Liara the web app
+ * Split web/worker engine (ADR 0043 §Iran pricing; first used by the Liara runtime retired in ADR 0071): the web app
  * executes user orders and closes (roles http + market-data) while the worker
  * runs the monitoring loop (engine role) against the SAME database. Their
  * in-memory account locks are separate, so only PostgreSQL row locks keep a

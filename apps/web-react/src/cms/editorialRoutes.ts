@@ -14,7 +14,6 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/', view: 'root-redirect', collections: react },
   { path: '/:locale/home', view: 'home', collections: ['home_content', ...site] },
   { path: '/:locale/challenges', view: 'challenges', collections: ['faqs', 'legal_documents', 'pages', ...site] },
-  { path: '/:locale/operations/payouts', view: 'payout-operations', collections: react },
   { path: '/:locale/checkout', view: 'checkout', collections: react },
   { path: '/:locale/campaign', view: 'campaign', collections: react },
   { path: '/:locale/news', view: 'news', collections: site },

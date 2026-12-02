@@ -40,6 +40,8 @@
 
 ## Iran edge (Liara)
 
+> **Historical (retired 2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** No Iran edge or runtime is operated; this section is kept as a record.
+
 The Iran edge holds no state. Roll it back by dispatching **Deploy Iran edge
 (Liara)** with an earlier edge commit, take it offline by stopping the Liara
 app, and switch country routing off with its Cloudflare redirect rule. An
