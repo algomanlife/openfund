@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- OPS N1-rem: measure both trial and paid challenge accounts at 50/200/1000/2000 scale with 20 closed-history rows per account and a simultaneous fresh-price stop burst; assert exact stop fills, exactly-once closes, replay stability and ledger/balance reconciliation. No production capacity is inferred.
+
 - Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).
 - Extend browser `ws` overrides to patched 7.5.14 and 8.23.1 releases within their existing major versions, fixing the shipping Trivy findings without adding exceptions or lowering severity.
 
