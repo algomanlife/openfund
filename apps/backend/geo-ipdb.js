@@ -1,5 +1,10 @@
 /* IP → country lookup for regions without a trusted edge country (ADR 0043).
 
+   DORMANT since ADR 0071 (one global region behind Cloudflare): no deployment
+   sets GEO_COUNTRY_SOURCE=ip-database, so this module is loaded but never
+   consulted. Kept, with its tests, as an alternative country source
+   (docs/development/RETIRED.json, "geo-ip-database-mode").
+
    Liara is not behind Cloudflare, so the Iran runtime has no CF-IPCountry.
    This module looks the visitor's address up in an IP-to-country database
    (CSV rows `start,end,country`, e.g. DB-IP "IP to Country Lite", CC BY 4.0,

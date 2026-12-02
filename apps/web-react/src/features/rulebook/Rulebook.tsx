@@ -7,6 +7,7 @@ import { fetchCmsRules, fetchCmsPlans, fetchCmsPageMeta, type CmsRuleSection, ty
 import type { ChallengePlan } from '../../data/challengePlans'
 import { rulebookIntro, rulebookNotice } from './content'
 import DirArrow from '../../ui/DirArrow'
+import { commissionParagraph, legacyCommissionParagraph, statesCommission } from '../../data/commissionCopy'
 
 /* The Rulebook renders from Directus:
  *  - section list  ← `trading_rules` (owner edits/adds/reorders/publishes sections)
@@ -16,6 +17,14 @@ import DirArrow from '../../ui/DirArrow'
  * The interface (layout, TOC, anchors, status pills, tables) is unchanged. */
 
 type Locale = import('../../i18n/locales').AppLocale
+
+/* §16 fees (OPS NEW2): the commission statements come from the schedule the
+   engine charges, never from the CMS row, so a stale row cannot publish a fee
+   the engine does not apply. The CMS keeps the challenge-fee paragraphs. */
+const paragraphsOf = (section: CmsRuleSection) => section.id !== 'fees' ? section.paragraphs :
+  [...section.paragraphs.filter(p => !statesCommission(p.en)), commissionParagraph, legacyCommissionParagraph]
+const tableOf = (section: CmsRuleSection) => section.id === 'fees' && section.table &&
+  [section.table.caption, ...section.table.columns, ...section.table.rows.flat()].some(cell => statesCommission(cell.en)) ? undefined : section.table
 
 const cycleName = { weekly: text('Weekly', 'هفتگی'), biweekly: text('Bi-weekly', 'دوهفته‌ای'), on_demand: text('On demand', 'درخواستی') }
 
@@ -146,13 +155,13 @@ export default function Rulebook() {
         {sections.map((section, i) => <section className="rule-section" id={section.id} key={section.id} tabIndex={-1} aria-labelledby={`${section.id}-heading`}>
           <div className="rule-section-meta"><span className="section-number">{number(i + 1, locale, { minimumIntegerDigits: 2 })} /</span></div>
           <h2 id={`${section.id}-heading`}><a href={`#${section.id}`} onClick={e => { e.preventDefault(); jumpTo(section.id) }}>{section.title[locale]}</a></h2>
-          {section.paragraphs.map((p, index) => <p key={index}>{p[locale]}</p>)}
+          {paragraphsOf(section).map((p, index) => <p key={index}>{(p as Record<Locale, string>)[locale]}</p>)}
           {section.formula && <div className="formula-block"><span>{text('Condition formula · terms of record', 'فرمول شرایط · شرایط مرجع')[locale]}</span><pre dir="ltr">{section.formula}</pre></div>}
           {section.explanation && <details className="info-explanation"><summary>{section.explanation.title[locale]}</summary><p>{section.explanation.body[locale]}</p></details>}
-          {section.table && <div className="info-table-wrap" role="region" aria-label={section.table.caption[locale]} tabIndex={0}><table>
-            <caption>{section.table.caption[locale]}</caption>
-            <thead><tr>{section.table.columns.map((c, col) => <th scope="col" key={col}>{c[locale]}</th>)}</tr></thead>
-            <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, col) => col === 0 ? <th scope="row" key={col}>{cell[locale]}</th> : <td key={col}>{cell[locale]}</td>)}</tr>)}</tbody>
+          {tableOf(section) && <div className="info-table-wrap" role="region" aria-label={tableOf(section)!.caption[locale]} tabIndex={0}><table>
+            <caption>{tableOf(section)!.caption[locale]}</caption>
+            <thead><tr>{tableOf(section)!.columns.map((c, col) => <th scope="col" key={col}>{c[locale]}</th>)}</tr></thead>
+            <tbody>{tableOf(section)!.rows.map((row, index) => <tr key={index}>{row.map((cell, col) => col === 0 ? <th scope="row" key={col}>{cell[locale]}</th> : <td key={col}>{cell[locale]}</td>)}</tr>)}</tbody>
           </table></div>}
           {section.id === 'verification' && <Link className="text-link" to={`/${locale}/transparency`}>{text('Open the transparency dashboard', 'داشبورد شفافیت را ببین')[locale]} <DirArrow kind="external" /></Link>}
           {section.id === 'support' && <a className="text-link" href="https://github.com/algomanlife/openfund/issues" target="_blank" rel="noopener noreferrer">{text('Report a product issue', 'گزارش خطای محصول')[locale]} <DirArrow kind="external" /></a>}

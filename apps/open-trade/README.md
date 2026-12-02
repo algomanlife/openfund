@@ -146,7 +146,7 @@ account snapshot reports a fresh valuation and has a matching position.
 - Languages: fa, en, ar, ru, zh-CN (Settings or start screen). Desktop-only
   ar/ru/zh-CN strings ship in English until reviewed
   (`src/i18n-desktop/drafts/` → `reviewed/`).
-- Packaged builds accept only `https://openfi.cloud` / `https://openfi.live`.
+- Packaged builds accept only `https://openfi.cloud` (`openfi.live` was retired with the second region, ADR 0071).
   A loopback or other HTTPS backend works only in unpackaged development.
 - Update notifications open the official GitHub Release; nothing installs itself.
 - Tests: `npm test` (unit), `npm run test:security`, `npm run test:i18n`,
