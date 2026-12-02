@@ -4737,5 +4737,7 @@
   "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "此视图仅供阅读。要发送新消息，请连接钱包并登录。您可以在收件箱中回复与该钱包关联的请求。",
   "Openfund Perpetual (read-only)": "Openfund Perpetual（只读）",
   "Openfund is one trading platform: prop trading challenges in a simulated environment, priced live by Open Oracle, our own price aggregation. The Perpetual view is read-only; order execution is disabled.": "Openfund 是一个交易平台：在模拟环境中进行的自营交易挑战，价格实时来自我们自己的价格聚合系统 Open Oracle。Perpetual 视图为只读，下单执行已停用。",
-  "A read-only view of a Gains account with live Open Oracle prices. Order execution is disabled.": "Gains 账户的只读视图，价格实时来自 Open Oracle。下单执行已停用。"
+  "A read-only view of a Gains account with live Open Oracle prices. Order execution is disabled.": "Gains 账户的只读视图，价格实时来自 Open Oracle。下单执行已停用。",
+  "Trading commission is charged when a position opens and again when it closes. Standard and One-phase: forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: no commission. Crypto: lots × price × 0.04%. Markets with no FundingPips class (stocks and other commodities): 0.06% of the position's notional value. Spread is zero.": "交易佣金在开仓时收取一次，平仓时再收取一次。标准与单阶段：外汇和金属每手 US$5。即时：每手 US$7。能源和指数：无佣金。加密货币：手数 × 价格 × 0.04%。没有 FundingPips 类别的市场（股票及其他大宗商品）：仓位名义价值的 0.06%。点差为零。",
+  "Accounts issued before these terms keep their frozen commission: BTC and ETH 0.035%, other crypto 0.05%, forex 0.012% and other markets 0.06% of notional value.": "在这些条款之前开立的账户保留其冻结的佣金：BTC 和 ETH 为 0.035%，其他加密货币为 0.05%，外汇为 0.012%，其他市场为名义价值的 0.06%。"
 }

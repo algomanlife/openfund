@@ -123,3 +123,12 @@ AI-written added-locale text for the capability states (`apps/web-react/src/data
 labels and ten capability notes in ar, ru, zh-CN, es, fr and de; and three dictionary strings — "Openfund Perpetual
 (read-only)", the home SEO description and the Perpetual description in `cms/seed/homeContent.ts`.
 
+## OPS NEW2 additions (2026-12-02, not reviewed)
+
+Two Rulebook §16 strings are generated in all six added locales from the shared commission schedule
+(`apps/web-react/src/data/commissionCopy.ts`). They are AI-written and need the same native review.
+
+| # | English source | Locales |
+| --- | --- | --- |
+| N2-1 | Trading commission is charged when a position opens and again when it closes. Standard and One-phase: forex and metals $5 per lot… | ar, ru, zh-CN, es, fr, de |
+| N2-2 | Accounts issued before these terms keep their frozen commission: BTC and ETH 0.035%, other crypto 0.05%, forex 0.012% and other markets… | ar, ru, zh-CN, es, fr, de |

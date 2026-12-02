@@ -36,6 +36,7 @@ export function jobs({ build = false } = {}) {
     { label: 'ci scripts', env: {}, command: node, args: ['--test', 'scripts/ci/*.test.mjs'] },
     { label: 'release', env: {}, command: 'npm', args: ['run', '--silent', 'test:release'] },
     { label: 'launch diagnostics', env: {}, command: node, args: ['--test', 'scripts/ops/test/launch-check.test.mjs'] },
+    { label: 'release identity comparison', env: {}, command: node, args: ['--test', 'scripts/ops/test/identity.test.mjs'] },
     { label: 'charts', env: {}, command: 'npm', args: ['run', '--silent', 'test:charts'] },
     { label: 'footprint', env: {}, command: 'npm', args: ['run', '--silent', 'test:footprint'] },
     { label: 'blueprint', env: {}, command: 'npm', args: ['run', '--silent', 'validate:blueprint'] },

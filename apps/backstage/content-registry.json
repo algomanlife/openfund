@@ -3,7 +3,7 @@
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
     "uniqueRecords": 5148,
-    "mappedCalls": 2393,
+    "mappedCalls": 2392,
     "exceptions": 67,
     "validationFindings": 0,
     "reviewedExclusions": 47
@@ -1261,7 +1261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -2263,7 +2263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 151,
+          "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -2930,7 +2930,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 111,
+          "line": 112,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -3338,7 +3338,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -4232,7 +4232,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 47,
+          "line": 48,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -4667,7 +4667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 124,
+          "line": 125,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -5364,7 +5364,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 102,
+          "line": 103,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6005,7 +6005,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6085,7 +6085,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 37,
+          "line": 38,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6359,7 +6359,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 108,
+          "line": 109,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -6975,7 +6975,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 190,
+          "line": 192,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -7573,14 +7573,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 20,
+          "line": 29,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 30,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -10476,7 +10476,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 36,
+          "line": 45,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -10616,7 +10616,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 121,
+          "line": 122,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -11226,14 +11226,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 154,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -11740,7 +11740,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 134,
+          "line": 135,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -13323,14 +13323,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -13632,7 +13632,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 64,
+          "line": 65,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -15267,7 +15267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 188,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -17156,14 +17156,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 43,
+          "line": 52,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -17843,7 +17843,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 172,
+          "line": 174,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -18223,7 +18223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 170,
+          "line": 172,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -20234,14 +20234,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 42,
+          "line": 51,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -20488,7 +20488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 175,
+          "line": 177,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -20968,7 +20968,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 65,
+          "line": 66,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -21048,21 +21048,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 38,
+          "line": 47,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 40,
+          "line": 49,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -22089,7 +22089,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 88,
+          "line": 89,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -22610,7 +22610,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 109,
+          "line": 118,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -22730,20 +22730,6 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 153,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
           "line": 154,
           "page": "rulebook",
           "route": "/:locale/rulebook",
@@ -22751,7 +22737,21 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 185,
+          "line": 155,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 156,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 187,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -23287,7 +23287,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 69,
+          "line": 70,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -23754,28 +23754,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 35,
+          "line": 44,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 135,
+          "line": 144,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 143,
+          "line": 152,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 67,
+          "line": 68,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -25440,7 +25440,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 106,
+          "line": 107,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -27550,7 +27550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 122,
+          "line": 123,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -27984,7 +27984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 41,
+          "line": 42,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -28598,7 +28598,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -28846,7 +28846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 163,
+          "line": 165,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -29273,7 +29273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 116,
+          "line": 117,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -29827,7 +29827,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 163,
+          "line": 172,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -30288,7 +30288,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -30962,7 +30962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 82,
+          "line": 83,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -32431,7 +32431,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 99,
+          "line": 100,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -32531,7 +32531,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 112,
+          "line": 121,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -33425,7 +33425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 29,
+          "line": 38,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -34595,7 +34595,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 151,
+          "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -35270,7 +35270,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 104,
+          "line": 105,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -36019,7 +36019,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 189,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -38092,7 +38092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 142,
+          "line": 144,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -39377,7 +39377,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 93,
+          "line": 94,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -42907,7 +42907,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 185,
+          "line": 187,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -43775,7 +43775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 120,
+          "line": 121,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -44630,28 +44630,28 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 20,
+          "line": 29,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 30,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 152,
+          "line": 154,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 153,
+          "line": 155,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -44671,14 +44671,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 26,
+          "line": 35,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 74,
+          "line": 75,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -45747,21 +45747,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 46,
+          "line": 55,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 184,
+          "line": 186,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47109,7 +47109,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 136,
+          "line": 137,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47670,14 +47670,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 188,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 188,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47717,7 +47717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 189,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -47777,7 +47777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 62,
+          "line": 63,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -49063,7 +49063,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -49297,7 +49297,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -51101,7 +51101,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 85,
+          "line": 86,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -52665,7 +52665,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 48,
+          "line": 49,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -53259,7 +53259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 158,
+          "line": 167,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -53560,7 +53560,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 105,
+          "line": 114,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -53740,7 +53740,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 188,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -56661,7 +56661,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 128,
+          "line": 129,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -58432,7 +58432,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 46,
+          "line": 47,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -61317,7 +61317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -61671,7 +61671,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 50,
+          "line": 51,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64462,7 +64462,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 51,
+          "line": 52,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64769,7 +64769,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64869,7 +64869,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 143,
+          "line": 145,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64889,7 +64889,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 109,
+          "line": 110,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -64949,7 +64949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 122,
+          "line": 131,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -65009,7 +65009,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 168,
+          "line": 170,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -66826,7 +66826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 31,
+          "line": 32,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -67154,14 +67154,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 20,
+          "line": 29,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 29,
+          "line": 30,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -68036,7 +68036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 135,
+          "line": 136,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -69827,21 +69827,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 30,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 185,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 186,
+          "line": 31,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -69855,7 +69841,21 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 188,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 189,
+          "page": "rulebook",
+          "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/rulebook/content.ts",
+          "line": 189,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -70769,7 +70769,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -71886,14 +71886,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 154,
+          "line": 156,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -73084,14 +73084,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 153,
+          "line": 155,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -74777,7 +74777,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -75267,7 +75267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 151,
+          "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -76239,14 +76239,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -76327,7 +76327,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 63,
+          "line": 64,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -78002,7 +78002,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 151,
+          "line": 153,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -78022,7 +78022,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -79681,7 +79681,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 126,
+          "line": 127,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -80712,7 +80712,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 68,
+          "line": 69,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -81132,7 +81132,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 91,
+          "line": 92,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -81454,7 +81454,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 176,
+          "line": 178,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83123,7 +83123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 105,
+          "line": 106,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83183,7 +83183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 63,
+          "line": 64,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83270,7 +83270,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 183,
+          "line": 185,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -83497,7 +83497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 139,
+          "line": 140,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -84488,7 +84488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -85243,7 +85243,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 65,
+          "line": 66,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -85650,14 +85650,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 31,
+          "line": 40,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 76,
+          "line": 77,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -86418,21 +86418,21 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 44,
+          "line": 53,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 181,
+          "line": 183,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -87679,7 +87679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 178,
+          "line": 180,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -87739,7 +87739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -88779,13 +88779,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 140,
-          "page": "rulebook",
-          "route": "/:locale/rulebook",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -90567,7 +90560,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 79,
+          "line": 80,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -91641,7 +91634,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 157,
+          "line": 166,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -91681,7 +91674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 150,
+          "line": 159,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -92052,7 +92045,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 174,
+          "line": 176,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -92279,14 +92272,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 45,
+          "line": 54,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -92581,7 +92574,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 138,
+          "line": 139,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -93170,7 +93163,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 182,
+          "line": 184,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -93701,7 +93694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 171,
+          "line": 173,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -94490,7 +94483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -97548,7 +97541,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -97782,7 +97775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 129,
+          "line": 130,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -98209,7 +98202,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 90,
+          "line": 91,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -98856,7 +98849,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 156,
+          "line": 158,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -99136,7 +99129,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 179,
+          "line": 181,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -100787,7 +100780,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 189,
+          "line": 191,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -101635,7 +101628,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -102176,7 +102169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 130,
+          "line": 131,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -103502,7 +103495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 150,
+          "line": 152,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104036,7 +104029,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 96,
+          "line": 97,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104423,7 +104416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 64,
+          "line": 65,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -104697,7 +104690,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 112,
+          "line": 113,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -105045,7 +105038,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 187,
+          "line": 189,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -105913,7 +105906,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 62,
+          "line": 63,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -106907,7 +106900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 118,
+          "line": 119,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -107341,21 +107334,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 165,
+          "line": 167,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 180,
+          "line": 182,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -107817,7 +107810,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 115,
+          "line": 116,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -107984,14 +107977,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 23,
+          "line": 32,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 25,
+          "line": 26,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -109375,7 +109368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 117,
+          "line": 118,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -109923,7 +109916,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/content.ts",
-          "line": 191,
+          "line": 193,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -110494,7 +110487,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 73,
+      "line": 74,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110502,7 +110495,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 74,
+      "line": 75,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110510,7 +110503,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 75,
+      "line": 76,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110518,7 +110511,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 80,
+      "line": 81,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110526,7 +110519,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 86,
+      "line": 87,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110534,7 +110527,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 94,
+      "line": 95,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110542,7 +110535,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 100,
+      "line": 101,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110550,7 +110543,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 125,
+      "line": 126,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110558,7 +110551,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 131,
+      "line": 132,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110566,7 +110559,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 144,
+      "line": 146,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110574,7 +110567,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 146,
+      "line": 148,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110582,7 +110575,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 148,
+      "line": 150,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110590,7 +110583,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 157,
+      "line": 159,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110598,7 +110591,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 159,
+      "line": 161,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110606,7 +110599,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 161,
+      "line": 163,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
@@ -110614,7 +110607,7 @@
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
-      "line": 166,
+      "line": 168,
       "page": "rulebook",
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
