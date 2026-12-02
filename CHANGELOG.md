@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS QUEUE-1: the chain-records worker sends up to 50 records per pass with a 1 s pause and polls receipts every 500 ms, from a read-only measurement of the production operator's real Arbitrum Sepolia history (~2 s per record); the drain at that cost rises from 24 to 29 records per minute. `npm run ops:chain-latency` repeats the measurement.
+- OPS Q1: the fast web unit tests render the header and footer in all eight locales and fail when a destination matches no route or an `#anchor` has no target, instead of surfacing only in the ~20-minute release package gates.
 - OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
 
