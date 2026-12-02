@@ -30,6 +30,7 @@ Registry updated **2026-12-02**. Status meanings:
 | Alternate new-sale funded payout schedule | code | retired | 2026-12-01 | Purchased model reward cycles; ADR 0072 | 0 |
 | Liara service logo `apps/web-react/public/assets/liara-logo.svg` and its brand-notice entry | asset | retired | 2026-12-02 | None — the hosting credit was removed with the second region (ADR 0071) | 0 |
 | IP-database country source: `apps/backend/geo-ipdb.js`, `GEO_COUNTRY_SOURCE=ip-database`, `GEOIP_DB_PATH`, `GEO_CLIENT_HOP`, `GEO_FALLBACK_LOCALE` | code | dormant | 2026-11-29 | Cloudflare `CF-IPCountry` (the default and only deployed source) | 1 files |
+| Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | code | retired | 2026-12-02 | Backstage **Payout requests** — the only operator console | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -52,6 +53,7 @@ for other statuses it counts the files still in the tree.
 - **alternate-funded-payout** — Issued historical snapshots remain readable; no new terms override.
 - **liara-logo-asset** — Unreferenced since the credit left the footer; the k6 route recording still requested it on 11 routes (OPS H3/H5).
 - **geo-ip-database-mode** — Served the retired Liara region (ADR 0071). Loaded and tested but not configured by any deployment; removing it is an owner decision (OPS H3/H5).
+- **public-payout-operations-page** — It asked for the Backstage service token in a browser and could not obtain the per-operator credential FIX8 requires, so it stopped working once operators were enabled (OPS NEW3).
 
 ## Historical paths
 

@@ -1,4 +1,5 @@
 import { fpCommission } from './fp-policy.js'
+import { fallbackPct } from '../../packages/openfund-commission/index.mjs'
 /** Openfund simulation v1. Decimal-only valuation shared by engine and portfolio.
  * This is an isolated virtual-DAI policy, not a reproduction of Gains v10 fees. */
 import Decimal from 'decimal.js'
@@ -10,11 +11,9 @@ export const SIM = {
 }
 if (!D(SIM.MAINT_PCT).isFinite() || D(SIM.MAINT_PCT).lt(0) || D(SIM.MAINT_PCT).gte(100))
   throw new Error('Invalid SIM_MAINT_PCT')
-export const feePct = (meta, symbol) => {
-  const base = String(meta?.base || symbol?.split('/')[0] || '').toUpperCase()
-  if (['BTC', 'ETH'].includes(base)) return '0.035'
-  return ({ crypto: '0.05', forex: '0.012' })[String(meta?.group).toLowerCase()] || '0.06'
-}
+/* percentage commission for a market with no FundingPips class and for
+   pre-parity snapshots: the published schedule (OPS NEW2) */
+export const feePct = (meta, symbol) => fallbackPct(meta, symbol)
 /* Execution guarantee (ADR 0069): zero spread on every account and market.
    Orders open and close at the Open Oracle composite; the published
    commission (feePct) is the only trading charge. The function stays so

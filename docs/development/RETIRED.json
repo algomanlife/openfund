@@ -382,6 +382,24 @@
         "text": [],
         "scope": "active"
       }
+    },
+    {
+      "id": "public-payout-operations-page",
+      "item": "Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-02",
+      "replacement": "Backstage **Payout requests** — the only operator console",
+      "note": "It asked for the Backstage service token in a browser and could not obtain the per-operator credential FIX8 requires, so it stopped working once operators were enabled (OPS NEW3).",
+      "gate": {
+        "files": [
+          "(^|/)PayoutOperations\\.tsx$"
+        ],
+        "text": [
+          "\\bPayoutOperations\\b"
+        ],
+        "scope": "active"
+      }
     }
   ]
 }
