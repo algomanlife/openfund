@@ -76,9 +76,9 @@ before issuing. Use a fresh isolated database to repeat a completed run.
    the funded account. Verify the account starts at its funded virtual
    balance. Trade and close for eligible profit. The payout-cycle wait is
    waived. News coverage, deductions and other applicable controls remain.
-5. Use **Request simulated payout**. In the operator page at
-   `/en/operations/payouts`, supply the test token and operator name, choose
-   **Test** under **Payout scope** and refresh. Review the calculation.
+5. Use **Request simulated payout**. In Backstage, open
+   **Payout requests**, choose **Test** under the scope selector and open the
+   request. Review the calculation.
    Reject one request with a reason, confirm that the virtual profit returns,
    and use **Messages** to request reconsideration from the trader page.
    Reply and record the reconsideration outcome in the operator view. Submit

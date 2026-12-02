@@ -1,5 +1,7 @@
 <div dir="rtl">
 
+> **Historical (retired 2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** The Iran runtime modes described here are not operated.
+
 # راهنمای مدیر: حالت‌های اجرایی ایران (ADR 0032 و ADR 0033)
 
 > وضعیت: این قابلیت‌ها در کد و تست‌ها آماده‌اند، ولی هنوز روی هیچ سروری مستقر نشده‌اند. نسخهٔ ایران پایگاه‌داده، worker و CMS مستقل خودش را روی لیارا دارد. راهنمای استقرار (انگلیسی): `docs/deployment/LIARA_IRAN_RUNTIME.md`.
