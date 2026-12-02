@@ -376,13 +376,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -641,13 +634,6 @@
    "type": "image",
    "status": 200,
    "bytes": 508,
-   "cache": "no-cache"
-  },
-  {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
    "cache": "no-cache"
   },
   {
@@ -912,13 +898,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/render-logo.svg",
    "type": "image",
    "status": 200,
@@ -1138,13 +1117,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -1357,13 +1329,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -1566,13 +1531,6 @@
    "type": "image",
    "status": 200,
    "bytes": 508,
-   "cache": "no-cache"
-  },
-  {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
    "cache": "no-cache"
   },
   {
@@ -1788,13 +1746,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -2000,13 +1951,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -2209,13 +2153,6 @@
    "type": "image",
    "status": 200,
    "bytes": 508,
-   "cache": "no-cache"
-  },
-  {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
    "cache": "no-cache"
   },
   {
@@ -2466,13 +2403,6 @@
    "cache": "no-cache"
   },
   {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
-   "cache": "no-cache"
-  },
-  {
    "path": "/assets/bitpin-logo.svg",
    "type": "image",
    "status": 200,
@@ -2682,13 +2612,6 @@
    "type": "image",
    "status": 200,
    "bytes": 382,
-   "cache": "no-cache"
-  },
-  {
-   "path": "/assets/liara-logo.svg",
-   "type": "image",
-   "status": 200,
-   "bytes": 3046,
    "cache": "no-cache"
   },
   {
