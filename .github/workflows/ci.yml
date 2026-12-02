@@ -169,6 +169,10 @@ jobs:
         run: |
           npm ci --ignore-scripts --prefix apps/backend
           node --test scripts/ops/test/launch-check.test.mjs
+          node --test scripts/ops/test/chain-latency.test.mjs
+      - name: Read-only release identity comparison regression (OPS I1)
+        working-directory: .
+        run: node --test scripts/ops/test/identity.test.mjs
       - name: Production build
         run: npm run build
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
