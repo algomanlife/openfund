@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS QUEUE-1: the chain-records worker sends up to 50 records per pass with a 1 s pause and polls receipts every 500 ms, from a read-only measurement of the production operator's real Arbitrum Sepolia history (~2 s per record); the drain at that cost rises from 24 to 29 records per minute. `npm run ops:chain-latency` repeats the measurement.
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
 
 - Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).
