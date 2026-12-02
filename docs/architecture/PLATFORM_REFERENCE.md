@@ -8,10 +8,9 @@ README on 2026-11-21. Architecture overview: [ARCHITECTURE.md](ARCHITECTURE.md).
 - **Trading engine boundary.** Orders, positions, PnL and evaluation are
   decided only by the backend engine; analytics modules (Radar, Heatmap) are
   GET-only and isolated from it.
-- **Regions.** Every trading account has exactly one home region enforced by
-  the database; the other region holds a read model through signed
-  synchronization. The Liara runtime is deployed (v0.6.5); synchronization
-  between the regions is not enabled yet.
+- **Regions.** One global region on Render (Frankfurt), [ADR 0071](../decisions/0071-single-global-region.md).
+  Historical: a second Liara runtime (v0.6.5) existed until 2026-11-29 with
+  per-account home regions and signed synchronization, which was never enabled.
 - **Content versus data.** Directus holds editorial content, the plan catalog
   and coupons; market data comes from Gains (and Hyperliquid for read-only
   analytics); prices, orders and payments are decided only by the backend.
@@ -30,7 +29,7 @@ README on 2026-11-21. Architecture overview: [ARCHITECTURE.md](ARCHITECTURE.md).
 | --- | --- |
 | **GitHub** | Canonical repository; protected `main` with required checks; releases and tags |
 | **Render** | `openfund` (Node web service, API + SPA), `openfund-cms` (Directus image with a persistent media disk), `openfund-db` (PostgreSQL 17), all in Frankfurt. Commit auto-deploy is off |
-| **IRAN region** | Liara runtime image and desired-state manifest (`infra/liara-iran-runtime`, ADR 0033): same release, own database, signed synchronization. Deployed on Liara (web and worker, v0.6.5); synchronization **not enabled** |
+| **IRAN region** | Liara runtime image and desired-state manifest (`infra/liara-iran-runtime`, ADR 0033): same release, own database, signed synchronization. Historical — retired 2026-11-29 (ADR 0071); it ran v0.6.5 on Liara and synchronization was never enabled |
 | **Domains** | GLOBAL: `openfi.cloud` (canonical) and `openfund.cloud`, with `www.` aliases. IRAN: `openfi.live` (canonical) with `www.openfi.live`, `iran.openfi.cloud` and `iran.openfund.cloud` aliases ([ADR 0043](../decisions/0043-canonical-domains-geo-routing-and-locale.md)) |
 | **Deployment** | A maintainer publishes a release; the release workflow deploys the exact tagged commit after environment approval and checks `/version` on both domains |
 | **Build** | `node scripts/release/render-build.mjs` builds the frontend; migrations run at start-up and are additive and idempotent |
