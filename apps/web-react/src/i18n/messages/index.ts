@@ -111,10 +111,27 @@ export const isLanguageNeutral = (text: string) => {
   return neutral(core) || core.split(' / ').every(neutral)
 }
 
+/* OPS O1: values already translated into a locale. A DOM pass may see text it
+   translated before; in the Latin-script locales (es, fr, de) that text looks
+   like English, so it was re-looked-up and reported as a miss. */
+const translatedIndex: Partial<Record<Added, { size: number; set: Set<string> }>> = {}
+function alreadyTranslated(locale: Added, text: string) {
+  const size = Object.keys(CONTENT[locale] || {}).length
+  let entry = translatedIndex[locale]
+  if (!entry || entry.size !== size) {
+    const set = new Set<string>()
+    for (const dict of [DICTIONARIES[locale], CONTENT[locale] || {}]) for (const v of Object.values(dict)) if (typeof v === 'string') set.add(v.trim())
+    translatedIndex[locale] = entry = { size, set }
+  }
+  return entry.set.has(text.trim())
+}
+
 /** English source → text for an added locale; misses are reported and shown in English. */
 export function translateSource(locale: Added, english: string, _hint = ''): string {
   if (!english || isLanguageNeutral(english)) return english
   if (locale === 'ru' && /[А-Яа-яЁё]/.test(english) && !/[A-Za-z][a-z]{2,}(?:\s+[A-Za-z][a-z]{2,})+/.test(english)) return english
+  /* already this locale's text (and not also an English source with its own entry) */
+  if (lookup(locale, english) === undefined && alreadyTranslated(locale, english)) return english
   const value = lookup(locale, english)
   if (value !== undefined) return value
   reportMiss(locale, english)
