@@ -544,6 +544,12 @@ jobs:
         env:
           TEST_FRONTEND_URL: http://localhost:8080
         run: node e2e/test-landing-motion.cjs
+      - name: Keyboard focus order, indicators and dialog focus return
+        if: matrix.part == 'pages-2'
+        working-directory: .
+        env:
+          TEST_FRONTEND_URL: http://localhost:8080
+        run: npm run test:browser:keyboard
       - name: Challenge purchase, invoice and withdrawal browser lifecycle
         if: matrix.part == 'api'
         working-directory: .
