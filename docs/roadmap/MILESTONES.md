@@ -173,7 +173,7 @@ service, price-confirmed equivalences, backend execution gate, public
 Done in source as well: the website and terminal read prices from
 `/api/oracle/*` with Open Oracle attribution in five locales. Remaining:
 review and merge, an official release, and deployed
-verification on GLOBAL and IRAN (including provider reachability from Liara).
+verification on GLOBAL (the IRAN region was retired on 2026-11-29, ADR 0071).
 Later: durable composite history and native chart candles, per-category
 session calendars and policies.
 
