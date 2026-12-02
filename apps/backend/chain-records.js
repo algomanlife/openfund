@@ -141,6 +141,16 @@ export function tradeArgs(row) {
 
 /* ------------------------------------------------------------------ config */
 
+/* Worker pacing (OPS QUEUE-1), from a read-only measurement of the production
+   operator's own Arbitrum Sepolia history on 2026-12-02: a record costs
+   1.5 s mean / 2 s p50 and p90 from send to receipt, and the block interval is
+   315 ms. Records are sent one at a time, so the ceiling is about 60 000 / that
+   cost per minute whatever the batch; batch 50 with a 1 s pause reaches ~29 per
+   minute at 2 s per record (10 / 5 s gave 24). Receipts are polled every 500 ms
+   instead of viem's 4 s default for a chain without a block time.
+   See docs/reviews/v0.9.4/OPS_QUEUE1.md. */
+export const CHAIN_RECORDS_DEFAULTS = Object.freeze({ batch: 50, intervalMs: 1000, receiptPollingMs: 500 })
+
 export function chainRecordsConfig(env = process.env) {
   const chainId = Number(env.CHAIN_RECORDS_CHAIN_ID || 421614)
   const cfg = {
@@ -155,7 +165,7 @@ export function chainRecordsConfig(env = process.env) {
     accountAddress: env.CHAIN_RECORDS_ACCOUNT_ADDRESS || null,
     privateKey: env.CHAIN_RECORDS_PRIVATE_KEY || null,
     minBalanceWei: (() => { try { return parseEther(env.CHAIN_RECORDS_MIN_BALANCE_ETH || '0.01') } catch { return parseEther('0.01') } })(),
-    batch: Math.max(1, Math.min(50, Number(env.CHAIN_RECORDS_BATCH || 10))),
+    batch: Math.max(1, Math.min(50, Number(env.CHAIN_RECORDS_BATCH || CHAIN_RECORDS_DEFAULTS.batch))),
     maxAttempts: Math.max(1, Number(env.CHAIN_RECORDS_MAX_ATTEMPTS || 20)),
   }
   const address = v => /^0x[0-9a-fA-F]{40}$/.test(String(v || ''))
@@ -200,7 +210,7 @@ export class ChainRecorder {
       const chain = defineChain({ id: config.chainId, name: config.network, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
         rpcUrls: { default: { http: [config.rpcUrl] } }, blockExplorers: { default: { name: 'Arbiscan', url: config.explorerUrl } } })
       this.wallet = createWalletClient({ account, chain, transport: http(config.rpcUrl) })
-      this.public = createPublicClient({ chain, transport: http(config.rpcUrl) })
+      this.public = createPublicClient({ chain, transport: http(config.rpcUrl), pollingInterval: CHAIN_RECORDS_DEFAULTS.receiptPollingMs })
       this.operator = account.address
     }
   }
@@ -291,7 +301,7 @@ export class ChainRecorder {
     return this.balanceWei
   }
 
-  start(intervalMs = 5000) {
+  start(intervalMs = CHAIN_RECORDS_DEFAULTS.intervalMs) {
     if (!this.enabled) {
       /* recording is always on by owner decision: never off silently */
       this.log.error?.(`[chain-records] NOT RECORDING: ${this.cfg.requested ? `missing or invalid ${this.cfg.problems.join(', ')}` : 'CHAIN_RECORDS_ENABLED is not 1'}`)

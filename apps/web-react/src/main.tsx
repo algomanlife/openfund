@@ -166,13 +166,11 @@ function ProductGate({ product }: { product: 'prop' | 'perpetual' }) {
   return <Suspense fallback={null}><TerminalShell product={product} /></Suspense>
 }
 
-const PayoutOperations = lazy(() => import('./features/purchase/PayoutOperations'))
 
 const routes = [
   { path: '/', element: <RootRedirect /> },
   { path: '/:locale/home', element: <LocalizedHome /> },
   { path: '/:locale/challenges', element: <Landing /> },
-  { path: '/:locale/operations/payouts', element: <Suspense fallback={null}><PayoutOperations /></Suspense> },
   { path: '/:locale/checkout', element: <Suspense fallback={null}><CheckoutPage /></Suspense> },
   /* sales-campaign landing: fa (RTL) and en (LTR) only; other locales → /en/campaign */
   { path: '/:locale/campaign', element: <Suspense fallback={null}><Campaign /></Suspense> },

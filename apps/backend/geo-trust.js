@@ -95,7 +95,7 @@ export function cloudflareClientIpMiddleware() {
 /* Country source per region (ADR 0043):
      GEO_COUNTRY_SOURCE=cloudflare (default)  CF-IPCountry from a Cloudflare hop (GLOBAL on Render)
      GEO_COUNTRY_SOURCE=ip-database           IPv4/IPv6 lookup of the platform-provided visitor
-       address (IRAN on Liara). Needs GEOIP_DB_PATH and GEO_CLIENT_HOP: the
+       address (dormant since ADR 0071; it served the retired Liara region). Needs GEOIP_DB_PATH and GEO_CLIENT_HOP: the
        X-Forwarded-For position, from the right, where the platform writes
        the visitor's address. It must be measured on the real ingress
        (GET /runtime/ingress) before it is set; there is no default. In this
