@@ -50,8 +50,9 @@ test('operators: bootstrap, enforcement, roles and sign-in', { skip: !url && 'ne
   const app = express()
   app.use(express.json())
   app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, limiter }))
-  const probe = express.Router().use(adminAuth)
-  probe.all('/{*rest}', limiter('test.admin-probe', { windowMs: 60_000, limit: 1000 }), (req, res) => res.json({ actor: adminActor(req), audit: auditDetails(req, { action: 'probe' }) }))
+  /* rate limited like every admin route (the limiter comes first) */
+  const probe = express.Router().use(limiter('test.admin-probe', { windowMs: 60_000, limit: 1000 }), adminAuth)
+  probe.all('/{*rest}', (req, res) => res.json({ actor: adminActor(req), audit: auditDetails(req, { action: 'probe' }) }))
   app.use('/admin', probe)
   const server = app.listen(0)
   await new Promise(r => server.once('listening', r))
