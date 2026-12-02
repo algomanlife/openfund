@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS C8: an IDOR matrix inventories every user endpoint that names an object and tests each with another wallet (43 tests); no ownership defect found, and the security suite's pending-order fixture now really creates a pending order.
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
 
 - Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).
