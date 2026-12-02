@@ -16,7 +16,7 @@ import { keccak256, stringToBytes } from 'viem'
 import {
   fixedPoint, uuidBytes16, recordId, tokenIdOf, certificateArgs, statusArgs, tradeArgs,
   chainRecordsConfig, ChainRecorder, chainRecordRoutes, CERTIFICATE_KINDS, TRADE_ACTIONS,
-  accountArgs, imageArgs, ACCOUNT_EVENTS,
+  accountArgs, imageArgs, ACCOUNT_EVENTS, CHAIN_RECORDS_DEFAULTS,
 } from '../chain-records.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { Engine } from '../engine.js'
@@ -60,6 +60,26 @@ test('R2 certificate, status and trade arguments', () => {
   assert.equal(trade.realizedPnl, 299000000000n)
   assert.equal(trade.recordId, recordId('trade:close:66666666-6666-6666-6666-666666666666'))
   assert.equal(trade.parentPositionId, '0x00000000000000000000000000000000')
+})
+
+test('QUEUE-1 pacing: batch 50, 1 s between passes, receipts polled every 500 ms', () => {
+  assert.deepEqual({ ...CHAIN_RECORDS_DEFAULTS }, { batch: 50, intervalMs: 1000, receiptPollingMs: 500 })
+  assert.equal(chainRecordsConfig({}).batch, 50)
+  assert.equal(chainRecordsConfig({ CHAIN_RECORDS_BATCH: '10' }).batch, 10, 'the operator override still applies')
+  assert.equal(chainRecordsConfig({ CHAIN_RECORDS_BATCH: '500' }).batch, 50, 'capped at 50')
+  const cfg = chainRecordsConfig({ CHAIN_RECORDS_ENABLED: '1', CHAIN_RECORDS_PRIVATE_KEY: generatePrivateKey(),
+    CHAIN_RECORDS_CERTIFICATE_ADDRESS: '0x' + '1'.repeat(40), CHAIN_RECORDS_LEDGER_ADDRESS: '0x' + '2'.repeat(40) })
+  const recorder = new ChainRecorder({ pool: null, config: cfg, log: { warn() {}, error() {} } })
+  assert.equal(recorder.public.pollingInterval, 500, 'viem would otherwise poll receipts every 4 s')
+  let delay = null
+  const realSetTimeout = globalThis.setTimeout
+  globalThis.setTimeout = (fn, ms) => { delay ??= ms; return realSetTimeout(() => {}, 0) }
+  const loop = []
+  try {
+    recorder.tick = async () => { loop.push(Date.now()); return 0 }
+    recorder.start()
+  } finally { globalThis.setTimeout = realSetTimeout; recorder.stop() }
+  assert.equal(delay, 1000, 'first pass after 1 s')
 })
 
 test('R3 configuration: disabled by default, refuses an incomplete setup', () => {
