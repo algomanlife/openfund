@@ -91,15 +91,15 @@
     },
     {
       "file": "controlled-challenges/operator-test-payout.png",
-      "route": "/en/operations/payouts",
+      "route": "Backstage #/payouts?id=<payout>",
       "viewport": {
         "width": 1280,
         "height": 900
       },
-      "session": "test operator",
-      "capturedAt": "2026-11-15T16:02:22.666650+00:00",
-      "state": "Approved simulated payout with the test-only completion action. Local React build against the real backend, disposable wallet and deterministic test market marks.",
-      "sha256": "2d3c8ebb4a1fabf86199bcd27486cfcb0031040dde0b20c809d94cb22a98bc99"
+      "session": "disposable Backstage owner session",
+      "capturedAt": "2026-12-02T10:48:57.470445+00:00",
+      "state": "Approved simulated payout with the test-only completion action in Backstage, the only operator console (OPS NEW3). Local Backstage against the real backend, disposable database, generated wallet and deterministic test market marks.",
+      "sha256": "cae5a1306dc0df01a4815316a3b4a5af44d596f333e05a9ced63cf59d460e3c4"
     },
     {
       "file": "controlled-challenges/trader-simulated-settlement.png",

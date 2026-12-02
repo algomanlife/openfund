@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS C8: an IDOR matrix inventories every user endpoint that names an object and tests each with another wallet (43 tests); no ownership defect found, and the security suite's pending-order fixture now really creates a pending order.
+- OPS NEW3: remove the public `/:locale/operations/payouts` operator page, which needed the Backstage service token in a browser and broke once per-operator credentials were enabled; Backstage is the only operator console, the payout browser checks drive it, and a guard keeps the website off the admin API.
 - OPS Q1: the fast web unit tests render the header and footer in all eight locales and fail when a destination matches no route or an `#anchor` has no target, instead of surfacing only in the ~20-minute release package gates.
 - OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.

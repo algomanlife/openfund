@@ -36,6 +36,18 @@ const internal = (endpoint, body) => fetch(new URL('/internal' + endpoint, base)
   headers: { 'content-type': 'application/json', ...(process.env.INTERNAL_API_TOKEN ? { authorization: `Bearer ${process.env.INTERNAL_API_TOKEN}` } : {}) },
   body: JSON.stringify(body),
 }).then(result)
+/** Backstage against this local backend: the supported operator console. */
+const backstage = async () => {
+  const { createBackstage } = await import('../apps/backstage/operations/server.js')
+  const { createVerifier } = await import('../apps/backstage/operations/password.js')
+  const password = require('node:crypto').randomBytes(20).toString('base64url')
+  const port = Number(process.env.BACKSTAGE_CONTROLLED_TEST_PORT || 8318)
+  const origin = 'http://127.0.0.1:' + port
+  const server = createBackstage({ origin, backend: new URL(process.env.TEST_BACKEND_URL || base.href).origin, cms: 'http://127.0.0.1:8055',
+    owner: 'browser-acceptance', realSettlement: false, verifier: await createVerifier(password), credential: token })
+  await new Promise(resolve => server.listen(port, '127.0.0.1', resolve))
+  return { origin, password, close: () => new Promise(resolve => server.close(resolve)) }
+}
 /** Pin the conduct clock (ISO instant), or release it with null. */
 const pinClock = async at => {
   const state = await internal('/test-clock', { at })
@@ -175,18 +187,29 @@ async function main() {
       await page.getByRole('button', { name: 'Request simulated payout' }).click()
       await page.getByRole('button', { name: 'Messages', exact: true }).waitFor()
 
+      /* the operator decides in Backstage, the only operator console (OPS NEW3) */
+      const { origin: consoleOrigin, password, close: closeConsole } = await backstage()
       const operator = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-      await operator.goto(new URL('/en/operations/payouts', base).href)
-      await operator.getByLabel('Operator token').fill(token)
-      await operator.getByLabel('Operator', { exact: true }).fill('browser-acceptance')
-      await operator.getByLabel('Payout scope').selectOption('test')
-      await operator.getByRole('button', { name: 'Refresh' }).click()
-      await operator.getByRole('button', { name: new RegExp(wallet.address, 'i') }).click()
-      await operator.getByRole('button', { name: 'Approve', exact: true }).click()
-      const simulate = operator.getByRole('button', { name: 'Complete simulated settlement' })
-      await simulate.waitFor()
+      await operator.goto(consoleOrigin)
+      await operator.getByLabel('Owner identity').fill('browser-acceptance')
+      await operator.getByLabel('Password', { exact: true }).fill(password)
+      await operator.getByRole('button', { name: 'Sign in', exact: true }).click()
+      await operator.getByRole('heading', { name: 'Overview' }).waitFor()
+      const { id: payoutId } = await row('SELECT id FROM withdrawal_requests WHERE challenge_id=$1 AND test_mode', [fundedChallengeId])
+      await operator.goto(`${consoleOrigin}/#/payouts?id=${payoutId}`)
+      await operator.getByRole('heading', { name: 'Payout details' }).waitFor()
+      const decide = async (name, note) => {
+        await operator.getByRole('button', { name, exact: true }).click()
+        const dialog = operator.getByRole('dialog')
+        await dialog.getByLabel('Decision note').fill(note)
+        await dialog.getByLabel('Password', { exact: true }).fill(password)
+        await dialog.getByRole('button', { name: 'Confirm decision' }).click()
+        await dialog.waitFor({ state: 'hidden' })
+      }
+      await decide('Approve', 'Controlled payout verified')
+      await operator.getByRole('button', { name: 'Complete simulated settlement' }).waitFor()
       await shot(operator, 'operator-test-payout')
-      await Promise.all([operator.waitForResponse(response => response.url().endsWith('/review') && response.ok()), simulate.click()])
+      await decide('Complete simulated settlement', 'Controlled simulated settlement')
       const { status, payout_ref, payment_evidence } = await row(
         "SELECT status,payout_ref,payment_evidence FROM withdrawal_requests WHERE challenge_id=$1 AND test_mode", [fundedChallengeId])
       assert.deepEqual({ status, payout_ref, payment_evidence }, { status: 'simulated_settled', payout_ref: null, payment_evidence: null })
@@ -196,6 +219,7 @@ async function main() {
       console.log('Two-Step trading, review and simulated settlement verified through the React runtime.')
       await boundaries(fundedChallengeId, FUNDED_MATRIX)
       await operator.close()
+      await closeConsole()
       await context.close()
     }
   } finally {
