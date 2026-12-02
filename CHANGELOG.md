@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS C6: sign-in hardening tests (`apps/backend/test/siwe-session.test.mjs`, 11 cases) for nonce replay, expiry and address binding, the SIWE time window, URI and Origin checks, session expiry, per-session logout and account isolation, plus the Secure cookie and https-only URI in production mode. No behaviour change.
 - OPS H3/H5: regional residue audit — the unused Liara logo and its 11 stale k6 recording entries are removed, the `ip-database` country source is recorded as dormant (no deployment sets it), and current documents that still described an active Liara region are updated or labelled Historical.
 - OPS QUEUE-1: the chain-records worker sends up to 50 records per pass with a 1 s pause and polls receipts every 500 ms, from a read-only measurement of the production operator's real Arbitrum Sepolia history (~2 s per record); the drain at that cost rises from 24 to 29 records per minute. `npm run ops:chain-latency` repeats the measurement.
 - OPS I1: `npm run ops:identity`, a read-only comparison of the release tag, `main`, the live web/API, Backstage and CMS identities, `render.yaml` and `status.json` that never reports a manifest commit as deployed without runtime evidence and names a stale manifest. First reading: Backstage runs v0.9.3 while the web/API service runs the FIX merge.
