@@ -29,6 +29,7 @@ test('dashboard reads, CSV export and the owner-gated one-click add', async t =>
   let region = 'GLOBAL'
   const upstream = createServer(async (req, res) => {
     calls.push({ path: req.url, method: req.method })
+    if (req.url === '/admin/operators/authenticate') { res.writeHead(409, { 'Content-Type': 'application/json' }); return res.end('{"error":"operators_bootstrap"}') } /* single-owner bootstrap */
     if (req.url === '/runtime/status') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ region, mode: 'GLOBAL_CONNECTED' })) }
     if (req.url.startsWith('/admin/search/export.csv')) { res.setHeader('Content-Type', 'text/csv'); return res.end('day,locale,query,searches,results,clicks\n2026-11-23,en,payout,2,1,1\n') }
     res.setHeader('Content-Type', 'application/json')

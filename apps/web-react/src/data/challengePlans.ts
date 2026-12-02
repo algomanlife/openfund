@@ -24,7 +24,7 @@ import { FP_REFERENCE_LEVERAGE, type ReferenceLeverage } from './leveragePolicy'
                     commercial terms are the product's published
                     specification. Purchase availability is checked per plan in checkout
                     (owner decision 2026-11-30); funded-account
-                    payouts are not enabled yet.
+                    rewards are reviewed and paid manually (FIX5).
    - 'draft'      → internal candidate only; never rendered.
    An incomplete plan fails assertPlansValid() at module load and
    cannot appear as a purchasable product: the landing renders

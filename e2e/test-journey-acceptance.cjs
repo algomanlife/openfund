@@ -22,6 +22,8 @@ const backend = createRequire(path.resolve(__dirname, '../apps/backend/package.j
 const { generatePrivateKey, privateKeyToAccount } = backend('viem/accounts')
 const { Pool } = backend('pg')
 const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8471').replace(/\/$/, '')
+/* the Terms version an order accepts (FIX2), from the public catalog */
+const termsOfRecord = async () => (await (await fetch(new URL('/purchases/plans', BASE))).json()).termsVersion
 const db = new URL(process.env.DATABASE_URL || '')
 if (!['localhost', '127.0.0.1'].includes(new URL(BASE).hostname) || !['localhost', '127.0.0.1'].includes(db.hostname) || !/(_test|_ci)$/.test(db.pathname))
   throw new Error('A local runtime and a disposable *_test/*_ci database are required')
@@ -48,7 +50,7 @@ async function main() {
     return { status: r.status, data: await r.json().catch(() => null) }
   }, { url, body, method })
   const buy = async (planSlug, label) => {
-    const order = await call('/purchases/orders', { planSlug, accountSize: 5000, idempotencyKey: 'journey-' + label + '-' + Date.now() })
+    const order = await call('/purchases/orders', { acceptTerms: true, termsVersion: await termsOfRecord(), planSlug, accountSize: 5000, idempotencyKey: 'journey-' + label + '-' + Date.now() })
     const confirm = await call('/internal/confirm-order', { orderId: order.data?.order?.id, txHash: '0x' + (Date.now().toString(16) + label.length).padStart(64, '0') })
     return confirm.data?.challengeId
   }
@@ -143,7 +145,7 @@ async function main() {
     }
     await page.setViewportSize({ width: 390, height: 900 })
     const pendingOrders = async () => ((await call('/purchases/history')).data?.orders || []).filter(o => o.status === 'pending')
-    const pending = await call('/purchases/orders', { planSlug: 'standard', accountSize: 10000, idempotencyKey: 'journey-recover-' + Date.now() })
+    const pending = await call('/purchases/orders', { acceptTerms: true, termsVersion: await termsOfRecord(), planSlug: 'standard', accountSize: 10000, idempotencyKey: 'journey-recover-' + Date.now() })
     const before = (await pendingOrders()).length
     await page.goto(`${BASE}/fa/checkout?order=${pending.data?.order?.id}`)
     const recovered = await page.locator('.of-co-state').first().waitFor({ timeout: 15000 }).then(() => true, () => false)

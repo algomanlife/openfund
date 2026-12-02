@@ -178,6 +178,9 @@ export const tokenUrl = (cfg, tokenId) => (tokenId && cfg.certificateAddress ? `
 
 /* ------------------------------------------------------------------ worker */
 
+/** Certificates first, then trades, then account and image records (FIX4). */
+export const kindPriority = kind => (kind === 'certificate' || kind === 'certificate_status' ? 0 : kind === 'trade' ? 1 : 2)
+
 export class ChainRecorder {
   constructor({ pool, config = chainRecordsConfig(), clients = null, log = console }) {
     this.pool = pool
@@ -216,9 +219,10 @@ export class ChainRecorder {
                       WHERE kind = ANY($2)
                         AND ((status='pending' AND next_attempt_at <= now())
                          OR (status='sending' AND sent_at < now() - interval '10 minutes'))
-                      ORDER BY id LIMIT $1 FOR UPDATE SKIP LOCKED)
+                      ORDER BY (CASE WHEN kind IN ('certificate','certificate_status') THEN 0 WHEN kind = 'trade' THEN 1 ELSE 2 END), id
+                      LIMIT $1 FOR UPDATE SKIP LOCKED)
         RETURNING *`, [limit, this.kinds])
-    return rows.sort((a, b) => Number(a.id) - Number(b.id))
+    return rows.sort((a, b) => kindPriority(a.kind) - kindPriority(b.kind) || Number(a.id) - Number(b.id))
   }
 
   async send(row) {
@@ -265,10 +269,12 @@ export class ChainRecorder {
     this.lastTickAt = Date.now()
     await this.checkBalance().catch(e => { this.lastError = String(e?.message || e) })
     let sent = 0
-    for (const row of await this.claim()) {
+    const batch = await this.claim()
+    for (const [i, row] of batch.entries()) {
       if (!(await this.process(row))) {
-        /* release the rest of the batch for the next pass, keeping the order */
-        await this.pool.query(`UPDATE chain_records SET status='pending' WHERE status='sending' AND id > $1 AND sent_at >= now() - interval '1 minute'`, [row.id])
+        /* release exactly the unsent rest of this batch for the next pass
+           (priority order is not id order, so ids are named) */
+        await this.pool.query(`UPDATE chain_records SET status='pending' WHERE status='sending' AND id = ANY($1)`, [batch.slice(i + 1).map(r => r.id)])
         break
       }
       sent++

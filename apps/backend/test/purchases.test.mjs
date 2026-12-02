@@ -18,6 +18,7 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { createSiweMessage } from 'viem/siwe'
 import pg from 'pg'
 import { confirmPurchase } from '../purchases.js'
+import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
@@ -185,17 +186,17 @@ let plansData = null
 let provisioned = null
 if (plansData?.paymentsEnabled) {
   /* order creation */
-  const badOrder = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 1234 }, cookieA)
+  const badOrder = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 1234 }, cookieA)
   ok('invalid account size rejected', badOrder.status === 400 && badOrder.data.error === 'invalid_account_size')
-  const freeOrder = await j('POST', '/purchases/orders', { planSlug: 'free-trial', accountSize: 5000 }, cookieA)
+  const freeOrder = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'free-trial', accountSize: 5000 }, cookieA)
   ok('free-trial plan not purchasable', freeOrder.status === 400 && freeOrder.data.error === 'not_purchasable')
-  const foreignPlan = await j('POST', '/purchases/orders', { planSlug: 'no-such-plan', accountSize: 5000 }, cookieA)
+  const foreignPlan = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'no-such-plan', accountSize: 5000 }, cookieA)
   ok('unknown plan rejected', foreignPlan.status === 404)
 
-  const order = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 5000, idempotencyKey: 'test-order-1' }, cookieA)
+  const order = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 5000, idempotencyKey: 'test-order-1' }, cookieA)
   ok('order created with server-controlled price', order.status === 200 && Number(order.data.order.price_usd) === 44 && order.data.order.status === 'pending')
   ok('payment instructions include receiver + reference', order.data.payment?.receiver && order.data.payment.reference === order.data.order.id)
-  const idem = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 5000, idempotencyKey: 'test-order-1' }, cookieA)
+  const idem = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 5000, idempotencyKey: 'test-order-1' }, cookieA)
   ok('idempotency key returns same order', idem.status === 200 && idem.data.order.id === order.data.order.id)
   const foreignView = await j('GET', `/purchases/orders/${order.data.order.id}`, null, cookieB)
   ok('other wallet cannot view order', foreignView.status === 404)
@@ -225,7 +226,7 @@ if (plansData?.paymentsEnabled) {
   }
 
   /* cancellation of a fresh pending order */
-  const order2 = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 10000 }, cookieA)
+  const order2 = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 10000 }, cookieA)
   const cancel = await j('POST', `/purchases/orders/${order2.data.order.id}/cancel`, {}, cookieA)
   ok('pending order cancellable', cancel.status === 200)
   const cancelAgain = await j('POST', `/purchases/orders/${order2.data.order.id}/cancel`, {}, cookieA)
@@ -247,7 +248,7 @@ if (plansData?.paymentsEnabled) {
     ok('other wallet cannot download invoice', pdfForeign.status === 404)
   }
 } else {
-  const disabled = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 5000 }, cookieA)
+  const disabled = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 5000 }, cookieA)
   ok('orders refused while payments disabled', disabled.status === 403 && disabled.data.error === 'purchases_disabled')
 }
 

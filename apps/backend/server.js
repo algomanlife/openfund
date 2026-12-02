@@ -38,6 +38,7 @@ import { purchaseRoutes, cfg as purchaseConfig, confirmPurchase, defaultPaymentV
 import { createPaymentWatcher, escalatePendingPayments, reviewOverduePartialOrders, watcherSettings } from './payment-watcher.js'
 import { backstageReads } from './backstage-reads.js'
 import { adminRoutes } from './admin.js'
+import { auditDetails } from './admin-auth.js'
 import { consoleAdminRoutes } from './admin-console.js'
 import { fundedAgreementRoutes } from './funded-agreement.js'
 import { labRoutes } from './labs.js'
@@ -46,7 +47,6 @@ import { migrationRoutes, migrationAdminRoutes, purgeMigrationFiles } from './mi
 import { airdropRoutes, airdropAdminRoutes } from './airdrop.js'
 import { createMigrationStorage } from './migration-storage.js'
 import { tournamentRoutes, tournamentAdminRoutes, ensureTournamentSeed, provisionAtStart, sampleEquity } from './tournament.js'
-import { createEmailSender } from './email.js'
 import { createPayoutClaimClient } from './payout-claims.js'
 import { chartWorkspaceRoutes } from './chart-workspaces.js'
 import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support.js'
@@ -263,9 +263,10 @@ const limit = max => routeLimit(max)
 
 /* audit writes never fail the request, but a failed write is counted and
    logged (observability.js) instead of disappearing silently */
+/* an admin action records the operator its credential proved (FIX8) */
 const audit = (action, userId = null, req = null, details = {}) =>
   pool.query('INSERT INTO audit_log (action, user_id, ip, details) VALUES ($1,$2,$3,$4)',
-    [action, userId, req?.ip || null, JSON.stringify(details)]).catch(error => recordFailure('audit_insert_failure', { action, error }))
+    [action, userId, req?.ip || null, JSON.stringify(auditDetails(req, details))]).catch(error => recordFailure('audit_insert_failure', { action, error }))
 
 /* ---------- session helpers ---------- */
 const COOKIE = 'openfund_session'
@@ -916,9 +917,8 @@ app.use('/admin/airdrop', airdropAdminRoutes({ pool, audit }))
 const migrationPurgeTimer = setInterval(() => { purgeMigrationFiles(pool, migrationStorage).catch(e => console.error('[migration] purge', e.message)) }, 3_600_000)
 migrationPurgeTimer.unref()
 /* Openfund Premium League on the single global runtime. */
-const emailSender = createEmailSender(process.env)
 await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e.message))
-app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailSender, audit }))
+app.use(tournamentRoutes({ pool, requireAuth, limit, audit }))
 app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))

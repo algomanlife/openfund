@@ -381,6 +381,34 @@ test('R14 account and image rows wait for their address without delaying others;
   assert.equal((await recorder.status()).contracts.account, full.accountAddress)
 })
 
+test('R16 a certificate queued after many account rows is sent first; within a priority the order is kept', DB, async () => {
+  await pool.query(`UPDATE chain_records SET status='confirmed' WHERE status <> 'confirmed'`)
+  const first = await provision()
+  const [template] = await states(first.account)
+  /* a backlog of account records, as many trades leave behind */
+  await pool.query(`INSERT INTO chain_records (record_key, kind, challenge_id, payload)
+    SELECT 'backlog:' || g || ':' || $2, 'account', challenge_id, payload FROM chain_records, generate_series(1, 60) g WHERE id = $1`, [template.id, randomUUID()])
+  const later = await provision()
+  const queued = (await pool.query(`SELECT kind, id FROM chain_records WHERE status='pending' ORDER BY id`)).rows
+  const certificates = queued.filter(r => r.kind === 'certificate').map(r => Number(r.id))
+  assert.equal(certificates.length, 2)
+  assert.ok(certificates[1] > Math.max(...queued.filter(r => r.kind === 'account').slice(0, -1).map(r => Number(r.id))), 'the later certificate is queued behind the backlog')
+  const chain = contractChain()
+  const recorder = new ChainRecorder({ pool, config: { ...full, batch: 10 }, clients: chain.clients, log: { warn() {}, error() {} } })
+  assert.equal(await recorder.tick(), 10)
+  assert.deepEqual(chain.sent.slice(0, 2).map(c => c.functionName), ['issue', 'issue'], 'both certificates go first, the later one included')
+  const sentCertificates = (await pool.query(`SELECT challenge_id FROM chain_records WHERE kind='certificate' AND status='confirmed' AND challenge_id = ANY($1)`, [[first.challenge, later.challenge]])).rows
+  assert.equal(sentCertificates.length, 2)
+  const accounts = (await pool.query(`SELECT id FROM chain_records WHERE kind='account' AND status='confirmed' AND id >= $1 ORDER BY confirmed_at, id`, [queued[0].id])).rows.map(r => Number(r.id))
+  assert.deepEqual(accounts, [...accounts].sort((x, y) => x - y), 'account records in id order')
+  /* a failure releases exactly the unsent rest of the batch */
+  let calls = 0
+  const flaky = { ...chain.clients, wallet: { writeContract: async c => { if (++calls === 3) throw new Error('rpc unavailable'); return chain.clients.wallet.writeContract(c) } } }
+  const r2 = new ChainRecorder({ pool, config: { ...full, batch: 10 }, clients: flaky, log: { warn() {}, error() {} } })
+  assert.equal(await r2.tick(), 2)
+  assert.equal((await pool.query(`SELECT count(*)::int n FROM chain_records WHERE status='sending'`)).rows[0].n, 0, 'nothing is left sending')
+})
+
 test('R15 the certificate image is stored at issuance, its hash is recorded, and tokenURI serves both', DB, async () => {
   const f = await provision(), origin = process.env.PUBLIC_ORIGIN
   process.env.PUBLIC_ORIGIN = 'https://openfi.cloud'

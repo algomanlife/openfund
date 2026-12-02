@@ -458,9 +458,12 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
   let overall = { until: 0, count: 0 }, hashing = 0
   const cookie = (id, maxAge) => `${cookieName}=${id}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure ? '; Secure' : ''}`
 
-  /* who may sign in: the BACKSTAGE_OWNER account (local verifier) or an
-     active operator verified by the backend; returns { username, role } */
-  async function authenticate(username, password) {
+  /* who may sign in: an active operator verified by the backend, which issues
+     that operator's own short-lived credential (FIX8); only while no operator
+     exists yet (single-owner bootstrap) the BACKSTAGE_OWNER account signs in
+     with its local verifier. Returns { username, role, credential? }.
+     `issue: false` re-checks a password without a new credential. */
+  async function authenticate(username, password, { issue = true } = {}) {
     const key = String(username || '').toLowerCase().slice(0, 50)
     if (overall.until <= now()) { overall = { until: now() + windowSize, count: 0 }; attempts.clear() }
     const bucket = attempts.get(key) ?? { count: 0 }
@@ -469,19 +472,20 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
     attempts.set(key, bucket)
     hashing++
     try {
-      let user = null
-      if (username === config.owner) {
-        if (await verifyPassword(password, config.verifier)) user = { username: config.owner, role: 'owner' }
-      } else if (typeof username === 'string' && /^[A-Za-z0-9._@-]{2,50}$/.test(username) && typeof password === 'string' && password.length <= 256) {
-        user = await backend('/admin/operators/authenticate', 'POST', { username, password }, randomUUID()).catch(error => {
+      let user = null, bootstrap = false
+      if (typeof username === 'string' && /^[A-Za-z0-9._@-]{2,50}$/.test(username) && typeof password === 'string' && password.length <= 256) {
+        user = await backend('/admin/operators/authenticate', 'POST', { username, password, ...(issue ? {} : { issue: false }) }, randomUUID()).catch(error => {
+          if (error.status === 409 && error.details?.[0] === 'operators_bootstrap') { bootstrap = true; return null }
           if (error.status === 401 || error.status === 404) return null
           throw error
         })
-        if (user && !(typeof user.username === 'string' && ['owner', 'finance', 'support', 'content', 'viewer'].includes(user.role))) user = null
+        if (user && !(typeof user.username === 'string' && ['owner', 'finance', 'support', 'content', 'viewer'].includes(user.role)
+            && (!issue || /^[A-Za-z0-9_-]{43}$/.test(user.credential || '')))) user = null
       }
+      if (bootstrap && username === config.owner && await verifyPassword(password, config.verifier)) user = { username: config.owner, role: 'owner' }
       if (!user) throw fail(401, 'invalid_credentials')
       attempts.delete(key); overall.count = Math.max(0, overall.count - bucket.count)
-      return { username: user.username, role: user.role }
+      return { username: user.username, role: user.role, ...(user.credential ? { credential: user.credential } : {}) }
     } finally { hashing-- }
   }
 
@@ -502,6 +506,7 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
       const res = await fetch(target, {
         method, redirect: 'error', signal: AbortSignal.timeout(12_000),
         headers: { Authorization: `Bearer ${config.credential}`, 'X-Admin-Actor': operator.getStore()?.username ?? config.owner,
+          ...(operator.getStore()?.credential ? { 'X-Admin-Operator-Token': operator.getStore().credential } : {}),
           'X-Request-Id': correlationId, ...(body && { 'Content-Type': 'application/json' }) },
         body: body ? JSON.stringify(body) : undefined,
       })
@@ -515,7 +520,11 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
            console can show it, e.g. settlement_unavailable or no_time_limit */
         /* the operator's access level does not cover this action */
         if (res.status === 403) { await res.body?.cancel(); throw fail(403, 'forbidden') }
-        if (res.status === 401) { await res.body?.cancel(); throw fail(401, 'invalid_credentials') }
+        if (res.status === 401) {
+          const code = String((await res.json().catch(() => ({}))).error ?? '')
+          /* the operator credential expired or was revoked: sign in again */
+          throw fail(401, code.startsWith('operator_credential') ? 'sign_in_required' : 'invalid_credentials')
+        }
         if ([400, 404, 409].includes(res.status)) {
           const code = String((await res.json().catch(() => ({}))).error ?? '')
           throw Object.assign(fail(res.status, 'backend_rejected'), /^[a-z][a-z0-9_]{2,60}$/.test(code) ? { details: [code] } : {})
@@ -532,7 +541,7 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
 
   /* password re-entry by the signed-in operator for every change */
   async function confirmOwner(current, password, correlationId) {
-    await authenticate(current.user.username, password)
+    await authenticate(current.user.username, password, { issue: false })
     const runtime = await backend('/runtime/status', 'GET', undefined, correlationId)
     if (runtime.region !== 'GLOBAL' || runtime.mode !== 'GLOBAL_CONNECTED') throw fail(409, 'wrong_region')
     if (sessions.get(current.id) !== current || now() >= Math.min(current.expires, current.idle)) throw fail(401, 'sign_in_required')
@@ -573,7 +582,10 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
           const { username, password } = await json(req)
           const user = await authenticate(username, password)
           Object.assign(operator.getStore(), user)
-          for (const [id, other] of sessions) if (other.user.username === user.username || now() >= Math.min(other.expires, other.idle)) sessions.delete(id)
+          for (const [id, other] of sessions) if (other.user.username === user.username || now() >= Math.min(other.expires, other.idle)) {
+            sessions.delete(id)
+            if (other.user.credential) await operator.run(other.user, () => backend('/admin/operators/session/end', 'POST', {}, correlationId)).catch(() => {})
+          }
           const session = { id: token(), csrf: token(), expires: now() + duration, idle: now() + idleDuration, user }
           sessions.set(session.id, session)
           res.setHeader('Set-Cookie', cookie(session.id, duration / 1000))
@@ -598,6 +610,7 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
         return send(res, 200, { owner: current.user.username, role: current.user.role, csrf: current.csrf, cms: config.cms })
       if (path === '/api/logout' && req.method === 'POST') {
         sessions.delete(current.id)
+        if (current.user.credential) await backend('/admin/operators/session/end', 'POST', {}, correlationId).catch(() => {})
         res.setHeader('Set-Cookie', cookie('', 0))
         log('sign_out', 'success')
         return send(res, 200, { ok: true })

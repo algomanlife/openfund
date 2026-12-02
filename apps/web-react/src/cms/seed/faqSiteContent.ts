@@ -111,25 +111,25 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'trade-during-payout', category: 'payouts', sort: 5,
     question: text('Can I keep trading while a payout is processing?', 'آیا می‌توانم هنگام پردازش برداشت معامله کنم؟'),
-    answer: text('Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it. Nothing in this release lets you place a live payout to test this.', 'شرایط معامله پیرامون یک درخواستِ در انتظار هنوز منتشر نشده، پس نمی‌گوییم معامله متوقف می‌شود یا آزاد است. قرارداد نهاییِ نسخه‌دار آن را تعیین می‌کند. در این نسخه امکان ثبت برداشت واقعی برای آزمودن این مورد وجود ندارد.'),
+    answer: text('Trading conditions around a pending request are not published yet, so we do not state whether trading is paused or allowed. The final versioned agreement will define it.', 'شرایط معامله پیرامون یک درخواستِ در انتظار هنوز منتشر نشده، پس نمی‌گوییم معامله متوقف می‌شود یا آزاد است. قرارداد نهاییِ نسخه‌دار آن را تعیین می‌کند.'),
     links: [
       { target: { kind: 'glossary', slug: 'max-drawdown' }, label: text('Drawdown limits', 'سقف‌های افت سرمایه') },
     ] },
   { key: 'funded-account-fees', category: 'payouts', sort: 6,
     question: text('Are there ongoing fees for funded traders?', 'حساب فاندشده هزینهٔ دوره‌ای دارد؟'),
-    answer: text('The published model charges a one-time evaluation fee, and Standard refunds it with the fourth reward. Whether any recurring fee or payout fee applies to a funded account is not finalized and will follow the final agreement. There is no active funded account to charge in this release.', 'مدلِ منتشرشده یک هزینهٔ ارزیابی یک‌باره می‌گیرد و «استاندارد» آن را با چهارمین برداشت بازمی‌گرداند. اینکه در حساب فاندشده هزینهٔ دوره‌ای یا کارمزد برداشت اعمال شود نهایی نشده و تابع قرارداد نهایی است. در این نسخه حساب فاندشدهٔ فعالی برای کسر هزینه وجود ندارد.'),
+    answer: text('The published model charges a one-time evaluation fee, and Standard refunds it with the fourth reward. Whether any recurring fee or payout fee applies to a funded account is not finalized and will follow the final agreement.', 'مدلِ منتشرشده یک هزینهٔ ارزیابی یک‌باره می‌گیرد و «استاندارد» آن را با چهارمین برداشت بازمی‌گرداند. اینکه در حساب فاندشده هزینهٔ دوره‌ای یا کارمزد برداشت اعمال شود نهایی نشده و تابع قرارداد نهایی است.'),
     links: [
       { target: { kind: 'page', slug: 'rulebook' }, label: text('Fees and costs', 'کارمزد و هزینه‌ها') },
     ] },
   { key: 'wrong-payout-address', category: 'payouts', sort: 7,
     question: text('What if my payout goes to the wrong wallet address?', 'اگر برداشت به نشانیِ اشتباهِ کیف پول برود چه می‌شود؟'),
-    answer: text('A wallet address is a signature-sensitive value, so we do not describe a recovery or redirection path until settlement is real. Because payouts are not enabled in this release, no address is charged or used today. The address, correction and irreversibility rules will be defined in the final agreement.', 'نشانیِ کیف پول مقداری حساس به امضا است، پس تا وقتی تسویه واقعی نشده، مسیر بازیابی یا تغییر را توضیح نمی‌دهیم. چون برداشت در این نسخه فعال نیست، امروز هیچ نشانی‌ای مصرف یا کسر نمی‌شود. قواعد نشانی، اصلاح و برگشت‌ناپذیری در قرارداد نهایی تعریف خواهد شد.'),
+    answer: text('A payout is sent only to the wallet that holds the account, after an operator has reviewed the request, and it is transferred manually with a target of 24 hours. An on-chain transfer cannot be reversed, and Openfund cannot redirect or recover it, so the wallet of record is the only destination.', 'برداشت فقط به کیف پولی فرستاده می‌شود که حساب به آن تعلق دارد؛ پس از اینکه اپراتور درخواست را بررسی کرد، به‌صورت دستی و با هدف ۲۴ ساعت منتقل می‌شود. انتقال آن‌چین برگشت‌پذیر نیست و اوپن‌فاند نمی‌تواند آن را تغییر مسیر دهد یا بازگرداند؛ پس تنها مقصد، همان کیف پول ثبت‌شده است.'),
     links: [
       { target: { kind: 'lesson', slug: 'verifying-a-transaction' }, label: text('Verifying a transaction', 'راستی‌آزمایی تراکنش') },
     ] },
   { key: 'multiple-payouts', category: 'payouts', sort: 8,
     question: text('Can I take multiple payouts?', 'آیا می‌توانم چند بار برداشت کنم؟'),
-    answer: text('Published terms allow repeated payouts on each reward cycle while you stay within the loss limits, with no lifetime payout cap published. The consistency conditions and first-payout timing above still apply, and the payout stage is not yet active in this release.', 'شرایط منتشرشده اجازهٔ برداشت‌های مکرر در هر سیکل پاداش می‌دهند، تا زمانی که در سقف‌های ضرر بمانی؛ هیچ سقفِ مادام‌العمری برای برداشت منتشر نشده است. شروط تداوم و زمانِ نخستین برداشت همچنان پابرجاوند و مرحلهٔ برداشت در این نسخه هنوز فعال نیست.'),
+    answer: text('Published terms allow repeated payouts on each reward cycle while you stay within the loss limits, with no lifetime payout cap published. The consistency conditions and first-payout timing above still apply. Each payout is reviewed and transferred manually, with a target of 24 hours.', 'شرایط منتشرشده اجازهٔ برداشت‌های مکرر در هر سیکل پاداش می‌دهند، تا زمانی که در سقف‌های ضرر بمانی؛ هیچ سقفِ مادام‌العمری برای برداشت منتشر نشده است. شروط تداوم و زمانِ نخستین برداشت همچنان پابرجاوند. هر برداشت بررسی و به‌صورت دستی منتقل می‌شود و هدف ۲۴ ساعت است.'),
     links: [
       { target: { kind: 'glossary', slug: 'consistency-rule' }, label: text('Consistency rule', 'قاعدهٔ تداوم') },
     ] },
@@ -211,7 +211,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'referral-reward-schedule', category: 'referrals', sort: 3,
     question: text('How and when are referral rewards paid?', 'پاداش معرفی چگونه و چه زمانی پرداخت می‌شود؟'),
-    answer: text('Payment method and timing are not approved yet, so we cannot state a schedule or a percentage. Reward settlement will be defined in the final program terms, alongside payouts generally, which are not enabled in this release.', 'نحوه و زمان پرداخت هنوز تأیید نشده، پس نمی‌توانیم زمان‌بندی یا درصدی اعلام کنیم. تسویهٔ پاداش در شرایط نهاییِ برنامه تعریف خواهد شد، هم‌راستا با برداشت‌ها که آن‌ها هم در این نسخه فعال نیستند.'),
+    answer: text('Payment method and timing are not approved yet, so we cannot state a schedule or a percentage. Reward settlement will be defined in the final program terms.', 'نحوه و زمان پرداخت هنوز تأیید نشده، پس نمی‌توانیم زمان‌بندی یا درصدی اعلام کنیم. تسویهٔ پاداش در شرایط نهاییِ برنامه تعریف خواهد شد.'),
     links: [
       { target: { kind: 'page', slug: 'referral' }, label: text('Program status', 'وضعیت برنامه') },
     ] },

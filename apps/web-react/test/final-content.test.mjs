@@ -42,7 +42,7 @@ const REVIEWED = [
   ['Our roadmap moves toward', 'roadmap statement'], ['The Perpetual Trading product reads public', 'Openfund Protocol is not deployed'],
   ['PROTOCOL RESEARCH', 'Openfund Protocol is not deployed'], ['The core business. Openfund allocates', 'Live Market Access is not enabled'],
   ['Verified strategies, signals or aggregate data', 'licensing is not offered'], ['Misleading attribution', 'forbids describing planned features as available'],
-  ['Keep account accounting separate', 'definition of an account state'], ['Nothing in this lesson is active', 'payout rails: reported to the owner'],
+  ['Keep account accounting separate', 'definition of an account state'],
   ['Payment is not active yet', 'live payment state'], ['Your council membership is not active', 'live state'], ['Your account is not active', 'live state'],
   ['The verdict includes the planned day', 'calculator input'], ['Risk per unit is the distance', 'calculator: planned money at risk'],
   ['Not planned', 'governance is not planned'], ['Optional on-chain governance', 'governance is not planned'],
@@ -87,6 +87,30 @@ test('no forbidden phrase in the guide, its subtitles or the server-rendered pag
 test('every reviewed exception is still used', () => {
   const all = [...source, ...strings(JSON.parse(read('../backstage/content-registry.json')))]
   assert.deepEqual(REVIEWED.filter(([p]) => !all.some(s => s.startsWith(p))).map(([p]) => p), [])
+})
+
+/* FIX5 (owner decision 2026-12-02): rewards are paid manually after review. The
+   retired "payouts are not enabled" wording never returns, in any locale. */
+const RETIRED_PAYOUT = {
+  en: /payouts? (?:are|is) not (?:yet )?(?:enabled|active)|funded accounts and payouts are not enabled|payout stage is not yet active|lets you place a live payout|no active funded account to charge|not enabled in this release\.?$/im,
+  fa: /برداشت[^.؛]{0,40}(?:در این نسخه )?(?:هنوز )?فعال نیست|برداشت در این نسخه فعال نیست|حساب فاندشده و برداشت در این نسخه/,
+  ar: /(?:مدفوعات|السحوبات من) الحسابات الممولة غير مفعّلة|ومرحلة الدفع غير مفعّلة/,
+  ru: /выплаты по финансируемым счетам в этом выпуске не включены|этап выплат в этом выпуске/,
+  'zh-CN': /本版本未启用资助账户(?:支付|提款)|本版本中支付阶段尚未启用/,
+  es: /los pagos de las cuentas fondeadas no están habilitados|la etapa de pago aún no está activa/,
+  fr: /les paiements des comptes financés ne sont pas activés|l'étape de paiement n'est pas encore active/,
+  de: /Auszahlungen aus finanzierten Konten sind in (?:dieser Version|diesem Release) nicht|Auszahlungsstufe ist in diesem Release noch nicht aktiv/,
+}
+test('the retired payout wording is gone in every locale', () => {
+  assert.equal(Object.keys(RETIRED_PAYOUT).length, LOCALES.length)
+  const bad = source.filter(s => RETIRED_PAYOUT.en.test(s) && /payout|withdraw|reward/i.test(s))
+  for (const l of OTHER) for (const s of source) if (RETIRED_PAYOUT[l].test(dictionary[l][s] ?? '')) bad.push(`${l}: ${s.slice(0, 60)}`)
+  bad.push(...strings(JSON.parse(read('../backstage/content-registry.json'))).filter(s => RETIRED_PAYOUT.fa.test(s)))
+  for (const p of Object.values(JSON.parse(read('../backend/seo-pages.json')).pages)) for (const [l, v] of Object.entries(p))
+    if (RETIRED_PAYOUT[l]) for (const s of strings(v)) if (RETIRED_PAYOUT[l].test(s)) bad.push(`seo ${l}: ${s.slice(0, 60)}`)
+  assert.deepEqual(bad, [])
+  for (const [l, s] of Object.entries({ en: 'funded-account payouts are not enabled in this release', fa: 'برداشت از حساب فاندشده در این نسخه فعال نیست', ar: 'ومدفوعات الحسابات الممولة غير مفعّلة', ru: 'выплаты по финансируемым счетам в этом выпуске не включены', 'zh-CN': '本版本未启用资助账户支付', es: 'los pagos de las cuentas fondeadas no están habilitados', fr: 'les paiements des comptes financés ne sont pas activés', de: 'Auszahlungen aus finanzierten Konten sind in dieser Version nicht aktiviert' }))
+    assert.ok(RETIRED_PAYOUT[l].test(s), `the ${l} guard recognises the retired phrase`)
 })
 
 test('the guard catches each owner phrase in every locale', () => {

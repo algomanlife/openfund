@@ -22,11 +22,12 @@
  *    (from server-side equity samples and the final balance), then the
  *    earlier time the final equity was reached (the last closing trade).
  *
- * Registration needs the SIWE session, a verified e-mail (one-time code via
- * email.js) and acceptance of the published terms (legal_documents with
- * doc_type 'tournament-terms' and status 'published'). One entry per wallet
- * and per e-mail. Nothing here invents counts: the public page shows the
- * real number of verified registrations.
+ * Registration needs the SIWE session and acceptance of the published terms
+ * (legal_documents with doc_type 'tournament-terms' and status 'published').
+ * The wallet is the identity: one entry per wallet, no e-mail. Rows from the
+ * earlier e-mail flow keep their e-mail and status; nothing rewrites them.
+ * Nothing here invents counts: the public page shows the real number of
+ * completed registrations.
  */
 import { Router } from 'express'
 import crypto from 'node:crypto'
@@ -40,7 +41,6 @@ const fail = (status, error, details) => Object.assign(new Error(error), { statu
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SLUG = /^[a-z0-9][a-z0-9-]{2,59}$/
-const MAILBOX = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/
 export const TOURNAMENT_PLAN_SLUG = 'premium-league'
 export const DEFAULT_TOURNAMENT = {
   slug: 'premium-league-2027', name_fa: 'لیگ برتر اوپن‌فاند', name_en: 'Openfund Premium League',
@@ -70,7 +70,6 @@ export function tradingEnd(startIso, tradingDays) {
 /** UTC+3 trading day of a timestamp (the engine's daily-loss day). */
 const tradingDay = ts => new Date(new Date(ts).getTime() + 3 * 3_600_000).toISOString().slice(0, 10)
 export const maskWallet = w => (w ? `${w.slice(0, 6)}…${w.slice(-4)}` : '')
-const hashCode = (registrationId, code) => crypto.createHmac('sha256', process.env.TOURNAMENT_CODE_PEPPER || 'openfund-tournament').update(`${registrationId}:${code}`).digest('hex')
 
 /** Idempotent: the hidden plan the tournament accounts are provisioned from
  *  (status inactive, so it is never sold) and the default competition. */
@@ -94,7 +93,7 @@ export async function termsState(q, docType) {
 }
 
 /** Public projection of a tournament row (no personal data). */
-export async function publicTournament(pool, t, { email, now = Date.now() } = {}) {
+export async function publicTournament(pool, t, { now = Date.now() } = {}) {
   const terms = await termsState(pool, t.terms_doc_type)
   const { rows: [counts] } = await pool.query(
     `SELECT count(*) FILTER (WHERE status <> 'pending_email' AND status <> 'withdrawn')::int AS registered FROM tournament_registrations WHERE tournament_id=$1`, [t.id])
@@ -105,8 +104,8 @@ export async function publicTournament(pool, t, { email, now = Date.now() } = {}
     rules: { accountSizeUsd: Number(t.account_size_usd), dailyLossPct: Number(t.daily_loss_pct), maxLossPct: Number(t.max_loss_pct), consistencyPct: Number(t.consistency_pct), dayBasis: 'UTC+3' },
     prizes: t.prizes,
     registration: {
-      open: before && ['registration', 'draft'].includes(t.status) && t.status !== 'draft' && terms.published && email.configured,
-      termsPublished: terms.published, termsVersion: terms.version, emailConfigured: email.configured, beforeStart: before,
+      open: before && t.status === 'registration' && terms.published,
+      termsPublished: terms.published, termsVersion: terms.version, beforeStart: before,
     },
     registered: counts.registered,
   }
@@ -222,12 +221,12 @@ export async function sampleEquity(pool, marketData, { now = Date.now() } = {}) 
 
 /* ------------------------------------------------------------------ routes */
 
-export function tournamentRoutes({ pool, requireAuth, limit, email, audit }) {
+export function tournamentRoutes({ pool, requireAuth, limit, audit }) {
   const router = Router()
   router.get('/tournaments/:slug', limit(120), wrap(async (req, res) => {
     const t = await loadTournament(pool, req.params.slug)
     if (t.status === 'draft') throw fail(404, 'tournament_not_found')
-    const body = await publicTournament(pool, t, { email })
+    const body = await publicTournament(pool, t)
     if (['live', 'finished'].includes(t.status)) body.leaderboard = await leaderboard(pool, t)
     if (t.status === 'finalized') {
       body.standings = (await pool.query(`SELECT s.rank, s.final_equity, r.nickname, r.wallet_address FROM tournament_standings s
@@ -248,67 +247,36 @@ export function tournamentRoutes({ pool, requireAuth, limit, email, audit }) {
       closedTrades: report?.closedTrades ?? 0 })
   }))
 
-  /* step 2: e-mail and terms; sends a one-time code */
+  /* the wallet session and the published terms; nothing else */
   router.post('/tournaments/:slug/register', requireAuth, limit(10), wrap(async (req, res) => {
-    const t = await loadTournament(pool, req.params.slug)
-    const pub = await publicTournament(pool, t, { email })
-    if (!pub.registration.beforeStart || t.status !== 'registration') throw fail(409, 'registration_closed')
-    if (!pub.registration.termsPublished) throw fail(409, 'terms_not_published')
-    if (!email.configured) throw fail(503, 'email_not_configured')
-    const { email: address, nickname, acceptTerms, termsVersion } = req.body || {}
-    const mail = String(address || '').trim().toLowerCase()
-    if (!MAILBOX.test(mail) || mail.length > 254) throw fail(400, 'invalid_email')
-    if (acceptTerms !== true || termsVersion !== pub.registration.termsVersion) throw fail(400, 'terms_not_accepted')
-    const nick = nickname == null || nickname === '' ? null : String(nickname).trim()
-    if (nick !== null && (!/^[\p{L}\p{N}][\p{L}\p{N} _.-]{2,23}$/u.test(nick) || /0x[0-9a-f]{6,}/i.test(nick))) throw fail(400, 'invalid_nickname')
-    const { rows: [user] } = await pool.query('SELECT id, wallet_address FROM openfund_users WHERE id=$1', [req.user.user_id])
-    const ipPrefix = String(req.ip || '').includes(':') ? String(req.ip).split(':').slice(0, 3).join(':') + '::/48' : String(req.ip || '').split('.').slice(0, 3).join('.') + '.0/24'
-    const client = await pool.connect()
-    let reg, code
-    try {
-      await client.query('BEGIN')
-      const { rows: [existing] } = await client.query(`SELECT * FROM tournament_registrations WHERE tournament_id=$1 AND user_id=$2 FOR UPDATE`, [t.id, user.id])
-      if (existing && existing.status !== 'pending_email') throw fail(409, 'already_registered')
-      const { rows: [taken] } = await client.query(`SELECT 1 FROM tournament_registrations WHERE tournament_id=$1 AND lower(email)=$2 AND user_id<>$3`, [t.id, mail, user.id])
-      if (taken) throw fail(409, 'email_already_used')
-      reg = existing
-        ? (await client.query(`UPDATE tournament_registrations SET email=$2, nickname=$3, terms_version=$4, terms_accepted_at=now(), registration_ip_prefix=$5, updated_at=now() WHERE id=$1 RETURNING *`,
-          [existing.id, mail, nick, termsVersion, ipPrefix])).rows[0]
-        : (await client.query(`INSERT INTO tournament_registrations (tournament_id, user_id, wallet_address, email, nickname, terms_version, registration_ip_prefix)
-            VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`, [t.id, user.id, user.wallet_address, mail, nick, termsVersion, ipPrefix])).rows[0]
-      const recent = (await client.query(`SELECT count(*)::int n FROM tournament_email_codes WHERE registration_id=$1 AND created_at > now() - interval '1 hour'`, [reg.id])).rows[0].n
-      if (recent >= 5) throw fail(429, 'too_many_codes')
-      code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0')
-      await client.query(`INSERT INTO tournament_email_codes (registration_id, code_hash, expires_at) VALUES ($1,$2, now() + interval '15 minutes')`, [reg.id, hashCode(reg.id, code)])
-      await client.query('COMMIT')
-    } catch (e) { await client.query('ROLLBACK').catch(() => {}); if (e.code === '23505') throw fail(409, 'email_already_used'); throw e } finally { client.release() }
-    await email.send({ to: mail, subject: `${t.name_en} — verification code`,
-      text: `Your ${t.name_en} verification code is ${code}. It expires in 15 minutes.\nکد تأیید شما برای ${t.name_fa}: ${code} (۱۵ دقیقه اعتبار دارد).\n\nIf you did not request it, ignore this message.` })
-    res.status(202).json({ ok: true, step: 'code' })
-  }))
-
-  /* step 3: the code */
-  router.post('/tournaments/:slug/verify', requireAuth, limit(20), wrap(async (req, res) => {
-    const t = await loadTournament(pool, req.params.slug)
-    const code = String(req.body?.code ?? '')
-    if (!/^\d{6}$/.test(code)) throw fail(400, 'invalid_code')
+    const { nickname, acceptTerms, termsVersion } = req.body || {}
     const client = await pool.connect()
     try {
       await client.query('BEGIN')
-      const { rows: [reg] } = await client.query(`SELECT * FROM tournament_registrations WHERE tournament_id=$1 AND user_id=$2 FOR UPDATE`, [t.id, req.user.user_id])
-      if (!reg) throw fail(404, 'registration_not_found')
-      if (reg.status !== 'pending_email') { await client.query('COMMIT'); return res.json({ ok: true, status: reg.status }) }
-      const { rows: [row] } = await client.query(`SELECT * FROM tournament_email_codes WHERE registration_id=$1 AND consumed_at IS NULL ORDER BY id DESC LIMIT 1 FOR UPDATE`, [reg.id])
-      if (!row || new Date(row.expires_at) <= new Date()) throw fail(410, 'code_expired')
-      if (row.attempts >= 5) throw fail(429, 'too_many_attempts')
-      const good = crypto.timingSafeEqual(Buffer.from(row.code_hash, 'hex'), Buffer.from(hashCode(reg.id, code), 'hex'))
-      await client.query(`UPDATE tournament_email_codes SET attempts=attempts+1, consumed_at=CASE WHEN $2 THEN now() ELSE NULL END WHERE id=$1`, [row.id, good])
-      if (!good) { await client.query('COMMIT'); throw fail(400, 'invalid_code') }
-      await client.query(`UPDATE tournament_registrations SET status='registered', email_verified_at=now(), updated_at=now() WHERE id=$1`, [reg.id])
+      /* shared lock: the start cannot pass between this check and the insert */
+      const { rows: [t] } = SLUG.test(String(req.params.slug || ''))
+        ? await client.query('SELECT * FROM tournaments WHERE slug=$1 FOR SHARE', [req.params.slug]) : { rows: [] }
+      if (!t) throw fail(404, 'tournament_not_found')
+      if (t.status !== 'registration' || Date.now() >= Date.parse(t.starts_at)) throw fail(409, 'registration_closed')
+      const terms = await termsState(client, t.terms_doc_type)
+      if (!terms.published) throw fail(409, 'terms_not_published')
+      if (acceptTerms !== true || termsVersion !== terms.version) throw fail(400, 'terms_not_accepted')
+      const nick = nickname == null || nickname === '' ? null : String(nickname).trim()
+      if (nick !== null && (!/^[\p{L}\p{N}][\p{L}\p{N} _.-]{2,23}$/u.test(nick) || /0x[0-9a-f]{6,}/i.test(nick))) throw fail(400, 'invalid_nickname')
+      const { rows: [user] } = await client.query('SELECT id, wallet_address FROM openfund_users WHERE id=$1', [req.user.user_id])
+      const ipPrefix = String(req.ip || '').includes(':') ? String(req.ip).split(':').slice(0, 3).join(':') + '::/48' : String(req.ip || '').split('.').slice(0, 3).join('.') + '.0/24'
+      /* an entry the same wallet left at the old e-mail step is completed, with its e-mail kept */
+      const { rows: [reg] } = await client.query(`INSERT INTO tournament_registrations (tournament_id, user_id, wallet_address, email, status, nickname, terms_version, terms_accepted_at, registration_ip_prefix)
+          VALUES ($1,$2,$3,NULL,'registered',$4,$5,now(),$6)
+        ON CONFLICT (tournament_id, user_id) DO UPDATE SET status='registered', nickname=EXCLUDED.nickname, terms_version=EXCLUDED.terms_version,
+          terms_accepted_at=EXCLUDED.terms_accepted_at, registration_ip_prefix=EXCLUDED.registration_ip_prefix, updated_at=now()
+          WHERE tournament_registrations.status='pending_email' RETURNING id, user_id, status`,
+        [t.id, user.id, user.wallet_address, nick, terms.version, ipPrefix])
+      if (!reg) throw fail(409, 'already_registered')
       await notify(client, { userId: reg.user_id, kind: 'tournament_registered', payload: { tournament: t.slug }, dedupeKey: `tournament_registered:${reg.id}` })
       await client.query('COMMIT')
-      await audit?.('tournament_registered', reg.user_id, req, { tournament: t.slug })
-      res.json({ ok: true, status: 'registered' })
+      await audit?.('tournament_registered', reg.user_id, req, { tournament: t.slug, termsVersion: terms.version })
+      res.status(201).json({ ok: true, status: reg.status })
     } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
   }))
 

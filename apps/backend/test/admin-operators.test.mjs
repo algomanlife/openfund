@@ -9,6 +9,7 @@ import express from 'express'
 import pg from 'pg'
 import { roleAllows, configureAdminOperators, upsertOperator, authenticateOperator, resolveOperator, operatorAdminRoutes } from '../admin-operators.js'
 import { adminAuth, adminActor } from '../admin.js'
+import { auditDetails } from '../admin-auth.js'
 import { limiter } from '../rate-limit-store.js'
 
 test('roles: owner everything, others read plus their own write scope', () => {
@@ -41,7 +42,7 @@ test('operators: bootstrap, enforcement, roles and sign-in', { skip: !url && 'ne
   const setup = new pg.Pool({ connectionString: url })
   await setup.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE; CREATE SCHEMA ${schema}`)
   const ddl = readFileSync(new URL('../schema.sql', import.meta.url), 'utf8')
-  const table = ddl.slice(ddl.indexOf('CREATE TABLE IF NOT EXISTS admin_operators'), ddl.indexOf('CREATE UNIQUE INDEX IF NOT EXISTS idx_admin_operators_username_ci'))
+  const table = ddl.slice(ddl.indexOf('CREATE TABLE IF NOT EXISTS admin_operators'), ddl.indexOf('CREATE INDEX IF NOT EXISTS idx_admin_operator_sessions_user'))
   const pool = new pg.Pool({ connectionString: url, options: `-c search_path=${schema}` })
   await pool.query(table)
   configureAdminOperators(pool)
@@ -49,14 +50,15 @@ test('operators: bootstrap, enforcement, roles and sign-in', { skip: !url && 'ne
   const app = express()
   app.use(express.json())
   app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, limiter }))
-  const probe = express.Router().use(adminAuth)
-  probe.all('/{*rest}', (req, res) => res.json({ actor: adminActor(req) }))
+  /* rate limited like every admin route (the limiter comes first) */
+  const probe = express.Router().use(limiter('test.admin-probe', { windowMs: 60_000, limit: 1000 }), adminAuth)
+  probe.all('/{*rest}', (req, res) => res.json({ actor: adminActor(req), audit: auditDetails(req, { action: 'probe' }) }))
   app.use('/admin', probe)
   const server = app.listen(0)
   await new Promise(r => server.once('listening', r))
   const base = `http://127.0.0.1:${server.address().port}`
-  const call = (path, { method = 'GET', actor, body } = {}) => fetch(base + path, { method,
-    headers: { Authorization: `Bearer ${process.env.ADMIN_API_TOKEN}`, ...(actor && { 'X-Admin-Actor': actor }), ...(body && { 'Content-Type': 'application/json' }) },
+  const call = (path, { method = 'GET', actor, credential, body } = {}) => fetch(base + path, { method,
+    headers: { Authorization: `Bearer ${process.env.ADMIN_API_TOKEN}`, ...(actor && { 'X-Admin-Actor': actor }), ...(credential && { 'X-Admin-Operator-Token': credential }), ...(body && { 'Content-Type': 'application/json' }) },
     body: body && JSON.stringify(body) }).then(async r => ({ status: r.status, data: await r.json() }))
   try {
     /* bootstrap: any named actor acts as the single owner */
@@ -67,24 +69,45 @@ test('operators: bootstrap, enforcement, roles and sign-in', { skip: !url && 'ne
     await upsertOperator({ username: 'fin', role: 'finance', password: 'finance-password-long-enough' }, 'test')
     await assert.rejects(upsertOperator({ username: 'Root', role: 'viewer' }, 't'), /last_owner/)
     await new Promise(r => setTimeout(r, 5_100)) /* bootstrap cache */
-    /* enforcement: unknown names are refused, roles apply, the name is canonical */
-    assert.equal((await call('/admin/users', { actor: 'anyone' })).status, 403)
-    assert.equal((await call('/admin/users')).status, 400)
-    assert.deepEqual((await call('/admin/users', { actor: 'root' })).data, { actor: 'admin:Root' })
-    assert.equal((await call('/admin/withdrawals/1/review', { method: 'POST', actor: 'fin', body: {} })).status, 200)
-    assert.equal((await call('/admin/users/1/status', { method: 'POST', actor: 'fin', body: {} })).data.error, 'operator_role_forbidden')
-    assert.equal((await call('/admin/operators', { actor: 'fin' })).status, 403)
-    assert.equal((await call('/admin/operators', { actor: 'Root' })).data.operators.length, 2)
-    assert.equal((await call('/ADMIN/OPERATORS', { actor: 'fin' })).status, 403)
-    /* a change named with other letter case updates the same operator */
-    assert.equal((await call('/admin/operators', { method: 'POST', actor: 'Root', body: { username: 'FIN', role: 'viewer' } })).data.operator.username, 'fin')
-    await upsertOperator({ username: 'fin', role: 'finance' }, 'test')
-    /* sign-in check for Backstage; disabled operators lose access at once */
-    assert.equal((await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough' } })).data.role, 'finance')
+    /* FIX8: the service token alone, with any name, acts as nobody */
+    assert.equal((await call('/admin/users', { actor: 'Root' })).data.error, 'operator_credential_required')
+    assert.equal((await call('/admin/users')).data.error, 'operator_credential_required')
+    assert.equal((await call('/admin/users', { actor: 'Root', credential: 'x'.repeat(43) })).data.error, 'operator_credential_invalid')
+    /* a credential is issued only by that operator's own password */
     assert.equal((await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'wrong-password-long-enough' } })).status, 401)
-    assert.equal((await call('/admin/operators', { method: 'POST', actor: 'Root', body: { username: 'fin', role: 'finance', status: 'disabled' } })).status, 200)
-    assert.equal((await call('/admin/users', { actor: 'fin' })).data.error, 'operator_unknown_or_disabled')
+    const fin = (await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough' } })).data
+    assert.equal(fin.role, 'finance'); assert.match(fin.credential, /^[A-Za-z0-9_-]{43}$/)
+    const root = (await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'root', password: 'owner-password-long-enough' } })).data
+    assert.equal((await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough', issue: false } })).data.credential, undefined, 'a step-up check issues nothing')
+    /* a valid credential acts as its own operator only */
+    const asFin = await call('/admin/users', { credential: fin.credential })
+    assert.deepEqual([asFin.data.actor, asFin.data.audit.verifiedOperator], ['admin:fin', 'fin'], 'the audit records the verified identity')
+    assert.equal((await call('/admin/users', { actor: 'Root', credential: fin.credential })).data.error, 'operator_actor_mismatch', 'a forged actor is refused')
+    assert.equal((await call('/admin/users', { actor: 'FIN', credential: fin.credential })).status, 200)
+    assert.equal((await call('/admin/withdrawals/1/review', { method: 'POST', credential: fin.credential, body: {} })).status, 200)
+    assert.equal((await call('/admin/users/1/status', { method: 'POST', credential: fin.credential, body: {} })).data.error, 'operator_role_forbidden')
+    assert.equal((await call('/admin/operators', { credential: fin.credential })).status, 403)
+    assert.equal((await call('/ADMIN/OPERATORS', { credential: fin.credential })).status, 403)
+    assert.equal((await call('/admin/operators', { credential: root.credential })).data.operators.length, 2)
+    assert.deepEqual((await call('/admin/users', { credential: root.credential })).data.actor, 'admin:Root')
+    /* expiry */
+    await pool.query(`UPDATE admin_operator_sessions SET idle_until = now() - interval '1 second' WHERE token_hash = encode(sha256($1::bytea), 'hex')`, [fin.credential])
+    assert.equal((await call('/admin/users', { credential: fin.credential })).data.error, 'operator_credential_invalid', 'an expired credential is refused')
+    const fin2 = (await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough' } })).data
+    /* sign-out revokes at once */
+    assert.equal((await call('/admin/operators/session/end', { method: 'POST', credential: fin2.credential })).data.ok, true)
+    assert.equal((await call('/admin/users', { credential: fin2.credential })).data.error, 'operator_credential_invalid')
+    const fin3 = (await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough' } })).data
+    /* a change named with other letter case updates the same operator; it ends that operator's credentials */
+    assert.equal((await call('/admin/operators', { method: 'POST', credential: root.credential, body: { username: 'FIN', role: 'viewer' } })).data.operator.username, 'fin')
+    assert.equal((await call('/admin/users', { credential: fin3.credential })).data.error, 'operator_credential_invalid', 'a role change revokes')
+    await upsertOperator({ username: 'fin', role: 'finance' }, 'test')
+    const fin4 = (await call('/admin/operators/authenticate', { method: 'POST', body: { username: 'fin', password: 'finance-password-long-enough' } })).data
+    assert.equal((await call('/admin/operators', { method: 'POST', credential: root.credential, body: { username: 'fin', role: 'finance', status: 'disabled' } })).status, 200)
+    assert.equal((await call('/admin/users', { credential: fin4.credential })).data.error, 'operator_credential_invalid', 'a disabled operator loses access at once')
     assert.equal(await authenticateOperator('fin', 'finance-password-long-enough'), null)
+    /* only a hash is stored */
+    assert.equal((await pool.query(`SELECT count(*)::int n FROM admin_operator_sessions WHERE token_hash = $1`, [fin.credential])).rows[0].n, 0)
   } finally {
     server.close()
     configureAdminOperators(null)

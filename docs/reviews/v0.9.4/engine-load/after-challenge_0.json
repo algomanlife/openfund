@@ -1,0 +1,135 @@
+{
+  "measuredAt": "2026-12-02T05:19:01.064Z",
+  "node": "v26.13.0",
+  "environment": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "platform": "darwin",
+    "postgres": "PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin27.0.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit",
+    "poolMax": 10,
+    "loopPoolMax": 3
+  },
+  "kind": "challenge",
+  "historyPerAccount": 0,
+  "burst": {
+    "positions": 2000,
+    "closedInOnePassMs": 1927.1,
+    "leftOpen": 0
+  },
+  "scope": "Disposable simulated accounts and deterministic prices; not simultaneous authenticated users, live-market capacity or a production SLO",
+  "financialTablesUnchanged": true,
+  "checkedFinancialTables": [
+    "capital_allocations",
+    "capital_reserves",
+    "controlled_challenge_coupons",
+    "coupon_redemptions",
+    "depay_events",
+    "fee_refunds",
+    "financial_audit_log",
+    "financial_obligations",
+    "ib_settlement_policies",
+    "invoices",
+    "live_funding_approvals",
+    "payment_adjustments",
+    "payment_allocations",
+    "payment_attempts",
+    "payment_events",
+    "payment_intents",
+    "payment_monitor_cursors",
+    "payment_refund_liabilities",
+    "payment_settings",
+    "payment_transactions",
+    "payments",
+    "payout_transaction_claims",
+    "profit_share_allocations",
+    "purchase_order_events",
+    "purchase_orders",
+    "revenue_allocation_journal",
+    "revenue_allocation_policies",
+    "settlement_records",
+    "treasury_snapshots",
+    "treasury_token_movements",
+    "treasury_transfer_cursors",
+    "verified_expenses",
+    "withdrawal_requests"
+  ],
+  "loopIntervalMs": 1000,
+  "loopExecution": "Three manually awaited passes per size; scheduled cadence is not measured",
+  "stateSampleMode": "Sequential reads after the manual passes",
+  "markets": [
+    "XLOADA/USD",
+    "XLOADB/USD",
+    "XLOADC/USD",
+    "XLOADD/USD"
+  ],
+  "results": [
+    {
+      "accounts": 50,
+      "openPositions": 50,
+      "setupSeconds": 0.4,
+      "loopPassMs": {
+        "min": 9.9,
+        "median": 10.8,
+        "max": 19.4
+      },
+      "perAccountLoopMs": 0.22,
+      "stateLatencyMs": {
+        "p50": 0.7,
+        "p95": 0.9,
+        "max": 5.3,
+        "samples": 50
+      }
+    },
+    {
+      "accounts": 200,
+      "openPositions": 200,
+      "setupSeconds": 0.9,
+      "loopPassMs": {
+        "min": 38.2,
+        "median": 39.6,
+        "max": 50.7
+      },
+      "perAccountLoopMs": 0.2,
+      "stateLatencyMs": {
+        "p50": 0.6,
+        "p95": 0.8,
+        "max": 1.2,
+        "samples": 100
+      }
+    },
+    {
+      "accounts": 1000,
+      "openPositions": 1000,
+      "setupSeconds": 5,
+      "loopPassMs": {
+        "min": 92.3,
+        "median": 99.6,
+        "max": 99.7
+      },
+      "perAccountLoopMs": 0.1,
+      "stateLatencyMs": {
+        "p50": 0.7,
+        "p95": 0.8,
+        "max": 1.6,
+        "samples": 100
+      }
+    },
+    {
+      "accounts": 2000,
+      "openPositions": 2000,
+      "setupSeconds": 6.6,
+      "loopPassMs": {
+        "min": 180,
+        "median": 183.8,
+        "max": 186.3
+      },
+      "perAccountLoopMs": 0.09,
+      "stateLatencyMs": {
+        "p50": 0.9,
+        "p95": 1.1,
+        "max": 1.7,
+        "samples": 100
+      }
+    }
+  ]
+}

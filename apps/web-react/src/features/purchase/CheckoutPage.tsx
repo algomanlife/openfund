@@ -98,6 +98,9 @@ const ERR: Record<string, [string, string]> = {
   plan_not_found: ['چلنج یافت نشد.', 'Challenge not found.'],
   order_expired: ['زمان اعتبار سفارش تمام شد؛ سفارش تازه بساز.', 'This order expired — start a new one.'],
   order_not_pending: ['این سفارش قابل پرداخت نیست.', 'This order is not payable.'],
+  terms_not_accepted: ['برای ثبت سفارش، شرایط استفاده را بپذیر.', 'Accept the Terms of Use to place the order.'],
+  terms_version_mismatch: ['شرایط استفاده به‌روز شده است؛ صفحه را تازه کن و نسخهٔ جدید را بپذیر.', 'The Terms of Use have changed. Refresh the page and accept the current version.'],
+  terms_not_published: ['شرایط استفاده در دسترس نیست؛ کمی بعد دوباره تلاش کن.', 'The Terms of Use are not available right now. Please try again shortly.'],
   plan_unavailable: ['این چلنج فعلاً برای خرید در دسترس نیست.', 'This challenge is not available for purchase right now.'],
   variant_unavailable: ['این گزینهٔ ضرر روزانه هنوز قیمت‌گذاری نشده و قابل خرید نیست.', 'This daily-loss option is not priced yet and cannot be purchased.'],
   order_not_found: ['سفارش یافت نشد.', 'Order not found.'],
@@ -155,6 +158,8 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   /* ---- catalog ---- */
   const [allPlans, setPlans] = useState<PlanInfo[] | null>(null)
   const [paymentsEnabled, setPaymentsEnabled] = useState(false)
+  /* the Terms version the order accepts (the server refuses any other) */
+  const [termsVersion, setTermsVersion] = useState<string | null>(null)
   const [settlementChains, setSettlementChains] = useState<string[]>([])
   const [manualAvailable, setManualAvailable] = useState(false)
   const [methods, setMethods] = useState<{ wallet: boolean, manual: boolean, depay: boolean }>({ wallet: false, manual: false, depay: false })
@@ -168,6 +173,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
       if (!r.ok) { setLoadError(t('دریافت چلنج‌ها ناموفق بود.', 'Could not load the challenges.')); return }
       setPlans((r.data?.plans || []).filter((p: PlanInfo) => !p.free && p.accountSizesUsd?.length))
       setPaymentsEnabled(!!r.data?.paymentsEnabled)
+      setTermsVersion(typeof r.data?.termsVersion === 'string' ? r.data.termsVersion : null)
       setSettlementChains(((r.data?.payment?.chains || []) as { blockchain?: string | null, chainId?: number }[]).map(c => chainLabel(c.blockchain || c.chainId)))
       setManualAvailable(((r.data?.payment?.manualChains || []) as unknown[]).length > 0 && r.data?.payment?.methods?.manual !== false)
       setMethods(r.data?.payment?.methods || { wallet: false, manual: true, depay: true })
@@ -280,7 +286,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const [email, setEmail] = useState(saved?.email || '')
   const [accepted, setAccepted] = useState(false)
   const emailOk = EMAIL.test(email.trim())
-  const ready = authenticated && !!plan && plan.available !== false && validSize && emailOk && accepted && !couponPending && (paymentsEnabled || zeroQuote)
+  const ready = authenticated && !!plan && plan.available !== false && validSize && emailOk && accepted && !!termsVersion && !couponPending && (paymentsEnabled || zeroQuote)
 
   /* ---- order, payment and status ---- */
   const [order, setOrder] = useState<OrderView | null>(null)
@@ -370,6 +376,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
       planSlug, accountSize: size, couponCode: migrationPass ? undefined : quote?.couponCode || undefined, idempotencyKey: attemptKey.current,
       migrationPassId: migrationPass?.id ?? undefined,
       customer: { name: name.trim() || undefined, email: email.trim() },
+      acceptTerms: accepted, termsVersion,
     }) })
     if (!r.ok) { setError(errText(r.data?.error || 'order_failed')); return null }
     setOrder(r.data.order); setPayment(r.data.payment || null)
@@ -581,7 +588,8 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             {authenticated && plan && validSize && (
               <label className="of-co-accept">
                 <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />
-                <span>{t('قوانین چلنج را خوانده‌ام و می‌دانم هزینهٔ ارزیابی یک‌باره و غیرقابل بازگشت است.', 'I have read the challenge rules and understand the evaluation fee is one-time and non-refundable.')} <Link to={`/${locale}/rulebook`}>{t('قوانین', 'Rulebook')}</Link></span>
+                <span>{t('قوانین چلنج را خوانده‌ام و می‌دانم هزینهٔ ارزیابی یک‌باره و غیرقابل بازگشت است.', 'I have read the challenge rules and understand the evaluation fee is one-time and non-refundable.')} <Link to={`/${locale}/rulebook`}>{t('قوانین', 'Rulebook')}</Link>{' '}
+                  {t('شرایط استفاده را هم می‌پذیرم؛ نسخهٔ پذیرفته‌شده همراه سفارش ثبت می‌شود.', 'I also accept the Terms of Use; the accepted version is recorded with the order.')} <Link to={`/${locale}/terms`}>{t('شرایط استفاده', 'Terms of Use')}</Link>{termsVersion && <span dir="ltr"> ({termsVersion})</span>}</span>
               </label>
             )}
 

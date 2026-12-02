@@ -94,8 +94,27 @@ async function withAccountLock(accountId, fn) {
   try { return await run } finally { if (locks.get(accountId) === tail) locks.delete(accountId) }
 }
 
+/** Hold the locks of several accounts that are free right now (none is waited
+ *  for, so a batch can never deadlock against a single-account holder). */
+function withFreeAccountLocks(ids, fn) {
+  const free = ids.filter(id => !locks.has(id))
+  const run = (async () => fn(free))()
+  const tail = run.then(() => {}, () => {})
+  for (const id of free) locks.set(id, tail)
+  return run.finally(() => { for (const id of free) if (locks.get(id) === tail) locks.delete(id) })
+}
+const chunks = (xs, n) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, (i + 1) * n))
+/** Run fn over items with at most `limit` at a time; a failure never stops the others. */
+async function each(items, limit, fn) {
+  let next = 0
+  const worker = async () => { while (next < items.length) { const item = items[next++]; try { await fn(item) } catch (e) { console.error(e) } } }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
+}
+
 export class Engine {
-  constructor(pool, marketData, { loopPool = null, conduct = null } = {}) {
+  /* riskBatch: accounts evaluated per monitoring transaction; 1 = the one-by-one path */
+  constructor(pool, marketData, { loopPool = null, conduct = null, riskBatch = 100 } = {}) {
+    this.riskBatch = riskBatch
     this.pool = pool
     this.loopPool = loopPool
     this.md = marketData
@@ -118,10 +137,12 @@ export class Engine {
   start(intervalMs = 1000) {
     if (this.running) return
     this.running = true
-    this.timer = setInterval(() => { loopScope.run(this.loopPool, () => this.loop()).catch(console.error) }, intervalMs)
+    this.timer = setInterval(() => { this.pass().catch(console.error) }, intervalMs)
     this.timer.unref?.()
     console.log('[engine] monitoring loop started')
   }
+  /** one monitoring pass on the loop's own connections */
+  pass() { return loopScope.run(this.loopPool, () => this.loop()) }
   /* resolves once an in-flight monitoring pass has finished, so a graceful
      shutdown never ends the pool under a running pass */
   stop() { this.running = false; clearInterval(this.timer); return this.loopPass ?? Promise.resolve() }
@@ -1265,43 +1286,37 @@ export class Engine {
     this.loopBusy = true;
     let done; this.loopPass = new Promise(r => { done = r });
     try {
-      for (const { user_id } of (
+      /* openfund_account_writable() as one set: the accounts this region may NOT
+         write. Called per row, its plan depended on table statistics. */
+      const fenced = new Set((await this.db.query(
+        "SELECT account_id FROM account_ownership WHERE NOT (home_region = openfund_local_region() AND state = 'active')")).rows.map(r => r.account_id))
+      const writable = rows => rows.filter(r => !fenced.has(r.account_id ?? r.id))
+      const trials = (
         await this.db.query(
-          "SELECT a.user_id FROM demo_accounts a WHERE a.account_type='free_demo' AND a.status='active' AND openfund_account_writable(a.id) AND (a.balance<=0 OR EXISTS(SELECT 1 FROM trading_positions p WHERE p.account_id=a.id AND p.status='open'))",
+          "SELECT a.id, a.user_id FROM demo_accounts a WHERE a.account_type='free_demo' AND a.status='active' AND (a.balance<=0 OR EXISTS(SELECT 1 FROM trading_positions p WHERE p.account_id=a.id AND p.status='open'))",
         )
-      ).rows) {
-        await this.enforceTrialRisk(user_id);
-        await this.#sampleTrialEquity(user_id);
-      }
+      ).rows;
+      await this.#trialPass(writable(trials));
       /* challenge evaluation: accounts with live positions (equity moves
          with the marks) and challenges that have reached their time limit */
-      for (const { id } of (
+      /* two simple reads joined here: as one EXISTS/NOT EXISTS statement the plan
+         flipped with table statistics, 20 ms to 470 ms at 1,500 accounts */
+      const withOpen = new Set((await this.db.query("SELECT DISTINCT account_id FROM trading_positions WHERE status='open'")).rows.map(r => r.account_id))
+      const started = (
         await this.db.query(
-          `SELECT a.id FROM demo_accounts a
+          `SELECT a.id, c.expires_at <= now() AS due, coalesce((c.rules_snapshot->>'rulesVersion')::int, 1) >= 3 AS conduct
+             FROM demo_accounts a
              JOIN openfund_challenges c ON c.demo_account_id = a.id
-            WHERE a.account_type='challenge' AND a.status='active' AND c.status='started' AND openfund_account_writable(a.id)
-              AND (EXISTS(SELECT 1 FROM trading_positions p WHERE p.account_id=a.id AND p.status='open')
-                   OR c.expires_at <= now())`,
+            WHERE a.account_type='challenge' AND a.status='active' AND c.status='started'`,
         )
-      ).rows) {
-        await this.enforceChallengeRisk(id).catch(console.error);
-      }
+      ).rows.filter(r => !fenced.has(r.id));
+      await this.#challengePass(started.filter(r => r.due || withOpen.has(r.id)).map(r => r.id));
       /* v3 conduct on idle accounts (inactivity, rolling profitable days):
          no open position moves equity, so check each at most once a minute */
       const nowMs = Date.now()
-      for (const { id } of (
-        await this.db.query(
-          `SELECT a.id FROM demo_accounts a
-             JOIN openfund_challenges c ON c.demo_account_id = a.id
-            WHERE a.account_type='challenge' AND a.status='active' AND c.status='started' AND openfund_account_writable(a.id)
-              AND coalesce((c.rules_snapshot->>'rulesVersion')::int, 1) >= 3
-              AND NOT EXISTS(SELECT 1 FROM trading_positions p WHERE p.account_id=a.id AND p.status='open')`,
-        )
-      ).rows) {
-        if (nowMs - (this.idleChecked.get(id) ?? 0) < 60_000) continue
-        this.idleChecked.set(id, nowMs)
-        await this.enforceChallengeRisk(id).catch(console.error);
-      }
+      const idle = started.filter(r => r.conduct && !withOpen.has(r.id)).map(r => r.id).filter(id => nowMs - (this.idleChecked.get(id) ?? 0) >= 60_000);
+      for (const id of idle) this.idleChecked.set(id, nowMs)
+      await this.#challengePass(idle);
       /* D8 funded daily holding window (isolated: an error elsewhere never skips it) */
       await this.holdingSweep().catch(console.error)
       /* terminal challenge accounts whose breach settlement could not close
@@ -1311,46 +1326,179 @@ export class Engine {
         await this.db.query(
           `SELECT DISTINCT a.id FROM demo_accounts a
              JOIN trading_positions p ON p.account_id = a.id AND p.status = 'open'
-            WHERE a.account_type = 'challenge' AND a.status = 'closed' AND openfund_account_writable(a.id)`,
+            WHERE a.account_type = 'challenge' AND a.status = 'closed'`,
         )
-      ).rows) {
+      ).rows.filter(r => !fenced.has(r.id))) {
         await withAccountLock(id, () => this.#settleOrphans(id)).catch(console.error);
       }
       const pending = await this.db.query(
         `SELECT o.*, a.balance, a.used_margin FROM trading_orders o
          JOIN demo_accounts a ON a.id = o.account_id
-        WHERE o.status='pending' AND openfund_account_writable(a.id)`,
+        WHERE o.status='pending'`,
       );
-      for (const o of pending.rows) {
-        if (this.#shouldTrigger(o)) {
-          await withAccountLock(o.account_id, () =>
-            this.#triggerPending(o).catch(console.error),
-          );
-        }
-      }
+      /* one account at a time, several accounts at once */
+      const perAccount = rows => [...rows.reduce((m, r) => m.set(r.account_id, [...(m.get(r.account_id) ?? []), r]), new Map()).values()]
+      await each(perAccount(writable(pending.rows).filter(o => this.#shouldTrigger(o))), this.loopWidth, async list => {
+        for (const o of list) await withAccountLock(o.account_id, () =>
+          this.#triggerPending(o).catch(console.error),
+        );
+      });
       const open = await this.db.query(
         `SELECT p.*, a.balance FROM trading_positions p
          JOIN demo_accounts a ON a.id = p.account_id
-        WHERE p.status='open' AND openfund_account_writable(a.id)`,
+        WHERE p.status='open'`,
       );
-      for (const p of open.rows) {
+      const exits = [];
+      for (const p of writable(open.rows)) {
         const m = freshMark(this.md, p.market);
         if (!m) continue;
-        const mark = D(m.mark);
-        const pnl = positionMetrics(p, this.md).net;
-        const margin = D(p.margin);
-        const reason = this.#exitReason(p, mark, pnl, margin);
-        if (reason) {
-          await withAccountLock(p.account_id, () =>
-            this.#autoExit(p, mark, reason).catch(console.error),
-          );
-        }
+        const reason = this.#exitReason(p, D(m.mark), positionMetrics(p, this.md).net, D(p.margin));
+        if (reason) exits.push(p);
       }
+      await each(perAccount(exits), this.loopWidth, async list => {
+        for (const p of list) await withAccountLock(p.account_id, () =>
+          this.#autoExit(p).catch(console.error),
+        );
+      });
     } finally {
       this.lastPassAt = Date.now();   /* engine health for the regional operations view */
       this.loopBusy = false;
       this.loopPass = null; done();
     }
+  }
+
+  /** accounts worked on at the same time: what the loop's own pool can serve */
+  get loopWidth() { return Math.max(1, this.loopPool?.options?.max ?? 3) }
+
+  /* Free-demo accounts: an account whose equity is above zero (or not known)
+     needs no transaction, exactly the case in which #trialRiskTx returns
+     without a write. The others take the locked path. Sampling is one
+     statement per batch; an account locked by another transaction at that
+     moment is sampled on its own. */
+  async #trialPass(rows) {
+    if (this.riskBatch <= 1) {
+      for (const { user_id } of rows) { await this.enforceTrialRisk(user_id); await this.#sampleTrialEquity(user_id) }
+      return
+    }
+    await each(chunks(rows, this.riskBatch), this.loopWidth, async chunk => {
+      const read = await this.#trialBatch(chunk.map(r => r.id))
+      const users = new Map(chunk.map(r => [r.id, r.user_id]))
+      const alone = new Set(read.filter(r => r.stop).map(r => r.account.id))
+      for (const id of alone) await this.enforceTrialRisk(users.get(id)).catch(console.error)
+      const batch = read.filter(r => !alone.has(r.account.id) && r.equity !== null)
+      const sampled = new Set(await this.#sampleRiskBatch(batch))
+      for (const id of [...alone, ...batch.map(r => r.account.id).filter(id => !sampled.has(id))]) await this.#sampleTrialEquity(users.get(id)).catch(console.error)
+    })
+  }
+  async #trialBatch(ids) {
+    /* one statement = one snapshot of each account with its positions */
+    const read = new Map()
+    for (const { acc_id, acc_balance, acc_used, ...p } of (await this.db.query(`SELECT a.id AS acc_id, a.balance AS acc_balance, a.used_margin AS acc_used, p.*
+        FROM demo_accounts a LEFT JOIN trading_positions p ON p.account_id=a.id AND p.status='open'
+       WHERE a.id = ANY($1) AND a.account_type='free_demo'`, [ids])).rows) {
+      if (!read.has(acc_id)) read.set(acc_id, { acc: { id: acc_id, balance: acc_balance, used_margin: acc_used }, positions: [] })
+      if (p.id) read.get(acc_id).positions.push(p)
+    }
+    return [...read.values()].map(({ acc, positions }) => {
+      const known = positions.every(p => freshMark(this.md, p.market))
+      const settleable = positions.every(p => freshMark(this.md, p.market) && this.md.tradeable(p.market).ok)
+      const equity = known ? accountMetrics(acc, positions, this.md).equity : null
+      let exact = D(acc.balance)
+      if (settleable) for (const p of positions) exact = exact.plus(pnl(p.quantity, p.entry_price, freshMark(this.md, p.market).mark, p.side))
+      return { account: acc, equity, idle: positions.length === 0, stop: settleable && exact.lte(0) }
+    })
+  }
+  async #sampleRiskBatch(items) {
+    if (!items.length) return []
+    const ids = items.map(i => i.account.id)
+    /* take every account's place in the sample order, then write them together */
+    const before = Promise.all(ids.map(id => sampleOrder.get(id)))
+    const run = before.then(async () => (await this.db.query(`WITH v AS (SELECT * FROM unnest($1::uuid[], $2::numeric[]) AS t(id, equity)),
+      account AS MATERIALIZED (SELECT a.id, a.balance, v.equity FROM demo_accounts a JOIN v ON v.id=a.id ORDER BY a.id FOR KEY SHARE OF a SKIP LOCKED),
+      r AS (INSERT INTO account_equity_risk (account_id,day,day_start_equity,peak_equity,last_equity)
+        SELECT id,(now() AT TIME ZONE 'UTC')::date,equity,equity,equity FROM account ORDER BY id
+        ON CONFLICT (account_id) DO UPDATE SET
+          day = excluded.day,
+          day_start_equity = CASE WHEN account_equity_risk.day=excluded.day THEN account_equity_risk.day_start_equity ELSE excluded.last_equity END,
+          peak_equity = GREATEST(account_equity_risk.peak_equity,excluded.last_equity),
+          maximum_drawdown = GREATEST(account_equity_risk.maximum_drawdown,account_equity_risk.peak_equity-excluded.last_equity,0),
+          daily_drawdown = CASE WHEN account_equity_risk.day=excluded.day THEN GREATEST(account_equity_risk.daily_drawdown,account_equity_risk.day_start_equity-excluded.last_equity,0) ELSE 0 END,
+          last_equity=excluded.last_equity,updated_at=now()
+        RETURNING account_id),
+      s AS (INSERT INTO account_equity_samples(account_id,sampled_at,equity,balance) SELECT id,date_trunc('minute',now()),equity,balance FROM account ORDER BY id ON CONFLICT DO NOTHING)
+      SELECT account_id FROM r`, [ids, items.map(i => i.equity)])).rows.map(r => r.account_id))
+    const tail = run.then(() => {}, () => {})
+    for (const id of ids) { sampleOrder.set(id, tail); this.#lastSample.delete(id) }
+    try { return await run } finally { for (const id of ids) if (sampleOrder.get(id) === tail) sampleOrder.delete(id) }
+  }
+
+  /* Challenge accounts: a batch locks the accounts that are free (account rows
+     first, then the challenge rows, the order of every engine path), records
+     the equity observation and evaluates the same rules from the same data.
+     When nothing has to change it commits. An account that needs a decision
+     (breach, pass, expiry, strike, note), is busy, or whose batch failed goes
+     through enforceChallengeRisk, which re-reads everything under its lock. */
+  async #challengePass(ids) {
+    if (this.riskBatch <= 1) { for (const id of ids) await this.enforceChallengeRisk(id).catch(console.error); return }
+    const alone = []
+    await each(chunks(ids, this.riskBatch), this.loopWidth, async chunk => {
+      let settled = []
+      try { settled = await withFreeAccountLocks(chunk, free => this.#challengeBatch(free)) } catch (e) { console.error(e) }
+      const done = new Set(settled)
+      for (const id of chunk) if (!done.has(id)) alone.push(id)
+    })
+    await each(alone, this.loopWidth, id => this.enforceChallengeRisk(id))
+  }
+  /** @returns the account ids that need nothing more in this pass */
+  async #challengeBatch(ids) {
+    if (!ids.length) return []
+    const c = await this.db.connect()
+    try {
+      await c.query('BEGIN')
+      const accounts = new Map((await c.query(`SELECT a.*, a.xmin::text AS row_version FROM demo_accounts a WHERE id = ANY($1) ORDER BY id FOR UPDATE SKIP LOCKED`, [ids])).rows.map(a => [a.id, a]))
+      const challenges = (await c.query(
+        `SELECT c.*, p.configuration AS plan_configuration
+           FROM openfund_challenges c JOIN challenge_plans p ON p.id = c.challenge_plan_id
+          WHERE c.demo_account_id = ANY($1) ORDER BY c.id FOR UPDATE OF c SKIP LOCKED`, [[...accounts.keys()]])).rows
+      const positions = new Map([...accounts.keys()].map(id => [id, []]))
+      for (const p of (await c.query("SELECT * FROM trading_positions WHERE account_id = ANY($1) AND status='open'", [[...accounts.keys()]])).rows) positions.get(p.account_id).push(p)
+      const items = []
+      for (const challenge of challenges) {
+        const acc = accounts.get(challenge.demo_account_id)
+        const rules = challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})
+        /* anything unusual is left to the one-by-one path */
+        if (acc.account_type !== 'challenge' || acc.status !== 'active' || challenge.status !== 'started' || !rules.evaluationCapable) continue
+        const view = accountMetrics(acc, positions.get(acc.id), this.md)
+        items.push({ acc, challenge, rules, view, equity: view.equity, balance: acc.balance, positions: positions.get(acc.id) })
+      }
+      const done = items.filter(i => i.equity === null).map(i => i.acc.id) /* stale marks: deferred, nothing written */
+      const work = items.filter(i => i.equity !== null)
+      if (work.length) {
+        const days = await this.challenges.observeEquityBatchTx(c, work)
+        const trailing = new Map((await c.query('SELECT * FROM challenge_trailing WHERE challenge_id = ANY($1) ORDER BY challenge_id FOR UPDATE', [work.filter(i => i.rules.drawdownMode === 'trailing').map(i => i.challenge.id)])).rows.map(r => [r.challenge_id, r]))
+        const tradingDays = new Map((await c.query(`SELECT account_id, count(DISTINCT (to_char(opened_at AT TIME ZONE 'UTC' + interval '3 hours', 'YYYY-MM-DD')))::int AS days
+          FROM trading_positions WHERE account_id = ANY($1) AND parent_position_id IS NULL GROUP BY 1`, [work.map(i => i.acc.id)])).rows.map(r => [r.account_id, r.days]))
+        const inputs = await this.conduct.load(c, work, { reuse: true })
+        const ranked = new Set((await c.query(`SELECT challenge_id FROM tournament_registrations WHERE challenge_id = ANY($1) AND status='active'`, [work.filter(i => i.rules.tournament).map(i => i.challenge.id)])).rows.map(r => r.challenge_id))
+        for (const i of work) {
+          const evaluation = evaluateRules({
+            rules: i.rules, stage: i.challenge.stage, startingBalance: i.challenge.account_size_usd, balance: i.acc.balance, equity: i.equity,
+            settlementBalance: i.positions.every(p => this.md.tradeable(p.market).ok) ? i.view.settlement_balance : null,
+            dayBasis: days.get(i.challenge.id)?.basis ?? null,
+            trailing: trailing.has(i.challenge.id) ? { peakEquity: trailing.get(i.challenge.id).peak_equity } : null,
+            tradingDays: tradingDays.get(i.acc.id) ?? 0, expiresAt: i.challenge.expires_at,
+          })
+          const extra = this.conduct.evaluate(i, inputs.get(i.challenge.id), { md: this.md })
+          const violations = [...evaluation.violations, ...extra.violations]
+          const nothing = evaluation.status === 'none' && !violations.length
+          /* a league account already out of the ranking keeps trading: no further write */
+          const known = i.rules.tournament && evaluation.status !== 'pass' && violations.length && !ranked.has(i.challenge.id) && !violations.some(v => v.rule === 'time_limit')
+          if ((nothing || known) && !extra.strikes.length && !extra.newsUnverified) done.push(i.acc.id)
+        }
+      }
+      await c.query('COMMIT')
+      return done
+    } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e } finally { c.release() }
   }
 
   #shouldTrigger(o) {
@@ -1433,7 +1581,7 @@ export class Engine {
     } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e } finally { c.release() }
   }
 
-  async #autoExit(p, mark, reason) {
+  async #autoExit(p) {
     const c = await this.db.connect()
     try {
       await c.query('BEGIN')

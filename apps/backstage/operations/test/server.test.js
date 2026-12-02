@@ -17,7 +17,8 @@ test('login, privilege checks, step-up, expiration, revocation and throttling', 
     res.setHeader('Content-Type', 'application/json')
     if (req.url === '/admin/operators/authenticate') {
       const { username, password } = JSON.parse(Buffer.concat(parts).toString())
-      if (username === 'fin' && password === 'finance-password-long-enough') res.end(JSON.stringify({ username: 'fin', role: 'finance' }))
+      if (username === 'fin' && password === 'finance-password-long-enough') res.end(JSON.stringify({ username: 'fin', role: 'finance', credential: 'f'.repeat(43) }))
+      else if (username === 'owner-fixture') res.writeHead(409).end(JSON.stringify({ error: 'operators_bootstrap' }))
       else res.writeHead(401).end(JSON.stringify({ error: 'invalid_credentials' }))
     } else if (req.url === '/admin/runtime') {
       res.writeHead(302, { Location: '/private' }).end()
@@ -55,6 +56,8 @@ test('login, privilege checks, step-up, expiration, revocation and throttling', 
   assert.equal(calls.splice(0).map(c => c.path).join(), '/admin/operators/authenticate')
   const login = await call('/api/login', { username: settings.owner, password })
   assert.equal(login.status, 200)
+  /* the backend said no operator exists yet: the owner signed in with the local verifier */
+  assert.equal(calls.splice(0).map(c => c.path).join(), '/admin/operators/authenticate')
   assert.match(login.cookie, /^__Host-openfund-backstage=.*HttpOnly; SameSite=Strict;.*Secure/)
   assert.ok(!JSON.stringify(login.body).includes(secret))
   const headers = { Cookie: login.cookie.split(';')[0], 'X-CSRF-Token': login.body.csrf }
@@ -77,7 +80,10 @@ test('login, privilege checks, step-up, expiration, revocation and throttling', 
   assert.equal((await call(path, decision, { Cookie: headers.Cookie })).status, 403)
   assert.equal((await call(path, { ...decision, action: 'paid', payoutRef: 'untrusted' }, headers)).status, 400)
   assert.equal((await call(path, { ...decision, password: 'invalid credential' }, headers)).status, 401)
-  assert.equal(calls.length, 4)
+  /* the re-entered password is checked with the backend first (bootstrap answer), then locally */
+  assert.equal(calls.length, 5)
+  assert.equal(calls.at(-1).path, '/admin/operators/authenticate')
+  assert.equal(JSON.parse(calls.at(-1).body).issue, false, 'a step-up check issues no new credential')
   assert.equal((await call(path, { ...decision, payoutRef: 'discarded' }, headers)).status, 200)
   assert.deepEqual(JSON.parse(calls.at(-1).body), { action: 'approve', note: 'Reviewed evidence' })
   assert.equal(calls.at(-1).path, '/admin/withdrawals/' + record + '/review')
@@ -114,6 +120,7 @@ test('operations sections: reads, table-driven mutations, validation, step-up an
     const parts = []
     for await (const part of req) parts.push(part)
     calls.push({ path: req.url, method: req.method, headers: req.headers, body: Buffer.concat(parts).toString() })
+    if (req.url === '/admin/operators/authenticate') { res.writeHead(409, { 'Content-Type': 'application/json' }); return res.end('{"error":"operators_bootstrap"}') } /* single-owner bootstrap */
     res.setHeader('Content-Type', 'application/json')
     if (req.url === '/runtime/status') res.end(JSON.stringify({ region, mode: 'GLOBAL_CONNECTED' }))
     else if (req.url === '/admin/tournaments') res.end(JSON.stringify({ tournaments: [{ slug: 'premium-league-2027', status: 'registration' }] }))
@@ -339,6 +346,7 @@ test('system view reads only the configured global backend, ignoring retired pee
   const iranCalls = []
   const commit = 'a'.repeat(40)
   const global = createServer((req, res) => {
+    if (req.url === '/admin/operators/authenticate') { res.writeHead(409, { 'Content-Type': 'application/json' }); return res.end('{"error":"operators_bootstrap"}') } /* single-owner bootstrap */
     res.setHeader('Content-Type', 'application/json')
     if (req.url === '/runtime/status' || req.url === '/admin/runtime') return res.end(JSON.stringify({ region: 'GLOBAL', mode: 'GLOBAL_CONNECTED', epoch: 0 }))
     if (req.url === '/ready') return res.end(JSON.stringify({ ok: true, engine: { running: true }, marketData: { freshMarks: 300, execution: 'available_for_fresh_markets' } }))
@@ -403,11 +411,12 @@ test('named operators sign in with their own role and are named to the backend',
   const upstream = createServer(async (req, res) => {
     const parts = []
     for await (const part of req) parts.push(part)
-    calls.push({ path: req.url, method: req.method, actor: req.headers['x-admin-actor'] })
+    calls.push({ path: req.url, method: req.method, actor: req.headers['x-admin-actor'], credential: req.headers['x-admin-operator-token'] })
     res.setHeader('Content-Type', 'application/json')
     if (req.url === '/admin/operators/authenticate') {
       const { username } = JSON.parse(Buffer.concat(parts).toString())
-      return res.end(JSON.stringify(username === 'editor' ? { username: 'editor', role: 'content' } : { username: 'fin', role: 'finance' }))
+      const known = { editor: ['content', 'e'], fin: ['finance', 'f'], 'owner-fixture': ['owner', 'o'] }[username]
+      return known ? res.end(JSON.stringify({ username, role: known[0], credential: known[1].repeat(43) })) : res.writeHead(401).end(JSON.stringify({ error: 'invalid_credentials' }))
     }
     if (req.url.startsWith('/admin/support')) return res.writeHead(403).end(JSON.stringify({ error: 'operator_role_forbidden' }))
     res.end(JSON.stringify({ users: [], total: 0 }))
@@ -436,8 +445,10 @@ test('named operators sign in with their own role and are named to the backend',
   assert.equal((await call('/api/session', undefined, finHeaders)).body.owner, 'fin')
   assert.equal((await call('/api/users', undefined, finHeaders)).status, 200)
   assert.equal(calls.at(-1).actor, 'fin')
+  assert.equal(calls.at(-1).credential, 'f'.repeat(43), 'the request carries the operator credential the backend issued')
   assert.equal((await call('/api/users', undefined, { Cookie: owner.cookie.split(';')[0] })).status, 200)
   assert.equal(calls.at(-1).actor, 'owner-fixture')
+  assert.equal(calls.at(-1).credential, 'o'.repeat(43))
   /* a content write is refused for finance before anything is sent */
   assert.equal((await call('/api/content/pages', { password: 'x' }, finHeaders)).status, 403)
   const editor = await call('/api/login', { username: 'editor', password: 'editor-password-long-enough' })

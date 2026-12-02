@@ -20,6 +20,8 @@ const path = require('node:path'), assert = require('node:assert/strict');
 const req = createRequire(path.resolve(__dirname, '../apps/backend/package.json'));
 const { generatePrivateKey, privateKeyToAccount } = req('viem/accounts');
 const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '');
+/* the Terms version an order accepts (FIX2), from the public catalog */
+const termsOfRecord = async () => (await (await fetch(new URL('/purchases/plans', BASE))).json()).termsVersion
 const API = process.env.TEST_BACKEND_URL || 'http://localhost:8080';
 const results = [];
 function check(name, value) { assert.ok(value, name); results.push(name); console.log('PASS - ' + name) }
@@ -104,7 +106,7 @@ async function signIn(page) {
     check('SIWE sign-in (session active)', (await call(page, '/auth/me')).status === 200);
 
     /* ---------- 2. purchase a one-phase challenge (test seam) ---------- */
-    const order = await call(page, '/purchases/orders', { planSlug: 'one-phase', accountSize: 5000, idempotencyKey: 'e2e-challenge-' + Date.now() });
+    const order = await call(page, '/purchases/orders', { acceptTerms: true, termsVersion: await termsOfRecord(), planSlug: 'one-phase', accountSize: 5000, idempotencyKey: 'e2e-challenge-' + Date.now() });
     check('order created (server-priced)', order.status === 200 && order.data.order.status === 'pending');
     const confirm = await call(page, '/internal/confirm-order', { orderId: order.data.order.id, txHash: '0x' + 'e2e'.repeat(15) + Date.now().toString(16).slice(-4) });
     check('payment confirmed → challenge provisioned exactly once', confirm.status === 200 && !!confirm.data.challengeId);

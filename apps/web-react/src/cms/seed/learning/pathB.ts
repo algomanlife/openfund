@@ -8,7 +8,7 @@ import type { LearningPathContent } from '../../contentTypes'
  *  stay inside the verified set - Prop Trading is a server-side simulated demo
  *  (one per user, 100,000 virtual DAI allocated once, priced from live Gains
  *  Network mark prices, with no deposits, withdrawals, refills or resets), the
- *  purchase availability is checked per plan in checkout but funded-account payouts are not enabled,
+ *  purchase availability is checked per plan in checkout and funded-account rewards are reviewed and paid manually,
  *  and Perpetual Trading is read-only, with no order-book depth, open interest
  *  or trade tape in the feed. NOT imported by the app at runtime. */
 export const pathB: LearningPathContent = {
@@ -334,8 +334,8 @@ export const pathB: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — purchase availability is checked per plan in checkout; funded-account payouts are not enabled in this release — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account.',
-            'اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و برداشت از حساب فاندشده در این نسخه فعال نیست — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است.'
+            'If you trade an evaluation, the stop is not your only boundary. Under the published Openfund terms of record — purchase availability is checked per plan in checkout; funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours — the daily loss limit is measured against the higher of day-start balance or day-start equity, resets at 00:00 UTC+3, and touching it once is a breach. Standard: 5% daily (a 3% option) and 10% static total. One-phase: 3% daily (a 2% option) and 12% static total. Instant: a 5% trailing total drawdown that locks at breakeven once the account is 5% in profit. A stop that saves the position but reaches the daily limit still costs you the account.',
+            'اگر در یک ارزیابی معامله می‌کنید، حد ضرر تنها مرزِ شما نیست. طبق شرایط منتشرشده و مرجعِ اوپن‌فاند — دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی منتقل می‌کند و هدف ۲۴ ساعت است — سقف ضرر روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود، ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌شود و یک بار لمسِ آن نقض است. «استاندارد»: روزانه ۵٪ (با گزینهٔ ۳٪) و سقف کل ۱۰٪ ثابت. «تک‌مرحله‌ای»: روزانه ۳٪ (یا ۲٪) و سقف کل ۱۲٪ ثابت. «آنی»: دراودان کل ۵٪ شناور که وقتی حساب ۵٪ سود کرد در نقطهٔ سربه‌سر قفل می‌شود. حد ضرری که پوزیشن را نجات دهد اما شما را به سقف روزانه برساند، باز هم حساب را از شما گرفته است.'
           )
         },
         {

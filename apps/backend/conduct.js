@@ -20,6 +20,8 @@ import {
 const HOUR = 3_600_000
 /** coverage must reach this far ahead for news-dependent plans to be sold */
 export const COVERAGE_AHEAD_DAYS = 7
+/** backstop age of reused closed-trade facts */
+const CLOSED_REUSE_MS = 60_000
 
 /** Funded simulated stage: Instant (no evaluation) or an approved funded-demo account. */
 export const isFundedStage = rules => !!rules && !rules.free && (!!rules.funded || Number(rules.phases ?? -1) === 0)
@@ -47,17 +49,19 @@ export async function positionNets(q, accountId, md, since = null, { closedOnly 
       WHERE r.account_id = $1 AND r.parent_position_id IS NULL AND ($2::timestamptz IS NULL OR r.opened_at >= $2)
         AND (NOT $3::boolean OR r.status <> 'open')
       ORDER BY r.opened_at`, [accountId, since, closedOnly])
-  return rows.map(p => {
-    const open = p.status === 'open'
-    const realized = D(p.realized_pnl || 0).plus(D(p.child_realized || 0))
-    let net = realized
-    if (open) {
-      const m = positionMetrics(p, md)
-      if (m.net === null || m.net === undefined) return { id: p.id, market: p.market, side: p.side, opened_at: p.opened_at, closed_at: null, net: null, open: true }
-      net = realized.plus(D(m.net))
-    }
-    return { id: p.id, market: p.market, side: p.side, opened_at: p.opened_at, closed_at: open ? null : p.closed_at, net: net.toString(), open }
-  })
+  return rows.map(p => netRow(p, md))
+}
+/** One root row (with child_realized) as { id, market, side, times, net, open }. */
+function netRow(p, md) {
+  const open = p.status === 'open'
+  const realized = D(p.realized_pnl || 0).plus(D(p.child_realized || 0))
+  let net = realized
+  if (open) {
+    const m = positionMetrics(p, md)
+    if (m.net === null || m.net === undefined) return { id: p.id, market: p.market, side: p.side, opened_at: p.opened_at, closed_at: null, net: null, open: true }
+    net = realized.plus(D(m.net))
+  }
+  return { id: p.id, market: p.market, side: p.side, opened_at: p.opened_at, closed_at: open ? null : p.closed_at, net: net.toString(), open }
 }
 
 /** UTC+3 daily realized net (closes, liquidations, fees) since `since`. */
@@ -70,7 +74,10 @@ export async function dailyRealized(q, accountId, since) {
 }
 
 export class ConductService {
-  constructor(pool, { now = () => Date.now() } = {}) { this.pool = pool; this.now = now }
+  constructor(pool, { now = () => Date.now() } = {}) {
+    this.pool = pool; this.now = now
+    this.closed = new Map(); this.closedPruned = 0 /* accountId → closed-trade facts (see load) */
+  }
 
   /** Which conduct-dependent capabilities are ready right now (sales gate). */
   async readiness(q = this.pool) {
@@ -123,21 +130,135 @@ export class ConductService {
    */
   async violations(c, { challenge, acc, rules, md, now = this.now() }) {
     if (!rules || Number(rules.rulesVersion) < 3) return []
-    const out = []
+    const inputs = await this.load(c, [{ challenge, acc, rules }], { md, now })
+    const r = this.evaluate({ challenge, acc, rules }, inputs.get(challenge.id), { md, now })
+    for (const s of r.strikes) {
+      await c.query(`INSERT INTO challenge_strikes (challenge_id, idea_key, strike_no, loss_usd, detail) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
+        [challenge.id, s.key, s.no, s.loss, JSON.stringify(s.detail)])
+      await c.query('INSERT INTO challenge_events (challenge_id, kind, detail) VALUES ($1,$2,$3)',
+        [challenge.id, 'strike', JSON.stringify({ strike: s.no, idea: s.key, loss: s.loss, limit: s.limit })])
+    }
+    if (r.newsUnverified) await c.query(`INSERT INTO challenge_events (challenge_id, kind, detail)
+      SELECT $1, 'news_unverified', $2 WHERE NOT EXISTS (SELECT 1 FROM challenge_events WHERE challenge_id=$1 AND kind='news_unverified' AND ts > now() - interval '1 hour')`,
+      [challenge.id, JSON.stringify({ at: new Date(now).toISOString(), day: tradingDay(now) })])
+    return r.violations
+  }
+
+  /** Which records the conduct rules of one snapshot read. */
+  #needs({ challenge, rules }) {
+    if (!rules || Number(rules.rulesVersion) < 3) return null
+    const k = rules.conduct || {}, funded = isFundedStage(rules)
+    const cycle = (rules.rewardCycles || []).find(x => x.key === challenge.reward_cycle)
+    return { strikes: !!(funded && cycle?.strikeLossPct), profitable: !!(k.profitableDayRule && funded),
+      news: !!(appliesTo(k.news, { funded }) && k.news.mode === 'prohibit') }
+  }
+
+  /**
+   * Everything evaluate() reads, for one or many challenges, in a fixed number
+   * of queries. `reuse` (monitoring batches only) keeps the closed-trade facts
+   * of an account while its demo_accounts row version is unchanged: every fill
+   * and close writes that row. Transactions that act on a result never reuse.
+   */
+  async load(c, items, { now = this.now(), reuse = false } = {}) {
+    const out = new Map()
+    const work = items.map(i => ({ ...i, needs: this.#needs(i) })).filter(i => i.needs)
+    if (!work.length) return out
+    const token = i => (reuse && i.acc.row_version ? `${i.acc.row_version}|${new Date(i.challenge.started_at ?? 0).getTime()}` : null)
+    const hit = i => { const e = this.closed.get(i.acc.id); return token(i) && e?.token === token(i) && now - e.at < CLOSED_REUSE_MS ? e : null }
+    const rows = new Map(work.map(i => [i.acc.id, []]))
+    /* two plain statements, so the planner never has to guess between them */
+    const roots = async (list, filter) => {
+      if (!list.length) return
+      for (const r of (await c.query(
+        `SELECT r.*, coalesce((SELECT sum(x.realized_pnl) FROM trading_positions x WHERE x.parent_position_id = r.id), 0) AS child_realized
+           FROM unnest($1::uuid[], $2::timestamptz[]) AS a(id, since)
+           JOIN trading_positions r ON r.account_id = a.id ${filter}
+          WHERE r.parent_position_id IS NULL AND (a.since IS NULL OR r.opened_at >= a.since)
+          ORDER BY r.opened_at`, [list.map(i => i.acc.id), list.map(i => i.challenge.started_at)])).rows) rows.get(r.account_id).push(r)
+    }
+    await roots(work.filter(i => !hit(i)), '')
+    await roots(work.filter(i => hit(i)), "AND r.status = 'open'")
+    const fresh = work.filter(i => !hit(i))
+    const lastClose = new Map(), strikes = new Map(), paid = new Map(), unverified = new Set()
+    if (fresh.length) for (const r of (await c.query(
+      `SELECT account_id, max(closed_at) AS t FROM trading_positions
+        WHERE account_id = ANY($1) AND parent_position_id IS NULL AND status IN ('closed','liquidated') GROUP BY 1`, [fresh.map(i => i.acc.id)])).rows) lastClose.set(r.account_id, r.t)
+    const select = key => work.filter(i => i.needs[key]).map(i => i.challenge.id)
+    if (select('strikes').length) for (const r of (await c.query('SELECT challenge_id, idea_key FROM challenge_strikes WHERE challenge_id = ANY($1)', [select('strikes')])).rows)
+      strikes.set(r.challenge_id, (strikes.get(r.challenge_id) ?? new Set()).add(r.idea_key))
+    if (select('profitable').length) for (const r of (await c.query(
+      `SELECT challenge_id, max(reviewed_at) AS t FROM withdrawal_requests WHERE challenge_id = ANY($1) AND kind='reward' AND status='paid' GROUP BY 1`, [select('profitable')])).rows) paid.set(r.challenge_id, r.t)
+    for (const i of work) {
+      const kept = hit(i)
+      const closed = kept ? kept.closed : rows.get(i.acc.id).filter(r => r.status !== 'open').map(r => netRow(r, null))
+      const e = kept ?? { token: token(i), at: now, closed, lastClose: lastClose.get(i.acc.id) ?? null, daily: null, dailyAnchor: null }
+      if (reuse && !kept) this.closed.set(i.acc.id, e)
+      out.set(i.challenge.id, { openRows: rows.get(i.acc.id).filter(r => r.status === 'open'), closed, lastClose: e.lastClose,
+        strikes: strikes.get(i.challenge.id) ?? new Set(), paid: paid.get(i.challenge.id) ?? null, entry: e })
+    }
+    /* Instant rolling profitable days: realized net per day since the anchor */
+    const days = []
+    for (const i of work.filter(i => i.needs.profitable)) {
+      const x = out.get(i.challenge.id)
+      const first = [...x.closed, ...x.openRows].reduce((m, p) => (m === null || new Date(p.opened_at) < new Date(m) ? p.opened_at : m), null)
+      x.anchor = first ? (x.paid && new Date(x.paid) > new Date(first) ? x.paid : first) : null
+      if (!x.anchor) continue
+      const key = new Date(x.anchor).getTime()
+      if (x.entry.dailyAnchor === key) x.daily = x.entry.daily
+      else days.push({ x, key, account: i.acc.id })
+    }
+    if (days.length) {
+      const by = new Map(days.map(d => [d.account, []]))
+      for (const r of (await c.query(
+        `SELECT l.account_id, to_char(l.ts AT TIME ZONE 'UTC' + interval '3 hours', 'YYYY-MM-DD') AS day, sum(l.amount)::text AS net
+           FROM unnest($1::uuid[], $2::timestamptz[]) AS a(id, since) JOIN trading_ledger l ON l.account_id = a.id AND l.ts >= a.since
+          WHERE l.event IN ('close', 'liquidation', 'open_fee') GROUP BY 1, 2 ORDER BY 1, 2`, [days.map(d => d.account), days.map(d => d.x.anchor)])).rows)
+        by.get(r.account_id).push({ day: r.day, net: r.net })
+      for (const d of days) { d.x.daily = by.get(d.account); d.x.entry.daily = d.x.daily; d.x.entry.dailyAnchor = d.key }
+    }
+    /* news: the coverage and the restricted events of the whole window, once */
+    const news = work.filter(i => i.needs.news)
+    if (news.length) {
+      let low = now
+      for (const i of news) {
+        const x = out.get(i.challenge.id)
+        x.newsFrom = Math.max([...x.closed, ...x.openRows].reduce((m, p) => Math.min(m, new Date(p.opened_at).getTime() || m), now - 2 * 86_400_000), new Date(i.challenge.started_at).getTime())
+        low = Math.min(low, x.newsFrom)
+      }
+      const coverage = (await c.query(`SELECT covers_from, covers_to FROM economic_calendar_coverage WHERE covers_to >= $1`, [new Date(now).toISOString()])).rows
+      const events = await restrictedEvents(c, low - HOUR, now + HOUR)
+      for (const r of (await c.query(`SELECT DISTINCT challenge_id FROM challenge_events WHERE challenge_id = ANY($1) AND kind='news_unverified' AND ts > now() - interval '1 hour'`, [news.map(i => i.challenge.id)])).rows) unverified.add(r.challenge_id)
+      for (const i of news) {
+        const x = out.get(i.challenge.id)
+        x.covered = coverage.some(v => new Date(v.covers_from).getTime() <= x.newsFrom && new Date(v.covers_to).getTime() >= now)
+        x.events = events.filter(e => new Date(e.ends_at ?? e.starts_at).getTime() >= x.newsFrom - HOUR)
+        x.unverifiedRecently = unverified.has(i.challenge.id)
+      }
+    }
+    if (reuse && now - this.closedPruned > CLOSED_REUSE_MS) {
+      this.closedPruned = now
+      for (const [id, e] of this.closed) if (now - e.at >= CLOSED_REUSE_MS) this.closed.delete(id)
+    }
+    return out
+  }
+
+  /** Pure: violations, new strikes and the unverified-news note for loaded inputs. */
+  evaluate({ challenge, rules }, x, { md, now = this.now() } = {}) {
+    const out = [], strikes = []
+    let newsUnverified = false
+    if (!rules || Number(rules.rulesVersion) < 3 || !x) return { violations: out, strikes, newsUnverified }
     const k = rules.conduct || {}
     const funded = isFundedStage(rules)
     const size = D(challenge.account_size_usd)
 
     /* D3 inactivity — open positions do not count */
     if (rules.inactivityDays) {
-      const last = (await c.query(
-        `SELECT max(closed_at) AS t FROM trading_positions WHERE account_id=$1 AND parent_position_id IS NULL AND status IN ('closed','liquidated')`, [acc.id])).rows[0].t
-      const r = inactivity({ days: rules.inactivityDays, startedAt: challenge.started_at, lastFullCloseAt: last, now })
+      const r = inactivity({ days: rules.inactivityDays, startedAt: challenge.started_at, lastFullCloseAt: x.lastClose, now })
       if (r.breached) out.push({ rule: 'inactivity_breach', detail: { days: rules.inactivityDays, since: r.anchor, deadline: r.deadline } })
     }
 
-    const positions = await positionNets(c, acc.id, md, challenge.started_at)
-    const open = positions.filter(p => p.open)
+    const open = x.openRows.map(p => netRow(p, md))
+    const positions = [...x.closed, ...open].sort((a, b) => new Date(a.opened_at) - new Date(b.opened_at))
     const stale = open.some(p => p.net === null)
 
     /* D4 max open risk (floating losses only; winners never offset) */
@@ -148,38 +269,28 @@ export class ConductService {
     }
 
     /* D4 trade-idea loss limit (Instant) and the strike system (on-demand) */
-    const ideas = stale ? null : tradeIdeas(positions, { reentryMin: k.tradeIdea?.reentryMin ?? 10 })
-    if (ideas && k.tradeIdea && funded) {
+    const cycle = (rules.rewardCycles || []).find(r => r.key === challenge.reward_cycle)
+    const ideas = !stale && funded && (k.tradeIdea || cycle?.strikeLossPct) ? tradeIdeas(positions, { reentryMin: k.tradeIdea?.reentryMin ?? 10 }) : null
+    if (ideas && k.tradeIdea) {
       const pct = tradeIdeaLimitPct(k.tradeIdea, challenge.account_size_usd)
       const limit = size.times(D(pct)).div(100)
       const hit = ideas.find(i => i.loss.gte(limit))
       if (hit) out.push({ rule: 'trade_idea_breach', detail: { idea: hit.key, market: hit.market, loss: hit.loss.toFixed(2), limit: limit.toFixed(2), limitPct: pct } })
     }
-    const cycle = (rules.rewardCycles || []).find(x => x.key === challenge.reward_cycle)
-    if (ideas && funded && cycle?.strikeLossPct) {
+    if (ideas && cycle?.strikeLossPct) {
       const limit = size.times(D(cycle.strikeLossPct)).div(100)
-      const known = new Set((await c.query('SELECT idea_key FROM challenge_strikes WHERE challenge_id=$1', [challenge.id])).rows.map(r => r.idea_key))
-      let count = known.size
-      for (const i of ideas.filter(i => i.loss.gte(limit) && !known.has(i.key))) {
+      let count = x.strikes.size
+      for (const i of ideas.filter(i => i.loss.gte(limit) && !x.strikes.has(i.key))) {
         count += 1
-        await c.query(`INSERT INTO challenge_strikes (challenge_id, idea_key, strike_no, loss_usd, detail) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
-          [challenge.id, i.key, count, i.loss.toFixed(2), JSON.stringify({ market: i.market, side: i.side, members: i.members })])
-        await c.query('INSERT INTO challenge_events (challenge_id, kind, detail) VALUES ($1,$2,$3)',
-          [challenge.id, 'strike', JSON.stringify({ strike: count, idea: i.key, loss: i.loss.toFixed(2), limit: limit.toFixed(2) })])
+        strikes.push({ key: i.key, no: count, loss: i.loss.toFixed(2), limit: limit.toFixed(2), detail: { market: i.market, side: i.side, members: i.members } })
       }
       if (count >= 4) out.push({ rule: 'strike_breach', detail: { strikes: count } })
     }
 
     /* D2/D4 Instant rolling profitable days */
-    if (k.profitableDayRule && funded) {
-      const first = positions[0]?.opened_at ?? null
-      const paid = (await c.query(`SELECT max(reviewed_at) AS t FROM withdrawal_requests WHERE challenge_id=$1 AND kind='reward' AND status='paid'`, [challenge.id])).rows[0].t
-      const anchor = first ? (paid && new Date(paid) > new Date(first) ? paid : first) : null
-      if (anchor) {
-        const daily = await dailyRealized(c, acc.id, anchor)
-        const r = profitableDayPeriods({ rule: k.profitableDayRule, accountSize: challenge.account_size_usd, anchorAt: anchor, dailyNet: daily, now })
-        if (r.breached) out.push({ rule: 'profitable_days_breach', detail: r })
-      }
+    if (k.profitableDayRule && funded && x.anchor) {
+      const r = profitableDayPeriods({ rule: k.profitableDayRule, accountSize: challenge.account_size_usd, anchorAt: x.anchor, dailyNet: x.daily, now })
+      if (r.breached) out.push({ rule: 'profitable_days_breach', detail: r })
     }
 
     /* D8 weekend holding (prohibit) */
@@ -189,12 +300,10 @@ export class ConductService {
 
     /* D8 news (prohibit): open / close / hold inside a restricted window */
     if (appliesTo(k.news, { funded }) && k.news.mode === 'prohibit') {
-      const from = Math.min(now - 2 * 86_400_000, ...positions.map(p => new Date(p.opened_at).getTime()).filter(Number.isFinite))
-      if (await calendarCovered(c, Math.max(from, new Date(challenge.started_at).getTime()), now)) {
-        const events = await restrictedEvents(c, Math.max(from, new Date(challenge.started_at).getTime()) - HOUR, now + HOUR)
-        for (const p of positions) {
+      if (x.covered) {
+        for (const p of x.events.length ? positions : []) {
           const opened = new Date(p.opened_at).getTime(), closed = p.closed_at ? new Date(p.closed_at).getTime() : null
-          const hit = events.find(e => {
+          const hit = x.events.find(e => {
             if (!marketCurrencies(p.market).includes(e.currency)) return false
             const w = newsWindow(e, k.news.windowMin)
             const held = opened <= w.to && (closed == null ? now >= w.from : closed >= w.from)
@@ -202,13 +311,9 @@ export class ConductService {
           })
           if (hit) { out.push({ rule: 'news_breach', detail: { position: p.id, market: p.market, event: hit.id, currency: hit.currency } }); break }
         }
-      } else if (open.length) {
-        await c.query(`INSERT INTO challenge_events (challenge_id, kind, detail)
-          SELECT $1, 'news_unverified', $2 WHERE NOT EXISTS (SELECT 1 FROM challenge_events WHERE challenge_id=$1 AND kind='news_unverified' AND ts > now() - interval '1 hour')`,
-          [challenge.id, JSON.stringify({ at: new Date(now).toISOString(), day: tradingDay(now) })])
-      }
+      } else if (open.length) newsUnverified = !x.unverifiedRecently
     }
-    return out
+    return { violations: out, strikes, newsUnverified }
   }
 }
 

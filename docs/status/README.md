@@ -2,7 +2,7 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-11-30**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-12-02**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
@@ -25,28 +25,35 @@ Local / Test: Disposable PostgreSQL 17 databases and test servers on non-8080 po
 
 ## Features
 
-Active and explicitly historical environments are recorded separately. Historical rows preserve past observations and are not current runtime claims. *Deployed*, *Enabled*, *Verified* and *Accepted* describe the evidence at its recorded time.
+The active region only. Retired environments and features are under Historical observations. *Deployed*, *Enabled*, *Verified* and *Accepted* describe the evidence at its recorded time.
 
 | Feature | Source | Release | Region | Deployed | Enabled | Verified | Accepted | Detail | Remaining blocker | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Challenge purchases (DePay and manual transfer) | merged | v0.7.0 | GLOBAL | yes | yes | no | no | paymentsEnabled true; DePay on ethereum, arbitrum, base, polygon, optimism, solana, bsc; 7 manual-transfer chains. Two genuine owner purchases with coupons on 2026-11-18 did NOT activate a challenge: DePay Arbitrum tx 0x8806874d…4444fe settled 10.638 USDC to the treasury for a 10.80 order (rejected insufficient_amount, shown as Verification Pending); the ~$10 manual transfer was not found on Arbitrum, Base, Optimism, Polygon, BNB Chain or Solana (Ethereum not scanned). Root cause report: docs/payments/INCIDENT_2026-11-18.md. | Openfund Pay (ADR 0046) released and deployed, the two 2026-11-18 cases reconciled by an operator, then the real-network acceptance checklist (docs/payments/ACTIVATION.md). | [evidence](https://openfi.cloud/purchases/plans) (2026-11-18) |
-|  |  |  | IRAN (historical) | yes | no | no | no | Purchases are refused in IRAN by policy (paymentsEnabled false, no plans offered). | Policy: not offered in IRAN. | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
 | Openfund Pay (direct wallet payment, partial/excess ledger, treasury watcher, refunds) | merged | v0.8.0 | GLOBAL | no | no | no | no | Historical operational check (2026-11-18), before merge/release; the flags in this row have not been re-verified. Source is now merged (#146) and included in v0.8.0. The GLOBAL Web/API service row records v0.8.0 on 2026-11-20, but payment method activation and real-network acceptance require a fresh check. | Re-verify active methods and watcher, reconcile the two 2026-11-18 cases, and complete docs/payments/ACTIVATION.md. | [evidence](https://github.com/algomanlife/openfund/tree/agent/claude/openfund-pay) (2026-11-18) |
-|  |  |  | IRAN (historical) | no | no | no | no | Purchases stay refused in IRAN by policy; the watcher runs only with the GLOBAL payment-recovery role. | Policy: not offered in IRAN. | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
 | Coupons and zero-payment purchases | merged | v0.6.5 | GLOBAL | yes | yes | no | no | Engine live with purchases. Backstage one-step creation and checkout coupon persistence are merged to main (#141), not released or deployed. | Next release deployed; then an owner checkout with a real coupon. | [evidence](https://github.com/algomanlife/openfund/pull/141) (2026-11-18) |
-|  |  |  | IRAN (historical) | yes | no | no | no | No purchases in IRAN. | Policy: not offered in IRAN. | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
 | Paper trading engine and market data | merged | v0.6.5 | GLOBAL | yes | yes | yes | no | Engine running; execution available_for_fresh_markets. | — | [evidence](https://openfi.cloud/ready) (2026-11-18) |
-|  |  |  | IRAN (historical) | yes | no | no | no | Web has no market-data role, so execution is suspended_no_authoritative_marks. Fixed on main (#135), not released. | Next release deployed to Liara with OPENFUND_ROLES=http,market-data. | [evidence](https://openfi.live/ready) (2026-11-18) |
 | Live order execution on Gains | merged | v0.6.5 | GLOBAL | yes | no | no | no | Control plane only: executionAdapter none, settlementAdapter none, capacity unknown (capital_not_verified). | Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation. | [evidence](https://openfi.cloud/live/status) (2026-11-18) |
-|  |  |  | IRAN (historical) | yes | no | no | no | Not enabled. | Same as GLOBAL. | [evidence](https://openfi.live/ready) (2026-11-18) |
 | Backstage operations console | merged | v0.6.5 | GLOBAL | yes | yes | no | no | Serves unreleased commit cd057fa (contains the v0.6.5 console). | Deploy the next official release so Backstage runs the release commit and reports it. | [evidence](https://backstage.openfi.cloud/health) (2026-11-18) |
-|  |  |  | IRAN (historical) | no | no | no | no | Backstage runs only in GLOBAL; it shows IRAN status read-only. | — | [evidence](../../docs/backstage/README.md) (2026-11-18) |
-| Regional synchronization (ADR 0033) and cross-region forwarding (ADR 0044) | merged | v0.6.5 | GLOBAL | yes | no | no | no | Sync not enabled; ADR 0044 is proposed, not implemented. | Out of scope for the current release; requires the owner's activation decision. | [evidence](../../docs/deployment/LIARA_IRAN_RUNTIME.md) (2026-11-18) |
-|  |  |  | IRAN (historical) | yes | no | no | no | Sync not enabled. | Same as GLOBAL. | [evidence](../../docs/deployment/LIARA_IRAN_RUNTIME.md) (2026-11-18) |
 | Open Trade desktop installers | merged | — | GLOBAL | yes | yes | yes | no | Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification. | Signing and notarization; complete SHA256SUMS; real-wallet and clean-machine acceptance; owner acceptance. | [evidence](https://github.com/algomanlife/openfund/releases/tag/open-trade-v0.0.4) (2026-11-21) |
-|  |  |  | IRAN (historical) | no | no | no | no | Not applicable (desktop distribution is not regional). | — | [evidence](../../docs/product/FEATURE_STATUS.md) (2026-11-15) |
 | Canonical domains and IRAN geographic redirect (ADR 0043) | merged | v0.7.0 | GLOBAL | yes | yes | yes | no | Canonical https://openfi.cloud; openfund.cloud, www.openfund.cloud and www.openfi.cloud answer 301 with path and query (verify-public.mjs). /runtime/ingress served, last hop Cloudflare, geoLocale in runtime-config. The geographic rule openfund_geo_iran exists disabled; geo-redirect-readiness.mjs reports not ready (gates 1, 2, 4 fail; gate 3 passes; gate 5 owner). | Geographic redirect: ADR 0043 §Gates and explicit owner approval. | [evidence](https://openfi.cloud/runtime/ingress) (2026-11-20) |
-|  |  |  | IRAN (historical) | no | no | no | no | openfi.live runs 0.6.5 a87804a (unofficial), without the ADR 0043 application part: no geoLocale in runtime-config, /runtime/ingress 404, iran.openfi.cloud and iran.openfund.cloud answer 200 instead of 301. www.openfi.live answers 301 (Liara domain redirect). The worker's default subdomain answers Liara's 404. Direct visitors get Persian until the Geo-IP database is licensed and configured. | Deploy the official release to Liara; measure GEO_CLIENT_HOP; license and configure the IP database. | [evidence](https://openfi.live/version) (2026-11-20) |
+
+## Historical observations
+
+Retired environments (IRAN, ADR 0071) and retired features. Each row is the last observation with its original time and evidence; none is a current runtime claim, and none was re-verified.
+
+| Feature | Region | Deployed | Enabled | Verified | Accepted | Detail | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Challenge purchases (DePay and manual transfer) | IRAN (historical) | yes | no | no | no | Purchases are refused in IRAN by policy (paymentsEnabled false, no plans offered). | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
+| Openfund Pay (direct wallet payment, partial/excess ledger, treasury watcher, refunds) | IRAN (historical) | no | no | no | no | Purchases stay refused in IRAN by policy; the watcher runs only with the GLOBAL payment-recovery role. | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
+| Coupons and zero-payment purchases | IRAN (historical) | yes | no | no | no | No purchases in IRAN. | [evidence](https://openfi.live/purchases/plans) (2026-11-18) |
+| Paper trading engine and market data | IRAN (historical) | yes | no | no | no | Web has no market-data role, so execution is suspended_no_authoritative_marks. Fixed on main (#135), not released. | [evidence](https://openfi.live/ready) (2026-11-18) |
+| Live order execution on Gains | IRAN (historical) | yes | no | no | no | Not enabled. | [evidence](https://openfi.live/ready) (2026-11-18) |
+| Backstage operations console | IRAN (historical) | no | no | no | no | Backstage runs only in GLOBAL; it shows IRAN status read-only. | [evidence](../../docs/backstage/README.md) (2026-11-18) |
+| Regional synchronization (ADR 0033) and cross-region forwarding (ADR 0044) (retired: ADR 0071) | GLOBAL | yes | no | no | no | Sync not enabled; ADR 0044 is proposed, not implemented. | [evidence](../../docs/deployment/LIARA_IRAN_RUNTIME.md) (2026-11-18) |
+| Regional synchronization (ADR 0033) and cross-region forwarding (ADR 0044) (retired: ADR 0071) | IRAN (historical) | yes | no | no | no | Sync not enabled. | [evidence](../../docs/deployment/LIARA_IRAN_RUNTIME.md) (2026-11-18) |
+| Open Trade desktop installers | IRAN (historical) | no | no | no | no | Not applicable (desktop distribution is not regional). | [evidence](../../docs/product/FEATURE_STATUS.md) (2026-11-15) |
+| Canonical domains and IRAN geographic redirect (ADR 0043) | IRAN (historical) | no | no | no | no | openfi.live runs 0.6.5 a87804a (unofficial), without the ADR 0043 application part: no geoLocale in runtime-config, /runtime/ingress 404, iran.openfi.cloud and iran.openfund.cloud answer 200 instead of 301. www.openfi.live answers 301 (Liara domain redirect). The worker's default subdomain answers Liara's 404. Direct visitors get Persian until the Geo-IP database is licensed and configured. | [evidence](https://openfi.live/version) (2026-11-20) |
 
 ## Awaiting owner acceptance
 
