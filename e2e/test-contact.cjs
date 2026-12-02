@@ -72,7 +72,7 @@ const ok = (name, value, info = '') => { assert.ok(value, `${name} ${info}`); re
       ok('changing the form select updates the team buttons', await page.evaluate(() => document.querySelectorAll('.co-dept-select')[1].getAttribute('aria-pressed') === 'true'))
       const progress = () => page.evaluate(() => Number(document.querySelector('.co-progress').getAttribute('aria-valuenow')))
       const p0 = await progress()
-      await page.fill('input[name=fullName]', 'Test Person'); await page.fill('input[name=email]', 'test.person@example.test')
+      await page.fill('input[name=fullName]', 'Test Person'); await page.fill('input[name=email]', `test.person.${Date.now()}@example.test`)
       await page.fill('input[name=subject]', 'Browser acceptance'); await page.fill('textarea[name=message]', 'This is an automated acceptance message from the contact page test.')
       const p4 = await progress(); await page.check('input[name=privacyConsent]'); const p5 = await progress()
       ok('the required-fields progress counts valid required fields (0 → 4 → 5 of 5)', p0 === 0 && p4 === 4 && p5 === 5, `${p0} ${p4} ${p5}`)
@@ -82,8 +82,45 @@ const ok = (name, value, info = '') => { assert.ok(value, `${name} ${info}`); re
       const d = await page.evaluate(() => ({ envelope: Boolean(document.querySelector('.co-envelope')), sr: document.querySelector('.co-typed .sr-only').textContent, role: document.querySelector('.co-form-done').getAttribute('role') }))
       await page.waitForTimeout(2500)
       const typed = await page.evaluate(() => document.querySelector('.co-typed [aria-hidden=true]').textContent)
-      ok('success shows the envelope and types out the reference, with the full reference in the status text', d.envelope && d.role === 'status' && d.sr.length > 4 && typed === d.sr, JSON.stringify({ ...d, typed }))
+      ok('success shows the envelope and types out the reference, with the full reference in the status text', d.envelope && d.role === 'status' && d.sr.length > 4 && typed === d.sr, JSON.stringify({ envelope: d.envelope, role: d.role, complete: typed === d.sr }))
       await page.screenshot({ path: path.join(OUT, 'contact-success-en.png'), clip: await page.locator('.co-form-card').boundingBox() })
+      /* Real anonymous submission above → real operator reply → public UI.
+         No interception or seeded API response; use the disposable CI server. */
+      assert.ok(process.env.ADMIN_API_TOKEN, 'ADMIN_API_TOKEN must name the disposable test server operator token')
+      const replyText = 'Your anonymous request is answered in this thread. <script>window.supportInjected=true</script>'
+      const reply = await fetch(`${BASE}/admin/support/messages/${encodeURIComponent(d.sr)}/thread`, {
+        method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.ADMIN_API_TOKEN}`, 'x-admin-actor': 'contact browser test' },
+        body: JSON.stringify({ message: replyText }),
+      })
+      assert.equal(reply.status, 200, 'operator reply on anonymous request')
+      for (const locale of ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']) {
+        const view = await open(`/${locale}/contact`, { width: ['ar', 'fa'].includes(locale) ? 390 : 1280, reducedMotion: 'reduce' })
+        try {
+          const lookup = view.page.locator('.co-thread-lookup')
+          await lookup.locator('input[name=supportReference]').fill(d.sr.toLowerCase())
+          await lookup.locator('button[type=submit]').click()
+          const thread = lookup.locator('.co-public-thread')
+          await thread.waitFor()
+          ok(`${locale}: reference lookup reads the original request and real operator reply without a wallet`,
+            (await thread.innerText()).includes(replyText) && await thread.locator('li').count() === 2)
+          ok(`${locale}: public view is read-only, explains wallet authentication and offers connect`,
+            await lookup.locator('textarea').count() === 0 && await lookup.locator('form').count() === 1 &&
+            (await lookup.locator('p.co-muted').innerText()).trim().length > 30 && await lookup.locator('button.text-link').isVisible())
+          const state = await view.page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth,
+            inputDir: document.querySelector('[name=supportReference]').dir, messageDir: document.querySelector('.co-public-thread li p').dir,
+            injected: window.supportInjected === true, missing: Boolean(document.querySelector('[data-i18n-missing]')) }))
+          ok(`${locale}: identifiers and user content have safe direction, no overflow or executable message HTML`,
+            state.overflow <= 0 && state.inputDir === 'ltr' && state.messageDir === 'auto' && !state.injected && !state.missing, JSON.stringify(state))
+          if (locale === 'en' || locale === 'fa') {
+            await lookup.scrollIntoViewIfNeeded()
+            await view.page.screenshot({ path: path.join(OUT, `contact-thread-${locale}.png`), fullPage: true })
+          }
+          await lookup.locator('input[name=supportReference]').fill('OF-000000-ZZZZZZ')
+          await lookup.locator('button[type=submit]').click()
+          await lookup.locator('[role=alert]').waitFor()
+          ok(`${locale}: failed lookup clears the previous conversation`, await thread.count() === 0)
+        } finally { await view.context.close() }
+      }
       await context.close()
     }
     /* reduced motion: static routing art, instant reference */

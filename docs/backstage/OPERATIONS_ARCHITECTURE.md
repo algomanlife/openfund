@@ -60,3 +60,9 @@ The `regions` response array contains one row for older client compatibility.
 Marketing and guide forms have no infrastructure selector; new content uses
 GLOBAL, and updates preserve existing region metadata without activating
 retired-only content. No historical CMS record is deleted or rewritten.
+
+## Support reference reads (Task SP)
+
+Support stays internal: operators answer in the existing queue. Signed-in submissions belong to that wallet and remain available through its authenticated inbox, including replies. Any holder of a reference can also read the original submission and all replies through the unauthenticated `GET /support/threads/:reference`, including anonymous submissions and closed conversations. There is no email delivery or anonymous posting.
+
+The public envelope allowlists `subject`, `department`, `status`, `createdAt` and `messages` (`role`, `message`, `at`). Every message passes through `readSupportThread(..., false)`; pagination metadata and sequences are removed. The public route does not mutate read cursors. It uses the shared PostgreSQL limiter: 30 reads per 60 seconds per client IP across all references. Malformed and unknown references take the same indexed query path and return `404 {"error":"message_not_found"}`. Responses are uncached; failures never forward sensitive database errors into request logs. [ADR 0075](../decisions/0075-public-support-reference.md).

@@ -117,3 +117,7 @@ registry preserves every discovered instrument without assuming ticker or quote
 equivalence. Its loopback research API is not mounted by the application.
 Existing production and financial data paths above remain unchanged. Live
 provider and complete inventory acceptance are still open.
+
+## Support reference reads
+
+The public support read boundary returns the original submission and all replies to any holder of the reference, without a wallet, including closed conversations. Wallet inbox writes remain authenticated and owned by the submitting wallet; anonymous requests are not claimed on connection. The shared trader projection, PostgreSQL IP budget, uniform misses and static errors are specified in [ADR 0075](../decisions/0075-public-support-reference.md) and the [support operations contract](../backstage/OPERATIONS_ARCHITECTURE.md#support-reference-reads-task-sp). No email delivery or schema change is introduced.

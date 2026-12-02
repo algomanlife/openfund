@@ -64,7 +64,7 @@ export const contactUi = {
 
 export const formCopy = {
   title: text('Send a support request', 'ارسال درخواست پشتیبانی'),
-  intro: text('We store your request securely. Replies appear in your message thread, which you open with the wallet that is signed in when you send it. Fields marked * are required.', 'درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند.'),
+  intro: text('Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.', 'پاسخ‌ها را همین‌جا با شمارهٔ پیگیری و بدون کیف پول بخوان. هرکس این شماره را داشته باشد می‌تواند گفت‌وگو را بخواند؛ پس آن را محرمانه نگه دار. درخواست‌هایی که هنگام ورود ارسال می‌کنی در صندوق همان کیف پول هم نمایش داده می‌شوند. ایمیلی ارسال نمی‌شود. فیلدهای ستاره‌دار الزامی‌اند.'),
   name: text('Full name', 'نام و نام خانوادگی'),
   email: text('Email address', 'نشانی ایمیل'),
   department: text('Department', 'واحد'),
@@ -79,10 +79,29 @@ export const formCopy = {
   submit: text('Send request', 'ارسال درخواست'),
   sending: text('Sending…', 'در حال ارسال…'),
   successTitle: text('Request received', 'درخواست دریافت شد'),
-  successBody: text('Your reference number is below. Keep it for follow-up; our reply appears in your message thread.', 'شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود.'),
+  successBody: text('Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.', 'شمارهٔ پیگیری‌ات را محرمانه نگه دار. آن را در بخش پیگیری زیر وارد کن تا درخواست و پاسخ‌های ما را بدون کیف پول بخوانی.'),
   reference: text('Reference', 'شمارهٔ پیگیری'),
   another: text('Send another request', 'ارسال درخواست دیگر'),
   charCount: text('characters', 'نویسه'),
+}
+
+export const threadCopy = {
+  title: text('Look up a support request', 'پیگیری درخواست پشتیبانی'),
+  hint: text('Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.', 'شمارهٔ پیگیری را برای خواندن گفت‌وگو وارد کن. هرکس این شماره را داشته باشد می‌تواند آن را بخواند؛ محرمانه نگهش دار.'),
+  lookup: text('Read conversation', 'خواندن گفت‌وگو'),
+  loading: text('Loading conversation…', 'در حال بارگذاری گفت‌وگو…'),
+  notFound: text('Conversation not found. Check your reference number.', 'گفت‌وگو پیدا نشد. شمارهٔ پیگیری را بررسی کن.'),
+  unavailable: text('Could not load the conversation. Please try again.', 'بارگذاری گفت‌وگو ممکن نشد. لطفاً دوباره تلاش کن.'),
+  readOnly: text('This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.', 'این بخش فقط خواندنی است. برای ارسال پیام جدید، کیف پول را متصل کن و وارد شو. می‌توانی در صندوق پیام به درخواست‌های مرتبط با همان کیف پول پاسخ بدهی.'),
+  connect: text('Connect wallet', 'اتصال کیف پول'),
+  inbox: text('Open your wallet inbox', 'باز کردن صندوق کیف پول'),
+  conversation: text('Support conversation', 'گفت‌وگوی پشتیبانی'),
+  operator: text('Openfund support', 'پشتیبانی اوپن‌فاند'),
+  submitter: text('Submitter', 'فرستندهٔ درخواست'),
+  status: {
+    new: text('New', 'جدید'), in_progress: text('In progress', 'در حال رسیدگی'),
+    waiting_customer: text('Waiting for your reply', 'در انتظار پاسخ شما'), resolved: text('Resolved', 'حل‌شده'), closed: text('Closed', 'بسته‌شده'),
+  },
 }
 
 /** Field and server error messages (keys match apps/backend/support.js). */

@@ -4701,5 +4701,16 @@
   "New Standard and One-phase evaluations: forex 100×, metals 30×, energies 10×, indices 20×, crypto 2×. Instant base: forex 50×, metals/energies/indices 10×, crypto 2×. Standard and One-phase Master crypto is 1×. Master metals, energies and indices use cumulative lot tiers: 50/30/25/20/10/5×. Previously issued accounts retain their frozen terms.": "التقييمات الجديدة القياسية وأحادية المرحلة: فوركس 100×، معادن 30×، طاقة 10×، مؤشرات 20×، عملات مشفرة 2×. أساس الفوري: فوركس 50×، معادن وطاقة ومؤشرات 10×، وعملات مشفرة 2×. العملات المشفرة في ماستر القياسي وأحادي المرحلة 1×. هامش المعادن والطاقة والمؤشرات في ماستر تراكمي بشرائح 50/30/25/20/10/5×. تحتفظ الحسابات السابقة بشروطها المجمدة.",
   "Standard and One-phase: Forex and metals $5 per lot. Instant: $7 per lot. Energies and indices: zero commission. Crypto: lots × price × 0.04%. Previously issued accounts retain their frozen terms.": "القياسي وأحادي المرحلة: الفوركس والمعادن 5 دولارات لكل لوت. الفوري: 7 دولارات لكل لوت. الطاقة والمؤشرات: دون عمولة. العملات المشفرة: اللوت × السعر × 0.04%. تحتفظ الحسابات السابقة بشروطها المجمدة.",
   "3% safety cushion": "هامش أمان 3%",
-  "Largest loss must not exceed largest win": "يجب ألا تتجاوز أكبر خسارة أكبر ربح"
+  "Largest loss must not exceed largest win": "يجب ألا تتجاوز أكبر خسارة أكبر ربح",
+  "Conversation not found. Check your reference number.": "لم يتم العثور على المحادثة. تحقّق من الرقم المرجعي.",
+  "Could not load the conversation. Please try again.": "تعذّر تحميل المحادثة. يُرجى المحاولة مجددًا.",
+  "Enter your reference number to read the conversation. Anyone with this number can read it; keep it private.": "أدخل الرقم المرجعي لقراءة المحادثة. يمكن لأي شخص يحمل هذا الرقم قراءتها؛ احتفظ به سرًا.",
+  "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet.": "احتفظ بالرقم المرجعي سرًا. أدخله في حقل البحث أدناه لقراءة طلبك وردودنا دون محفظة.",
+  "Loading conversation…": "جارٍ تحميل المحادثة…",
+  "Look up a support request": "البحث عن طلب دعم",
+  "Open your wallet inbox": "فتح صندوق رسائل محفظتك",
+  "Read conversation": "قراءة المحادثة",
+  "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "اقرأ الردود هنا باستخدام الرقم المرجعي دون محفظة. يمكن لأي شخص يحمل الرقم قراءة المحادثة، لذا احتفظ به سرًا. تظهر الطلبات المُرسلة أثناء تسجيل الدخول أيضًا في صندوق رسائل تلك المحفظة. لا يُرسل أي بريد إلكتروني. الحقول المعلّمة بنجمة * مطلوبة.",
+  "Submitter": "مقدّم الطلب",
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "هذا العرض للقراءة فقط. لإرسال رسالة جديدة، اربط محفظة وسجّل الدخول بها. يمكنك الرد في صندوق الرسائل على الطلبات المرتبطة بتلك المحفظة."
 }

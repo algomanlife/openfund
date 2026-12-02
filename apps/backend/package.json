@@ -75,5 +75,10 @@
   },
   "devDependencies": {
     "eslint": "^10.16.0"
+  },
+  "overrides": {
+    "viem": {
+      "ws": "^8.23.1"
+    }
   }
 }
