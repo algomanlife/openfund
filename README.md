@@ -575,6 +575,7 @@ Generated from [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the authoritati
 | Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | retired | Single GLOBAL runtime and published CMS snapshot fallback |
 | TradingView news widget, footer news destination and widget CSP permissions | retired | Forex Factory /:locale/news and the existing terminal News tab |
 | Alternate new-sale funded payout schedule | retired | Purchased model reward cycles; ADR 0072 |
+| Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | retired | Backstage **Payout requests** — the only operator console |
 
 Generated from [docs/development/RETIRED.json](docs/development/RETIRED.json); details and reference counts in [RETIRED.md](docs/development/RETIRED.md).
 
