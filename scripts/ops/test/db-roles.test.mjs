@@ -242,11 +242,16 @@ test('C5 database: per table, the Directus role is refused everything its policy
 });
 
 test('C5 Directus: without a token no backend table is readable, and an administrator reads only the granted ones', { skip: !directusReady && 'no local Directus' }, async () => {
+  /* the published plan catalog is public product data: the website reads it
+     from Directus (fetchCmsPlans). It is the only backend table the public
+     role may read, and it is neither protected nor private. */
+  const PUBLIC_CATALOG = ['challenge_plans'];
+  for (const t of PUBLIC_CATALOG) assert.ok(policy.tables[t] && !policy.tables[t].protected && policy.tables[t].domain === 'catalog', `${t} is public catalog data`);
   const token = await adminToken();
   const problems = [];
   for (const t of backend) {
     const anonymous = await directus('GET', `/items/${t}?limit=1`);
-    if (anonymous.status === 200) problems.push(`${t}: public read returned 200`);
+    if (anonymous.status === 200 && !PUBLIC_CATALOG.includes(t)) problems.push(`${t}: public read returned 200`);
     if (policy.tables[t].cms !== 'none') continue;
     const admin = await directus('GET', `/items/${t}?limit=1`, token);
     if (admin.status === 200) problems.push(`${t}: administrator read returned 200 for a table Directus may not read`);

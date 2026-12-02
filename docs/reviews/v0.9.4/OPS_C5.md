@@ -23,8 +23,10 @@ which applies the role policy twice and starts Directus 11.17.4 on the
    must work. Explicit assertions for `admin_operator_sessions` and
    `certificate_images`.
 3. **Directus HTTP** — for every backend table, an anonymous `GET /items/<table>`
-   is never 200, and an administrator `GET` is never 200 for a table classified
-   `none`.
+   is never 200 except `challenge_plans`, the published plan catalog the website
+   reads from Directus (not protected, domain `catalog`); an administrator `GET`
+   is never 200 for a table classified `none`. The first CI run proved this case:
+   it reported exactly that one public read.
 
 ## Denied entirely (132 tables, `cms: none`)
 
