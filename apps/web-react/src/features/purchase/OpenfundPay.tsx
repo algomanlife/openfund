@@ -32,6 +32,10 @@ const readPending = (orderId: string): { intentId: string, txHash: string } | nu
   try { return JSON.parse(localStorage.getItem(pendingKey(orderId)) || 'null') } catch { return null }
 }
 const short = (a?: string | null) => (a ? a.slice(0, 6) + '…' + a.slice(-4) : '')
+/** OPS A6a: the wallet is connected on a different network than the one this payment uses. */
+export const wrongNetwork = (connected: boolean, walletChain: number | undefined, target: number | undefined) =>
+  connected && !!target && walletChain !== undefined && walletChain !== target
+const copyText = (value: string) => { void navigator.clipboard?.writeText(value).catch(() => {}) }
 
 const WALLET_ERR: Record<string, [string, string]> = {
   wallet_mismatch: ['کیف پول متصل با کیف پولی که با آن وارد شده‌ای یکی نیست. به همان کیف پول برگرد.', 'The connected wallet is not the wallet you signed in with. Switch back to that wallet.'],
@@ -139,6 +143,9 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         'Sign-in uses Arbitrum; the payment can use any network above, but it must be signed by the same wallet you signed in with.')} <bdi dir="ltr">{short(sessionWallet)}</bdi></p>
       {!isConnected && <p className="of-profile-error" role="alert">{t('کیف پول متصل نیست؛ دوباره وصل کن.', 'Your wallet is not connected — reconnect it.')}</p>}
       {wrongAccount && <p className="of-profile-error" role="alert">{errText('wallet_mismatch')} (<bdi dir="ltr">{short(address)}</bdi> ≠ <bdi dir="ltr">{short(sessionWallet)}</bdi>)</p>}
+      {!sent && wrongNetwork(isConnected, walletChain, intent?.chainId ?? chain?.chainId) && <p className="of-profile-error" role="alert" data-wrong-network="true">
+        {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> → <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
+        {t('پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.', 'Confirm the network switch in your wallet before paying.')}</p>}
       {!intent && !sent && (
         <button className="button full of-co-pay" disabled={disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
           {busy ? '…' : <>{t('آماده‌سازی پرداخت', 'Prepare payment')} <bdi dir="ltr">{'$' + remainingUsd}</bdi></>}
@@ -148,8 +155,10 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         <div className="of-co-summary of-checkout-summary">
           <div className="of-co-total"><span>{t('مبلغ دقیق انتقال', 'Exact transfer amount')}</span><b dir="ltr">{intent.amount} {intent.tokenSymbol || ''}</b></div>
           <div><span>{t('شبکه', 'Network')}</span><b>{chainLabel(intent.chainId)}</b></div>
-          <div><span>{t('قرارداد توکن', 'Token contract')}</span><b dir="ltr" className="of-co-mono">{short(intent.token)}</b></div>
-          <div><span>{t('خزانهٔ اوپن‌فاند', 'Openfund treasury')}</span><b dir="ltr" className="of-co-mono">{short(intent.receiver)}</b></div>
+          <div><span>{t('توکن', 'Token')}</span><b dir="ltr">{intent.tokenSymbol || '—'}</b></div>
+          <div><span>{t('قرارداد توکن', 'Token contract')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.token}</b></div>
+          <div><span>{t('خزانهٔ اوپن‌فاند', 'Openfund treasury')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.receiver}{' '}
+            <button type="button" className="of-profile-plainbtn" onClick={() => copyText(intent.receiver)}>{t('کپی', 'Copy')}</button></b></div>
           <div><span>{t('موجودی کیف پول', 'Wallet balance')}</span><b dir="ltr">{typeof balance === 'bigint' ? `${formatUnits(balance, intent.tokenDecimals)} ${intent.tokenSymbol || ''}` : '—'}</b></div>
           <div><span>{t('کارمزد تقریبی شبکه', 'Estimated network fee')}</span><b dir="ltr">{fee ? `≈ ${fee}` : '—'}</b></div>
           <div><span>{t('اعتبار درخواست تا', 'Request valid until')}</span><b dir="ltr">{new Date(intent.expiresAt).toLocaleTimeString()}</b></div>

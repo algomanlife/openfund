@@ -4734,5 +4734,7 @@
   "Read conversation": "阅读对话",
   "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "在此使用参考编号阅读回复，无需钱包。持有此编号的任何人都可以阅读对话，因此请妥善保密。登录后发送的请求也会显示在该钱包的收件箱中。系统不会发送电子邮件。标有 * 的字段为必填项。",
   "Submitter": "请求提交者",
-  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "此视图仅供阅读。要发送新消息，请连接钱包并登录。您可以在收件箱中回复与该钱包关联的请求。"
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "此视图仅供阅读。要发送新消息，请连接钱包并登录。您可以在收件箱中回复与该钱包关联的请求。",
+  "Your wallet is on another network": "你的钱包在另一个网络上",
+  "Confirm the network switch in your wallet before paying.": "付款前请在钱包中确认切换网络。"
 }

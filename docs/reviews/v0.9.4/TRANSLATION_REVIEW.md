@@ -116,3 +116,7 @@ Every English source string whose translation in ar, ru, zh-CN, es, fr or de was
 | 108 | chosen once | ar, ru, zh-CN, es, fr, de |
 | 109 | has enrolled in the Openfund Challenge and begun a disciplined evaluation of their trading skill in a simulated environment. | ru, es |
 | 110 | has successfully completed the Openfund Challenge — demonstrating the skill and consistency required for an Openfund performance account. | ru, es |
+
+## OPS A6a additions (2026-12-02, not reviewed)
+
+"Your wallet is on another network" and "Confirm the network switch in your wallet before paying." in ar, ru, zh-CN, es, fr and de.

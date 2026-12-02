@@ -5063,5 +5063,7 @@
   "Read conversation": "Leer conversación",
   "Read replies here using your reference number, without a wallet. Anyone with that number can read the conversation, so keep it private. Requests sent while signed in also appear in that wallet’s inbox. No email is sent. Fields marked * are required.": "Lee las respuestas aquí con tu número de referencia, sin una cartera. Cualquiera que tenga ese número puede leer la conversación, así que mantenlo en privado. Las solicitudes enviadas con la sesión iniciada también aparecen en la bandeja de entrada de esa cartera. No se envían correos electrónicos. Los campos marcados con * son obligatorios.",
   "Submitter": "Remitente de la solicitud",
-  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "Esta vista es de solo lectura. Para publicar un mensaje nuevo, conecta una cartera e inicia sesión con ella. Puedes responder en la bandeja de entrada a las solicitudes vinculadas a esa cartera."
+  "This view is read-only. To post a new message, connect and sign in with a wallet. You can reply in the inbox to requests linked to that wallet.": "Esta vista es de solo lectura. Para publicar un mensaje nuevo, conecta una cartera e inicia sesión con ella. Puedes responder en la bandeja de entrada a las solicitudes vinculadas a esa cartera.",
+  "Your wallet is on another network": "Tu billetera está en otra red",
+  "Confirm the network switch in your wallet before paying.": "Confirma el cambio de red en tu billetera antes de pagar."
 }

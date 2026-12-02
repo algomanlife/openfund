@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5148,
-    "mappedCalls": 2410,
+    "uniqueRecords": 5150,
+    "mappedCalls": 2412,
     "exceptions": 67,
     "validationFindings": 0,
     "reviewedExclusions": 51
@@ -5681,7 +5681,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 251,
+          "line": 260,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6180,6 +6180,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 158,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/transparency/TreasuryWallets.tsx",
           "line": 57,
@@ -6784,7 +6791,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 259,
+          "line": 268,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7737,7 +7744,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 144,
+          "line": 151,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7877,7 +7884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 162,
+          "line": 171,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7961,6 +7968,26 @@
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.0ff07222a6060d70",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.",
+      "en": "Confirm the network switch in your wallet before paying.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 148,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -8378,7 +8405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 256,
+          "line": 265,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9997,7 +10024,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 161,
+          "line": 170,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21819,7 +21846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 265,
+          "line": 274,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -22700,7 +22727,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 106,
+          "line": 109,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -23831,14 +23858,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 132,
+          "line": 135,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 140,
+          "line": 143,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -24200,7 +24227,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 281,
+          "line": 290,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27627,7 +27654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 140,
+          "line": 144,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29884,7 +29911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 160,
+          "line": 163,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -32588,7 +32615,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 109,
+          "line": 112,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -34432,7 +34459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 277,
+          "line": 286,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -37395,7 +37422,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 152,
+          "line": 160,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38723,7 +38750,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 149,
+          "line": 156,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38863,7 +38890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 188,
+          "line": 197,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -40606,7 +40633,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 150,
+          "line": 157,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42491,7 +42518,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 248,
+          "line": 257,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44347,7 +44374,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 252,
+          "line": 261,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44391,6 +44418,26 @@
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.63cc168fa79dec5f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کیف پول تو روی شبکهٔ دیگری است",
+      "en": "Your wallet is on another network",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 147,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -47283,6 +47330,13 @@
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
           "line": 697,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 161,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51969,7 +52023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 265,
+          "line": 274,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53392,7 +53446,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 155,
+          "line": 158,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -53693,7 +53747,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 102,
+          "line": 105,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -56774,7 +56828,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 133,
+          "line": 137,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -61036,7 +61090,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 155,
+          "line": 164,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63601,7 +63655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 185,
+          "line": 194,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65035,7 +65089,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 119,
+          "line": 122,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -70068,7 +70122,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 242,
+          "line": 251,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71716,7 +71770,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 151,
+          "line": 159,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74615,7 +74669,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 272,
+          "line": 281,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77795,7 +77849,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 180,
+          "line": 189,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79774,7 +79828,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 265,
+          "line": 274,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80156,7 +80210,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 164,
+          "line": 173,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80698,7 +80752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 250,
+          "line": 259,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80765,7 +80819,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 125,
+          "line": 129,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82869,7 +82923,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 181,
+          "line": 190,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85623,7 +85677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 168,
+          "line": 177,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86585,7 +86639,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 153,
+          "line": 162,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90407,7 +90461,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 274,
+          "line": 283,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91201,7 +91255,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 243,
+          "line": 252,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91748,7 +91802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 154,
+          "line": 157,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -91788,7 +91842,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 147,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -92112,7 +92166,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 249,
+          "line": 258,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -96861,7 +96915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 183,
+          "line": 192,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -99163,7 +99217,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 138,
+          "line": 142,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101308,7 +101362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 154,
+          "line": 163,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102430,7 +102484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 244,
+          "line": 253,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102510,7 +102564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 130,
+          "line": 134,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102644,7 +102698,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 126,
+          "line": 130,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108921,7 +108975,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 158,
+          "line": 167,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109683,7 +109737,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 163,
+          "line": 172,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
