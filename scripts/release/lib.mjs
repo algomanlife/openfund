@@ -82,7 +82,7 @@ export function run(command, args = [], options = {}) {
    payloadImportProblems() fails the release build when one is missing. */
 export function releasePayloadFiles() {
   return git('ls-files', 'apps/backend', 'packages/openfund-footprint/src', 'packages/open-oracle/src',
-    'packages/plan-validation', 'packages/site-search', 'packages/openfund-certificates',
+    'packages/plan-validation', 'packages/site-search', 'packages/openfund-certificates', 'packages/openfund-commission',
     'third_party/luxalgo-trade-journal', 'third_party/forexfactory-scraper', 'scripts/calendar',
     'LICENSE', 'NOTICE', 'render.yaml').split('\n').filter(Boolean);
 }
