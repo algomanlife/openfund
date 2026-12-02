@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS I1: `npm run ops:identity`, a read-only comparison of the release tag, `main`, the live web/API, Backstage and CMS identities, `render.yaml` and `status.json` that never reports a manifest commit as deployed without runtime evidence and names a stale manifest. First reading: Backstage runs v0.9.3 while the web/API service runs the FIX merge.
+- OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
 
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
