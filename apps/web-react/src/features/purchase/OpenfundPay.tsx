@@ -5,6 +5,7 @@ import { apiFetch } from '../../session/useOpenfundSession'
 import type { PAYMENT_CHAINS } from '../../wallet/config'
 import { chainLabel, txExplorerUrl } from './chains'
 import { PAYMENT_STATUS_TEXT, statusTone, type ServerPaymentStatus } from './checkoutStatus'
+import DirArrow from '../../ui/DirArrow'
 
 /**
  * Openfund Pay — first-party checkout pieces (ADR 0046).
@@ -144,7 +145,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       {!isConnected && <p className="of-profile-error" role="alert">{t('کیف پول متصل نیست؛ دوباره وصل کن.', 'Your wallet is not connected — reconnect it.')}</p>}
       {wrongAccount && <p className="of-profile-error" role="alert">{errText('wallet_mismatch')} (<bdi dir="ltr">{short(address)}</bdi> ≠ <bdi dir="ltr">{short(sessionWallet)}</bdi>)</p>}
       {!sent && wrongNetwork(isConnected, walletChain, intent?.chainId ?? chain?.chainId) && <p className="of-profile-error" role="alert" data-wrong-network="true">
-        {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> → <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
+        {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> <DirArrow kind="forward" /> <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
         {t('پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.', 'Confirm the network switch in your wallet before paying.')}</p>}
       {!intent && !sent && (
         <button className="button full of-co-pay" disabled={disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
