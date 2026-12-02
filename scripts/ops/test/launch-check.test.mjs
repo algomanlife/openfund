@@ -1,18 +1,19 @@
 import test from 'node:test';
+import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { envPresence, termsState, migrationState, watcherHealth, chainHealth, probeChain, launchCheck } from '../launch-check.mjs';
 import { paymentReadinessReport } from '../../../apps/backend/purchases.js';
 
 const address = '0x' + '1'.repeat(40);
-const secret = 'NEVER_PRINT_bound_rpc_credential';
-const chain = { chainId: 42161, receiver: address, token: address, tokenDecimals: 6, rpcUrl: 'https://rpc.example/' + secret };
+const sentinel = randomUUID();
+const chain = { chainId: 42161, receiver: address, token: address, tokenDecimals: 6, rpcUrl: 'https://rpc.example/' + sentinel };
 const response = result => ({ ok: true, json: async () => ({ result }) });
 
 test('A3: environment output contains presence only, DePay keys are not blockers when new DePay is disabled', () => {
-  const env = { DATABASE_URL: secret, DEPAY_CONFIG_PRIVATE_KEY: secret, PAYMENT_DEPAY_NEW_PAYMENTS: 'false' };
+  const env = { DATABASE_URL: sentinel, DEPAY_CONFIG_PRIVATE_KEY: sentinel, PAYMENT_DEPAY_NEW_PAYMENTS: 'false' };
   assert.equal(envPresence(env).DATABASE_URL, true);
-  assert.ok(!JSON.stringify(envPresence(env)).includes(secret));
+  assert.ok(!JSON.stringify(envPresence(env)).includes(sentinel));
   const off = paymentReadinessReport(env);
   assert.equal(off.depayNewPayments, false);
   assert.ok(!off.problems.some(p => /DEPAY_/.test(p)));
@@ -72,25 +73,25 @@ test('A3: RPC probes are reads and verify chain and token decimals without discl
   assert.deepEqual(methods, ['eth_chainId', 'eth_call']);
   assert.equal(r.actualDecimals, 6);
   assert.equal(r.decimalsMatch, true);
-  assert.ok(!JSON.stringify(r).includes(secret));
+  assert.ok(!JSON.stringify(r).includes(sentinel));
   assert.equal((await probeChain({ ...chain, tokenDecimals: 18 }, async (u, i) => response(JSON.parse(i.body).method === 'eth_chainId' ? '0xa4b1' : '0x06'))).decimalsMatch, false);
   assert.equal((await probeChain(chain, async () => response('0x01'))).rpc, 'wrong_chain');
-  const down = await probeChain(chain, async () => { throw Error(secret); });
-  assert.ok(!JSON.stringify(down).includes(secret));
+  const down = await probeChain(chain, async () => { throw Error(sentinel); });
+  assert.ok(!JSON.stringify(down).includes(sentinel));
 });
 
 test('A3: full command takes a read-only transaction, rolls back and redacts connection failures', async () => {
   const calls = [];
-  const env = { DATABASE_URL: secret };
+  const env = { DATABASE_URL: sentinel };
   const r = await launchCheck({ env, clientFactory: () => ({ connect: async () => {}, query: async sql => {
     calls.push(sql); if (sql.startsWith('BEGIN')) return {};
     if (sql === 'ROLLBACK') return {};
-    throw Error(secret);
+    throw Error(sentinel);
   }, end: async () => {} }), news: async args => { assert.deepEqual(args, ['--db']); return { reachesAhead: false, plans: [] }; } });
   assert.match(calls[0], /READ ONLY/);
   assert.equal(calls.at(-1), 'ROLLBACK');
   assert.ok(calls.every(s => /^(BEGIN|SELECT|ROLLBACK)/.test(s)));
-  assert.ok(!JSON.stringify(r).includes(secret));
+  assert.ok(!JSON.stringify(r).includes(sentinel));
   assert.equal(r.ok, false);
   assert.ok(r.issues.includes('database_read_failed'));
   const source = readFileSync(new URL('../launch-check.mjs', import.meta.url), 'utf8');

@@ -56,3 +56,11 @@ exit 2 means missing/unready evidence, and exit 1 means a diagnostic error.
 It neither approves sales nor substitutes for the real-money scenarios.
 
 Rollback: revert this PR; no schema change or configuration mutation.
+
+## CI finding and correction
+
+Semgrep rule ajinabraham.njsscan.generic.hardcoded_secrets.node_secret flagged
+the redaction test's fixed synthetic sentinel (run 46855869060). The fixture now
+generates that sentinel with randomUUID at runtime; every non-disclosure
+assertion remains. No scanner rule, severity, baseline or exclusion changes.
+CI logs now report finding rule/file/line without source values.
