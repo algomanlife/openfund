@@ -14,6 +14,7 @@
 import { Router } from 'express'
 import { limiter } from './rate-limit-store.js'
 import { adminAuth, adminActor } from './admin.js'
+import { requireStepUp } from './admin-auth.js'
 import { financialAudit } from './financial-audit.js'
 import { reverseCommissionTx } from './partners.js'
 import { programCapacity, D, usd } from './economy-math.js'
@@ -279,7 +280,7 @@ export function economyAdminRoutes({ pool, treasury, onChange = () => {} }) {
   }))
 
   /* refund / chargeback: appended, never edits the payment; reverses commission atomically */
-  router.post('/payments/:id/adjustments', wrap(async (req, res) => {
+  router.post('/payments/:id/adjustments', requireStepUp, wrap(async (req, res) => {
     const actor = adminActor(req), b = req.body || {}
     if (!uuid.test(req.params.id)) throw fail(404, 'payment_not_found')
     if (!['refund', 'chargeback'].includes(b.kind)) throw fail(400, 'invalid_kind')

@@ -50,7 +50,7 @@ import { financialAudit } from './financial-audit.js'
 import { payoutHash, payoutVerifier } from './payout-settlement.js'
 import { createPayoutClaimClient } from './payout-claims.js'
 import { ChallengeService, normalizeRules, DAY_UTC3_OFFSET_MS } from './evaluation.js'
-import { adminAuth, adminActor } from './admin-auth.js'
+import { adminAuth, adminActor, requireStepUp } from './admin-auth.js'
 import { strikeAdjustedSplit, tradeIdeas, newsDeductions } from './model-rules.js'
 import { calendarCovered, restrictedEvents, positionNets, isFundedStage } from './conduct.js'
 
@@ -551,7 +551,7 @@ export function rewardAdminRoutes({ pool, challenges = new ChallengeService(pool
       `SELECT f.*, u.wallet_address FROM fee_refunds f JOIN openfund_users u ON u.id=f.user_id ORDER BY f.created_at DESC LIMIT 200`)
     res.set('Cache-Control', 'no-store').json({ refunds: rows })
   }))
-  router.post('/fee-refunds/:id/paid', wrap(async (req, res) => {
+  router.post('/fee-refunds/:id/paid', requireStepUp, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'refund_not_found')
     const actor = adminActor(req)
     const ref = typeof req.body?.payoutRef === 'string' ? req.body.payoutRef.trim().toLowerCase() : ''

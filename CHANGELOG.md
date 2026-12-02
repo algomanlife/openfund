@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS D3: payout, refund, payment-setting and operator-role changes now need a password re-check on the acting operator session within two minutes, enforced by the backend ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)); Backstage's existing confirmation provides it.
 - OPS Q1: the fast web unit tests render the header and footer in all eight locales and fail when a destination matches no route or an `#anchor` has no target, instead of surfacing only in the ~20-minute release package gates.
 - OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
