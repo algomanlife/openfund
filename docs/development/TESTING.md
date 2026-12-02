@@ -28,6 +28,14 @@ It also runs the content-registry check. That check is never written by the gene
 - the CI-script, release, chart and footprint tests;
 - Blueprint validation.
 
+Translation, navigation and anchor problems surface here, not only in the release
+package gates (OPS Q1): the web unit tests include the i18n source check
+(`test:i18n`), the public-content locale checks (`test:content`) and
+`components-navigation-links.test.mjs`, which renders the header and footer in all
+eight locales and fails when a destination matches no route in `main.tsx` or links
+to an `#anchor` no page defines. The browser gate `test:browser:routes` still
+clicks the same links in Chromium during the release build.
+
 Flags:
 
 - `--build` also runs the production build.
