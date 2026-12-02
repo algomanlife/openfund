@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5166,
-    "mappedCalls": 2411,
+    "uniqueRecords": 5148,
+    "mappedCalls": 2393,
     "exceptions": 67,
     "validationFindings": 0,
-    "reviewedExclusions": 50
+    "reviewedExclusions": 47
   },
   "editorial": {
     "locales": [
@@ -327,16 +327,6 @@
         ],
         "areas": [
           "global"
-        ]
-      },
-      {
-        "path": "/:locale/operations/payouts",
-        "view": "payout-operations",
-        "collections": [
-          "ui_messages"
-        ],
-        "areas": [
-          "purchase"
         ]
       },
       {
@@ -1138,26 +1128,6 @@
         {
           "component": "apps/web-react/src/features/purchase/CheckoutRules.tsx",
           "line": 114,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.001ead82c56f0c28",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "ثبت تسویهٔ IB",
-      "en": "Record IB settlement",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 123,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3349,26 +3319,6 @@
       ]
     },
     {
-      "key": "react.04ba179aac58b990",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "محاسبه و مدارک",
-      "en": "Calculation and evidence",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 99,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.04d0ec0850a0a900",
       "namespace": "react",
       "area": "Global Content",
@@ -4840,26 +4790,6 @@
       ]
     },
     {
-      "key": "react.07eed71b34ef7571",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مدیریت پرداخت‌ها",
-      "en": "Payout operations",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 74,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.081b668b0cbbf50f",
       "namespace": "react",
       "area": "Website",
@@ -5653,13 +5583,6 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 71,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
           "line": 62,
           "page": "transparency",
@@ -6145,26 +6068,6 @@
           "line": 155,
           "page": "global",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.0b4439bd49c78465",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "توکن اپراتور",
-      "en": "Operator token",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 76,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]
@@ -12052,26 +11955,6 @@
       ]
     },
     {
-      "key": "react.198d6326fde5bf9c",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "نسخهٔ سیاست IB",
-      "en": "IB policy version",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 118,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.199d886ca0e0425a",
       "namespace": "react",
       "area": "Website",
@@ -14100,26 +13983,6 @@
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.1e3b3bafbcc33dd7",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "نوع پرداخت",
-      "en": "Payout scope",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 78,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -20311,26 +20174,6 @@
       ]
     },
     {
-      "key": "react.2cc6a10db516b997",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "تکمیل تسویهٔ آزمایشی",
-      "en": "Complete simulated settlement",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 115,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.2cd51c5c7b10ed6c",
       "namespace": "react",
       "area": "Website",
@@ -22767,7 +22610,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 106,
+          "line": 109,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -23918,14 +23761,14 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 132,
+          "line": 135,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 140,
+          "line": 143,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -27316,13 +27159,6 @@
           "method": "bilingual-record"
         },
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 67,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 49,
           "page": "purchase",
@@ -29991,7 +29827,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 160,
+          "line": 163,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -31414,26 +31250,6 @@
       ]
     },
     {
-      "key": "react.45e7edb84eae5046",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "تأیید",
-      "en": "Approve",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 111,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.45ead8cfa73e8605",
       "namespace": "react",
       "area": "Global Content",
@@ -32715,7 +32531,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 109,
+          "line": 112,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -34376,13 +34192,6 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 94,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
           "line": 363,
           "page": "terminal",
@@ -34844,13 +34653,6 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 77,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/purchase/PayoutThread.tsx",
           "line": 60,
@@ -36556,26 +36358,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.510bee5df2cc4ec5",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "تأیید تسویهٔ IB",
-      "en": "Approve IB settlement",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 120,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -40527,26 +40309,6 @@
       ]
     },
     {
-      "key": "react.59fab908b0bbe9cc",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "ثبت نتیجهٔ بازبینی",
-      "en": "Record reconsideration outcome",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 108,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.5a024f74e003d35e",
       "namespace": "react",
       "area": "Website",
@@ -42509,13 +42271,6 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 82,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 51,
           "page": "purchase",
@@ -42736,13 +42491,6 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 105,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 234,
@@ -43077,13 +42825,6 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 68,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 48,
@@ -45230,13 +44971,6 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 69,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 49,
           "page": "purchase",
@@ -45483,26 +45217,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.66077f82e62594ac",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "تازه‌سازی",
-      "en": "Refresh",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 87,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -48412,13 +48126,6 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 106,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/PayoutThread.tsx",
           "line": 66,
           "page": "purchase",
@@ -48850,13 +48557,6 @@
           "line": 46,
           "page": "partners",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 66,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]
@@ -51249,26 +50949,6 @@
       ]
     },
     {
-      "key": "react.74b3f5655c3f0251",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "جزئیات پرداخت",
-      "en": "Payout details",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 97,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.74bbc721371a8cb1",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -51545,26 +51225,6 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.758bd6ed162e1fe1",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سوابق بررسی",
-      "en": "Audit history",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 102,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -53599,7 +53259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 155,
+          "line": 158,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -53900,7 +53560,7 @@
         },
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 102,
+          "line": 105,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -55707,26 +55367,6 @@
           "line": 223,
           "page": "radar",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.7e87651a11dde17e",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "رد",
-      "en": "Reject",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 112,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]
@@ -65309,7 +64949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 119,
+          "line": 122,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
@@ -67585,26 +67225,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.9b592991a328a881",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "جزئیات پرداخت آزمایشی",
-      "en": "Test payout details",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 97,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -73069,26 +72689,6 @@
       ]
     },
     {
-      "key": "react.a77f28b9bce2fd0d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "واقعی",
-      "en": "Real",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 81,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.a780481dfedcc45b",
       "namespace": "react",
       "area": "Website",
@@ -74477,13 +74077,6 @@
           "line": 174,
           "page": "guide",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 95,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
@@ -77197,26 +76790,6 @@
           "line": 140,
           "page": "economy",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.b0a5c5eea94ac442",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "درخواست ناموفق بود.",
-      "en": "The request failed.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 89,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]
@@ -87495,13 +87068,6 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 70,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/PayoutThread.tsx",
           "line": 68,
           "page": "purchase",
@@ -88437,13 +88003,6 @@
           "line": 162,
           "page": "inbox",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 104,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
@@ -92082,7 +91641,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 154,
+          "line": 157,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -92122,7 +91681,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/rulebook/Rulebook.tsx",
-          "line": 147,
+          "line": 150,
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "bilingual-record"
@@ -98151,26 +97710,6 @@
       ]
     },
     {
-      "key": "react.e33c100499f2fa92",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "ثبت پرداخت",
-      "en": "Record payment",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 115,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.e350d8c5f105e3e1",
       "namespace": "react",
       "area": "Website",
@@ -103088,13 +102627,6 @@
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
           "line": 654,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 84,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108157,13 +107689,6 @@
           "method": "bilingual-record"
         },
         {
-          "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-          "line": 65,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 47,
           "page": "purchase",
@@ -111457,30 +110982,6 @@
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
       "expression": "pick(locale, fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-      "line": 16,
-      "page": "purchase",
-      "route": "/:locale/checkout; /:locale/:product/purchases",
-      "reason": "helper-wrapper-definition",
-      "expression": "pick(locale, fa, en)"
-    },
-    {
-      "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-      "line": 91,
-      "page": "purchase",
-      "route": "/:locale/checkout; /:locale/:product/purchases",
-      "reason": "language-neutral-brand-or-identifier",
-      "text": "USD ·"
-    },
-    {
-      "component": "apps/web-react/src/features/purchase/PayoutOperations.tsx",
-      "line": 98,
-      "page": "purchase",
-      "route": "/:locale/checkout; /:locale/:product/purchases",
-      "reason": "language-neutral-brand-or-identifier",
-      "text": "USD ·"
     },
     {
       "component": "apps/web-react/src/features/purchase/PayoutThread.tsx",
