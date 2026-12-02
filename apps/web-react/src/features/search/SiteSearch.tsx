@@ -20,6 +20,8 @@ const editable = (el: EventTarget | null) => {
   return !!node && (node.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(node.tagName) || !!node.closest?.('[contenteditable="true"], .cm-editor, .monaco-editor'))
 }
 
+/* OPS O3: triggers announce whether the search dialog is open */
+let paletteOpen = false
 /** label the static header triggers in the current locale */
 function labelTriggers(locale: AppLocale) {
   const label = tx(locale, c.open), hint = tx(locale, c.openHint)
@@ -27,6 +29,7 @@ function labelTriggers(locale: AppLocale) {
     if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label)
     if (el.title !== hint) el.title = hint
     el.setAttribute('aria-haspopup', 'dialog')
+    if (el.getAttribute('aria-expanded') !== String(paletteOpen)) el.setAttribute('aria-expanded', String(paletteOpen))
     /* React owns these labels: the legacy landing translator must not re-translate them */
     el.dataset.localeOwned = 'react'
     if (!el.innerHTML.trim()) el.innerHTML = SEARCH_TRIGGER_MARKUP
@@ -75,6 +78,8 @@ export default function SiteSearch({ locale }: { locale: AppLocale }) {
     return () => { observer.disconnect(); cancelAnimationFrame(frame) }
   }, [locale, pathname])
 
+  useEffect(() => { paletteOpen = open; labelTriggers(locale) }, [open, locale])
+
   /* a route change (a result was opened, Back/Forward) closes the palette */
   useEffect(() => { setOpen(false) }, [pathname])
 
@@ -84,6 +89,6 @@ export default function SiteSearch({ locale }: { locale: AppLocale }) {
 /** the terminal header's trigger (React header) */
 export function SearchTrigger({ locale, className = '' }: { locale: AppLocale; className?: string }) {
   return <button type="button" className={`of-search-trigger ${className}`.trim()} data-site-search=""
-    aria-label={tx(locale, c.open)} title={tx(locale, c.openHint)} aria-haspopup="dialog"
+    aria-label={tx(locale, c.open)} title={tx(locale, c.openHint)} aria-haspopup="dialog" aria-expanded={paletteOpen}
     dangerouslySetInnerHTML={{ __html: SEARCH_TRIGGER_MARKUP }} />
 }
