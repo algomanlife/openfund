@@ -75,6 +75,10 @@ jobs:
           docker run --rm -e SEMGREP_SEND_METRICS=off -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" \
             semgrep scan --metrics off --config p/javascript --config p/nodejsscan --config p/github-actions \
             --baseline-commit "$BASE_SHA" --severity ERROR --error --json --output /src/semgrep-new.json
+      - name: Summarize finding locations without source or credential values
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          node -e 'const fs=require("node:fs");if(fs.existsSync("semgrep-new.json")){for(const r of JSON.parse(fs.readFileSync("semgrep-new.json","utf8")).results||[])console.log(JSON.stringify({rule:r.check_id,file:r.path,line:r.start?.line}))}'
       - name: Full scan report (push, schedule, dispatch; report-only)
         if: github.event_name != 'pull_request'
         run: |

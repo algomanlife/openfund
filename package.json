@@ -98,7 +98,8 @@
     "test:browser:perpetual-simulation": "node e2e/test-perpetual-simulation.cjs",
     "test:browser:journeys": "node e2e/test-journey-acceptance.cjs",
     "test:browser:typography": "node e2e/test-typography.mjs",
-    "test:browser:migration-flight": "node e2e/test-migration-flight.cjs"
+    "test:browser:migration-flight": "node e2e/test-migration-flight.cjs",
+    "launch:check": "node scripts/ops/launch-check.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
