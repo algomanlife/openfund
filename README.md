@@ -324,6 +324,7 @@ for each part is in the [engineering reference](docs/development/ENGINEERING_REF
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/cms-client/` | Typed contract between the app and Directus |
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/openfund-ui/` | Planned shared component library |
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/plan-validation/` | Challenge plan rules shared by the site and the backend |
+| <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/openfund-commission/` | Trading-commission schedule shared by the engine and the Rulebook |
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/openfund-certificates/` | Certificate drawing shared by the browser and the server image recorded on chain |
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/site-search/` | Search normalization, matching and query masking shared by the site and the backend |
 | <img src="docs/assets/readme/icons/package.svg" width="18" height="18" alt="package icon" /> | `packages/openfund-protocol/` | Dormant protocol source and provenance |
@@ -575,6 +576,9 @@ Generated from [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the authoritati
 | Regional application selectors, peer status probes and the Iran-access announcement seed (ADR 0071) | retired | Single GLOBAL runtime and published CMS snapshot fallback |
 | TradingView news widget, footer news destination and widget CSP permissions | retired | Forex Factory /:locale/news and the existing terminal News tab |
 | Alternate new-sale funded payout schedule | retired | Purchased model reward cycles; ADR 0072 |
+| Liara service logo `apps/web-react/public/assets/liara-logo.svg` and its brand-notice entry | retired | None — the hosting credit was removed with the second region (ADR 0071) |
+| IP-database country source: `apps/backend/geo-ipdb.js`, `GEO_COUNTRY_SOURCE=ip-database`, `GEOIP_DB_PATH`, `GEO_CLIENT_HOP`, `GEO_FALLBACK_LOCALE` | dormant | Cloudflare `CF-IPCountry` (the default and only deployed source) |
+| Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | retired | Backstage **Payout requests** — the only operator console |
 
 Generated from [docs/development/RETIRED.json](docs/development/RETIRED.json); details and reference counts in [RETIRED.md](docs/development/RETIRED.md).
 
