@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS S1: dormant capabilities say what they are today — the Governance, Ambassador (and Coach), Smart contracts and Premium League pages show a state badge (not active yet, Arbitrum Sepolia, scheduled) in eight locales from one registry, the terminal's Perpetual option says read-only, and the home seed no longer advertises leveraged perpetual trading.
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
 
 - Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md).
