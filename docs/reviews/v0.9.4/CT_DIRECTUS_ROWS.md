@@ -37,3 +37,11 @@ commission. The page renders the commission statements from
 render a row paragraph or table that states a commission, so a stale row cannot
 contradict the engine. Refreshing the row (O2) is still recommended so Directus
 itself holds the current text, but it is no longer a blocker for §16.
+
+## OPS NEW1 coordination with Owner O2
+
+The Rulebook reserves the stable `configurations` anchor for its catalog-derived
+block. It excludes every `trading_rules` row with section_key configurations
+from editorial rendering, regardless of its stored title or paragraphs. Refresh
+the row if needed for content consistency; do not create a second configurations
+key. Do not delete production rows. Other rule sections remain CMS-owned.
