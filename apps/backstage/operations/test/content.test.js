@@ -89,6 +89,7 @@ test('Backstage content routes: session, CSRF, password re-entry and region gate
   const directus = fakeDirectus()
   let region = 'GLOBAL'
   const upstream = createServer((req, res) => {
+    if (req.url === '/admin/operators/authenticate') { res.writeHead(409, { 'Content-Type': 'application/json' }); return res.end('{"error":"operators_bootstrap"}') } /* single-owner bootstrap */
     res.setHeader('Content-Type', 'application/json')
     res.end(JSON.stringify(req.url === '/runtime/status' ? { region, mode: 'GLOBAL_CONNECTED' } : {}))
   })

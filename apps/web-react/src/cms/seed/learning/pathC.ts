@@ -10,7 +10,7 @@ import type { LearningPathContent } from '../../contentTypes'
  *  simulated account (since ADR 0062 a requested Free Trial or a purchased challenge, not an automatic demo) and
  *  priced from live Open Oracle prices, with no deposits, withdrawals,
  *  refills or resets; purchase availability is checked per plan in checkout (owner decision 2026-11-30)
- *  while funded-account payouts are not enabled in this release, so every
+ *  and funded-account rewards are reviewed and paid manually, so every
  *  figure quoted below is a published term of record. NOT imported by the app
  *  at runtime. */
 const cell = (slug: string) => text(cycleCell(slug).en, cycleCell(slug).fa)
@@ -127,7 +127,7 @@ export const pathC: LearningPathContent = {
             [text('Simulated accounts', 'حساب‌های شبیه‌سازی‌شده'), text('No account at sign-in; a Free Trial or challenge account starts at its chosen size.', 'ورود به حساب، حسابی نمی‌سازد؛ حساب تست رایگان یا چلنج با اندازهٔ انتخاب‌شده شروع می‌شود.'), text('No deposits, no withdrawals, no payout right.', 'بدون واریز، بدون برداشت، بدون حقِ برداشت.')],
             [text('Free Trial', 'تست رایگان'), text('Standard or One-phase rules, 14 days per phase, no fee.', 'قواعدِ «استاندارد» یا «تک‌مرحله‌ای»، ۱۴ روز در هر مرحله، بدون هزینه.'), text('No reward, no conversion into a funded account.', 'بدون پاداش، بدون تبدیل به حساب فاندشده.')],
             [text('Evaluation phase', 'مرحلهٔ ارزیابی'), text('Target, loss limits, minimum activity: 8% then 5%.', 'هدف، سقف‌های ضرر، حداقلِ فعالیت: ۸٪ سپس ۵٪.'), text('A pass is a condition, not a claim on capital.', 'قبولی شرط است، نه ادعا بر سرمایه.')],
-            [text('Funded account', 'حساب فاندشده'), text('Payout stage: loss limits, no target, published share.', 'مرحلهٔ برداشت: سقف‌های ضرر، بدون هدف، سهمِ منتشرشده.'), text('Not a deposit account; not enabled in this release.', 'حسابِ سپرده نیست؛ در این نسخه فعال نیست.')],
+            [text('Funded account', 'حساب فاندشده'), text('Payout stage: loss limits, no target, published share.', 'مرحلهٔ برداشت: سقف‌های ضرر، بدون هدف، سهمِ منتشرشده.'), text('Not a deposit account; rewards are reviewed and transferred manually.', 'حسابِ سپرده نیست؛ پاداش بررسی و به‌صورت دستی منتقل می‌شود.')],
           ]
         },
       ]
@@ -212,8 +212,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'p',
           text: text(
-            'Name the result precisely. A pass is a record that your behaviour satisfied a written condition under one configuration, at your own cost. It is not evidence that the same behaviour will produce the same profit later, and at Openfund it is not a claim on capital, because funded accounts and payouts are not enabled in this release. A catalog is a set of published terms of record; a demo trade advances no path.',
-            'نتیجه را دقیق نام بگذار. قبولی یعنی رفتارِ تو شرطِ مکتوبی را زیرِ یک پیکربندی مشخص، با هزینهٔ خودت پاس کرده است. نشانهٔ این نیست که همان رفتار بعداً همان سود را می‌سازد، و در اوپن‌فاند ادعایی بر سرمایه هم نیست، چون حساب فاندشده و برداشت در این نسخه فعال نیستند. فهرستِ چلنج‌ها مجموعه‌ای شرطِ منتشرشده و مرجع است و یک معاملهٔ دمو هیچ مسیری را جلو نمی‌برد.'
+            'Name the result precisely. A pass is a record that your behaviour satisfied a written condition under one configuration, at your own cost. It is not evidence that the same behaviour will produce the same profit later, and at Openfund it is not a claim on capital: a funded account is simulated, and its rewards are reviewed and paid manually. A catalog is a set of published terms of record; a demo trade advances no path.',
+            'نتیجه را دقیق نام بگذار. قبولی یعنی رفتارِ تو شرطِ مکتوبی را زیرِ یک پیکربندی مشخص، با هزینهٔ خودت پاس کرده است. نشانهٔ این نیست که همان رفتار بعداً همان سود را می‌سازد، و در اوپن‌فاند ادعایی بر سرمایه هم نیست: حساب فاندشده شبیه‌سازی‌شده است و پاداشش بررسی و به‌صورت دستی پرداخت می‌شود. فهرستِ چلنج‌ها مجموعه‌ای شرطِ منتشرشده و مرجع است و یک معاملهٔ دمو هیچ مسیری را جلو نمی‌برد.'
           )
         },
         {
@@ -228,8 +228,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'All four structures above are published terms of record for Openfund; purchase availability is checked per plan in checkout, while funded-account payouts are not enabled in this release. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.',
-            'همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده در این نسخه فعال نیست. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.'
+            'All four structures above are published terms of record for Openfund; purchase availability is checked per plan in checkout, and funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours. Independent review of the product is planned and not yet performed. News-trading and weekend rules for funded stages, a scaling plan and the reset and appeal process are not finalized.',
+            'همهٔ ساختارهایِ بالا شرایطِ منتشرشده و مرجعِ اوپن‌فاند است؛ دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی منتقل می‌کند و هدف ۲۴ ساعت است. بررسیِ مستقلِ محصول در برنامه است و هنوز انجام نشده. قواعدِ معاملهٔ خبری و آخرِ هفته برای مرحلهٔ فاندشده، طرحِ scaling و فرایندِ بازنشانی و اعتراض نهایی نشده‌اند.'
           )
         },
         {
@@ -323,8 +323,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Purchase availability is checked per plan in checkout, and funded-account payouts are not enabled in this release. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.',
-            'هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و برداشتِ حساب فاندشده در این نسخه فعال نیست. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.'
+            'Where the document is silent, this path says so. Nothing here is a contract: a final versioned agreement will be published before launch. Purchase availability is checked per plan in checkout, and funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours. Identity is one wallet to one identity, and a wallet can hold more than one challenge record; Openfund runs no KYC.',
+            'هر جا سند ساکت است، این مسیر همان را می‌گوید. هیچ‌چیز اینجا قرارداد نیست: پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود و پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی منتقل می‌کند و هدف ۲۴ ساعت است. هویت یعنی یک کیف پول و یک هویت، و یک کیف پول می‌تواند چند سابقهٔ چلنج داشته باشد؛ اوپن‌فاند احرازِ هویت (KYC) ندارد.'
           )
         },
         {
@@ -436,8 +436,8 @@ export const pathC: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Nothing in this lesson is active in the current release: purchase availability is checked per plan in checkout, but funded-account payouts are not enabled, and a final versioned agreement will be published before launch. The payout rails, payout fees, taxes and the settlement currency and network are not finalized. What is described here is the published terms of record - conditions you can plan against, not money you can request. The Free Trial pays nothing and never converts into a funded account.',
-            'هیچ‌چیز در این درس در نسخهٔ فعلی فعال نیست: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده فعال نیست و پیش از عرضه قراردادِ نهاییِ نسخه‌دار منتشر خواهد شد. مسیرهایِ برداشت، کارمزدِ برداشت، مالیات و ارز و شبکهٔ تسویه نهایی نشده‌اند. آنچه اینجا آمده شرایطِ منتشرشده و مرجع است — شرایطی که می‌توانی بر مبنای‌شان برنامه بریزی، نه پولی که بتوانی درخواست کنی. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.'
+            'Funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually to your wallet, with a target of 24 hours. Nothing is automated, and a request that does not meet the published conditions is refused. The Free Trial pays nothing and never converts into a funded account.',
+            'پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی به کیف پولت منتقل می‌کند و هدف ۲۴ ساعت است. هیچ بخشی خودکار نیست و درخواستی که شرایط منتشرشده را نداشته باشد رد می‌شود. تستِ رایگان هیچ پرداختی ندارد و هرگز به حساب فاندشده تبدیل نمی‌شود.'
           )
         },
         { type: 'h2', text: text('Turning the conditions into a routine', 'تبدیلِ شرایط به یک روتین') },

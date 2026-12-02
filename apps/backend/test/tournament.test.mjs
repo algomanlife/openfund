@@ -1,8 +1,8 @@
 /**
  * Openfund Premium League (tournament.js) on real PostgreSQL with the real
  * engine and a fixed market: schedule from the session calendar, registration
- * gates (terms, e-mail adapter), one entry per wallet and per e-mail, the
- * hashed one-time code, provisioning at the start, a rule breach that removes
+ * gates (published terms, before the start), one entry per wallet with no
+ * e-mail (FIX1), earlier e-mail rows kept as they are, provisioning at the start, a rule breach that removes
  * an account from the ranking but keeps it tradable, settlement and freeze at
  * the end, frozen standings with the tie-breakers and the consistency rule,
  * awards (entitlement, coupon, badges) and tournament certificates.
@@ -26,7 +26,7 @@ const market = { price: '50000', fresh: true, markets: new Map([['BTC/USD', { ba
   tradeable(m) { return this.fresh && this.marketMeta(m) ? { ok: true, mark: this.price, meta: this.marketMeta(m) } : { ok: false, reason: 'stale_price' } } }
 const engine = new Engine(pool, market)
 const slug = 'league-test-' + crypto.randomBytes(3).toString('hex')
-let server, base, email, tournament
+let server, base, tournament
 const users = []
 
 const call = async (method, path, { body, user, admin } = {}) => {
@@ -38,7 +38,6 @@ const call = async (method, path, { body, user, admin } = {}) => {
   let data = text; try { data = JSON.parse(text) } catch {}
   return { status: r.status, data }
 }
-const lastCode = () => /code is (\d{6})/.exec(email.outbox.at(-1).text)[1]
 
 before(async () => {
   process.env.ADMIN_API_TOKEN = TOKEN
@@ -50,20 +49,14 @@ before(async () => {
   tournament = (await pool.query(`INSERT INTO tournaments (slug, name_fa, name_en, status, starts_at, trading_days, ends_at, prizes)
     VALUES ($1,'لیگ آزمایشی','Test League','registration',$2,5,$3,$4) RETURNING *`, [slug, start, tradingEnd(start, 5).toISOString(), JSON.stringify({ ...DEFAULT_TOURNAMENT.prizes, couponRanks: [2, 100], accountRanks: [1, 1] })])).rows[0]
   for (let i = 0; i < 5; i++) users.push((await pool.query('INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id, wallet_address', ['0x' + crypto.randomBytes(20).toString('hex')])).rows[0])
-  email = createEmailSender({ EMAIL_PROVIDER: 'log', EMAIL_FROM: 'Openfund <no-reply@example.test>', NODE_ENV: 'test' }, { log: () => {} })
   const app = express()
   app.use(express.json())
   const requireAuth = (req, res, next) => (req.headers['x-test-user'] ? ((req.user = { user_id: req.headers['x-test-user'] }), next()) : res.status(401).json({ error: 'unauthenticated' }))
   const limit = () => (_req, _res, next) => next()
-  let sender = createEmailSender({}) /* not configured until the test switches it */
-  const emailProxy = { get configured() { return sender.configured }, send: (...a) => sender.send(...a) }
-  app.locals.useEmail = s => { sender = s }
-  app.use(tournamentRoutes({ pool, requireAuth, limit, email: emailProxy, audit: async () => {} }))
+  app.use(tournamentRoutes({ pool, requireAuth, limit, audit: async () => {} }))
   app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit: async () => {} }))
   app.use((error, _req, res, _next) => res.status(error.status || 500).json({ error: error.message }))
   server = app.listen(0); base = `http://127.0.0.1:${server.address().port}`
-  app.locals.switch = () => app.locals.useEmail(email)
-  globalThis.__switchEmail = app.locals.switch
 })
 after(async () => { server?.close(); await pool.end() })
 
@@ -78,37 +71,57 @@ test('the schedule is computed from weekdays and the default league starts 4 Jan
   await ensureTournamentSeed(pool) /* idempotent */
 })
 
-test('registration stays closed until the terms are published and e-mail is configured', async () => {
+test('registration opens with the published terms; no e-mail provider is involved', async () => {
   const pub = await call('GET', `/tournaments/${slug}`)
   assert.equal(pub.status, 200)
   assert.equal(pub.data.registration.open, false)
   assert.equal(pub.data.registration.termsPublished, false)
+  assert.equal('emailConfigured' in pub.data.registration, false, 'the e-mail gate is gone')
   assert.equal(pub.data.registered, 0, 'the real count, never invented')
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { email: 'a@example.test', acceptTerms: true, termsVersion: null } })).data.error, 'terms_not_published')
+  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { acceptTerms: true, termsVersion: null } })).data.error, 'terms_not_published')
   await pool.query(`INSERT INTO legal_documents (doc_type, status, version) VALUES ('tournament-terms','published','2026-11')`)
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { email: 'a@example.test', acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'email_not_configured')
-  globalThis.__switchEmail()
-  assert.equal((await call('GET', `/tournaments/${slug}`)).data.registration.open, true)
+  assert.equal((await call('GET', `/tournaments/${slug}`)).data.registration.open, true, 'open with no e-mail provider configured')
 })
 
-test('one entry per wallet and per e-mail, verified by a hashed one-time code', async () => {
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { email: 'a@example.test', acceptTerms: false, termsVersion: '2026-11' } })).data.error, 'terms_not_accepted')
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { email: 'not-an-email', acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'invalid_email')
+test('one entry per wallet: the SIWE session and the accepted terms are enough', async () => {
+  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { acceptTerms: false, termsVersion: '2026-11' } })).data.error, 'terms_not_accepted')
+  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { acceptTerms: true, termsVersion: '2025-01' } })).data.error, 'terms_not_accepted')
+  /* a wallet that stopped at the old e-mail step: its row is completed, its e-mail kept */
+  /* (created last, so the entries keep the order the later tests rely on) */
+  await pool.query(`INSERT INTO tournament_registrations (tournament_id, user_id, wallet_address, email, status, terms_version, created_at)
+    VALUES ($1,$2,$3,'old@example.test','pending_email','2026-10', now() + interval '1 minute')`, [tournament.id, users[4].id, users[4].wallet_address])
   for (const [i, nick] of [[0, 'Alpha'], [1, 'Bravo'], [2, 'Charlie'], [3, 'Delta'], [4, null]]) {
-    const r = await call('POST', `/tournaments/${slug}/register`, { user: users[i].id, body: { email: `trader${i}@example.test`, nickname: nick, acceptTerms: true, termsVersion: '2026-11' } })
-    assert.equal(r.status, 202, JSON.stringify(r.data))
-    if (i === 0) assert.equal((await call('POST', `/tournaments/${slug}/verify`, { user: users[i].id, body: { code: '000000' === lastCode() ? '111111' : '000000' } })).data.error, 'invalid_code')
-    assert.equal((await call('POST', `/tournaments/${slug}/verify`, { user: users[i].id, body: { code: lastCode() } })).data.status, 'registered')
+    const r = await call('POST', `/tournaments/${slug}/register`, { user: users[i].id, body: { nickname: nick, acceptTerms: true, termsVersion: '2026-11' } })
+    assert.equal(r.status, 201, JSON.stringify(r.data))
+    assert.equal(r.data.status, 'registered')
   }
-  const stored = (await pool.query(`SELECT code_hash FROM tournament_email_codes ORDER BY id DESC LIMIT 1`)).rows[0].code_hash
-  assert.match(stored, /^[0-9a-f]{64}$/, 'only a hash is stored')
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { email: 'other@example.test', acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'already_registered')
-  const extra = (await pool.query('INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])).rows[0]
-  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: extra.id, body: { email: 'TRADER1@example.test', acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'email_already_used')
+  const rows = (await pool.query(`SELECT user_id, email, status, terms_version, terms_accepted_at FROM tournament_registrations WHERE tournament_id=$1`, [tournament.id])).rows
+  assert.ok(rows.every(r => r.status === 'registered' && r.terms_version === '2026-11' && r.terms_accepted_at), 'terms version and time recorded')
+  assert.equal(rows.find(r => r.user_id === users[4].id).email, 'old@example.test', 'an earlier e-mail is never rewritten')
+  assert.equal(rows.filter(r => r.email === null).length, 4, 'new entries carry no e-mail')
+  assert.equal((await pool.query(`SELECT count(*)::int n FROM tournament_email_codes`)).rows[0].n, 0, 'no code is sent or stored')
+  assert.equal((await call('POST', `/tournaments/${slug}/register`, { user: users[0].id, body: { acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'already_registered')
+  assert.equal((await call('POST', `/tournaments/${slug}/verify`, { user: users[0].id, body: { code: '123456' } })).status, 404, 'the code step no longer exists')
   assert.equal((await call('GET', `/tournaments/${slug}`)).data.registered, 5)
+  assert.deepEqual((await call('GET', `/tournaments/${slug}/me`, { user: users[1].id })).data.registered, true)
   const csv = await call('GET', `/admin/tournaments/${slug}/registrations?format=csv`, { admin: true })
   assert.match(csv.data, /^id,status,nickname,wallet_address,email/)
-  assert.equal(csv.data.trim().split('\n').length, 6, 'header + 5 registrations (the refused duplicate e-mail created none)')
+  assert.equal(csv.data.trim().split('\n').length, 6)
+})
+
+test('a registration from before the change, with a verified e-mail, still reads', async () => {
+  const other = (await pool.query(`INSERT INTO tournaments (slug, name_fa, name_en, status, starts_at, trading_days, ends_at)
+    VALUES ($1,'لیگ قدیم','Old League','registration', now() + interval '2 days', 5, now() + interval '9 days') RETURNING *`, ['league-old-' + crypto.randomBytes(3).toString('hex')])).rows[0]
+  await pool.query(`INSERT INTO tournament_registrations (tournament_id, user_id, wallet_address, email, email_verified_at, status, terms_version)
+    VALUES ($1,$2,$3,'verified@example.test', now() - interval '3 days', 'registered', '2026-11')`, [other.id, users[0].id, users[0].wallet_address])
+  const me = await call('GET', `/tournaments/${other.slug}/me`, { user: users[0].id })
+  assert.equal(me.data.registered, true)
+  assert.equal(me.data.emailVerified, true)
+  assert.equal((await call('POST', `/tournaments/${other.slug}/register`, { user: users[0].id, body: { acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'already_registered')
+  /* after the start: refused */
+  await pool.query(`UPDATE tournaments SET starts_at = now() - interval '1 minute' WHERE id=$1`, [other.id])
+  assert.equal((await call('POST', `/tournaments/${other.slug}/register`, { user: users[1].id, body: { acceptTerms: true, termsVersion: '2026-11' } })).data.error, 'registration_closed')
+  await pool.query(`UPDATE tournaments SET status='cancelled' WHERE id=$1`, [other.id])
 })
 
 test('accounts are provisioned at the start; a breach leaves the ranking but not the account; the end freezes', async () => {

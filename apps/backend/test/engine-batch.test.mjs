@@ -1,0 +1,152 @@
+/* FIX3: the monitoring loop evaluates challenge accounts in batches. The batch
+   must decide exactly what the one-by-one path decides. Two identical groups of
+   accounts follow the same price path, one with riskBatch 1 (the previous
+   one-by-one loop), one with riskBatch 100; every financial outcome must match.
+   Also: concurrent closes stay exactly-once and an operator decision running
+   beside the loop neither deadlocks nor double-settles. Disposable database. */
+import test, { after } from 'node:test'
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import pg from 'pg'
+import { Engine } from '../engine.js'
+import { ConductService } from '../conduct.js'
+import { PLAN_SEEDS } from '../plan-catalog.js'
+
+if (!/test|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
+const loopPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 })
+after(async () => { await pool.end(); await loopPool.end() })
+
+class Market {
+  constructor() { this.prices = new Map() }
+  set(symbol, price) { this.prices.set(symbol, String(price)) }
+  marketMeta(symbol) { return { symbol, group: 'crypto', base: symbol.split('/')[0], quote: 'USD', maxLeverage: 100, isOpen: true } }
+  mark(symbol) { const p = this.prices.get(symbol); return p == null ? null : { mark: p, at: Date.now() } }
+  tradeable(symbol) { const m = this.mark(symbol); return m ? { ok: true, meta: this.marketMeta(symbol), mark: m.mark } : { ok: false, reason: 'stale_price' } }
+}
+/* a weekday noon (UTC+3) so no weekend or holding rule fires by the calendar */
+const conduct = new ConductService(pool, { now: () => { const d = new Date(); d.setUTCHours(9, 0, 0, 0); while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() - 1); return +d } })
+const plans = {}
+for (const p of PLAN_SEEDS) plans[p.slug] = (await pool.query(`INSERT INTO challenge_plans (slug,name,configuration) VALUES ($1,$2,$3)
+  ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name RETURNING id`, [p.slug, p.name, JSON.stringify(p.configuration)])).rows[0]
+await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('batch test', now() - interval '30 days', now() + interval '14 days', 0, 'test')`)
+
+/* one account per scenario: model, collateral, sl/tp and which price path */
+const SCENARIOS = [
+  { model: 'standard', margin: '6000', path: 0 },                 /* daily loss breach on the drop */
+  { model: 'standard', margin: '6000', tp: 115, path: 1, days: 3 },      /* take profit, then target pass */
+  { model: 'standard', margin: '2000', sl: 96, path: 0 },       /* stop loss */
+  { model: 'one-phase', margin: '4000', path: 0 },                /* tighter daily loss */
+  { model: 'one-phase', margin: '1000', path: 2 },                /* nothing happens */
+  { model: 'instant', margin: '3000', path: 1 },                  /* trailing peak rises */
+  { model: 'instant', margin: '3000', path: 0 },                  /* trailing breach */
+  { model: 'standard', margin: '500', path: 3 },                  /* market goes stale midway */
+]
+/* prices ×100 keep every order under the crypto lot ceiling */
+const K = 100
+const PATHS = [[100, 101, 99, 95, 91, 90, 92], [100, 104, 108, 112, 116, 118, 117], [100, 100.5, 100.2, 100.4, 100.1, 100.3, 100.2], [100, 99, null, null, 98, 97, 96]].map(p => p.map(v => (v == null ? null : v * K)))
+
+async function group(engine, md, tag) {
+  const out = []
+  for (const [i, s] of SCENARIOS.entries()) {
+    const market = `X${tag}${i}/USD`
+    md.set(market, PATHS[s.path][0])
+    const { rows: [u] } = await pool.query('INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])
+    const { rows: [c] } = await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage)
+      VALUES ($1,$2,'created',10000,$3) RETURNING *`, [u.id, plans[s.model].id, s.model === 'instant' ? 0 : 1])
+    await engine.challenges.start(u.id, c.id)
+    const account = (await pool.query('SELECT demo_account_id FROM openfund_challenges WHERE id=$1', [c.id])).rows[0].demo_account_id
+    const r = await engine.submitOrder(u.id, { market, side: 'long', order_type: 'market', margin: s.margin, leverage: 1, sl: s.sl && String(s.sl * K), tp: s.tp && String(s.tp * K) }, 'batch-' + crypto.randomUUID(), account)
+    assert.ok(r.ok, JSON.stringify(r).slice(0, 300))
+    if (s.days) /* earlier trading days (positions only; the balance is untouched), the same in both groups */
+      await pool.query(`INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, open_fee, close_fee, realized_pnl, status, exit_price, exit_reason, opened_at, closed_at)
+        SELECT order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, 0, 0, 0, 'closed', entry_price, 'manual', now() - g * interval '1 day', now() - g * interval '1 day'
+          FROM trading_positions p, generate_series(1, $2::int) g WHERE p.account_id=$1 AND p.status='open'`, [account, s.days])
+    out.push({ user: u.id, challenge: c.id, account, market, path: PATHS[s.path] })
+  }
+  return out
+}
+async function walk(engine, md, accounts) {
+  for (let step = 1; step < PATHS[0].length; step++) {
+    for (const a of accounts) { const p = a.path[step]; if (p == null) md.prices.delete(a.market); else md.set(a.market, p) }
+    await engine.pass()
+    await engine.pass() /* a second pass at the same marks: settles what the first decided */
+  }
+}
+/* everything the engine decides, without ids or times */
+async function outcome(accounts) {
+  const rows = []
+  for (const a of accounts) {
+    const chain = (await pool.query(`WITH RECURSIVE ch AS (SELECT * FROM openfund_challenges WHERE id=$1 UNION ALL SELECT c.* FROM openfund_challenges c JOIN ch ON c.parent_challenge_id = ch.id) SELECT id, status, stage FROM ch ORDER BY stage`, [a.challenge])).rows
+    const acc = (await pool.query('SELECT balance::text, used_margin::text, realized_pnl::text, status FROM demo_accounts WHERE id=$1', [a.account])).rows[0]
+    const positions = (await pool.query(`SELECT status, exit_reason, exit_price::text, realized_pnl::text, close_fee::text FROM trading_positions WHERE account_id=$1 ORDER BY opened_at, quantity`, [a.account])).rows
+    const ledger = (await pool.query(`SELECT event, amount::text, balance_after::text FROM trading_ledger WHERE account_id=$1 ORDER BY id`, [a.account])).rows
+    const events = (await pool.query(`SELECT kind, detail->'violations' AS v FROM challenge_events WHERE challenge_id = ANY($1) ORDER BY id`, [chain.map(c => c.id)])).rows
+      .map(e => [e.kind, (e.v || []).map(x => x.rule)])
+    const days = (await pool.query(`SELECT day::text, basis::text, peak_equity::text, last_equity::text FROM challenge_equity_days WHERE challenge_id=$1 ORDER BY day`, [a.challenge])).rows
+    const trailing = (await pool.query(`SELECT peak_equity::text, trailing_floor::text, locked_breakeven FROM challenge_trailing WHERE challenge_id=$1`, [a.challenge])).rows
+    rows.push({ chain: chain.map(c => [c.status, c.stage]), acc, positions, ledger, events, days, trailing })
+  }
+  return rows
+}
+
+test('a batched pass decides exactly what the one-by-one pass decides', async () => {
+  const md = new Market()
+  const single = new Engine(pool, md, { loopPool, conduct, riskBatch: 1 })
+  const batched = new Engine(pool, md, { loopPool, conduct, riskBatch: 100 })
+  const a = await group(single, md, 'A'); single.running = true
+  await walk(single, md, a); single.running = false
+  const reference = await outcome(a)
+  /* the first group is settled or stays as it is; the second follows the same path */
+  for (const x of a) md.prices.delete(x.market)
+  const b = await group(batched, md, 'B'); batched.running = true
+  await walk(batched, md, b); batched.running = false
+  const result = await outcome(b)
+  for (const [i, s] of SCENARIOS.entries()) assert.deepEqual(result[i], reference[i], `${s.model} scenario ${i}`)
+  /* the scenarios really exercise the decisions */
+  const kinds = reference.flatMap(r => r.events.map(e => e[0]))
+  for (const k of ['violation', 'stage_passed']) assert.ok(kinds.includes(k), `scenario covers ${k}`)
+  assert.ok(reference.some(r => r.positions.some(p => p.exit_reason === 'sl')) && reference.some(r => r.positions.some(p => p.exit_reason === 'tp')))
+  assert.ok(reference.some(r => r.trailing.length), 'trailing state written')
+})
+
+test('a stop-loss exit and a manual close at the same time close the position once', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  engine.running = true
+  for (let round = 0; round < 10; round++) {
+    const [a] = await group(engine, md, 'C' + round)
+    const position = (await pool.query(`SELECT id FROM trading_positions WHERE account_id=$1 AND status='open'`, [a.account])).rows[0].id
+    await pool.query('UPDATE trading_positions SET sl_price=$2 WHERE id=$1', [position, String(99 * K)])
+    md.set(a.market, 98 * K)
+    const results = await Promise.allSettled([engine.pass(), engine.closePosition(a.user, position, { fraction: 1 }), engine.pass()])
+    assert.ok(results.every(r => r.status === 'fulfilled' || /not_found|position_not_open/.test(r.reason?.message)), JSON.stringify(results.map(r => r.reason?.message)))
+    const closes = (await pool.query(`SELECT count(*)::int n FROM trading_ledger WHERE position_id=$1 AND event IN ('close','liquidation')`, [position])).rows[0].n
+    assert.equal(closes, 1, `round ${round}: exactly one close`)
+    const acc = (await pool.query(`SELECT a.balance, (SELECT sum(amount) FROM trading_ledger l WHERE l.account_id=a.id) AS total FROM demo_accounts a WHERE id=$1`, [a.account])).rows[0]
+    assert.equal(Number(acc.balance).toFixed(6), Number(acc.total).toFixed(6), 'balance reconciles with the ledger')
+    md.prices.delete(a.market)
+  }
+  engine.running = false
+})
+
+test('an operator decision beside the loop neither deadlocks nor settles twice', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  engine.running = true
+  const accounts = await group(engine, md, 'D')
+  for (const a of accounts) md.set(a.market, 99.5 * K)
+  const decisions = accounts.slice(0, 4).map(a => engine.adminChallengeAction(a.challenge, { action: 'fail', reason: 'operator test', actor: 'admin:test' }).catch(e => e))
+  const passes = [engine.pass(), engine.pass(), engine.pass()]
+  const done = await Promise.race([Promise.all([...decisions, ...passes]).then(() => 'done'), new Promise(r => setTimeout(() => r('timeout'), 20_000))])
+  assert.equal(done, 'done', 'no deadlock')
+  for (const a of accounts.slice(0, 4)) {
+    const { rows: [c] } = await pool.query('SELECT status FROM openfund_challenges WHERE id=$1', [a.challenge])
+    assert.ok(['failed', 'cancelled', 'passed'].includes(c.status) || c.status === 'started', c.status)
+    const settled = (await pool.query(`SELECT count(*)::int n FROM trading_events WHERE account_id=$1 AND kind='challenge_settled'`, [a.account])).rows[0].n
+    assert.ok(settled <= 1, 'settled at most once')
+    const open = (await pool.query(`SELECT count(*)::int n FROM trading_positions WHERE account_id=$1 AND status='open'`, [a.account])).rows[0].n
+    if (c.status !== 'started') assert.equal(open, 0)
+  }
+  engine.running = false
+})

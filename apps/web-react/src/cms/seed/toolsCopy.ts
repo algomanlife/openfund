@@ -10,7 +10,7 @@ import type { ToolCopy } from '../contentTypes'
  *
  * Content policy: every figure below is an illustrative example, never an
  * Openfund commercial term. Challenge numbers quoted here are the published
- * terms of record; funded-account payouts are not enabled in this release.
+ * terms of record; funded-account rewards are reviewed and paid manually.
  */
 export const toolsCopy: Record<string, ToolCopy> = {
   'position-size': {
@@ -181,7 +181,7 @@ export const toolsCopy: Record<string, ToolCopy> = {
     ),
     assumptions: [
       text('The model terms are the published challenge terms of record.', 'ارقام، همان شرایط منتشرشده و مرجعِ چلنج‌هاست.'),
-      text('Purchase availability is checked per plan in checkout; funded-account payouts are not enabled in this release.', 'دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود؛ برداشت از حساب فاندشده در این نسخه فعال نیست.'),
+      text('Purchase availability is checked per plan in checkout; funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours.', 'دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود؛ پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی منتقل می‌کند و هدف ۲۴ ساعت است.'),
       text('The server enforces the published daily and total loss limits on every challenge and Free Trial account.', 'سرور سقف‌های ضرر روزانه و کل منتشرشده را روی همهٔ حساب‌های چلنج و تست رایگان اعمال می‌کند.'),
       text('Day-start and current values are typed in, not read from an account.', 'مقادیر ابتدای روز و فعلی را تو وارد می‌کنی؛ از حساب خوانده نمی‌شود.'),
     ],

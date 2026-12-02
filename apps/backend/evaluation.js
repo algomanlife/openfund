@@ -337,43 +337,51 @@ export class ChallengeService {
    */
   async observeEquityTx(client, challenge, balance, equity) {
     if (equity === null || equity === undefined) return null
+    return (await this.observeEquityBatchTx(client, [{ challenge, balance, equity }])).get(challenge.id)
+  }
+
+  /** The same observation for many challenges in one round trip per table
+   *  (every challenge row already locked by the caller). Map challengeId → day row. */
+  async observeEquityBatchTx(client, items) {
     const day = challengeDay()
+    const ids = items.map(i => i.challenge.id)
     /* carry the previous day's closing equity as this day's opening equity */
-    const prev = (await client.query(
-      `SELECT last_equity FROM challenge_equity_days
-        WHERE challenge_id=$1 AND day < $2 ORDER BY day DESC LIMIT 1`,
-      [challenge.id, day])).rows[0]
-    const openingEquity = prev ? D(prev.last_equity) : D(equity)
-    const basis = Decimal_max(D(balance), openingEquity)
-    const { rows: [row] } = await client.query(
+    const prev = new Map((await client.query(
+      `SELECT x.id, d.last_equity FROM unnest($1::uuid[]) AS x(id)
+         CROSS JOIN LATERAL (SELECT last_equity FROM challenge_equity_days WHERE challenge_id=x.id AND day < $2 ORDER BY day DESC LIMIT 1) d`,
+      [ids, day])).rows.map(r => [r.id, r.last_equity]))
+    const rows = items.map(({ challenge, balance, equity }) => {
+      const opening = prev.has(challenge.id) ? D(prev.get(challenge.id)) : D(equity)
+      return [D(balance).toFixed(10), opening.toFixed(10), Decimal_max(D(balance), opening).toFixed(10), D(equity).toFixed(10)]
+    })
+    const out = new Map((await client.query(
       `INSERT INTO challenge_equity_days (challenge_id, day, day_start_balance, day_start_equity, basis, peak_equity, last_equity)
-       VALUES ($1,$2,$3,$4,$5,$6,$6)
+       SELECT id, $2::date, bal, opening, basis, equity, equity
+         FROM unnest($1::uuid[], $3::numeric[], $4::numeric[], $5::numeric[], $6::numeric[]) AS t(id, bal, opening, basis, equity) ORDER BY id
        ON CONFLICT (challenge_id, day) DO UPDATE SET
          peak_equity = GREATEST(challenge_equity_days.peak_equity, excluded.last_equity),
          last_equity = excluded.last_equity,
          updated_at = now()
        RETURNING *`,
-      [challenge.id, day, D(balance).toFixed(10), openingEquity.toFixed(10), basis.toFixed(10), D(equity).toFixed(10)])
+      [ids, day, rows.map(r => r[0]), rows.map(r => r[1]), rows.map(r => r[2]), rows.map(r => r[3])])).rows.map(r => [r.challenge_id, r]))
     /* trailing state: global peak + floor lock (Instant) */
-    const rules = challenge.rules_snapshot ?? {}
-    if ((rules.drawdownMode ?? 'static') === 'trailing') {
-      await client.query(
-        `INSERT INTO challenge_trailing (challenge_id, peak_equity, trailing_floor, locked_breakeven)
-         VALUES ($1,$2,$3,false)
-         ON CONFLICT (challenge_id) DO UPDATE SET
-           peak_equity = GREATEST(challenge_trailing.peak_equity, excluded.peak_equity),
-           updated_at = now()`,
-        [challenge.id, D(equity).toFixed(10), D(equity).toFixed(10)])
-    }
-    if (rules.fpParityVersion >= 1 && rules.drawdownMode === 'trailing') {
-      const starting = D(challenge.account_size_usd)
-      await client.query(`UPDATE challenge_trailing SET
-        trailing_floor = CASE WHEN locked_breakeven OR peak_equity >= $2::numeric * (1 + $4::numeric / 100)
-          THEN $2::numeric ELSE LEAST($2::numeric, GREATEST($2::numeric * (1 - $3::numeric / 100), peak_equity - $2::numeric * $3::numeric / 100)) END,
-        locked_breakeven = locked_breakeven OR peak_equity >= $2::numeric * (1 + $4::numeric / 100)
-        WHERE challenge_id=$1`, [challenge.id, starting.toFixed(10), rules.maxTotalLossPct, rules.trailingLockAtProfitPct])
-    }
-    return row
+    const trailing = items.filter(i => i.challenge.rules_snapshot?.drawdownMode === 'trailing')
+    if (trailing.length) await client.query(
+      `INSERT INTO challenge_trailing (challenge_id, peak_equity, trailing_floor, locked_breakeven)
+       SELECT id, equity, equity, false FROM unnest($1::uuid[], $2::numeric[]) AS t(id, equity) ORDER BY id
+       ON CONFLICT (challenge_id) DO UPDATE SET
+         peak_equity = GREATEST(challenge_trailing.peak_equity, excluded.peak_equity),
+         updated_at = now()`,
+      [trailing.map(i => i.challenge.id), trailing.map(i => D(i.equity).toFixed(10))])
+    const parity = trailing.filter(i => i.challenge.rules_snapshot.fpParityVersion >= 1)
+    if (parity.length) await client.query(`UPDATE challenge_trailing SET
+        trailing_floor = CASE WHEN locked_breakeven OR peak_equity >= v.start * (1 + v.lock / 100)
+          THEN v.start ELSE LEAST(v.start, GREATEST(v.start * (1 - v.pct / 100), peak_equity - v.start * v.pct / 100)) END,
+        locked_breakeven = locked_breakeven OR peak_equity >= v.start * (1 + v.lock / 100)
+       FROM unnest($1::uuid[], $2::numeric[], $3::numeric[], $4::numeric[]) AS v(id, start, pct, lock) WHERE challenge_id = v.id`,
+      [parity.map(i => i.challenge.id), parity.map(i => D(i.challenge.account_size_usd).toFixed(10)),
+        parity.map(i => i.challenge.rules_snapshot.maxTotalLossPct), parity.map(i => i.challenge.rules_snapshot.trailingLockAtProfitPct)])
+    return out
   }
 
   /**

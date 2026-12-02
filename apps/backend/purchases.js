@@ -1,3 +1,4 @@
+import { publishedTermsVersion, requireTermsAcceptance } from './terms.js'
 import { controlledRules } from './controlled-challenges.js'
 import { entitlementForOrderTx, fundedEntitlementSnapshot } from './entitlements.js'
 import { passForOrderTx } from './migration.js'
@@ -853,6 +854,8 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
     const c = cfg()
     res.json({
       plans,
+      /* the Terms version an order must accept */
+      termsVersion: await publishedTermsVersion(pool),
       paymentsEnabled: paymentEnabled(),
       payment: paymentEnabled()
         ? { ...publicChain(c), chains: c.readyChains.map(publicChain), manualChains: manualChains(), walletChains: walletChains(), methods: await methodsView() }
@@ -933,6 +936,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
     }
     const prior = await replay()
     if (prior) return res.json(prior)
+    await requireTermsAcceptance(pool, req.body)
 
     /* an un-attributed account that has never paid may be attributed to an
        approved ambassador's link before its first order is created */
@@ -944,6 +948,8 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
     let orderId, result = null, created = null, conflict = false, exhausted = null
     try {
       await client.query('BEGIN')
+      /* checked again here: the version of record is read with the order */
+      const termsVersion = await requireTermsAcceptance(client, req.body)
       const { plan, size, listPrice, variant } = await planPrice(client, planSlug, accountSize, dailyLossVariant)
       /* Migration path (ADR 0051): a normal-price order carrying the
          trader's approved, single-use pass; no coupon can be combined */
@@ -963,12 +969,12 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
         [`user:${req.user.user_id}`, coupon ? `coupon:${controlledCoupon ? coupon.id : coupon.code}` : 'order_created'])
       const ins = await client.query(
         `INSERT INTO purchase_orders (user_id, challenge_plan_id, account_size_usd, list_price_usd, discount_usd, price_usd,
-                                      coupon_id, payment_required, payment_method, idempotency_key, customer, daily_loss_variant, migration_pass_id)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (user_id, idempotency_key) DO NOTHING RETURNING id`,
+                                      coupon_id, payment_required, payment_method, idempotency_key, customer, daily_loss_variant, migration_pass_id, terms_version, terms_accepted_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,now()) ON CONFLICT (user_id, idempotency_key) DO NOTHING RETURNING id`,
         [req.user.user_id, plan.id, size.toFixed(2), pricing.list, pricing.discount, pricing.net, coupon?.id ?? null, !zero,
           /* payment method of record: a 100% coupon order has no payment; an
              internal test coupon is recorded as such */
-          zero ? (coupon.internal ? 'internal_coupon' : 'coupon') : 'crypto', key, customer && JSON.stringify(customer), variant, pass?.id ?? null])
+          zero ? (coupon.internal ? 'internal_coupon' : 'coupon') : 'crypto', key, customer && JSON.stringify(customer), variant, pass?.id ?? null, termsVersion])
       if (!ins.rows[0]) conflict = true /* same idempotency key committed concurrently */
       else {
       orderId = ins.rows[0].id
@@ -1024,7 +1030,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     const { rows: [r] } = await pool.query(
       `SELECT o.id, o.status, o.lifecycle_state, o.account_size_usd, o.list_price_usd, o.discount_usd, o.price_usd, o.currency,
-              o.payment_required, o.payment_method, o.created_at, o.paid_at, o.customer,
+              o.payment_required, o.payment_method, o.created_at, o.paid_at, o.customer, o.terms_version, o.terms_accepted_at,
               p.slug AS plan_slug, p.name AS plan_name, p.configuration->'name' AS plan_names, c.code AS coupon_code,
               pm.tx_hash, pm.chain_id, pm.blockchain, pm.token_address, pm.amount, pm.to_address, pm.from_address,
               pm.source_token, pm.source_amount, pm.verified_at,
@@ -1057,6 +1063,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
       currency: r.currency, couponCode: r.coupon_code, paymentRequired: r.payment_required, paymentMethod: r.payment_method,
       customer: r.customer || null, walletAddress: r.wallet_address,
       createdAt: r.created_at, paidAt: r.paid_at,
+      terms: r.terms_version ? { version: r.terms_version, acceptedAt: r.terms_accepted_at } : null,
       payment: r.tx_hash ? {
         txHash: r.tx_hash, chainId: r.chain_id, blockchain: r.blockchain || blockchainOf(r.chain_id), route: r.route,
         settlement: { token: r.token_address, amountUnits: r.amount, amount: human(r.amount, decimals), decimals, receiver: r.to_address },

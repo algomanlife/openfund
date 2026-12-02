@@ -546,7 +546,7 @@
         "title": "FAQ | Openfund",
         "description": "关于 Openfund 产品、挑战条款、支付、推荐、交易终端和透明度的解答。",
         "h1": "问题解答 用通俗的话说",
-        "lead": "答案中出现的数字是已发布的挑战正式条款。每个方案的购买资格在结账时核实；本版本未启用资助账户支付——尚未决定的事项，答案会明确说明。"
+        "lead": "答案中出现的数字是已发布的挑战正式条款。每个方案的购买资格在结账时核实；资助账户的奖励会支付：你提交出金申请，运营人员审核后手动转账，目标为 24 小时内——尚未决定的事项，答案会明确说明。"
       },
       "ar": {
         "title": "FAQ | Openfund",
@@ -1200,7 +1200,7 @@
         "title": "Términos de uso | Openfund",
         "description": "Estos términos rigen tu uso del sitio web de Openfund, el terminal de trading, la aplicación de escritorio y los servicios relacionados (en conjunto, “Openfund”). Al conectar una billetera, iniciar sesión o comprar un desafío, los aceptas. Si no los aceptas, no uses Openfund.",
         "h1": "Términos de uso",
-        "lead": "Versión: 2026-11-28Efectivo: 28 de noviembre de 2026"
+        "lead": "Versión: 2026-12-02Efectivo: 2 de diciembre de 2026"
       },
       "fr": {
         "title": "Conditions d'utilisation | Openfund",
@@ -1250,7 +1250,7 @@
         "title": "Política de privacidad | Openfund",
         "description": "Esta política explica qué datos trata Openfund cuando usas el sitio web, el terminal de trading y la aplicación de escritorio, por qué lo hace y qué puedes solicitar. Openfund recopila solo lo que el servicio necesita.",
         "h1": "Política de privacidad",
-        "lead": "Versión: 2026-11-28Efectivo: 28 de noviembre de 2026"
+        "lead": "Versión: 2026-12-02Efectivo: 2 de diciembre de 2026"
       },
       "fr": {
         "title": "Politique de confidentialité | Openfund",

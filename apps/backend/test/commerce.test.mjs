@@ -29,6 +29,7 @@ import { rewardRoutes, rewardAdminRoutes } from '../rewards.js'
 import { adminRoutes } from '../admin.js'
 import { financialInputs } from '../economy.js'
 import { accountLineages } from '../live-funding.js'
+import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 30 })
@@ -126,7 +127,7 @@ const newUser = async () => {
   return { id: u.id, wallet }
 }
 const PLAN = 'standard', SIZE = 10000, LIST = 80 /* seed-plans.js */
-const order = (user, extra = {}) => call('POST', '/purchases/orders', { user, body: { planSlug: PLAN, accountSize: SIZE, ...extra } })
+const order = (user, extra = {}) => call('POST', '/purchases/orders', { user, body: { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: PLAN, accountSize: SIZE, ...extra } })
 const DIRECTUS_ADMIN = crypto.randomUUID() /* stands in for a directus_users id */
 const planIds = async slugs => (await pool.query('SELECT id FROM challenge_plans WHERE slug = ANY($1)', [slugs])).rows.map(r => r.id)
 /* Coupons are administered in Directus, which writes these rows of the shared
@@ -558,6 +559,45 @@ test('K1 dedicated checkout: customer details on the order, receipt from verifie
   assert.match(rc.invoice.number, /^OF-\d{4}-\d{6}$/)
   assert.ok(rc.challenge.id)
   assert.equal(rc.customer.email, 'trader@example.test')
+})
+
+test('T1 FIX2: every new order records the accepted Terms version; a missing or different acceptance is refused', async () => {
+  const u = await newUser()
+  /* a row from before the column: never given an invented acceptance */
+  const { rows: [plan] } = await pool.query(`SELECT id FROM challenge_plans WHERE slug=$1`, [PLAN])
+  const { rows: [legacy] } = await pool.query(`INSERT INTO purchase_orders (user_id, challenge_plan_id, account_size_usd, list_price_usd, price_usd)
+    VALUES ($1,$2,$3,80,80) RETURNING id, terms_version, terms_accepted_at`, [u.id, plan.id, SIZE])
+  assert.deepEqual([legacy.terms_version, legacy.terms_accepted_at], [null, null])
+  const before = await orderRow(legacy.id)
+  const plans = await call('GET', '/purchases/plans')
+  assert.equal(plans.data.termsVersion, BUILT_IN_TERMS_VERSION, 'the catalog names the version to accept')
+  const base = { planSlug: PLAN, accountSize: SIZE }
+  assert.equal((await call('POST', '/purchases/orders', { user: u, body: base })).data.error, 'terms_not_accepted')
+  assert.equal((await call('POST', '/purchases/orders', { user: u, body: { ...base, acceptTerms: false, termsVersion: BUILT_IN_TERMS_VERSION } })).data.error, 'terms_not_accepted')
+  const wrong = await call('POST', '/purchases/orders', { user: u, body: { ...base, acceptTerms: true, termsVersion: '2026-11-28' } })
+  assert.deepEqual([wrong.status, wrong.data.error], [409, 'terms_version_mismatch'])
+  assert.equal((await pool.query('SELECT count(*)::int n FROM purchase_orders WHERE user_id=$1', [u.id])).rows[0].n, 1, 'a refused order writes nothing')
+  const ok = await order(u, { idempotencyKey: crypto.randomUUID() })
+  assert.equal(ok.status, 200, JSON.stringify(ok.data))
+  const row = await orderRow(ok.data.order.id)
+  assert.equal(row.terms_version, BUILT_IN_TERMS_VERSION)
+  assert.ok(row.terms_accepted_at instanceof Date)
+  const receipt = (await call('GET', `/purchases/orders/${row.id}/receipt`, { user: u })).data.receipt
+  assert.equal(receipt.terms.version, BUILT_IN_TERMS_VERSION)
+  assert.ok(receipt.terms.acceptedAt)
+  assert.equal((await call('GET', `/purchases/orders/${legacy.id}/receipt`, { user: u })).data.receipt.terms, null, 'an old order shows no acceptance')
+  assert.deepEqual(await orderRow(legacy.id), before, 'the old row is untouched')
+  /* the database refuses half an acceptance */
+  await assert.rejects(pool.query(`UPDATE purchase_orders SET terms_version='x' WHERE id=$1`, [legacy.id]), /purchase_orders_terms_check/)
+  /* a published Terms row without a version names no text: nothing can be accepted */
+  await pool.query(`CREATE TABLE IF NOT EXISTS legal_documents (id serial PRIMARY KEY, doc_type text, status text, version text)`)
+  const { rows: [doc] } = await pool.query(`INSERT INTO legal_documents (doc_type, status, version) VALUES ('terms','published',NULL) RETURNING id`)
+  try {
+    assert.equal((await order(u, { idempotencyKey: crypto.randomUUID() })).data.error, 'terms_not_published')
+    await pool.query(`UPDATE legal_documents SET version='2026-12-09' WHERE id=$1`, [doc.id])
+    assert.equal((await call('GET', '/purchases/plans')).data.termsVersion, '2026-12-09', 'a published row wins over the built-in copy')
+    assert.equal((await order(u, { idempotencyKey: crypto.randomUUID() })).data.error, 'terms_version_mismatch')
+  } finally { await pool.query('DELETE FROM legal_documents WHERE id=$1', [doc.id]) }
 })
 
 test('K2 late attempt/processing events never downgrade a confirmed payment', async () => {

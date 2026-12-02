@@ -42,6 +42,7 @@ const ENVS = ['global', 'iran'], FLAGS = ['deployed', 'enabled', 'verified', 'ac
 for (const f of status.features ?? []) {
   if (!f.name || !['planned', 'in_development', 'implemented', 'merged'].includes(f.source)) fail(`status.json: feature ${f.name ?? '?'} needs a name and a source state`)
   if (f.release !== null && !/^v\d+\.\d+\.\d+$/.test(f.release ?? '')) fail(`status.json: ${f.name} release must be vX.Y.Z or null`)
+  if (f.retired !== undefined && !(typeof f.retired?.by === 'string' && f.retired.by && typeof f.retired.note === 'string')) fail(`status.json: ${f.name}.retired needs by and note`)
   for (const env of ENVS) {
     const s = f[env]
     if (!s) { fail(`status.json: ${f.name} has no ${env} state (record every environment separately)`); continue }
@@ -87,14 +88,22 @@ function page() {
   for (const env of Object.values(status.environments)) for (const s of env.services)
     lines.push(`| ${env.label} | \`${s.id}\` | ${s.role} | ${cell(s.version)} | ${short(s.commit)} | ${s.official === null ? '—' : yes(s.official)} | ${s.verifiedAt.slice(0, 16).replace('T', ' ')} UTC | ${link(s.evidence)} | ${cell(s.note)} |`)
   if (status.environments.local?.note) lines.push('', `Local / Test: ${status.environments.local.note}`)
-  lines.push('', '## Features', '', 'Active and explicitly historical environments are recorded separately. Historical rows preserve past observations and are not current runtime claims. *Deployed*, *Enabled*, *Verified* and *Accepted* describe the evidence at its recorded time.', '',
+  lines.push('', '## Features', '', 'The active region only. Retired environments and features are under Historical observations. *Deployed*, *Enabled*, *Verified* and *Accepted* describe the evidence at its recorded time.', '',
     '| Feature | Source | Release | Region | Deployed | Enabled | Verified | Accepted | Detail | Remaining blocker | Evidence |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |')
-  for (const f of status.features) for (const env of ENVS) {
+  /* the active table holds only active environments of active features */
+  const active = env => !historical(env)
+  for (const f of status.features.filter(f => !f.retired)) for (const env of ENVS.filter(active)) {
     const s = f[env]
     lines.push(`| ${env === 'global' ? f.name : ''} | ${env === 'global' ? f.source : ''} | ${env === 'global' ? cell(f.release) : ''} | ${env.toUpperCase()}${historical(env) ? ' (historical)' : ''} | ${yes(s.deployed)} | ${yes(s.enabled)} | ${yes(s.verified)} | ${yes(s.accepted)} | ${cell(s.detail)} | ${cell(s.blocker)} | ${link(s.evidence)} (${s.verifiedAt.slice(0, 10)}) |`)
   }
-  const owner = status.features.flatMap(f => ENVS.filter(e => !historical(e) && f[e].enabled && !f[e].accepted).map(e => `${f.name} (${e.toUpperCase()})`))
+  lines.push('', '## Historical observations', '', 'Retired environments (IRAN, ADR 0071) and retired features. Each row is the last observation with its original time and evidence; none is a current runtime claim, and none was re-verified.', '',
+    '| Feature | Region | Deployed | Enabled | Verified | Accepted | Detail | Evidence |', '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |')
+  for (const f of status.features) for (const env of ENVS.filter(e => f.retired || historical(e))) {
+    const s = f[env]
+    lines.push(`| ${f.name}${f.retired ? ` (retired: ${cell(f.retired.by)})` : ''} | ${env.toUpperCase()}${historical(env) ? ' (historical)' : ''} | ${yes(s.deployed)} | ${yes(s.enabled)} | ${yes(s.verified)} | ${yes(s.accepted)} | ${cell(s.detail)} | ${link(s.evidence)} (${s.verifiedAt.slice(0, 10)}) |`)
+  }
+  const owner = status.features.filter(f => !f.retired).flatMap(f => ENVS.filter(e => !historical(e) && f[e].enabled && !f[e].accepted).map(e => `${f.name} (${e.toUpperCase()})`))
   lines.push('', '## Awaiting owner acceptance', '', ...owner.map(x => `- ${x}`), '', '## Updating this page', '',
     '1. Re-verify the runtime fact (for example `node scripts/release/regions-status.mjs`, `GET /version`, `/ready`, `/purchases/plans`).',
     '2. Edit `docs/status/status.json`, including `verifiedAt` and `evidence`.',

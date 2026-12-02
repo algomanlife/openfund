@@ -82,3 +82,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0073 — Always-on recording, certificate images and account state](0073-account-state-and-certificate-images.md)
 
 - [0074 — Trading-rule calendar from the Forex Factory retrieval](0074-news-rule-calendar.md)
+- [0075 — Operator credentials and the batched monitoring pass](0075-operator-credentials-and-batched-monitoring.md)

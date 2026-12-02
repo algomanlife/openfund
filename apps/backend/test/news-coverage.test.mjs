@@ -16,6 +16,7 @@ import { ConductService, COVERAGE_AHEAD_DAYS } from '../conduct.js'
 import { purchaseRoutes, paymentsReady } from '../purchases.js'
 import { normalizeRules } from '../evaluation.js'
 import { PLAN_SEEDS } from '../plan-catalog.js'
+import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 
 const baseUrl = process.env.DATABASE_URL || ''
 if (!/test|audit|_ci/.test(baseUrl)) throw new Error('Use an isolated test DATABASE_URL')
@@ -59,7 +60,7 @@ const span = async () => (await coverage()).map(r => [r.covers_from.toISOString(
 const reset = async () => { await pool.query('DELETE FROM economic_events'); await pool.query('DELETE FROM economic_calendar_coverage'); await pool.query('DELETE FROM informational_calendar_cache') }
 const plans = async () => Object.fromEntries((await (await fetch(base + '/purchases/plans')).json()).plans.map(p => [p.slug, p]))
 const order = async (planSlug, extra = {}) => {
-  const r = await fetch(base + '/purchases/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ planSlug, accountSize: 10000, ...extra }) })
+  const r = await fetch(base + '/purchases/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug, accountSize: 10000, ...extra }) })
   return { status: r.status, body: await r.json() }
 }
 const orders = async () => (await pool.query('SELECT count(*)::int AS n FROM purchase_orders')).rows[0].n
@@ -216,7 +217,7 @@ test('NW3 the gate is read on the order transaction itself', async () => {
   app.use(purchaseRoutes({ pool, requireAuth: (req, res, next) => { req.user = { user_id: user.id, wallet_address: user.wallet_address }; next() }, audit: async () => {}, conduct }))
   const s = app.listen(0, '127.0.0.1'); await new Promise(r => s.once('listening', r))
   try {
-    const r = await fetch(`http://127.0.0.1:${s.address().port}/purchases/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ planSlug: 'standard', accountSize: 10000 }) })
+    const r = await fetch(`http://127.0.0.1:${s.address().port}/purchases/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 10000 }) })
     assert.equal(r.status, 200); assert.deepEqual(seen, [true, false])
   } finally { s.closeAllConnections(); await new Promise(r => s.close(r)) }
 })

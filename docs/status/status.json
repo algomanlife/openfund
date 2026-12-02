@@ -1,7 +1,7 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-02",
   "release": {
     "latestOfficial": {
       "version": "0.9.3",
@@ -270,6 +270,10 @@
         "verifiedAt": "2026-11-18T07:40:00Z",
         "evidence": "docs/deployment/LIARA_IRAN_RUNTIME.md",
         "blocker": "Same as GLOBAL."
+      },
+      "retired": {
+        "by": "ADR 0071",
+        "note": "One GLOBAL region on Render; the synchronization code and the second region are retired. The rows below are the last observations, kept as recorded."
       }
     },
     {

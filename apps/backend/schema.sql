@@ -78,6 +78,20 @@ CREATE TABLE IF NOT EXISTS admin_operators (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_admin_operators_username_ci ON admin_operators (lower(username));
 
+-- FIX8: a short-lived credential issued to one operator after that operator's own
+-- password check. Only its SHA-256 is stored. The service token alone can no
+-- longer act as an operator: every request names its credential.
+CREATE TABLE IF NOT EXISTS admin_operator_sessions (
+  id           bigserial PRIMARY KEY,
+  username     text NOT NULL REFERENCES admin_operators (username) ON DELETE CASCADE,
+  token_hash   text NOT NULL UNIQUE CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  idle_until   timestamptz NOT NULL,
+  expires_at   timestamptz NOT NULL,
+  revoked_at   timestamptz
+);
+CREATE INDEX IF NOT EXISTS idx_admin_operator_sessions_user ON admin_operator_sessions (username, expires_at);
+
 -- server-side sessions (cookie holds only the opaque id; hash stored)
 CREATE TABLE IF NOT EXISTS auth_sessions (
   id_hash    text PRIMARY KEY,
@@ -232,6 +246,8 @@ CREATE INDEX IF NOT EXISTS idx_journal_scope ON journal_entries(user_id, product
 
 -- Additive audit repair: closed slices retain original trade provenance.
 ALTER TABLE trading_positions ADD COLUMN IF NOT EXISTS parent_position_id uuid;
+-- FIX3: the slices of a root position were found by a full table scan per root
+CREATE INDEX IF NOT EXISTS idx_positions_parent ON trading_positions (parent_position_id) WHERE parent_position_id IS NOT NULL;
 CREATE TABLE IF NOT EXISTS position_close_requests (
   account_id uuid NOT NULL REFERENCES demo_accounts(id),
   request_key text NOT NULL,
@@ -1688,6 +1704,15 @@ CREATE TABLE IF NOT EXISTS chart_workspaces (
 -- Dedicated checkout (v0.6): optional customer details captured on the order
 -- for the receipt. The wallet remains the account identity. Additive only.
 ALTER TABLE purchase_orders ADD COLUMN IF NOT EXISTS customer jsonb;
+-- FIX2: the Terms version the buyer accepted, written with the order. Orders from
+-- before this column keep NULL; an acceptance is never invented for them.
+ALTER TABLE purchase_orders ADD COLUMN IF NOT EXISTS terms_version text;
+ALTER TABLE purchase_orders ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'purchase_orders_terms_check') THEN
+    ALTER TABLE purchase_orders ADD CONSTRAINT purchase_orders_terms_check CHECK ((terms_version IS NULL) = (terms_accepted_at IS NULL));
+  END IF;
+END $$;
 
 -- ------------------------------------------------------------------
 -- Customer support messages (public Contact Us form).
@@ -3030,8 +3055,9 @@ CREATE INDEX IF NOT EXISTS idx_granted_entitlements_user ON granted_entitlements
 -- ==================================================================
 -- Openfund Premium League (tournament.js, ADR 0050). Additive.
 --   tournaments              one row per competition; rules are data
---   tournament_registrations one entry per wallet and per e-mail
---   tournament_email_codes   hashed one-time codes (never the code itself)
+--   tournament_registrations one entry per wallet (e-mail only on rows from
+--                            the retired e-mail flow)
+--   tournament_email_codes   history of the retired e-mail flow; never written
 --   tournament_snapshots     server-side equity samples (leaderboard, drawdown)
 --   tournament_standings     the frozen final ranking (append-only)
 --   tournament_awards        cash, account, hardware, coupon and badge awards
@@ -3080,6 +3106,8 @@ CREATE TABLE IF NOT EXISTS tournament_registrations (
   updated_at             timestamptz NOT NULL DEFAULT now(),
   UNIQUE (tournament_id, user_id)
 );
+-- FIX1: registration is by wallet; new rows carry no e-mail, old rows keep theirs.
+ALTER TABLE tournament_registrations ALTER COLUMN email DROP NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_tournament_registrations_email ON tournament_registrations (tournament_id, lower(email));
 CREATE UNIQUE INDEX IF NOT EXISTS uq_tournament_registrations_challenge ON tournament_registrations (challenge_id) WHERE challenge_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_tournament_registrations_status ON tournament_registrations (tournament_id, status);

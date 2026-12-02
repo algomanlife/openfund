@@ -11,7 +11,7 @@ import type { LearningPathContent } from '../../contentTypes'
  *  fed by the server account records plus a CSV-based journal analyzer in the
  *  Tools Center; Prop Trading runs one server-side simulated demo funded once
  *  with 100,000 virtual DAI at live Open Oracle prices, with challenge
- *  purchases open and funded-account payouts not enabled in this release, a daily
+ *  purchases open and funded-account rewards paid manually after review, a daily
  *  loss measured against the higher of day-start balance or equity that resets
  *  at 00:00 UTC+3 where touching a limit is a breach, and a consistency payout
  *  condition of 35% on the monthly path and 15% on Instant; the market-data
@@ -198,8 +198,8 @@ export const pathD: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: purchase availability is checked per plan in checkout, but funded-account payouts are not enabled in this release, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation.',
-            'زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، اما برداشتِ حساب فاندشده در این نسخه فعال نیست و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند.'
+            'Openfund context: a checklist is most valuable where the account has hard boundaries. On the simulated Prop Trading demo a daily loss is measured against the higher of the day-start balance or day-start equity and resets at 00:00 UTC+3, and touching a limit is a breach - so writing the size and the stop before the order is how you keep a single decision from reaching that line. A checklist and journal are process, not a shortcut: purchase availability is checked per plan in checkout, funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours, and nothing here is investment advice or a promise that discipline produces profit or passes an evaluation.',
+            'زمینهٔ اوپن‌فاند: چک‌لیست آن‌جا بیشترین ارزش را دارد که حساب مرزهای سخت دارد. در دموی شبیه‌سازی‌شدهٔ معامله‌گری پراپ، ضررِ روزانه با بزرگ‌ترِ موجودی یا ارزش خالصِ ابتدای روز سنجیده می‌شود و ساعت ۰۰:۰۰ (UTC+3) بازنشانی می‌گردد، و یک بار لمسِ سقف نقض است — پس نوشتنِ اندازه و حد ضرر پیش از سفارش، راهِ این است که یک تصمیمِ تنها به آن خط نرسد. چک‌لیست و ژورنال فرآیندند، نه میان‌بر: دسترسی خرید هر پلن در صفحهٔ خرید بررسی می‌شود، پاداش حساب فاندشده پرداخت می‌شود: درخواست برداشت می‌دهی، اپراتور آن را بررسی و به‌صورت دستی منتقل می‌کند و هدف ۲۴ ساعت است و هیچ‌چیز اینجا توصیهٔ سرمایه‌گذاری یا این وعده نیست که نظم سود می‌سازد یا ارزیابی را قبول می‌کند.'
           )
         },
       ]
@@ -381,8 +381,8 @@ export const pathD: LearningPathContent = {
         {
           type: 'note',
           text: text(
-            'This lesson favours neither side of the argument; it only locates the border. Rules are not a promise of profit and discretion is not a special talent - the funded and payout stages of the prop product are not enabled in this release, and nothing here recommends a strategy. A process is measured by how completely its decisions, rule-followed or overridden, can be read back from the records you keep.',
-            'این درس طرفِ هیچ‌یک از دو سو را نمی‌گیرد؛ فقط مرز را تعیین می‌کند. قاعده وعدهٔ سود نیست و سلیقه استعدادِ ویژه نیست — مرحلهٔ فاندشده و برداشتِ محصولِ پراپ در این نسخه فعال نیست و هیچ‌چیز اینجا راهبردی را توصیه نمی‌کند. یک فرآیند با این سنجیده می‌شود که تصمیم‌هایش، قاعده‌محور یا دست‌ورزی‌شده، تا چه حد از سوابقی که نگه می‌داری قابلِ بازخوانی‌اند.'
+            'This lesson favours neither side of the argument; it only locates the border. Rules are not a promise of profit and discretion is not a special talent - funded-account rewards are reviewed and paid manually, and nothing here recommends a strategy. A process is measured by how completely its decisions, rule-followed or overridden, can be read back from the records you keep.',
+            'این درس طرفِ هیچ‌یک از دو سو را نمی‌گیرد؛ فقط مرز را تعیین می‌کند. قاعده وعدهٔ سود نیست و سلیقه استعدادِ ویژه نیست — پاداش حساب فاندشده بررسی و به‌صورت دستی پرداخت می‌شود و هیچ‌چیز اینجا راهبردی را توصیه نمی‌کند. یک فرآیند با این سنجیده می‌شود که تصمیم‌هایش، قاعده‌محور یا دست‌ورزی‌شده، تا چه حد از سوابقی که نگه می‌داری قابلِ بازخوانی‌اند.'
           )
         },
       ]

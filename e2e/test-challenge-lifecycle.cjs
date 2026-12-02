@@ -104,7 +104,7 @@ async function signIn(page) {
     check('SIWE sign-in (session active)', (await call(page, '/auth/me')).status === 200);
 
     /* ---------- 2. purchase a one-phase challenge (test seam) ---------- */
-    const order = await call(page, '/purchases/orders', { planSlug: 'one-phase', accountSize: 5000, idempotencyKey: 'e2e-challenge-' + Date.now() });
+    const order = await call(page, '/purchases/orders', { acceptTerms: true, termsVersion: (await (await fetch(new URL('/purchases/plans', BASE)).json()).termsVersion, planSlug: 'one-phase', accountSize: 5000, idempotencyKey: 'e2e-challenge-' + Date.now() });
     check('order created (server-priced)', order.status === 200 && order.data.order.status === 'pending');
     const confirm = await call(page, '/internal/confirm-order', { orderId: order.data.order.id, txHash: '0x' + 'e2e'.repeat(15) + Date.now().toString(16).slice(-4) });
     check('payment confirmed → challenge provisioned exactly once', confirm.status === 200 && !!confirm.data.challengeId);

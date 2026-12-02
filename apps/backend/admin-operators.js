@@ -27,7 +27,7 @@
  * decisions (funded starts) are owner-only, like the admin console.
  */
 import { promisify } from 'node:util'
-import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 
 export const ROLES = ['owner', 'finance', 'support', 'content', 'viewer']
 export const OPERATOR_NAME = /^[A-Za-z0-9._@-]{2,50}$/
@@ -104,6 +104,40 @@ export async function resolveOperator(name) {
   return { username: row.username, role: row.role, bootstrap: false }
 }
 
+/* FIX8: operator credentials. Idle 30 minutes, at most 8 hours: the Backstage
+   session limits. Issued only by a correct password of that operator; revoked
+   on sign-out and whenever the operator's role, status or password changes. */
+export const CREDENTIAL_IDLE_MS = 30 * 60_000, CREDENTIAL_MAX_MS = 8 * 60 * 60_000
+const hashCredential = token => createHash('sha256').update(String(token)).digest('hex')
+const CREDENTIAL = /^[A-Za-z0-9_-]{43}$/
+
+export async function issueCredential(username) {
+  const token = randomBytes(32).toString('base64url')
+  const now = Date.now()
+  const { rows: [row] } = await pool.query(
+    `INSERT INTO admin_operator_sessions (username, token_hash, idle_until, expires_at) VALUES ($1,$2,$3,$4) RETURNING id, expires_at`,
+    [username, hashCredential(token), new Date(now + CREDENTIAL_IDLE_MS), new Date(now + CREDENTIAL_MAX_MS)])
+  return { credential: token, session: Number(row.id), expiresAt: row.expires_at }
+}
+
+/** The operator a credential belongs to, or null (unknown, expired, revoked, operator disabled). */
+export async function verifyCredential(token) {
+  if (!pool || !CREDENTIAL.test(String(token || ''))) return null
+  const { rows: [row] } = await pool.query(
+    `SELECT s.id, s.idle_until, o.username, o.role FROM admin_operator_sessions s JOIN admin_operators o ON o.username = s.username
+      WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now() AND s.idle_until > now() AND o.status = 'active'`, [hashCredential(token)])
+  if (!row) return null
+  /* slide the idle limit, at most once a minute */
+  if (new Date(row.idle_until).getTime() - Date.now() < CREDENTIAL_IDLE_MS - 60_000)
+    await pool.query(`UPDATE admin_operator_sessions SET idle_until = LEAST(now() + $2::int * interval '1 millisecond', expires_at) WHERE id = $1`, [row.id, CREDENTIAL_IDLE_MS])
+  return { username: row.username, role: row.role, session: Number(row.id), bootstrap: false }
+}
+
+export async function revokeCredential(token) {
+  if (!pool || !CREDENTIAL.test(String(token || ''))) return false
+  return (await pool.query(`UPDATE admin_operator_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL`, [hashCredential(token)])).rowCount > 0
+}
+
 export async function authenticateOperator(username, password) {
   if (!pool || !OPERATOR_NAME.test(String(username || ''))) { await verifyOperatorPassword(password, null); return null }
   const { rows: [row] } = await pool.query(
@@ -145,6 +179,8 @@ export async function upsertOperator({ username, role, status = 'active', passwo
         `INSERT INTO admin_operators (username, role, status, password_verifier, created_by)
            VALUES ($1, $2, $3, $4, $5) RETURNING username, role, status, created_at, updated_at, last_login_at`,
         [name, role, status, verifier, actor])
+    /* a changed role, status or password ends that operator's credentials */
+    await client.query(`UPDATE admin_operator_sessions SET revoked_at = now() WHERE username = $1 AND revoked_at IS NULL`, [row.username])
     await client.query('COMMIT')
     bootstrapCache = { until: 0, value: true }
     return row
@@ -168,10 +204,19 @@ export function operatorAdminRoutes({ Router, adminAuth, adminActor, audit, limi
   const signIn = limiter('admin.operators-authenticate', { windowMs: 5 * 60_000, limit: 20 })
   router.use(adminAuth)
   router.post('/authenticate', signIn, wrap(async (req, res) => {
+    /* while no operator exists the service keeps its single-owner bootstrap */
+    if (await operatorsBootstrap()) return res.status(409).json({ error: 'operators_bootstrap' })
     const operator = await authenticateOperator(req.body?.username, req.body?.password)
-    audit?.('admin_operator_sign_in', null, req, { operator: String(req.body?.username || '').slice(0, 50), outcome: operator ? 'success' : 'denied' })
+    /* issue:false checks a password again (a change confirmation) without a new credential */
+    const issued = operator && req.body?.issue !== false ? await issueCredential(operator.username) : null
+    audit?.('admin_operator_sign_in', null, req, { operator: String(req.body?.username || '').slice(0, 50), outcome: operator ? 'success' : 'denied',
+      ...(issued ? { session: issued.session } : {}) })
     if (!operator) return res.status(401).json({ error: 'invalid_credentials' })
-    res.json(operator)
+    res.json({ ...operator, ...(issued ? { credential: issued.credential, expiresAt: issued.expiresAt } : {}) })
+  }))
+  /* sign-out: the credential stops working at once */
+  router.post('/session/end', signIn, wrap(async (req, res) => {
+    res.json({ ok: await revokeCredential(req.headers['x-admin-operator-token']) })
   }))
   router.get('/', wrap(async (req, res) => res.json({ operators: await listOperators() })))
   router.post('/', wrap(async (req, res) => {

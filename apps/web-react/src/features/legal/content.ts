@@ -8,12 +8,13 @@ import { text, type Localized } from '../information/content'
 export interface LegalSection { id: string; heading: Localized; paragraphs: Localized[] }
 export interface LegalDocument { docType: 'terms' | 'privacy'; version: string; effective: string; title: Localized; intro: Localized; sections: LegalSection[] }
 
-export const LEGAL_VERSION = '2026-11-28'
+/* apps/backend/terms.js holds the same value (checked by a test): an order records it */
+export const LEGAL_VERSION = '2026-12-02'
 
 export const terms: LegalDocument = {
   docType: 'terms',
   version: LEGAL_VERSION,
-  effective: '2026-11-28',
+  effective: '2026-12-02',
   title: text('Terms of Use', 'شرایط استفاده'),
   intro: text(
     'These terms govern your use of the Openfund website, trading terminal, desktop app and related services (together, “Openfund”). By connecting a wallet, signing in or buying a challenge you accept them. If you do not accept them, do not use Openfund.',
@@ -95,7 +96,7 @@ export const terms: LegalDocument = {
 export const privacy: LegalDocument = {
   docType: 'privacy',
   version: LEGAL_VERSION,
-  effective: '2026-11-28',
+  effective: '2026-12-02',
   title: text('Privacy Policy', 'سیاست حریم خصوصی'),
   intro: text(
     'This policy explains which data Openfund processes when you use the website, the trading terminal and the desktop app, why it does so and what you can ask for. Openfund collects as little as the service needs.',
@@ -112,8 +113,8 @@ export const privacy: LegalDocument = {
         'فعالیت معاملاتی: سفارش‌ها، پوزیشن‌ها، اکوئیتی، نتیجهٔ چلنج‌ها و گواهی‌های حساب‌های شبیه‌سازی‌شده شما، همراه نام نمایشی‌ای که در صورت تمایل برای گواهی انتخاب می‌کنید.'),
       text('Payments: the order, the paying wallet, the amount, the token and the on-chain transaction. On-chain data is public by the nature of the blockchain.',
         'پرداخت: سفارش، کیف پول پرداخت‌کننده، مبلغ، توکن و تراکنش آن‌چین. دادهٔ آن‌چین به‌طور ذاتی روی بلاک‌چین عمومی است.'),
-      text('What you send: contact and support messages with the email address you give, a Premium League registration email, partner applications, and, for a migration request, the name on your account at the other firm and the payout proofs you upload.',
-        'آنچه خودتان می‌فرستید: پیام‌های تماس و پشتیبانی همراه نشانی ایمیلی که وارد می‌کنید، ایمیل ثبت‌نام در لیگ برتر، درخواست‌های همکاری و، برای درخواست مهاجرت، نام روی حساب شما در آن شرکت و مدارک برداشتی که بارگذاری می‌کنید.'),
+      text('What you send: contact and support messages with the email address you give, partner applications, and, for a migration request, the name on your account at the other firm and the payout proofs you upload.',
+        'آنچه خودتان می‌فرستید: پیام‌های تماس و پشتیبانی همراه نشانی ایمیلی که وارد می‌کنید، درخواست‌های همکاری و، برای درخواست مهاجرت، نام روی حساب شما در آن شرکت و مدارک برداشتی که بارگذاری می‌کنید.'),
       text('Technical data: the IP address and request details in security logs and rate limits, and your preferences (language, theme, chart layout) stored in your own browser.',
         'دادهٔ فنی: نشانی IP و جزئیات درخواست‌ها در گزارش‌های امنیتی و محدودیت نرخ درخواست، و ترجیحات شما (زبان، تم، چیدمان نمودار) که در مرورگر خودتان ذخیره می‌شود.'),
     ] },

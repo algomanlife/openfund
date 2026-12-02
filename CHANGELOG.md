@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Task FIX: Premium League registration needs only the wallet and the published terms (no e-mail); every new order records the accepted Terms version (`2026-12-02`); the monitoring pass at 2,000 open challenge accounts drops from 3.5 s to 0.18–0.22 s (batched, same outcome, missing index added); certificates go before trade and account records on chain; public copy says rewards are reviewed and paid manually with a 24-hour target; retired IRAN observations move to a historical section; admin requests need a per-operator credential; a read-only news coverage check (`npm run ops:news-coverage`). See [FINAL_FIXES.md](docs/reviews/v0.9.4/FINAL_FIXES.md) and [ADR 0075](docs/decisions/0075-operator-credentials-and-batched-monitoring.md).
+
 - Task CT: public content is final and published. The Rulebook has no draft or planned section; reward cycles and plan leverage (also the landing's former fixed 5×) come from the challenge catalog; Terms and Privacy name all eight locales; the demo-account, monthly-path, commercial-launch and email-reply texts are gone, also from the guide, its subtitles and the server-rendered page text. `final-content.test.mjs` guards this in every locale. No rule, price or percentage changes; the Directus rows that need an Owner-approved refresh are in [CT_DIRECTUS_ROWS.md](docs/reviews/v0.9.4/CT_DIRECTUS_ROWS.md).
 
 - Task NW: every successful Forex Factory refresh feeds the trading-rule calendar with the proven window, so news-dependent plans are available exactly while the calendar covers them; only High impact is restricted and no rule changes ([ADR 0074](docs/decisions/0074-news-rule-calendar.md)).

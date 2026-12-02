@@ -14,7 +14,9 @@ import { routeInventory, sample } from './fixtures/route-inventory.mjs'
 import { canonicalRule, DNS, CANONICAL } from '../../../infra/cloudflare/policy.mjs'
 
 const ORIGIN = 'https://openfi.cloud'
-const ALIASES = ['openfund.cloud', 'www.openfund.cloud', 'www.openfi.cloud', 'openfi.live', 'www.openfi.live', 'iran.openfi.cloud', 'iran.openfund.cloud']
+const ALIASES = ['openfund.cloud', 'www.openfund.cloud', 'www.openfi.cloud']
+/* owner decision (FIX6): the second-region hosts are retired, not aliases */
+const RETIRED = ['openfi.live', 'www.openfi.live', 'iran.openfi.cloud', 'iran.openfund.cloud']
 const ENV = { PUBLIC_ORIGIN: ORIGIN, CANONICAL_ALIAS_HOSTS: ALIASES.join(',') }
 const config = canonicalConfig(ENV)
 const HOSTS = ['openfi.cloud', ...ALIASES]
@@ -56,6 +58,7 @@ const MACHINE = [
 test('Render aliases match the declared single-origin redirect configuration', () => {
   const blueprint = readFileSync(new URL('../../../render.yaml', import.meta.url), 'utf8')
   assert.ok(blueprint.includes(`value: "${ENV.CANONICAL_ALIAS_HOSTS}"`))
+  for (const host of RETIRED) assert.equal(redirect(host, '/fa/home'), null, `${host} is retired, not an alias`)
   assert.deepEqual(CANONICAL, { GLOBAL: ORIGIN })
   for (const host of ['iran.openfi.cloud', 'iran.openfund.cloud']) {
     assert.equal(DNS[host].content, 'openfund-our6.onrender.com')

@@ -13,6 +13,7 @@ import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { createSiweMessage } from 'viem/siwe'
+import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 
 const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
 const ADMIN = process.env.TEST_ADMIN_TOKEN || process.env.ADMIN_API_TOKEN
@@ -36,7 +37,7 @@ async function signIn(extraCookie) {
   return { wallet, cookie: r.cookie, userId: r.data?.user?.id }
 }
 async function buy(cookie, size = 5000, plan = 'standard') {
-  const o = await j('POST', '/purchases/orders', { planSlug: plan, accountSize: size, idempotencyKey: crypto.randomUUID() }, cookie)
+  const o = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: plan, accountSize: size, idempotencyKey: crypto.randomUUID() }, cookie)
   assert.equal(o.status, 200, JSON.stringify(o.data))
   const tx = '0x' + crypto.randomBytes(32).toString('hex')
   const c = await j('POST', '/internal/confirm-order', { orderId: o.data.order.id, txHash: tx }, cookie)
@@ -120,7 +121,7 @@ test('commission: 10% of the first confirmed purchase only, idempotent', { skip:
 test('self-referral never earns a commission', { skip: !ADMIN }, async () => {
   const before = (await j('GET', '/ambassador/dashboard', null, ctx.amb.cookie)).data.earnedUsd
   /* the ambassador's own wallet carries its own code into a purchase */
-  const selfOrder = await j('POST', '/purchases/orders', { planSlug: 'standard', accountSize: 5000 }, `${ctx.amb.cookie}; of_ref=${ctx.code}`)
+  const selfOrder = await j('POST', '/purchases/orders', { acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION, planSlug: 'standard', accountSize: 5000 }, `${ctx.amb.cookie}; of_ref=${ctx.code}`)
   assert.equal(selfOrder.status, 200)
   await j('POST', '/internal/confirm-order', { orderId: selfOrder.data.order.id, txHash: '0x' + crypto.randomBytes(32).toString('hex') }, ctx.amb.cookie)
   assert.equal((await j('GET', '/ambassador/dashboard', null, ctx.amb.cookie)).data.earnedUsd, before)

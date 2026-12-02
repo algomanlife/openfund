@@ -48,7 +48,7 @@ async function main() {
     return { status: r.status, data: await r.json().catch(() => null) }
   }, { url, body, method })
   const buy = async (planSlug, label) => {
-    const order = await call('/purchases/orders', { planSlug, accountSize: 5000, idempotencyKey: 'journey-' + label + '-' + Date.now() })
+    const order = await call('/purchases/orders', { acceptTerms: true, termsVersion: (await (await fetch(new URL('/purchases/plans', BASE)).json()).termsVersion, planSlug, accountSize: 5000, idempotencyKey: 'journey-' + label + '-' + Date.now() })
     const confirm = await call('/internal/confirm-order', { orderId: order.data?.order?.id, txHash: '0x' + (Date.now().toString(16) + label.length).padStart(64, '0') })
     return confirm.data?.challengeId
   }
@@ -143,7 +143,7 @@ async function main() {
     }
     await page.setViewportSize({ width: 390, height: 900 })
     const pendingOrders = async () => ((await call('/purchases/history')).data?.orders || []).filter(o => o.status === 'pending')
-    const pending = await call('/purchases/orders', { planSlug: 'standard', accountSize: 10000, idempotencyKey: 'journey-recover-' + Date.now() })
+    const pending = await call('/purchases/orders', { acceptTerms: true, termsVersion: (await (await fetch(new URL('/purchases/plans', BASE)).json()).termsVersion, planSlug: 'standard', accountSize: 10000, idempotencyKey: 'journey-recover-' + Date.now() })
     const before = (await pendingOrders()).length
     await page.goto(`${BASE}/fa/checkout?order=${pending.data?.order?.id}`)
     const recovered = await page.locator('.of-co-state').first().waitFor({ timeout: 15000 }).then(() => true, () => false)

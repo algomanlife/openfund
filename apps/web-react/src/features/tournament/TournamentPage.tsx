@@ -60,13 +60,13 @@ const c = {
   leaderboardEmpty: text('No equity samples yet.', 'هنوز نمونه‌ای از ارزش حساب‌ها ثبت نشده است.'),
   colPosition: text('Position', 'جایگاه'), colTrader: text('Trader', 'معامله‌گر'), colEquity: text('Equity', 'ارزش حساب'),
   outOfRanking: text('Out of ranking', 'خارج از رتبه‌بندی'),
-  stepWallet: text('Wallet', 'کیف پول'), stepEmail: text('Email', 'ایمیل'), stepCode: text('Code', 'کد'), stepDone: text('Done', 'پایان'),
+  stepWallet: text('Wallet', 'کیف پول'), stepTerms: text('Terms', 'قوانین'), stepDone: text('Done', 'پایان'),
   connect: text('Connect wallet', 'اتصال کیف پول'), signIn: text('Sign in with your wallet', 'ورود با کیف پول'),
   walletHint: text('One entry per wallet.', 'برای هر کیف پول یک شرکت.'),
-  emailLabel: text('Email address', 'نشانی ایمیل'), nickname: text('Nickname (optional, shown on the leaderboard)', 'نام نمایشی (اختیاری، در جدول نمایش داده می‌شود)'),
+  nickname: text('Nickname (optional, shown on the leaderboard)', 'نام نمایشی (اختیاری، در جدول نمایش داده می‌شود)'),
   acceptTerms: text('I am 18 or older and accept the tournament terms.', '۱۸ سال یا بیشتر دارم و قوانین مسابقه را می‌پذیرم.'),
   readTerms: text('Read the tournament terms', 'خواندن قوانین مسابقه'),
-  sendCode: text('Send code', 'ارسال کد'), codeLabel: text('6-digit code from the email', 'کد ۶ رقمی ارسال‌شده به ایمیل'), verify: text('Verify', 'تأیید'),
+  registerNow: text('Register with this wallet', 'ثبت‌نام با این کیف پول'),
   doneTitle: text('You are in.', 'ثبت‌نامت انجام شد.'),
   doneBody: text('Your $125,000 simulated tournament account is created automatically at the start. You will see it here and in your inbox.', 'حساب شبیه‌سازی‌شدهٔ ۱۲۵٬۰۰۰ دلاری مسابقه در زمان شروع خودکار ساخته می‌شود و اینجا و در صندوق پیام‌ها آن را می‌بینی.'),
   shareCard: text('Download my “I’m in” card', 'دریافت کارت «من هستم»'),
@@ -84,27 +84,23 @@ const c = {
   errors: text('Something went wrong. Please try again.', 'مشکلی پیش آمد. دوباره تلاش کن.'),
 }
 const ERRORS: Record<string, { en: string; fa: string }> = {
-  invalid_email: text('That email address is not valid.', 'نشانی ایمیل معتبر نیست.'),
-  email_already_used: text('That email address is already registered.', 'این ایمیل قبلاً ثبت شده است.'),
   already_registered: text('This wallet is already registered.', 'این کیف پول قبلاً ثبت‌نام کرده است.'),
-  invalid_code: text('That code is not correct.', 'کد درست نیست.'),
-  code_expired: text('The code has expired. Send a new one.', 'کد منقضی شده است. کد تازه بگیر.'),
-  too_many_codes: text('Too many codes requested. Try again in an hour.', 'درخواست کد بیش از حد مجاز است. یک ساعت بعد دوباره تلاش کن.'),
   invalid_nickname: text('Use 3–24 letters, digits, spaces, dots, dashes or underscores.', 'از ۳ تا ۲۴ حرف، رقم، فاصله، نقطه، خط تیره یا زیرخط استفاده کن.'),
   terms_not_accepted: text('Please accept the tournament terms.', 'لطفاً قوانین مسابقه را بپذیر.'),
+  registration_closed: text('Registration is closed.', 'ثبت‌نام بسته است.'),
 }
 
 interface League { slug: string; status: string; startsAt: string; endsAt: string; tradingDays: number; registered: number
   rules: { accountSizeUsd: number; dailyLossPct: number; maxLossPct: number; consistencyPct: number }
   prizes: { cash?: Record<string, number> }
-  registration: { open: boolean; termsPublished: boolean; termsVersion: string | null; emailConfigured: boolean; beforeStart: boolean }
+  registration: { open: boolean; termsPublished: boolean; termsVersion: string | null; beforeStart: boolean }
   leaderboard?: { position: number | null; name: string; equity: string; outOfRanking: boolean }[]
   standings?: { rank: number; name: string; finalEquity: string }[] }
-interface Me { registered: boolean; status?: string; emailVerified?: boolean; consistency?: { bestDayShare: number | null; limit: number; ok: boolean } | null }
+interface Me { registered: boolean; status?: string; consistency?: { bestDayShare: number | null; limit: number; ok: boolean } | null }
 
 const FALLBACK: League = { slug: SLUG, status: 'registration', startsAt: PREMIUM_LEAGUE_START, endsAt: tradingEnd(PREMIUM_LEAGUE_START, PREMIUM_LEAGUE_TRADING_DAYS).toISOString(),
   tradingDays: PREMIUM_LEAGUE_TRADING_DAYS, registered: 0, rules: { accountSizeUsd: 125000, dailyLossPct: 5, maxLossPct: 10, consistencyPct: 35 }, prizes: { cash: { 1: 10000, 2: 7500, 3: 5000 } },
-  registration: { open: false, termsPublished: false, termsVersion: null, emailConfigured: false, beforeStart: true } }
+  registration: { open: false, termsPublished: false, termsVersion: null, beforeStart: true } }
 
 /* motion only while an element is on screen and the tab is visible */
 function useLive<T extends Element>() {
@@ -270,8 +266,8 @@ function Board({ rows, t, num }: { rows: { position: number | null; name: string
 function Registration({ league, loaded, t, locale, onChange, num }: { league: League; loaded: boolean; t: (v: { en: string; fa: string }) => string; locale: AppLocale; onChange: () => void; num: (n: number, o?: Intl.NumberFormatOptions) => string }) {
   const session = useSession()
   const [me, setMe] = useState<Me | null>(null)
-  const [step, setStep] = useState<'email' | 'code' | 'done'>('email')
-  const [email, setEmail] = useState(''), [nickname, setNickname] = useState(''), [accept, setAccept] = useState(false), [code, setCode] = useState('')
+  const [step, setStep] = useState<'terms' | 'done'>('terms')
+  const [nickname, setNickname] = useState(''), [accept, setAccept] = useState(false)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   const authenticated = session.status === 'authenticated'
   useEffect(() => {
@@ -279,18 +275,13 @@ function Registration({ league, loaded, t, locale, onChange, num }: { league: Le
     void apiFetch(`/tournaments/${SLUG}/me`).then(r => { if (r.ok) { setMe(r.data); if (r.data.registered) setStep('done') } })
   }, [authenticated])
   const fail = (code?: string) => setError(t(ERRORS[code ?? ''] ?? c.errors))
-  const submitEmail = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError('')
-    const r = await apiFetch(`/tournaments/${SLUG}/register`, { method: 'POST', body: JSON.stringify({ email, nickname: nickname || null, acceptTerms: accept, termsVersion: league.registration.termsVersion }) })
-    setBusy(false); if (r.ok) setStep('code'); else fail(r.data?.error)
-  }
-  const submitCode = async (e: React.FormEvent) => {
-    e.preventDefault(); setBusy(true); setError('')
-    const r = await apiFetch(`/tournaments/${SLUG}/verify`, { method: 'POST', body: JSON.stringify({ code }) })
+    const r = await apiFetch(`/tournaments/${SLUG}/register`, { method: 'POST', body: JSON.stringify({ nickname: nickname || null, acceptTerms: accept, termsVersion: league.registration.termsVersion }) })
     setBusy(false); if (r.ok) { setStep('done'); onChange() } else fail(r.data?.error)
   }
-  const current = !authenticated ? 0 : step === 'email' ? 1 : step === 'code' ? 2 : 3
-  const steps = [c.stepWallet, c.stepEmail, c.stepCode, c.stepDone]
+  const current = !authenticated ? 0 : step === 'terms' ? 1 : 2
+  const steps = [c.stepWallet, c.stepTerms, c.stepDone]
   const reg = league.registration
   let body: ReactNode
   if (me?.registered) body = <Done t={t} locale={locale} me={me} num={num} />
@@ -300,17 +291,13 @@ function Registration({ league, loaded, t, locale, onChange, num }: { league: Le
     {session.status === 'unauthenticated'
       ? <button type="button" className="button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
       : <button type="button" className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connect)}</button>}</div>
-  else if (step === 'email') body = <form className="tl-card tl-form" onSubmit={submitEmail}>
-    <label>{t(c.emailLabel)}<input type="email" required autoComplete="email" dir="ltr" value={email} onChange={e => setEmail(e.target.value)} /></label>
+  else if (step === 'terms') body = <form className="tl-card tl-form" onSubmit={submit}>
+    <p>{t(c.walletHint)}</p>
     <label>{t(c.nickname)}<input maxLength={24} value={nickname} onChange={e => setNickname(e.target.value)} /></label>
     <label className="tl-check"><input type="checkbox" checked={accept} onChange={e => setAccept(e.target.checked)} required /> {t(c.acceptTerms)}</label>
     <Link className="text-link" to={`/${locale}/tournament/terms`}>{t(c.readTerms)} <DirArrow kind="forward" /></Link>
     {error && <p role="alert" className="tl-error">{error}</p>}
-    <button className="button" disabled={busy}>{t(c.sendCode)}</button></form>
-  else if (step === 'code') body = <form className="tl-card tl-form" onSubmit={submitCode}>
-    <label>{t(c.codeLabel)}<input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required dir="ltr" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} /></label>
-    {error && <p role="alert" className="tl-error">{error}</p>}
-    <button className="button" disabled={busy}>{t(c.verify)}</button></form>
+    <button className="button" disabled={busy}>{t(c.registerNow)}</button></form>
   else body = <Done t={t} locale={locale} me={me} num={num} />
   return <section className="container tl-section" id="register" aria-labelledby="tl-register">
     <h2 id="tl-register">{t(c.register)}</h2>
