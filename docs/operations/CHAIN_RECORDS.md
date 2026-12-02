@@ -47,7 +47,7 @@ an issue or a commit.
 - **Owner key** — deploys the contracts and manages recorders. Keep it offline
   after deployment.
 - **GLOBAL recorder key** — used by the Render service.
-- **IRAN recorder key** — used by the Liara runtime (only if IRAN records).
+- **IRAN recorder key** — Historical: was for the Liara runtime, retired 2026-11-29 ([ADR 0071](../decisions/0071-single-global-region.md)). Not used.
 
 Fund the owner and recorder addresses with Arbitrum Sepolia ETH from a public
 faucet (bridge Sepolia ETH to Arbitrum Sepolia if a faucet only gives Sepolia
@@ -119,7 +119,7 @@ On Render (service `openfund`), set:
 | `CHAIN_RECORDS_ACCOUNT_ADDRESS` | `OpenfundAccountLedger` contract (account records wait until set) |
 | `CHAIN_RECORDS_ENABLED` | `1`, always: CI and the release build reject any other Blueprint value |
 
-On Liara (the app with the `engine` role), set the same with the IRAN
+Historical: the retired Liara runtime ([ADR 0071](../decisions/0071-single-global-region.md)) would have used the IRAN
 recorder key. Records created before enabling are already queued and are
 sent first, oldest first.
 
