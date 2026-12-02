@@ -1,5 +1,7 @@
 # SIWE and DePay read-only domain check
 
+> **Historical snapshot (2026-11-15).** The Liara rows describe hosts retired on 2026-11-29 ([ADR 0071](../decisions/0071-single-global-region.md)); they now redirect to `openfi.cloud`.
+
 Observed November 15, 2026. Public HTTP probes sent no transaction, checkout
 order, signed verification request or nonce request.
 

@@ -352,6 +352,38 @@
       }
     },
     {
+      "id": "liara-logo-asset",
+      "item": "Liara service logo `apps/web-react/public/assets/liara-logo.svg` and its brand-notice entry",
+      "kind": "asset",
+      "status": "retired",
+      "retiredSince": "2026-12-02",
+      "replacement": "None — the hosting credit was removed with the second region (ADR 0071)",
+      "note": "Unreferenced since the credit left the footer; the k6 route recording still requested it on 11 routes (OPS H3/H5).",
+      "gate": {
+        "files": [
+          "(^|/)liara-logo\\.svg$"
+        ],
+        "text": [],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "geo-ip-database-mode",
+      "item": "IP-database country source: `apps/backend/geo-ipdb.js`, `GEO_COUNTRY_SOURCE=ip-database`, `GEOIP_DB_PATH`, `GEO_CLIENT_HOP`, `GEO_FALLBACK_LOCALE`",
+      "kind": "code",
+      "status": "dormant",
+      "retiredSince": "2026-11-29",
+      "replacement": "Cloudflare `CF-IPCountry` (the default and only deployed source)",
+      "note": "Served the retired Liara region (ADR 0071). Loaded and tested but not configured by any deployment; removing it is an owner decision (OPS H3/H5).",
+      "gate": {
+        "files": [
+          "^apps/backend/geo-ipdb\\.js$"
+        ],
+        "text": [],
+        "scope": "active"
+      }
+    },
+    {
       "id": "public-payout-operations-page",
       "item": "Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`)",
       "kind": "code",

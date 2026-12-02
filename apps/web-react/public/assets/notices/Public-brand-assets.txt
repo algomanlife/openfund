@@ -29,16 +29,12 @@ The existing TradingView wordmark licence remains with its retained source asset
 Gains and Render: existing official vector files and colors remain unchanged.
 https://gains.trade/  https://render.com/brand
 
-Liara: official logo, unchanged (paths, gradients and viewBox as published)
-https://liara.ir/assets/images/liara-logo.svg  https://liara.ir
-Liara trademark/brand guidelines apply.
-
 Bitpin: official logo, unchanged (single path, #00d890 fill, viewBox as published)
 https://bitpin.ir/assets/logo/bitpin.svg  https://bitpin.ir
 Displayed as a market-data credit only; it does not indicate a commercial
 agreement or a live integration status. Bitpin trademark/brand guidelines apply.
 
-All footer service icons (Gains, Vela, Forex Factory, GMX, Render, Liara,
+All footer service icons (Gains, Vela, Forex Factory, GMX, Render,
 Bitpin, Hyperliquid) use one neutral wrapper; no CSS color filters. DePay
 remains the checkout payment widget and is no longer listed in the footer.
 Community destinations remain owner-configured. No Telegram, Discord or

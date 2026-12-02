@@ -1,5 +1,7 @@
 # Infrastructure decision register
 
+> **Historical (decisions 1 and 2 superseded 2026-11-29, [ADR 0071](../decisions/0071-single-global-region.md)).** Openfund runs one global region on Render; `openfi.live` and the `iran.*` hosts redirect to `openfi.cloud`. The rows below are kept as the record of the 2026-11-17 decisions.
+
 Owner decisions that shape the production topology. Each links to the ADR
 that implements it and its current state. Iran lockdown behaviour is
 explicitly out of scope until the owner defines it.

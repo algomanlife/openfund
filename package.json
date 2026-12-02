@@ -100,6 +100,7 @@
     "test:browser:typography": "node e2e/test-typography.mjs",
     "test:browser:migration-flight": "node e2e/test-migration-flight.cjs",
     "launch:check": "node scripts/ops/launch-check.mjs",
+    "ops:chain-latency": "node scripts/ops/chain-latency.mjs",
     "ops:identity": "node scripts/ops/identity.mjs"
   },
   "devDependencies": {
