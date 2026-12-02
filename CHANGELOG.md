@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS NEW2: Rulebook §16 states the commission from the schedule the engine charges (`packages/openfund-commission`) in all eight locales — per lot for forex and metals, zero for energies and indices, 0.04% for crypto, charged at open and at close, and the percentage for markets without a FundingPips class — instead of the retired percentage tiers a stale CMS row still served. No commission value changes.
+- OPS C5: the CMS-security job now executes SELECT, INSERT, UPDATE, DELETE and TRUNCATE as the Directus role against every one of the 150 classified backend tables (including `admin_operator_sessions` and `certificate_images`) and reads each over Directus HTTP; the read-only protected tables are frozen to a reviewed list of 10.
 - OPS NEW1: render Challenge configurations once, from the published catalog, even when Directus returns a stale or refreshed configurations row; keep a single TOC target and matching section number.
 
 - OPS I3-rem: expose the runtime commit source and explicitly flag a stale release manifest without rewriting its evidence.
