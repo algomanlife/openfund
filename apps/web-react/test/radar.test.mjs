@@ -27,7 +27,8 @@ test('Radar and Heatmap are lazy routes beside the chart in both products', () =
   const main = readFileSync('src/main.tsx', 'utf8')
   assert.match(main, /const RadarPage = lazy\(\(\) => import\('\.\/features\/radar\/RadarPage'\)\)/)
   assert.match(main, /const HeatmapPage = lazy\(\(\) => import\('\.\/features\/radar\/HeatmapPage'\)\)/)
-  assert.match(main, /\{ path: 'chart', element: <SharedTradingTerminal \/> \},\n.*\n\s+\{ path: 'radar'/)
+  /* the chart route (lazy since OPS P1) is followed by the radar route */
+  assert.match(main, /\{ path: 'chart', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>(?:<\/Suspense>)? \},\n.*\n\s+\{ path: 'radar'/)
   const model = readFileSync('src/features/terminal/model.ts', 'utf8')
   assert.equal((model.match(/\["chart", "چارت", "Chart"\],\n\s+\["radar", "رادار معاملات", "Trade Radar"\],\n\s+\["heatmap", "نقشه حرارتی بازار", "Heatmap"\]/g) || []).length, 2)
   assert.match(readFileSync('src/features/terminal/TerminalShell.tsx', 'utf8'), /TOP_LEVEL = \["dashboard", "trade", "chart", "radar", "heatmap", "portfolio"\]/)

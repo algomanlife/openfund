@@ -19,7 +19,6 @@
  *    with `X-Openfund-Content: snapshot` when the CMS is unreachable. The
  *    application reads the CMS directly and uses `/cms` when that fails. Snapshots are real published content.
  */
-import { supersedeRetired } from './retiredCopy'
 import type { ChallengePlan, LegacyPreset } from '../data/challengePlans'
 import { assertPlansValid, serializeForLegacy } from '../data/challengePlans'
 import { ADDED_LOCALES, attachCmsTranslation, localizeRecords } from '../i18n/localize'
@@ -91,8 +90,11 @@ async function getJson<T>(path: string, timeout = TIMEOUT_MS): Promise<T | null>
   const direct = configuredCmsUrl(), local = sameOriginCms()
   /* Published CMS first, same-origin last-known-good snapshot as fallback. */
   const sources = [direct, local].filter((v, i, a) => v && a.indexOf(v) === i)
+  /* OPS P1: the 230 KB retired-copy table loads with the first CMS response, not the entry bundle */
+  const retired = import('./retiredCopy')
   for (const base of sources) {
-    const data = supersedeRetired(await fetchData<T>(base, path, timeout))
+    const fetched = await fetchData<T>(base, path, timeout)
+    const data = fetched == null ? null : (await retired).supersedeRetired(fetched)
     if (data != null) { cache.set(path, { at: Date.now(), value: data }); return data }
   }
   return null /* no source answered — caller renders an explicit error state */
