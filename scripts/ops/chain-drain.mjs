@@ -11,8 +11,9 @@
  *     DATABASE_URL=postgres://localhost:5432/<name>_load_test \
  *     node scripts/ops/chain-drain.mjs --trades 100 --latency 0 --seconds 30
  *
- * The committed values are batch 10 (CHAIN_RECORDS_BATCH) and a 5 s interval
- * (ChainRecorder#start); --batch and --interval only measure a proposal.
+ * The committed values are CHAIN_RECORDS_DEFAULTS in apps/backend/chain-records.js
+ * (batch 50, 1 s interval since OPS QUEUE-1); --batch and --interval only
+ * measure a proposal. Real latency: scripts/ops/chain-latency.mjs.
  */
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -22,7 +23,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const pg = createRequire(path.join(root, 'apps/backend/package.json'))('pg')
 const { Engine } = await import(path.join(root, 'apps/backend/engine.js'))
-const { ChainRecorder, chainRecordsConfig } = await import(path.join(root, 'apps/backend/chain-records.js'))
+const { ChainRecorder, chainRecordsConfig, CHAIN_RECORDS_DEFAULTS } = await import(path.join(root, 'apps/backend/chain-records.js'))
 const { PLAN_SEEDS } = await import(path.join(root, 'apps/backend/plan-catalog.js'))
 
 const url = new URL(process.env.DATABASE_URL || 'postgres://invalid')
@@ -31,7 +32,7 @@ if (!['localhost', '127.0.0.1'].includes(url.hostname) || !/_load_test$/.test(ur
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i < 0 ? fallback : Number(process.argv[i + 1]) }
 const trades = arg('--trades', 100), latency = arg('--latency', 0), seconds = arg('--seconds', 30)
 /* defaults are the committed values; other values only measure a proposal */
-const INTERVAL = arg('--interval', 5000), BATCH = arg('--batch', 10)
+const INTERVAL = arg('--interval', CHAIN_RECORDS_DEFAULTS.intervalMs), BATCH = arg('--batch', CHAIN_RECORDS_DEFAULTS.batch)
 
 const pool = new pg.Pool({ connectionString: url.href, max: 10 })
 class Market {
