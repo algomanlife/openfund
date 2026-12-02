@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extend browser `ws` overrides to patched 7.5.14 and 8.23.1 releases within their existing major versions, fixing the shipping Trivy findings without adding exceptions or lowering severity.
+
 - Forget position, entry and execution-marker drawing IDs together when restoring or clearing the chart. Reused user drawing IDs stay visible and persist to their wallet workspace instead of being filtered as stale overlays. Add a regression for restore and clear paths.
 
 - Pin viem’s backend WebSocket transport to the existing patched `ws` 8.23.1 range, removing the vulnerable nested 8.21.0 copy and restoring the unchanged production dependency audit gate (GHSA-37g9-w4hg-h9qr).
