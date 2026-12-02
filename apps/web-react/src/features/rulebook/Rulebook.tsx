@@ -19,7 +19,7 @@ type Locale = import('../../i18n/locales').AppLocale
 
 const cycleName = { weekly: text('Weekly', 'هفتگی'), biweekly: text('Bi-weekly', 'دوهفته‌ای'), on_demand: text('On demand', 'درخواستی') }
 
-function CatalogTable({ locale, plans }: { locale: Locale; plans: ChallengePlan[] }) {
+function CatalogTable({ locale, plans, ordinal }: { locale: Locale; plans: ChallengePlan[]; ordinal: number }) {
   const pct = (v: number) => `${number(v, locale)}${pick(locale, '٪', '%')}`
   const sizesList = (sizes: number[]) => sizes.map(s => number(s, locale)).join(' / ')
   const target = (p: ChallengePlan) =>
@@ -31,7 +31,7 @@ function CatalogTable({ locale, plans }: { locale: Locale; plans: ChallengePlan[
     ? text('None (trial)', 'ندارد (تست)')[locale]
     : p.rewardCycles.map(c => `${cycleName[c.key][locale]} ${pct(c.splitPct)}`).join(' · ')
   return <section className="rule-section" id="configurations" tabIndex={-1}>
-    <div className="rule-section-meta"><span className="section-number">{number(0, locale, { minimumIntegerDigits: 2 })} /</span></div>
+    <div className="rule-section-meta"><span className="section-number">{number(ordinal, locale, { minimumIntegerDigits: 2 })} /</span></div>
     <h2>{text('Challenge configurations', 'ترکیب‌های چلنج')[locale]}</h2>
     <p>{text('The configurations below are the published product structure — the same catalog that renders the landing builder and the comparison table. Terms are conditions of the challenge; fee values are the published nominal prices.',
       'ترکیب‌های زیر ساختار منتشرشدهٔ محصول‌اند — همان فهرستی که حساب‌ساز و جدول مقایسهٔ صفحهٔ چلنج‌ها را می‌سازد. شرایط، شرایطِ همان چلنج‌اند و مبالغ، قیمت‌های اسمی منتشرشده.')[locale]}</p>
@@ -74,9 +74,12 @@ export default function Rulebook() {
     return () => { alive = false }
   }, [])
 
-  const sections = useMemo(() => rules || [], [rules])
-  const firstId = sections[0]?.id || ''
+  /* The configurations block is owned by the catalog below. A published CMS
+   * row with that stable key must never render a second, stale financial table,
+   * including after the Owner's Directus refresh. */
+  const sections = useMemo(() => (rules || []).filter(s => s.id !== 'configurations'), [rules])
   const hasCatalog = !!plans?.length
+  const firstId = sections[0]?.id || (hasCatalog ? 'configurations' : '')
 
   useEffect(() => {
     const jump = () => {
@@ -103,7 +106,7 @@ export default function Rulebook() {
       accent={meta?.subtitle[locale] || ''}
       intro={intro}>
       <div className="info-hero-meta">
-        <span>{number(sections.length, locale)} {text('sections', 'بخش')[locale]}</span>
+        <span>{number(sections.length + (hasCatalog ? 1 : 0), locale)} {text('sections', 'بخش')[locale]}</span>
       </div>
       <div className="hero-actions">
         <a className="button" href={`#${firstId || 'top'}`} onClick={e => { e.preventDefault(); if (firstId) jumpTo(firstId) }}>{text('Read the guide', 'راهنما را بخوان')[locale]} <DirArrow kind="down" /></a>
@@ -155,7 +158,7 @@ export default function Rulebook() {
           {section.id === 'support' && <a className="text-link" href="https://github.com/algomanlife/openfund/issues" target="_blank" rel="noopener noreferrer">{text('Report a product issue', 'گزارش خطای محصول')[locale]} <DirArrow kind="external" /></a>}
         </section>)}
 
-        {hasCatalog && plans && <CatalogTable locale={locale} plans={plans} />}
+        {hasCatalog && plans && <CatalogTable locale={locale} plans={plans} ordinal={sections.length + 1} />}
 
         <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width={38} height={42} alt="" /><p>{text('Perspective. Discipline. Opportunity.', 'دید روشن. انضباط. فرصت.')[locale]}</p><a className="text-link" href="#top">{labels.top[locale]}</a></div>
       </div>

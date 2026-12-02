@@ -30,3 +30,11 @@ text visible inside the frames was not re-recorded.
 Conditions: an approved content operator, a database backup, and a review of the
 rows before `seed_production_content.mjs --refresh` (it overwrites **every**
 editor change in its collections, so a per-row edit is safer).
+
+## OPS NEW1 coordination with Owner O2
+
+The Rulebook reserves the stable `configurations` anchor for its catalog-derived
+block. It excludes every `trading_rules` row with section_key configurations
+from editorial rendering, regardless of its stored title or paragraphs. Refresh
+the row if needed for content consistency; do not create a second configurations
+key. Do not delete production rows. Other rule sections remain CMS-owned.
