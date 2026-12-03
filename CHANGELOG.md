@@ -3,6 +3,7 @@
 ## Unreleased
 
 - OPS C8: an IDOR matrix inventories every user endpoint that names an object and tests each with another wallet (43 tests); no ownership defect found, and the security suite's pending-order fixture now really creates a pending order.
+- OPS D5: financial evidence is append-only in the database — 19 tables refuse TRUNCATE, `audit_log`, `profit_share_allocations` and `treasury_snapshots` refuse UPDATE and DELETE, and each admin financial audit row records the operator and session its credential proved (additive schema change).
 - OPS S1: dormant capabilities say what they are today — the Governance, Ambassador (and Coach), Smart contracts and Premium League pages show a state badge (not active yet, Arbitrum Sepolia, scheduled) in eight locales from one registry, the terminal's Perpetual option says read-only, and the home seed no longer advertises leveraged perpetual trading.
 - OPS A5: a checkout resumed after a refresh or a wallet reconnect opens on Pay with Wallet again, so a transaction hash the wallet returned before the page closed is sent to the server. Previously the page fell back to Manual Transfer before the payment settings loaded and the saved hash was never submitted. New browser test `test:browser:payment-resume`.
 - OPS H3/H5: regional residue audit — the unused Liara logo and its 11 stale k6 recording entries are removed, the `ip-database` country source is recorded as dormant (no deployment sets it), and current documents that still described an active Liara region are updated or labelled Historical.
