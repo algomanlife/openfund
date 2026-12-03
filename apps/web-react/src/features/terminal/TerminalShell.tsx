@@ -243,7 +243,7 @@ export default function TerminalShell({ product }: { product: Product }) {
                 }
               >
                 <option value="prop">Openfund Prop</option>
-                <option value="perpetual">Openfund Perpetual</option>
+                <option value="perpetual">{t("اوپن‌فاند پرپچوال (فقط خواندنی)", "Openfund Perpetual (read-only)")}</option>
               </select>
             </label>}
             {navigation}
