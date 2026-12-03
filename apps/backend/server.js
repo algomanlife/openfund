@@ -52,6 +52,7 @@ import { chartWorkspaceRoutes } from './chart-workspaces.js'
 import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support.js'
 import { notificationRoutes, startNotificationRelay } from './notifications.js'
 import { operationsAdminRoutes } from './admin-operations.js'
+import { requestContext, log, errorFields, poolHealth, checkDatabase } from './logger.js'
 import { recordFailure, recordSuccess } from './observability.js'
 import { rewardRoutes, rewardAdminRoutes } from './rewards.js'
 import { certificateRoutes, certificateAdminRoutes } from './certificates.js'
@@ -120,6 +121,8 @@ const tradingStreams = createTradingStreamHub({ engine, checkSessions: (hashes, 
 const asyncRoute = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
 const app = express()
 app.disable('x-powered-by')
+/* OPS N5: a request id on every request and response; 5xx and slow requests logged as JSON */
+app.use(requestContext())
 app.set('trust proxy', 1)
 /* ADR 0071: browser navigation on an alias host → 301 to the single
    canonical origin (machine paths and non-GET methods are never redirected) */
@@ -898,7 +901,7 @@ app.use(campaignRoutes({ pool, limit }))
 app.use(guideRoutes({ pool, limit }))
 app.use('/admin/payments', paymentAdminRoutes({ pool, verifier: (...a) => defaultPaymentVerifier()(...a) }))
 app.use('/admin/support', supportAdminRoutes({ pool }))
-app.use('/admin/operations', operationsAdminRoutes({ pool, engine, marketData }))
+app.use('/admin/operations', operationsAdminRoutes({ pool, engine, marketData, pools: () => ({ api: poolHealth(pool), loop: poolHealth(loopPool, 3) }) }))
 app.use('/admin/certificates', certificateAdminRoutes({ pool }))
 app.use('/admin/console', consoleAdminRoutes({ pool, engine, audit }))
 /* funded-trader agreement: EOA signatures by local recovery, contract wallets via the RPC client (EIP-1271) */
@@ -988,17 +991,24 @@ app.get('/react/runtime-config.js', sendRuntimeConfig)
 app.get('/runtime-config.js', sendRuntimeConfig)
 
 /* health */
-app.get('/health', asyncRoute(async (req, res) => { try { await pool.query('SELECT 1'); res.json({ ok: true, ts: Date.now() }) } catch { res.status(503).json({ ok: false }) } }))
+/* OPS N5: /health (Render's health check) and /ready share one bounded database
+   check, so they always agree on the database; /live is process liveness only. */
+app.get('/health', asyncRoute(async (req, res) => {
+  const db = await checkDatabase(pool)
+  res.set('Cache-Control', 'no-store').status(db.ok ? 200 : 503).json({ ok: db.ok, ts: Date.now(), ...(db.ok ? {} : { reason: db.reason }) })
+}))
+app.get('/live', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true, uptimeSeconds: Math.round(process.uptime()) }))
 /* Readiness: database. Market data is reported, not required: without fresh
    authoritative marks execution is suspended, which is a valid serving state. */
 async function readiness() {
-  let db = true; try { await pool.query('SELECT 1') } catch { db = false }
+  const dbCheck = await checkDatabase(pool), db = dbCheck.ok
   const now = Date.now()
   let fresh = 0, newest = null
   for (const [, m] of marketData.marks) { if (now - m.at < 5000) fresh++; newest = Math.max(newest ?? 0, m.at) }
   return {
     release: releaseCommit(),
-    api: { ok: true }, database: { ok: db },
+    api: { ok: true }, database: { ok: db, ...(db ? {} : { reason: dbCheck.reason }) },
+    pools: { api: poolHealth(pool), loop: poolHealth(loopPool, 3) },
     informationalCalendar: informationalCalendar.health(),
     engine: { role: hasRole(region, 'engine'), running: !!engine.running, lastPassAgeMs: engine.lastPassAt ? now - engine.lastPassAt : null },
     marketData: { role: hasRole(region, 'market-data'), markets: marketData.markets.size, freshMarks: fresh, newestMarkAgeMs: newest ? now - newest : null,
@@ -1069,10 +1079,11 @@ app.use((err, req, res, next) => {
      sequence or numeric value from the request) is a client error, never a
      500; the message is replaced, so nothing about the query leaks */
   if (typeof err.code === "string" && err.code.startsWith("22") && !err.status) {
-    console.warn("[request] data exception", err.code, req.method, req.path);
+    log('warn', 'request_data_exception', { requestId: req.id, method: req.method, path: req.path, error: err.code });
     err.status = 400; err.message = "invalid_request";
   }
-  if (!err.status) console.error(err);
+  /* OPS N5: one structured, redacted line with the request id; no query values */
+  if (!err.status) log('error', 'unhandled_error', { requestId: req.id, method: req.method, path: req.path, ...errorFields(err) });
   /* a browser navigation gets the themed error page with the same status */
   if (!res.headersSent && (req.method === 'GET' || req.method === 'HEAD') && /text\/html/.test(req.headers.accept || '')) {
     return sendError(res, err.status || 500, req.path.split('/')[1] || 'en');
