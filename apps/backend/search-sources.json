@@ -496,14 +496,14 @@
         "de": "Airdrop"
       },
       "description": {
-        "fa": "جایزهٔ نقدی ۱٬۰۰۰ تا ۵٬۰۰۰ دلاری برای خریداران چلنج.",
-        "en": "Cash rewards of $1,000 to $5,000 for challenge buyers.",
-        "ar": "مكافآت نقدية من 1,000 إلى 5,000 دولار لمشتري التحديات.",
-        "ru": "Денежные награды от $1,000 до $5,000 для покупателей челленджей.",
-        "zh-CN": "为挑战购买者提供 1,000 至 5,000 美元的现金奖励。",
-        "es": "Recompensas en efectivo de $1,000 a $5,000 para compradores de desafíos.",
-        "fr": "Récompenses en espèces de 1 000 $ à 5 000 $ pour les acheteurs de challenges.",
-        "de": "Geldprämien von $1,000 bis $5,000 für Challenge-Käufer."
+        "fa": "گیمیفیکیشن و چالش‌های فعالیت برای دارندگان حساب، همراه با جوایز نقدی.",
+        "en": "Gamified activity challenges for account holders, with cash rewards.",
+        "ar": "تحديات نشاط بأسلوب الألعاب لأصحاب الحسابات، مع مكافآت نقدية.",
+        "ru": "Игровые задания на активность для владельцев счетов с денежными наградами.",
+        "zh-CN": "面向账户持有者的游戏化活动挑战，提供现金奖励。",
+        "es": "Desafíos de actividad gamificados para titulares de cuentas, con premios en efectivo.",
+        "fr": "Défis d’activité ludiques pour les titulaires de compte, avec récompenses en espèces.",
+        "de": "Spielerische Aktivitäts-Challenges für Kontoinhaber mit Geldprämien."
       }
     },
     {
@@ -871,8 +871,8 @@
         "fa": "تغییرات برای توسعه‌دهندگان"
       },
       "text": {
-        "en": "2026 12 02 — launch blockers (source only) POST /tournaments/:slug/register needs the SIWE session and { acceptTerms: true, termsVersion } for the published tournament terms; it answers 201 { status: 'registered' }. No e mail and no /verify step. Earlier rows keep their e mail. GET /purchases/plans names termsVersion; POST /purchases/orders needs acceptTerms: true and that exact version (terms not accepted, 409 terms version mismatch, 409 terms not published). The order and its receipt record terms.version and terms.acceptedAt; older orders keep none. Admin API: outside the single owner bootst",
-        "fa": "تغییرات پیش از عرضه — ۲۰۲۶/۱۲/۰۲؛ فقط در کد POST /tournaments/:slug/register فقط نشست SIWE و { acceptTerms: true, termsVersion } قوانین منتشرشدهٔ مسابقه را می‌خواهد و 201 { status: 'registered' } برمی‌گرداند. ایمیل و مرحلهٔ /verify حذف شده است؛ ردیف‌های قدیمی ایمیل خود را نگه می‌دارند. GET /purchases/plans مقدار termsVersion را برمی‌گرداند و POST /purchases/orders به acceptTerms: true و همان نسخه نیاز دارد (terms not accepted، 409 terms version mismatch، 409 terms not published). سفارش و رسید آن terms.version و terms.acceptedAt را ثبت می‌کنند؛ سفارش‌های قبلی چیزی ندارند. API مدیریت: خارج از حا"
+        "en": "2026 12 03 — Open Oracle market overview (source only) GET /api/oracle/overview (60 requests/min, cached 15 s) returns { source: 'open oracle', updated, stale, data }. Each row of data is one Openfund catalog market: symbol, base, quote, group, isOpen, price (null while the composite is stale), prevDay, change, dayVolume (24 h USD notional from the joined price sources), openInterest (long + short USD), funding (hourly long rate) and maxLeverage. The Market Heatmap reads only this endpoint. 2026 12 02 — launch blockers (source only) POST /tournaments/:slug/register needs the SIWE session and {",
+        "fa": "نمای کلی بازار Open Oracle — ۲۰۲۶/۱۲/۰۳؛ فقط در کد GET /api/oracle/overview (۶۰ درخواست در دقیقه، کش ۱۵ ثانیه) مقدار { source: 'open oracle', updated, stale, data } را برمی‌گرداند. هر ردیف data یک بازار فهرست اوپن‌فاند است: symbol، base، quote، group، isOpen، price (تا وقتی قیمت ترکیبی کهنه است null)، prevDay، change، dayVolume (حجم دلاری ۲۴ ساعته از منابع قیمت همان بازار)، openInterest (مجموع لانگ و شورت به دلار)، funding (نرخ ساعتی لانگ) و maxLeverage. نقشهٔ حرارتی بازار فقط از همین مسیر می‌خواند. تغییرات پیش از عرضه — ۲۰۲۶/۱۲/۰۲؛ فقط در کد POST /tournaments/:slug/register فقط نشست SIWE و { "
       }
     }
   ]

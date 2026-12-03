@@ -215,6 +215,8 @@ export function megaBannerArt(kind: MegaBannerKind): SVGSVGElement {
       [22, 62, 12, 58, 78, false], [30, 56, 10, 52, 70, true], [38, 58, 8, 54, 70, false], [46, 50, 12, 46, 66, true],
       [54, 46, 8, 42, 58, true], [62, 48, 10, 44, 62, false], [70, 40, 12, 36, 56, true], [78, 34, 10, 30, 48, true],
       [86, 36, 8, 32, 48, false], [94, 28, 12, 24, 44, true]]
+    /* the candles form the window's chart (one group, measured by the banner test) */
+    const chart = document.createElementNS(SVG_NS, 'g'); chart.setAttribute('class', 'mega-art-candles'); svg.append(chart)
     candles.forEach(([x, top, h, w0, w1, up], i) => {
       const g = document.createElementNS(SVG_NS, 'g')
       g.setAttribute('class', `mega-art-candle ${up ? 'is-up' : 'is-down'}`); g.setAttribute('style', `--i:${i}`)
@@ -223,7 +225,7 @@ export function megaBannerArt(kind: MegaBannerKind): SVGSVGElement {
         for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
         g.append(el)
       }
-      svg.append(g)
+      chart.append(g)
     })
     add('path', { d: 'M104 20v69', class: 'mega-art-line' })
     for (let i = 0; i < 3; i++) add('rect', { x: 109, y: 26 + i * 8, width: 32 - i * 6, height: 3, rx: 1.5, class: 'mega-art-field' })

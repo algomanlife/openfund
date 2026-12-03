@@ -96,10 +96,12 @@ button.mega-tile{width:100%;font:inherit;font-family:var(--ds-font-sans,'Ubuntu'
   color:#04140c;background:var(--mint,#82e7bd)}
 html[data-theme=light] .mega-badge{color:#fff}
 /* "Hot" badge (Airdrop): warm gradient with a soft glow pulse; static under reduced motion */
-.mega-badge.is-hot{position:relative;color:#1a0a02;background:linear-gradient(135deg,#ffb35c,#ff6a3d);box-shadow:0 0 0 0 #ff6a3d66;animation:mega-hot 2.2s ease-out infinite}
+.mega-badge.is-hot{position:relative;color:#1a0a02;background:linear-gradient(135deg,#ffb35c,#ff6a3d)}
+/* the pulse ring animates transform and opacity only */
+.mega-badge.is-hot::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #ff6a3d99;pointer-events:none;animation:mega-hot 2.2s ease-out infinite}
 .mega-badge.is-hot::before{content:'🔥';margin-inline-end:3px;font-size:9.5px}
-@keyframes mega-hot{0%{box-shadow:0 0 0 0 #ff6a3d66}70%{box-shadow:0 0 0 7px #ff6a3d00}100%{box-shadow:0 0 0 0 #ff6a3d00}}
-@media (prefers-reduced-motion:reduce){.mega-badge.is-hot{animation:none}}
+@keyframes mega-hot{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.35,1.6)}}
+@media (prefers-reduced-motion:reduce){.mega-badge.is-hot::after{animation:none;opacity:0}}
 html[data-theme=light] .mega-badge.is-hot{color:#1a0a02}
 .mega-text small.mega-countdown{color:var(--mint,#82e7bd);font-variant-numeric:tabular-nums}
 .mega-banner.is-flamingo{padding:0;gap:0;align-content:start;border-color:color-mix(in srgb,var(--flamingo,#f4a3b8) 45%,transparent);

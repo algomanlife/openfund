@@ -266,7 +266,7 @@ async function walletDisclosureFits(page){
    check(prefix+' Forex Factory description',(await calendar.innerText()).includes(locale==='fa'?'تقویم اقتصادی فارکس فکتوری':'Forex Factory economic calendar'));
    check(prefix+' obsolete news footer removed',await page.locator('.credits-row a[href*="tradingview"]').count()===0);
    check(prefix+' redundant external label removed',!(/منبع خارجی|External resource/.test(await calendar.innerText())));
-   check(prefix+' eight service references incl. Render, Bitpin, Hyperliquid and Arbitrum Sepolia',await page.locator('.credits-row .render-credit').count()===8&&await page.locator('.credits-row a[href="https://hyperliquid.xyz"]').count()===1&&await page.locator('.credits-row a[href="https://bitpin.ir"]').count()===1&&await page.locator('.credits-row a[href="https://render.com"]').count()===1&&await page.locator('.credits-row a[href="https://liara.ir"]').count()===0);
+   check(prefix+' eight service references incl. Render, Bitpin, Reown and Arbitrum Sepolia',await page.locator('.credits-row .render-credit').count()===8&&await page.locator('.credits-row a[href="https://reown.com"]').count()===1&&await page.locator('.credits-row a[href="https://bitpin.ir"]').count()===1&&await page.locator('.credits-row a[href="https://render.com"]').count()===1&&await page.locator('.credits-row a[href="https://liara.ir"]').count()===0);
    check(prefix+' public native surfaces',await nativeSurfaces(page,'html,body,header,.faq-item,.faq-help,.navlinks.open',theme));
    await whiteCanvas(page,'html,body,#root,main,.information-page',theme);
    await readableText(page,PUBLIC_TEXT,theme);

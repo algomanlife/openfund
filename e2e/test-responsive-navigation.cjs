@@ -188,13 +188,12 @@ async function challengesPage(browser) {
     check(`${tag}: Telegram destination`, (await telegram.evaluateAll(links => links.map(a => a.getAttribute('href')))).every(href => href === TELEGRAM));
     check(`${tag}: safe external link`, (await telegram.evaluateAll(links => links.every(a => a.target === '_blank' && a.rel === 'noopener noreferrer'))));
     check(`${tag}: official Telegram icon`, await page.locator('.telegram-community img[src$="telegram-logo.svg"]').count() === 2);
-    // Task 02: nine providers (ADR 0063 adds Arbitrum Sepolia), balanced rows
+    // Eight providers (ADR 0063 Arbitrum Sepolia; Reown replaces Hyperliquid, 2026-12-03), balanced rows
     const credits = await page.locator('.credits-row > a').evaluateAll(cards => cards.map(card => ({ name: card.querySelector('b')?.textContent, href: card.getAttribute('href'), top: Math.round(card.getBoundingClientRect().top), desc: card.querySelector('.service-description')?.textContent })));
-    check(`${tag}: nine service providers`, credits.length === 9, credits.map(c => c.name).join(','));
-    const hl = credits.find(c => c.name === 'Hyperliquid');
-    check(`${tag}: Hyperliquid card links to hyperliquid.xyz`, hl?.href === 'https://hyperliquid.xyz');
-    const expected = { fa: 'داده‌های بازار و عمق نقدینگی', en: 'Market data & liquidity depth', ar: 'بيانات السوق وعمق السيولة' }[locale];
-    check(`${tag}: Hyperliquid description localized`, hl?.desc?.trim() === expected, hl?.desc);
+    check(`${tag}: eight service providers`, credits.length === 8, credits.map(c => c.name).join(','));
+    const rw = credits.find(c => c.name === 'Reown');
+    check(`${tag}: Reown card links to reown.com`, rw?.href === 'https://reown.com');
+    check(`${tag}: no Hyperliquid credit`, !credits.some(c => c.name === 'Hyperliquid'));
     const rows = Object.values(credits.reduce((acc, c) => ((acc[c.top] = (acc[c.top] || 0) + 1), acc), {}));
     if (width >= 1280) check(`${tag}: one provider row on desktop`, rows.length === 1, rows.join('/'));
     check(`${tag}: no orphaned provider`, rows.length === 1 || Math.min(...rows) > 1, rows.join('/'));

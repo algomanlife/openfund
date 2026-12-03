@@ -33,7 +33,7 @@ const measure = () => {
   const badges = [...card.querySelectorAll('.mega-platform')]
   return {
     card: box(card), sections: box(q('#website-resources .mega-sections')),
-    window: box(card.querySelector('.mega-art-window')), chart: box(card.querySelector('.mega-art-chart')),
+    window: box(card.querySelector('.mega-art-window')), chart: box(card.querySelector('.mega-art-candles')),
     button: box(card.querySelector('.mega-art-button')), art: box(card.querySelector('.mega-banner-art')), title: box(card.querySelector('.mega-banner-copy b')),
     copy: box(card.querySelector('.mega-banner-copy')), row: box(card.querySelector('.mega-platforms')),
     nested: card.querySelectorAll('a a').length, cardIsLink: card.tagName === 'A',

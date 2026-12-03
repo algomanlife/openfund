@@ -98,7 +98,10 @@ async function functional(browser){
   check('Rejected connection is visible and does not authenticate',(await call(page,'/auth/me')).status===401);
   await connect(page);
   await page.goto(BASE+'/fa/prop/dashboard');
-  await page.getByLabel('محصول',{exact:true}).selectOption('perpetual');
+  /* Perpetual is hidden from users (owner decision 2026-12-03): no product
+     selector is offered; its routes stay reachable by URL for these checks. */
+  check('No Perpetual product selector is offered',await page.getByLabel('محصول',{exact:true}).count()===0);
+  await page.goto(BASE+'/fa/perpetual/dashboard');
   await page.waitForURL(/perpetual\/dashboard/);
   await page.evaluate(()=>window.completionWallet.rejectSign());
   await (await walletButton(page, 'Sign in')).click();
@@ -119,7 +122,7 @@ async function functional(browser){
   check('Read-only execution limitation is visible',(await frame.locator('#account-feed-state').innerText()).match(/execution is not enabled|فعال نیست/));
   await page.reload();await (await walletButton(page, 'Account')).waitFor();
   check('EIP-6963 connection and SIWE session reconnect after reload',true);
-  await page.getByLabel('محصول',{exact:true}).selectOption('prop');
+  await page.goto(BASE+'/fa/prop/trade');
   await page.waitForURL(/prop\/trade/);
   /* Arbitrum-only: switching product never changes the wallet network */
   await page.waitForFunction(()=>window.completionWallet.network()==='0xa4b1');
