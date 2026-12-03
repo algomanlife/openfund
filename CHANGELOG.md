@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS N4: Backstage and `launch:check` detect a stopped payment watcher, notification relay or calendar refresh and a chain-records queue that does not drain, from what each worker records; in-app alerts only.
 - OPS C7: a CSRF, CORS, header and CSP matrix covers every state-changing backend route, look-alike origins, every response kind and Backstage; the current implementation passes it unchanged.
 - OPS C8: an IDOR matrix inventories every user endpoint that names an object and tests each with another wallet (43 tests); no ownership defect found, and the security suite's pending-order fixture now really creates a pending order.
 - OPS D5: financial evidence is append-only in the database — 19 tables refuse TRUNCATE, `audit_log`, `profit_share_allocations` and `treasury_snapshots` refuse UPDATE and DELETE, and each admin financial audit row records the operator and session its credential proved (additive schema change).
