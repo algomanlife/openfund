@@ -102,8 +102,8 @@ html[data-theme='light'] .rk-chip-bal { color: #6b7a70 }
 .rk-chevron { flex:0 0 auto; opacity:.7; transition:transform .18s; }
 .rk-account-menu[open] .rk-chevron { transform:rotate(180deg); }
 .rk-account-controls {
-  position:fixed; top:var(--menu-top, 56px); left:var(--menu-left, max(12px, calc(100vw - 260px))); right:auto; z-index:1200;
-  max-height:calc(100vh - 24px); overflow:auto; transform-origin:top center; animation:rk-menu-in .16s ease-out;
+  position:absolute; top:calc(100% + 8px); right:0; z-index:1200;
+  transform-origin:top center; animation:rk-menu-in .16s ease-out;
   display:flex; flex-direction:column; align-items:stretch; gap:12px;
   width:248px; max-width:calc(100vw - 24px); padding:12px; box-sizing:border-box;
   background:#0d1511f2; color:#e6eee9; border:1px solid #ffffff25; border-radius:12px; backdrop-filter:blur(14px);
