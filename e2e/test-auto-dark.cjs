@@ -43,6 +43,8 @@ async function runAutoDark({ configureContext = async () => {} } = {}) {
       }
     }
     if (trade) {
+      /* after a reload the workspace iframe attaches a moment later: wait for it */
+      await page.waitForFunction(() => !!document.querySelector('iframe.of-trading-workspace')?.contentWindow?.__openfundChart?.chart, null, { timeout: 60000 })
       const frame = page.frames().find(frame => frame.parentFrame());
       await frame.waitForFunction(() => !!window.__openfundChart?.chart);
       await frame.waitForFunction(expected => document.documentElement.dataset.theme === expected &&
