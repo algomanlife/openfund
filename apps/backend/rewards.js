@@ -53,6 +53,7 @@ import { ChallengeService, normalizeRules, DAY_UTC3_OFFSET_MS } from './evaluati
 import { adminAuth, adminActor, requireStepUp } from './admin-auth.js'
 import { strikeAdjustedSplit, tradeIdeas, newsDeductions } from './model-rules.js'
 import { calendarCovered, restrictedEvents, positionNets, isFundedStage } from './conduct.js'
+import { routeLimit } from './rate-limit-store.js'
 
 export const LEGACY_CYCLES = { biweekly: 14, monthly: 30 }
 const DAY_MS = 86_400_000
@@ -349,7 +350,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
        LEFT JOIN challenge_reviews r ON r.challenge_id=c.id
       WHERE c.user_id=$1 ORDER BY c.created_at DESC LIMIT 100`, [userId])
 
-  router.get('/rewards/status', limit(240), requireAuth, wrap(async (req, res) => {
+  router.get('/rewards/status', routeLimit(240), requireAuth, wrap(async (req, res) => {
     const { rows } = await ownChallenges(req.user.user_id)
     const { rows: [owner] } = await pool.query('SELECT wallet_address FROM openfund_users WHERE id=$1', [req.user.user_id])
     const reviews = rows.filter(c => c.status === 'passed' && c.stage >= 1 && c.stage === Number(c.rules_snapshot?.phases ?? 0) && !c.rules_snapshot?.free)
@@ -451,7 +452,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
     } finally { client.release() }
   }))
 
-  router.post('/withdrawals/:id/cancel', limit(30), requireAuth, wrap(async (req, res) => {
+  router.post('/withdrawals/:id/cancel', routeLimit(30), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'withdrawal_not_found')
     const client = await pool.connect()
     try {
