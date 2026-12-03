@@ -78,6 +78,7 @@ import { regionConfig, hasRole, assertDatabaseRegion, httpRoleGate, statusBody, 
 import { cmsSnapshotRoutes, cmsSnapshotOrigin } from './cms-snapshot.js'
 import { marketFundingRoutes, sampleFunding } from './market-funding.js'
 import { adminAuth, adminActor } from './admin.js'
+import { requireStepUp } from './admin-auth.js'
 import { limiter, routeLimit, configureRateLimitStore, sweepRateLimits } from './rate-limit-store.js'
 import { configureAdminOperators, operatorAdminRoutes } from './admin-operators.js'
 import { internalTokenGuard, sweepExpiredAuth } from './auth-hygiene.js'
@@ -928,7 +929,7 @@ app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
 const informationalCalendar = forexFactoryCalendar({ pool })
 app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool, service: informationalCalendar }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
-app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter }))
+app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter, requireStepUp }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
 /* same-origin public CMS content with a last-known-good snapshot on the single runtime */
 const cmsSnapshot = cmsSnapshotRoutes({ pool, origin: cmsSnapshotOrigin(process.env) })

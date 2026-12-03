@@ -10,6 +10,7 @@ import { paymentChains, paymentReadinessReport } from '../../apps/backend/purcha
 import { paymentMethodSettings } from '../../apps/backend/payment-ledger.js';
 import { chainRecordsConfig } from '../../apps/backend/chain-records.js';
 import { BUILT_IN_TERMS_VERSION } from '../../apps/backend/terms.js';
+import { workerHealth } from '../../apps/backend/worker-health.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const requireBackend = createRequire(new URL('../../apps/backend/package.json', import.meta.url));
@@ -145,6 +146,9 @@ export async function launchCheck({ origin = null, env = process.env, fetchImpl 
         report.payment = paymentReadinessReport(env, { methods });
         report.payment.methods = Object.fromEntries(Object.entries(methods).map(([k, v]) => [k, { enabled: v.enabled, source: v.source }]));
         report.watcher = await watcherHealth(client, chains);
+        /* OPS N4: every background worker, from the database, in the same read-only transaction */
+        report.workers = await workerHealth(client, { kinds: ['certificate', 'certificate_status', 'trade',
+          ...(cfg.imageAddress ? ['certificate_image'] : []), ...(cfg.accountAddress ? ['account'] : [])] });
       }
     } catch { report.issues.push('database_read_failed'); }
     finally { await client.query('ROLLBACK').catch(() => {}); await client.end().catch(() => {}); }
@@ -157,6 +161,8 @@ export async function launchCheck({ origin = null, env = process.env, fetchImpl 
   for (const [name, value] of Object.entries(report.chainConfiguration.contracts)) if (!value) report.issues.push(`CHAIN_RECORDS_${name.toUpperCase()}_ADDRESS_unset`);
   if (report.news.reachesAhead !== true) report.issues.push('news_coverage_ahead_unverified_or_insufficient');
   if (report.chainWorker.state !== 'running') report.issues.push(`chain_worker_${report.chainWorker.state}`);
+  for (const w of report.workers ?? []) if (!['running', 'idle'].includes(w.state)) report.issues.push(`worker_${w.worker}_${w.state}`);
+  if (env.DATABASE_URL && !report.workers) report.issues.push('workers_unverified');
   if (!report.watcher?.length || report.watcher.some(w => w.state !== 'recent_success')) report.issues.push('payment_watcher_unverified_or_stale');
   if (report.chains.some(c => c.rpc !== 'reachable' || (c.token && c.actualDecimals === null) || c.decimalsMatch === false)) report.issues.push('payment_rpc_or_decimals_not_ready');
   if (report.migration && (report.migration.missingTables.length || !report.migration.termsColumns || !report.migration.termsCheck || !report.migration.tournamentEmailNullable)) report.issues.push('migration_incomplete');
