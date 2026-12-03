@@ -1,6 +1,6 @@
 /**
  * Engine-level conduct enforcement (rules snapshot v3, owner decisions
- * D1–D8) on real PostgreSQL: sales gate, verified calendar import, Instant
+ * D1–D8) on real PostgreSQL: sales gate (feed health, ADR 0079), single-source calendar, Instant
  * weekend / news / open-risk / trade-idea / profitable-day breaches,
  * inactivity on idle evaluation accounts, strikes, pre-trade refusals, the
  * funded daily auto-close, D6 leverage and immutability of older snapshots.
@@ -9,14 +9,15 @@
  */
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
-import express from 'express'
 import pg from 'pg'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { Engine } from '../engine.js'
 import { ChallengeService, normalizeRules } from '../evaluation.js'
-import { ConductService, validateCalendarImport, calendarAdminRoutes } from '../conduct.js'
+import * as conductModule from '../conduct.js'
+import { RULE_SOURCE } from '../news-coverage.js'
+const { ConductService } = conductModule
 import { propMaxLeverage, planLeverageCap } from '../prop-leverage.js'
 import { PLAN_SEEDS } from '../plan-catalog.js'
 
@@ -39,11 +40,11 @@ execFileSync(process.execPath, [fileURLToPath(new URL('../migrate.js', import.me
   env: { ...process.env, DATABASE_URL: isolatedUrl.href, FOOTPRINT_DATABASE_URL: isolatedUrl.href }, stdio: ['ignore', 'ignore', 'inherit'],
 })
 const pool = new pg.Pool({ connectionString: isolatedUrl.href })
-const TOKEN = 'conduct-test-token-0123456789'
 const T = s => Date.parse(s)
 const DAY = 86_400_000
 const plans = {}
-const SOURCE = `test-calendar-${Date.now()}`
+/* the one rule-calendar source (ADR 0079); this suite has its own database */
+const SOURCE = RULE_SOURCE
 
 class FakeMarket {
   constructor() { this.prices = new Map([['EUR/USD', '1.1'], ['BTC/USD', '60000'], ['GBP/JPY', '190']]) }
@@ -89,7 +90,7 @@ async function position(ch, { market = 'EUR/USD', side = 'long', openedAt, close
 const status = async ch => (await pool.query('SELECT status FROM openfund_challenges WHERE id=$1', [ch.id])).rows[0].status
 const violation = async ch => (await pool.query(`SELECT detail FROM challenge_events WHERE challenge_id=$1 AND kind='violation' ORDER BY id DESC LIMIT 1`, [ch.id])).rows[0]?.detail?.violations?.map(v => v.rule) ?? []
 async function coverage(from, to, events = []) {
-  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ($1,$2,$3,$4,'test')`, [SOURCE, new Date(from).toISOString(), new Date(to).toISOString(), events.length])
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor, imported_at) VALUES ($1,$2,$3,$4,'test',$5)`, [SOURCE, new Date(from).toISOString(), new Date(to).toISOString(), events.length, new Date(clock.now).toISOString()])
   for (const e of events) await pool.query(`INSERT INTO economic_events (source, external_id, title, currency, kind, impact, restricted, starts_at, ends_at) VALUES ($1,$2,$3,$4,$5,'high',true,$6,$7)`,
     [SOURCE, `${e.id}-${Math.random()}`, e.title || 'test event', e.currency, e.kind || 'release', e.startsAt, e.endsAt ?? null])
 }
@@ -106,42 +107,32 @@ after(async () => {
   try { await drop.query(`DROP DATABASE IF EXISTS "${isolatedDb}" WITH (FORCE)`) } finally { await drop.end() }
 })
 
-test('C1 plans whose rules need news data are not sold without verified calendar coverage', async () => {
-  clock.now = T('2031-03-03T12:00:00Z') /* a period no import covers */
+test('C1 news-dependent plans sell while the automatic retrieval is fresh (ADR 0079), never from an operator row', async () => {
+  clock.now = T('2031-03-03T12:00:00Z') /* no automatic retrieval recorded yet */
   for (const slug of ['standard', 'one-phase', 'instant']) assert.deepEqual(await conduct.salesBlockers(plans[slug].configuration), ['news_calendar_unavailable'], slug)
   assert.deepEqual(await conduct.salesBlockers(plans['free-trial'].configuration), [])
-  await coverage(clock.now - 2 * 3_600_000, clock.now + 6 * DAY)
-  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'coverage must reach 7 days ahead')
-  await coverage(clock.now - 2 * 3_600_000, clock.now + 8 * DAY)
+  /* a historical operator row is inert: it neither sells nor covers */
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor, imported_at) VALUES ('licensed-feed',$1,$2,0,'operator:qa',$3)`,
+    [new Date(clock.now - DAY).toISOString(), new Date(clock.now + 30 * DAY).toISOString(), new Date(clock.now).toISOString()])
+  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'operator rows are inert')
+  const inst = normalizeRules(plans.instant.configuration)
+  assert.equal(await conduct.preTradeBlock(pool, { rules: inst, market: 'EUR/USD', now: clock.now }), 'news_calendar_unavailable', 'operator coverage never enforces')
+  /* today's export window only (no 7-day horizon): sellable */
+  await coverage(clock.now - 2 * 3_600_000, clock.now + 3 * 3_600_000)
   for (const slug of ['standard', 'one-phase', 'instant']) assert.deepEqual(await conduct.salesBlockers(plans[slug].configuration), [], slug)
+  /* the last retrieval ages past the limit (default 60 min): sales close */
+  clock.now += 61 * 60_000
+  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'stale feed')
+  clock.now -= 2 * 60_000
+  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), [], 'within 60 minutes')
+  const strict = new ConductService(pool, { now: () => clock.now, env: { NEWS_CALENDAR_MAX_AGE_MINUTES: '30' } })
+  assert.deepEqual(await strict.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'configurable limit')
 })
 
-test('C2 calendar import: coverage bounds, event validation, only high-impact can be restricted', async () => {
-  const base = { source: 'licensed-feed', coversFrom: '2026-07-06T00:00:00Z', coversTo: '2026-07-13T00:00:00Z' }
-  const ok = validateCalendarImport({ ...base, events: [
-    { externalId: 'a', title: 'CPI', currency: 'USD', kind: 'release', impact: 'high', restricted: true, startsAt: '2026-07-08T12:30:00Z' },
-    { externalId: 'b', title: 'Retail sales', currency: 'EUR', kind: 'release', impact: 'medium', restricted: true, startsAt: '2026-07-08T09:00:00Z' },
-    { externalId: 'c', title: 'Chair speech', currency: 'USD', kind: 'speech', impact: 'high', restricted: true, startsAt: '2026-07-09T14:00:00Z', endsAt: '2026-07-09T15:00:00Z' },
-  ] })
-  assert.deepEqual(ok.events.map(e => e.restricted), [true, false, true])
-  for (const [bad, err] of [
-    [{ ...base, coversTo: base.coversFrom, events: [] }, 'invalid_coverage'],
-    [{ ...base, coversTo: '2026-10-01T00:00:00Z', events: [] }, 'invalid_coverage'],
-    [{ ...base, events: [{ externalId: 'x', title: 'CPI', currency: 'USD', kind: 'release', impact: 'high', startsAt: '2026-07-20T12:00:00Z' }] }, 'invalid_event'],
-    [{ ...base, events: [{ externalId: 'x', title: 'CPI', currency: 'usd', kind: 'release', impact: 'high', startsAt: '2026-07-08T12:00:00Z' }] }, 'invalid_event'],
-    [{ ...base, events: [{ externalId: 'x', title: 'CPI', currency: 'USD', kind: 'release', impact: 'high', startsAt: '2026-07-08T12:00:00Z' }, { externalId: 'x', title: 'CPI', currency: 'USD', kind: 'release', impact: 'high', startsAt: '2026-07-08T12:00:00Z' }] }, 'duplicate_event'],
-  ]) assert.throws(() => validateCalendarImport(bad), new RegExp(err))
-  process.env.ADMIN_API_TOKEN = TOKEN
-  const app = express(); app.use(express.json({ limit: '2mb' })); app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
-  app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.message }))
-  const server = app.listen(0); const url = `http://127.0.0.1:${server.address().port}/admin/calendar`
-  try {
-    const anon = await fetch(url + '/status'); assert.equal(anon.status, 403)
-    const imp = await fetch(url + '/import', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}`, 'x-admin-actor': 'qa ops' }, body: JSON.stringify({ ...base, source: SOURCE, events: [] }) })
-    assert.equal(imp.status, 200)
-    const noActor = await fetch(url + '/import', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ ...base, events: [] }) })
-    assert.equal(noActor.status, 400)
-  } finally { server.close() }
+test('C2 the operator calendar import is removed (ADR 0079)', () => {
+  /* no import validator, router or limits, and no seven-day horizon remain exported */
+  const left = Object.keys(conductModule).filter(name => /calendarimport|calendaradmin|max_import|max_coverage|coverage_ahead/i.test(name))
+  assert.deepEqual(left, [])
 })
 
 test('C3 Instant: holding a position into the weekend is a hard breach', async () => {

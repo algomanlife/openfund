@@ -59,7 +59,8 @@ import { certificateRoutes, certificateAdminRoutes } from './certificates.js'
 import { trialRoutes } from './trials.js'
 import { ChainRecorder, chainRecordRoutes } from './chain-records.js'
 import { createRadar, radarRoutes } from './radar.js'
-import { calendarAdminRoutes, ConductService } from './conduct.js'
+import { ConductService } from './conduct.js'
+import { RULE_SOURCE } from './news-coverage.js'
 import { informationalCalendarRoutes } from './economic-calendar.js'
 import { forexFactoryCalendar, startForexFactoryRefresh } from './forexfactory.js'
 import { createTestClock } from './test-clock.js'
@@ -234,7 +235,7 @@ app.use('/products', express.json({ limit: '2mb' }))
 app.use('/auth/profile', express.json({ limit: '512kb' })) /* avatar data URLs */
 app.use('/chart/workspaces', express.json({ limit: '256kb' }))
 app.use('/admin/migration/firms', express.json({ limit: '300kb' })) /* firm logos (≤ 200 KB, base64) */
-app.use('/admin/calendar', express.json({ limit: '2mb' })) /* operator calendar imports (≤ 5,000 events) */ /* chart workspace entries (200 KB cap per entry) */
+/* chart workspace entries (200 KB cap per entry) */
 /* the DePay callback is signed over its exact bytes: keep the raw body for that one route */
 /* DePay signs the exact request bytes: keep the raw body for its routes */
 /* every DePay-signed path (canonical + aliases), from purchases.js */
@@ -772,18 +773,21 @@ app.get("/trading/stream", tradingAuth, async (req, res) => {
    even in test deployments (constant-time compare; see auth-hygiene.js). */
 const internalAuth = internalTokenGuard()
 if (testMode) {
-  /* test-mode calendar fixture: sales of news-dependent plans need verified
-     calendar coverage (conduct.js). SIM_TEST_MODE + test database only;
-     an empty, clearly labelled import that never exists in production. */
-  pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor)
-              SELECT 'sim-test-mode', now() - interval '1 day', now() + interval '60 days', 0, 'sim-test-mode'
-               WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE source='sim-test-mode' AND covers_to > now() + interval '30 days')`)
-    .catch(e => console.error('[test-mode] calendar fixture failed', e.message))
+  /* test-mode calendar fixture (ADR 0079): automatic-source coverage with no
+     events, so disposable test databases keep selling news-dependent plans.
+     SIM_TEST_MODE + test database only (the refresh never runs there); a
+     production server never reaches this block. Its retrieval time stays
+     fresh while the test server runs. */
+  const coverTest = (at = null) => pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor, imported_at)
+              SELECT $1, coalesce($2::timestamptz, now()) - interval '1 day', coalesce($2::timestamptz, now()) + interval '60 days', 0, 'sim-test-mode', coalesce($2::timestamptz, now())
+               WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE source = $1
+                                    AND covers_from <= coalesce($2::timestamptz, now()) - interval '2 hours'
+                                    AND covers_to >= coalesce($2::timestamptz, now()) + interval '30 days')`, [RULE_SOURCE, at == null ? null : new Date(at).toISOString()])
+  const freshenTest = () => pool.query(`UPDATE economic_calendar_coverage SET imported_at = greatest(imported_at, now()) WHERE source = $1 AND actor = 'sim-test-mode'`, [RULE_SOURCE])
+  coverTest().then(freshenTest).catch(e => console.error('[test-mode] calendar fixture failed', e.message))
+  setInterval(() => freshenTest().catch(() => {}), 5 * 60_000).unref()
   /* the same empty test-mode coverage, around the pinned conduct clock */
-  const coverPinned = at => pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor)
-              SELECT 'sim-test-mode', $1::timestamptz - interval '1 day', $1::timestamptz + interval '60 days', 0, 'sim-test-mode'
-               WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE covers_from <= $1::timestamptz - interval '2 hours'
-                                    AND covers_to >= $1::timestamptz + interval '8 days')`, [new Date(at).toISOString()])
+  const coverPinned = at => coverTest(at)
   if (testClock.state().pinned) coverPinned(testClock.now()).catch(e => console.error('[test-mode] clock coverage failed', e.message))
   /* test-only conduct clock seam: { at: ISO | epoch ms } pins the conduct
      clock (frozen), { at: null } returns it to its start-up state */
@@ -925,7 +929,6 @@ await ensureTournamentSeed(pool).catch(e => console.error('[tournament] seed', e
 app.use(tournamentRoutes({ pool, requireAuth, limit, audit }))
 app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
-app.use('/admin/calendar', calendarAdminRoutes({ pool, conduct }))
 const informationalCalendar = forexFactoryCalendar({ pool })
 app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool, service: informationalCalendar }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))

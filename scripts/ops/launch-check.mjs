@@ -108,7 +108,8 @@ function newsCoverage(mode) {
   const r = spawnSync('npm', ['run', '--silent', 'ops:news-coverage', '--', ...mode], { cwd: root, encoding: 'utf8', timeout: 45000, maxBuffer: 1024 * 1024 });
   try {
     const b = JSON.parse(r.stdout);
-    return { exitCode: r.status, coverageAheadDays: b.coverageAheadDays, reachesAhead: b.reachesAhead ?? null,
+    return { exitCode: r.status, feedFresh: b.feedFresh ?? null, todayCovered: b.todayCovered ?? null,
+      lastRetrievalAgeMinutes: Number.isFinite(b.lastRetrievalAgeMinutes) ? b.lastRetrievalAgeMinutes : null,
       coveredUntil: Number.isFinite(Date.parse(b.coveredUntil)) ? b.coveredUntil : null,
       windows: Array.isArray(b.ruleCoverage) ? b.ruleCoverage.map(w => ({ from: Number.isFinite(Date.parse(w.from)) ? w.from : null, to: Number.isFinite(Date.parse(w.to)) ? w.to : null })) : null,
       plans: (b.plans ?? []).map(p => ({ slug: /^[a-z0-9-]+$/.test(p.slug) ? p.slug : 'invalid_slug', available: p.available === true,
@@ -159,7 +160,7 @@ export async function launchCheck({ origin = null, env = process.env, fetchImpl 
     reasons: [...p.reasons, ...(!report.payment.paymentsEnabled ? ['settlement_not_ready'] : []), ...(methodsOn === false ? ['all_payment_methods_disabled'] : [])] }));
   if (report.terms?.issue) report.issues.push(report.terms.issue);
   for (const [name, value] of Object.entries(report.chainConfiguration.contracts)) if (!value) report.issues.push(`CHAIN_RECORDS_${name.toUpperCase()}_ADDRESS_unset`);
-  if (report.news.reachesAhead !== true) report.issues.push('news_coverage_ahead_unverified_or_insufficient');
+  if (report.news.feedFresh !== true) report.issues.push('news_calendar_feed_unverified_or_stale');
   if (report.chainWorker.state !== 'running') report.issues.push(`chain_worker_${report.chainWorker.state}`);
   for (const w of report.workers ?? []) if (!['running', 'idle'].includes(w.state)) report.issues.push(`worker_${w.worker}_${w.state}`);
   if (env.DATABASE_URL && !report.workers) report.issues.push('workers_unverified');

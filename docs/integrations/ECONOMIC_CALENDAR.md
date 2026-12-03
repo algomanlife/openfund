@@ -96,6 +96,15 @@ and the proven window to `economic_calendar_coverage` under the source
 [ADR 0074](../decisions/0074-news-rule-calendar.md)). Only High impact is
 restricted. The rules, the news windows and the plans are unchanged.
 
+This retrieval is the only rule-calendar source
+([ADR 0079](../decisions/0079-single-source-news-calendar.md)): there is no
+operator import, and earlier operator rows are inert. The export window alone
+proves coverage when the HTML week pages are refused. News-dependent plans sell
+while the last automatic retrieval is within `NEWS_CALENDAR_MAX_AGE_MINUTES`
+(default 60); outside proven coverage the rules stay conservative (pre-trade
+refusal, `news_unverified`, reward ineligibility). `npm run ops:news-coverage`
+reports today's coverage and the last retrieval age.
+
 The terminal uses existing workspace colors, light/dark themes and responsive
 RTL styles. Filters and column labels have eight translations in the existing
 CMS pipeline. Event translations select available localized title/description

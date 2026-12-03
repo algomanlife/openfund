@@ -1,5 +1,6 @@
 /**
- * Forex Factory retrieval -> trading-rule calendar -> sales gate (ADR 0074) on
+ * Forex Factory retrieval -> trading-rule calendar -> sales gate (ADR 0074,
+ * ADR 0079: the retrieval is the only source; sales follow feed health) on
  * its own disposable PostgreSQL database. Events are synthetic; the real purchase
  * router runs with a complete payment configuration.
  */
@@ -12,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { randomBytes } from 'node:crypto'
 import { applyNewsRetrieval, coverageWindow, retrievedWindows, NEWS_SOURCE, RULE_SOURCE } from '../news-coverage.js'
 import { forexFactoryCalendar } from '../forexfactory.js'
-import { ConductService, COVERAGE_AHEAD_DAYS } from '../conduct.js'
+import { ConductService } from '../conduct.js'
 import { purchaseRoutes, paymentsReady } from '../purchases.js'
 import { normalizeRules } from '../evaluation.js'
 import { PLAN_SEEDS } from '../plan-catalog.js'
@@ -187,9 +188,53 @@ test('the sales gate follows the retrieval: every paid plan before, after and af
   await applyNewsRetrieval(pool, feed(FULL, EVENTS))
   p = await plans()
   for (const s of PAID) assert.deepEqual([p[s].available, p[s].unavailableReasons], [true, []], s)
-  await applyNewsRetrieval(pool, feed([win(-7 * DAY, (COVERAGE_AHEAD_DAYS - 1) * DAY)], EVENTS, 60_000))
+  /* no 7-day horizon (ADR 0079): a shorter proven window keeps selling */
+  await applyNewsRetrieval(pool, feed([win(-7 * DAY, 3 * HOUR)], EVENTS, 60_000))
   p = await plans()
-  for (const s of PAID) assert.equal(p[s].available, false, s)
+  for (const s of PAID) assert.equal(p[s].available, true, s)
+  /* the feed stops: once the last retrieval is older than 60 minutes, sales close */
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '61 minutes'`)
+  p = await plans()
+  for (const s of PAID) assert.deepEqual([p[s].available, p[s].unavailableReasons], [false, ['news_calendar_unavailable']], s)
+})
+
+/* the export's own window, and its events (the HTML week pages were refused) */
+const EXPORT_ONLY = (generated = 0) => feed([win(-2 * DAY, 3 * DAY, 'forexfactory-export')],
+  [ev(2 * HOUR, 'High', 'Non-Farm Employment Change', 'USD', 'forexfactory-export'), ev(4 * HOUR, 'Medium', 'ISM Services PMI', 'USD', 'forexfactory-export'),
+    ev(-DAY, 'High', 'GDP q/q', 'GBP', 'forexfactory-export')], generated)
+
+test('NW5 an export-only retrieval (HTML refused) proves coverage and the three paid plans sell', async () => {
+  await reset()
+  const out = await applyNewsRetrieval(pool, EXPORT_ONLY())
+  assert.deepEqual([out.from, out.to, out.restricted], [at(-2 * DAY), at(3 * DAY), 2])
+  assert.deepEqual(await span(), [[at(-2 * DAY), at(3 * DAY)]])
+  assert.deepEqual((await events()).filter(e => e.restricted).map(e => e.currency), ['GBP', 'USD'])
+  const p = await plans()
+  for (const s of PAID) assert.deepEqual([p[s].available, p[s].unavailableReasons], [true, []], s)
+  const ok = await order('instant', { idempotencyKey: 'nw5-instant' })
+  assert.equal(ok.status, 200, JSON.stringify(ok.body))
+  /* the same idempotency key returns the same order, nothing doubles */
+  const again = await order('instant', { idempotencyKey: 'nw5-instant' })
+  assert.equal(again.body.id ?? again.body.order?.id, ok.body.id ?? ok.body.order?.id)
+})
+
+test('NW6 a weekend or quiet day past the export proves no coverage, keeps sales open and enforcement conservative', async () => {
+  await reset()
+  await applyNewsRetrieval(pool, EXPORT_ONLY())
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '2 hours'`)
+  /* a later pass whose own time lies past the export's last event (Saturday) */
+  assert.equal(await applyNewsRetrieval(pool, feed([win(-6 * DAY, -DAY, 'forexfactory-export')], [ev(-2 * DAY, 'High', 'CPI', 'USD', 'forexfactory-export')])), null)
+  assert.deepEqual(await span(), [[at(-2 * DAY), at(3 * DAY)]], 'coverage is never extended')
+  const p = await plans()
+  for (const s of PAID) assert.equal(p[s].available, true, `${s}: the retrieval time was recorded`)
+  /* an empty answer records nothing */
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '2 hours'`)
+  assert.equal(await applyNewsRetrieval(pool, feed([win(-DAY, DAY, 'forexfactory-export')], [])), null)
+  for (const s of PAID) assert.equal((await plans())[s].available, false, `${s}: an empty calendar is never proof`)
+  /* outside coverage the rules stay conservative */
+  const conduct = new ConductService(pool), rules = normalizeRules(PLAN_SEEDS.find(x => x.slug === 'instant').configuration)
+  let t = NOW + 4 * DAY; while (![2, 3, 4].includes(new Date(t).getUTCDay())) t += DAY
+  assert.equal(await conduct.preTradeBlock(pool, { rules, market: 'EUR/USD', now: t }), 'news_calendar_unavailable')
 })
 
 test('NW3 without coverage POST /purchases/orders is refused although payments are enabled, also with a 100% coupon', async () => {
@@ -197,15 +242,16 @@ test('NW3 without coverage POST /purchases/orders is refused although payments a
   const configured = await (await fetch(base + '/purchases/plans')).json()
   assert.equal(configured.paymentsEnabled, true)
   await pool.query(`INSERT INTO coupons (code, kind, value, status, per_user_limit) VALUES ('NEWS100','percent',100,'active',10)`)
+  const before = await orders()
   for (const s of PAID) for (const extra of [{}, { couponCode: 'NEWS100' }, { idempotencyKey: `nw3-${s}` }]) {
     const r = await order(s, extra)
     assert.deepEqual([r.status, r.body.error, r.body.reasons], [409, 'plan_unavailable', ['news_calendar_unavailable']], `${s} ${JSON.stringify(extra)}`)
   }
-  assert.equal(await orders(), 0, 'nothing was written')
+  assert.equal(await orders(), before, 'nothing was written')
   assert.equal((await pool.query('SELECT count(*)::int AS n FROM openfund_challenges')).rows[0].n, 0)
   await applyNewsRetrieval(pool, feed(FULL, EVENTS))
   const ok = await order('standard', { idempotencyKey: 'nw3-standard' })
-  assert.equal(ok.status, 200, JSON.stringify(ok.body)); assert.equal(await orders(), 1)
+  assert.equal(ok.status, 200, JSON.stringify(ok.body)); assert.equal(await orders(), before + 1)
 })
 
 test('NW3 the gate is read on the order transaction itself', async () => {
@@ -235,4 +281,12 @@ test('the unchanged trade-time rule uses the retrieved events', async () => {
   assert.equal(await block(t), 'news_window_prohibited')
   assert.equal(await block(t + 3 * HOUR), null, 'medium impact never restricts')
   assert.equal(await block(t, 'GBP/JPY'), null, 'another currency is not affected')
+  /* Instant prohibits ±10 minutes at every stage */
+  assert.equal(await block(t - 10 * 60_000), 'news_window_prohibited')
+  assert.equal(await block(t + 10 * 60_000), 'news_window_prohibited')
+  assert.equal(await block(t + 11 * 60_000), null)
+  /* the same window proven by the export alone */
+  await reset()
+  await applyNewsRetrieval(pool, feed([win(-DAY, 14 * DAY, 'forexfactory-export')], [ev(shift, 'High', 'Red', 'USD', 'forexfactory-export')]))
+  assert.equal(await block(t), 'news_window_prohibited')
 })

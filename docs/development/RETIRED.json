@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -397,6 +397,24 @@
         ],
         "text": [
           "\\bPayoutOperations\\b"
+        ],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "operator-calendar-import",
+      "item": "Operator calendar import `POST /admin/calendar/import` and `GET /admin/calendar/status` (`validateCalendarImport`, `calendarAdminRoutes` in `conduct.js`)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-03",
+      "replacement": "The automatic Forex Factory retrieval (`news-coverage.js`), the only rule-calendar source (ADR 0079)",
+      "note": "No Backstage UI or script ever called it. The tables stay; earlier operator rows are kept but inert.",
+      "gate": {
+        "files": [],
+        "text": [
+          "\\bvalidateCalendarImport\\b",
+          "\\bcalendarAdminRoutes\\b",
+          "/admin/calendar\\b"
         ],
         "scope": "active"
       }
