@@ -1004,7 +1004,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 2c — explicit lifecycle history of one order (customer-scoped) */
-  router.get('/purchases/orders/:id/events', requireAuth, wrap(async (req, res) => {
+  router.get('/purchases/orders/:id/events', limit(240), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     const { rows } = await pool.query(
       `SELECT e.from_state, e.to_state, e.created_at FROM purchase_order_events e JOIN purchase_orders o ON o.id=e.purchase_order_id
@@ -1013,7 +1013,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 3 — order status (checkout polling) */
-  router.get('/purchases/orders/:id', requireAuth, wrap(async (req, res) => {
+  router.get('/purchases/orders/:id', limit(240), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     const order = await orderView(req.params.id, req.user.user_id)
     if (!order) throw fail(404, 'order_not_found')
@@ -1134,7 +1134,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   /* 4b — payment attempts for the checkout (page-refresh recovery: a
      wallet transaction that succeeded but whose verification request was
      lost is found again here and can be re-verified) */
-  router.get('/purchases/orders/:id/attempts', requireAuth, wrap(async (req, res) => {
+  router.get('/purchases/orders/:id/attempts', limit(240), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     const { rows } = await pool.query(
       `SELECT a.tx_hash, a.chain_id, a.status, a.error_code, a.retryable, a.classification, a.attempts, a.last_attempt_at
@@ -1351,7 +1351,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 5 — cancel a pending order */
-  router.post('/purchases/orders/:id/cancel', requireAuth, wrap(async (req, res) => {
+  router.post('/purchases/orders/:id/cancel', limit(30), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     const { rows } = await pool.query(
       /* only an order with no detected payment can be cancelled by its owner:
@@ -1364,7 +1364,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 6 — purchase + payment history + invoices (session-scoped) */
-  router.get('/purchases/history', requireAuth, wrap(async (req, res) => {
+  router.get('/purchases/history', limit(240), requireAuth, wrap(async (req, res) => {
     const orders = (await pool.query(
       `SELECT o.id, o.status, o.lifecycle_state, o.account_size_usd, o.list_price_usd, o.discount_usd, o.price_usd,
               o.payment_required, o.payment_method, o.currency, o.created_at, o.paid_at,
@@ -1391,7 +1391,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 7 — invoice (PDF download or JSON) */
-  router.get('/invoices/:id', requireAuth, wrap(async (req, res) => {
+  router.get('/invoices/:id', limit(240), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'invoice_not_found')
     const { rows: [inv] } = await pool.query(
       `SELECT i.id, i.number, i.total_usd, i.issued_at, i.purchase_order_id,
@@ -1418,7 +1418,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }))
 
   /* 8 — withdrawals + reward history (requests only; no automatic payout) */
-  router.get('/withdrawals', requireAuth, wrap(async (req, res) => {
+  router.get('/withdrawals', limit(240), requireAuth, wrap(async (req, res) => {
     const { rows } = await pool.query(
       `SELECT w.id, w.amount_usd, w.status, w.note, w.requested_at, w.reviewed_at, w.payout_ref,
               c.id AS challenge_id, p.name AS plan_name, w.kind, w.test_mode,

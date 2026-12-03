@@ -92,9 +92,10 @@ function entryInput(raw) {
     tradeId,
   };
 }
-export function productRoutes({ pool, portfolio, engine, auth }) {
+export function productRoutes({ pool, portfolio, engine, auth, limit = () => (req, res, next) => next() }) {
   const router = Router({ mergeParams: true });
   router.use(
+    limit(240),
     auth,
     wrap(async (req, res, next) => {
       const product = req.params.product;

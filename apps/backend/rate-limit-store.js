@@ -105,13 +105,15 @@ const routeStore = windowMs => {
   }
   return routeStores.get(windowMs)
 }
-export const routeLimit = (max, windowMs = 60_000) => {
-  const store = routeStore(windowMs)
-  return async (req, res, next) => {
-    try {
-      const { totalHits } = await store.increment(`${req.ip}:${req.path}`)
-      if (totalHits > max * scale) return res.status(429).json({ error: 'rate_limited' })
-      next()
-    } catch (error) { next(error) }
-  }
-}
+export const routeLimit = (max, windowMs = 60_000) => rateLimit({
+  /* one shared store per window: the same counters and keys as before */
+  windowMs, limit: () => max * scale,
+  /* a thin view per limiter, so express-rate-limit never re-initialises the shared store */
+  store: (shared => ({ localKeys: false, init() {}, increment: k => shared.increment(k), decrement: k => shared.decrement(k), resetKey: k => shared.resetKey(k) }))(routeStore(windowMs)),
+  keyGenerator: req => `${req.ip}:${req.path}`,
+  standardHeaders: false, legacyHeaders: false,
+  handler: (req, res) => res.status(429).json({ error: 'rate_limited' }),
+  /* the store is deliberately shared by every route limiter of one window,
+     and req.ip is the proven client address (cloudflareClientIpMiddleware) */
+  validate: false,
+})
