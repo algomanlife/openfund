@@ -88,7 +88,7 @@ export const MEGA_DESCRIPTIONS: Record<string, { en: string; fa: string }> = {
   about: text('Who we are and how we work.', 'ما که هستیم و چگونه کار می‌کنیم.'),
   contact: text('Reach support, legal and technical teams.', 'تماس با پشتیبانی، واحد حقوقی و فنی.'),
   'bug-bounty': text('Report a vulnerability and get rewarded.', 'آسیب‌پذیری را گزارش کن و جایزه بگیر.'),
-  airdrop: text('Cash rewards of $1,000 to $5,000 for challenge buyers.', 'جایزهٔ نقدی ۱٬۰۰۰ تا ۵٬۰۰۰ دلاری برای خریداران چلنج.'),
+  airdrop: text('Gamified activity challenges for account holders, with cash rewards.', 'گیمیفیکیشن و چالش‌های فعالیت برای دارندگان حساب، همراه با جوایز نقدی.'),
   'smart-contracts': text('Our contracts on Arbitrum Sepolia, open to verify.', 'قراردادهای ما روی Arbitrum Sepolia، قابل بررسی برای همه.'),
 }
 
@@ -200,16 +200,41 @@ export function megaBannerArt(kind: MegaBannerKind): SVGSVGElement {
     }
     add('path', { d: 'M64 88h32l-4-12H68z', class: 'mega-art-rostrum' })
   } else {
-    /* the app window with its chart; the download arrow is a small button
-       outside the window's lower corner (no overlap), its ring pulses while
-       the menu is open (transform/opacity only; static under reduced motion) */
+    /* Open Trade on a desktop monitor: a miniature terminal (title bar,
+       candles, order panel with long/short buttons) on a stand, and the
+       download button beside the stand. Candles rise and the ring pulses
+       while the menu is open (transform/opacity only; static under reduced
+       motion). Decorative: no market data. */
     svg.setAttribute('viewBox', '0 0 160 120') /* taller canvas: the art fills the card */
-    add('rect', { x: 14, y: 10, width: 112, height: 80, rx: 6, class: 'mega-art-window' })
-    add('path', { d: 'M14 22h112', class: 'mega-art-line' })
-    add('path', { d: 'M24 76l14-16 10 9 18-22 12 11 16-20 14 9', class: 'mega-art-chart' })
-    add('circle', { cx: 140, cy: 101, r: 11, class: 'mega-art-pulse' })
-    add('circle', { cx: 140, cy: 101, r: 11, class: 'mega-art-button' })
-    add('path', { d: 'M140 95v10m0 0-4-4m4 4 4-4', class: 'mega-art-down' })
+    add('rect', { x: 8, y: 6, width: 144, height: 88, rx: 7, class: 'mega-art-window' })
+    add('rect', { x: 13, y: 11, width: 134, height: 78, rx: 4, class: 'mega-art-screen' })
+    add('path', { d: 'M13 20h134', class: 'mega-art-line' })
+    ;[19, 25, 31].forEach((cx, i) => add('circle', { cx, cy: 15.5, r: 1.6, class: `mega-art-light l${i}` }))
+    /* candles: [x, open/close top, body height, wick top, wick bottom, rising] */
+    const candles: [number, number, number, number, number, boolean][] = [
+      [22, 62, 12, 58, 78, false], [30, 56, 10, 52, 70, true], [38, 58, 8, 54, 70, false], [46, 50, 12, 46, 66, true],
+      [54, 46, 8, 42, 58, true], [62, 48, 10, 44, 62, false], [70, 40, 12, 36, 56, true], [78, 34, 10, 30, 48, true],
+      [86, 36, 8, 32, 48, false], [94, 28, 12, 24, 44, true]]
+    candles.forEach(([x, top, h, w0, w1, up], i) => {
+      const g = document.createElementNS(SVG_NS, 'g')
+      g.setAttribute('class', `mega-art-candle ${up ? 'is-up' : 'is-down'}`); g.setAttribute('style', `--i:${i}`)
+      for (const [tag, attrs] of [['path', { d: `M${x} ${w0}V${w1}` }], ['rect', { x: x - 2.4, y: top, width: 4.8, height: h, rx: 0.8 }]] as const) {
+        const el = document.createElementNS(SVG_NS, tag)
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+        g.append(el)
+      }
+      svg.append(g)
+    })
+    add('path', { d: 'M104 20v69', class: 'mega-art-line' })
+    for (let i = 0; i < 3; i++) add('rect', { x: 109, y: 26 + i * 8, width: 32 - i * 6, height: 3, rx: 1.5, class: 'mega-art-field' })
+    add('rect', { x: 109, y: 54, width: 15, height: 8, rx: 2, class: 'mega-art-long' })
+    add('rect', { x: 126, y: 54, width: 15, height: 8, rx: 2, class: 'mega-art-short' })
+    add('rect', { x: 109, y: 68, width: 32, height: 9, rx: 2, class: 'mega-art-submit' })
+    add('path', { d: 'M70 94l-6 14h32l-6-14', class: 'mega-art-stand' })
+    add('path', { d: 'M56 109h48', class: 'mega-art-line' })
+    add('circle', { cx: 136, cy: 106, r: 11, class: 'mega-art-pulse' })
+    add('circle', { cx: 136, cy: 106, r: 11, class: 'mega-art-button' })
+    add('path', { d: 'M136 100v10m0 0-4-4m4 4 4-4', class: 'mega-art-down' })
   }
   return svg
 }

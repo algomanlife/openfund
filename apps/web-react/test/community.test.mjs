@@ -71,21 +71,25 @@ test('configured community settings can neither replace Telegram nor add Discord
   }
 })
 
-test('the public page lists no unreleased app downloads and eight service credits including Render, Bitpin, Hyperliquid and Arbitrum Sepolia', () => {
+test('the public page lists no unreleased app downloads and eight service credits including Render, Bitpin, Reown and Arbitrum Sepolia', () => {
   const doc = new JSDOM(read('apps/web-react/src/pages/landing-body.html')).window.document
   assert.equal(doc.querySelectorAll('#desktop, .desktop-btns').length, 0)
   assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 8)
-  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'Forex Factory', 'GMX', 'Render', 'Bitpin', 'Hyperliquid', 'Arbitrum Sepolia'])
+  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'Forex Factory', 'GMX', 'Render', 'Bitpin', 'Reown', 'Arbitrum Sepolia'])
   /* ADR 0063: the on-chain records network, official logomark (unchanged Offchain Labs SVG) */
   const arbitrum = doc.querySelector('.credits-row a[href="https://sepolia.arbiscan.io"]')
   assert.ok(arbitrum.querySelector('img[src="assets/arbitrum-logo.svg"]'))
   assert.equal(arbitrum.querySelector('.service-description').textContent, 'بلاکچین و دفتر توزیع‌شدهٔ ثبت اطلاعات')
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://bitpin.ir"] img[src="assets/bitpin-logo.svg"]').length, 1)
   assert.equal(doc.querySelector('.credits-row a[href="https://bitpin.ir"] .service-description').textContent, 'داده‌های بازار و عمق بازار ایران')
-  const hyperliquid = doc.querySelector('.credits-row a[href="https://hyperliquid.xyz"]')
-  assert.equal(hyperliquid.getAttribute('rel'), 'noopener noreferrer')
-  assert.equal(hyperliquid.querySelector('img').getAttribute('src'), 'assets/hyperliquid-logo.svg')
-  assert.equal(hyperliquid.querySelector('.service-description').textContent, 'داده‌های بازار و عمق نقدینگی')
+  /* Reown (WalletConnect) wallet connection; its official AppKit logo */
+  const reown = doc.querySelector('.credits-row a[href="https://reown.com"]')
+  assert.equal(reown.getAttribute('rel'), 'noopener noreferrer')
+  assert.equal(reown.querySelector('img').getAttribute('src'), 'assets/reown-logo.svg')
+  assert.equal(reown.querySelector('.service-description').textContent, 'اتصال کیف پول')
+  assert.equal(doc.querySelectorAll('.credits-row a[href="https://hyperliquid.xyz"]').length, 0)
+  /* Forex Factory: its own logo, not a generic calendar icon */
+  assert.equal(doc.querySelectorAll('.credits-row a[href="https://www.forexfactory.com/calendar"] img[src="assets/forexfactory-logo.svg"]').length, 1)
   assert.equal(doc.querySelectorAll('.credits-row img[src="assets/vela-logo.svg"]').length, 1)
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://render.com"] img[src="assets/render-logo.svg"]').length, 1)
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://liara.ir"] img[src="assets/liara-logo.svg"]').length, 0)

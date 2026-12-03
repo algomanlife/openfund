@@ -167,3 +167,31 @@ test('Open Oracle market API: catalog, validated candles closed at the composite
   assert.equal(calls.filter(u => u.includes('/book')).length, 2)
   assert.ok(calls.every(u => u.startsWith('https://api.gains.trade/v1/arbitrum/markets/')))
 })
+
+test('Open Oracle overview: joined-source day statistics, venue open interest, and no estimates', async () => {
+  const { oracleMarketData } = await import('../open-oracle.js')
+  const service = new OpenOracleService({ logger: {} })
+  service.rules = [{ members: [{ source: 'gains', sourceMarketId: 'BTC/USD' }, { source: 'hyperliquid', sourceMarketId: 'BTC' }, { source: 'gmx', sourceMarketId: 'BTC-GMX' }] },
+    { members: [{ source: 'gains', sourceMarketId: 'PEPE/USD' }, { source: 'hyperliquid', sourceMarketId: 'kPEPE', priceMultiplier: '0.001' }] }]
+  service.external.hyperliquid.observations = [
+    { sourceMarketId: 'BTC', raw: { prevDayPx: '100' }, microstructure: { sourceVolume: '5000', volumeDefinition: '24h_USD_NOTIONAL' } },
+    { sourceMarketId: 'kPEPE', raw: { prevDayPx: '0.02' }, microstructure: { sourceVolume: '7', volumeDefinition: '24h_USD_NOTIONAL' } }]
+  service.external.gmx.observations = [{ sourceMarketId: 'BTC-GMX', raw: {}, microstructure: { sourceVolume: '1000', volumeDefinition: '24h_USD_NOTIONAL' } }]
+  const stats = service.marketStats()
+  assert.deepEqual(stats.get('BTC/USD'), { prevDay: 100, dayVolume: 6000 })
+  assert.deepEqual(stats.get('PEPE/USD'), { prevDay: 0.00002, dayVolume: 7 })
+  const records = new Map([['BTC/USD', { price: '110', stale: false }], ['EUR/USD', { price: '1.1', stale: true }]])
+  const oracle = { get: s => records.get(s) ?? null, marketStats: () => stats }
+  const markets = new Map([
+    ['BTC/USD', { symbol: 'BTC/USD', base: 'BTC', quote: 'USD', group: 'crypto', pairIndex: 0, maxLeverage: '200', funding: { openInterestLongUsd: '10', openInterestShortUsd: '5', fundingRateLongHourly: '0.0001' } }],
+    ['EUR/USD', { symbol: 'EUR/USD', base: 'EUR', quote: 'USD', group: 'forex', pairIndex: 21, maxLeverage: '1000' }]])
+  const api = oracleMarketData({ markets: () => markets, oracle: () => oracle, now: () => 1 })
+  const { source, data } = await api.overview()
+  assert.equal(source, 'open-oracle')
+  const btc = data.find(r => r.symbol === 'BTC/USD'), eur = data.find(r => r.symbol === 'EUR/USD')
+  assert.ok(Math.abs(btc.change - 0.1) < 1e-12)
+  assert.deepEqual({ ...btc, change: undefined }, { symbol: 'BTC/USD', base: 'BTC', quote: 'USD', group: 'crypto', isOpen: true, price: 110, prevDay: 100, change: undefined, dayVolume: 6000, openInterest: 15, funding: 0.0001, maxLeverage: 200 })
+  assert.equal(eur.price, null, 'a stale composite is not shown as a price')
+  assert.equal(eur.change, null); assert.equal(eur.dayVolume, null); assert.equal(eur.openInterest, null)
+  assert.ok(!JSON.stringify(data).toLowerCase().includes('hyperliquid'), 'no provider names or payloads')
+})

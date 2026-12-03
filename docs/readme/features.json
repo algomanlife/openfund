@@ -71,8 +71,9 @@
       "id": "heatmap",
       "title": "Market Heatmap",
       "icon": "heatmap",
-      "href": "docs/integrations/HYPERLIQUID_RADAR.md",
+      "href": "docs/integrations/OPEN_ORACLE.md",
       "items": [
+        "Every Openfund market priced by Open Oracle",
         "Area by 24h volume or open interest",
         "Color by 24h change or hourly funding",
         "Drill-down, search and proportional +N tiles",

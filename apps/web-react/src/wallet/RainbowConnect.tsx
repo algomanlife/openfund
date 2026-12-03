@@ -14,7 +14,7 @@ import { classifyWalletError, isNeutral, walletErrorMessage, type ClassifiedWall
 /* RainbowKit ships ar/ru/zh-CN; Persian is translated by the DOM pass below. */
 const RAINBOW_LOCALE: Record<string, RainbowLocale> = { fa: 'en-US', en: 'en-US', ar: 'ar-AR', ru: 'ru-RU', 'zh-CN': 'zh-CN', es: 'es-419', fr: 'fr-FR', de: 'de-DE' }
 import '../session/session.css'
-import { closeOthers, registerPopover, type Popover } from '../features/terminal/popovers'
+import { anchorMenu, closeOthers, registerPopover, type Popover } from '../features/terminal/popovers'
 
 /* RainbowKit theme follows the app theme (html[data-theme=light]) with the
    Openfund mint accent. The provider wraps ONLY this button — its data-rk
@@ -231,7 +231,12 @@ export function RainbowConnect() {
               </button>
             ) : (
               <details ref={accountMenu} className="rk-account-menu" onToggle={event => {
-                if (event.currentTarget.open) closeOthers(accountPopover.current)
+                const menu = event.currentTarget
+                if (!menu.open) return
+                closeOthers(accountPopover.current)
+                /* anchored in viewport coordinates: never clipped by the panel it sits in */
+                const list = menu.querySelector<HTMLElement>('.rk-account-controls'), trigger = menu.querySelector('summary')
+                if (list && trigger) anchorMenu(trigger, list, dirOf(locale) === 'rtl', 8)
               }} onClick={event => {
                 if ((event.target as Element).closest('button')) event.currentTarget.open = false
               }} onKeyDown={event => {

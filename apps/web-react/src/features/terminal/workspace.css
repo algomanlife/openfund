@@ -141,14 +141,14 @@ html[dir="rtl"] .acct-cell b { text-align: right; }
   margin: 0; padding: 4px var(--terminal-space); font-size: 11px;
   line-height: 16px; color: var(--body); border-bottom: 1px solid var(--line);
 }
-.side-group { height: 32px; flex-shrink: 0; }
-.side { padding: 0 8px; font-size: 14px; font-weight: 600; }
-.otype-group { height: 32px; padding: 0 var(--terminal-space); gap: 18px; align-items: stretch; border-bottom: 1px solid var(--line); }
-.ot { padding: 0 2px; font-size: 13px; }
+.side-group { flex-shrink: 0; padding: 10px var(--terminal-space) 4px; }
+.side { min-height: 38px; padding: 0 8px; font-size: 14px; font-weight: 700; }
+.otype-group { flex-shrink: 0; margin: 8px var(--terminal-space) 2px; gap: 2px; }
+.ot { padding: 5px 2px; font-size: 13px; }
 .lev-box { padding: 6px var(--terminal-space); border-bottom: 1px solid var(--line); }
-.lev-head { height: 18px; align-items: center; }
+.lev-head { min-height: 26px; align-items: center; }
 .lev-head span { font-size: var(--terminal-label); letter-spacing: 0; text-transform: none; }
-.lev-val { font-size: 15px; font-variant-numeric: tabular-nums; }
+.lev-val { font-size: 22px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 input[type="range"] { display: block; height: 18px; margin: 2px 0; }
 .lev-presets { gap: 4px; }
 .lev-presets button { height: 26px; padding: 0; font-size: 12px; font-variant-numeric: tabular-nums; }

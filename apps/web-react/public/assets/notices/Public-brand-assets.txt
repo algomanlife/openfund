@@ -25,6 +25,20 @@ on the common neutral logo canvas. See Vela-Apache-2.0.txt and Vela-NOTICE.txt.
 
 Economic calendar icon: economic-calendar.svg is an original Openfund line
 icon for the Forex Factory source link, not a third-party provider logo.
+Forex Factory: forexfactory-logo.svg is the Forex Factory logo supplied by the
+repository owner (2026-12-03) as a 500x500 raster. It was cropped to the
+artwork and converted losslessly into one vector path (one rectangle per
+horizontal pixel run of the logo colour, #3b598e); no shape was redrawn,
+simplified or recoloured. It is displayed as the footer credit for the
+economic-calendar source. Forex Factory trademark/brand guidelines apply.
+
+Reown: reown-logo.svg is the official Reown wordmark shipped in
+@reown/appkit-ui 1.8.19 (dist/esm/src/assets/svg/reown-logo.js), used under
+the Reown Community License accepted in ADR 0078. Paths and viewBox are
+unchanged; its two theme tokens are resolved to AppKit's dark values
+(foregroundTertiary #202020, textPrimary #FFFFFF). Displayed as the footer
+credit for wallet connection (WalletConnect). Reown trademark/brand
+guidelines apply.
 The existing TradingView wordmark licence remains with its retained source asset.
 Gains and Render: existing official vector files and colors remain unchanged.
 https://gains.trade/  https://render.com/brand
@@ -35,7 +49,9 @@ Displayed as a market-data credit only; it does not indicate a commercial
 agreement or a live integration status. Bitpin trademark/brand guidelines apply.
 
 All footer service icons (Gains, Vela, Forex Factory, GMX, Render,
-Bitpin, Hyperliquid) use one neutral wrapper; no CSS color filters. DePay
+Bitpin, Reown, Arbitrum Sepolia) use one neutral wrapper; no CSS color filters.
+Hyperliquid is no longer listed in the footer (2026-12-03); its files remain
+for the Open Oracle source graphics. DePay
 remains the checkout payment widget and is no longer listed in the footer.
 Community destinations remain owner-configured. No Telegram, Discord or
 Instagram destination ownership is verified by these assets or URL validators.

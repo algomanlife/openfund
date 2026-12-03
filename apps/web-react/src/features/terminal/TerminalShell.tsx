@@ -25,7 +25,7 @@ import {
   type Locale,
 } from "./model";
 import "./terminal.css";
-import { detailsPopover, registerPopover } from "./popovers";
+import { anchorMenu, detailsPopover, registerPopover } from "./popovers";
 import { TerminalContext, useTerminal } from "./TerminalContext";
 import { chooseTheme, currentTheme, DAY_NIGHT_MARKUP } from "../../theme";
 import { SearchTrigger } from "../search/SiteSearch";
@@ -142,8 +142,22 @@ export default function TerminalShell({ product }: { product: Product }) {
      dismissal with the wallet menu and the workspace popovers */
   const moreMenu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (!moreMenu.current) return;
-    return registerPopover(detailsPopover(moreMenu.current));
+    const details = moreMenu.current;
+    if (!details) return;
+    /* Anchor the list to its trigger in viewport coordinates: it opens under
+       "More" on the reading-start side and is clamped inside the window, so
+       its place no longer depends on which tabs fit in the header row. */
+    const place = () => {
+      const list = details.querySelector<HTMLElement>(".of-terminal-more-links");
+      const trigger = details.querySelector("summary");
+      if (!details.open || !list || !trigger) return;
+      anchorMenu(trigger, list, getComputedStyle(details).direction === "rtl", 1);
+    };
+    const onToggle = () => place();
+    details.addEventListener("toggle", onToggle);
+    window.addEventListener("resize", place);
+    const release = registerPopover(detailsPopover(details));
+    return () => { details.removeEventListener("toggle", onToggle); window.removeEventListener("resize", place); release(); };
   }, [pathname, search]);
   const accountsSection = page === "journal" && new URLSearchParams(search).get("section") === "accounts";
   const accountsPath = route(locale, product, "journal");
@@ -223,29 +237,11 @@ export default function TerminalShell({ product }: { product: Product }) {
               />
               <BrandWordmark as="b" />
             </Link>
-            {<label className="of-product-switch">
-              <span className="sr-only">{t("محصول", "Product")}</span>
-              <select
-                aria-label={t("محصول", "Product")}
-                value={product}
-                onChange={(e) =>
-                  navigate(
-                    route(
-                      locale,
-                      e.target.value as Product,
-                      (e.target.value === "prop" ||
-                        !["withdrawals", "certificates", "purchases"].includes(page)) &&
-                        (e.target.value === "perpetual" || page !== "rewards")
-                        ? page
-                        : "dashboard",
-                    ),
-                  )
-                }
-              >
-                <option value="prop">Openfund Prop</option>
-                <option value="perpetual">{t("اوپن‌فاند پرپچوال (فقط خواندنی)", "Openfund Perpetual (read-only)")}</option>
-              </select>
-            </label>}
+            {/* Perpetual is inactive and hidden from the interface; the
+                product slot shows the one active product (Prop). */}
+            <span className="of-product-switch of-product-badge" dir="ltr">
+              <i aria-hidden="true" />Openfund Prop
+            </span>
             {navigation}
             <TerminalMenu locale={locale} product={product} page={page} accountsHref={accountsHref}
               accountsSection={accountsSection} pathname={pathname} search={search} />

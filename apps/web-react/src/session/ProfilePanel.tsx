@@ -154,7 +154,8 @@ export function ProfilePanel(props: {
         )}
 
         <div className="of-profile-actions">
-          {(['prop', 'perpetual'] as const).filter(product => isFa || product === 'prop').map(product => <a key={product} className="button"
+          {/* Perpetual is hidden from the interface while the product is inactive */}
+          {(['prop'] as const).map(product => <a key={product} className="button"
             href={`/${locale}/${product}/dashboard`} onClick={onClose}>            Openfund {product === 'prop' ? 'Prop' : 'Perpetual'} <DirArrow kind="external" />
           </a>)}
           <button className="button danger" onClick={onLogout}>{t('خروج از حساب', 'Sign out')}</button>

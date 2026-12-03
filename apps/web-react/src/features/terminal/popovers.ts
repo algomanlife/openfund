@@ -77,3 +77,27 @@ export function detailsPopover(details: HTMLDetailsElement): Popover {
   details.addEventListener('toggle', () => { if (details.open) closeOthers(popover) })
   return popover
 }
+
+/**
+ * Place a dropdown list under its trigger in viewport coordinates.
+ * The list is `position: fixed` (see --menu-top / --menu-left); it opens on
+ * the reading-start side of the trigger and is clamped inside the window, so
+ * it is never clipped by a panel with `overflow: hidden` and never opens off
+ * screen. A second pass corrects for an ancestor that establishes the fixed
+ * containing block (backdrop-filter, transform).
+ */
+export function anchorMenu(trigger: Element, list: HTMLElement, rtl: boolean, gap = 6) {
+  const box = trigger.getBoundingClientRect(), width = list.offsetWidth, height = list.offsetHeight, margin = 8
+  const ideal = rtl ? box.right - width : box.left
+  const left = Math.min(Math.max(margin, ideal), Math.max(margin, window.innerWidth - width - margin))
+  const below = box.bottom + gap, room = window.innerHeight - below - margin
+  const top = room < Math.min(height, 240) && box.top - gap - height > margin ? box.top - gap - height : below
+  list.style.setProperty('--menu-left', `${Math.round(left)}px`)
+  list.style.setProperty('--menu-top', `${Math.round(top)}px`)
+  const actual = list.getBoundingClientRect()
+  const dx = left - actual.left, dy = top - actual.top
+  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+    list.style.setProperty('--menu-left', `${Math.round(left + dx)}px`)
+    list.style.setProperty('--menu-top', `${Math.round(top + dy)}px`)
+  }
+}

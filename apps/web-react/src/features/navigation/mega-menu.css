@@ -95,6 +95,12 @@ button.mega-tile{width:100%;font:inherit;font-family:var(--ds-font-sans,'Ubuntu'
 .mega-badge{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;vertical-align:1px;
   color:#04140c;background:var(--mint,#82e7bd)}
 html[data-theme=light] .mega-badge{color:#fff}
+/* "Hot" badge (Airdrop): warm gradient with a soft glow pulse; static under reduced motion */
+.mega-badge.is-hot{position:relative;color:#1a0a02;background:linear-gradient(135deg,#ffb35c,#ff6a3d);box-shadow:0 0 0 0 #ff6a3d66;animation:mega-hot 2.2s ease-out infinite}
+.mega-badge.is-hot::before{content:'🔥';margin-inline-end:3px;font-size:9.5px}
+@keyframes mega-hot{0%{box-shadow:0 0 0 0 #ff6a3d66}70%{box-shadow:0 0 0 7px #ff6a3d00}100%{box-shadow:0 0 0 0 #ff6a3d00}}
+@media (prefers-reduced-motion:reduce){.mega-badge.is-hot{animation:none}}
+html[data-theme=light] .mega-badge.is-hot{color:#1a0a02}
 .mega-text small.mega-countdown{color:var(--mint,#82e7bd);font-variant-numeric:tabular-nums}
 .mega-banner.is-flamingo{padding:0;gap:0;align-content:start;border-color:color-mix(in srgb,var(--flamingo,#f4a3b8) 45%,transparent);
   background:color-mix(in srgb,var(--surface,#0b1510) 70%,#000)}
@@ -163,6 +169,24 @@ html[data-theme=light] .wp-page{fill:#eef6f2}
 /* Extra card height (a longer tile list) sits above the art, so the art stays
    against the title instead of leaving a tall gap under the picture. */
 .mega-banner.is-desktop .mega-banner-art{align-self:end;max-height:180px}
+/* Open Trade monitor art */
+.mega-art-screen{fill:color-mix(in srgb,var(--surface,#0b1510) 82%,#000);stroke:none}
+.mega-art-light{fill:color-mix(in srgb,var(--mint,#82e7bd) 45%,transparent)}
+.mega-art-light.l1{fill:#f2b45c99}.mega-art-light.l2{fill:#e8948399}
+.mega-art-candle path{stroke-width:1.1;stroke-linecap:round}
+.mega-art-candle.is-up rect{fill:var(--mint,#82e7bd)}.mega-art-candle.is-up path{stroke:var(--mint,#82e7bd)}
+.mega-art-candle.is-down rect{fill:#e89483}.mega-art-candle.is-down path{stroke:#e89483}
+.mega-art-candle{transform-box:fill-box;transform-origin:bottom}
+.openfund-header .nav-account.resources-open .mega-art-candle{animation:mega-candle .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes mega-candle{from{opacity:0;transform:scaleY(.2)}}
+.mega-art-field{fill:color-mix(in srgb,var(--mint,#82e7bd) 22%,transparent)}
+.mega-art-long{fill:color-mix(in srgb,var(--mint,#82e7bd) 70%,transparent)}
+.mega-art-short{fill:#e89483b3}
+.mega-art-submit{fill:var(--white,#f1f3ef);opacity:.85}
+.mega-art-stand{fill:color-mix(in srgb,var(--mint,#82e7bd) 6%,transparent);stroke:color-mix(in srgb,var(--mint,#82e7bd) 45%,transparent);stroke-linejoin:round}
+.mega-banner.is-desktop:hover .mega-art-window{stroke:var(--mint,#82e7bd)}
+.mega-art-window{transition:stroke .25s}
+@media (prefers-reduced-motion:reduce){.openfund-header .nav-account.resources-open .mega-art-candle{animation:none}}
 .mega-art-button{fill:color-mix(in srgb,var(--mint,#82e7bd) 14%,var(--surface,#0b1510));stroke:var(--mint,#82e7bd);stroke-width:1.4}
 html[data-theme=light] .mega-art-button{fill:#e6f3ec}
 .mega-art-pulse{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}

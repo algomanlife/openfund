@@ -101,7 +101,7 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
               {section.label && <h4>{section.label}</h4>}
               <ul className="mega-tiles is-drawer">{section.links.map(item => <li key={item.route}>
                 <a className="mega-tile" href={item.href} onClick={close} aria-current={item.current ? 'page' : undefined} data-active-section={item.activeSection || undefined}>
-                  <span className="mega-icon"><MegaIcon name={item.icon} /></span><span className="mega-text"><b>{item.label}{item.badge && <> <span className="mega-badge">{item.badge}</span></>}</b>{item.countdown && <small className="mega-countdown">{item.countdown}</small>}</span>
+                  <span className="mega-icon"><MegaIcon name={item.icon} /></span><span className="mega-text"><b>{item.label}{item.badge && <> <span className={item.badgeTone ? `mega-badge is-${item.badgeTone}` : "mega-badge"}>{item.badge}</span></>}</b>{item.countdown && <small className="mega-countdown">{item.countdown}</small>}</span>
                 </a></li>)}</ul>
             </div>)}
             {group.banners.length > 0 && <div className={group.banners.length > 1 ? 'mega-banner-row' : undefined}>{group.banners.map(banner => banner.platforms.length

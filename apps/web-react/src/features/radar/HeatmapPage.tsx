@@ -1,25 +1,25 @@
-/* Market Heatmap — a treemap of Hyperliquid perpetual markets (not a
-   liquidation or order-book heatmap). Tile AREA is the selected market metric
-   (24h notional volume or open interest — never market cap); tile COLOUR is a
-   separate, selectable real value (24h price change or hourly funding) on a
-   symmetric scale. Markets too small to label are grouped into a "+N more"
-   tile worth exactly their summed metric, which opens them at readable size,
-   so area stays proportional at every level. The squarified layout is adapted
-   from drkxbt/charts (MIT); tiles are DOM buttons so the map works with
-   keyboard, touch and screen readers. Data, polling and sources are unchanged
-   (radarData.ts → the backend's shared Hyperliquid cache). */
+/* Market Heatmap — a treemap of the Openfund market catalog priced by Open
+   Oracle (not a liquidation or order-book heatmap). Tile AREA is the selected
+   market metric (24h notional volume or open interest — never market cap);
+   tile COLOUR is a separate, selectable real value (24h price change or
+   hourly funding) on a symmetric scale. Values a source does not publish stay
+   unavailable and are never estimated. Markets too small to label are grouped
+   into a "+N more" tile worth exactly their summed metric, which opens them at
+   readable size, so area stays proportional at every level. The squarified
+   layout is adapted from drkxbt/charts (MIT); tiles are DOM buttons so the map
+   works with keyboard, touch and screen readers. Data: GET /api/oracle/overview. */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTerminal } from '../terminal/TerminalContext'
 import { route } from '../terminal/model'
-import { usePoll, usd, pct, price, lev, tone, chartLink, clock, type RadarMarket } from './radarData'
+import { usePoll, usd, pct, price, lev, tone, chartLink, clock, overviewMarkets, type RadarMarket, type OracleOverviewRow } from './radarData'
 import { Freshness } from './RadarPage'
 import { squarify, collapseSmall, stableOrder, colourWeight, type Rect } from './treemap'
 import './radar.css'
 import DirArrow from '../../ui/DirArrow'
 
 type Metric = 'dayVolume' | 'openInterest'
-type Grouping = 'leverage' | 'openfund' | 'none'
+type Grouping = 'leverage' | 'asset' | 'none'
 type ColourBy = 'change' | 'funding'
 const HEADER = 24, GAP = 2, MIN_W = 56, MIN_H = 34, ESCAPE_KEY = 'Esc'
 const RANGES: Record<ColourBy, number[]> = { change: [0.02, 0.05, 0.1, 0.2], funding: [0.00002, 0.00005, 0.0001, 0.0005] }
@@ -40,7 +40,8 @@ function colour(weight: number | null) {
 
 export default function HeatmapPage() {
   const { t, locale, product } = useTerminal(), navigate = useNavigate()
-  const data = usePoll<{ markets: RadarMarket[]; updated: number; stale: boolean }>('/markets', 30_000)
+  const feed = usePoll<{ data: OracleOverviewRow[]; updated: number; stale: boolean }>('/api/oracle/overview', 30_000)
+  const data = useMemo(() => ({ ...feed, data: feed.data ? { markets: overviewMarkets(feed.data.data || []), updated: feed.data.updated, stale: feed.data.stale } : null }), [feed])
   const [metric, setMetric] = useState<Metric>('dayVolume')
   const [grouping, setGrouping] = useState<Grouping>('leverage')
   const [colourBy, setColourBy] = useState<ColourBy>('change')
@@ -69,8 +70,8 @@ export default function HeatmapPage() {
   useEffect(measure, [data.fetchedAt, measure])
 
   const groupOf = useCallback((m: RadarMarket) => grouping === 'none' ? t('همهٔ بازارها', 'All markets')
-    : grouping === 'openfund' ? (m.openfund ? t('قابل معامله در اوپن‌فاند', 'Tradable on Openfund') : t('فقط Hyperliquid', 'Hyperliquid only'))
-    : (m.maxLeverage ?? 0) >= 25 ? t('اهرم بالا (۲۵× و بیشتر)', 'High leverage (25×+)') : (m.maxLeverage ?? 0) >= 10 ? t('اهرم متوسط (۱۰–۲۰×)', 'Mid leverage (10–20×)') : t('اهرم پایین (زیر ۱۰×)', 'Low leverage (under 10×)'), [grouping, t])
+    : grouping === 'asset' ? assetLabel(m.openfund?.group ?? null, t)
+    : (m.maxLeverage ?? 0) >= 100 ? t('اهرم بالا (۱۰۰× و بیشتر)', 'High leverage (100×+)') : (m.maxLeverage ?? 0) >= 25 ? t('اهرم متوسط (۲۵–۹۹×)', 'Mid leverage (25–99×)') : t('اهرم پایین (زیر ۲۵×)', 'Low leverage (under 25×)'), [grouping, t])
   const markets = useMemo(() => (data.data?.markets || []).filter(m => (m[metric] ?? 0) > 0), [data.data, metric])
   const valueOf = useCallback((m: RadarMarket) => m[metric] || 0, [metric])
   const colourValue = (m: RadarMarket) => (colourBy === 'change' ? m.change : m.funding)
@@ -173,8 +174,8 @@ export default function HeatmapPage() {
   const crumbs = path.map(step => step === OTHERS ? t('بازارهای کوچک‌تر', 'Smaller markets') : step).map((label, i) => ({ label, depth: i + 1 }))
   return <div className="of-radar of-heatmap">
     <header className="of-radar-head">
-      <p>{t('هر کاشی یک بازار دائمی Hyperliquid است؛ اندازه بر اساس شاخص انتخاب‌شده و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.',
-        'Each tile is a Hyperliquid perpetual market: area follows the size metric, colour the colour metric. It does not show market capitalisation or liquidations.')}</p>
+      <p>{t('هر کاشی یک بازار اوپن‌فاند با قیمت Open Oracle است؛ اندازه بر اساس شاخص انتخاب‌شده و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.',
+        'Each tile is an Openfund market priced by Open Oracle: area follows the size metric, colour the colour metric. It does not show market capitalisation or liquidations.')}</p>
     </header>
 
     <div className="of-hm-toolbar">
@@ -183,7 +184,7 @@ export default function HeatmapPage() {
         <div className="of-radar-filters">
           <label><span>{t('گروه‌بندی', 'Grouping')}</span>
             <select aria-label={t('گروه‌بندی', 'Grouping')} value={grouping} onChange={e => { setGrouping(e.target.value as Grouping); setPath([]) }}>
-              <option value="leverage">{t('سقف اهرم', 'Maximum leverage')}</option><option value="openfund">{t('دسترسی در اوپن‌فاند', 'Openfund availability')}</option>
+              <option value="leverage">{t('سقف اهرم', 'Maximum leverage')}</option><option value="asset">{t('نوع دارایی', 'Asset class')}</option>
               <option value="none">{t('همهٔ بازارها', 'All markets')}</option></select></label>
           <label><span>{t('اندازهٔ کاشی', 'Tile size')}</span>
             <select aria-label={t('اندازهٔ کاشی', 'Tile size')} value={metric} onChange={e => { setMetric(e.target.value as Metric); setPath([]) }}>
@@ -221,7 +222,7 @@ export default function HeatmapPage() {
 
     <div className={`of-hm-wrap${sel ? ' has-detail' : ''}`}>
       <div className="of-hm" ref={setBox} role="group" aria-label={`${t('نقشه حرارتی بازار', 'Market Heatmap')} — ${metricLabel} · ${colourLabel}`} onMouseLeave={() => setHover(null)}>
-        {!markets.length && <p className="of-radar-empty" role={data.error ? 'alert' : 'status'}>{data.error ? t('دادهٔ بازار Hyperliquid در دسترس نیست.', 'Hyperliquid market data is unavailable.') : t('در حال دریافت…', 'Loading…')}</p>}
+        {!markets.length && <p className="of-radar-empty" role={data.error ? 'alert' : 'status'}>{data.error ? t('دادهٔ بازار در دسترس نیست.', 'Market data is unavailable.') : t('در حال دریافت…', 'Loading…')}</p>}
         {layout.map(g => <div key={g.group} className="of-hm-group" style={{ left: g.rect.x, top: g.rect.y, width: g.rect.w, height: g.rect.h }}>
           <button type="button" className="of-hm-ghead" disabled={path.length > 0} onClick={() => setPath([g.group])} aria-label={`${g.group} — ${t('بزرگ‌نمایی', 'zoom in')}`}>
             <span dir="auto">{g.group}</span><small dir="ltr">{g.count}</small></button>
@@ -250,7 +251,7 @@ export default function HeatmapPage() {
           <b>{hovered.coin}</b>
           <span>{colourLabel} <bdi dir="ltr" className={tone(cv(hovered))}>{fmtColour(cv(hovered))}</bdi></span>
           <span>{metricLabel} <bdi dir="ltr">{usd(valueOf(hovered))}</bdi></span>
-          <span>{t('قیمت مارک', 'Mark price')} <bdi dir="ltr">{price(hovered.mark)}</bdi></span>
+          <span>{t('قیمت Open Oracle', 'Open Oracle price')} <bdi dir="ltr">{price(hovered.mark)}</bdi></span>
         </div>}
       </div>
       {sel && <>
@@ -261,7 +262,7 @@ export default function HeatmapPage() {
             <button type="button" className="of-radar-close" onClick={() => setSelected(null)} aria-label={t('بستن', 'Close')}>×</button>
           </div>
           <dl>
-            <div><dt>{t('قیمت مارک', 'Mark price')}</dt><dd dir="ltr">{price(sel.mark)}</dd></div>
+            <div><dt>{t('قیمت Open Oracle', 'Open Oracle price')}</dt><dd dir="ltr">{price(sel.mark)}</dd></div>
             <div><dt>{t('حجم معاملات ۲۴ ساعته', '24h notional volume')}</dt><dd dir="ltr">{usd(sel.dayVolume)}</dd></div>
             <div><dt>{t('موقعیت‌های باز (USD)', 'Open interest (USD)')}</dt><dd dir="ltr">{usd(sel.openInterest)}</dd></div>
             <div><dt>{t('فاندینگ ساعتی', 'Hourly funding')}</dt><dd dir="ltr">{pct(sel.funding, 4)}</dd></div>
@@ -272,10 +273,21 @@ export default function HeatmapPage() {
         </aside>
       </>}
     </div>
-    <p className="of-radar-source">{t('منبع: API عمومی Hyperliquid (metaAndAssetCtxs). Openfund به Hyperliquid وابسته نیست.', 'Source: Hyperliquid public info API (metaAndAssetCtxs). Openfund is not affiliated with Hyperliquid.')}</p>
+    <p className="of-radar-source">{t('منبع: Open Oracle اوپن‌فاند؛ تغییر و حجم ۲۴ ساعته از منابع قیمت همان بازار، و موقعیت‌های باز، فاندینگ و سقف اهرم از فهرست بازارهای اوپن‌فاند.', 'Source: Openfund Open Oracle; 24h change and volume from the price sources joined to each market, and open interest, funding and leverage caps from the Openfund market catalog.')}</p>
   </div>
 
   function cv(m: RadarMarket) { return colourValue(m) }
+}
+
+function assetLabel(group: string | null, t: (fa: string, en: string) => string) {
+  switch (group) {
+    case 'crypto': return t('رمزارز', 'Crypto')
+    case 'forex': return t('فارکس', 'Forex')
+    case 'stocks': return t('سهام', 'Stocks')
+    case 'indices': return t('شاخص‌ها', 'Indices')
+    case 'commodities': return t('کالاها', 'Commodities')
+    default: return t('سایر', 'Other')
+  }
 }
 
 function useMedia(query: string) {

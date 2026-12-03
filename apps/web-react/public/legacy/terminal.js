@@ -1055,6 +1055,7 @@ function syncLeverageUI(){
   $('lev-val').title = '';
   $('lev-val').textContent = S.leverage + '×';
   $('lev-range').value = S.leverage;
+  if (typeof paintLevRuler === 'function') paintLevRuler();
 }
 /* Effective maximum leverage for the selected market. Prop applies the
    Prop-only policy (legacy/prop-leverage.js) together with the market limit
@@ -1109,6 +1110,47 @@ function renderLevPresets(){
     b.classList.toggle('active', v === S.leverage);
   });
 }
+/* Graphical leverage ruler (presentation only). The range input above stays
+   the control; this paints 41 ticks over 1×..cap (the cap is the range max,
+   so values beyond the Prop ceiling are never on the ruler), lights the ticks
+   up to the value with a fading ramp, moves the marker and tints the zone. */
+const LEV_TICKS = 40;
+function paintLevRuler(){
+  const r = $('lev-range'), box = $('lev-ruler'), track = $('lev-track');
+  if (!r || !box || !track) return;
+  const min = Number(r.min) || 1, max = Math.max(min + 1, Number(r.max) || 100);
+  const v = Math.min(max, Math.max(min, Number(r.value) || min)), pct = (v - min) / (max - min);
+  if (!track.querySelector('.lev-tick')) {
+    let html = '';
+    for (let i = 0; i <= LEV_TICKS; i++) html += `<i class="lev-tick${i % 10 === 0 ? ' major' : i % 5 === 0 ? ' mid' : ''}" style="--i:${i}"></i>`;
+    track.insertAdjacentHTML('afterbegin', html);
+  }
+  box.style.setProperty('--lev-pct', pct.toFixed(4));
+  box.dataset.zone = pct >= 0.75 ? 'high' : pct >= 0.4 ? 'mid' : 'low';
+  track.querySelectorAll('.lev-tick').forEach(t => {
+    const at = Number(t.style.getPropertyValue('--i')) / LEV_TICKS;
+    const on = at <= pct + 1e-6;
+    t.classList.toggle('on', on);
+    t.style.setProperty('--glow', on && pct > 0 ? (0.25 + 0.75 * (at / pct)).toFixed(3) : '0');
+  });
+  const scale = $('lev-scale');
+  if (scale && scale.dataset.max !== `${min}-${max}`) {
+    scale.dataset.max = `${min}-${max}`;
+    const stops = [...new Set([min, ...[0.25, 0.5, 0.75].map(f => Math.round(min + (max - min) * f)), max])];
+    scale.innerHTML = stops.map(s => `<span style="--at:${((s - min) / (max - min)).toFixed(4)}">${s}×</span>`).join('');
+  }
+}
+/* the mouse wheel over the ruler steps one × at a time */
+$('lev-ruler')?.addEventListener('wheel', e => {
+  const r = $('lev-range');
+  if (r.hidden) return;
+  e.preventDefault();
+  const next = Math.max(Number(r.min) || 1, Math.min(Number(r.max), Number(r.value) + (e.deltaY < 0 ? 1 : -1)));
+  if (String(next) === r.value) return;
+  r.value = String(next);
+  r.dispatchEvent(new Event('input', { bubbles: true }));
+}, { passive: false });
+paintLevRuler();
 $('lev-range').addEventListener('input', e => {
   S.leverage = Math.max(1, Math.min(maxLeverage() ?? Number($('lev-range').max), +e.target.value));
   if ($('lev-err')?.classList.contains('notice')) $('lev-err').hidden = true;
