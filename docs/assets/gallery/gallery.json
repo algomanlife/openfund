@@ -1,54 +1,162 @@
 {
-  "$comment": "The README's one curated gallery. Edit this list, then run `node scripts/docs/check-readme.mjs --write`. Paths are relative to the repository root; provenance for every image is in docs/assets/screenshots/manifest.json. Persian captures are taken only from builds that render Dastkhat. Capture requirements: CAPTURE_REQUIREMENTS.md.",
+  "$comment": "The README's one curated gallery. Edit this list, then run `node scripts/docs/check-readme.mjs --write`. Paths are relative to the repository root; provenance for every image is in docs/assets/screenshots/manifest.json. Persian captures are taken only from builds that render Dastkhat. Capture requirements: CAPTURE_REQUIREMENTS.md. Every item records sourceSha; check-readme fails unless it equals the latest official release commit or the item is marked historical with a reason.",
   "schemaVersion": 1,
   "rows": [
     {
       "surface": "Website — gateway",
       "items": [
-        { "label": "Persian desktop", "path": "docs/assets/screenshots/gateway/2026-11-28/gateway-fa-dark-1440.png", "alt": "Persian Openfund gateway with the black hole, spacecraft and three actions (local build of main 8a5dff9, recorded 2026-11-28)" },
-        { "label": "English phone", "path": "docs/assets/screenshots/gateway/2026-11-28/gateway-en-dark-390.png", "alt": "English Openfund gateway on a 390 px phone with the black hole and the sound toggle (local build of main 8a5dff9, recorded 2026-11-28)" }
+        {
+          "label": "Persian desktop",
+          "path": "docs/assets/screenshots/v0.9.4/gateway/fa-dark-1440.png",
+          "alt": "Persian Openfund gateway with the solar-system hero and three actions (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "English phone",
+          "path": "docs/assets/screenshots/v0.9.4/gateway/en-dark-390.png",
+          "alt": "English Openfund gateway on a 390 px phone (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+          "width": 260
+        }
       ]
     },
     {
       "surface": "Website",
       "items": [
-        { "label": "Persian (Dastkhat)", "path": "docs/assets/screenshots/typography/typography-site-fa.png", "alt": "Persian challenges page rendered in Dastkhat (local build, recorded 2026-11-20)" },
-        { "label": "Arabic (Dastkhat Arabic)", "path": "docs/assets/screenshots/typography/typography-site-ar.png", "alt": "Arabic challenges page: Arabic letters in Dastkhat Arabic, digits and Latin in Ubuntu (local build, recorded 2026-11-20)" }
+        {
+          "label": "Arabic (Dastkhat Arabic)",
+          "path": "docs/assets/screenshots/v0.9.4/challenges/ar-dark-1440.png",
+          "alt": "Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "Persian (Dastkhat), light",
+          "path": "docs/assets/screenshots/v0.9.4/challenges/fa-light-1440.png",
+          "alt": "Persian challenges page in Dastkhat, light theme (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        }
       ]
     },
     {
       "surface": "Web Terminal",
       "items": [
-        { "label": "English", "path": "docs/assets/screenshots/refinement-terminal-prop-en-dark.png", "alt": "English Prop trading workspace (anonymous, recorded 2026-11-03)" },
-        { "label": "Persian", "path": "docs/assets/screenshots/typography/typography-terminal-fa.png", "alt": "Persian terminal in Dastkhat while the market connection loads (local build, recorded 2026-11-20)" }
+        {
+          "label": "English",
+          "path": "docs/assets/screenshots/v0.9.4/prop-terminal/en-dark-1440.png",
+          "alt": "English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "Persian, light",
+          "path": "docs/assets/screenshots/v0.9.4/prop-terminal/fa-light-1440.png",
+          "alt": "Persian Prop trade workspace in Dastkhat, light theme (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        }
+      ]
+    },
+    {
+      "surface": "Prop plans",
+      "items": [
+        {
+          "label": "Persian plan cards",
+          "path": "docs/assets/screenshots/v0.9.4/prop-dashboard/fa-dark-1440.png",
+          "alt": "Persian Prop dashboard with Standard, One-phase and Instant plan cards, Free Trial and Buy (disposable test wallet, no account) (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "English phone",
+          "path": "docs/assets/screenshots/v0.9.4/prop-dashboard/en-light-390.png",
+          "alt": "English plan cards on a 390 px phone, light theme (disposable test wallet) (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+          "width": 260
+        }
       ]
     },
     {
       "surface": "Market intelligence",
       "items": [
-        { "label": "Market Heatmap", "path": "docs/assets/screenshots/heatmap-radar/heatmap-en-1440.png", "alt": "Perpetual-market Heatmap with proportional +N tiles (recorded 2026-11-18)" },
-        { "label": "Trade Radar", "path": "docs/assets/screenshots/heatmap-radar/radar-en-1440.png", "alt": "Trade Radar table using deterministic intercepted tape for UI evidence, not live trades (recorded 2026-11-18)" }
+        {
+          "label": "Market Heatmap",
+          "path": "docs/assets/screenshots/v0.9.4/heatmap/en-dark-1440.png",
+          "alt": "Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "Trade Radar",
+          "path": "docs/assets/screenshots/v0.9.4/radar/fa-dark-1440.png",
+          "alt": "Persian Trade Radar with live Hyperliquid trades (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        }
+      ]
+    },
+    {
+      "surface": "Trust and news",
+      "items": [
+        {
+          "label": "Smart contracts",
+          "path": "docs/assets/screenshots/v0.9.4/smart-contracts/en-dark-1440.png",
+          "alt": "Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        },
+        {
+          "label": "Economic news (RTL)",
+          "path": "docs/assets/screenshots/v0.9.4/news-calendar/fa-dark-1440.png",
+          "alt": "Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9"
+        }
       ]
     },
     {
       "surface": "Backstage",
       "items": [
-        { "label": "English overview", "path": "docs/assets/screenshots/backstage-operations/backstage-overview-en.png", "alt": "Backstage English overview from the local browser acceptance run (recorded 2026-11-16)" },
-        { "label": "Persian sign-in", "path": "docs/assets/screenshots/typography/typography-backstage-fa.png", "alt": "Backstage Persian sign-in in Dastkhat, before authentication (recorded 2026-11-20)" }
+        {
+          "label": "English overview",
+          "path": "docs/assets/screenshots/backstage-operations/backstage-overview-en.png",
+          "alt": "Backstage English overview from the local browser acceptance run (historical, recorded 2026-11-16)",
+          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+        },
+        {
+          "label": "Persian sign-in",
+          "path": "docs/assets/screenshots/typography/typography-backstage-fa.png",
+          "alt": "Backstage Persian sign-in in Dastkhat, before authentication (historical, recorded 2026-11-20)",
+          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+        }
       ]
     },
     {
       "surface": "Desktop and order flow",
       "items": [
-        { "label": "Open Trade — four charts", "path": "docs/assets/screenshots/open-trade-0.0.2/four-charts.png", "alt": "Open Trade 0.0.2 with four independent Vela charts (macOS, recorded 2026-11-15)" },
-        { "label": "Hybrid Footprint", "path": "docs/assets/screenshots/footprint/style-bidAskLadder-1440.png", "alt": "Footprint Bid/Ask Ladder beside unchanged Open Oracle candles (repository capture)" }
+        {
+          "label": "Open Trade — four charts",
+          "path": "docs/assets/screenshots/open-trade-0.0.2/four-charts.png",
+          "alt": "Open Trade 0.0.2 with four independent Vela charts (historical, macOS, recorded 2026-11-15)",
+          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+        },
+        {
+          "label": "Hybrid Footprint",
+          "path": "docs/assets/screenshots/footprint/style-bidAskLadder-1440.png",
+          "alt": "Footprint Bid/Ask Ladder beside unchanged chart candles (historical repository capture, before Open Oracle)",
+          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+        }
       ]
     },
     {
       "surface": "Mobile",
       "items": [
-        { "label": "Persian terminal", "path": "docs/assets/screenshots/responsive-matrix/2026-11-20/after/prop-trade-fa-dark-390.png", "alt": "Persian mobile terminal at 390 px, backend unavailable (recorded 2026-11-20)", "width": 260 },
-        { "label": "English navigation", "path": "docs/assets/screenshots/responsive-matrix/2026-11-20/after/markets-en-light-375-drawer.png", "alt": "English mobile navigation drawer in light theme (recorded 2026-11-20)", "width": 260 }
+        {
+          "label": "Persian terminal",
+          "path": "docs/assets/screenshots/v0.9.4/prop-terminal/fa-dark-390.png",
+          "alt": "Persian mobile Prop terminal at 390 px (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+          "width": 260
+        },
+        {
+          "label": "English Heatmap, light",
+          "path": "docs/assets/screenshots/v0.9.4/heatmap/en-light-390.png",
+          "alt": "English Market Heatmap on a 390 px phone, light theme (v0.9.4 4c54371)",
+          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+          "width": 260
+        }
       ]
     }
   ]

@@ -115,6 +115,22 @@ for (const [name, mutate, expected] of [
   assert.equal(r.status, 1, 'expected failure'); assert.match(r.stderr, expected)
 })
 
+test('README gate fails on a curated gallery image from an older commit (drift guard)', () => {
+  const dir = readmeFixture(s => s)
+  const gallery = path.join(dir, 'docs', 'assets', 'gallery', 'gallery.json')
+  /* docs/ is a symlink into the repository: replace it with a copy of the parts the check reads */
+  fs.unlinkSync(path.join(dir, 'docs'))
+  fs.cpSync(path.join(repo, 'docs'), path.join(dir, 'docs'), { recursive: true })
+  const g = JSON.parse(fs.readFileSync(gallery, 'utf8'))
+  const item = g.rows.flatMap(r => r.items).find(i => !i.historical)
+  item.sourceSha = '0'.repeat(40)
+  fs.writeFileSync(gallery, JSON.stringify(g, null, 2))
+  const r = run('check-readme.mjs', dir)
+  assert.equal(r.status, 1, 'expected failure'); assert.match(r.stderr, /not the latest official release/)
+  const kept = g.rows.flatMap(r => r.items).find(i => i.historical)
+  assert.ok(kept, 'a historical item stays allowed')
+})
+
 /* ---------- docs-impact gate (merge rule) ---------- */
 import { check as impact } from '../check-docs-impact.mjs'
 test('docs-impact passes when product code ships with its record', () => {
