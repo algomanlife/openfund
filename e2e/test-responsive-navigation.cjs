@@ -12,7 +12,7 @@ const BASE = (process.env.TEST_FRONTEND_URL || 'http://127.0.0.1:5173').replace(
 const CAPTURE = process.env.NAV_CAPTURE === '1';
 const OUT = path.resolve('output/playwright/responsive-navigation');
 if (CAPTURE) fs.mkdirSync(OUT, { recursive: true });
-const LOCALES = ['fa', 'ar', 'en', 'ru', 'zh-CN'];
+const LOCALES = ['fa', 'ar', 'en', 'ru', 'zh-CN', 'es', 'fr', 'de'];
 const RTL = new Set(['fa', 'ar']);
 const WIDTHS = [320, 360, 390, 430, 768, 820, 1024, 1180, 1280, 1440, 1920];
 const TELEGRAM = 'https://t.me/communitybuopenfund';

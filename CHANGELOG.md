@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS O1: the browser locale and responsive matrices cover Spanish, French and German; the trade pages no longer show the "not yet translated" notice in those languages (already-translated text was being looked up again).
 - OPS A6a: the wallet payment warns explicitly when the wallet is on another network and shows the token and the full token and treasury addresses (copyable).
 - OPS P1: the website's entry bundle shrinks from 2.64 MB to 1.49 MB (gzip 758 KB to 459 KB): 27 route pages load with their route and the retired-copy table with the first CMS response.
 - OPS N5: the backend writes redacted JSON log lines with a request id for server errors and slow requests, reports connection-pool use and a `db_pool_saturated` alert, and `/health` and `/ready` share one bounded database check; `/live` reports process liveness.
