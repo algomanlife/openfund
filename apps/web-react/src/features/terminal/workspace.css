@@ -142,7 +142,7 @@ html[dir="rtl"] .acct-cell b { text-align: right; }
   line-height: 16px; color: var(--body); border-bottom: 1px solid var(--line);
 }
 .side-group { flex-shrink: 0; padding: 4px var(--terminal-space) 2px; }
-.side { min-height: 34px; padding: 0 8px; font-size: 14px; font-weight: 700; }
+.side { min-height: 30px; padding: 0 8px; font-size: 14px; font-weight: 700; }
 .otype-group { flex-shrink: 0; margin: 4px var(--terminal-space) 0; gap: 2px; }
 .ot { padding: 3px 2px; font-size: 13px; }
 .lev-box { padding: 4px var(--terminal-space); border-bottom: 1px solid var(--line); }
@@ -185,7 +185,7 @@ input[type="range"] { display: block; height: 18px; margin: 2px 0; }
   border: 1px solid var(--line-strong); border-radius: 3px;
 }
 .order-details-content .kv { font-size: 13px; padding: 4px 0; }
-.trade-panel > .submit { margin: auto var(--terminal-space) 0; min-height: 40px; padding: 6px 12px; font-size: 15px; font-weight: 700; border-radius: 3px; flex-shrink: 0; }
+.trade-panel > .submit { position: relative; margin: auto var(--terminal-space) 0; min-height: 40px; padding: 6px 12px; font-size: 15px; font-weight: 700; border-radius: 3px; flex-shrink: 0; }
 .submit, .submit:hover, .ghost-btn:hover { transform: none; box-shadow: none; }
 .submit.long { background: var(--mint); border-color: var(--mint); }
 .submit.short { background: var(--neg); border-color: var(--neg); }
