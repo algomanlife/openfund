@@ -1047,11 +1047,10 @@ const reactStaticHeaders = (res, file) => {
   if (file.endsWith('.html')) res.setHeader('X-Robots-Tag', 'noindex')
 }
 app.get(['/react', '/react/', '/react/index.html'], (req, res) => {
-  /* the target is always this origin's root: a fixed '/?' prefix, never a
-     value that could start with '//' or a scheme */
+  /* the target is always this origin's root: '/' followed by the query (which
+     starts with '?'), never a value that could start with '//' or a scheme */
   const queryAt = req.url.indexOf('?')
-  const query = queryAt >= 0 ? req.url.slice(queryAt + 1) : ''
-  res.redirect(308, query ? '/?' + query : '/')
+  res.redirect(308, '/' + (queryAt >= 0 ? req.url.slice(queryAt) : ''))
 })
 /* `index: false`: the root document is the site-document router's (a 302 to
    the visitor's language), never the bare app shell. /index.html stays the
