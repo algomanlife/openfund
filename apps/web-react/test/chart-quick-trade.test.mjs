@@ -13,8 +13,8 @@ test('Chart tab sits next to Trading and shares the Trading workspace element', 
   assert.match(model, /\["trade", "ترمینال پراپ", "Prop Terminal"\],\s*\["chart", "چارت", "Chart"\]/)
   assert.match(model, /\["trade", "ترمینال پرپچوال", "Perpetual Terminal"\],\s*\["chart", "چارت", "Chart"\]/)
   const main = read('../src/main.tsx')
-  assert.match(main, /path: 'trade', element: <SharedTradingTerminal \/>/)
-  assert.match(main, /path: 'chart', element: <SharedTradingTerminal \/>/)
+  assert.match(main, /path: 'trade', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
+  assert.match(main, /path: 'chart', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
   const shell = read('../src/features/terminal/TerminalShell.tsx')
   /* top-level tabs: Chart directly after Trading; Trade Radar and Heatmap (v0.6.5) follow the chart */
   assert.match(shell, /TOP_LEVEL = \["dashboard", "trade", "chart", "radar", "heatmap", "portfolio"\]/)

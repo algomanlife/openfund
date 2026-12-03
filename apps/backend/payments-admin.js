@@ -14,10 +14,13 @@
  */
 import { Router } from 'express'
 import { adminAuth, adminActor } from './admin.js'
+import { requireStepUp } from './admin-auth.js'
 import { financialAudit } from './financial-audit.js'
 import { verifyAndConfirm, chainConfig } from './purchases.js'
 import { orderLedger, paymentMethodSettings, setPaymentMethod, formatMicros, formatUnits, paymentEvent, unitsToMicros } from './payment-ledger.js'
 import { paymentMetrics } from './payment-watcher.js'
+import { workerHealth, workerAlerts } from './worker-health.js'
+import { chainRecordsConfig } from './chain-records.js'
 import { normalizeTxId, SOLANA_CHAIN_ID } from './payment-verification.js'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -83,7 +86,11 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
   router.get('/overview', wrap(async (req, res) => {
     const metrics = await paymentMetrics(pool)
     const { rows: [rej] } = await pool.query(`SELECT count(*)::int AS rejected FROM payment_attempts WHERE status='rejected'`)
-    res.json({ ...metrics, rejectedAttempts: rej.rejected, methods: await paymentMethodSettings(pool) })
+    /* OPS N4: stopped workers and queues that do not drain, as in-app alerts */
+    const cfg = chainRecordsConfig()
+    const workers = await workerHealth(pool, { kinds: ['certificate', 'certificate_status', 'trade',
+      ...(cfg.imageAddress ? ['certificate_image'] : []), ...(cfg.accountAddress ? ['account'] : [])] })
+    res.json({ ...metrics, alerts: [...metrics.alerts, ...workerAlerts(workers)], workers, rejectedAttempts: rej.rejected, methods: await paymentMethodSettings(pool) })
   }))
 
   /* investigation search: order id, wallet, transaction hash, chain, method, date range, status */
@@ -154,7 +161,7 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
      gate: session + CSRF + password re-entry). The sender rule is lifted
      for this one transaction; token, receiver, amount and finality are
      still verified on-chain and the ledger still allocates exactly once. */
-  router.post('/transactions/:id/associate', wrap(async (req, res) => {
+  router.post('/transactions/:id/associate', requireStepUp, wrap(async (req, res) => {
     const actor = adminActor(req)
     const t = await txById(req.params.id)
     const { orderId } = req.body || {}
@@ -197,7 +204,7 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
   /* open a refund case for the UNALLOCATED value of a verified transaction
      (late payment outside grace, payment to a closed order, or a deposit
      proven to belong to no order). Recording only: nothing is sent. */
-  router.post('/transactions/:id/refund-case', wrap(async (req, res) => {
+  router.post('/transactions/:id/refund-case', requireStepUp, wrap(async (req, res) => {
     const actor = adminActor(req)
     const note = noteOf(req.body?.note, 10)
     const t = await txById(req.params.id)
@@ -285,16 +292,16 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
       throw e
     } finally { client.release() }
   }
-  router.post('/refunds/:id/review', wrap((req, res) => transition(req, res, ['refund_due', 'refund_failed'], 'refund_review', a => ({ reviewed_by: a }))))
+  router.post('/refunds/:id/review', requireStepUp, wrap((req, res) => transition(req, res, ['refund_due', 'refund_failed'], 'refund_review', a => ({ reviewed_by: a }))))
   /* approval re-states the destination and chain: the operator must
      explicitly confirm the original payer, never a user-supplied address */
-  router.post('/refunds/:id/approve', wrap((req, res) => transition(req, res, ['refund_review'], 'refund_approved', a => ({ approved_by: a }), l => {
+  router.post('/refunds/:id/approve', requireStepUp, wrap((req, res) => transition(req, res, ['refund_review'], 'refund_approved', a => ({ approved_by: a }), l => {
     if (String(req.body?.destination || '').toLowerCase() !== String(l.destination).toLowerCase() || Number(req.body?.chainId) !== l.chain_id)
       throw fail(409, 'refund_destination_mismatch')
   })))
-  router.post('/refunds/:id/reject', wrap((req, res) => transition(req, res, ['refund_due', 'refund_review', 'refund_approved'], 'refund_rejected')))
+  router.post('/refunds/:id/reject', requireStepUp, wrap((req, res) => transition(req, res, ['refund_due', 'refund_review', 'refund_approved'], 'refund_rejected')))
   /* the refund was executed OUTSIDE Openfund (treasury Safe); record the hash */
-  router.post('/refunds/:id/sent', wrap((req, res) => {
+  router.post('/refunds/:id/sent', requireStepUp, wrap((req, res) => {
     const chainId = Number(req.body?.chainId)
     const hash = normalizeTxId(chainId, req.body?.refundTxHash)
     if (!hash) throw fail(400, 'invalid_tx')
@@ -302,10 +309,10 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
       if (chainId !== l.chain_id) throw fail(409, 'refund_chain_mismatch')
     })
   }))
-  router.post('/refunds/:id/failed', wrap((req, res) => transition(req, res, ['refund_sent'], 'refund_failed')))
+  router.post('/refunds/:id/failed', requireStepUp, wrap((req, res) => transition(req, res, ['refund_sent'], 'refund_failed')))
   /* confirmation verifies the OUTGOING transfer on-chain: approved token,
      from the treasury, to the recorded destination, at least the liability */
-  router.post('/refunds/:id/confirm', wrap(async (req, res) => {
+  router.post('/refunds/:id/confirm', requireStepUp, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'refund_not_found')
     const l = (await pool.query('SELECT * FROM payment_refund_liabilities WHERE id=$1', [req.params.id])).rows[0]
     if (!l) throw fail(404, 'refund_not_found')
@@ -324,7 +331,7 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
 
   /* ---------- runtime payment settings (audited) ---------- */
   router.get('/settings', wrap(async (req, res) => res.json({ methods: await paymentMethodSettings(pool) })))
-  router.post('/settings', wrap(async (req, res) => {
+  router.post('/settings', requireStepUp, wrap(async (req, res) => {
     const actor = adminActor(req)
     const reason = noteOf(req.body?.reason, 5)
     res.json({ methods: await setPaymentMethod(pool, { method: req.body?.method, enabled: req.body?.enabled, actor, reason }) })

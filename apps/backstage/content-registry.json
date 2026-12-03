@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5132,
-    "mappedCalls": 2393,
+    "uniqueRecords": 5150,
+    "mappedCalls": 2394,
     "exceptions": 67,
     "validationFindings": 0,
-    "reviewedExclusions": 48
+    "reviewedExclusions": 47
   },
   "editorial": {
     "locales": [
@@ -1321,7 +1321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 81,
+          "line": 82,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2063,7 +2063,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 576,
+          "line": 581,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2390,7 +2390,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 735,
+          "line": 740,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2990,10 +2990,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 399,
+          "line": 404,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.03beae1a464b8ed2",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "سی‌تریدر در دسترس نیست؛ مجوز و یکپارچه‌سازی آن فقط در حال بررسی است.",
+      "en": "cTrader is not available; licensing and integration are only being investigated.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 114,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -4220,6 +4240,26 @@
       ]
     },
     {
+      "key": "react.0703aef094a00258",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "از ۱۴ دی ۱۴۰۵ (۴ ژانویهٔ ۲۰۲۷) آغاز می‌شود. ثبت‌نام با انتشار قوانین مسابقه باز می‌شود.",
+      "en": "Starts on 4 January 2027. Registration opens when the tournament terms are published.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 87,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0706ca2486450720",
       "namespace": "react",
       "area": "Website",
@@ -4762,7 +4802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 506,
+          "line": 511,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5017,7 +5057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 70,
+          "line": 71,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5037,7 +5077,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 563,
+          "line": 568,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5057,7 +5097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 520,
+          "line": 525,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5504,7 +5544,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 672,
+          "line": 677,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5604,7 +5644,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 260,
+          "line": 261,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5811,7 +5851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 764,
+          "line": 769,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6085,7 +6125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 158,
+          "line": 159,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6694,7 +6734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 268,
+          "line": 269,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6982,7 +7022,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7479,14 +7519,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 607,
+          "line": 612,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 660,
+          "line": 665,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7567,7 +7607,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 49,
+          "line": 50,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7647,7 +7687,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 151,
+          "line": 152,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7787,7 +7827,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 171,
+          "line": 172,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7887,7 +7927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 148,
+          "line": 149,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8308,7 +8348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 265,
+          "line": 266,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8829,7 +8869,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 29,
+          "line": 30,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9460,7 +9500,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 782,
+          "line": 787,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9927,7 +9967,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 170,
+          "line": 171,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9997,7 +10037,7 @@
     {
       "key": "react.14c751ee76b476b6",
       "namespace": "react",
-      "area": "Website",
+      "area": "Global Content",
       "owner": "Content editor",
       "fa": "برنامه‌ریزی‌شده",
       "en": "Planned",
@@ -10005,6 +10045,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 26,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/governance/GovernanceViews.tsx",
           "line": 249,
@@ -10757,7 +10804,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 765,
+          "line": 770,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -11381,6 +11428,26 @@
         {
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 44,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.185d2fa865c2a270",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اپ‌های موبایل برنامه‌ریزی شده‌اند؛ هیچ نسخه‌ای در فروشگاه‌ها منتشر نشده است.",
+      "en": "Mobile apps are planned; there is no published store listing.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 96,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12155,7 +12222,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 38,
+          "line": 39,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12615,7 +12682,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13632,7 +13699,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 44,
+          "line": 45,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13832,7 +13899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 398,
+          "line": 403,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -14600,7 +14667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 401,
+          "line": 406,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -14767,7 +14834,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 71,
+          "line": 72,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15547,7 +15614,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 761,
+          "line": 766,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -15587,7 +15654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 37,
+          "line": 38,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15834,7 +15901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 555,
+          "line": 560,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -16174,7 +16241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 27,
+          "line": 28,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16234,7 +16301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17823,7 +17890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 28,
+          "line": 29,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17883,7 +17950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 400,
+          "line": 405,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18590,7 +18657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 715,
+          "line": 720,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18850,7 +18917,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 601,
+          "line": 606,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -19986,7 +20053,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 23,
+          "line": 24,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20166,21 +20233,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 579,
+          "line": 584,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 642,
+          "line": 647,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 758,
+          "line": 763,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21151,7 +21218,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21689,7 +21756,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 274,
+          "line": 275,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -22216,7 +22283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 621,
+          "line": 626,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -22343,7 +22410,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 60,
+          "line": 61,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22383,7 +22450,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 56,
+          "line": 57,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22543,7 +22610,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 492,
+          "line": 497,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -22725,7 +22792,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23100,7 +23167,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23187,7 +23254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 788,
+          "line": 793,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23595,6 +23662,26 @@
       ]
     },
     {
+      "key": "react.338bb83f283a72cd",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هنوز فعال نیست",
+      "en": "Not active yet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 24,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.339348d6a134be88",
       "namespace": "react",
       "area": "Website",
@@ -23607,7 +23694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 57,
+          "line": 58,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24070,7 +24157,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 290,
+          "line": 291,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24398,7 +24485,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 728,
+          "line": 733,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24598,7 +24685,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 43,
+          "line": 44,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24778,7 +24865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 780,
+          "line": 785,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24918,7 +25005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 627,
+          "line": 632,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25042,6 +25129,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.36b549e99f7579f3",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "فقط ثبت عمومی: این قراردادها هیچ وجهی نگه نمی‌دارند و پولی جابه‌جا نمی‌کنند.",
+      "en": "Public records only: the contracts hold no funds and move no money.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 51,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -25460,7 +25567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 59,
+          "line": 60,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25657,7 +25764,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 410,
+          "line": 415,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25837,7 +25944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 584,
+          "line": 589,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25877,7 +25984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 639,
+          "line": 644,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27107,7 +27214,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 36,
+          "line": 37,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27443,7 +27550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 477,
+          "line": 482,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27490,7 +27597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 144,
+          "line": 145,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27804,7 +27911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 476,
+          "line": 481,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28018,7 +28125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 27,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28198,7 +28305,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 82,
+          "line": 83,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28786,7 +28893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 592,
+          "line": 597,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -30001,7 +30108,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 35,
+          "line": 36,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30982,7 +31089,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 58,
+          "line": 59,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31337,6 +31444,26 @@
       ]
     },
     {
+      "key": "react.4626ab75c31c8c37",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "متاتریدر در دسترس نیست؛ مجوز و یکپارچه‌سازی آن فقط در حال بررسی است.",
+      "en": "MetaTrader is not available; licensing and integration are only being investigated.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 105,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4628494528e94989",
       "namespace": "react",
       "area": "Website",
@@ -31349,7 +31476,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 41,
+          "line": 42,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31369,14 +31496,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 173,
+          "line": 174,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 181,
+          "line": 183,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31550,7 +31677,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 27,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34228,7 +34355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 645,
+          "line": 650,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34268,7 +34395,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 286,
+          "line": 287,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -34516,6 +34643,26 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 383,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.4d42d4c9d49a4963",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "غیرفعال",
+      "en": "Disabled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 22,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34862,7 +35009,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 28,
+          "line": 29,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35692,7 +35839,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 646,
+          "line": 651,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -36561,7 +36708,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 49,
+          "line": 50,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37076,7 +37223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 51,
+          "line": 52,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37204,7 +37351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 160,
+          "line": 161,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -37371,7 +37518,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 581,
+          "line": 586,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -37805,7 +37952,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 641,
+          "line": 646,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38212,7 +38359,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 28,
+          "line": 29,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38532,7 +38679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 156,
+          "line": 157,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38672,7 +38819,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 197,
+          "line": 198,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39264,7 +39411,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 45,
+          "line": 46,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40061,7 +40208,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 33,
+          "line": 34,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40388,14 +40535,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 690,
+          "line": 695,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 157,
+          "line": 158,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -40610,7 +40757,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41211,7 +41358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41718,7 +41865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/client.ts",
-          "line": 362,
+          "line": 364,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42266,14 +42413,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 644,
+          "line": 649,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 257,
+          "line": 258,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43603,6 +43750,26 @@
       ]
     },
     {
+      "key": "react.6226916fb670aaef",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "Arbitrum Sepolia",
+      "en": "Arbitrum Sepolia",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 23,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.622abaaee4d58006",
       "namespace": "react",
       "area": "Global Content",
@@ -43775,7 +43942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 68,
+          "line": 69,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44115,7 +44282,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 261,
+          "line": 262,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44175,7 +44342,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 147,
+          "line": 148,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44215,7 +44382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 67,
+          "line": 68,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44376,7 +44543,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44476,7 +44643,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 79,
+          "line": 80,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44669,6 +44836,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.651b79eaaffb1fb4",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درخواست‌های کوچ را انسان بررسی می‌کند؛ پیش از پذیرش هیچ سهمی به کوچ پرداخت نمی‌شود.",
+      "en": "Coach applications are reviewed by people; no coach revenue share is paid before approval.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 78,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -45234,6 +45421,26 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 257,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.667c8f843c6edae6",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "در حال اجرا",
+      "en": "In production",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 18,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45841,7 +46048,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 629,
+          "line": 634,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46081,7 +46288,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 39,
+          "line": 40,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46595,7 +46802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 694,
+          "line": 699,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47043,14 +47250,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 697,
+          "line": 702,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 161,
+          "line": 162,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47744,7 +47951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 45,
+          "line": 46,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49351,7 +49558,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 502,
+          "line": 507,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50073,7 +50280,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 760,
+          "line": 765,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50213,7 +50420,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 73,
+          "line": 74,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50567,7 +50774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 31,
+          "line": 32,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51108,7 +51315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 456,
+          "line": 461,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51235,7 +51442,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 50,
+          "line": 51,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51355,7 +51562,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51683,7 +51890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 274,
+          "line": 275,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52024,7 +52231,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 774,
+          "line": 779,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52085,7 +52292,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 592,
+          "line": 597,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53246,7 +53453,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 711,
+          "line": 716,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -54190,7 +54397,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 80,
+          "line": 81,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54210,7 +54417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 81,
+          "line": 82,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54330,7 +54537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 66,
+          "line": 67,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54797,7 +55004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 761,
+          "line": 766,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55144,7 +55351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 748,
+          "line": 753,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55164,14 +55371,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 583,
+          "line": 588,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 646,
+          "line": 651,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55558,7 +55765,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55845,14 +56052,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 612,
+          "line": 617,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 661,
+          "line": 666,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -55876,6 +56083,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.80870e8b866fbb57",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "نمای فقط‌خواندنی حساب Gains. اجرای سفارش غیرفعال است.",
+      "en": "A read-only view of a Gains account. Order execution is disabled.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 33,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -56461,14 +56688,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 763,
+          "line": 768,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 137,
+          "line": 138,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56528,7 +56755,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 20,
+          "line": 21,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57078,7 +57305,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 78,
+          "line": 79,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57518,7 +57745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 733,
+          "line": 738,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57712,7 +57939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 75,
+          "line": 76,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58559,7 +58786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 26,
+          "line": 27,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58871,6 +59098,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.892158461b166d4a",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "فقط کد منبع پژوهشی: بدون قیمت‌دهی، مسیریابی یا اجرا.",
+      "en": "Research source code only: no quotes, routing or execution.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 42,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -59652,7 +59899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 405,
+          "line": 410,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60168,14 +60415,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 604,
+          "line": 609,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 659,
+          "line": 664,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60730,7 +60977,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 164,
+          "line": 165,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -61164,7 +61411,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 83,
+          "line": 84,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61528,7 +61775,7 @@
     {
       "key": "react.8e8eb76af686e414",
       "namespace": "react",
-      "area": "Website",
+      "area": "Global Content",
       "owner": "Content editor",
       "fa": "شبیه‌سازی‌شده",
       "en": "Simulated",
@@ -61536,6 +61783,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 19,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 180,
@@ -61678,7 +61932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 721,
+          "line": 726,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -61812,7 +62066,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 47,
+          "line": 48,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61892,7 +62146,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 672,
+          "line": 677,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62467,7 +62721,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 22,
+          "line": 23,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63295,7 +63549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 194,
+          "line": 195,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63375,7 +63629,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 698,
+          "line": 703,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63755,7 +64009,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 701,
+          "line": 706,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63902,7 +64156,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 773,
+          "line": 778,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63922,7 +64176,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63964,6 +64218,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 69,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9458c6458891b129",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "زمان‌بندی‌شده",
+      "en": "Scheduled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 25,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -64062,7 +64336,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 226,
+          "line": 228,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64509,7 +64783,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 541,
+          "line": 546,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64629,7 +64903,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 562,
+          "line": 567,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65009,21 +65283,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 617,
+          "line": 622,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 662,
+          "line": 667,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 672,
+          "line": 677,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65370,7 +65644,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 721,
+          "line": 726,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65508,6 +65782,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.97f9a300436d2322",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درخواست‌ها را انسان بررسی می‌کند؛ ثبت درخواست به معنای پذیرش نیست و پیش از پذیرش چیزی پرداخت نمی‌شود.",
+      "en": "Applications are reviewed by people; applying is not approval and nothing is paid before approval.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 69,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -66406,7 +66700,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 79,
+          "line": 80,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66426,7 +66720,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 42,
+          "line": 43,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67101,7 +67395,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 591,
+          "line": 596,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -67635,7 +67929,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 591,
+          "line": 596,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -68071,6 +68365,26 @@
         {
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 213,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9e7e202febb5e531",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هنوز شورایی مستقر نشده است. پیشنهادها و رأی‌های اینجا نمونه یا خالی‌اند.",
+      "en": "No council is seated yet. Proposals and votes shown here are examples or empty states.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 60,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69199,7 +69513,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 404,
+          "line": 409,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69273,7 +69587,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 779,
+          "line": 784,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69735,14 +70049,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 761,
+          "line": 766,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 251,
+          "line": 252,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70883,7 +71197,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 77,
+          "line": 78,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71383,14 +71697,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 689,
+          "line": 694,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 159,
+          "line": 160,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71410,7 +71724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 507,
+          "line": 512,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71940,7 +72254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 505,
+          "line": 510,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72649,7 +72963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 647,
+          "line": 652,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73072,7 +73386,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73319,7 +73633,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 30,
+          "line": 31,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73339,7 +73653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 69,
+          "line": 70,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73399,7 +73713,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 74,
+          "line": 75,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73614,7 +73928,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 723,
+          "line": 728,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73962,7 +74276,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 742,
+          "line": 747,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74082,7 +74396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 688,
+          "line": 693,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74102,7 +74416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 519,
+          "line": 524,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74142,7 +74456,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 701,
+          "line": 706,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74262,7 +74576,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 281,
+          "line": 282,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74564,7 +74878,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 513,
+          "line": 518,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74673,7 +74987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 552,
+          "line": 557,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74933,7 +75247,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/client.ts",
-          "line": 361,
+          "line": 363,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75135,7 +75449,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 21,
+          "line": 22,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75556,7 +75870,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 34,
+          "line": 35,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75743,7 +76057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 82,
+          "line": 83,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76267,7 +76581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 674,
+          "line": 679,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76814,7 +77128,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76834,7 +77148,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 504,
+          "line": 509,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77194,7 +77508,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 755,
+          "line": 760,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77321,7 +77635,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 54,
+          "line": 55,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77422,7 +77736,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 189,
+          "line": 190,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79401,7 +79715,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 274,
+          "line": 275,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79783,7 +80097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 173,
+          "line": 174,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80325,7 +80639,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 259,
+          "line": 260,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80392,7 +80706,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 129,
+          "line": 130,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -81107,7 +81421,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 46,
+          "line": 47,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81535,7 +81849,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 84,
+          "line": 85,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82376,7 +82690,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82496,7 +82810,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 190,
+          "line": 191,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82576,7 +82890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 556,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82676,7 +82990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83217,7 +83531,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 747,
+          "line": 752,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84041,7 +84355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 47,
+          "line": 48,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84188,7 +84502,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 53,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85250,7 +85564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 177,
+          "line": 178,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85310,7 +85624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 547,
+          "line": 552,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85370,7 +85684,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 327,
+          "line": 329,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86212,7 +86526,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 162,
+          "line": 163,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86534,7 +86848,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 494,
+          "line": 499,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86555,7 +86869,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 64,
+          "line": 65,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87559,7 +87873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 40,
+          "line": 41,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88228,7 +88542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 769,
+          "line": 774,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -88368,7 +88682,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 89,
+          "line": 90,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88782,7 +89096,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 582,
+          "line": 587,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -88936,7 +89250,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 524,
+          "line": 529,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89110,7 +89424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 713,
+          "line": 718,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89150,7 +89464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 72,
+          "line": 73,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89201,6 +89515,26 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d02d23008b457b9a",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اطلاع‌رسانی · فقط خواندنی",
+      "en": "Informational · read-only",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 21,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -89377,7 +89711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 62,
+          "line": 63,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90013,7 +90347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 283,
+          "line": 284,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90807,7 +91141,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 252,
+          "line": 253,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90967,7 +91301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 487,
+          "line": 492,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91067,7 +91401,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 52,
+          "line": 53,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91307,14 +91641,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 76,
+          "line": 77,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 90,
+          "line": 91,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91541,7 +91875,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 25,
+          "line": 26,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91568,7 +91902,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 477,
+          "line": 482,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91624,7 +91958,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 63,
+          "line": 64,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91711,14 +92045,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 770,
+          "line": 775,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 258,
+          "line": 259,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91892,7 +92226,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 707,
+          "line": 712,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92059,7 +92393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 362,
+          "line": 367,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92414,7 +92748,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 775,
+          "line": 780,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92522,7 +92856,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 61,
+          "line": 62,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92903,7 +93237,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 235,
+          "line": 237,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93225,35 +93559,35 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 529,
+          "line": 534,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 578,
+          "line": 583,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 580,
+          "line": 585,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 643,
+          "line": 648,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 759,
+          "line": 764,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94243,7 +94577,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 597,
+          "line": 602,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94637,21 +94971,21 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 475,
+          "line": 480,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 475,
+          "line": 480,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 792,
+          "line": 797,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -95846,7 +96180,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 88,
+          "line": 89,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96200,7 +96534,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 55,
+          "line": 56,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96467,7 +96801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 192,
+          "line": 193,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -96527,7 +96861,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 566,
+          "line": 571,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -97475,7 +97809,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 704,
+          "line": 709,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98109,7 +98443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 714,
+          "line": 719,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98349,7 +98683,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 772,
+          "line": 777,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98749,7 +99083,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 142,
+          "line": 143,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100038,7 +100372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 630,
+          "line": 635,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100894,7 +101228,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 163,
+          "line": 164,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101288,7 +101622,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 771,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101737,6 +102071,26 @@
       ]
     },
     {
+      "key": "react.ed6ecdf9d4507789",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند پرپچوال (فقط خواندنی)",
+      "en": "Openfund Perpetual (read-only)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
+          "line": 246,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.ed813200dea044e2",
       "namespace": "react",
       "area": "Global Content",
@@ -102016,7 +102370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 253,
+          "line": 254,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102096,7 +102450,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 134,
+          "line": 135,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102230,7 +102584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 130,
+          "line": 131,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102319,7 +102673,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 654,
+          "line": 659,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103215,7 +103569,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 712,
+          "line": 717,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104183,7 +104537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 757,
+          "line": 762,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104243,7 +104597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 771,
+          "line": 776,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104965,7 +105319,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 83,
+          "line": 84,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104985,7 +105339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 688,
+          "line": 693,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105419,7 +105773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 477,
+          "line": 482,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105613,7 +105967,7 @@
         },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 48,
+          "line": 49,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105777,6 +106131,26 @@
           "page": "home",
           "route": "/:locale/home",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f71e2fe9e84eb6cb",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "آزمایشی",
+      "en": "Trial",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 20,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -105993,7 +106367,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 65,
+          "line": 66,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106073,7 +106447,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 628,
+          "line": 633,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106520,7 +106894,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 793,
+          "line": 798,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106660,7 +107034,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 712,
+          "line": 717,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106680,7 +107054,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 477,
+          "line": 482,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106700,7 +107074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 87,
+          "line": 88,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106887,7 +107261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 508,
+          "line": 513,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107530,7 +107904,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 781,
+          "line": 786,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107630,7 +108004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 682,
+          "line": 687,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108493,7 +108867,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 167,
+          "line": 168,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108800,7 +109174,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
-          "line": 53,
+          "line": 54,
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109255,7 +109629,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 172,
+          "line": 173,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -110055,7 +110429,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 77,
+      "line": 79,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -110602,7 +110976,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 228,
+      "line": 230,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "language-neutral-brand-or-identifier",
@@ -110735,14 +111109,6 @@
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
       "text": "Openfund Prop"
-    },
-    {
-      "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 246,
-      "page": "terminal",
-      "route": "/:locale/:product/*",
-      "reason": "language-neutral-brand-or-identifier",
-      "text": "Openfund Perpetual"
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",

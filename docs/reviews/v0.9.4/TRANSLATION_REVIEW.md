@@ -117,6 +117,12 @@ Every English source string whose translation in ar, ru, zh-CN, es, fr or de was
 | 109 | has enrolled in the Openfund Challenge and begun a disciplined evaluation of their trading skill in a simulated environment. | ru, es |
 | 110 | has successfully completed the Openfund Challenge — demonstrating the skill and consistency required for an Openfund performance account. | ru, es |
 
+## OPS S1 additions (2026-12-02, not reviewed)
+
+AI-written added-locale text for the capability states (`apps/web-react/src/data/capabilityStatus.ts`): nine state
+labels and ten capability notes in ar, ru, zh-CN, es, fr and de; and three dictionary strings — "Openfund Perpetual
+(read-only)", the home SEO description and the Perpetual description in `cms/seed/homeContent.ts`.
+
 ## OPS NEW2 additions (2026-12-02, not reviewed)
 
 Two Rulebook §16 strings are generated in all six added locales from the shared commission schedule
