@@ -7,7 +7,7 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { createSiweMessage } from 'viem/siwe'
 import pg from 'pg'
 
-const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 let passed = 0, failed = 0
 const ok = (name, cond, extra = '') => {
   if (cond) { passed++; console.log('PASS -', name) }

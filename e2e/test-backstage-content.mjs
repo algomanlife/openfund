@@ -17,7 +17,7 @@ import { createBackstage } from '../apps/backstage/operations/server.js'
 import { createVerifier } from '../apps/backstage/operations/password.js'
 
 const cms = new URL(process.env.DIRECTUS_URL || 'http://localhost:8055')
-const site = new URL(process.env.TEST_BACKEND_URL || 'http://localhost:8080')
+const site = new URL(process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2)))
 const loopback = url => ['localhost', '127.0.0.1'].includes(url.hostname)
 const editorToken = process.env.BACKSTAGE_DIRECTUS_TOKEN
 if (!loopback(cms) || !loopback(site) || !editorToken || !process.env.ADMIN_API_TOKEN)

@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
-const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '');
+const BASE = (process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '');
 const OUT = path.resolve(process.env.AUTO_DARK_OUTPUT || 'output/playwright/auto-dark');
 async function runAutoDark({ configureContext = async () => {} } = {}) {
   fs.mkdirSync(OUT, { recursive: true });

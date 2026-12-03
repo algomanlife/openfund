@@ -23,7 +23,7 @@ const { walletInitScript, connect, signIn } = require('./helpers/wallet-ui.cjs')
 const backend = createRequire(path.resolve(__dirname, '../apps/backend/package.json'))
 const { generatePrivateKey, privateKeyToAccount } = backend('viem/accounts')
 const { Pool } = backend('pg')
-const base = new URL(process.env.TEST_FRONTEND_URL || 'http://localhost:8080')
+const base = new URL(process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2)))
 const db = new URL(process.env.DATABASE_URL)
 const token = process.env.ADMIN_API_TOKEN
 const loopback = u => ['localhost', '127.0.0.1'].includes(u.hostname)

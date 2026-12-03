@@ -23,7 +23,7 @@ import { chromium } from 'playwright'
 import { createBackstage } from '../apps/backstage/operations/server.js'
 import { createVerifier } from '../apps/backstage/operations/password.js'
 
-const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '')
+const BASE = (process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '')
 const BACKSTAGE_PORT = Number(process.env.BACKSTAGE_TYPOGRAPHY_PORT || 8316)
 const OUT = process.env.OUTPUT_DIR
 const PERSIAN = /[؀-ۿ]/
@@ -183,7 +183,10 @@ try {
   await page.goto(backstageUrl)
   await page.evaluate(() => localStorage.setItem('backstage-language', 'fa'))
   await page.reload({ waitUntil: 'load' })
-  await page.evaluate(() => document.fonts.ready)
+  /* fonts.ready can settle before the app has rendered Persian text and
+     requested Dastkhat; ask for the face explicitly and wait until it is usable */
+  await page.evaluate(() => document.fonts.load('16px Dastkhat', 'سلام').then(() => document.fonts.ready))
+  await page.waitForFunction(() => document.fonts.check('16px Dastkhat', 'سلام'), null, { timeout: 15_000 })
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'fa')
   assert.match((await page.request.get(backstageUrl)).headers()['content-security-policy'] || '', /font-src 'self'/)
   await assertSurface('Backstage text (fa)', 'document', 'h1, h2, p, label, span, strong, a')

@@ -8,7 +8,7 @@
  * non-blocking step and it must never gate a merge. */
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
-const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '')
+const BASE = (process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '')
 const ok = (name, value, info = '') => { assert.ok(value, `${name} ${info}`); console.log('PASS - ' + name) }
 
 ;(async () => {

@@ -8,7 +8,7 @@ import {Engine} from '../engine.js'
 import {MarketData} from '../market-data.js'
 if(!/test|audit|_ci/.test(process.env.DATABASE_URL || ''))throw Error('Use isolated test database')
 const pool=new pg.Pool({connectionString:process.env.DATABASE_URL});after(()=>pool.end())
-const base=process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const base=process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 async function api(path,body,cookie,method=body?'POST':'GET'){
  const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json','Idempotency-Key':randomUUID(),Origin:'http://localhost:5173',...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});
  return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}

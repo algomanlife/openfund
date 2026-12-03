@@ -830,6 +830,9 @@ test('A2 readiness report names what blocks payments without exposing secret val
 })
 
 test('controlled checkout and both Prop lineages use the real evaluation, review and payout engines', async () => {
+  /* each profile can be issued once per database (UNIQUE profile): a database
+     reused from an earlier run or suite already holds them, so start clean */
+  await pool.query(`DELETE FROM controlled_challenge_coupons WHERE profile IN ('instant', 'standard')`)
   const instantOwner = await newUser(), standardOwner = await newUser(), stranger = await newUser()
   const setup = (profile, user, admin = true) => call('POST', '/admin/coupons/controlled', {
     admin, body: { profile, walletAddress: user.wallet },

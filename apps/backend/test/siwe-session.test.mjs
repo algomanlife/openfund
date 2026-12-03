@@ -24,7 +24,7 @@ import pg from 'pg'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { createSiweMessage } from 'viem/siwe'
 
-const BASE = (process.env.TEST_BACKEND_URL || 'http://localhost:8080').replace(/\/$/, '')
+const BASE = (process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '')
 const DOMAIN = 'localhost:5173'
 const ORIGIN = 'http://localhost:5173'
 const CHAIN = 42161

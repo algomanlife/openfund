@@ -4,7 +4,7 @@
  * never a test network. */
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
-const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '')
+const BASE = (process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '')
 const LOCALES = ['en', 'fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const FORBIDDEN = /testnet|test network|تست.?نت|شبکهٔ? آزمایشی|شبكة (?:ال)?اختبار|тестов\S* сет|测试网|red de prueba|réseau de test|testnetz/i
 /* the answer production gave while the worker was off */

@@ -15,7 +15,7 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { createSiweMessage } from 'viem/siwe'
 import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 
-const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const ADMIN = process.env.TEST_ADMIN_TOKEN || process.env.ADMIN_API_TOKEN
 const j = async (method, path, body, cookie, headers = {}) => {
   const res = await fetch(BASE + path, {
