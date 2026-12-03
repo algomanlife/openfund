@@ -205,6 +205,8 @@ services:
           envVarKey: RENDER_EXTERNAL_HOSTNAME # runtime fallback; never baked into JS
       - key: CALENDAR_SCRAPER_PYTHON
         sync: false             # optional Python interpreter override; default python3; Forex Factory only
+      - key: NEWS_CALENDAR_MAX_AGE_MINUTES
+        value: "60"            # ADR 0079: news-rule plans sell while the last automatic calendar retrieval is this recent (15–1440)
       - key: CMS_PUBLIC_URL
         sync: false             # preferred browser origin, e.g. https://cms.openfi.cloud
       - key: VITE_WALLETCONNECT_PROJECT_ID

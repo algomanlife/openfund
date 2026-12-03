@@ -37,7 +37,7 @@ const WRITE_SCOPES = {
   finance: ['/admin/payments', '/admin/withdrawals', '/admin/economy', '/admin/live', '/admin/coupons',
     '/admin/certificates', '/admin/partners', '/admin/rewards'],
   support: ['/admin/support', '/admin/users'],
-  content: ['/admin/guides', '/admin/campaigns', '/admin/search', '/admin/calendar'],
+  content: ['/admin/guides', '/admin/campaigns', '/admin/search'],
   viewer: [],
 }
 /* owner-only even for reads */

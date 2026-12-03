@@ -2,6 +2,9 @@
 
 - Status: Accepted by the owner (task NW, 2026-12-01); source only, not deployed.
 - Extends: [ADR 0029](0029-reward-lifecycle-and-support-queue.md) (conduct rules).
+- Amended by: [ADR 0079](0079-single-source-news-calendar.md) (2026-12-03). The
+  operator import and the seven-day sales horizon below are **superseded**; the
+  proven-coverage, identity, revision, withdrawal and High-only decisions stay.
 
 ## Context
 
@@ -29,7 +32,8 @@ changes.
 - **Identity.** The source has no event id. An event is the nth occurrence of its
   currency and title in a week, so a revised time updates the row. An event the
   source withdrew keeps its row and stops restricting. Automatic rows have their
-  own source name; operator imports are never touched.
+  own source name; operator imports are never touched. *(Superseded by ADR 0079:
+  the import is removed and earlier operator rows are inert.)*
 - The calendar display does not depend on this: a failure here is logged and
   claims nothing.
 - The sales gate was already enforced in the order transaction
@@ -38,7 +42,8 @@ changes.
 
 ## Consequences
 
-- Paid plans are sold only while the proven window reaches seven days ahead. That
+- *(Superseded by ADR 0079: plans sell while the automatic retrieval is fresh.)*
+  Paid plans are sold only while the proven window reaches seven days ahead. That
   needs the HTML pages of the next weeks: the export alone covers one week. If the
   host is refused the HTML pages, plans become unavailable again.
 - When every source fails nothing is written and the last proven window remains

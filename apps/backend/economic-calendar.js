@@ -6,6 +6,9 @@ import { calendarTitleTranslations } from './calendar-localization.js'
 
 const DAY = 86_400_000
 const TTL = 300_000
+/* /ready reports the background refresh (every 15 minutes) as stale only after
+   it misses a pass: one interval plus the cache TTL. Reporting only. */
+const HEALTH_MAX_AGE = 15 * 60_000 + TTL
 const MAX_BYTES = 2 * 1024 * 1024
 const MAX_EVENTS = 10_000
 const LOCALES = new Set(['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'])
@@ -237,7 +240,7 @@ export class InformationalCalendar {
     const ageMs = this.snapshot ? Math.max(0, this.now() - Math.min(this.fetchedAt, Date.parse(this.snapshot.generatedAt))) : null
     return {
       scope: 'informational', configured: Boolean(this.url), pending: Boolean(this.pending),
-      state: !this.snapshot ? 'unavailable' : this.providerFailed || ageMs >= TTL ? 'stale' : 'ready',
+      state: !this.snapshot ? 'unavailable' : this.providerFailed || ageMs >= HEALTH_MAX_AGE ? 'stale' : 'ready',
       events: this.snapshot?.events.length ?? 0, ageMs,
       lastSuccessfulAt: this.fetchedAt === null ? null : new Date(this.fetchedAt).toISOString(),
       lastAttemptAt: this.lastAttempt === null ? null : new Date(this.lastAttempt).toISOString(),

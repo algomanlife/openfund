@@ -9,14 +9,20 @@
  *     one READ ONLY transaction: coverage rows, the stored retrieval report and
  *     each paid plan's sales blockers
  *
+ * Semantics (ADR 0079): the automatic Forex Factory retrieval is the only
+ * rule-calendar source. Paid plans sell while that feed is fresh (last
+ * retrieval within NEWS_CALENDAR_MAX_AGE_MINUTES, default 60); enforcement
+ * uses the coverage the retrieval proved. This reports today's coverage and
+ * the last retrieval age (no 7-day horizon).
+ *
  * Prints one JSON report. Exit status: 0 when every paid plan is available and
- * the coverage reaches COVERAGE_AHEAD_DAYS ahead, 2 when not, 1 on an error. */
+ * the feed is fresh, 2 when not, 1 on an error. */
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const { COVERAGE_AHEAD_DAYS, ConductService } = await import(path.join(root, 'apps/backend/conduct.js'))
+const { ConductService, RULE_SOURCE, NEWS_CALENDAR_MAX_AGE_MINUTES } = await import(path.join(root, 'apps/backend/conduct.js'))
 const args = process.argv.slice(2)
 const urlArg = args.includes('--url') ? args[args.indexOf('--url') + 1] : null
 const useDb = args.includes('--db')
@@ -30,8 +36,10 @@ const describe = retrieval => (retrieval ?? []).map(r => ({
   html: /forexfactory\.com\/calendar/.test(r.source ?? ''),
 }))
 
-const now = Date.now(), ahead = now + COVERAGE_AHEAD_DAYS * 86_400_000
-const report = { checkedAt: new Date(now).toISOString(), mode: useDb ? 'database (read only)' : `public ${urlArg}`, coverageAheadDays: COVERAGE_AHEAD_DAYS }
+const now = Date.now()
+const maxAgeMinutes = Number(process.env.NEWS_CALENDAR_MAX_AGE_MINUTES) || NEWS_CALENDAR_MAX_AGE_MINUTES
+const dayStart = Math.floor(now / 86_400_000) * 86_400_000, dayEnd = dayStart + 86_400_000
+const report = { checkedAt: new Date(now).toISOString(), mode: useDb ? 'database (read only)' : `public ${urlArg}`, source: RULE_SOURCE, maxAgeMinutes }
 
 try {
   if (urlArg) {
@@ -43,13 +51,16 @@ try {
     }
     const plans = await get('/purchases/plans')
     const day = d => new Date(d).toISOString().slice(0, 10)
-    const calendar = await get(`/api/calendar/events?from=${day(now - 86_400_000)}&to=${day(ahead + 86_400_000)}`)
+    const calendar = await get(`/api/calendar/events?from=${day(now - 86_400_000)}&to=${day(now + 86_400_000)}`)
     report.plans = (plans.body?.plans ?? []).filter(p => !p.free).map(p => ({ slug: p.slug, available: p.available, reasons: p.unavailableReasons }))
     report.calendar = { httpStatus: calendar.status, state: calendar.body?.state ?? null, lastSuccessfulAt: calendar.body?.lastSuccessfulAt ?? null,
       informationalCoverage: calendar.body?.coverage ?? null }
     report.retrieval = describe(calendar.body?.retrieval)
     report.ruleCoverage = 'not public: the rule coverage window is read with --db; plan availability above is computed from it by the server'
-    report.reachesAhead = report.plans.length > 0 && report.plans.every(p => p.available) ? true : null
+    const last = Date.parse(calendar.body?.lastSuccessfulAt ?? '')
+    report.lastRetrievalAgeMinutes = Number.isFinite(last) ? Math.round((now - last) / 60_000) : null
+    report.todayCovered = null /* the rule coverage is read with --db */
+    report.feedFresh = report.plans.length > 0 && report.plans.every(p => p.available) ? true : null
   } else {
     const pg = createRequire(path.join(root, 'apps/backend/package.json'))('pg')
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL })
@@ -58,12 +69,16 @@ try {
       await client.query('BEGIN TRANSACTION READ ONLY')
       const coverage = (await client.query(
         `SELECT source, covers_from, covers_to, event_count, actor, imported_at FROM economic_calendar_coverage
-          WHERE covers_to >= now() - interval '1 day' ORDER BY covers_to DESC, imported_at DESC LIMIT 10`)).rows
-      const covering = coverage.filter(c => new Date(c.covers_from).getTime() <= now - 3_600_000)
-      const furthest = covering.reduce((m, c) => Math.max(m, new Date(c.covers_to).getTime()), 0)
+          WHERE source = $1 AND covers_to >= now() - interval '1 day' ORDER BY covers_to DESC, imported_at DESC LIMIT 10`, [RULE_SOURCE])).rows
+      const last = (await client.query(`SELECT max(imported_at) AS last FROM economic_calendar_coverage WHERE source = $1`, [RULE_SOURCE])).rows[0]?.last
       report.ruleCoverage = coverage.map(c => ({ source: c.source, from: c.covers_from, to: c.covers_to, events: c.event_count, actor: c.actor, recordedAt: c.imported_at }))
-      report.coveredUntil = furthest ? new Date(furthest).toISOString() : null
-      report.reachesAhead = furthest >= ahead
+      /* today's UTC day: the part the retrieval proved (weekends and quiet days may be partial) */
+      const today = coverage.filter(c => new Date(c.covers_from).getTime() < dayEnd && new Date(c.covers_to).getTime() > dayStart)
+      report.todayCovered = today.some(c => new Date(c.covers_from).getTime() <= now && new Date(c.covers_to).getTime() >= now)
+      report.coveredUntil = coverage.length ? new Date(Math.max(...coverage.map(c => new Date(c.covers_to).getTime()))).toISOString() : null
+      report.lastRetrievalAt = last ? new Date(last).toISOString() : null
+      report.lastRetrievalAgeMinutes = last ? Math.round((now - new Date(last).getTime()) / 60_000) : null
+      report.feedFresh = report.lastRetrievalAgeMinutes != null && report.lastRetrievalAgeMinutes <= maxAgeMinutes
       const cache = (await client.query(`SELECT payload, fetched_at FROM informational_calendar_cache ORDER BY fetched_at DESC LIMIT 1`)).rows[0]
       report.lastRetrieval = cache ? { storedAt: cache.fetched_at, generatedAt: cache.payload?.generatedAt ?? null, requested: cache.payload?.coverage ?? null } : null
       report.retrieval = describe(cache?.payload?.retrieval)
@@ -79,9 +94,10 @@ try {
   report.notes = [
     ...refused.map(r => `REFUSED: ${r.source} answered ${r.status ?? r.reason}. Not retried, no challenge solved, no cookies sent.`),
     ...(report.retrieval.length ? [] : ['No retrieval report is stored yet.']),
-    ...(report.reachesAhead === false ? [`Coverage ends ${report.coveredUntil ?? 'nowhere'}; it must reach ${new Date(ahead).toISOString()} for news-rule plans to be sold.`] : []),
+    ...(report.feedFresh === false ? [`${report.lastRetrievalAgeMinutes == null ? 'No automatic retrieval is recorded' : `The last automatic retrieval is ${report.lastRetrievalAgeMinutes} minutes old`} (limit ${maxAgeMinutes} minutes); news-rule plans are not sold until the refresh succeeds.`] : []),
+    ...(report.todayCovered === false ? ['No proven coverage at this moment: news rules refuse/mark unverified until the next retrieval proves it (expected on weekends).'] : []),
   ]
-  report.ok = report.plans.length > 0 && report.plans.every(p => p.available) && report.reachesAhead !== false
+  report.ok = report.plans.length > 0 && report.plans.every(p => p.available) && report.feedFresh !== false
   console.log(JSON.stringify(report, null, 2))
   process.exit(report.ok ? 0 : 2)
 } catch (error) {

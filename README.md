@@ -580,6 +580,7 @@ Generated from [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the authoritati
 | Liara service logo `apps/web-react/public/assets/liara-logo.svg` and its brand-notice entry | retired | None — the hosting credit was removed with the second region (ADR 0071) |
 | IP-database country source: `apps/backend/geo-ipdb.js`, `GEO_COUNTRY_SOURCE=ip-database`, `GEOIP_DB_PATH`, `GEO_CLIENT_HOP`, `GEO_FALLBACK_LOCALE` | dormant | Cloudflare `CF-IPCountry` (the default and only deployed source) |
 | Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | retired | Backstage **Payout requests** — the only operator console |
+| Operator calendar import `POST /admin/calendar/import` and `GET /admin/calendar/status` (`validateCalendarImport`, `calendarAdminRoutes` in `conduct.js`) | retired | The automatic Forex Factory retrieval (`news-coverage.js`), the only rule-calendar source (ADR 0079) |
 
 Generated from [docs/development/RETIRED.json](docs/development/RETIRED.json); details and reference counts in [RETIRED.md](docs/development/RETIRED.md).
 
