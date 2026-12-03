@@ -172,7 +172,7 @@ app.use((req,res,next) => {
 /* Hash the exact inline pre-paint script in the served build. Locale and
    routing changes alter those bytes; a stale literal hash would silently
    block legacy bookmark recovery and the no-flash direction setup. */
-const bootScript = fs.readFileSync(new URL('../../react/index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1]
+const bootScript = fs.readFileSync(new URL('../../react/index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script\s*>/i)?.[1]
 if (!bootScript) throw Error('Frontend pre-paint script missing from react/index.html')
 const CSP_THEME_BOOT_HASH = "'sha256-" + crypto.createHash('sha256').update(bootScript).digest('base64') + "'"
 const legacyScriptHashes = () => {
@@ -665,13 +665,13 @@ const tradingAuth = async (req, res, next) => {
   } catch { res.status(500).json({ error: 'internal' }) }
 }
 
-app.get('/accounts', tradingAuth, asyncRoute(async (req,res) => {
+app.get('/accounts', limit(240), tradingAuth, asyncRoute(async (req,res) => {
   res.json(await accountDirectory(pool,engine,req.user))
 }))
 
 /* ============== CHALLENGES (evaluation lifecycle, session-scoped) ============== */
 
-app.get('/challenges', tradingAuth, asyncRoute(async (req, res) => {
+app.get('/challenges', limit(240), tradingAuth, asyncRoute(async (req, res) => {
   const list = await engine.challenges.listForUser(req.user.user_id)
   const views = []
   for (const c of list) {
@@ -698,11 +698,11 @@ app.post('/challenges/:id/start', objectRouteLimit, tradingAuth, uuidParam, limi
     accountId: started.demo_account_id, startedAt: started.started_at, expiresAt: started.expires_at } })
 }))
 
-app.post('/trading/preview', tradingAuth, asyncRoute(async (req,res) => {
+app.post('/trading/preview', limit(240), tradingAuth, asyncRoute(async (req,res) => {
   res.json(await engine.previewOrder(req.user.user_id, req.body || {}, req.accountId || null))
 }))
 
-app.get('/trading/state', tradingAuth, asyncRoute(async (req, res) => {
+app.get('/trading/state', limit(240), tradingAuth, asyncRoute(async (req, res) => {
   const state = await engine.state(req.user.user_id, req.accountId || null)
   res.json(state)
 }))
@@ -750,7 +750,7 @@ app.post('/trading/orders/:id/cancel', objectRouteLimit, tradingAuth, uuidParam,
 })
 
 /* SSE live stream: account + positions + orders pushed on change (1 s heartbeat) */
-app.get("/trading/stream", tradingAuth, async (req, res) => {
+app.get("/trading/stream", limit(60), tradingAuth, async (req, res) => {
   res.writeHead(200, {
     "Content-Type": "text/event-stream",
     "Cache-Control": "no-cache, no-transform",
@@ -827,17 +827,17 @@ if (testMode) {
 
 /* ============== PORTFOLIO (journal-core analytics, ownership-scoped) ============== */
 
-app.get('/portfolio/overview', tradingAuth, asyncRoute(async (req, res) => {
+app.get('/portfolio/overview', limit(240), tradingAuth, asyncRoute(async (req, res) => {
   const ov = await portfolio.overview(req.user.user_id)
   if (!ov) return res.status(404).json({ error: 'account_not_found' })
   res.json(ov)
 }))
 
-app.get('/portfolio/buckets', tradingAuth, asyncRoute(async (req, res) => {
+app.get('/portfolio/buckets', limit(240), tradingAuth, asyncRoute(async (req, res) => {
   res.json(await portfolio.buckets(req.user.user_id))
 }))
 
-app.get('/portfolio/trades', tradingAuth, asyncRoute(async (req, res) => {
+app.get('/portfolio/trades', limit(240), tradingAuth, asyncRoute(async (req, res) => {
   const q = req.query
   res.json(await portfolio.history(req.user.user_id, {
     limit: Math.min(Math.max(Math.trunc(Number(q.limit)) || 25, 1), 100),
@@ -862,7 +862,7 @@ app.put('/portfolio/notes', tradingAuth, limit(60), asyncRoute(async (req, res) 
   res.json(await portfolio.upsertNote(req.user.user_id, tradeKey, notes, tags))
 }))
 
-app.use('/products/:product', productRoutes({ pool, portfolio, engine, auth: tradingAuth }))
+app.use('/products/:product', productRoutes({ pool, portfolio, engine, auth: tradingAuth, limit }))
 app.use(referralRoutes({ pool, requireAuth, audit }))
 app.use(purchaseRoutes({ pool, requireAuth, audit, limit, conduct }))
 /* Labs: limited drops (ADR 0055); public counts only */
@@ -1023,7 +1023,7 @@ app.get('/ready', asyncRoute(async (req, res) => {
   const h = await readiness()
   res.set('Cache-Control', 'no-store').status(h.database.ok ? 200 : 503).json({ ok: h.database.ok, region: region.region, mode: MODE, ...h })
 }))
-app.get('/trading/health', tradingAuth, async (req, res) => {
+app.get('/trading/health', limit(120), tradingAuth, async (req, res) => {
   const st = await engine.state(req.user.user_id)
   res.json({ ok: true, account: st.account != null, markets: marketData.markets.size })
 })
@@ -1047,6 +1047,8 @@ const reactStaticHeaders = (res, file) => {
   if (file.endsWith('.html')) res.setHeader('X-Robots-Tag', 'noindex')
 }
 app.get(['/react', '/react/', '/react/index.html'], (req, res) => {
+  /* the target is always this origin's root: '/' followed by the query (which
+     starts with '?'), never a value that could start with '//' or a scheme */
   const queryAt = req.url.indexOf('?')
   res.redirect(308, '/' + (queryAt >= 0 ? req.url.slice(queryAt) : ''))
 })

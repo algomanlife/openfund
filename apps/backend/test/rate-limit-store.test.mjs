@@ -26,6 +26,18 @@ async function serve(app) {
   return { base: `http://127.0.0.1:${server.address().port}`, close: () => new Promise(r => server.close(r)) }
 }
 
+test('routeLimit counts per client and path and answers rate_limited', async () => {
+  const app = express()
+  app.get('/rl-a', routeLimit(1), (req, res) => res.json({ ok: true }))
+  app.get('/rl-b', routeLimit(1), (req, res) => res.json({ ok: true }))
+  const s = await serve(app)
+  try {
+    const a1 = await fetch(`${s.base}/rl-a`), b1 = await fetch(`${s.base}/rl-b`), a2 = await fetch(`${s.base}/rl-a`)
+    assert.deepEqual([a1.status, b1.status, a2.status], [200, 200, 429], 'one path never spends another path\'s budget')
+    assert.deepEqual(await a2.json(), { error: 'rate_limited' })
+  } finally { await s.close() }
+})
+
 const url = process.env.DATABASE_URL
 test('counters are persistent and shared across instances', { skip: !url && 'needs DATABASE_URL' }, async () => {
   const { default: pg } = await import('pg')
