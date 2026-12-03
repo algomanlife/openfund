@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS A14: load harness for sign-up, sign-in and the purchase path (`scripts/capacity/harness/auth-purchase.sh`). Locally, one backend process served 160 journeys/s (about 1,000 requests/s) with p95 37 ms and no errors, and saturated at about 270/s on its 10-connection PostgreSQL pool, still without errors.
 - OPS C1: WalletConnect provider pinned to 2.26.1 (npm override) under the Reown/WalletConnect Community License, accepted by the owner (ADR 0078). Clears the `decode-uri-component` and WalletConnect advisories (`npm audit` 20 → 13 high; zod remains upstream). License texts ship in `assets/notices/`.
 - OPS O1: the browser locale and responsive matrices cover Spanish, French and German; the trade pages no longer show the "not yet translated" notice in those languages (already-translated text was being looked up again).
 - OPS A6a: the wallet payment warns explicitly when the wallet is on another network and shows the token and the full token and treasury addresses (copyable).

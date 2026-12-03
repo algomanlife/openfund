@@ -1,0 +1,405 @@
+{
+  "target": "http://127.0.0.1:18080",
+  "run": "mx6kkiq7",
+  "stageSeconds": 30,
+  "returningShare": 0.3,
+  "plan": {
+    "slug": "standard",
+    "size": 5000
+  },
+  "stages": [
+    {
+      "arrivalsPerS": 80,
+      "seconds": 30,
+      "journeys": 2438,
+      "completed": 2438,
+      "failed": 0,
+      "skippedAtCap": 0,
+      "errorRate": 0,
+      "journeyMs": {
+        "p50": 20,
+        "p95": 31,
+        "p99": 46
+      },
+      "steps": {
+        "nonce": {
+          "n": 2438,
+          "p50": 1,
+          "p95": 3,
+          "p99": 8,
+          "max": 40,
+          "codes": {
+            "200": 2438
+          }
+        },
+        "verify": {
+          "n": 2438,
+          "p50": 4,
+          "p95": 7,
+          "p99": 15,
+          "max": 50,
+          "codes": {
+            "200": 2438
+          }
+        },
+        "me": {
+          "n": 2438,
+          "p50": 1,
+          "p95": 3,
+          "p99": 5,
+          "max": 35,
+          "codes": {
+            "200": 2438
+          }
+        },
+        "plans": {
+          "n": 1717,
+          "p50": 1,
+          "p95": 3,
+          "p99": 5,
+          "max": 18,
+          "codes": {
+            "200": 1717
+          }
+        },
+        "order": {
+          "n": 1717,
+          "p50": 5,
+          "p95": 8,
+          "p99": 16,
+          "max": 78,
+          "codes": {
+            "200": 1717
+          }
+        },
+        "intent": {
+          "n": 1717,
+          "p50": 4,
+          "p95": 7,
+          "p99": 13,
+          "max": 38,
+          "codes": {
+            "200": 1717
+          }
+        },
+        "status": {
+          "n": 1717,
+          "p50": 3,
+          "p95": 6,
+          "p99": 11,
+          "max": 32,
+          "codes": {
+            "200": 1717
+          }
+        }
+      },
+      "errors": {},
+      "readyPools": {
+        "ok": true,
+        "region": "GLOBAL",
+        "mode": "GLOBAL_CONNECTED",
+        "release": null,
+        "api": {
+          "ok": true
+        },
+        "database": {
+          "ok": true
+        },
+        "informationalCalendar": {
+          "scope": "informational",
+          "configured": true,
+          "pending": false,
+          "state": "unavailable",
+          "events": 0,
+          "ageMs": null,
+          "lastSuccessfulAt": null,
+          "lastAttemptAt": "2026-12-02T20:19:31.863Z",
+          "refreshFailed": true
+        },
+        "engine": {
+          "role": true,
+          "running": true,
+          "lastPassAgeMs": 553
+        },
+        "marketData": {
+          "role": true,
+          "markets": 493,
+          "freshMarks": 346,
+          "newestMarkAgeMs": 591,
+          "execution": "available_for_fresh_markets",
+          "priceSource": "open-oracle",
+          "oracle": {
+            "running": true,
+            "markets": 493,
+            "modes": {
+              "SINGLE_SOURCE": 346,
+              "MARKET_CLOSED": 147
+            }
+          }
+        }
+      }
+    },
+    {
+      "arrivalsPerS": 160,
+      "seconds": 30,
+      "journeys": 4899,
+      "completed": 4899,
+      "failed": 0,
+      "skippedAtCap": 0,
+      "errorRate": 0,
+      "journeyMs": {
+        "p50": 22,
+        "p95": 37,
+        "p99": 53
+      },
+      "steps": {
+        "nonce": {
+          "n": 4899,
+          "p50": 1,
+          "p95": 3,
+          "p99": 10,
+          "max": 35,
+          "codes": {
+            "200": 4899
+          }
+        },
+        "verify": {
+          "n": 4899,
+          "p50": 4,
+          "p95": 7,
+          "p99": 12,
+          "max": 45,
+          "codes": {
+            "200": 4899
+          }
+        },
+        "me": {
+          "n": 4899,
+          "p50": 1,
+          "p95": 4,
+          "p99": 6,
+          "max": 37,
+          "codes": {
+            "200": 4899
+          }
+        },
+        "plans": {
+          "n": 3449,
+          "p50": 1,
+          "p95": 4,
+          "p99": 6,
+          "max": 40,
+          "codes": {
+            "200": 3449
+          }
+        },
+        "order": {
+          "n": 3449,
+          "p50": 6,
+          "p95": 10,
+          "p99": 15,
+          "max": 46,
+          "codes": {
+            "200": 3449
+          }
+        },
+        "intent": {
+          "n": 3449,
+          "p50": 4,
+          "p95": 8,
+          "p99": 13,
+          "max": 43,
+          "codes": {
+            "200": 3449
+          }
+        },
+        "status": {
+          "n": 3449,
+          "p50": 4,
+          "p95": 7,
+          "p99": 10,
+          "max": 45,
+          "codes": {
+            "200": 3449
+          }
+        }
+      },
+      "errors": {},
+      "readyPools": {
+        "ok": true,
+        "region": "GLOBAL",
+        "mode": "GLOBAL_CONNECTED",
+        "release": null,
+        "api": {
+          "ok": true
+        },
+        "database": {
+          "ok": true
+        },
+        "informationalCalendar": {
+          "scope": "informational",
+          "configured": true,
+          "pending": false,
+          "state": "unavailable",
+          "events": 0,
+          "ageMs": null,
+          "lastSuccessfulAt": null,
+          "lastAttemptAt": "2026-12-02T20:19:31.863Z",
+          "refreshFailed": true
+        },
+        "engine": {
+          "role": true,
+          "running": true,
+          "lastPassAgeMs": 566
+        },
+        "marketData": {
+          "role": true,
+          "markets": 493,
+          "freshMarks": 346,
+          "newestMarkAgeMs": 606,
+          "execution": "available_for_fresh_markets",
+          "priceSource": "open-oracle",
+          "oracle": {
+            "running": true,
+            "markets": 493,
+            "modes": {
+              "SINGLE_SOURCE": 346,
+              "MARKET_CLOSED": 147
+            }
+          }
+        }
+      }
+    },
+    {
+      "arrivalsPerS": 320,
+      "seconds": 31,
+      "journeys": 8279,
+      "completed": 8279,
+      "failed": 0,
+      "skippedAtCap": 1226,
+      "errorRate": 0,
+      "journeyMs": {
+        "p50": 1706,
+        "p95": 2190,
+        "p99": 2253
+      },
+      "steps": {
+        "nonce": {
+          "n": 8279,
+          "p50": 88,
+          "p95": 113,
+          "p99": 428,
+          "max": 573,
+          "codes": {
+            "200": 8279
+          }
+        },
+        "verify": {
+          "n": 8279,
+          "p50": 308,
+          "p95": 400,
+          "p99": 799,
+          "max": 824,
+          "codes": {
+            "200": 8279
+          }
+        },
+        "me": {
+          "n": 8279,
+          "p50": 131,
+          "p95": 164,
+          "p99": 479,
+          "max": 619,
+          "codes": {
+            "200": 8279
+          }
+        },
+        "plans": {
+          "n": 5795,
+          "p50": 174,
+          "p95": 219,
+          "p99": 522,
+          "max": 675,
+          "codes": {
+            "200": 5795
+          }
+        },
+        "order": {
+          "n": 5795,
+          "p50": 439,
+          "p95": 656,
+          "p99": 938,
+          "max": 972,
+          "codes": {
+            "200": 5795
+          }
+        },
+        "intent": {
+          "n": 5795,
+          "p50": 222,
+          "p95": 281,
+          "p99": 581,
+          "max": 729,
+          "codes": {
+            "200": 5795
+          }
+        },
+        "status": {
+          "n": 5795,
+          "p50": 348,
+          "p95": 509,
+          "p99": 843,
+          "max": 872,
+          "codes": {
+            "200": 5795
+          }
+        }
+      },
+      "errors": {},
+      "readyPools": {
+        "ok": true,
+        "region": "GLOBAL",
+        "mode": "GLOBAL_CONNECTED",
+        "release": null,
+        "api": {
+          "ok": true
+        },
+        "database": {
+          "ok": true
+        },
+        "informationalCalendar": {
+          "scope": "informational",
+          "configured": true,
+          "pending": false,
+          "state": "unavailable",
+          "events": 0,
+          "ageMs": null,
+          "lastSuccessfulAt": null,
+          "lastAttemptAt": "2026-12-02T20:19:31.863Z",
+          "refreshFailed": true
+        },
+        "engine": {
+          "role": true,
+          "running": true,
+          "lastPassAgeMs": 721
+        },
+        "marketData": {
+          "role": true,
+          "markets": 493,
+          "freshMarks": 346,
+          "newestMarkAgeMs": 763,
+          "execution": "available_for_fresh_markets",
+          "priceSource": "open-oracle",
+          "oracle": {
+            "running": true,
+            "markets": 493,
+            "modes": {
+              "SINGLE_SOURCE": 346,
+              "MARKET_CLOSED": 147
+            }
+          }
+        }
+      }
+    }
+  ]
+}
