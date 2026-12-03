@@ -41,6 +41,11 @@ function galleryBlock() {
   for (const row of g.rows) {
     if (!row.items?.length) { fail(`gallery.json: "${row.surface}" has no items`); continue }
     for (const it of row.items) if (!fs.existsSync(path.join(root, it.path))) fail(`gallery.json: missing image ${it.path}`)
+    /* drift guard: a curated image shows the latest official release, or is explicitly kept as history */
+    for (const it of row.items) {
+      if (typeof it.historical === 'string' && it.historical.trim()) continue
+      if (it.sourceSha !== status.release.latestOfficial.commit) fail(`gallery.json: "${row.surface} — ${it.label}" was captured from ${it.sourceSha ? it.sourceSha.slice(0, 7) : 'an unrecorded commit'}, not the latest official release ${status.release.latestOfficial.tag} (${status.release.latestOfficial.commit.slice(0, 7)}); re-capture it or mark it "historical" with the reason`)
+    }
     lines.push(`| ${row.items.map(it => `${cell(row.surface)} — ${cell(it.label)}`).join(' | ')} |`, `| ${row.items.map(() => '---').join(' | ')} |`)
     lines.push(`| ${row.items.map(it => it.width ? `<img src="${it.path}" alt="${cell(it.alt).replace(/"/g, '&quot;')}" width="${it.width}" />` : `![${cell(it.alt)}](${it.path})`).join(' | ')} |`, '')
   }

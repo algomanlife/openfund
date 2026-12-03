@@ -211,6 +211,9 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
         const label = getComputedStyle(value, '::before').content
         return { overflow: document.documentElement.scrollWidth - innerWidth, display: getComputedStyle(row).display, label, rowDir: document.documentElement.dir, flex: getComputedStyle(value).flexDirection, wallet: row.querySelector('bdi')?.getAttribute('dir') }
       })
+      /* every Radar tab is fully inside the viewport (a hidden-scrollbar strip used to cut the last tabs off) */
+      const tabs = await page.evaluate(() => [...document.querySelectorAll('.of-radar-tabs [role=tab]')].map(b => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), l: Math.round(r.left), r: Math.round(r.right), clipped: b.scrollWidth > b.clientWidth + 1 } }))
+      ok(`${name}: every Radar tab is fully visible`, tabs.length >= 4 && tabs.every(x => x.l >= 0 && x.r <= width && !x.clipped), JSON.stringify(tabs))
       const phone = width <= 640
       ok(`${name}: ${phone ? 'labelled cards' : 'table'}, no overflow${m.rowDir === 'rtl' ? ', RTL labels at the start, values LTR' : ''}`,
         m.overflow <= 0 && (phone ? m.display === 'grid' && m.label.length > 2 : m.display === 'table-row') && m.wallet === 'ltr' && (m.rowDir !== 'rtl' || !phone || m.flex === 'row-reverse'), JSON.stringify(m))

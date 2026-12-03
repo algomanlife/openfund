@@ -156,6 +156,9 @@ html[data-theme=light] .of-hm-tile { color: #0e1d15; }
   [dir=rtl] .of-radar-table table.is-cards td[dir=ltr] { flex-direction: row-reverse; }
 }
 @media (max-width: 520px) {
+  /* the scrollbar is hidden, so a scrolling tab strip cut the last tabs off with no cue: two rows instead */
+  .of-radar-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .of-radar-tabs button { min-inline-size: 0; padding-inline: 8px; white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-align: center; }
   .of-radar-filters label { flex: 1 1 calc(50% - 10px); }
   .of-radar-filters :is(select, input) { min-inline-size: 0; inline-size: 100%; }
   .of-radar-wallet { flex-basis: 100% !important; }
