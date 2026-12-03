@@ -1,15 +1,16 @@
-/* Five-locale acceptance matrix: fa, en, ar, ru, zh-CN × every public and
+/* Eight-locale acceptance matrix: fa, en, ar, ru, zh-CN, es, fr, de × every public and
  * product route, on desktop and mobile viewports.
  *
  * For each page it checks, from the rendered DOM (including the legacy
  * terminal iframe):
  *  - expected path: public coach bookmarks open the consolidated ambassador
  *    page; no route sends a visitor to another product or locale;
- *  - <html lang> and dir (fa/ar rtl, en/ru/zh-CN ltr);
+ *  - <html lang> and dir (fa/ar rtl, en/ru/zh-CN/es/fr/de ltr);
  *  - no untranslated-text report (window.__ofI18nMisses) and no visible
  *    "not yet translated" notice;
- *  - no English sentence fragments on fa/ar/ru/zh-CN pages and no Persian
- *    text on ar/ru/zh-CN/en pages (brand names, tickers and numbers allowed);
+ *  - no English sentence fragments on fa/ar/ru/zh-CN/es/fr/de pages (on the
+ *    Latin-script es/fr/de pages, by English-only function words) and no Persian
+ *    text on ar/ru/zh-CN/en/es/fr/de pages (brand names, tickers and numbers allowed);
  *  - no raw translation keys, no empty main content, no horizontal overflow.
  * It also checks that the chosen language survives navigation, reload, Back
  * and direct URL entry. Content comes from the configured CMS (live public
@@ -22,7 +23,17 @@ const fs = require('node:fs')
 const { chooseLocale, toggleLocale } = require('./helpers/language.cjs');
 const BASE = (process.env.TEST_FRONTEND_URL || 'http://127.0.0.1:8080').replace(/\/$/, '')
 const OUT = process.env.LOCALE_MATRIX_OUT || 'output/playwright/locale-matrix'
-const LOCALES = (process.env.LOCALE_MATRIX_ONLY || 'fa,en,ar,ru,zh-CN').split(',')
+const LOCALES = (process.env.LOCALE_MATRIX_ONLY || 'fa,en,ar,ru,zh-CN,es,fr,de').split(',')
+/* OPS O1: es, fr and de are written in Latin script like English, so an English
+   fragment there is a run with two or more English-only function words */
+const LATIN = new Set(['es', 'fr', 'de'])
+const ENGLISH_WORDS = /\b(the|and|your|with|you|this|that|are|from|will|have|our|which|when|there|been|would|should|about|their)\b/gi
+/** An English fragment in `text` for this locale (brand names removed). */
+const englishIn = (locale, text) => {
+  const t = text.replace(BRANDS, ' ')
+  if (locale === 'en' || !ENGLISH_RUN.test(t)) return false
+  return !LATIN.has(locale) || new Set((t.match(ENGLISH_WORDS) || []).map(w => w.toLowerCase())).size >= 2
+}
 const VIEWPORTS = { desktop: { width: 1366, height: 860 }, mobile: { width: 390, height: 844 } }
 const VIEWPORT_NAMES = (process.env.LOCALE_MATRIX_VIEWPORTS || 'desktop,mobile').split(',')
 /* Sharding (CI): LOCALE_MATRIX_SHARD=i/n runs every n-th viewport×locale
@@ -86,7 +97,7 @@ function leaks(locale, texts) {
   const out = []
   for (const raw of texts) {
     const t = raw.replace(BRANDS, ' ')
-    if (locale !== 'en' && ENGLISH_RUN.test(t)) out.push(['english', raw])
+    if (englishIn(locale, raw)) out.push(['english', raw])
     if (locale !== 'fa' && locale !== 'ar' && ARABIC_SCRIPT.test(raw)) out.push(['arabic-script', raw])
     if (locale === 'ar' && PERSIAN.test(raw)) out.push(['persian', raw])
     if (/^[a-z]+(?:\.[a-zA-Z]+)+$/.test(raw.trim()) && !/\.(?:com|org|io|trade|cloud|live|js|json)$/.test(raw.trim())) out.push(['raw-key', raw])
@@ -136,7 +147,7 @@ function leaks(locale, texts) {
           check(`${id}: no untranslated strings`, !(s.misses[locale] || []).length, (s.misses[locale] || []).slice(0, 8).join(' | '))
           check(`${id}: no untranslated notice`, !s.notice)
           check(`${id}: content present`, s.mainText > 12, s.mainText)
-          check(`${id}: title localized`, locale === 'en' || !ENGLISH_RUN.test(s.title.replace(BRANDS, ' ')), s.title)
+          check(`${id}: title localized`, !englishIn(locale, s.title), s.title)
           if (vp === 'mobile') check(`${id}: no horizontal overflow`, !s.overflow)
           for (const m of s.misses[locale] || []) (allMisses[locale] ||= new Set()).add(m)
           const found = leaks(locale, s.texts)

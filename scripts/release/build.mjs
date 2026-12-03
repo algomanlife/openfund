@@ -123,7 +123,7 @@ try {
   // of the shards equals the unsharded run (see e2e/test-locale-matrix.cjs and
   // e2e/test-ui-polish.cjs); RELEASE_LOCALE_SHARDS / RELEASE_POLISH_SHARDS tune
   // the split.
-  const localeShards=Number(process.env.RELEASE_LOCALE_SHARDS||5),polishShards=Number(process.env.RELEASE_POLISH_SHARDS||4);
+  const localeShards=Number(process.env.RELEASE_LOCALE_SHARDS||8),polishShards=Number(process.env.RELEASE_POLISH_SHARDS||4);
   if(process.env.RELEASE_SKIP_PRESENTATION==='1')skipStage('test:browser:locale+polish','no web, CMS or shared input changed');
   else if(coveredByCi('polish')){
     coveredStage('test:browser:polish');

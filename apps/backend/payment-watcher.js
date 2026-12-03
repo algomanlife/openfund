@@ -305,7 +305,7 @@ export async function reviewOverduePartialOrders(pool) {
 /** operational payment metrics (counts and ages only — no wallets, no hashes) */
 export async function paymentMetrics(q) {
   const one = async (sql, p = []) => (await q.query(sql, p)).rows[0]
-  const [orders, tx, refunds, attempts, cursors] = await Promise.all([
+  const [orders, tx, refunds, attempts, cursors, unprovisioned] = await Promise.all([
     one(`SELECT count(*) FILTER (WHERE payment_required)::int AS intents_total,
                 count(*) FILTER (WHERE status='paid' AND payment_required)::int AS settled,
                 count(*) FILTER (WHERE lifecycle_state='partially_paid')::int AS partially_paid,
@@ -335,6 +335,10 @@ export async function paymentMetrics(q) {
     q.query(`SELECT chain_id, last_block::text, head_block::text, last_success_at, last_error IS NOT NULL AS failing,
                     extract(epoch FROM now() - last_success_at)::int AS seconds_since_success
                FROM payment_monitor_cursors ORDER BY chain_id`).then(r => r.rows),
+    /* OPS A8: a paid order whose challenge account has not been created 15 minutes after payment */
+    one(`SELECT count(*)::int AS n FROM purchase_orders o
+          WHERE o.status = 'paid' AND o.paid_at < now() - interval '15 minutes'
+            AND NOT EXISTS (SELECT 1 FROM openfund_challenges c WHERE c.purchase_order_id = o.id)`),
   ])
   const watcher = cursors.map(c => ({ chainId: c.chain_id, lagBlocks: c.head_block && c.last_block ? Number(BigInt(c.head_block) - BigInt(c.last_block)) : null,
     secondsSinceSuccess: c.seconds_since_success, failing: c.failing }))
@@ -345,8 +349,11 @@ export async function paymentMetrics(q) {
   if (watcher.some(w => w.failing || (w.secondsSinceSuccess ?? 0) > 900 || (w.lagBlocks ?? 0) > 5000)) alerts.push('payment_watcher_behind')
   if (tx.reorged > 0) alerts.push('payment_reorg_observed')
   if (tx.unmatched + tx.ambiguous > 0) alerts.push('unattributed_deposits')
+  /* OPS A8: underpayment and a paid order without its challenge */
+  if (orders.partially_paid > 0) alerts.push('underpaid_orders')
+  if (unprovisioned.n > 0) alerts.push('paid_without_challenge')
   return {
-    orders, transactions: tx, attempts: { ...attempts, confirm_latency_p50_s: attempts.confirm_latency_p50_s == null ? null : Math.round(attempts.confirm_latency_p50_s) },
+    orders: { ...orders, paid_without_challenge: unprovisioned.n }, transactions: tx, attempts: { ...attempts, confirm_latency_p50_s: attempts.confirm_latency_p50_s == null ? null : Math.round(attempts.confirm_latency_p50_s) },
     refunds: { ...refunds, open_usd: formatMicros(refunds.open_micros), overpayment_usd: formatMicros(refunds.overpayment_micros) },
     watcher, alerts,
   }

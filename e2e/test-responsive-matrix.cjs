@@ -1,7 +1,7 @@
 /* Responsive launch matrix over the BUILT web application (repo-root react/).
  *
  * Every public and terminal route is loaded in every locale (fa, ar RTL; en,
- * ru, zh-CN LTR) and both themes, then resized through ten widths. At each
+ * ru, zh-CN, es, fr, de LTR) and both themes, then resized through ten widths. At each
  * width it asserts:
  *   - no document-level horizontal overflow (also with every <details> open);
  *   - no visible interactive control clipped by the viewport or by an ancestor
@@ -35,7 +35,7 @@ const { installMarketFixtures } = require('./helpers/market-fixtures.cjs');
 
 const list = (name, fallback) => (process.env[name] ? process.env[name].split(',').map(s => s.trim()).filter(Boolean) : fallback);
 const WIDTHS = list('MATRIX_WIDTHS', ['320', '360', '375', '390', '430', '768', '1024', '1280', '1440', '1920']).map(Number);
-const LOCALES = list('MATRIX_LOCALES', ['fa', 'ar', 'en', 'ru', 'zh-CN']);
+const LOCALES = list('MATRIX_LOCALES', ['fa', 'ar', 'en', 'ru', 'zh-CN', 'es', 'fr', 'de']);
 const THEMES = list('MATRIX_THEMES', ['dark', 'light']);
 const RTL = new Set(['fa', 'ar']);
 const PUBLIC = ['home', 'challenges', 'markets', 'news', 'rulebook', 'transparency', 'whitepaper', 'roadmap', 'checkout'];
