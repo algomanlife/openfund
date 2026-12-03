@@ -257,7 +257,7 @@ export function liveRoutes({ pool, requireAuth, treasury, marketData, limit, con
     res.json({ eligibility: { eligible: eligibility.eligible, checks: eligibility.checks, fundedDefinition: eligibility.fundedDefinition }, approval, allocation, trades, settlements, executionAdapter: config.execution })
   }))
 
-  router.post('/live/apply', requireAuth, limit(5), wrap(async (req, res) => {
+  router.post('/live/apply', limit(5), requireAuth, wrap(async (req, res) => {
     const e = await liveEligibility(pool, req.user.user_id)
     if (!e.eligible) throw fail(409, 'not_eligible')
     try {
@@ -269,7 +269,7 @@ export function liveRoutes({ pool, requireAuth, treasury, marketData, limit, con
     } catch (err) { if (err.code === '23505') throw fail(409, 'request_already_open'); throw err }
   }))
 
-  router.post('/live/orders', requireAuth, limit(30), wrap(async (req, res) => {
+  router.post('/live/orders', limit(30), requireAuth, wrap(async (req, res) => {
     const adapter = exec()
     if (!adapter) throw fail(403, 'live_execution_disabled')
     const { market, side, collateralUsd, leverage, idempotencyKey } = req.body || {}
@@ -324,7 +324,7 @@ export function liveRoutes({ pool, requireAuth, treasury, marketData, limit, con
     res.status(status === 'rejected' ? 422 : 200).json({ trade: updated, adapter: adapter.name, monetary: adapter.monetary })
   }))
 
-  router.post('/live/trades/:id/close', requireAuth, limit(30), wrap(async (req, res) => {
+  router.post('/live/trades/:id/close', limit(30), requireAuth, wrap(async (req, res) => {
     const adapter = exec()
     if (!adapter) throw fail(403, 'live_execution_disabled')
     if (!uuid.test(req.params.id)) throw fail(404, 'trade_not_found')

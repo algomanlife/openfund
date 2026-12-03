@@ -75,3 +75,15 @@ test('counters are persistent and shared across instances', { skip: !url && 'nee
     await pool.end()
   }
 })
+
+test('every route rate-limits before its auth middleware queries the session', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs')
+  const dir = new URL('../', import.meta.url)
+  const offenders = []
+  for (const file of readdirSync(dir).filter(f => f.endsWith('.js'))) {
+    readFileSync(new URL(file, dir), 'utf8').split('\n').forEach((line, i) => {
+      if (/\b(?:requireAuth|tradingAuth|auth)[A-Za-z]*,\s*(?:limit|routeLimit)\(/.test(line)) offenders.push(`${file}:${i + 1}`)
+    })
+  }
+  assert.deepEqual(offenders, [])
+})

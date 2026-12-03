@@ -77,7 +77,7 @@ export function airdropRoutes({ pool, requireAuth, limit = () => (req, res, next
     res.set('Cache-Control', 'no-store').json({ ...progress, missions: progress.missions.map(m => ({ ...m, claim: claims.get(m.id) || null })) })
   }))
 
-  router.post('/airdrop/claims', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/airdrop/claims', limit(10), requireAuth, wrap(async (req, res) => {
     const mission = MISSION.get(req.body?.mission)
     if (!mission) throw fail(400, 'invalid_mission')
     const links = postLinks(req.body?.links)

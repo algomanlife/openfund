@@ -590,7 +590,7 @@ const isValidAvatar = (v) =>
   typeof v === 'string' &&
   (v.startsWith('https://') && v.length <= 500 ||
    /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v) && Buffer.byteLength(v, 'utf8') <= AVATAR_MAX_BYTES + 64)
-app.patch('/auth/profile', requireAuth, limit(30), asyncRoute(async (req, res) => {
+app.patch('/auth/profile', limit(30), requireAuth, asyncRoute(async (req, res) => {
   const { displayName, avatarUrl } = req.body || {}
   const sets = []
   const params = [req.user.user_id]
@@ -707,7 +707,7 @@ app.get('/trading/state', limit(240), tradingAuth, asyncRoute(async (req, res) =
   res.json(state)
 }))
 
-app.post('/trading/order', tradingAuth, limit(30), async (req, res) => {
+app.post('/trading/order', limit(30), tradingAuth, async (req, res) => {
   try {
     const key = req.headers['idempotency-key'] || null
     const out = await engine.submitOrder(req.user.user_id, req.body || {}, key, req.accountId || null)
@@ -856,13 +856,13 @@ app.get('/portfolio/trades/:id', objectRouteLimit, tradingAuth, uuidParam, async
   res.json(d)
 }))
 
-app.put('/portfolio/notes', tradingAuth, limit(60), asyncRoute(async (req, res) => {
+app.put('/portfolio/notes', limit(60), tradingAuth, asyncRoute(async (req, res) => {
   const { tradeKey, notes, tags } = req.body || {}
   if (typeof tradeKey !== 'string' || !tradeKey.includes('|')) return res.status(400).json({ error: 'invalid_key' })
   res.json(await portfolio.upsertNote(req.user.user_id, tradeKey, notes, tags))
 }))
 
-app.use('/products/:product', productRoutes({ pool, portfolio, engine, auth: tradingAuth, limit }))
+app.use('/products/:product', productRoutes({ pool, portfolio, engine, auth: tradingAuth }))
 app.use(referralRoutes({ pool, requireAuth, audit }))
 app.use(purchaseRoutes({ pool, requireAuth, audit, limit, conduct }))
 /* Labs: limited drops (ADR 0055); public counts only */

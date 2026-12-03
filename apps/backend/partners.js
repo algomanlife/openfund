@@ -259,7 +259,7 @@ export function partnerRoutes({ pool, requireAuth, audit, limit }) {
     })
   }))
 
-  router.post('/partners/applications', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/partners/applications', limit(10), requireAuth, wrap(async (req, res) => {
     const role = req.body?.role
     const { contactEmail, payload, terms } = validateApplication(role, req.body || {})
     /* the connected wallet IS the payout identity; it is taken from the session, never the form */
@@ -339,7 +339,7 @@ export function partnerRoutes({ pool, requireAuth, audit, limit }) {
     res.json({ link: l ? { id: l.id, status: l.status, qualification: l.qualification, coachCode: l.coach_code, coachName: l.coach_name, requestedAt: l.requested_at, verifiedAt: l.verified_at } : null })
   }))
 
-  router.post('/coach/link', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/coach/link', limit(10), requireAuth, wrap(async (req, res) => {
     const code = String(req.body?.coachCode || '').toUpperCase()
     const { rows: [c] } = await pool.query(`SELECT user_id FROM coach_profiles WHERE coach_code=$1 AND status='active'`, [code])
     if (!c) throw fail(404, 'coach_not_found')

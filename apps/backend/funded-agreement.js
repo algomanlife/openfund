@@ -70,7 +70,7 @@ export function fundedAgreementRoutes({ pool, requireAuth, limit, audit, verify,
   }
 
   /* the trader's agreements and the funded accounts still waiting for one */
-  router.get('/funded/agreements', requireAuth, limit(60), wrap(async (req, res) => {
+  router.get('/funded/agreements', limit(60), requireAuth, wrap(async (req, res) => {
     const { rows } = await pool.query(`SELECT c.id, c.stage, c.status, c.created_at, c.rules_snapshot, a.terms_version, a.signed_at, a.wallet_address AS signed_wallet
       FROM openfund_challenges c LEFT JOIN funded_agreements a ON a.challenge_id=c.id
       WHERE c.user_id=$1 AND c.stage=0 AND c.status IN ('created','started') ORDER BY c.created_at DESC LIMIT 50`, [req.user.user_id])
@@ -79,7 +79,7 @@ export function fundedAgreementRoutes({ pool, requireAuth, limit, audit, verify,
   }))
 
   /* step 1: the server issues the exact message (fresh time, this account, this wallet) */
-  router.post('/funded/agreements/:id/message', requireAuth, limit(20), wrap(async (req, res) => {
+  router.post('/funded/agreements/:id/message', limit(20), requireAuth, wrap(async (req, res) => {
     const c = await own(req.params.id, req.user.user_id)
     if (!agreementRequired(c)) throw fail(409, 'agreement_not_required')
     if (await hasAgreement(pool, c.id)) throw fail(409, 'agreement_already_signed')
@@ -87,7 +87,7 @@ export function fundedAgreementRoutes({ pool, requireAuth, limit, audit, verify,
   }))
 
   /* step 2: the signed message is checked against the template and the wallet */
-  router.post('/funded/agreements/:id', requireAuth, limit(20), wrap(async (req, res) => {
+  router.post('/funded/agreements/:id', limit(20), requireAuth, wrap(async (req, res) => {
     const c = await own(req.params.id, req.user.user_id)
     if (!agreementRequired(c)) throw fail(409, 'agreement_not_required')
     const { message, signature } = req.body || {}

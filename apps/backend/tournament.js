@@ -248,7 +248,7 @@ export function tournamentRoutes({ pool, requireAuth, limit, audit }) {
   }))
 
   /* the wallet session and the published terms; nothing else */
-  router.post('/tournaments/:slug/register', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/tournaments/:slug/register', limit(10), requireAuth, wrap(async (req, res) => {
     const { nickname, acceptTerms, termsVersion } = req.body || {}
     const client = await pool.connect()
     try {

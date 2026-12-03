@@ -382,7 +382,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
   }))
 
   /* D1: one-time reward-cycle choice; activates the funded-demo account */
-  router.post('/rewards/accounts/:id/cycle', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/rewards/accounts/:id/cycle', limit(10), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'challenge_not_found')
     const { cycle } = req.body || {}
     const client = await pool.connect()
@@ -402,7 +402,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
     } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
   }))
 
-  router.post('/withdrawals', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/withdrawals', limit(10), requireAuth, wrap(async (req, res) => {
     const { challengeId, cycle = 'biweekly', note } = req.body || {}
     if (!challengeId) throw fail(400, 'reward_account_required')
     if (!uuid.test(challengeId)) throw fail(400, 'invalid_challenge')

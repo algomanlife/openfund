@@ -55,18 +55,18 @@ export function governanceRoutes({ pool, requireAuth, limit = () => (req, res, n
   router.get('/me', requireAuth, wrap(async (req, res) => res.json(await gov.me(req.user.user_id))))
   router.get('/workspace', requireAuth, wrap(async (req, res) => res.json(await gov.workspace(req.user.user_id))))
   router.get('/my/proposals', requireAuth, wrap(async (req, res) => res.json(await gov.listProposals(req.query, { mine: true, userId: req.user.user_id }))))
-  router.post('/proposals', requireAuth, limit(10), wrap(async (req, res) => res.status(201).json(await gov.createProposal(req.user.user_id, req.body || {}))))
-  router.patch('/proposals/:ofp', requireAuth, limit(60), wrap(async (req, res) => res.json(await gov.updateProposal(req.user.user_id, req.params.ofp, req.body || {}))))
-  router.post('/proposals/:ofp/transition', requireAuth, limit(60), act((a, req) => gov.transition(a, req.params.ofp, req.body?.to, req.body?.note)))
-  router.post('/proposals/:ofp/comments', requireAuth, limit(30), wrap(async (req, res) => res.status(201).json(await gov.addComment(req.user.user_id, req.params.ofp, req.body || {}))))
-  router.post('/proposals/:ofp/conflicts', requireAuth, limit(20), wrap(async (req, res) => res.status(201).json(await gov.declareConflict(req.user.user_id, req.params.ofp, req.body || {}))))
-  router.get('/proposals/:ofp/vote-challenge', requireAuth, limit(30), wrap(async (req, res) => res.json(await gov.issueVoteChallenge(req.user.user_id, req.params.ofp, String(req.query.choice || '')))))
-  router.post('/proposals/:ofp/vote', requireAuth, limit(20), wrap(async (req, res) => {
+  router.post('/proposals', limit(10), requireAuth, wrap(async (req, res) => res.status(201).json(await gov.createProposal(req.user.user_id, req.body || {}))))
+  router.patch('/proposals/:ofp', limit(60), requireAuth, wrap(async (req, res) => res.json(await gov.updateProposal(req.user.user_id, req.params.ofp, req.body || {}))))
+  router.post('/proposals/:ofp/transition', limit(60), requireAuth, act((a, req) => gov.transition(a, req.params.ofp, req.body?.to, req.body?.note)))
+  router.post('/proposals/:ofp/comments', limit(30), requireAuth, wrap(async (req, res) => res.status(201).json(await gov.addComment(req.user.user_id, req.params.ofp, req.body || {}))))
+  router.post('/proposals/:ofp/conflicts', limit(20), requireAuth, wrap(async (req, res) => res.status(201).json(await gov.declareConflict(req.user.user_id, req.params.ofp, req.body || {}))))
+  router.get('/proposals/:ofp/vote-challenge', limit(30), requireAuth, wrap(async (req, res) => res.json(await gov.issueVoteChallenge(req.user.user_id, req.params.ofp, String(req.query.choice || '')))))
+  router.post('/proposals/:ofp/vote', limit(20), requireAuth, wrap(async (req, res) => {
     const out = await gov.castVote(req.user.user_id, req.params.ofp, req.body || {})
     res.status(201).json(out)
   }))
-  router.post('/elections/:id/apply', requireAuth, limit(10), wrap(async (req, res) => res.status(201).json(await gov.applyCandidate(req.user.user_id, req.params.id, req.body || {}))))
-  router.post('/elections/:id/vote', requireAuth, limit(20), wrap(async (req, res) => res.status(201).json(await gov.castElectionVote(req.user.user_id, req.params.id, req.body?.candidateId))))
+  router.post('/elections/:id/apply', limit(10), requireAuth, wrap(async (req, res) => res.status(201).json(await gov.applyCandidate(req.user.user_id, req.params.id, req.body || {}))))
+  router.post('/elections/:id/vote', limit(20), requireAuth, wrap(async (req, res) => res.status(201).json(await gov.castElectionVote(req.user.user_id, req.params.id, req.body?.candidateId))))
 
   /* ---- governance staff (session roles) ---- */
   const m = Router()

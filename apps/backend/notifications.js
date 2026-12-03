@@ -110,7 +110,7 @@ export function startNotificationRelay(pool, { intervalMs = 30_000, adapters = [
 /** Trader-facing API (session auth): poll list + read receipts. */
 export function notificationRoutes({ pool, requireAuth, limit = () => (req, res, next) => next() }) {
   const router = Router()
-  router.get('/notifications', requireAuth, limit(60), wrap(async (req, res) => {
+  router.get('/notifications', limit(60), requireAuth, wrap(async (req, res) => {
     const before = uuid.test(String(req.query.before || '')) ? req.query.before : null
     const { rows } = await pool.query(
       `SELECT id, kind, payload, read_at, created_at FROM notifications
@@ -121,7 +121,7 @@ export function notificationRoutes({ pool, requireAuth, limit = () => (req, res,
       `SELECT count(*)::int AS unread FROM notifications WHERE user_id=$1 AND read_at IS NULL`, [req.user.user_id])
     res.set('Cache-Control', 'no-store').json({ notifications: rows, unread })
   }))
-  router.post('/notifications/read', requireAuth, limit(60), wrap(async (req, res) => {
+  router.post('/notifications/read', limit(60), requireAuth, wrap(async (req, res) => {
     const ids = req.body?.ids
     if (ids !== undefined && (!Array.isArray(ids) || ids.length > 100 || ids.some(id => !uuid.test(String(id)))))
       throw fail(400, 'invalid_ids')

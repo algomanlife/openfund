@@ -246,7 +246,7 @@ export function supportInboxRoutes({ pool, requireAuth, limit = () => (req, res,
     if (!m) throw fail(404, 'message_not_found')
     return m
   }
-  router.get('/support/inbox', requireAuth, limit(45), wrap(async (req, res) => {
+  router.get('/support/inbox', limit(45), requireAuth, wrap(async (req, res) => {
     const { rows } = await pool.query(
       `SELECT reference, department, subject, status, created_at, updated_at,
               (SELECT count(*)::int FROM jsonb_array_elements(thread_events) WITH ORDINALITY e(value, idx)
@@ -254,14 +254,14 @@ export function supportInboxRoutes({ pool, requireAuth, limit = () => (req, res,
          FROM support_messages WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100`, [req.user.user_id])
     res.set('Cache-Control', 'no-store').json({ messages: rows })
   }))
-  router.get('/support/inbox/:ref/thread', requireAuth, limit(45), wrap(async (req, res) => {
+  router.get('/support/inbox/:ref/thread', limit(45), requireAuth, wrap(async (req, res) => {
     const before = req.query.before == null ? Number.MAX_SAFE_INTEGER : Number(req.query.before)
     if (!Number.isSafeInteger(before) || before < 0) throw fail(400, 'invalid_pagination')
     const m = await owned(pool, req)
     res.set('Cache-Control', 'no-store').json({ subject: m.subject, department: m.department, body: m.message,
       createdAt: m.created_at, ...readSupportThread(m, false, before) })
   }))
-  router.post('/support/inbox/:ref/thread', requireAuth, limit(45), wrap(async (req, res) => {
+  router.post('/support/inbox/:ref/thread', limit(45), requireAuth, wrap(async (req, res) => {
     const { action = 'reply', message: raw, through } = req.body || {}
     if (!['read', 'reply'].includes(action)) throw fail(400, 'invalid_action')
     const message = typeof raw === 'string' ? clean(raw, { multiline: true }) : ''

@@ -3,6 +3,7 @@ import { Router } from "express";
 import { randomUUID } from "node:crypto";
 import { gainsPortfolio } from "./gains-portfolio.js";
 import { feePct } from "./engine.js";
+import { routeLimit } from "./rate-limit-store.js";
 const uuid =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const fail = (status, message) => Object.assign(new Error(message), { status });
@@ -92,10 +93,10 @@ function entryInput(raw) {
     tradeId,
   };
 }
-export function productRoutes({ pool, portfolio, engine, auth, limit = () => (req, res, next) => next() }) {
+export function productRoutes({ pool, portfolio, engine, auth }) {
   const router = Router({ mergeParams: true });
   router.use(
-    limit(240),
+    routeLimit(240),
     auth,
     wrap(async (req, res, next) => {
       const product = req.params.product;
