@@ -3,13 +3,13 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, Navigate, useParams } from 'react-router-dom'
 import Landing from './pages/Landing'
 import Home from './features/home/Home'
-import Markets from './features/markets/Markets'
-import Rulebook from './features/rulebook/Rulebook'
-import Transparency from './features/transparency/Transparency'
-import RevenueModel from './features/economy/RevenueModel'
-import LiveMarketAccess from './features/economy/LiveMarketAccess'
-import Ambassador from './features/partners/Ambassador'
-import Coach from './features/partners/Coach'
+const Markets = lazy(() => import('./features/markets/Markets'))
+const Rulebook = lazy(() => import('./features/rulebook/Rulebook'))
+const Transparency = lazy(() => import('./features/transparency/Transparency'))
+const RevenueModel = lazy(() => import('./features/economy/RevenueModel'))
+const LiveMarketAccess = lazy(() => import('./features/economy/LiveMarketAccess'))
+const Ambassador = lazy(() => import('./features/partners/Ambassador'))
+const Coach = lazy(() => import('./features/partners/Coach'))
 /* the long-form Whitepaper (content + charts) loads only when visited */
 const Whitepaper = lazy(() => import('./features/whitepaper/Whitepaper'))
 /* split out with the bundled CMS seeds it renders (not on every page) */
@@ -30,23 +30,23 @@ const NewsPage = lazy(() => import('./features/news/NewsPage'))
 const RadarPage = lazy(() => import('./features/radar/RadarPage'))
 const HeatmapPage = lazy(() => import('./features/radar/HeatmapPage'))
 const CertificateVerificationPage = lazy(() => import('./features/certificates/CertificateVerificationPage'))
-import Applications from './features/applications/Applications'
-import About from './features/company/About'
-import Contact from './features/company/Contact'
-import Governance from './features/governance/Governance'
-import ProposalPage from './features/governance/ProposalPage'
-import NewProposal from './features/governance/NewProposal'
-import CouncilWorkspace from './features/governance/CouncilWorkspace'
+const Applications = lazy(() => import('./features/applications/Applications'))
+const About = lazy(() => import('./features/company/About'))
+const Contact = lazy(() => import('./features/company/Contact'))
+const Governance = lazy(() => import('./features/governance/Governance'))
+const ProposalPage = lazy(() => import('./features/governance/ProposalPage'))
+const NewProposal = lazy(() => import('./features/governance/NewProposal'))
+const CouncilWorkspace = lazy(() => import('./features/governance/CouncilWorkspace'))
 const Tools = lazy(() => import('./features/tools/Tools'))
-import Developers from './features/developers/Developers'
+const Developers = lazy(() => import('./features/developers/Developers'))
 const ToolPage = lazy(() => import('./features/tools/ToolPage'))
 const Learn = lazy(() => import('./features/learn/Learn'))
 const PathPage = lazy(() => import('./features/learn/PathPage'))
 const LessonPage = lazy(() => import('./features/learn/LessonPage'))
 const Glossary = lazy(() => import('./features/learn/Glossary'))
 const Referral = lazy(() => import('./features/referral/Referral'))
-import ReferralEntry from './features/referral/ReferralEntry'
-import TerminalShell from './features/terminal/TerminalShell'
+const ReferralEntry = lazy(() => import('./features/referral/ReferralEntry'))
+const TerminalShell = lazy(() => import('./features/terminal/TerminalShell'))
 import './theme-toggle.css'
 import './styles/header-controls.css'
 import './styles/design-system.css'
@@ -55,15 +55,16 @@ import { arrowSvg } from './ui/arrows'
 import './styles/site-modern.css'
 import './brand/seasonal-logo.css'
 import { installSeasonalLogo } from './brand/seasonalLogo'
-import { SharedTradingTerminal } from './features/terminal/TradingPages'
-import { ProductDashboard, CapabilityPage } from './features/terminal/Dashboard'
-import ProductPortfolio from './features/terminal/Portfolio'
-import ProductJournal from './features/terminal/Journal'
-import PurchaseHistory from './features/purchase/PurchaseHistory'
-import CheckoutPage from './features/purchase/CheckoutPage'
-import Campaign from './features/campaign/Campaign'
-import WithdrawalsPage from './features/purchase/WithdrawalsPage'
-import InboxPage from './features/inbox/InboxPage'
+const SharedTradingTerminal = lazy(() => import('./features/terminal/TradingPages').then(m => ({ default: m.SharedTradingTerminal })))
+const ProductDashboard = lazy(() => import('./features/terminal/Dashboard').then(m => ({ default: m.ProductDashboard })))
+const CapabilityPage = lazy(() => import('./features/terminal/Dashboard').then(m => ({ default: m.CapabilityPage })))
+const ProductPortfolio = lazy(() => import('./features/terminal/Portfolio'))
+const ProductJournal = lazy(() => import('./features/terminal/Journal'))
+const PurchaseHistory = lazy(() => import('./features/purchase/PurchaseHistory'))
+const CheckoutPage = lazy(() => import('./features/purchase/CheckoutPage'))
+const Campaign = lazy(() => import('./features/campaign/Campaign'))
+const WithdrawalsPage = lazy(() => import('./features/purchase/WithdrawalsPage'))
+const InboxPage = lazy(() => import('./features/inbox/InboxPage'))
 import { WalletProvider } from './wallet/WalletProvider'
 import { SessionProvider } from './session/useOpenfundSession'
 import AppFrame from './features/loading/AppFrame'
@@ -162,7 +163,7 @@ function LocalizedHome() {
    nationality or residency, and Prop/Perpetual data stay isolated by
    product (apps/backend/products.js), not by locale. */
 function ProductGate({ product }: { product: 'prop' | 'perpetual' }) {
-  return <TerminalShell product={product} />
+  return <Suspense fallback={null}><TerminalShell product={product} /></Suspense>
 }
 
 
@@ -170,27 +171,27 @@ const routes = [
   { path: '/', element: <RootRedirect /> },
   { path: '/:locale/home', element: <LocalizedHome /> },
   { path: '/:locale/challenges', element: <Landing /> },
-  { path: '/:locale/checkout', element: <CheckoutPage /> },
+  { path: '/:locale/checkout', element: <Suspense fallback={null}><CheckoutPage /></Suspense> },
   /* sales-campaign landing: fa (RTL) and en (LTR) only; other locales → /en/campaign */
-  { path: '/:locale/campaign', element: <Campaign /> },
+  { path: '/:locale/campaign', element: <Suspense fallback={null}><Campaign /></Suspense> },
   { path: '/:locale/news', element: <NewsPage /> },
-  { path: '/:locale/markets', element: <Markets /> },
-  { path: '/:locale/rulebook', element: <Rulebook /> },
-  { path: '/:locale/transparency', element: <Transparency /> },
-  { path: '/:locale/governance', element: <Governance /> },
-  { path: '/:locale/governance/new', element: <NewProposal /> },
-  { path: '/:locale/governance/workspace', element: <CouncilWorkspace /> },
-  { path: '/:locale/governance/proposals/:ofp', element: <ProposalPage /> },
+  { path: '/:locale/markets', element: <Suspense fallback={null}><Markets /></Suspense> },
+  { path: '/:locale/rulebook', element: <Suspense fallback={null}><Rulebook /></Suspense> },
+  { path: '/:locale/transparency', element: <Suspense fallback={null}><Transparency /></Suspense> },
+  { path: '/:locale/governance', element: <Suspense fallback={null}><Governance /></Suspense> },
+  { path: '/:locale/governance/new', element: <Suspense fallback={null}><NewProposal /></Suspense> },
+  { path: '/:locale/governance/workspace', element: <Suspense fallback={null}><CouncilWorkspace /></Suspense> },
+  { path: '/:locale/governance/proposals/:ofp', element: <Suspense fallback={null}><ProposalPage /></Suspense> },
   /* Economy menu: Transparency, Revenue Model, Live Market Access */
   { path: '/:locale/economy', element: <LocalePageRedirect page="transparency" /> },
-  { path: '/:locale/revenue-model', element: <RevenueModel /> },
-  { path: '/:locale/live-market-access', element: <LiveMarketAccess /> },
-  { path: '/:locale/ambassador', element: <Ambassador /> },
-  { path: '/:locale/coach', element: <Coach /> },
+  { path: '/:locale/revenue-model', element: <Suspense fallback={null}><RevenueModel /></Suspense> },
+  { path: '/:locale/live-market-access', element: <Suspense fallback={null}><LiveMarketAccess /></Suspense> },
+  { path: '/:locale/ambassador', element: <Suspense fallback={null}><Ambassador /></Suspense> },
+  { path: '/:locale/coach', element: <Suspense fallback={null}><Coach /></Suspense> },
   /* Official Whitepaper v1.0 — one anchor-navigated page (footer document link) */
   { path: '/:locale/whitepaper', element: <Suspense fallback={null}><Whitepaper /></Suspense> },
   { path: '/:locale/certificate-verification', element: <Suspense fallback={null}><CertificateVerificationPage /></Suspense> },
-  { path: '/:locale/apps', element: <Applications /> },
+  { path: '/:locale/apps', element: <Suspense fallback={null}><Applications /></Suspense> },
   { path: '/:locale/roadmap', element: <Suspense fallback={null}><Roadmap /></Suspense> },
   { path: '/:locale/tournament', element: <Suspense fallback={null}><TournamentPage /></Suspense> },
   { path: '/:locale/trading-objectives', element: <Suspense fallback={null}><TradingObjectivesPage /></Suspense> },
@@ -204,12 +205,12 @@ const routes = [
   { path: '/:locale/migrate', element: <Suspense fallback={null}><MigratePage /></Suspense> },
   /* site search results (noindex; ADR 0052) */
   { path: '/:locale/search', element: <Suspense fallback={null}><SearchPage /></Suspense> },
-  { path: '/:locale/about', element: <About /> },
-  { path: '/:locale/contact', element: <Contact /> },
+  { path: '/:locale/about', element: <Suspense fallback={null}><About /></Suspense> },
+  { path: '/:locale/contact', element: <Suspense fallback={null}><Contact /></Suspense> },
   { path: '/:locale/faq', element: <Suspense fallback={null}><Faq /></Suspense> },
   { path: '/:locale/faq/q/:key', element: <Suspense fallback={null}><Faq /></Suspense> },
   { path: '/:locale/tools', element: <Suspense fallback={null}><Tools /></Suspense> },
-  { path: '/:locale/developers', element: <Developers /> },
+  { path: '/:locale/developers', element: <Suspense fallback={null}><Developers /></Suspense> },
   { path: '/:locale/tools/:slug', element: <Suspense fallback={null}><ToolPage /></Suspense> },
   { path: '/:locale/learn', element: <Suspense fallback={null}><Learn /></Suspense> },
   { path: '/:locale/learn/paths/:slug', element: <Suspense fallback={null}><PathPage /></Suspense> },
@@ -217,27 +218,27 @@ const routes = [
   { path: '/:locale/learn/glossary', element: <Suspense fallback={null}><Glossary /></Suspense> },
   { path: '/:locale/learn/glossary/:slug', element: <Suspense fallback={null}><Glossary /></Suspense> },
   { path: '/:locale/referral', element: <Suspense fallback={null}><Referral /></Suspense> },
-  { path: '/:locale/ref/:code', element: <ReferralEntry /> },
+  { path: '/:locale/ref/:code', element: <Suspense fallback={null}><ReferralEntry /></Suspense> },
   ...(['prop', 'perpetual'] as const).map(product => ({
     path: `/:locale/${product}`, element: <ProductGate product={product} />, children: [
       { index: true, element: <Navigate to="dashboard" replace /> },
       { path: '*', element: <Navigate to="../dashboard" replace /> },
-      { path: 'dashboard', element: <ProductDashboard /> },
-      { path: 'trade', element: <SharedTradingTerminal /> },
+      { path: 'dashboard', element: <Suspense fallback={null}><ProductDashboard /></Suspense> },
+      { path: 'trade', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
       /* same element type + position as 'trade': React keeps one workspace instance across the two tabs */
-      { path: 'chart', element: <SharedTradingTerminal /> },
+      { path: 'chart', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
       /* read-only Hyperliquid analytics, lazy so their code never loads with the chart */
       { path: 'radar', element: <Suspense fallback={null}><RadarPage /></Suspense> },
       { path: 'heatmap', element: <Suspense fallback={null}><HeatmapPage /></Suspense> },
-      { path: 'portfolio', element: <ProductPortfolio /> },
-      { path: 'journal', element: <ProductJournal /> },
-      { path: 'inbox', element: <InboxPage /> },
+      { path: 'portfolio', element: <Suspense fallback={null}><ProductPortfolio /></Suspense> },
+      { path: 'journal', element: <Suspense fallback={null}><ProductJournal /></Suspense> },
+      { path: 'inbox', element: <Suspense fallback={null}><InboxPage /></Suspense> },
       ...(product === 'prop' ? [
         { path: 'certificates', element: <Suspense fallback={null}><CertificatesPage /></Suspense> },
-        { path: 'purchases', element: <PurchaseHistory /> },
-        { path: 'withdrawals', element: <WithdrawalsPage /> },
+        { path: 'purchases', element: <Suspense fallback={null}><PurchaseHistory /></Suspense> },
+        { path: 'withdrawals', element: <Suspense fallback={null}><WithdrawalsPage /></Suspense> },
       ] : []),
-      ...(['leaderboard', ...(product === 'perpetual' ? ['rewards'] : [])]).map(path => ({ path, element: <CapabilityPage /> }))
+      ...(['leaderboard', ...(product === 'perpetual' ? ['rewards'] : [])]).map(path => ({ path, element: <Suspense fallback={null}><CapabilityPage /></Suspense> }))
     ]
   })),
   { path: '/terminal', element: <TerminalRedirect page="trade" /> },

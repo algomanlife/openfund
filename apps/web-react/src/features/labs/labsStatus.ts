@@ -17,6 +17,8 @@ export function onLabsStatus(listener: () => void) { listeners.add(listener); re
 export function loadLabsStatus() {
   if (requested) return
   requested = true
+  /* dynamic on purpose (OPS P1 kept it): navigation.ts imports this module, and a static
+     import would pull the session and React into navigation's own module graph */
   void import('../../session/useOpenfundSession').then(({ apiFetch }) => apiFetch('/labs')).then(r => {
     if (r.ok) setLabsStatus(r.data?.current?.find((d: { status: string }) => d.status === 'open')?.number ?? null)
   }).catch(() => {})

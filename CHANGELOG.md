@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS P1: the website's entry bundle shrinks from 2.64 MB to 1.49 MB (gzip 758 KB to 459 KB): 27 route pages load with their route and the retired-copy table with the first CMS response.
 - OPS N5: the backend writes redacted JSON log lines with a request id for server errors and slow requests, reports connection-pool use and a `db_pool_saturated` alert, and `/health` and `/ready` share one bounded database check; `/live` reports process liveness.
 - OPS D4: Backstage tests now prove cross-origin and cross-session CSRF refusal, the 8-hour absolute session limit, per-account lockout and its release, and the absence of HTML sinks under a strict CSP; no code change was needed.
 - OPS D3: payout, refund, payment-setting and operator-role changes now need a password re-check on the acting operator session within two minutes, enforced by the backend ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)); Backstage's existing confirmation provides it.
