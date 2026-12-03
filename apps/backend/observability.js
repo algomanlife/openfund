@@ -24,7 +24,7 @@ export function failureCounts() {
 }
 
 /** Health snapshot: engine-loop lag, market-feed staleness, failure counters. */
-export function metricsSnapshot({ engine = null, marketData = null, now = Date.now(), lagLimitMs = 10_000, staleLimitMs = 60_000 } = {}) {
+export function metricsSnapshot({ engine = null, marketData = null, pools = null, now = Date.now(), lagLimitMs = 10_000, staleLimitMs = 60_000 } = {}) {
   const lastPassAt = engine?.lastPassAt ?? null
   const lagMs = lastPassAt ? now - lastPassAt : null
   let markets = 0, fresh = 0, newest = null
@@ -38,10 +38,12 @@ export function metricsSnapshot({ engine = null, marketData = null, now = Date.n
   if (failures.payment_watcher_failure) alerts.push('payment_watcher_failures')
   if (failures.payment_escalation_failure) alerts.push('payment_escalation_failures')
   if (failures.audit_insert_failure) alerts.push('audit_insert_failures')
+  /* OPS N5: requests are queueing for a database connection */
+  if (pools && Object.values(pools).some(p => p?.saturated)) alerts.push('db_pool_saturated')
   return { generatedAt: new Date(now).toISOString(), uptimeSeconds: Math.round(process.uptime()),
     engineLoop: { lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs, limitMs: lagLimitMs },
     marketFeed: { markets, fresh, newestMarkAgeMs: feedAgeMs, limitMs: staleLimitMs },
-    failures, alerts, ok: alerts.length === 0 }
+    ...(pools ? { pools } : {}), failures, alerts, ok: alerts.length === 0 }
 }
 
 export function resetForTests() { counters.clear(); lastAt.clear() }

@@ -6,9 +6,9 @@ name: CI
 #   backend   — Postgres service container, migrations, full backend suite
 #   database-roles — OF-2026-11-12: Directus on its own PostgreSQL role, the
 #               privilege policy, CMS bootstrap and the isolation regression suite
-#   responsive-matrix — built web app across 10 widths x 5 locales x 2 themes:
+#   responsive-matrix — built web app across 10 widths x 8 locales x 2 themes:
 #               overflow, clipped controls, drawer side/closing, console errors
-#               and axe (e2e/test-responsive-matrix.cjs, three shards)
+#               and axe (e2e/test-responsive-matrix.cjs, five shards)
 #   blueprint — render.yaml structural validation (network-free)
 #   secrets   — gitleaks scan of commits
 #   audit     — dependency vulnerability report (non-blocking, critical level)
@@ -709,7 +709,7 @@ jobs:
           case "$PARTS" in success|skipped) ;; *) echo "::error::a backend part did not pass ($PARTS)"; exit 1;; esac
 
   responsive-matrix:
-    name: Responsive matrix (shard ${{ matrix.shard }}/3)
+    name: Responsive matrix (shard ${{ matrix.shard }}/5)
     needs: changes
     # Skipped (and reported as passing) only when no web or CMS input changed
     # under the affected tier, or for documentation-only pull requests.
@@ -719,7 +719,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -747,7 +747,7 @@ jobs:
         run: bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
       - name: Widths, locales, themes, drawer, console and axe matrix
         env:
-          MATRIX_SHARD: ${{ matrix.shard }}/3
+          MATRIX_SHARD: ${{ matrix.shard }}/5
           MATRIX_CAPTURE: '1'
           MATRIX_OUTPUT: output/playwright/responsive-matrix
         run: npm run test:browser:responsive-matrix

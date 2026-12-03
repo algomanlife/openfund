@@ -84,3 +84,5 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0074 — Trading-rule calendar from the Forex Factory retrieval](0074-news-rule-calendar.md)
 - [0075 — Public read-only support by reference](0075-public-support-reference.md)
 - [0076 — Operator credentials and the batched monitoring pass](0076-operator-credentials-and-batched-monitoring.md)
+- [0077 — Step-up confirmation for money-moving admin actions](0077-step-up-for-money-moving-admin-actions.md)
+- [0078 — Accept the Reown / WalletConnect Community License](0078-reown-walletconnect-community-license.md)

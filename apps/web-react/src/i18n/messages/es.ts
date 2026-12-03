@@ -20,7 +20,7 @@ export const es: Record<string, string> = {
   'Role': 'Rol',
   'Rate (1h)': 'Tasa (1h)',
   'Workspace views': 'Vistas del espacio de trabajo',
-  'Depth denomination': 'Denominación de la profundidad',
+  'Depth denomination': 'Unidad de profundidad del mercado',
   'Refresh account': 'Actualizar cuenta',
   'Last update ${time}': 'Última actualización ${time}',
   'The challenge catalog could not be loaded from the content service. Please refresh in a moment.': 'No se pudo cargar el catálogo de desafíos desde el servicio de contenido. Actualiza la página en un momento.',

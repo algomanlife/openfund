@@ -495,7 +495,7 @@ new documents appear here automatically.
 | <img src="docs/assets/readme/icons/bolt.svg" width="20" height="20" alt="bolt icon" /> | [Payments](docs/README.md#payments) | [Payment verification and recovery](docs/payments/VERIFICATION.md) · [Payment activation checklist](docs/payments/ACTIVATION.md) · [SIWE and DePay domain check](docs/payments/DOMAIN_READINESS.md) · +7 more |
 | <img src="docs/assets/readme/icons/package.svg" width="20" height="20" alt="package icon" /> | [Protocol (dormant)](docs/README.md#protocol-dormant) | [Overview](docs/protocol/OVERVIEW.md) · [Architecture](docs/protocol/ARCHITECTURE.md) · [Development](docs/protocol/DEVELOPMENT.md) · +1 more |
 | <img src="docs/assets/readme/icons/link.svg" width="20" height="20" alt="link icon" /> | [Integrations](docs/README.md#integrations) | [Open Oracle](docs/integrations/OPEN_ORACLE.md) · [Oracle architecture](docs/architecture/OPEN_ORACLE_ARCHITECTURE.md) · [GAACP methodology](docs/research/OPEN_ORACLE_METHODOLOGY.md) · +25 more |
-| <img src="docs/assets/readme/icons/server.svg" width="20" height="20" alt="server icon" /> | [Deployment](docs/README.md#deployment) | [Unified releases](docs/deployment/RELEASES.md) · [Release and deployment checklists](docs/deployment/CHECKLISTS.md) · [Operations and monitoring](docs/operations/README.md) · +7 more |
+| <img src="docs/assets/readme/icons/server.svg" width="20" height="20" alt="server icon" /> | [Deployment](docs/README.md#deployment) | [Unified releases](docs/deployment/RELEASES.md) · [Release and deployment checklists](docs/deployment/CHECKLISTS.md) · [Operations and monitoring](docs/operations/README.md) · +8 more |
 | <img src="docs/assets/readme/icons/terminal.svg" width="20" height="20" alt="terminal icon" /> | [Development](docs/README.md#development) | [Local setup](docs/development/LOCAL_DEVELOPMENT.md) · [Developer portal source](docs/developer-portal/README.md) · [Testing and CI](docs/development/TESTING.md) · +13 more |
 | <img src="docs/assets/readme/icons/shield.svg" width="20" height="20" alt="shield icon" /> | [Security](docs/README.md#security) | [Reporting policy](SECURITY.md) · [Architecture and release gates](docs/security/SECURITY.md) · [November 2026 assessment](docs/security/SECURITY-AUDIT-2026-11.md) · +3 more |
 | <img src="docs/assets/readme/icons/scale.svg" width="20" height="20" alt="scale icon" /> | [Legal](docs/README.md#legal) | [Licensing audit and compatibility report](docs/legal/LICENSING.md) · [Production dependency licenses](docs/legal/DEPENDENCY_LICENSES.md) · [PineTS (AGPL) report](docs/legal/PINETS.md) · +1 more |
@@ -530,6 +530,7 @@ own terms:
 | Vela Pine addon | AGPL-3.0-only |
 | PineTS | AGPL-3.0-only |
 | MetaMask SDK | ConsenSys proprietary license |
+| Reown AppKit | Reown Community License Agreement and WalletConnect Community License Agreement |
 | LuxAlgo trade journal and journal-core | MIT |
 | Trade Radar logic adapted from drkxbt/whales | MIT |
 | Heatmap treemap layout adapted from drkxbt/charts | MIT |
