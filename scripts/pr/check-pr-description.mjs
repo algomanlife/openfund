@@ -19,7 +19,14 @@ export const REQUIRED_SECTIONS = [
 
 export const TITLE = /^(?:\[Cursor\] )?(feat|fix|perf|security|refactor|docs|test|ci|build|chore|revert)(\([a-z0-9][a-z0-9,/ .-]*\))?!?: \S.{3,}$/;
 
-const stripComments = text => text.replace(/<!--[\s\S]*?-->/g, '');
+/* Strip until stable, then drop an unterminated opener: a single pass can
+   leave a new comment pair behind (<!<!-- -->-- … -->), so the checked text
+   would differ from what GitHub renders to reviewers. */
+export const stripComments = text => {
+  let previous;
+  do { previous = text; text = text.replace(/<!--[\s\S]*?-->/g, ''); } while (text !== previous);
+  return text.replace(/<!--[\s\S]*$/, '');
+};
 
 export function sections(body) {
   const result = new Map();
