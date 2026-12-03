@@ -923,6 +923,9 @@ BEGIN RAISE EXCEPTION 'append_only_table' USING ERRCODE='23514'; END $$;
 DROP TRIGGER IF EXISTS financial_audit_log_append_only ON financial_audit_log;
 CREATE TRIGGER financial_audit_log_append_only BEFORE UPDATE OR DELETE ON financial_audit_log
 FOR EACH ROW EXECUTE FUNCTION reject_mutation();
+-- OPS D5: the operator and session a FIX8 credential proved (null: bootstrap, user or system)
+ALTER TABLE financial_audit_log ADD COLUMN IF NOT EXISTS verified_operator text;
+ALTER TABLE financial_audit_log ADD COLUMN IF NOT EXISTS operator_session bigint;
 
 -- Refunds and chargebacks against a confirmed payment. The original
 -- payment row is never edited or deleted; net revenue = paid − adjustments.
@@ -3680,3 +3683,28 @@ ALTER TABLE search_query_stats ADD CONSTRAINT search_query_stats_locale_check CH
 
 -- Frozen commission model for new positions; NULL preserves historical fees.
 ALTER TABLE trading_positions ADD COLUMN IF NOT EXISTS commission_model text;
+
+-- ==================================================================
+-- OPS D5: append-only evidence, enforced in the database. Row triggers do
+-- not fire on TRUNCATE, so every financial evidence table also refuses
+-- TRUNCATE; audit_log, profit_share_allocations and treasury_snapshots join
+-- the append-only set (no code updates or deletes them). Stateful tables
+-- (settlement_records, capital_allocations) are not evidence and stay out.
+-- ==================================================================
+CREATE OR REPLACE FUNCTION reject_truncate() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'append_only_table' USING ERRCODE='23514'; END $$;
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['audit_log', 'profit_share_allocations', 'treasury_snapshots'] LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON %I', t || '_append_only', t);
+    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON %I FOR EACH ROW EXECUTE FUNCTION reject_mutation()', t || '_append_only', t);
+  END LOOP;
+  FOREACH t IN ARRAY ARRAY['financial_audit_log', 'audit_log', 'trading_ledger', 'trading_events', 'challenge_events', 'purchase_order_events',
+    'payment_events', 'payment_allocations', 'payout_transaction_claims', 'referral_commissions', 'revenue_allocation_journal',
+    'treasury_token_movements', 'coupon_audit', 'depay_events', 'certificate_events', 'live_trade_events', 'migration_events',
+    'profit_share_allocations', 'treasury_snapshots'] LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON %I', t || '_no_truncate', t);
+    EXECUTE format('CREATE TRIGGER %I BEFORE TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate()', t || '_no_truncate', t);
+  END LOOP;
+END $$;
