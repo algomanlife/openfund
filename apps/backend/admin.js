@@ -44,7 +44,7 @@ const PAGE = (v, def, max) => {
   return n
 }
 
-import { adminAuth, adminActor } from './admin-auth.js'
+import { adminAuth, adminActor, requireStepUp } from './admin-auth.js'
 export { adminAuth, adminActor } from './admin-auth.js'
 
 export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), claimPayout = createPayoutClaimClient(), md = null }) {
@@ -296,10 +296,10 @@ export function adminRoutes({ pool, audit, verifyPayout = payoutVerifier(), clai
       throw e
     } finally { client.release() }
   })
-  router.post('/withdrawals/:id/review', withdrawalReviewLimit, reviewWithdrawal(false))
-  router.post('/withdrawals/:id/settle-reward', withdrawalReviewLimit, reviewWithdrawal(true))
+  router.post('/withdrawals/:id/review', withdrawalReviewLimit, requireStepUp, reviewWithdrawal(false))
+  router.post('/withdrawals/:id/settle-reward', withdrawalReviewLimit, requireStepUp, reviewWithdrawal(true))
 
-  router.post('/withdrawals/:id/ib-settlement', withdrawalReviewLimit, wrap(async (req, res) => {
+  router.post('/withdrawals/:id/ib-settlement', withdrawalReviewLimit, requireStepUp, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'withdrawal_not_found')
     const actor = adminActor(req)
     const { action, policyVersion, payoutRef } = req.body || {}
