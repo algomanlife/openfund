@@ -9,7 +9,7 @@ packages are excluded. This is an engineering inventory, not legal advice; see
 
 Every other production package declares a common permissive license (MIT, ISC, Apache-2.0, BSD, 0BSD, CC0 and similar).
 
-### Needs legal review (11)
+### Needs legal review (31)
 
 | Package | Version | License |
 | --- | --- | --- |
@@ -21,6 +21,26 @@ Every other production package declares a common permissive license (MIT, ISC, A
 | `@metamask/sdk` | 0.33.1 | LicenseRef-ConsenSys-NonCommercial (see notice) |
 | `@metamask/sdk-communication-layer` | 0.33.1 | LicenseRef-ConsenSys-NonCommercial (see notice) |
 | `@metamask/sdk-install-modal-web` | 0.32.1 | LicenseRef-ConsenSys-NonCommercial (see notice) |
+| `@reown/appkit` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-common` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-controllers` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-pay` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-polyfills` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-scaffold-ui` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-ui` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-utils` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@reown/appkit-wallet` | 1.8.19 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/core` | 2.23.7 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/core` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/ethereum-provider` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/sign-client` | 2.23.7 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/sign-client` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/types` | 2.23.7 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/types` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/universal-provider` | 2.23.7 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/universal-provider` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/utils` | 2.23.7 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/utils` | 2.26.1 | SEE LICENSE IN LICENSE.md |
 | `pinets` | 0.13.1 | AGPL-3.0-only |
 | `ua-parser-js` | 2.0.10 | AGPL-3.0-or-later |
 | `webextension-polyfill` | 0.10.0 | MPL-2.0 |

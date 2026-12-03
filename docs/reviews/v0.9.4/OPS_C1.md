@@ -1,7 +1,8 @@
 # OPS C1 — Wallet-library advisories (wagmi / RainbowKit / Reown)
 
-Status: **Blocked — owner decision required** (licence and upstream). Main
-inspected: `b6c76eb1`. No dependency is changed by this record.
+Status: **Owner decision 2026-12-03: accept the Reown licence (option 1)** —
+implemented by the follow-up pull request ([ADR 0078](../../decisions/0078-reown-walletconnect-community-license.md)).
+The original record below was written at `b6c76eb1`.
 
 ## Goal
 
@@ -94,3 +95,24 @@ the server SIWE format, the web sign-in flow, WalletConnect pairing, Openfund
 Pay signing, and disconnect and account change. The C6 suite
 (`apps/backend/test/siwe-session.test.mjs`) and the browser journeys above are
 the gate for whichever option is chosen.
+
+## Owner decision and implementation (2026-12-03)
+
+The owner chose option 1. On `3db6e29d`:
+
+- `apps/web-react/package.json` adds
+  `overrides: { "@walletconnect/ethereum-provider": "2.26.1" }`.
+- `npm audit` goes from 20 to 13 high findings. `decode-uri-component` is no
+  longer installed; zod remains.
+- The licence texts ship in `apps/web-react/public/assets/notices/`. They are
+  listed in `THIRD_PARTY_NOTICES.md`, `docs/legal/LICENSING.md` (inventory and
+  legal-review item 2a) and `docs/legal/DEPENDENCY_LICENSES.md` (regenerated).
+- [ADR 0078](../../decisions/0078-reown-walletconnect-community-license.md) records
+  the decision.
+
+Still open:
+
+- verify WalletConnect pairing on staging with the production project ID
+  before release;
+- track monthly WalletConnect wallets and contract a commercial licence before
+  500 MAU.
