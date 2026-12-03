@@ -107,6 +107,7 @@ manifest or embedded font metadata, not inferred from neighbours.
 | Vela 0.10.19 (`vendor/vela`) | LuxAlgo | Apache-2.0 + NOTICE | Patched (see [registry](../integrations/UPSTREAM_REGISTRY.md)) | LICENSE, NOTICE, modified-file notices, visible "Vela" attribution with link | Met |
 | PineTS 0.13.1, Vela-pinets 0.3.5 | LuxAlgo (npm) | AGPL-3.0-only | Worker patched by `build-charts.mjs` | Corresponding Source, section 13 offer | License texts shipped; offer form and combined-work scope **open** ([PineTS](PINETS.md)) |
 | MetaMask SDK 0.33.1 | ConsenSys (npm, via wagmi) | ConsenSys proprietary | None | Prominent notice; non-commercial use (≤ 10,000 MAU) | Notice shipped; commercial-use limit **open** |
+| Reown AppKit 1.8.19, WalletConnect 2.23–2.26 | Reown, Inc. (npm, via wagmi `@walletconnect/ethereum-provider` 2.26.1 override) | Reown / WalletConnect Community License (proprietary) | None | Royalty-free below 500 MAU or Reown's RPC threshold; paid commercial license above; modifications assigned to Reown; terminable | Owner accepted 2026-12-03 (OPS C1); license texts shipped; commercial license needed **above 500 MAU** |
 | Gains SDK (`vendor/gains-sdk`) | Ingenium Labs | MIT | None; not imported | Keep notice | Met (dormant) |
 | Journal core (`third_party/luxalgo-trade-journal`) | LuxAlgo | MIT | Built `dist/` vendored | Keep notice | Met |
 | Openfund Protocol import (`packages/openfund-protocol`) | mux-protocol | GPL-2.0 (files mostly or-later; 4 `UNLICENSED`) | Renamed | GPL only if distributed | Dormant, not shipped |
@@ -147,6 +148,14 @@ manifest or embedded font metadata, not inferred from neighbours.
    qualifies, and how "prominent notice" must be shown. The engineering
    alternative is to drop the MetaMask SDK connector and rely on injected
    (EIP-6963) and WalletConnect wallets: a product decision, not made here.
+2a. **Reown / WalletConnect Community License (owner accepted 2026-12-03, OPS C1).**
+   WalletConnect 2.23+ and Reown AppKit 1.8+ (needed to clear the
+   `decode-uri-component` and WalletConnect advisories) are no longer
+   Apache-2.0. Use is royalty-free below 500 monthly active users (a unique
+   wallet that connects in 30 days) or Reown's RPC threshold; above it a paid
+   commercial license is required. Rights in any modification of the kit are
+   assigned to Reown, so Openfund does not patch these packages. Open: track
+   the MAU count and contract a commercial license before the threshold.
 3. <a id="pine-indicator-sources"></a>**Pine indicator sources (`indicators/`): resolved.**
    Openfund owns the three indicators (Open Algo V5, Price Action Concepts,
    Smart Money Concepts) and the two libraries (`Overlayslibrary`, `sdk`) and
