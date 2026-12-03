@@ -9,6 +9,7 @@ import { BADGES, Badge } from './art'
 import { NeonCoupon, PRIZE_ICONS, PrizeWall } from './prizeWall'
 import { PREMIUM_LEAGUE_START, PREMIUM_LEAGUE_TRADING_DAYS, tradingEnd } from './schedule'
 import './tournament.css'
+import CapabilityStatus from '../../ui/CapabilityStatus'
 
 /* /:locale/tournament — the Openfund Premium League. Facts (schedule, rules,
    prizes, the registration count, the leaderboard) come from the backend
@@ -161,6 +162,7 @@ export default function TournamentPage() {
         <span className="tl-countdown-date">{date(target)}</span>
       </div>}
       <p className="tl-intro">{t(c.intro)}</p>
+      {before && <CapabilityStatus id="premium-league" locale={locale} />}
       <div className="hero-actions"><a className="button" href="#register">{t(c.register)} <DirArrow kind="down" /></a><a className="text-link" href="#rules">{t(c.rules)} <DirArrow kind="down" /></a></div>
     </section>
 
