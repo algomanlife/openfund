@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS A6a: the wallet payment warns explicitly when the wallet is on another network and shows the token and the full token and treasury addresses (copyable).
 - OPS P1: the website's entry bundle shrinks from 2.64 MB to 1.49 MB (gzip 758 KB to 459 KB): 27 route pages load with their route and the retired-copy table with the first CMS response.
 - OPS N5: the backend writes redacted JSON log lines with a request id for server errors and slow requests, reports connection-pool use and a `db_pool_saturated` alert, and `/health` and `/ready` share one bounded database check; `/live` reports process liveness.
 - OPS D4: Backstage tests now prove cross-origin and cross-session CSRF refusal, the 8-hour absolute session limit, per-account lockout and its release, and the absence of HTML sinks under a strict CSP; no code change was needed.

@@ -132,3 +132,7 @@ Two Rulebook §16 strings are generated in all six added locales from the shared
 | --- | --- | --- |
 | N2-1 | Trading commission is charged when a position opens and again when it closes. Standard and One-phase: forex and metals $5 per lot… | ar, ru, zh-CN, es, fr, de |
 | N2-2 | Accounts issued before these terms keep their frozen commission: BTC and ETH 0.035%, other crypto 0.05%, forex 0.012% and other markets… | ar, ru, zh-CN, es, fr, de |
+
+## OPS A6a additions (2026-12-02, not reviewed)
+
+"Your wallet is on another network" and "Confirm the network switch in your wallet before paying." in ar, ru, zh-CN, es, fr and de.
