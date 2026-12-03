@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import http from 'node:http'
 import express from 'express'
 import pg from 'pg'
-import { cmsSnapshotRoutes, canonicalQuery, cmsSnapshotOrigin } from '../cms-snapshot.js'
+import { cmsSnapshotRoutes, canonicalQuery, cmsSnapshotOrigin, CMS_COLLECTIONS } from '../cms-snapshot.js'
 
 const url = process.env.DATABASE_URL || ''
 const skip = !/test|_ci/.test(url) && 'needs a disposable test DATABASE_URL'
@@ -88,4 +88,21 @@ test('unchanged content is not rewritten', { skip }, async () => {
   const t1 = await at()
   await get('/cms/items/home_content?fields=*,translations.*')
   assert.equal(await at(), t1)
+})
+
+test('every collection the website reads through /cms is allowlisted', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs')
+  const { join } = await import('node:path')
+  const root = new URL('../../web-react/src/', import.meta.url).pathname
+  const used = new Set()
+  const walk = dir => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name)
+      if (statSync(path).isDirectory()) walk(path)
+      else if (/\.(ts|tsx|js|mjs)$/.test(name)) for (const m of readFileSync(path, 'utf8').matchAll(/\/items\/([a-z_]+)/g)) used.add(m[1])
+    }
+  }
+  walk(root)
+  assert.ok(used.has('developer_docs'))
+  assert.deepEqual([...used].filter(c => !CMS_COLLECTIONS.has(c)), [])
 })
