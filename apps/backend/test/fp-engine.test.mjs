@@ -21,7 +21,7 @@ test('FP engine: preview, market and pending fills, partial close, caps and old 
     ['SPX/USD',{symbol:'SPX/USD',base:'SPX',quote:'USD',group:'indices',maxLeverage:1000,sizePrecision:8}],
   ])
   const marks=new Map([['EUR/USD',1.1],['ETH/USD',2600],['SPX/USD',30000],['AAPL/USD',200],['WHEAT/USD',500]])
-  const md={markets:metas,marketMeta:s=>metas.get(s),mark:s=>({mark:String(marks.get(s)),at:Date.now()}),tradeable:s=>({ok:true,mark:String(marks.get(s)),meta:metas.get(s)})}
+  const md={markets:metas,marketMeta:s=>metas.get(s),mark:s=>({mark:String(marks.get(s)),at:Date.now()}),tradeable:s=>marks.has(s)?{ok:true,mark:String(marks.get(s)),meta:metas.get(s)}:{ok:false,reason:'unknown_market'}} /* other suites' pending orders in the shared DB are on unpriced markets */
   const engine=new Engine(pool,md), service=new ChallengeService(pool)
   const ids=[]
   try {
