@@ -1269,7 +1269,7 @@ async function render() {
           metric('paymentIntents', d.orders?.intents_total), metric('settledOrders', d.orders?.settled), metric('partiallyPaid', d.orders?.partially_paid),
           metric('pendingTransactions', d.transactions?.pending), metric('unmatchedDeposits', d.transactions?.unmatched), metric('ambiguousDeposits', d.transactions?.ambiguous),
           metric('rejectedPayments', d.rejectedAttempts), metric('overpayments', '$' + (d.refunds?.overpayment_usd ?? '0')), metric('refundLiabilities', '$' + (d.refunds?.open_usd ?? '0')),
-          metric('refundsAwaitingReview', d.refunds?.awaiting_review), metric('delayedPayments', d.attempts?.pending_over_20m), metric('provisioningFailures', d.attempts?.provisioning_failures)),
+          metric('refundsAwaitingReview', d.refunds?.awaiting_review), metric('delayedPayments', d.attempts?.pending_over_20m), metric('provisioningFailures', d.attempts?.provisioning_failures), metric('paid_without_challenge', d.orders?.paid_without_challenge)),
         table('alerts', [['alert', r => badge(r)]], d.alerts ?? []),
         table('workers', [['worker', r => t('worker_' + r.worker)], ['status', r => badge('worker_state_' + r.state)],
           ['lastActivity', r => { const a = r.lastPassAgeMs ?? r.lastFetchAgeMs ?? r.oldestSuccessAgeMs ?? r.lastConfirmedAgeMs; return a == null ? '—' : number(Math.round(a / 60000)) + ' ' + t('minutesShort') }],
