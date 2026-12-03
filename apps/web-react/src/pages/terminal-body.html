@@ -161,7 +161,14 @@
         <span class="lev-cap" id="lev-cap" aria-live="polite"></span>
         <b id="lev-val" class="lev-val">5×</b>
       </div>
-      <input type="range" id="lev-range" min="1" max="100" value="5" step="1" aria-label="Leverage">
+      <!-- Graphical ruler: the native range stays the control (drag, keyboard,
+           screen readers); terminal.js paints ticks, fill and marker from it. -->
+      <div class="lev-ruler" id="lev-ruler" dir="ltr" data-zone="low">
+        <div class="lev-track" id="lev-track" aria-hidden="true"></div>
+        <i class="lev-marker" aria-hidden="true"></i>
+        <input type="range" id="lev-range" min="1" max="100" value="5" step="1" aria-label="Leverage">
+        <div class="lev-scale" id="lev-scale" aria-hidden="true"></div>
+      </div>
       <div class="lev-presets" id="lev-presets">
         <button data-lev="1">1×</button><button data-lev="2">2×</button><button data-lev="5" class="active">5×</button><button data-lev="10">10×</button><button data-lev="25">25×</button><button data-lev="50">50×</button><button data-lev="100">100×</button>
       </div>

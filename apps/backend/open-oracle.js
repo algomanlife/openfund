@@ -180,6 +180,32 @@ export function oracleMarketData({ markets, oracle, upstream = null, fetchImpl =
       if (upstream) return cached('catalog', 60_000, () => remote('/markets'))
       throw Object.assign(new Error('catalog_unavailable'), { status: 503 })
     },
+    /* Heatmap overview: every catalog market with its Open Oracle price, the
+       joined sources' 24h reference and volume, and the venue's open
+       interest, funding and leverage cap from the catalog. */
+    async overview() {
+      const rows = [...markets().values()].filter(m => Number.isInteger(m?.pairIndex))
+      if (!rows.length) {
+        if (upstream) return cached('overview', 30_000, () => remote('/overview'))
+        throw Object.assign(new Error('catalog_unavailable'), { status: 503 })
+      }
+      return cached('overview-local', 15_000, async () => {
+        const o = oracle(), stats = typeof o?.marketStats === 'function' ? o.marketStats() : new Map()
+        const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null }
+        const data = rows.map(m => {
+          const record = o?.get?.(m.symbol), price = record && !record.stale ? num(record.price) : null
+          const s = stats.get(m.symbol) || {}, prevDay = num(s.prevDay)
+          const oiLong = num(m.funding?.openInterestLongUsd), oiShort = num(m.funding?.openInterestShortUsd)
+          return {
+            symbol: m.symbol, base: m.base ?? null, quote: m.quote ?? null, group: m.group ?? null, isOpen: m.isOpen !== false,
+            price, prevDay, change: price != null && prevDay ? price / prevDay - 1 : null,
+            dayVolume: num(s.dayVolume), openInterest: oiLong == null && oiShort == null ? null : (oiLong || 0) + (oiShort || 0),
+            funding: num(m.funding?.fundingRateLongHourly), maxLeverage: num(m.maxLeverage),
+          }
+        })
+        return { source: 'open-oracle', updated: now(), stale: !o, data }
+      })
+    },
     async candles(raw, interval, from, to) {
       const symbol = symbolOf(raw)
       if (!symbol || !CANDLE_INTERVALS.has(interval)) throw Object.assign(new Error('invalid_request'), { status: 400 })
@@ -225,6 +251,7 @@ export function oracleRoutes({ Router, oracle, limit, now = () => Date.now(), ma
     const send = (res, maxAge, work) => work.then(body => res.set('Cache-Control', `public, max-age=${maxAge}`).json(body),
       error => res.status(error.status && error.status < 500 ? error.status : (error.status || 502)).set('Cache-Control', 'no-store').json({ error: error.status === 400 ? error.message : 'market_data_unavailable' }))
     router.get('/api/oracle/markets', limit(60), (req, res) => send(res, 60, marketApi.catalog()))
+    router.get('/api/oracle/overview', limit(60), (req, res) => send(res, 15, marketApi.overview()))
     router.get('/api/oracle/markets/:market/candles', limit(240), (req, res) =>
       send(res, 10, marketApi.candles(req.params.market, String(req.query.interval || ''), req.query.from, req.query.to)))
     router.get('/api/oracle/markets/:market/book', limit(240), (req, res) => send(res, 1, marketApi.book(req.params.market, req.query.levels)))

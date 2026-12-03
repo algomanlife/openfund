@@ -63,7 +63,7 @@ function TerminalMenu({ locale, product, page, accountsHref, accountsSection, pa
           <h4 id="terminal-challenges-heading">{challenges.label}</h4>
           <ul className="mega-tiles is-drawer">{challenges.links.map(link => <li key={link.route}>
             <a className="mega-tile" href={link.href} onClick={close}><span className="mega-icon"><MegaIcon name={link.icon} /></span>
-              <span className="mega-text"><b>{link.label}{link.badge && <> <span className="mega-badge">{link.badge}</span></>}</b>{link.countdown && <small className="mega-countdown">{link.countdown}</small>}</span></a></li>)}</ul>
+              <span className="mega-text"><b>{link.label}{link.badge && <> <span className={link.badgeTone ? `mega-badge is-${link.badgeTone}` : "mega-badge"}>{link.badge}</span></>}</b>{link.countdown && <small className="mega-countdown">{link.countdown}</small>}</span></a></li>)}</ul>
           {challenges.banner && <a className={`mega-banner is-compact is-${challenges.banner.kind}`} href={challenges.banner.href} onClick={close}>
             <FlamingoScene variant="compact" live={open} />
             <span className="mega-banner-copy"><b>{challenges.banner.title}</b><small>{challenges.banner.body}</small>

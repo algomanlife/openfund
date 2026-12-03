@@ -455,6 +455,22 @@ const sections = [
   ["accounts", "حساب‌ها", "Accounts"],
   ["settings", "تنظیمات", "Settings"],
 ];
+/* 16px stroke icons for the journal sidebar (decorative; the label names the section) */
+const SECTION_ICONS: Record<string, string> = {
+  dashboard: "M2.5 2.5h4.5v5.5H2.5zM9 2.5h4.5v3H9zM9 7.5h4.5v6H9zM2.5 10h4.5v3.5H2.5z",
+  calendar: "M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3M5 9h1.5M7.5 9H9M10 9h1.5M5 11.5h1.5M7.5 11.5H9",
+  daily: "M3.5 2.5h7l2 2v9h-9zM5.5 6.5h5M5.5 9h5M5.5 11.5h3",
+  trades: "M2 11l3.5-3.5 2.5 2.5L13.5 4.5M10 4.5h3.5V8",
+  reports: "M2.5 13.5h11M4 13.5V8M7 13.5V4.5M10 13.5V7M13 13.5V2.5",
+  firms: "M2.5 13.5h11M3.5 13.5V5.5L8 2.5l4.5 3v8M6 13.5v-3h4v3M6 7h.01M10 7h.01",
+  notebook: "M4 2.5h8.5v11H4zM4 5H2.5M4 8H2.5M4 11H2.5M6.5 5.5h4M6.5 8h3",
+  playbooks: "M2.5 3.5c2-1 3.8-1 5.5 0v10c-1.7-1-3.5-1-5.5 0zM13.5 3.5c-2-1-3.8-1-5.5 0v10c1.7-1 3.5-1 5.5 0z",
+  progress: "M8 13.5a5.5 5.5 0 1 1 5.5-5.5M8 8l3-3M13.5 11.5v2h-2",
+  missed: "M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8 5v3.5l2 1.5M3 3l10 10",
+  import: "M8 2.5v7M5 6.5l3 3 3-3M2.5 10.5v3h11v-3",
+  accounts: "M2.5 4.5h11v8h-11zM2.5 7h11M10 10h1.5M4.5 2.5h7",
+  settings: "M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4",
+};
 export default function ProductJournal() {
   const { context, t } = useTerminal(),
     session = useSession(),
@@ -489,12 +505,13 @@ export default function ProductJournal() {
                 setParams(next);
               }}
             >
-              {t(fa, en)}
+              <svg className="of-journal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d={SECTION_ICONS[id]} /></svg>
+              <span>{t(fa, en)}</span>
             </button>
           ))}
         </nav>
       </aside>
-      <div className="of-journal-content">
+      <div className="of-journal-content" key={section}>
         <h2>
           {t(
             sections.find((r) => r[0] === section)?.[1] || "",
@@ -623,9 +640,10 @@ function JournalSettings() {
           </div>
         </fieldset>
         <div className="of-settings-actions">
-          <button type="submit" className="of-primary" disabled={disabled || !draft}>{t("ذخیرهٔ تنظیمات", "Save preferences")}</button>
+          <button type="submit" className="of-primary of-site-button" disabled={disabled || !draft}>{t("ذخیرهٔ تنظیمات", "Save preferences")}</button>
           <button
             type="button"
+            className="of-site-chip"
             disabled={disabled}
             onClick={() => void save({ ...(current || {}), range: "All", layout: "comfortable", hidden: [] }, t("تنظیمات نمایش بازگردانی شد.", "Display preferences restored."))}
           >

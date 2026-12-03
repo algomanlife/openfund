@@ -1,6 +1,7 @@
 /* Error documents (400, 401, 403, 404, 405, 410, 429, 500, 502, 503, 504) in
- * the gateway's solar-system theme: a dusty orbital disc, a few planets on
- * their orbits and a black hole at the centre. Pure HTML and CSS, no script,
+ * the gateway's solar-system theme: a still frame of the home hero scene
+ * (assets/solar-scene-still.webp, rendered from features/home/solarScene.ts)
+ * with a slow CSS drift and a pulsing glow at the black hole. Pure HTML and CSS, no script,
  * so the page renders even when the application bundle cannot load, under
  * the strictest Content-Security-Policy. Animation stops under
  * prefers-reduced-motion. The text is Persian on /fa and /ar addresses and
@@ -27,37 +28,34 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 export const ERROR_STATUSES = Object.keys(COPY).map(Number)
 
 const STYLE = `
-:root{color-scheme:dark;--bg:#020806;--mint:#82e7bd;--text:#eaf6ef;--muted:#9fb8aa}
+:root{color-scheme:dark;--bg:#020806;--mint:#82e7bd;--text:#eaf6ef;--muted:#b4c8bd;--white:#f1f3ef}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse 120% 80% at 0% 50%,#173627 0,#0b2219 30%,#06150e 60%,var(--bg) 100%);color:var(--text);
-font:16px/1.7 Ubuntu,'Dastkhat',system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+body{background:#06150e;color:var(--text);font:16px/1.7 Ubuntu,'Dastkhat',system-ui,sans-serif;overflow:hidden}
 [dir=rtl] body,html[dir=rtl] body{font-family:'Dastkhat',Ubuntu,system-ui,sans-serif}
-.stars{position:fixed;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#d6ffec66 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#d6ffec55 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 64%,#d6ffec66 50%,transparent 51%),radial-gradient(1px 1px at 30% 82%,#d6ffec44 50%,transparent 51%),radial-gradient(1px 1px at 56% 40%,#d6ffec44 50%,transparent 51%),radial-gradient(1px 1px at 8% 66%,#d6ffec55 50%,transparent 51%);pointer-events:none}
-.scene{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transform:translateY(26vh)}
-.disc{position:absolute;width:min(150vw,1700px);aspect-ratio:1;border-radius:50%;transform:scaleY(.25) rotate(3deg);
-background:repeating-radial-gradient(circle,#f4deb60d 0 2px,transparent 2px 14px),radial-gradient(circle,#fff0c840 0,#c9c09a1a 30%,#82e7bd0d 60%,transparent 70%)}
-.orbit{position:absolute;border-radius:50%;border:1px solid #82e7bd1f;transform:scaleY(.25) rotate(3deg)}
-.orbit i{position:absolute;top:50%;left:50%;width:100%;height:100%;margin:-50% 0 0 -50%;border-radius:50%;animation:spin var(--t) linear infinite}
-.orbit i::after{content:"";position:absolute;top:-1.5vmin;left:50%;width:3vmin;height:3vmin;margin-left:-1.5vmin;border-radius:50%;background:var(--c);
-box-shadow:inset -.8vmin -.6vmin 1.2vmin #000a,0 0 2vmin #82e7bd40;transform:scaleY(4)}
-.o1{width:44vmin;height:44vmin}.o2{width:80vmin;height:80vmin}.o3{width:120vmin;height:120vmin}
-.o1 i{animation-delay:-9s}.o2 i{animation-delay:-31s}.o3 i{animation-delay:-62s}
-.hole{position:absolute;width:18vmin;height:18vmin;border-radius:50%;background:radial-gradient(circle,#000 0 58%,#000 60%,transparent 61%);
-box-shadow:0 0 0 .4vmin #fff6e4cc,0 0 3vmin 1.2vmin #ffd79066,0 0 9vmin 3vmin #82e7bd22}
-.hole::before{content:"";position:absolute;left:50%;top:50%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;
-background:radial-gradient(circle,transparent 0 31%,#fff4da 32%,#ffc97a99 36%,#e8a06040 42%,#82e7bd12 50%,transparent 60%);transform:scaleY(.22) rotate(3deg);animation:pulse 6s ease-in-out infinite}
-main{position:relative;z-index:1;max-width:640px;padding:0 20px;text-align:center;transform:translateY(-16vh)}
-.code{font:700 clamp(64px,16vw,150px)/1 Ubuntu,system-ui,sans-serif;letter-spacing:-.04em;margin:0;background:linear-gradient(180deg,#fff,#82e7bd);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #82e7bd33}
-h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:.2em 0 .3em}
-p{color:var(--muted);margin:0 auto 1.4em;max-width:52ch}
+.scene{position:fixed;inset:-3%;background:#06150e url(/assets/solar-scene-still.webp) 50% 55%/cover no-repeat;animation:drift 48s ease-in-out infinite alternate;will-change:transform}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#020806e6 0,#02080699 24%,transparent 44%,transparent 70%,#020806cc 100%)}
+.glow{position:fixed;left:50%;top:55%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle,transparent 0 40%,#ffd79033 48%,#82e7bd1a 60%,transparent 70%);animation:pulse 6s ease-in-out infinite}
+.page{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9vh 20px 8vh;text-align:center}
+main{max-width:640px}
+.code{font:700 clamp(64px,14vw,140px)/1 Ubuntu,system-ui,sans-serif;letter-spacing:-.04em;margin:0;background:linear-gradient(180deg,#fff,#82e7bd);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #82e7bd40)}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:.2em 0 .3em;text-shadow:0 2px 18px #000c}
+p{color:var(--muted);margin:0 auto;max-width:52ch;text-shadow:0 1px 12px #000}
 nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-nav a{color:var(--text);text-decoration:none;padding:10px 18px;border-radius:999px;border:1px solid #82e7bd55;background:#06110c99}
-nav a:first-child{background:linear-gradient(135deg,#82e7bd,#12965d);color:#04140c;border:0;font-weight:700}
-nav a:hover,nav a:focus-visible{border-color:var(--mint);outline:none}
-.brand{position:fixed;top:18px;inset-inline-start:22px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.02em;z-index:1}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.75}}
-@media (prefers-reduced-motion:reduce){.orbit i,.hole::before{animation:none}}
-@media (max-width:560px){main{transform:translateY(-18vh)}.scene{transform:translateY(22vh)}}
+/* the website's buttons: primary .button (light fill, 6px radius, mint sheen) and outline secondaries */
+nav a{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font-size:13px;font-weight:600;
+color:var(--text);text-decoration:none;border:1px solid #ffffff33;background:#06110cb3;backdrop-filter:blur(8px);transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .25s,box-shadow .4s,background .25s}
+nav a:first-child{color:#09100c;background:var(--white);border-color:var(--white)}
+nav a::before{content:"";position:absolute;inset:0;translate:-140% 0;background:linear-gradient(105deg,transparent 35%,rgba(130,231,189,.55) 50%,transparent 65%);transition:translate .75s cubic-bezier(.16,1,.3,1);pointer-events:none}
+nav a:hover,nav a:focus-visible{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 16px 34px -16px #82e7bd55;outline:none}
+nav a:first-child:hover{background:#fff}
+nav a:hover::before{translate:140% 0}
+nav a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.brand{position:fixed;top:18px;inset-inline-start:22px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.02em;z-index:2}
+@keyframes drift{from{transform:scale(1.02) translate3d(-.6%,0,0)}to{transform:scale(1.07) translate3d(.6%,-.8%,0)}}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.scene,.glow,nav a{animation:none;transition:none}}
+@media (max-width:560px){.scene{background-size:auto 100%}.page{padding-top:12vh}}
 `
 
 /** a complete error document for a status code and the request's language */
@@ -80,19 +78,16 @@ export function errorPage(status, locale = 'en') {
 <style>${STYLE}</style>
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
-<div class="scene" aria-hidden="true"><div class="disc"></div>
-<div class="orbit o1"><i style="--t:26s;--c:radial-gradient(circle at 35% 35%,#bfe8ff,#3f8fd0 50%,#123257)"></i></div>
-<div class="orbit o2"><i style="--t:48s;--c:radial-gradient(circle at 35% 35%,#fff1dc,#d9b48c 50%,#5b3d22)"></i></div>
-<div class="orbit o3"><i style="--t:80s;--c:radial-gradient(circle at 35% 35%,#e6fbff,#8fd3df 50%,#24545e)"></i></div>
-<div class="hole"></div></div>
+<div class="scene" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
 <a class="brand" href="/${esc(base)}/home">Openfund</a>
+<div class="page">
 <main>
 <p class="code">${code}</p>
 <h1>${esc(title)}</h1>
 <p>${esc(message)}</p>
-<nav aria-label="${lang === 'fa' ? 'مسیرهای پیشنهادی' : 'Suggested routes'}">${links}</nav>
 </main>
+<nav aria-label="${lang === 'fa' ? 'مسیرهای پیشنهادی' : 'Suggested routes'}">${links}</nav>
+</div>
 </body>
 </html>
 `

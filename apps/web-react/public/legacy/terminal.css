@@ -139,6 +139,11 @@ body{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 .submit:active{transform:none}
 .submit:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
 .submit.short,.submit.long{background:#F1F3EF;color:#09100c;border-color:#F1F3EF}
+#submit-order{overflow:hidden}
+#submit-order::before{content:'';inline-size:8px;block-size:8px;border-radius:50%;flex:none;background:#1f9d66;box-shadow:0 0 0 3px #1f9d6626}
+#submit-order.short::before{background:#d4453d;box-shadow:0 0 0 3px #d4453d26}
+#submit-order::after{content:'';position:absolute;inset:0;translate:-140% 0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(130,231,189,.55) 50%,transparent 65%);transition:translate .75s cubic-bezier(.16,1,.3,1)}
+#submit-order:hover::after{translate:140% 0}
 .ghost-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid #ffffff22;border-radius:6px;padding:12px 21px;font-size:13px;color:#D4DDD7;
@@ -278,30 +283,79 @@ body.fscreen{overflow:hidden}
 .acct-row span{color:var(--body);font-size:11.5px}
 .acct-row b{font-variant-numeric:tabular-nums;font-weight:600;margin-right:6px;color:var(--white);font-size:12.5px}
 .acct-row.dim b{color:var(--body)}
-.side-group{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+/* ===== Order ticket — direction, type and the graphical leverage ruler ===== */
+.side-group{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 14px 4px}
 .side{
-  padding:11px;text-align:center;font-weight:700;font-size:14px;color:var(--muted);transition:color .15s,background .15s;
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 12px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface-2);
+  font-weight:700;font-size:14px;letter-spacing:.01em;color:var(--body);
+  transition:color .2s,background .25s,border-color .25s,box-shadow .3s,transform .4s cubic-bezier(.34,1.56,.64,1);
 }
-.side.long.active{background:var(--pos-bg);color:var(--pos);box-shadow:inset 0 -2px 0 var(--pos)}
-.side.short.active{background:var(--neg-bg);color:var(--neg);box-shadow:inset 0 -2px 0 var(--neg)}
-.side-group:not(:has(.long.active)) .side.long:not(.active):hover{color:var(--pos)}
-.otype-group{display:flex;gap:14px;padding:10px 14px 4px}
-.ot{font-size:12.5px;color:var(--muted);padding:3px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.side::before{content:'';inline-size:16px;block-size:16px;flex:none;background:currentColor;
+  -webkit-mask:var(--side-icon) center/contain no-repeat;mask:var(--side-icon) center/contain no-repeat;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.side.long{--tone:var(--pos);--side-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11.5l4-4 3 3 5-5.5'/%3E%3Cpath d='M10 5h4v4'/%3E%3C/svg%3E")}
+.side.short{--tone:var(--neg);--side-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5l4 4 3-3 5 5.5'/%3E%3Cpath d='M10 11h4V7'/%3E%3C/svg%3E")}
+/* the same mint sheen sweep as the site .button */
+.side::after{content:'';position:absolute;inset:0;translate:-140% 0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--tone) 35%,transparent) 50%,transparent 65%);transition:translate .75s cubic-bezier(.16,1,.3,1)}
+.side:hover{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 55%,transparent);transform:translateY(-1px)}
+.side:hover::after{translate:140% 0}
+.side:hover::before{transform:translateY(-1px) scale(1.08)}
+.side.active{color:var(--tone);border-color:var(--tone);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 22%,transparent),color-mix(in srgb,var(--tone) 6%,transparent));
+  box-shadow:0 10px 26px -16px var(--tone),inset 0 1px 0 color-mix(in srgb,var(--tone) 30%,transparent)}
+.side:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+.otype-group{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:10px 14px 2px;padding:3px;
+  border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.ot{font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 4px;border-radius:6px;text-align:center;transition:color .15s,background .2s,box-shadow .2s}
 .ot:hover{color:var(--white)}
-.ot.active{color:var(--mint);border-bottom-color:var(--mint);font-weight:700}
-.lev-box{padding:10px 14px 6px}
-.lev-head{display:flex;justify-content:space-between;align-items:baseline}
-.lev-head span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.lev-val{font-size:15px;font-weight:700;color:var(--mint)}
+.ot.active{color:var(--mint);background:var(--mint-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 45%,transparent)}
+.ot:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.lev-box{padding:12px 14px 6px}
+.lev-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lev-head>span:first-child{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.lev-cap{flex:1;font-size:11px;color:var(--muted)}
+.lev-box{--lev-tone:var(--mint)}
+.lev-box:has(.lev-ruler[data-zone="mid"]){--lev-tone:#f2b45c}
+.lev-box:has(.lev-ruler[data-zone="high"]){--lev-tone:#f0726b}
+.lev-val{font-size:24px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--lev-tone);
+  text-shadow:0 0 18px color-mix(in srgb,var(--lev-tone) 55%,transparent),0 0 4px color-mix(in srgb,var(--lev-tone) 40%,transparent);transition:color .3s,text-shadow .3s}
+.lev-ruler{position:relative;margin:4px 0 0;--lev-pct:0}
+.lev-box[data-tiered] .lev-ruler{display:none}
+.lev-track{position:relative;block-size:16px;margin-inline:8px;display:flex;align-items:flex-end;justify-content:space-between;
+  -webkit-mask:linear-gradient(90deg,#0008,#000 6%,#000 94%,#0008);mask:linear-gradient(90deg,#0008,#000 6%,#000 94%,#0008)}
+/* the base line: lit up to the value, fading toward the start */
+.lev-track::before{content:'';position:absolute;inset-inline:0;bottom:0;block-size:2px;border-radius:2px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--lev-tone) 10%,transparent),var(--lev-tone)) 0 0/calc(var(--lev-pct)*100%) 100% no-repeat,var(--line-strong)}
+.lev-tick{inline-size:2px;block-size:5px;border-radius:1px;background:var(--line-strong);transition:background .2s,block-size .2s,box-shadow .2s}
+.lev-tick.mid{block-size:8px}
+.lev-tick.major{block-size:12px}
+.lev-tick.on{background:color-mix(in srgb,var(--lev-tone) calc(var(--glow,1)*100%),transparent);
+  box-shadow:0 0 calc(var(--glow,0)*8px) color-mix(in srgb,var(--lev-tone) calc(var(--glow,0)*60%),transparent)}
+.lev-marker{position:absolute;top:18px;left:calc(8px + var(--lev-pct)*(100% - 16px));pointer-events:none;translate:-50% 0;inline-size:0;block-size:0;
+  border-inline:7px solid transparent;border-bottom:9px solid var(--lev-tone);filter:drop-shadow(0 0 6px var(--lev-tone));
+  transition:left .18s cubic-bezier(.16,1,.3,1),border-color .3s}
+.lev-marker::before{content:'';position:absolute;left:-1px;top:-18px;inline-size:2px;block-size:18px;border-radius:2px;
+  background:linear-gradient(0deg,var(--lev-tone),transparent)}
+/* the native control sits over the ruler: invisible, still draggable and focusable */
+.lev-ruler input[type=range]{position:absolute;inset:0 0 auto;block-size:28px;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.lev-ruler input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;inline-size:16px;block-size:28px}
+.lev-ruler input[type=range]::-moz-range-thumb{inline-size:16px;block-size:28px;border:0}
+.lev-ruler:has(input:focus-visible) .lev-track{outline:2px solid var(--lev-tone);outline-offset:4px;border-radius:4px}
+.lev-scale{position:relative;block-size:12px;margin:10px 8px 0;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lev-scale span{position:absolute;left:calc(var(--at)*100%);translate:-50% 0;white-space:nowrap}
+.lev-scale span:first-child{translate:0 0}
+.lev-scale span:last-child{translate:-100% 0}
 input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--mint);cursor:pointer}
 .lev-presets{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .lev-presets button{
-  border:1px solid var(--line);border-radius:3px;padding:3px 0;font-size:11.5px;color:var(--body);
-  transition:all .12s;
+  border:1px solid var(--line);border-radius:6px;padding:4px 0;font-size:11.5px;color:var(--body);background:var(--surface-2);
+  transition:color .15s,border-color .15s,background .15s,transform .3s cubic-bezier(.34,1.56,.64,1);
 }
-.lev-presets button:hover{border-color:var(--mint);color:var(--white)}
+.lev-presets button:hover:not(:disabled){border-color:var(--mint);color:var(--white);transform:translateY(-1px)}
 .lev-presets button.active{background:var(--mint-bg);border-color:var(--mint);color:var(--mint);font-weight:700}
-.lev-presets button:disabled{opacity:.35;cursor:default}
+.lev-presets button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1px}
+@media (prefers-reduced-motion:reduce){.side,.side::before,.side::after,.lev-marker,.lev-tick,.lev-presets button{transition:none}}
 .form-grid{padding:8px 14px 4px;display:flex;flex-direction:column;gap:9px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field>span,.field .lbl-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#D6DDD6;font-weight:500}
@@ -668,3 +722,7 @@ html[data-theme="light"] .submit:hover{background:#096b44}
 }
 /* light theme: the darker brand green keeps WCAG AA contrast on white */
 html[data-theme="light"] .of-oracle-badge { color: #17734f; }
+@media (max-height:1000px){.lev-scale{display:none}} /* the ticket must fit without scrolling on laptop heights */
+/* short screens: the plain slider replaces the painted ruler so the whole ticket fits */
+@media (max-height:800px){.lev-track,.lev-marker{display:none}.lev-ruler{margin:2px 0 0}.lev-ruler input[type=range]{position:static;display:block;inline-size:100%;block-size:16px;opacity:1;-webkit-appearance:auto;appearance:auto;accent-color:var(--lev-tone)}
+  .lev-ruler input[type=range]::-webkit-slider-thumb{-webkit-appearance:auto;block-size:auto}}

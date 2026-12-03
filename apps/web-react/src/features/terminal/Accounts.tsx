@@ -48,8 +48,9 @@ export function useAccounts() {
     };
   }, [key]);
   const visible = state.key === key ? state : { accounts: [], error: "" };
-  const english = /^\/en(?:\/|$)/.test(location.pathname);
-  return { ...visible, loaded: state.key === key, accounts: visible.accounts.filter(account => !english || account.product === "prop") };
+  /* Perpetual is inactive: its read-only Gains account view stays in the
+     code but is never listed to the person. */
+  return { ...visible, loaded: state.key === key, accounts: visible.accounts.filter(account => account.product === "prop") };
 }
 export function AccountPicker() {
   const { locale, product, context, t } = useTerminal(),
@@ -87,6 +88,27 @@ export function AccountPicker() {
     </label>
   );
 }
+/* account status in the reader's language, with a tone for the badge */
+function statusLabel(status: string, t: (fa: string, en: string) => string) {
+  switch (status) {
+    case "active": return t("فعال", "Active");
+    case "started": return t("در حال ارزیابی", "In evaluation");
+    case "created": return t("در انتظار شروع", "Not started");
+    case "passed": return t("قبول‌شده", "Passed");
+    case "failed": return t("ناموفق", "Failed");
+    case "expired": return t("منقضی", "Expired");
+    case "cancelled": return t("لغوشده", "Cancelled");
+    case "suspended": return t("معلق", "Suspended");
+    case "closed": return t("بسته", "Closed");
+    case "liquidating": return t("در حال تسویه", "Liquidating");
+    case "permanently_disabled": return t("غیرفعال دائمی", "Permanently disabled");
+    case "read_only": return t("فقط خواندنی", "Read-only");
+    default: return status.replaceAll("_", " ");
+  }
+}
+function statusTone(status: string) {
+  return ["active", "started", "passed"].includes(status) ? "pos" : ["failed", "permanently_disabled", "liquidating", "expired"].includes(status) ? "neg" : "flat";
+}
 export function AccountCards({ compact = false, selectedId }: { compact?: boolean; selectedId?: string } = {}) {
   const { locale, t } = useTerminal(),
     { accounts, error } = useAccounts(),
@@ -109,10 +131,22 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
             to={`/${locale}/${a.product}/dashboard?account=${encodeURIComponent(a.id)}`}
           >
             <div className="of-account-card-heading">
+              <span className="of-account-glyph" data-kind={a.type === "free_trial" || a.freeTrial ? "trial" : "challenge"} aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d={a.type === "free_trial" || a.freeTrial
+                  ? "M2 6h12v8H2zM1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5"
+                  : "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5"} /></svg>
+              </span>
               <h3>{a.name}</h3>
-              <span className="of-tag">{a.status.replaceAll("_", " ")}</span>
+              <span className="of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
             </div>
-            <bdi className="of-account-id">{a.id}</bdi>
+            <bdi className="of-account-id" title={a.id}>{a.id.length > 14 ? `${a.id.slice(0, 8)}…${a.id.slice(-4)}` : a.id}</bdi>
+            <div className="of-account-hero">
+              <span>{t("موجودی", "Balance")}</span>
+              <b dir="ltr">{a.balance == null ? "—" : money(a.balance)} <small>{a.balance == null ? "" : a.currency || ""}</small></b>
+              {a.netPnl != null && <em dir="ltr" data-tone={Number(a.netPnl) > 0 ? "pos" : Number(a.netPnl) < 0 ? "neg" : "flat"}>
+                {Number(a.netPnl) > 0 ? "+" : ""}{money(a.netPnl)}{a.profitPct != null ? ` · ${Number(a.profitPct) > 0 ? "+" : ""}${money(a.profitPct)}%` : ""}
+              </em>}
+            </div>
             <p>
               {a.type === "free_trial"
                 ? t(
@@ -127,10 +161,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
             </p>
             <dl>
               {[
-                ["Balance", a.balance],
                 ["Equity", a.equity],
-                ["Net PnL", a.netPnl],
-                ["Profit %", a.profitPct],
                 ["Open positions", a.openPositions],
                 ["Starting size", a.startingBalance],
               ].map(([label, value]) => (
@@ -139,10 +170,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                     {t(
                       (
                         {
-                          Balance: "موجودی",
                           Equity: "ارزش حساب",
-                          "Net PnL": "سود خالص",
-                          "Profit %": "درصد سود",
                           "Open positions": "پوزیشن باز",
                           "Starting size": "سرمایهٔ اولیه",
                         } as any
@@ -156,9 +184,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                       : label === "Open positions"
                         ? String(value)
                         : money(value)}{" "}
-                    {["Balance", "Equity", "Net PnL", "Starting size"].includes(
-                      String(label),
-                    )
+                    {["Equity", "Starting size"].includes(String(label)) && value != null
                       ? a.currency || ""
                       : ""}
                   </dd>

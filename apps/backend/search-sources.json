@@ -496,14 +496,14 @@
         "de": "Airdrop"
       },
       "description": {
-        "fa": "جایزهٔ نقدی ۱٬۰۰۰ تا ۵٬۰۰۰ دلاری برای خریداران چلنج.",
-        "en": "Cash rewards of $1,000 to $5,000 for challenge buyers.",
-        "ar": "مكافآت نقدية من 1,000 إلى 5,000 دولار لمشتري التحديات.",
-        "ru": "Денежные награды от $1,000 до $5,000 для покупателей челленджей.",
-        "zh-CN": "为挑战购买者提供 1,000 至 5,000 美元的现金奖励。",
-        "es": "Recompensas en efectivo de $1,000 a $5,000 para compradores de desafíos.",
-        "fr": "Récompenses en espèces de 1 000 $ à 5 000 $ pour les acheteurs de challenges.",
-        "de": "Geldprämien von $1,000 bis $5,000 für Challenge-Käufer."
+        "fa": "گیمیفیکیشن و چالش‌های فعالیت برای دارندگان حساب، همراه با جوایز نقدی.",
+        "en": "Gamified activity challenges for account holders, with cash rewards.",
+        "ar": "تحديات نشاط بأسلوب الألعاب لأصحاب الحسابات، مع مكافآت نقدية.",
+        "ru": "Игровые задания на активность для владельцев счетов с денежными наградами.",
+        "zh-CN": "面向账户持有者的游戏化活动挑战，提供现金奖励。",
+        "es": "Desafíos de actividad gamificados para titulares de cuentas, con premios en efectivo.",
+        "fr": "Défis d’activité ludiques pour les titulaires de compte, avec récompenses en espèces.",
+        "de": "Spielerische Aktivitäts-Challenges für Kontoinhaber mit Geldprämien."
       }
     },
     {
@@ -871,8 +871,8 @@
         "fa": "تغییرات برای توسعه‌دهندگان"
       },
       "text": {
-        "en": "2026 12 03 — single source news calendar (source only) The operator calendar import is removed: its admin import and status routes answer 404. The Forex Factory retrieval is the only rule calendar source; earlier operator rows are inert. GET /purchases/plans: news dependent plans are available while the last automatic retrieval is within NEWS CALENDAR MAX AGE MINUTES (default 60), not when seven days of coverage are proven. The reason when not is still news calendar unavailable. /ready informationalCalendar.state stays ready between 15 minute refreshes. 2026 12 02 — launch blockers (source onl",
-        "fa": "تقویم خبری تک‌منبعی — ۲۰۲۶/۱۲/۰۳؛ فقط در کد ورود دستی تقویم توسط اپراتور حذف شد: مسیرهای مدیریتی ورود و وضعیت آن پاسخ 404 می‌دهند. دریافت Forex Factory تنها منبع تقویم قوانین است و ردیف‌های قبلی اپراتور بی‌اثرند. GET /purchases/plans: پلن‌های وابسته به خبر تا وقتی آخرین دریافت خودکار در بازهٔ NEWS CALENDAR MAX AGE MINUTES (پیش‌فرض ۶۰ دقیقه) باشد available هستند، نه با اثبات پوشش هفت‌روزه. دلیل عدم دسترسی همچنان news calendar unavailable است. وضعیت informationalCalendar.state در /ready بین به‌روزرسانی‌های ۱۵ دقیقه‌ای ready می‌ماند. تغییرات پیش از عرضه — ۲۰۲۶/۱۲/۰۲؛ فقط در کد POST /tournaments/:"
+        "en": "2026 12 03 — single source news calendar (source only) The operator calendar import is removed: its admin import and status routes answer 404. The Forex Factory retrieval is the only rule calendar source; earlier operator rows are inert. GET /purchases/plans: news dependent plans are available while the last automatic retrieval is within NEWS CALENDAR MAX AGE MINUTES (default 60), not when seven days of coverage are proven. The reason when not is still news calendar unavailable. /ready informationalCalendar.state stays ready between 15 minute refreshes 2026 12 03 — Open Oracle market overview ",
+        "fa": "تقویم خبری تک‌منبعی — ۲۰۲۶/۱۲/۰۳؛ فقط در کد ورود دستی تقویم توسط اپراتور حذف شد: مسیرهای مدیریتی ورود و وضعیت آن پاسخ 404 می‌دهند. دریافت Forex Factory تنها منبع تقویم قوانین است و ردیف‌های قبلی اپراتور بی‌اثرند. GET /purchases/plans: پلن‌های وابسته به خبر تا وقتی آخرین دریافت خودکار در بازهٔ NEWS CALENDAR MAX AGE MINUTES (پیش‌فرض ۶۰ دقیقه) باشد available هستند، نه با اثبات پوشش هفت‌روزه. دلیل عدم دسترسی همچنان news calendar unavailable است. وضعیت informationalCalendar.state در /ready بین به‌روزرسانی‌های ۱۵ دقیقه‌ای ready می‌م نمای کلی بازار Open Oracle — ۲۰۲۶/۱۲/۰۳؛ فقط در کد GET /api/oracle/"
       }
     }
   ]

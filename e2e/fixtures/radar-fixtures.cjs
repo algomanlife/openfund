@@ -1,7 +1,7 @@
 /* Deterministic Trade Radar / Market Heatmap fixtures for browser tests.
  *
  * The responses match the shapes the backend's shared Hyperliquid cache
- * serves under /radar/* (apps/backend/radar.js, consumed by
+ * serves under /radar/* (Trade Radar) and Open Oracle's overview (Market Heatmap) (apps/backend/radar.js, consumed by
  * apps/web-react/src/features/radar/radarData.ts). Nothing here is fetched:
  * every value is computed from the market's index, so the same fixture
  * produces the same tiles, grouping and search target on every run.
@@ -40,6 +40,12 @@ function buildMarkets() {
   return out
 }
 const MARKETS = buildMarkets()
+/** One market in the Open Oracle overview row shape (apps/backend/open-oracle.js). */
+const overviewRow = m => ({
+  symbol: m.openfund ? m.openfund.symbol : `${m.coin}/USD`, base: m.coin, quote: 'USD',
+  group: m.openfund ? m.openfund.group : m.coin.startsWith('FX') ? 'forex' : 'crypto', isOpen: true,
+  price: m.mark, prevDay: m.prevDay, change: m.change, dayVolume: m.dayVolume, openInterest: m.openInterest, funding: m.funding, maxLeverage: m.maxLeverage,
+})
 /** The smallest market: always grouped into "+N more" at the top level, so the search must drill down to it. */
 const SMALLEST = MARKETS.reduce((a, m) => (m.dayVolume < a.dayVolume ? m : a)).coin
 
@@ -88,6 +94,16 @@ async function routeRadar(target, handlers = {}) {
     wallet: () => ({ status: 404, body: { error: 'not_in_fixture' } }),
   }
   const h = { ...defaults, ...handlers }
+  /* The Market Heatmap reads Open Oracle's overview (GET /api/oracle/overview);
+     the same synthetic markets are served in that shape through the 'markets'
+     handler, so overrides (empty list, outage) apply to both. */
+  await target.route(url => url.pathname === '/api/oracle/overview', async route => {
+    const { status, body } = h.markets(new URL(route.request().url()))
+    const payload = status === 200 && body && Array.isArray(body.markets)
+      ? { source: 'open-oracle', updated: body.updated, stale: !!body.stale, data: body.markets.map(overviewRow) }
+      : body
+    return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(payload) })
+  })
   await target.route(url => url.pathname.startsWith('/radar/'), async route => {
     const url = new URL(route.request().url())
     const name = url.pathname.slice('/radar/'.length).split('/')[0]

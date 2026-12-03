@@ -9,6 +9,13 @@ export type Window = 'day' | 'week' | 'month' | 'allTime'
 export const WINDOWS: Window[] = ['day', 'week', 'month', 'allTime']
 
 export interface RadarMarket { coin: string; mark: number | null; prevDay: number | null; change: number | null; funding: number | null; openInterest: number | null; dayVolume: number | null; maxLeverage: number | null; openfund: { symbol: string; group: string | null } | null }
+/** One Open Oracle overview row (GET /api/oracle/overview). */
+export interface OracleOverviewRow { symbol: string; base: string | null; quote: string | null; group: string | null; isOpen: boolean; price: number | null; prevDay: number | null; change: number | null; dayVolume: number | null; openInterest: number | null; funding: number | null; maxLeverage: number | null }
+/** Open Oracle overview rows in the heatmap's market shape; every row is an Openfund market. */
+export function overviewMarkets(rows: OracleOverviewRow[]): RadarMarket[] {
+  return rows.map(r => ({ coin: r.quote === 'USD' && r.base ? r.base : r.symbol, mark: r.price, prevDay: r.prevDay, change: r.change, funding: r.funding,
+    openInterest: r.openInterest, dayVolume: r.dayVolume, maxLeverage: r.maxLeverage, openfund: { symbol: r.symbol, group: r.group } }))
+}
 export interface Trade { id: string; coin: string; side: 'buy' | 'sell'; price: number; size: number; usd: number; time: number; buyer: string; seller: string }
 export interface Side { traders: number; notional: number; size: number; entry: number | null; leverage: number | null; upnl: number }
 export interface CoinRow { coin: string; mark: number | null; change: number | null; long: Side; short: Side; notional: number; bias: number; concentration: number; upnl: number; holders: { wallet: string; name: string; rank: number; side: 'long' | 'short'; value: number; entry: number | null }[] }
@@ -24,8 +31,10 @@ export interface WalletProfile {
   updated: number; stale: boolean
 }
 
+/* Paths starting with /api/ are Openfund's own public APIs (the heatmap reads
+   Open Oracle); everything else is the Trade Radar cache under /radar. */
 export async function radarFetch<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const r = await fetch(`${backendUrl()}/radar${path}`, { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000) })
+  const r = await fetch(`${backendUrl()}${path.startsWith('/api/') ? '' : '/radar'}${path}`, { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000) })
   const data = await r.json().catch(() => null)
   if (!r.ok) throw new Error(data?.error || `HTTP ${r.status}`)
   return data as T

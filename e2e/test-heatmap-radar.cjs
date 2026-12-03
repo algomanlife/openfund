@@ -72,7 +72,7 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       ok('hover shows a tooltip with the market', (await page.locator('.of-hm-tip').innerText()).includes(await first.getAttribute('data-coin')))
       await first.click()
       await page.locator('.of-hm-detail').waitFor()
-      ok('click opens contextual details with real fields', /Mark price/.test(await page.locator('.of-hm-detail').innerText()) && /Hourly funding/.test(await page.locator('.of-hm-detail').innerText()))
+      ok('click opens contextual details with real fields', /Open Oracle price/.test(await page.locator('.of-hm-detail').innerText()) && /Hourly funding/.test(await page.locator('.of-hm-detail').innerText()))
       await page.screenshot({ path: path.join(OUT, 'heatmap-en-1440-selected.png') })
       await page.keyboard.press('Escape')
       ok('Escape closes the details', await page.locator('.of-hm-detail').count() === 0)
@@ -105,7 +105,7 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
     /* explicit empty and error states (no tiles, a labelled message, no page errors) */
     for (const [label, markets, role, text] of [
       ['an empty market list', () => ({ status: 200, body: EMPTY.markets }), 'status', /Loading…/],
-      ['an unavailable market feed', () => ({ status: 503, body: { error: 'upstream_unavailable' } }), 'alert', /Hyperliquid market data is unavailable\./],
+      ['an unavailable market feed', () => ({ status: 503, body: { error: 'upstream_unavailable' } }), 'alert', /Market data is unavailable\./],
     ]) {
       const { context, page } = await open('/en/prop/heatmap', 1440, 900, 'dark', { radar: { markets } })
       const message = page.locator(`.of-hm .of-radar-empty[role="${role}"]`)

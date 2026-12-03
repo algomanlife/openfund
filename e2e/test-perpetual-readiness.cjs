@@ -155,7 +155,10 @@ const snapshot = (wallet, status = "fresh", positions = 1) => ({
     check("Prop identity: simulated evaluation", (await page.locator(".of-product-identity b").innerText()).includes("ارزیابی شبیه‌سازی‌شده"));
     await page.screenshot({ path: path.join(OUT, "fa-prop-dashboard-desktop.png") });
 
-    await page.locator("select[aria-label=محصول]").selectOption("perpetual");
+    /* Perpetual is hidden from users (owner decision 2026-12-03): no product
+       selector; the read-only routes stay reachable by URL. */
+    check("no Perpetual product selector is offered", (await page.locator("select[aria-label=محصول]").count()) === 0);
+    await page.goto(BASE + "/fa/perpetual/dashboard");
     await page.waitForURL(/\/fa\/perpetual\/dashboard/);
     await page.locator(".of-product-identity[data-product=perpetual]").waitFor();
     const meAfterSwitch = await page.evaluate(async () => (await fetch("/auth/me", { credentials: "include" })).json());

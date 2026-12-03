@@ -46,6 +46,7 @@ const challengeTileLabels: Record<string, { en: string; fa: string }> = {
 }
 const tileIcons: Record<string, string> = { challenges: 'compare' }
 const newBadge = text('New', 'جدید')
+const hotBadge = text('Hot', 'داغ')
 /** the open Labs drop's badge (labsStatus.ts; none until a drop is open) */
 const labBadge = (locale: Locale, n: number) => pickFormat(locale, 'دراپ ${n}', 'Drop #${n}', { n: new Intl.NumberFormat(intlLocale(locale)).format(n) })
 
@@ -59,7 +60,7 @@ export function navigationHref(route: string, locale: Locale): string {
   return `/${locale}/${route}`
 }
 
-export interface NavigationLink { route: string; href: string; label: string; current: boolean; activeSection: boolean; description: string; icon: string; badge?: string; countdown?: string }
+export interface NavigationLink { route: string; href: string; label: string; current: boolean; activeSection: boolean; description: string; icon: string; badge?: string; badgeTone?: 'hot'; countdown?: string }
 export interface NavigationSection { id: string; label: string; links: NavigationLink[] }
 /** one platform badge under the desktop banner: a link to its /apps card, or dimmed "coming soon" */
 export interface NavigationPlatform { id: string; name: string; glyph: string; href: string | null; label: string }
@@ -102,6 +103,7 @@ export function navigationModel(locale: Locale, pathname: string, navItems: CmsN
     const item = { ...link(route, challengeTileLabels[route]), icon: tileIcons[route] || route }
     if (tileIcons[route] && MEGA_DESCRIPTIONS[tileIcons[route]] && !cmsItems.get(route)?.description) item.description = pickRecord(locale, MEGA_DESCRIPTIONS[tileIcons[route]])
     if (route === 'labs' && openLabDrop() != null) item.badge = labBadge(locale, openLabDrop()!)
+    if (route === 'airdrop') { item.badge = pickRecord(locale, hotBadge); item.badgeTone = 'hot' }
     if (route === 'tournament') {
       const days = daysUntil(PREMIUM_LEAGUE_START, now)
       item.badge = pickRecord(locale, newBadge)
@@ -146,7 +148,7 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     const textBox = document.createElement('span'); textBox.className = 'mega-text'
     const title = document.createElement('b'); title.textContent = item.label
     textBox.append(title)
-    if (item.badge) { const badge = document.createElement('span'); badge.className = 'mega-badge'; badge.textContent = item.badge; title.append(' ', badge) }
+    if (item.badge) { const badge = document.createElement('span'); badge.className = item.badgeTone ? `mega-badge is-${item.badgeTone}` : 'mega-badge'; badge.textContent = item.badge; title.append(' ', badge) }
     if (item.description) { const d = document.createElement('small'); d.textContent = item.description; textBox.append(d) }
     if (item.countdown) { const c = document.createElement('small'); c.className = 'mega-countdown'; c.textContent = item.countdown; textBox.append(c) }
     a.append(icon, textBox)

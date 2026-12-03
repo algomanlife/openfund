@@ -1,7 +1,9 @@
-/* ADR 0062: dashboard activation (Free Trial request + embedded checkout) */
+/* ADR 0062: dashboard activation — challenge product cards, the Free Trial
+   flow and the embedded checkout. Buttons reuse .of-site-button / .of-site-chip. */
 .of-activation { display: grid; gap: 18px }
-.of-activation-hero { position: relative; overflow: hidden; display: grid; gap: 14px; padding: clamp(18px, 3vw, 32px);
+.of-activation-hero { position: relative; overflow: hidden; display: grid; gap: 12px; padding: clamp(18px, 3vw, 30px);
   background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--of-mint) 16%, transparent), transparent 60%), var(--of-panel) }
+[dir="rtl"] .of-activation-hero { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--of-mint) 16%, transparent), transparent 60%), var(--of-panel) }
 .of-activation-hero h2 { font-size: clamp(22px, 3.4vw, 32px); margin: 0; max-width: 22ch }
 .of-activation-hero > p { margin: 0; color: var(--of-muted); line-height: 1.9; max-width: 68ch }
 .of-activation-orbit { position: absolute; inset-inline-end: -60px; top: -60px; width: 260px; height: 260px; pointer-events: none; opacity: .55 }
@@ -11,21 +13,90 @@
 .of-activation-orbit span::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--of-mint); box-shadow: 0 0 12px var(--of-mint) }
 .of-activation-orbit span:nth-child(3)::after { display: none }
 @keyframes of-activation-spin { to { transform: rotate(360deg) } }
-@media (prefers-reduced-motion: reduce) { .of-activation-orbit span { animation: none } }
-.of-activation-models { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; position: relative }
-.of-activation-model { display: grid; gap: 6px; text-align: start; padding: 16px; border-radius: 14px; border: 1px solid var(--of-line);
-  background: color-mix(in srgb, var(--of-text) 3%, transparent); color: inherit; cursor: pointer; font: inherit }
-.of-activation-model b { font-size: 17px }
-.of-activation-model > span { color: var(--of-muted); font-size: 13px }
-.of-activation-model dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 8px 0 0 }
-.of-activation-model dt { color: var(--of-muted); font-size: 12px }
-.of-activation-model dd { margin: 2px 0 0; font-weight: 600 }
-.of-activation-model[data-selected="true"] { border-color: var(--of-mint); box-shadow: 0 0 0 1px var(--of-mint) inset, 0 10px 30px color-mix(in srgb, var(--of-mint) 14%, transparent) }
-.of-activation-sizes { display: flex; flex-wrap: wrap; gap: 8px }
-.of-activation-sizes button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--of-line); background: transparent; color: inherit; font: inherit; cursor: pointer }
-.of-activation-sizes button[data-selected="true"] { border-color: var(--of-mint); background: color-mix(in srgb, var(--of-mint) 16%, transparent); font-weight: 600 }
-.of-activation-model:focus-visible, .of-activation-sizes button:focus-visible, .of-activation-cta:focus-visible { outline: 2px solid var(--of-mint); outline-offset: 2px }
-.of-activation-cta { justify-self: start; padding: 13px 26px; border-radius: 12px; border: 0; background: var(--of-mint); color: #04120c; font: inherit; font-weight: 700; cursor: pointer }
-.of-activation-cta:disabled { opacity: .45; cursor: not-allowed }
 .of-activation-note { margin: 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--of-text) 5%, transparent); line-height: 1.8 }
+
+/* Product cards */
+.of-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px }
+.of-plan-card { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 14px; align-content: start; padding: 20px;
+  border: 1px solid var(--of-line); border-radius: 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--of-text) 4%, var(--of-panel)), var(--of-panel));
+  animation: of-plan-in .6s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 90ms);
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1), border-color .3s, box-shadow .4s }
+.of-plan-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--of-mint) 45%, transparent); box-shadow: 0 24px 50px -30px color-mix(in srgb, var(--of-mint) 60%, transparent) }
+.of-plan-card[data-selected="true"] { border-color: var(--of-mint); box-shadow: 0 0 0 1px var(--of-mint) inset, 0 24px 50px -30px color-mix(in srgb, var(--of-mint) 70%, transparent) }
+.of-plan-glow { position: absolute; z-index: -1; inset: -40% -20% auto auto; width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--of-mint) 22%, transparent), transparent 65%); animation: of-plan-float 9s ease-in-out infinite alternate }
+[dir="rtl"] .of-plan-glow { inset: -40% auto auto -20% }
+.of-plan-card header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.of-plan-model { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: var(--of-mint); background: color-mix(in srgb, var(--of-mint) 12%, transparent) }
+.of-plan-model i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: of-plan-pulse 2.4s ease-out infinite }
+.of-plan-flag { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #f2b45c; background: color-mix(in srgb, #f2b45c 12%, transparent) }
+.of-plan-card h3 { margin: 0; font-size: 20px }
+.of-plan-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.of-plan-price b { font-size: clamp(30px, 4vw, 40px); line-height: 1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 26px color-mix(in srgb, var(--of-mint) 35%, transparent); animation: of-plan-price .5s cubic-bezier(.16,1,.3,1) }
+.of-plan-price span { color: var(--of-muted); font-size: 12.5px }
+.of-plan-sizes { display: flex; flex-wrap: wrap; gap: 6px }
+.of-terminal .of-plan-sizes button { min-height: 32px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--of-line); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s, transform .3s cubic-bezier(.34,1.56,.64,1) }
+.of-terminal .of-plan-sizes button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--of-mint) 55%, transparent); transform: translateY(-1px) }
+.of-terminal .of-plan-sizes button[data-selected="true"] { border-color: var(--of-mint); color: var(--of-mint); background: color-mix(in srgb, var(--of-mint) 14%, transparent); font-weight: 700 }
+.of-terminal .of-plan-sizes button:focus-visible { outline: 2px solid var(--of-mint); outline-offset: 2px }
+.of-plan-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 0; padding: 14px 0 0; border-top: 1px dashed var(--of-line) }
+.of-plan-rules dt { color: var(--of-muted); font-size: 12px }
+.of-plan-rules dd { margin: 3px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: start }
+.of-plan-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.of-plan-actions > * { flex: 1 1 150px }
+.of-plan-gift { width: 14px; height: 14px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='12' height='8' rx='1.5'/%3E%3Cpath d='M1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='12' height='8' rx='1.5'/%3E%3Cpath d='M1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5'/%3E%3C/svg%3E") center/contain no-repeat }
+.of-plan-note { margin: 0; color: var(--of-muted); font-size: 12.5px; line-height: 1.7 }
+.of-plan-card.is-skeleton { min-height: 360px; background: linear-gradient(100deg, var(--of-panel) 30%, color-mix(in srgb, var(--of-text) 6%, var(--of-panel)) 50%, var(--of-panel) 70%) 0 0 / 300% 100%;
+  animation: of-plan-shimmer 1.4s linear infinite }
+
+/* Activation flow boxes (Free Trial and checkout) */
+.of-flow { position: relative; overflow: hidden; display: grid; gap: 16px; padding: clamp(16px, 2.6vw, 26px); border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--of-mint) 40%, var(--of-line)); animation: of-flow-in .55s cubic-bezier(.16,1,.3,1) both }
+.of-flow::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--of-mint), transparent);
+  animation: of-flow-scan 2.8s ease-in-out infinite }
+.of-flow-steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap }
+.of-flow-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; font-size: 12.5px; color: var(--of-muted);
+  border: 1px solid var(--of-line); transition: color .3s, border-color .3s, background .3s }
+[dir="rtl"] .of-flow-steps li { padding: 5px 6px 5px 12px }
+.of-flow-steps li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; background: color-mix(in srgb, var(--of-text) 8%, transparent) }
+.of-flow-steps li[data-on="true"] { color: var(--of-text); border-color: color-mix(in srgb, var(--of-mint) 50%, transparent); background: color-mix(in srgb, var(--of-mint) 8%, transparent) }
+.of-flow-steps li[data-on="true"] span { background: var(--of-mint); color: #04120c }
+.of-flow-body { display: flex; align-items: center; gap: 16px }
+.of-flow-body h3 { margin: 4px 0; font-size: 20px }
+.of-flow-body p { margin: 0 }
+.of-flow-badge { position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--of-mint) 24%, transparent), transparent 70%); border: 1px solid color-mix(in srgb, var(--of-mint) 50%, transparent) }
+.of-flow-badge i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--of-mint) 30%, transparent); border-top-color: var(--of-mint); animation: of-activation-spin 1.6s linear infinite }
+.of-flow:not([data-step="2"]) .of-flow-badge i { animation-duration: 6s }
+.of-flow-badge svg { width: 30px; height: 30px; fill: none; stroke: var(--of-mint); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24; animation: of-flow-check .6s .1s cubic-bezier(.16,1,.3,1) forwards }
+.of-flow[data-step="3"] .of-flow-badge { animation: of-flow-pop .6s cubic-bezier(.34,1.56,.64,1); box-shadow: 0 0 0 10px color-mix(in srgb, var(--of-mint) 8%, transparent), 0 0 40px color-mix(in srgb, var(--of-mint) 40%, transparent) }
+.of-flow-progress { height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--of-text) 8%, transparent); overflow: hidden }
+.of-flow-progress i { display: block; height: 100%; width: 33%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--of-mint) 40%, transparent), var(--of-mint)); transition: width .8s cubic-bezier(.16,1,.3,1) }
+.of-flow[data-step="2"] .of-flow-progress i { width: 70%; animation: of-flow-pulse 1s ease-in-out infinite alternate }
+.of-flow[data-step="3"] .of-flow-progress i { width: 100% }
+[dir="rtl"] .of-flow-progress { transform: scaleX(-1) }
+.of-flow-done { margin: 0; font-weight: 700; color: var(--of-mint) }
 .of-activation-checkout { padding: clamp(12px, 2vw, 24px) }
+
+@keyframes of-plan-in { from { opacity: 0; transform: translateY(18px) scale(.98) } }
+@keyframes of-plan-float { to { transform: translate(-30px, 30px) scale(1.15) } }
+@keyframes of-plan-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--of-mint) 60%, transparent) } 100% { box-shadow: 0 0 0 8px transparent } }
+@keyframes of-plan-price { from { opacity: 0; transform: translateY(8px); filter: blur(4px) } }
+@keyframes of-plan-shimmer { to { background-position: -300% 0 } }
+@keyframes of-flow-in { from { opacity: 0; transform: translateY(14px) } }
+@keyframes of-flow-scan { 0%, 100% { transform: translateX(-60%) } 50% { transform: translateX(60%) } }
+@keyframes of-flow-check { to { stroke-dashoffset: 0 } }
+@keyframes of-flow-pop { 0% { transform: scale(.7) } 100% { transform: scale(1) } }
+@keyframes of-flow-pulse { from { opacity: .6 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .of-activation-orbit span, .of-plan-card, .of-plan-glow, .of-plan-model i, .of-plan-price b, .of-plan-card.is-skeleton,
+  .of-flow, .of-flow::before, .of-flow-badge, .of-flow-badge i, .of-flow-progress i { animation: none !important; transition: none }
+  .of-flow-badge svg { animation: none; stroke-dashoffset: 0 }
+  .of-plan-card:hover { transform: none }
+}

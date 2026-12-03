@@ -24,10 +24,10 @@
       "icon": "candles",
       "state": "running",
       "stateNote": "GLOBAL",
-      "tagline": "One trading workspace for Prop and Perpetual with separate accounts and records.",
+      "tagline": "One trading workspace for Prop accounts; Perpetual is inactive and hidden from users.",
       "highlights": [
         "Vela charts with Openfund Pine indicators and the Vela built-ins",
-        "Order panel with server risk preview",
+        "Order panel with a graphical leverage ruler and server risk preview",
         "Portfolio, journal and certificates"
       ],
       "where": "/:locale/prop/trade",
@@ -42,7 +42,7 @@
       "tagline": "Trade Radar, Market Heatmap and Hybrid Footprint built on public market data.",
       "highlights": [
         "Large-trade tape, leaderboards and whale positions",
-        "Perpetual-market treemap by volume or OI",
+        "Open Oracle market treemap by volume or OI",
         "Order flow beside unchanged provider candles"
       ],
       "where": "Terminal tabs",

@@ -283,7 +283,6 @@ html[data-theme=light] footer #footer-links .of-footer-col a:hover, html[data-th
   .openfund-header .rk-chip-connect .rk-connect-label { display:none; }
   .openfund-header .rk-chip-connect { width:32px; min-width:32px; padding:0; justify-content:center; flex-shrink:0; }
 }
-html[dir="rtl"] .openfund-header .rk-account-controls { right:auto; left:0; }
 
 /* Language selector slot and the English-content notice shown for locales
    without editorial translations (ar, ru, zh-CN). */

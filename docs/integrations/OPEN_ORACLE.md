@@ -125,6 +125,7 @@ composites and per-source contributions, never provider payloads.
 | `GET /api/oracle/prices/:market` | One composite with each source's normalized and raw price, age, eligibility, exclusion reason and weight (`BTC-USD` or `BTC%2FUSD`) |
 | `GET /api/oracle/status` | Service health: modes, joined markets, members per source, poll and failure counts |
 | `GET /api/oracle/stream` | SSE: one `snapshot` event, then `prices` events with the changed composites of each evaluation; 15 s heartbeat |
+| `GET /api/oracle/overview` | `{source, updated, stale, data: [{symbol, base, quote, group, isOpen, price, prevDay, change, dayVolume, openInterest, funding, maxLeverage}]}`: one row per catalog market; `price` is the composite (null while stale), `prevDay` and `dayVolume` (24 h USD notional) come from the joined sources' observations (`marketStats()`), open interest, funding and leverage caps from the Gains catalog. Cached 15 s; the Market Heatmap reads only this route |
 
 Without a running service the routes answer `503 {"error":"oracle_unavailable"}`.
 

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { JournalAnalytics } from "./JournalAnalytics";
 import { AccountCards, AccountLinks, useAccounts } from "./Accounts";
@@ -14,9 +15,16 @@ import { Metric } from "./Metric";
 export { Metric };
 export function ProductDashboard() {
   const { product, locale, context, t, message } = useTerminal(), session = useSession();
-  const [params] = useSearchParams(), directory = useAccounts();
+  const [params, setParams] = useSearchParams(), directory = useAccounts();
   const selected = directory.accounts.find(account => account.id === (params.get("account") || context?.accountRef));
   const overview = useResource(product, session.status === "authenticated" && product === "prop" && selected?.type === "free_trial" ? "/overview" : null, 0, true);
+  /* a trader with a running account lands on it: the first running Prop
+     account is opened instead of an empty "choose an account" message */
+  const firstRunning = directory.accounts.find(account => account.product === "prop" && !account.readOnly);
+  useEffect(() => {
+    if (product !== "prop" || !directory.loaded || directory.error || selected || !firstRunning || params.get("plan") || params.get("order")) return;
+    const next = new URLSearchParams(params); next.set("account", firstRunning.id); setParams(next, { replace: true });
+  }, [product, directory.loaded, directory.error, selected, firstRunning, params, setParams]);
   if (session.status !== "authenticated") return <AccessGate />;
   /* ADR 0062: no account is created at sign-in. A Prop trader without a
      running account (no Free Trial, no challenge in progress) is offered the
@@ -27,7 +35,7 @@ export function ProductDashboard() {
     return <div className="of-dashboard-workspace">
       {propAccounts.length > 0 && <aside className="of-dashboard-accounts"><AccountCards compact /></aside>}
       <div className="of-dashboard-content">{running
-        ? <p role="status" className="of-panel">{t("یک حساب را از فهرست انتخاب کنید.", "Choose an account from the list.")}</p>
+        ? <p role="status" className="of-panel">{t("در حال دریافت حساب…", "Loading account…")}</p>
         : <TrialActivation />}</div>
     </div>;
   }

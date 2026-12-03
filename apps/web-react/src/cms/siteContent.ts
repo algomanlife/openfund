@@ -152,7 +152,8 @@ export function targetHref(target: LinkTarget, locale: string): string | null {
     case 'path': return `/${locale}/learn/paths/${target.slug}`
     case 'glossary': return `/${locale}/learn/glossary/${target.slug}`
     case 'page': return `/${locale}/${target.slug}`
-    case 'terminal': return `/${locale}/${target.product}/trade`
+    /* Perpetual is inactive and hidden from the interface: no links to it */
+    case 'terminal': return target.product === 'prop' ? `/${locale}/prop/trade` : null
     default: return null
   }
 }

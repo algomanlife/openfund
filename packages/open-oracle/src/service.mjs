@@ -184,6 +184,34 @@ export class OpenOracleService {
     for (const fn of this.listeners) try { fn(changed, time); } catch (error) { this.logger.warn?.('[open-oracle] listener', error.message); }
     return changed;
   }
+  /**
+   * Day statistics per Gains symbol from the joined sources' own snapshots:
+   * the 24h reference price (`prevDay`, converted with the member's price
+   * multiplier) and the summed 24h USD notional volume. Null where no joined
+   * source publishes the value; nothing is estimated.
+   */
+  marketStats() {
+    const latest = {};
+    for (const source of Object.keys(this.external)) latest[source] = new Map(this.external[source].observations.map(o => [o.sourceMarketId, o]));
+    const out = new Map();
+    for (const rule of this.rules) {
+      const symbol = rule.members.find(m => m.source === 'gains')?.sourceMarketId;
+      if (!symbol) continue;
+      let prevDay = null, volume = 0, hasVolume = false;
+      for (const member of rule.members) {
+        if (member.source === 'gains') continue;
+        const o = latest[member.source]?.get(member.sourceMarketId);
+        if (!o) continue;
+        const multiplier = Number(member.priceMultiplier ?? 1);
+        const reference = Number(o.raw?.prevDayPx);
+        if (prevDay === null && Number.isFinite(reference) && reference > 0 && multiplier > 0) prevDay = reference * multiplier;
+        const v = Number(o.microstructure?.sourceVolume);
+        if (o.microstructure?.volumeDefinition === '24h_USD_NOTIONAL' && Number.isFinite(v) && v >= 0) { volume += v; hasVolume = true; }
+      }
+      out.set(symbol, { prevDay, dayVolume: hasVolume ? volume : null });
+    }
+    return out;
+  }
   onUpdate(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   get(symbol) { return this.records.get(symbol) ?? null; }
   snapshot() { return [...this.records.values()]; }
