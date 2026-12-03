@@ -80,6 +80,10 @@ New paid snapshots retain the purchased model cycles and shares of the
 | One-phase | On demand | 100% | 0% | 0% |
 | Instant | Biweekly | 95% | 5% | 5% |
 
+The Standard challenge fee is refunded with the trader's fourth reward
+(`refundPolicy: fourth-reward` in the plan catalog); One-phase and Instant have no
+refund. Each cycle's share applies to the same distributable profit.
+
 Existing frozen terms are not rewritten. Timing and eligibility follow the
 purchased model snapshot; no alternate new-sale schedule replaces it.
 The eligible IB share is distinct from the

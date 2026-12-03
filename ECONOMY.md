@@ -38,7 +38,7 @@ things and are never added together.
 
 ## Execution guarantee
 
-**Approved policy; implementation planned** ([ADR 0069](docs/decisions/0069-trader-performance-business-model.md)).
+**Approved policy; released in v0.9.4 on simulated accounts** ([ADR 0069](docs/decisions/0069-trader-performance-business-model.md)).
 The guarantee covers every account: Free Trial, challenge, simulated funded and real capital.
 
 | Guarantee | Meaning |
@@ -58,17 +58,23 @@ The guarantee covers price only. It does not apply to:
 - funding or rollover fees;
 - plan conduct rules, which decide whether a trade is allowed or counts.
 
-Until the engine change is released, the engine still applies its former fixed
-spread and closes stops at the mark observed when the level is crossed. Feature
+The engine applies the guarantee since v0.9.4 (zero spread on every market,
+pending orders and stops filled at their level, also on a gap). Before real capital
+is allocated, the execution-cost reporting line must be recorded. Price-provider
+outages halt execution instead of settling on a stale price (OPS N2). Feature
 state is in [FEATURE_STATUS](docs/product/FEATURE_STATUS.md).
 
-**Approved.** The trading commission stays fixed, published per market group and
-charged on open and close. It is the only trading charge:
+**Approved.** The trading commission is fixed, published in the Rulebook (§16) and
+charged when a position opens and again when it closes. It is the only trading
+charge. One schedule (`packages/openfund-commission`) drives both what orders are
+charged and the published text:
 
-- BTC and ETH: 0.035%;
-- crypto: 0.05%;
-- forex: 0.012%;
-- other markets: 0.06%.
+- forex and metals: per lot — $5 on Standard and One-phase, $7 on Instant;
+- energies and indices: no commission;
+- crypto: 0.04% of notional (lots × contract size × price);
+- markets with no FundingPips class, and positions on snapshots issued before
+  FundingPips parity: the former percentage (BTC and ETH 0.035%, crypto 0.05%,
+  forex 0.012%, other 0.06%).
 
 ## Revenue streams
 
@@ -95,7 +101,7 @@ Marketing programs are acquisition costs, not revenue:
 | Term | Meaning |
 |---|---|
 | Gross sales | Price of challenges ordered and paid, before any deduction. |
-| Discounts | Reductions granted at purchase through server-validated coupons ([Coupons](docs/payments/COUPONS.md)). The engine is implemented; no coupon is active in production. Ambassador commission is computed on the net amount after discounts. |
+| Discounts | Reductions granted at purchase through server-validated coupons ([Coupons](docs/payments/COUPONS.md)). The coupon engine is released and deployed (v0.9.4). Internal 100% test coupons are excluded from revenue and reported separately. Ambassador commission is computed on the net amount after discounts. |
 | Refunds | Money returned to a customer, including chargebacks. |
 | Commissions | Amounts owed to partners such as ambassadors. They are an acquisition cost, recorded as obligations. |
 | Net collected revenue | Gross sales minus discounts minus refunds. |
@@ -199,12 +205,13 @@ No assumption is a forecast, a commitment or a statement of results.
 
 ## Implementation notes
 
-On the `main` base of this branch, the referral feature is the pre-launch Growth
-Partner invite code, which carries no commission. The commission ledger, treasury
-snapshots and live-funding control plane described in the economy documentation live
-on the unmerged branch `feat/economy-transparency-ambassador-live-funding`. This file
-describes approved policy, not what is deployed. Check the feature status register
-for implementation state.
+The commission ledger (`referral_commissions`), treasury snapshots and the
+live-funding control plane are merged into `main` (`apps/backend/schema.sql`). The
+Growth Partner invite code still carries no commission; the Brand Ambassador program
+is the only commission-bearing referral and is not production-active. Live trading
+and real capital are not active, so no coach compensation or profit share exists.
+This file describes approved policy, not what is deployed. Check the feature status
+register for implementation state.
 
 ## Change history
 

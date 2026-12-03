@@ -52,7 +52,7 @@
         "Bid/ask ladder and profiles",
         "Volume and delta profiles, absolute delta",
         "POC, value area and imbalances",
-        "Gains candles stay unchanged"
+        "Open Oracle candles stay unchanged"
       ]
     },
     {
