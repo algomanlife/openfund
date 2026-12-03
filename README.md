@@ -161,9 +161,9 @@ evidence. A merge is not production until `/version` reports it.
 
 <!-- status:summary -->
 
-**Current status** (updated 2026-12-02; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
+**Current status** (updated 2026-12-03; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
-- Latest official release: **v0.9.3** (`2d511a8`, 2026-11-29).
+- Latest official release: **v0.9.4** (`4c54371`, 2026-12-03).
 - GLOBAL (Render) Web/API: last verified 2026-11-29, v0.9.3 `2d511a8`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
@@ -411,15 +411,15 @@ Backend suites need a disposable database. Guides:
 
 ## <img src="docs/assets/readme/icons/tag.svg" width="30" height="30" alt="tag icon" /> Versioning and releases
 
-The current official platform release is **v0.9.3** (2026-11-29): Openfund as a
-trader-performance firm with zero spread, zero slippage and stop-loss and
-take-profit filled at their level on every account (ADR 0069), server-written
-pages for search engines, rendered component tests and strict TypeScript, bug
-bounty amounts, leverage and no-KYC copy that match the published rules, and
-one test run per pull request (ADR 0070), on top of the previous release's
-Terms of Use and Privacy Policy pages, no KYC, the airdrop for challenge
-buyers, automatic payment reconciliation, the redesigned gateway and the
-[27 November security assessment](docs/security/SECURITY-ASSESSMENT-2026-11-27.md).
+The current official platform release is **v0.9.4** (2026-12-03): a single-source
+news calendar, where paid plans sell while the Forex Factory feed is fresh and the
+operator import is removed (ADR 0079); a UI polish batch with a graphical leverage
+ruler in the order ticket, Prop dashboard plan cards with the 14-day Free Trial and
+checkout, richer account and journal cards, anchored menus, a right-to-left news
+calendar and the Market Heatmap on Open Oracle; and the OPS hardening series
+(sign-in, payments, observability, IDOR/CSRF matrices, append-only financial
+evidence, eight-locale coverage), on top of the previous release's trader-performance model
+with zero spread and exact stop-loss/take-profit fills (ADR 0069).
 Tags are `vMAJOR.MINOR.PATCH`, allocated from Conventional Commits; Open Trade
 has its own `open-trade-vX.Y.Z` line. `/version` returns the deployed version,
 commit and whether the build is official; merging deploys nothing.

@@ -1,21 +1,21 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "release": {
     "latestOfficial": {
-      "version": "0.9.3",
-      "tag": "v0.9.3",
-      "commit": "2d511a8aa67bdbfece7dd9aeadbc207acc9ab633",
-      "publishedAt": "2026-11-29",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.9.3"
+      "version": "0.9.4",
+      "tag": "v0.9.4",
+      "commit": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+      "publishedAt": "2026-12-03",
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.9.4"
     },
     "next": {
-      "version": "0.9.4",
+      "version": "0.9.5",
       "candidateCommit": null,
       "state": "in_development",
-      "note": "Engineering, stability, security and architecture consolidation is in progress. No final candidate, release, deployment or independent acceptance is established.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.9.3...main"
+      "note": "No work after v0.9.4 is released. v0.9.4 is published; its GLOBAL deployment awaits the owner's production approval and is not yet verified by /version.",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.9.4...main"
     }
   },
   "environments": {
