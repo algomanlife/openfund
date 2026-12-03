@@ -5,6 +5,7 @@
 import crypto from 'node:crypto'
 import { OPERATOR_NAME, operatorsBootstrap, roleAllows, verifyCredential, hasStepUp } from './admin-operators.js'
 import { limiter } from './rate-limit-store.js'
+import { operatorContext } from './operator-context.js'
 
 /* the admin API is disabled until the operator sets ADMIN_API_TOKEN.
    The token authenticates the Backstage service. The person is proved by a
@@ -37,7 +38,8 @@ async function authenticateAdmin(req, res, next) {
     req.adminOperator = operator
     /* modules that read the header directly see the verified, canonical name */
     req.headers['x-admin-actor'] = operator.username
-    next()
+    /* OPS D5: financial audit rows written during this request carry the proof */
+    operatorContext.run({ username: operator.username, session: operator.session }, next)
   } catch (error) { next(error) }
 }
 
