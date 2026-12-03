@@ -2,14 +2,14 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-12-02**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-12-03**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.9.3](https://github.com/algomanlife/openfund/releases/tag/v0.9.3) — commit `2d511a8aa67bdbfece7dd9aeadbc207acc9ab633`, published 2026-11-29.
-- **Next release:** v0.9.4 — in development; candidate commit not yet tagged. Engineering, stability, security and architecture consolidation is in progress. No final candidate, release, deployment or independent acceptance is established. ([evidence](https://github.com/algomanlife/openfund/compare/v0.9.3...main))
+- **Latest official release:** [v0.9.4](https://github.com/algomanlife/openfund/releases/tag/v0.9.4) — commit `4c543715916518d9a11b5a8c25da7aafa56a02c9`, published 2026-12-03.
+- **Next release:** v0.9.5 — in development; candidate commit not yet tagged. No work after v0.9.4 is released. v0.9.4 is published; its GLOBAL deployment awaits the owner's production approval and is not yet verified by /version. ([evidence](https://github.com/algomanlife/openfund/compare/v0.9.4...main))
 
 ## Services
 
