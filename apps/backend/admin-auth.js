@@ -3,7 +3,7 @@
  * do not import admin.js, which mounts some of them (ADR 0068, TD-09).
  * admin.js re-exports both for existing importers. */
 import crypto from 'node:crypto'
-import { OPERATOR_NAME, operatorsBootstrap, roleAllows, verifyCredential } from './admin-operators.js'
+import { OPERATOR_NAME, operatorsBootstrap, roleAllows, verifyCredential, hasStepUp } from './admin-operators.js'
 import { limiter } from './rate-limit-store.js'
 import { operatorContext } from './operator-context.js'
 
@@ -63,4 +63,17 @@ export function adminActor(req) {
   const actor = req.adminOperator?.username ?? String(req.headers['x-admin-actor'] || '').trim()
   if (!/^[\w.@ -]{2,60}$/.test(actor)) throw Object.assign(new Error('admin_actor_required'), { status: 400 })
   return `admin:${actor}`
+}
+
+/**
+ * OPS D3: money-moving admin actions (payout decisions and settlement, refunds,
+ * payment settings, operator roles) need a password re-check on the acting
+ * session within the last STEP_UP_MS, on top of the operator credential.
+ * Backstage obtains it with its existing confirmation (issue:false). The
+ * single-owner bootstrap (no operator yet) keeps its FIX8 behaviour.
+ */
+export function requireStepUp(req, res, next) {
+  const o = req.adminOperator
+  if (!o) return operatorsBootstrap().then(boot => boot ? next() : res.status(401).json({ error: 'operator_credential_required' })).catch(next)
+  return hasStepUp(o.session).then(ok => ok ? next() : res.status(403).json({ error: 'step_up_required' })).catch(next)
 }

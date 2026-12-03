@@ -133,6 +133,18 @@ export async function verifyCredential(token) {
   return { username: row.username, role: row.role, session: Number(row.id), bootstrap: false }
 }
 
+/* OPS D3: step-up. A successful password re-check opens a short window on the
+   caller's own session; money-moving admin routes require it. */
+export const STEP_UP_MS = 2 * 60_000
+export async function grantStepUp(session) {
+  await pool.query(`UPDATE admin_operator_sessions SET step_up_until = LEAST(now() + $2::int * interval '1 millisecond', expires_at)
+    WHERE id = $1 AND revoked_at IS NULL`, [session, STEP_UP_MS])
+}
+export async function hasStepUp(session) {
+  const { rows: [r] } = await pool.query(`SELECT 1 FROM admin_operator_sessions WHERE id = $1 AND revoked_at IS NULL AND step_up_until > now()`, [session])
+  return Boolean(r)
+}
+
 export async function revokeCredential(token) {
   if (!pool || !CREDENTIAL.test(String(token || ''))) return false
   return (await pool.query(`UPDATE admin_operator_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL`, [hashCredential(token)])).rowCount > 0
@@ -198,7 +210,7 @@ export async function listOperators() {
 }
 
 /** /admin/operators — owner-only management, plus the Backstage sign-in check. */
-export function operatorAdminRoutes({ Router, adminAuth, adminActor, audit, limiter }) {
+export function operatorAdminRoutes({ Router, adminAuth, adminActor, audit, limiter, requireStepUp = (req, res, next) => next() }) {
   const router = Router()
   const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)
   const signIn = limiter('admin.operators-authenticate', { windowMs: 5 * 60_000, limit: 20 })
@@ -209,17 +221,24 @@ export function operatorAdminRoutes({ Router, adminAuth, adminActor, audit, limi
     const operator = await authenticateOperator(req.body?.username, req.body?.password)
     /* issue:false checks a password again (a change confirmation) without a new credential */
     const issued = operator && req.body?.issue !== false ? await issueCredential(operator.username) : null
+    /* OPS D3: a re-check (issue:false) by the holder of a valid credential for
+       the same operator opens that session's step-up window */
+    let stepUp = false
+    if (operator && req.body?.issue === false) {
+      const held = await verifyCredential(String(req.headers['x-admin-operator-token'] || ''))
+      if (held && held.username === operator.username) { await grantStepUp(held.session); stepUp = true }
+    }
     audit?.('admin_operator_sign_in', null, req, { operator: String(req.body?.username || '').slice(0, 50), outcome: operator ? 'success' : 'denied',
       ...(issued ? { session: issued.session } : {}) })
     if (!operator) return res.status(401).json({ error: 'invalid_credentials' })
-    res.json({ ...operator, ...(issued ? { credential: issued.credential, expiresAt: issued.expiresAt } : {}) })
+    res.json({ ...operator, ...(issued ? { credential: issued.credential, expiresAt: issued.expiresAt } : {}), ...(stepUp ? { stepUp: true } : {}) })
   }))
   /* sign-out: the credential stops working at once */
   router.post('/session/end', signIn, wrap(async (req, res) => {
     res.json({ ok: await revokeCredential(req.headers['x-admin-operator-token']) })
   }))
   router.get('/', wrap(async (req, res) => res.json({ operators: await listOperators() })))
-  router.post('/', wrap(async (req, res) => {
+  router.post('/', requireStepUp, wrap(async (req, res) => {
     const actor = adminActor(req)
     const { username, role, status, password } = req.body || {}
     const operator = await upsertOperator({ username, role, status, password }, actor)

@@ -90,6 +90,8 @@ CREATE TABLE IF NOT EXISTS admin_operator_sessions (
   expires_at   timestamptz NOT NULL,
   revoked_at   timestamptz
 );
+-- OPS D3: a recent password re-check on this session (step-up for money-moving actions)
+ALTER TABLE admin_operator_sessions ADD COLUMN IF NOT EXISTS step_up_until timestamptz;
 CREATE INDEX IF NOT EXISTS idx_admin_operator_sessions_user ON admin_operator_sessions (username, expires_at);
 
 -- server-side sessions (cookie holds only the opaque id; hash stored)
