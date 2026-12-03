@@ -164,6 +164,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const [manualAvailable, setManualAvailable] = useState(false)
   const [methods, setMethods] = useState<{ wallet: boolean, manual: boolean, depay: boolean }>({ wallet: false, manual: false, depay: false })
   const [walletChains, setWalletChains] = useState<WalletChain[]>([])
+  const [methodsLoaded, setMethodsLoaded] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   /* Labs (ADR 0055): ?lab=<slug> asks for that drop, which the normal catalog hides */
   const labParam = params.get('lab')
@@ -178,6 +179,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
       setManualAvailable(((r.data?.payment?.manualChains || []) as unknown[]).length > 0 && r.data?.payment?.methods?.manual !== false)
       setMethods(r.data?.payment?.methods || { wallet: false, manual: true, depay: true })
       setWalletChains(r.data?.payment?.walletChains || [])
+      setMethodsLoaded(true)
     }).catch(() => setLoadError(t('دریافت چلنج‌ها ناموفق بود.', 'Could not load the challenges.')))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -304,7 +306,10 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const useWallet = methods.wallet && walletChains.length > 0
   /* every method shares the order; the customer can switch before paying */
   const [method, setMethod] = useState<'wallet' | 'depay' | 'manual'>('wallet')
-  useEffect(() => { setMethod(m => (m === 'wallet' && !useWallet ? (useDePay ? 'depay' : 'manual') : m)) }, [useWallet, useDePay])
+  /* OPS A5: fall back only once the server's methods are known. Before that every
+     method reads as off, and a resumed order (refresh, wallet reconnect) opened on
+     Manual Transfer, so the wallet hash saved before the page closed was never re-sent. */
+  useEffect(() => { if (methodsLoaded) setMethod(m => (m === 'wallet' && !useWallet ? (useDePay ? 'depay' : 'manual') : m)) }, [methodsLoaded, useWallet, useDePay])
   const [manualAck, setManualAck] = useState(false)
   const [payView, setPayView] = useState<PaymentStatusView | null>(null)
   const loadPaymentStatus = useCallback(async (id: string) => {

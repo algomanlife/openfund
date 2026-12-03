@@ -801,4 +801,14 @@ export const labels = {
   tournament_not_found: ['Competition not found.', 'مسابقه پیدا نشد.'],
   registration_not_found: ['Registration not found.', 'ثبت‌نام پیدا نشد.'],
   award_not_found: ['Award not found.', 'جایزه پیدا نشد.'],
+  /* OPS N4: background workers and their alerts */
+  workers: ['Background workers', 'کارگرهای پس‌زمینه'], worker: ['Worker', 'کارگر'], lastActivity: ['Last activity', 'آخرین فعالیت'], queue: ['Queue', 'صف'], minutesShort: ['min', 'دقیقه'],
+  worker_payment_watcher: ['Payment watcher', 'پایشگر پرداخت'], worker_notification_relay: ['Notification relay', 'رلهٔ اعلان‌ها'],
+  worker_calendar: ['Economic calendar refresh', 'به‌روزرسانی تقویم اقتصادی'], worker_chain_records: ['On-chain records', 'ثبت رکوردهای زنجیره'],
+  worker_state_running: ['Running', 'در حال اجرا'], worker_state_idle: ['Idle (nothing due)', 'بیکار (کاری در صف نیست)'], worker_state_stale: ['Stopped or stale', 'متوقف یا کهنه'],
+  worker_state_stalled: ['Queue not draining', 'صف خالی نمی‌شود'], worker_state_unknown: ['Never reported', 'هرگز گزارش نداده'],
+  payment_watcher_stale: ['Payment watcher stopped or stale', 'پایشگر پرداخت متوقف یا کهنه است'],
+  notification_relay_stale: ['Notification relay stopped', 'رلهٔ اعلان‌ها متوقف شده است'], notification_relay_stalled: ['Notification relay stopped with events waiting', 'رلهٔ اعلان‌ها با رویدادهای در انتظار متوقف شده است'],
+  calendar_stale: ['Economic calendar not refreshed', 'تقویم اقتصادی به‌روز نشده است'],
+  chain_records_stalled: ['On-chain record queue not draining', 'صف ثبت رکوردهای زنجیره خالی نمی‌شود'],
 }
