@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS N2: an outage-to-recovery test proves trading halts and nothing settles on a stale price, and that exits fill at their levels once prices return; the halt rules are documented. No engine change.
 - Task OPS owner runbook: exact steps and read-only checks for the thirteen owner launch actions (contracts, Directus rows, tournament terms, database roles, backup drill, payment reconciliation, required checks, CMS origin, treasury, release, kill switch, MetaMask SDK analysis, translation review). Nothing performed.
 - OPS A8: Backstage raises in-app alerts for underpaid orders and for a paid order whose challenge was not created within 15 minutes, and names every payment alert instead of showing "Unavailable".
 - OPS N4: Backstage and `launch:check` detect a stopped payment watcher, notification relay or calendar refresh and a chain-records queue that does not drain, from what each worker records; in-app alerts only.
