@@ -7638,6 +7638,30 @@
       "source": "Task SP implementation f7442c37f891f69cc77c602cc9d03115ee17f5d1; production React build served by the matching backend at 127.0.0.1:18083; disposable PostgreSQL 17 on port 55473",
       "state": "Real anonymous submission and operator reply, read-only reference lookup; no intercepted responses or personal wallet data. Element capture.",
       "sha256": "acf026b043d3556a30ae942b65fc5d69575ee4d854bd964f43d9fc8484eefec5"
+    },
+    {
+      "file": "capability-status/governance-en-dark.png",
+      "route": "/en/governance",
+      "viewport": {
+        "width": 1280,
+        "height": 820
+      },
+      "session": "anonymous public page",
+      "capturedAt": "2026-12-02T11:26:59.424763+00:00",
+      "state": "English Governance hero, dark theme, with the OPS S1 state badge \"Not active yet\" and its note. Local production build of branch agent/claude/ops-s1 (based on 1baefe20) served by the Openfund backend with a disposable PostgreSQL database; colour scheme dark.",
+      "sha256": "6f3110158fa7d8135ad96a0b723c7edd2be655aa1140f7d23fc60e15a484c84b"
+    },
+    {
+      "file": "capability-status/smart-contracts-fa-light.png",
+      "route": "/fa/smart-contracts",
+      "viewport": {
+        "width": 1280,
+        "height": 820
+      },
+      "session": "anonymous public page",
+      "capturedAt": "2026-12-02T11:26:59.424763+00:00",
+      "state": "Persian Smart contracts hero, light theme (RTL), with the OPS S1 state badge \"Arbitrum Sepolia\" and its note; local chain recording disabled. Local production build of branch agent/claude/ops-s1 (based on 1baefe20) served by the Openfund backend with a disposable PostgreSQL database; colour scheme light.",
+      "sha256": "95de00b168b6de9512629a734948f4ac959a19d8fe3d31a89df065ac63b54749"
     }
   ],
   "finalIntegration": {
