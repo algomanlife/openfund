@@ -22,6 +22,8 @@ import AnnouncementBar from '../campaigns/AnnouncementBar'
 import PromoModal from '../campaigns/PromoModal'
 import BitpinTicker from '../ticker/BitpinTicker'
 import { dirOf, isLocale, normalizeLocale, pick, pickRecord, switchLocalePath, type AppLocale } from '../../i18n/locales'
+import CapabilityStatus from '../../ui/CapabilityStatus'
+import { PAGE_CAPABILITIES } from '../../data/capabilityStatus'
 
 const landingBody = withBrandWordmark(landingTemplate)
 const header = landingBody.match(/<header\b[^>]*>[\s\S]*?<\/header>/)![0]
@@ -228,6 +230,7 @@ export function Hero({ locale, page, title, accent, intro, children, visual }: {
     <div className="eyebrow"><span className="tiny-mark" aria-hidden="true">✳</span> OPENFUND / {labels[page][locale]}</div>
     <h1>{title}<br /><em>{accent}</em></h1>
     <p className="hero-intro">{intro}</p>
+    {PAGE_CAPABILITIES[page]?.map(id => <CapabilityStatus key={id} id={id} locale={locale} />)}
     {children}
   </>
   return <section className={`container info-hero${visual ? ' has-visual' : ''}`} id="top">

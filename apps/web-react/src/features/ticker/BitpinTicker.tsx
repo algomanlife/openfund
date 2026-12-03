@@ -25,8 +25,9 @@ export default function BitpinTicker() {
       <i aria-hidden="true" className="bitpin-ticker-dot" />
       <span className="bitpin-ticker-status" role="status">{statusText}</span>
     </div>
-    {/* focusable: keyboard scrolling under reduced motion, pause on focus otherwise */}
-    <div className="bitpin-ticker-viewport" tabIndex={0}>
+    {/* focusable while it holds prices: keyboard scrolling under reduced motion, pause on
+        focus otherwise; named so a keyboard stop is never an empty, unlabelled box */}
+    <div className="bitpin-ticker-viewport" role="region" aria-label="فهرست قیمت‌ها" tabIndex={quotes.length > 0 ? 0 : undefined}>
       {quotes.length > 0 && <div className="bitpin-ticker-track" style={{ ['--ticker-items' as string]: quotes.length }}>
         <ul className="bitpin-ticker-list">{items(false)}</ul>
         {/* second copy only for the seamless loop; hidden from assistive tech */}
