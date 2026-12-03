@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- OPS D4: Backstage tests now prove cross-origin and cross-session CSRF refusal, the 8-hour absolute session limit, per-account lockout and its release, and the absence of HTML sinks under a strict CSP; no code change was needed.
 - OPS D3: payout, refund, payment-setting and operator-role changes now need a password re-check on the acting operator session within two minutes, enforced by the backend ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)); Backstage's existing confirmation provides it.
 - OPS B1: a financial test matrix proves eleven cases at the database level — duplicates, invalid transitions, idempotency, inconsistent invoices, missing audit, orphans, concurrency, malformed input, ownership, error recovery and legacy compatibility (including the terms CHECK and the nullable tournament e-mail).
 - OPS N2: an outage-to-recovery test proves trading halts and nothing settles on a stale price, and that exits fill at their levels once prices return; the halt rules are documented. No engine change.
