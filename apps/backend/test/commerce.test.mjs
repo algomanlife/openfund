@@ -37,8 +37,8 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 30 }
 /* conduct sales gate: news-dependent plans need verified calendar coverage
    (same labelled fixture the SIM_TEST_MODE server writes at start-up) */
 await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor)
-  SELECT 'sim-test-mode', now() - interval '7 days', now() + interval '60 days', 0, 'sim-test-mode'
-   WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE source='sim-test-mode' AND covers_from <= now() - interval '6 days' AND covers_to > now() + interval '30 days')`)
+  SELECT 'Forex Factory (automatic)', now() - interval '7 days', now() + interval '60 days', 0, 'sim-test-mode'
+   WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE source='Forex Factory (automatic)' AND covers_from <= now() - interval '6 days' AND covers_to > now() + interval '30 days')`)
 
 const RECEIVER = '0x' + 'c1'.repeat(20)
 const USDC_ARBITRUM = '0xaf88d065e77c8cc2239327c5edb3a432268e5831' /* USDC on Arbitrum One (public contract) */

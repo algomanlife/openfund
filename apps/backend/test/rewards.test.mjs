@@ -230,7 +230,7 @@ test('R9 v3: review → funded account waits for a one-time cycle choice → req
   const early = await earlyRequest
   assert.equal(early.data.error, 'not_eligible', JSON.stringify(early.data))
   /* no restricted news in the calendar for this period: verified coverage, no events */
-  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('rw-test', now() - interval '40 days', now() + interval '1 day', 0, 'test')`)
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '40 days', now() + interval '1 day', 0, 'test')`)
   await trade(user, fundedId, [{ daysAgo: 20, net: 300 }, { daysAgo: 10, net: 200 }, { daysAgo: 2, net: 100 }])
   const req1 = await call('POST', '/withdrawals', { user, body: { challengeId: fundedId, cycle: 'on_demand', amountUsd: 999999 } })
   assert.equal(req1.status, 200, JSON.stringify(req1.data)); assert.equal(req1.data.cycle, 'biweekly', 'the stored cycle wins'); assert.equal(req1.data.amountUsd, '480.00')

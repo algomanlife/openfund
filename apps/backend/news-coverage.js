@@ -1,5 +1,6 @@
 /**
- * Trading-rule calendar from the Forex Factory retrieval (ADR 0074).
+ * Trading-rule calendar from the Forex Factory retrieval (ADR 0074, ADR 0079).
+ * This retrieval is the only rule-calendar source; there is no operator import.
  *
  * Every successful refresh writes the retrieved events into economic_events
  * and the window that was really retrieved into economic_calendar_coverage.
@@ -7,8 +8,13 @@
  * no rule, window or plan changes here.
  *
  *  - restricted = the source marks the event High. Medium and Low never are.
- *  - Coverage is the unbroken run of successfully retrieved windows around the
- *    retrieval time. A failed or skipped week ends it.
+ *  - Coverage is the unbroken run of successfully retrieved windows (the
+ *    public JSON export and any HTML week pages) around the retrieval time.
+ *    A failed or skipped week ends it. HTML refusal leaves the export window.
+ *  - A valid retrieval that proves no window around now (a weekend or quiet
+ *    day past the export's last event) still records the retrieval time on
+ *    the latest automatic row: sales read feed health, never coverage, and
+ *    enforcement outside coverage stays conservative.
  *  - Where a week's HTML page was retrieved only its timed events count: the
  *    JSON export gives tentative and all-day entries an invented clock time.
  *  - One row per event and one coverage row per unbroken history: a repeated
@@ -26,9 +32,12 @@ const WEEK = 7 * 86_400_000, MONDAY = 4 * 86_400_000 /* 1970-01-05 */
 const weekOf = at => Math.floor((at - MONDAY) / WEEK)
 const iso = t => new Date(t).toISOString()
 
-/** The retrieved windows, ordered: [{ html, from, to }] in epoch ms. */
+const WINDOW_SOURCES = new Set(['forexfactory-html', 'forexfactory-export'])
+
+/** The retrieved windows (export and HTML), ordered: [{ html, from, to }] in epoch ms. */
 export function retrievedWindows(data) {
   return (Array.isArray(data?.windows) ? data.windows : []).slice(0, 30)
+    .filter(w => WINDOW_SOURCES.has(w?.source))
     .map(w => ({ html: w.source === 'forexfactory-html', from: Date.parse(calendarInstant(w.from)), to: Date.parse(calendarInstant(w.to)) }))
     .filter(w => w.from < w.to).sort((a, b) => a.from - b.from || a.to - b.to)
 }
@@ -71,10 +80,12 @@ export function ruleEvents(data, windows, run) {
 export async function applyNewsRetrieval(pool, data) {
   if (data?.source?.name !== NEWS_SOURCE || !Array.isArray(data.events)) return null
   const generatedAt = Date.parse(calendarInstant(data.generatedAt))
+  if (!Number.isFinite(generatedAt)) return null
   const windows = retrievedWindows(data), run = coverageWindow(windows, generatedAt)
-  if (!run) return null
-  const events = ruleEvents(data, windows, run)
-  if (!events.length) return null /* an empty calendar is never proof that nothing is scheduled */
+  const events = run ? ruleEvents(data, windows, run) : []
+  /* an empty calendar is never proof that nothing is scheduled: no coverage,
+     only the retrieval time when the source answered with events */
+  if (!run || !events.length) { if (data.events.length) await recordRetrieval(pool, generatedAt); return null }
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -112,4 +123,12 @@ export async function applyNewsRetrieval(pool, data) {
     return { from: iso(from), to: iso(run.to), events: events.length, restricted: events.filter(e => e.restricted).length, withdrawn }
   } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error }
   finally { client.release() }
+}
+
+/** The feed answered: move the latest automatic row's retrieval time forward (never its coverage). */
+export async function recordRetrieval(pool, generatedAt) {
+  await pool.query(
+    `UPDATE economic_calendar_coverage SET imported_at = $3
+      WHERE id = (SELECT id FROM economic_calendar_coverage WHERE source = $1 AND actor = $2 ORDER BY covers_to DESC LIMIT 1)
+        AND imported_at < $3`, [RULE_SOURCE, ACTOR, iso(generatedAt)])
 }

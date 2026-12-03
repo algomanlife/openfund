@@ -87,7 +87,7 @@ test('A3: full command takes a read-only transaction, rolls back and redacts con
     calls.push(sql); if (sql.startsWith('BEGIN')) return {};
     if (sql === 'ROLLBACK') return {};
     throw Error(sentinel);
-  }, end: async () => {} }), news: async args => { assert.deepEqual(args, ['--db']); return { reachesAhead: false, plans: [] }; } });
+  }, end: async () => {} }), news: async args => { assert.deepEqual(args, ['--db']); return { feedFresh: false, plans: [] }; } });
   assert.match(calls[0], /READ ONLY/);
   assert.equal(calls.at(-1), 'ROLLBACK');
   assert.ok(calls.every(s => /^(BEGIN|SELECT|ROLLBACK)/.test(s)));

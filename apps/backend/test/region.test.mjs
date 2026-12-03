@@ -144,6 +144,11 @@ test('server: GLOBAL status, readiness and the removed regional routes', withDb,
       assert.ok([401, 404].includes(r.status), `${method} ${path} → ${r.status}`)
       assert.notEqual(r.headers.get('content-type')?.includes('json') && (await r.json().catch(() => ({}))).readOnly, true)
     }
+    /* ADR 0079: the operator calendar import is gone (path joined so the retired-name gate stays exact) */
+    for (const [method, path] of [['POST', ['', 'admin', 'calendar', 'import'].join('/')], ['GET', ['', 'admin', 'calendar', 'status'].join('/')]]) {
+      const r = await fetch(s.base + path, { method, headers: admin, ...(method === 'POST' ? { body: '{}' } : {}) })
+      assert.equal(r.status, 404, `${method} ${path} → ${r.status}`)
+    }
     assert.match(s.log(), /\[region\] GLOBAL, roles: http, market-data, engine/)
   } finally { await s.stop() }
 })

@@ -6,10 +6,13 @@
  * signal. It only acts on snapshots that carry the rule (older snapshots are
  * never given new obligations).
  *
- * Calendar: news rules use the retrieved Forex Factory events (ADR 0074) and
- * any operator import, and only inside verified coverage (economic_calendar_coverage). Outside
- * coverage a news rule is never enforced from incomplete data; plans whose
- * terms depend on it are not sold while coverage is missing (salesReadiness).
+ * Calendar: news rules use only the retrieved Forex Factory events (ADR 0074,
+ * ADR 0079 single source), and only inside the coverage that retrieval proved
+ * (economic_calendar_coverage rows of RULE_SOURCE). Historical operator rows
+ * stay in the tables but are inert. Outside coverage a news rule is never
+ * enforced from incomplete data: pre-trade refusal, news_unverified and reward
+ * ineligibility apply. Plans whose terms depend on it are sold while the
+ * automatic retrieval is healthy (readiness).
  */
 import { D, positionMetrics } from './trading-math.js'
 import {
@@ -18,26 +21,32 @@ import {
 } from './model-rules.js'
 
 const HOUR = 3_600_000
-/** coverage must reach this far ahead for news-dependent plans to be sold */
-export const COVERAGE_AHEAD_DAYS = 7
+/** the one rule-calendar source (ADR 0079); mirrors news-coverage.js */
+export const RULE_SOURCE = 'Forex Factory (automatic)'
+/** last automatic retrieval must be this recent for news-dependent plans to be sold (refresh runs every 15 min) */
+export const NEWS_CALENDAR_MAX_AGE_MINUTES = 60
+const maxAgeMs = env => {
+  const v = Number(env?.NEWS_CALENDAR_MAX_AGE_MINUTES)
+  return (Number.isFinite(v) && v >= 15 && v <= 1440 ? v : NEWS_CALENDAR_MAX_AGE_MINUTES) * 60_000
+}
 /** backstop age of reused closed-trade facts */
 const CLOSED_REUSE_MS = 60_000
 
 /** Funded simulated stage: Instant (no evaluation) or an approved funded-demo account. */
 export const isFundedStage = rules => !!rules && !rules.free && (!!rules.funded || Number(rules.phases ?? -1) === 0)
 
-/** Is [from, to] fully inside one verified coverage import? */
+/** Is [from, to] fully inside one coverage window the automatic retrieval proved? */
 export async function calendarCovered(q, from, to) {
   const { rows } = await q.query(
-    `SELECT 1 FROM economic_calendar_coverage WHERE covers_from <= $1 AND covers_to >= $2 LIMIT 1`,
-    [new Date(from).toISOString(), new Date(to).toISOString()])
+    `SELECT 1 FROM economic_calendar_coverage WHERE source = $3 AND covers_from <= $1 AND covers_to >= $2 LIMIT 1`,
+    [new Date(from).toISOString(), new Date(to).toISOString(), RULE_SOURCE])
   return rows.length > 0
 }
 export async function restrictedEvents(q, from, to) {
   const { rows } = await q.query(
     `SELECT id, currency, kind, starts_at, ends_at, true AS restricted FROM economic_events
-      WHERE restricted AND starts_at <= $2 AND coalesce(ends_at, starts_at) >= $1 ORDER BY starts_at`,
-    [new Date(from).toISOString(), new Date(to).toISOString()])
+      WHERE source = $3 AND restricted AND starts_at <= $2 AND coalesce(ends_at, starts_at) >= $1 ORDER BY starts_at`,
+    [new Date(from).toISOString(), new Date(to).toISOString(), RULE_SOURCE])
   return rows
 }
 
@@ -74,15 +83,22 @@ export async function dailyRealized(q, accountId, since) {
 }
 
 export class ConductService {
-  constructor(pool, { now = () => Date.now() } = {}) {
-    this.pool = pool; this.now = now
+  constructor(pool, { now = () => Date.now(), env = process.env } = {}) {
+    this.pool = pool; this.now = now; this.maxAgeMs = maxAgeMs(env)
     this.closed = new Map(); this.closedPruned = 0 /* accountId → closed-trade facts (see load) */
   }
 
-  /** Which conduct-dependent capabilities are ready right now (sales gate). */
+  /**
+   * Which conduct-dependent capabilities are ready right now (sales gate,
+   * ADR 0079): an automatic coverage row exists and the last automatic
+   * retrieval is fresh. Enforcement keeps its own per-window coverage checks.
+   */
   async readiness(q = this.pool) {
     const t = this.now()
-    return { newsCalendar: await calendarCovered(q, t - HOUR, t + COVERAGE_AHEAD_DAYS * 86_400_000) }
+    const { rows: [r] } = await q.query(
+      `SELECT max(imported_at) AS last FROM economic_calendar_coverage WHERE source = $1`, [RULE_SOURCE])
+    const last = r?.last ? new Date(r.last).getTime() : null
+    return { newsCalendar: last != null && t - last <= this.maxAgeMs, lastRetrievalAt: last == null ? null : new Date(last).toISOString() }
   }
 
   /** Reasons a plan configuration cannot be sold now ([] = sellable). */
@@ -225,7 +241,7 @@ export class ConductService {
         x.newsFrom = Math.max([...x.closed, ...x.openRows].reduce((m, p) => Math.min(m, new Date(p.opened_at).getTime() || m), now - 2 * 86_400_000), new Date(i.challenge.started_at).getTime())
         low = Math.min(low, x.newsFrom)
       }
-      const coverage = (await c.query(`SELECT covers_from, covers_to FROM economic_calendar_coverage WHERE covers_to >= $1`, [new Date(now).toISOString()])).rows
+      const coverage = (await c.query(`SELECT covers_from, covers_to FROM economic_calendar_coverage WHERE source = $2 AND covers_to >= $1`, [new Date(now).toISOString(), RULE_SOURCE])).rows
       const events = await restrictedEvents(c, low - HOUR, now + HOUR)
       for (const r of (await c.query(`SELECT DISTINCT challenge_id FROM challenge_events WHERE challenge_id = ANY($1) AND kind='news_unverified' AND ts > now() - interval '1 hour'`, [news.map(i => i.challenge.id)])).rows) unverified.add(r.challenge_id)
       for (const i of news) {
@@ -318,79 +334,3 @@ export class ConductService {
 }
 
 export { autoCloseWindow }
-
-/* ------------------------------------------------------------------ */
-/* operator calendar import (service token + named actor)              */
-/* ------------------------------------------------------------------ */
-import { Router } from 'express'
-import { adminAuth, adminActor } from './admin-auth.js'
-
-const fail = (status, error) => Object.assign(new Error(error), { status })
-const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
-const isoTime = v => { const t = Date.parse(v); return typeof v === 'string' && Number.isFinite(t) ? t : null }
-export const MAX_IMPORT_EVENTS = 5000
-export const MAX_COVERAGE_DAYS = 62
-
-/**
- * Validate one import: the operator states the period the source export
- * fully covers; every event must lie inside it. Pure (throws 400s).
- */
-export function validateCalendarImport(body) {
-  if (!body || typeof body !== 'object') throw fail(400, 'invalid_body')
-  const source = typeof body.source === 'string' ? body.source.trim() : ''
-  if (source.length < 2 || source.length > 80) throw fail(400, 'invalid_source')
-  const from = isoTime(body.coversFrom), to = isoTime(body.coversTo)
-  if (from == null || to == null || to <= from || to - from > MAX_COVERAGE_DAYS * 86_400_000) throw fail(400, 'invalid_coverage')
-  if (!Array.isArray(body.events) || body.events.length > MAX_IMPORT_EVENTS) throw fail(400, 'invalid_events')
-  const seen = new Set()
-  const events = body.events.map((e, i) => {
-    const start = isoTime(e?.startsAt), end = e?.endsAt == null ? null : isoTime(e.endsAt)
-    const ok = e && typeof e.externalId === 'string' && e.externalId.length >= 1 && e.externalId.length <= 120
-      && typeof e.title === 'string' && e.title.trim().length >= 1 && e.title.length <= 200
-      && /^[A-Z]{3}$/.test(e.currency) && ['release', 'speech'].includes(e.kind) && ['high', 'medium', 'low'].includes(e.impact)
-      && start != null && start >= from && start <= to && (e.endsAt == null || (end != null && end >= start && end - start <= 6 * HOUR))
-      && (e.kind === 'speech' || e.endsAt == null || end === start)
-    if (!ok) throw Object.assign(fail(400, 'invalid_event'), { index: i })
-    if (seen.has(e.externalId)) throw Object.assign(fail(400, 'duplicate_event'), { index: i })
-    seen.add(e.externalId)
-    /* only high-impact events tagged restricted carry trading restrictions */
-    return { externalId: e.externalId, title: e.title.trim(), currency: e.currency, kind: e.kind, impact: e.impact,
-      restricted: e.impact === 'high' && e.restricted === true, startsAt: new Date(start).toISOString(), endsAt: end == null ? null : new Date(end).toISOString() }
-  })
-  return { source, coversFrom: new Date(from).toISOString(), coversTo: new Date(to).toISOString(), events }
-}
-
-export function calendarAdminRoutes({ pool, conduct = new ConductService(pool) }) {
-  const router = Router()
-  router.use(adminAuth)
-  router.get('/status', wrap(async (req, res) => {
-    const coverage = (await pool.query('SELECT id, source, covers_from, covers_to, event_count, actor, imported_at FROM economic_calendar_coverage ORDER BY covers_to DESC LIMIT 20')).rows
-    res.set('Cache-Control', 'no-store').json({ readiness: await conduct.readiness(), coverage })
-  }))
-  router.post('/import', wrap(async (req, res) => {
-    const actor = adminActor(req)
-    const imp = validateCalendarImport(req.body)
-    const client = await pool.connect()
-    try {
-      await client.query('BEGIN')
-      for (const e of imp.events) {
-        await client.query(
-          `INSERT INTO economic_events (source, external_id, title, currency, kind, impact, restricted, starts_at, ends_at)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-           ON CONFLICT (source, external_id) DO UPDATE SET title=EXCLUDED.title, currency=EXCLUDED.currency, kind=EXCLUDED.kind,
-             impact=EXCLUDED.impact, restricted=EXCLUDED.restricted, starts_at=EXCLUDED.starts_at, ends_at=EXCLUDED.ends_at, imported_at=now()`,
-          [imp.source, e.externalId, e.title, e.currency, e.kind, e.impact, e.restricted, e.startsAt, e.endsAt])
-      }
-      const { rows: [cov] } = await client.query(
-        `INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ($1,$2,$3,$4,$5) RETURNING *`,
-        [imp.source, imp.coversFrom, imp.coversTo, imp.events.length, actor])
-      await client.query('COMMIT')
-      res.json({ ok: true, coverage: cov, restricted: imp.events.filter(e => e.restricted).length })
-    } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
-  }))
-  router.use((err, req, res, next) => {
-    if (!err?.status || err.status >= 500) return next(err)
-    res.status(err.status).json({ error: err.message, ...(err.index != null ? { index: err.index } : {}) })
-  })
-  return router
-}

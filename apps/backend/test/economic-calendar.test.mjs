@@ -178,6 +178,16 @@ test('readiness diagnostics distinguish cold start, pending refresh, success and
   assert.equal(health.scope, 'informational')
 })
 
+test('readiness reports a healthy 15-minute refresh as ready between passes, stale after a missed pass', async () => {
+  let clock = NOW
+  const service = new InformationalCalendar({ pool: database(), url: 'https://example.test/feed', now: () => clock, fetch: async () => response(feed()) })
+  await service.events(range)
+  clock += 14 * 60_000
+  assert.equal(service.health().state, 'ready')
+  clock += 7 * 60_000
+  assert.equal(service.health().state, 'stale')
+})
+
 test('approved event translations are selected while original text and numerical values remain available', async () => {
   const service = new InformationalCalendar({ pool: database(), url: 'https://example.test/feed', now: () => NOW,
     fetch: async () => response(feed({ events: [row({ titles: { fa: 'شاخص آزمایشی' }, descriptions: { fa: 'شرح آزمایشی' } })] })) })

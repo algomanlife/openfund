@@ -29,7 +29,7 @@ const conduct = new ConductService(pool, { now: () => { const d = new Date(); d.
 const plans = {}
 for (const p of PLAN_SEEDS) plans[p.slug] = (await pool.query(`INSERT INTO challenge_plans (slug,name,configuration) VALUES ($1,$2,$3)
   ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name RETURNING id`, [p.slug, p.name, JSON.stringify(p.configuration)])).rows[0]
-await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('batch test', now() - interval '30 days', now() + interval '14 days', 0, 'test')`)
+await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '30 days', now() + interval '14 days', 0, 'test')`)
 
 /* one account per scenario: model, collateral, sl/tp and which price path */
 const SCENARIOS = [
