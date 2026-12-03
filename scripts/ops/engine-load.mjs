@@ -127,6 +127,7 @@ if (kind === 'challenge') assert.ok(MODELS.every(m => plans[m]), 'Every paid mod
 engine.running = true;
 for (const size of sizes) {
   const setup = process.hrtime.bigint();
+  for (const market of MARKETS) md.set(market, 100);
   await grow(size);
   const setupMs = ms(setup);
   const passes = [];
@@ -147,10 +148,31 @@ for (const size of sizes) {
   console.error(JSON.stringify(row));
 }
 if (burst) {
-  await pool.query(`UPDATE trading_positions SET sl_price = CASE WHEN side='long' THEN entry_price*2 ELSE entry_price/2 END WHERE status='open'`);
+  const positionIds = (await pool.query("SELECT id FROM trading_positions WHERE status='open'")).rows.map(p => p.id);
+  await pool.query(`UPDATE trading_positions SET sl_price = CASE WHEN side='long' THEN entry_price*0.99 ELSE entry_price*1.01 END WHERE status='open'`);
+  MARKETS.forEach((market, i) => md.set(market, i % 2 ? 102 : 98));
   const t = process.hrtime.bigint(); await pass(); const elapsed = ms(t);
   const left = Number((await pool.query("SELECT count(*)::int n FROM trading_positions WHERE status='open'")).rows[0].n);
-  burstResult = { positions: users.length, closedInOnePassMs: elapsed, leftOpen: left };
+  assert.equal(left, 0, 'Every simultaneous stop must close');
+  const verify = async () => {
+    const { rows: [r] } = await pool.query(`SELECT
+      (SELECT count(*)::int FROM trading_positions WHERE id=ANY($1::uuid[]) AND status='closed' AND exit_price=sl_price) AS exact_stops,
+      (SELECT count(*)::int FROM trading_ledger WHERE position_id=ANY($1::uuid[]) AND event='close') AS closes,
+      (SELECT count(*)::int FROM (SELECT position_id FROM trading_ledger WHERE position_id=ANY($1::uuid[]) AND event='close' GROUP BY position_id HAVING count(*)<>1) x) AS duplicates,
+      (SELECT count(*)::int FROM demo_accounts a WHERE a.user_id=ANY($2::uuid[]) AND
+        (a.used_margin<>0 OR a.balance<>(SELECT coalesce(sum(l.amount),0) FROM trading_ledger l WHERE l.account_id=a.id))) AS unreconciled`, [positionIds, users]);
+    assert.equal(r.exact_stops, positionIds.length, 'Every exit fills at its exact stop');
+    assert.equal(r.closes, positionIds.length, 'One close ledger row per position');
+    assert.equal(r.duplicates, 0, 'Exactly once');
+    assert.equal(r.unreconciled, 0, 'Balances and margin reconcile with the ledger');
+    return r;
+  };
+  const checked = await verify();
+  await pass();
+  assert.deepEqual(await verify(), checked, 'A repeated monitoring pass cannot close twice');
+  burstResult = { positions: users.length, closedInOnePassMs: elapsed, leftOpen: left,
+    scenario: 'One open position per account; long stop 99 / short stop 101 from entry 100; fresh marks gap to 98 / 102 together; one manually awaited pass',
+    exactStops: checked.exact_stops, exactlyOnceCloses: checked.closes, unreconciledAccounts: checked.unreconciled, replayUnchanged: true };
   console.error(JSON.stringify(burstResult));
 }
 engine.running = false;
