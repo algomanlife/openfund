@@ -639,6 +639,10 @@ jobs:
         if: matrix.part == 'api'
         working-directory: .
         run: npm run test:browser:depay
+      - name: Wallet payment resume after refresh and wallet reconnect (synthetic hash, mock chain)
+        if: matrix.part == 'api'
+        working-directory: .
+        run: npm run test:browser:payment-resume
       - name: Chart interaction and indicator browser regression
         if: matrix.part == 'terminal'
         working-directory: .
@@ -657,6 +661,7 @@ jobs:
             output/playwright/landing-motion/
             output/playwright/purchase-flow/
             output/playwright/depay-checkout/
+            output/playwright/payment-resume/
             output/playwright/chart-indicators/
             output/playwright/terminal-layout/
             output/playwright/terminal-layout-authenticated/

@@ -3,6 +3,21 @@
 ## Unreleased
 
 - OPS O1: the browser locale and responsive matrices cover Spanish, French and German; the trade pages no longer show the "not yet translated" notice in those languages (already-translated text was being looked up again).
+- OPS A6a: the wallet payment warns explicitly when the wallet is on another network and shows the token and the full token and treasury addresses (copyable).
+- OPS P1: the website's entry bundle shrinks from 2.64 MB to 1.49 MB (gzip 758 KB to 459 KB): 27 route pages load with their route and the retired-copy table with the first CMS response.
+- OPS N5: the backend writes redacted JSON log lines with a request id for server errors and slow requests, reports connection-pool use and a `db_pool_saturated` alert, and `/health` and `/ready` share one bounded database check; `/live` reports process liveness.
+- OPS D4: Backstage tests now prove cross-origin and cross-session CSRF refusal, the 8-hour absolute session limit, per-account lockout and its release, and the absence of HTML sinks under a strict CSP; no code change was needed.
+- OPS D3: payout, refund, payment-setting and operator-role changes now need a password re-check on the acting operator session within two minutes, enforced by the backend ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)); Backstage's existing confirmation provides it.
+- OPS B1: a financial test matrix proves eleven cases at the database level — duplicates, invalid transitions, idempotency, inconsistent invoices, missing audit, orphans, concurrency, malformed input, ownership, error recovery and legacy compatibility (including the terms CHECK and the nullable tournament e-mail).
+- OPS N2: an outage-to-recovery test proves trading halts and nothing settles on a stale price, and that exits fill at their levels once prices return; the halt rules are documented. No engine change.
+- Task OPS owner runbook: exact steps and read-only checks for the thirteen owner launch actions (contracts, Directus rows, tournament terms, database roles, backup drill, payment reconciliation, required checks, CMS origin, treasury, release, kill switch, MetaMask SDK analysis, translation review). Nothing performed.
+- OPS A8: Backstage raises in-app alerts for underpaid orders and for a paid order whose challenge was not created within 15 minutes, and names every payment alert instead of showing "Unavailable".
+- OPS N4: Backstage and `launch:check` detect a stopped payment watcher, notification relay or calendar refresh and a chain-records queue that does not drain, from what each worker records; in-app alerts only.
+- OPS C7: a CSRF, CORS, header and CSP matrix covers every state-changing backend route, look-alike origins, every response kind and Backstage; the current implementation passes it unchanged.
+- OPS C8: an IDOR matrix inventories every user endpoint that names an object and tests each with another wallet (43 tests); no ownership defect found, and the security suite's pending-order fixture now really creates a pending order.
+- OPS D5: financial evidence is append-only in the database — 19 tables refuse TRUNCATE, `audit_log`, `profit_share_allocations` and `treasury_snapshots` refuse UPDATE and DELETE, and each admin financial audit row records the operator and session its credential proved (additive schema change).
+- OPS S1: dormant capabilities say what they are today — the Governance, Ambassador (and Coach), Smart contracts and Premium League pages show a state badge (not active yet, Arbitrum Sepolia, scheduled) in eight locales from one registry, the terminal's Perpetual option says read-only, and the home seed no longer advertises leveraged perpetual trading.
+- OPS A5: a checkout resumed after a refresh or a wallet reconnect opens on Pay with Wallet again, so a transaction hash the wallet returned before the page closed is sent to the server. Previously the page fell back to Manual Transfer before the payment settings loaded and the saved hash was never submitted. New browser test `test:browser:payment-resume`.
 - OPS H3/H5: regional residue audit — the unused Liara logo and its 11 stale k6 recording entries are removed, the `ip-database` country source is recorded as dormant (no deployment sets it), and current documents that still described an active Liara region are updated or labelled Historical.
 - OPS QUEUE-1: the chain-records worker sends up to 50 records per pass with a 1 s pause and polls receipts every 500 ms, from a read-only measurement of the production operator's real Arbitrum Sepolia history (~2 s per record); the drain at that cost rises from 24 to 29 records per minute. `npm run ops:chain-latency` repeats the measurement.
 - OPS I1: `npm run ops:identity`, a read-only comparison of the release tag, `main`, the live web/API, Backstage and CMS identities, `render.yaml` and `status.json` that never reports a manifest commit as deployed without runtime evidence and names a stale manifest. First reading: Backstage runs v0.9.3 while the web/API service runs the FIX merge.
@@ -19,6 +34,8 @@
 
 - OPS A3: one read-only `npm run launch:check` report for payment configuration, chain/RPC/decimals, schema checks, news coverage, workers and accepted Terms provenance; disabled new DePay payments no longer require DePay keys.
 - Extend browser `ws` overrides to patched 7.5.14 and 8.23.1 releases within their existing major versions, fixing the shipping Trivy findings without adding exceptions or lowering severity.
+
+- OPS N1-rem: measure both trial and paid challenge accounts at 50/200/1000/2000 scale with 20 closed-history rows per account and a simultaneous fresh-price stop burst; assert exact stop fills, exactly-once closes, replay stability and ledger/balance reconciliation. No production capacity is inferred.
 
 - Forget position, entry and execution-marker drawing IDs together when restoring or clearing the chart. Reused user drawing IDs stay visible and persist to their wallet workspace instead of being filtered as stale overlays. Add a regression for restore and clear paths.
 

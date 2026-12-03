@@ -107,7 +107,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "A dedicated trading terminal on live Gains Network market data: crypto, forex, stocks, indices and commodities.",
-    "A dedicated trading terminal with live Open Oracle prices: crypto, forex, stocks, indices and commodities."
+    "A read-only view of a Gains account with live Open Oracle prices. Order execution is disabled."
   ],
   [
     "Could not reach Gains Network. Check your connection and retry.",
@@ -159,7 +159,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Openfund is one trading platform with two paths: prop trading challenges and leveraged perpetual trading on live Gains Network market data.",
-    "Openfund is one trading platform with two paths: prop trading challenges and leveraged perpetual trading, priced live by Open Oracle, our own price aggregation."
+    "Openfund is one trading platform: prop trading challenges in a simulated environment, priced live by Open Oracle, our own price aggregation. The Perpetual view is read-only; order execution is disabled."
   ],
   [
     "Openfund status: purchase activation, funded accounts and payouts are not enabled in this release, and a final versioned agreement will be published before launch. What runs today is a single server-side simulated free_demo account per user, funded once with 100,000 virtual DAI and priced from live Gains Network mark prices, with no deposits, withdrawals, refills or resets. Demo profit is not money owed to the trader, and trading the demo does not establish eligibility for a funded account. Every figure in this path is a published term of record.",
@@ -243,7 +243,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "اوپن‌فاند یک پلتفرم معاملاتی با دو مسیر است: چلنج‌های پراپ و معاملات پرپچوال اهرمی با دادهٔ زندهٔ بازار از Gains Network.",
-    "اوپن‌فاند یک پلتفرم معاملاتی با دو مسیر است: چلنج‌های پراپ و معاملات پرپچوال اهرمی با قیمت زندهٔ Open Oracle، سامانهٔ تجمیع قیمت اختصاصی اوپن‌فاند."
+    "اوپن‌فاند یک پلتفرم معاملاتی است: چلنج‌های پراپ در محیط شبیه‌سازی‌شده با قیمت زندهٔ Open Oracle، سامانهٔ تجمیع قیمت اختصاصی ما. نمای پرپچوال فقط خواندنی است و اجرای سفارش غیرفعال است."
   ],
   [
     "این درس مکانیک عمومی صرافی‌های پرپچوآل را توضیح می‌دهد. در اوپن‌فاند، بخش «معاملات آنی» فعلاً فقط دادهٔ خواندنیِ بازار و حساب است — اجرای آن‌چینیِ سفارش فعال نیست — و قیمت‌های نمایش‌داده‌شده، مارک پرایس‌های Gains Network هستند که از استقرار عمومی آن روی Arbitrum One خوانده و روی نمودار Vela (LuxAlgo) رسم می‌شوند.",
@@ -331,7 +331,7 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "پلتفرم معاملاتی اختصاصی با دادهٔ زندهٔ بازار از Gains Network؛ رمزارز، فارکس، سهام، شاخص و کالا.",
-    "پلتفرم معاملاتی اختصاصی با قیمت زندهٔ Open Oracle؛ رمزارز، فارکس، سهام، شاخص و کالا."
+    "نمای فقط‌خواندنی حساب Gains با قیمت زندهٔ Open Oracle. اجرای سفارش غیرفعال است."
   ],
   [
     "کد در دسترس، نه مجوز فراگیر",
@@ -1594,6 +1594,11 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ["درخواستت به‌صورت امن ذخیره می‌شود. پاسخ در رشتهٔ پیامت نمایش داده می‌شود؛ آن را با کیف پولی باز می‌کنی که هنگام ارسال با آن وارد شده‌ای. فیلدهای ستاره‌دار الزامی‌اند.", "پاسخ‌ها را همین‌جا با شمارهٔ پیگیری و بدون کیف پول بخوان. هرکس این شماره را داشته باشد می‌تواند گفت‌وگو را بخواند؛ پس آن را محرمانه نگه دار. درخواست‌هایی که هنگام ورود ارسال می‌کنی در صندوق همان کیف پول هم نمایش داده می‌شوند. ایمیلی ارسال نمی‌شود. فیلدهای ستاره‌دار الزامی‌اند."],
   ["Your reference number is below. Keep it for follow-up; our reply appears in your message thread.", "Keep your reference number private. Enter it in the lookup below to read your request and our replies without a wallet."],
   ["شمارهٔ پیگیری‌ات در زیر آمده است. آن را برای پیگیری نگه دار؛ پاسخ ما در رشتهٔ پیامت نمایش داده می‌شود.", "شمارهٔ پیگیری‌ات را محرمانه نگه دار. آن را در بخش پیگیری زیر وارد کن تا درخواست و پاسخ‌های ما را بدون کیف پول بخوانی."],
+  // OPS S1: defaults published before the read-only capability labels.
+  ["A dedicated trading terminal with live Open Oracle prices: crypto, forex, stocks, indices and commodities.", "A read-only view of a Gains account with live Open Oracle prices. Order execution is disabled."],
+  ["Openfund is one trading platform with two paths: prop trading challenges and leveraged perpetual trading, priced live by Open Oracle, our own price aggregation.", "Openfund is one trading platform: prop trading challenges in a simulated environment, priced live by Open Oracle, our own price aggregation. The Perpetual view is read-only; order execution is disabled."],
+  ["اوپن‌فاند یک پلتفرم معاملاتی با دو مسیر است: چلنج‌های پراپ و معاملات پرپچوال اهرمی با قیمت زندهٔ Open Oracle، سامانهٔ تجمیع قیمت اختصاصی اوپن‌فاند.", "اوپن‌فاند یک پلتفرم معاملاتی است: چلنج‌های پراپ در محیط شبیه‌سازی‌شده با قیمت زندهٔ Open Oracle، سامانهٔ تجمیع قیمت اختصاصی ما. نمای پرپچوال فقط خواندنی است و اجرای سفارش غیرفعال است."],
+  ["پلتفرم معاملاتی اختصاصی با قیمت زندهٔ Open Oracle؛ رمزارز، فارکس، سهام، شاخص و کالا.", "نمای فقط‌خواندنی حساب Gains با قیمت زندهٔ Open Oracle. اجرای سفارش غیرفعال است."],
 ])
 
 /** Replaces retired default strings anywhere in a CMS response (exact matches only). */

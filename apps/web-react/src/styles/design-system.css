@@ -108,6 +108,10 @@ html .intro-band > span { font-size: max(var(--ds-text-min), 1em) !important; co
 .ds-num { font-family: var(--ds-font-numeric); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .ds-sr-only { position: fixed !important; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ds-sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* OPS P1: the shared visually-hidden utility lives in the always-loaded design system.
+   It used to come only with page styles (applications, migration, purchase); with
+   lazy routes /search loaded none of them and its search label took the input's width. */
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Interactive card light: a cursor-following highlight on the border
    (pattern inspired by "spotlight card" components; re-implemented here,
