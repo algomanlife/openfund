@@ -530,6 +530,7 @@ own terms:
 | Vela Pine addon | AGPL-3.0-only |
 | PineTS | AGPL-3.0-only |
 | MetaMask SDK | ConsenSys proprietary license |
+| Reown AppKit | Reown Community License Agreement and WalletConnect Community License Agreement |
 | LuxAlgo trade journal and journal-core | MIT |
 | Trade Radar logic adapted from drkxbt/whales | MIT |
 | Heatmap treemap layout adapted from drkxbt/charts | MIT |
