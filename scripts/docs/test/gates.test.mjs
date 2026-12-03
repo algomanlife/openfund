@@ -105,7 +105,7 @@ for (const [name, mutate, expected] of [
   ['a gutted section', s => s.replace(/(## <img[^\n]*\/> Roadmap\n)[\s\S]*?(<a name="security">)/, '$1\n$2'), /nearly empty/],
   ['a README stripped of graphics', s => s.replace(/<img [^>]*>/g, ''), /must stay graphical|out of date/],
   ['a missing banner', s => s.replace('docs/assets/graphics/hero.svg', 'docs/assets/graphics/ecosystem.svg'), /title block must show/],
-  ['font names outside Technology stack', s => s.replace('Openfund sells one-time', 'Persian uses Dastkhat. Openfund sells one-time'), /typography policy/],
+  ['font names outside Technology stack', s => s.replace('Openfund is a trader-performance firm', 'Persian uses Dastkhat. Openfund is a trader-performance firm'), /typography policy/],
   ['a dropped single-source link', s => s.replace('[business model in detail](docs/economy/BUSINESS_DETAIL.md)', 'business model in detail'), /must link docs\/economy\/BUSINESS_DETAIL\.md/],
   ['a broken link', s => s.replace('(docs/README.md)', '(docs/MISSING.md)'), /broken link/],
   ['a hand-edited generated block', s => s.replace('<!-- /license:summary -->', '| Extra | MIT |\n<!-- /license:summary -->'), /out of date/],

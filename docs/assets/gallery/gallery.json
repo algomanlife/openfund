@@ -41,7 +41,7 @@
       "surface": "Desktop and order flow",
       "items": [
         { "label": "Open Trade — four charts", "path": "docs/assets/screenshots/open-trade-0.0.2/four-charts.png", "alt": "Open Trade 0.0.2 with four independent Vela charts (macOS, recorded 2026-11-15)" },
-        { "label": "Hybrid Footprint", "path": "docs/assets/screenshots/footprint/style-bidAskLadder-1440.png", "alt": "Footprint Bid/Ask Ladder beside unchanged Gains candles (repository capture)" }
+        { "label": "Hybrid Footprint", "path": "docs/assets/screenshots/footprint/style-bidAskLadder-1440.png", "alt": "Footprint Bid/Ask Ladder beside unchanged Open Oracle candles (repository capture)" }
       ]
     },
     {

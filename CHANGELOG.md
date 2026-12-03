@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Repository refresh for v0.9.4 (docs only): `docs/status/status.json` records v0.9.4 `4c54371` deployed on GLOBAL (Web/API and Backstage) with purchases available but not accepted, Openfund Pay and coupons released, and on-chain records on Arbitrum Sepolia (certificate and ledger deployed; image and account contracts prepared, not deployed). The README, ECONOMY.md and the business docs present the trader-performance model (ADR 0069), the Rulebook §16 commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto), reward cycles and the Standard fourth-reward refund, the execution guarantee as released, and the testnet-only chain records. The README drops the retired Bitpin badge, says Open Oracle candles in the Footprint card, and reads stack versions from the lockfiles (pg 8.23.1).
+
 ## v0.9.4 — 2026-12-03
 
 - **Release summary.** Single-source news calendar: paid plans sell while the Forex Factory feed is fresh and the operator import is removed (ADR 0079). UI polish batch: order ticket with a graphical leverage ruler, Prop dashboard plan cards with Free Trial and checkout, account and journal cards, anchored menus, RTL news calendar, Market Heatmap on Open Oracle, Perpetual hidden, Reown credit. Operations hardening OPS A–S (sign-in, payments, observability, IDOR/CSRF matrices, append-only financial evidence, eight-locale coverage).

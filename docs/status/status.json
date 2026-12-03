@@ -14,7 +14,7 @@
       "version": "0.9.5",
       "candidateCommit": null,
       "state": "in_development",
-      "note": "No work after v0.9.4 is released. v0.9.4 is published; its GLOBAL deployment awaits the owner's production approval and is not yet verified by /version.",
+      "note": "No work after v0.9.4 is released. v0.9.4 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.9.4 at 4c54371, official, matched (read 2026-12-03T15:30Z).",
       "evidence": "https://github.com/algomanlife/openfund/compare/v0.9.4...main"
     }
   },
@@ -27,24 +27,24 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.9.3",
-          "commit": "2d511a8aa67bdbfece7dd9aeadbc207acc9ab633",
+          "version": "0.9.4",
+          "commit": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
           "official": true,
-          "verifiedAt": "2026-11-29T16:24:42Z",
-          "evidence": "https://github.com/algomanlife/openfund/actions/runs/46280367871",
-          "note": "The release workflow's chained deploy (Render deploy dep-dc65276i0phs73fr7g3g) built the exact v0.9.3 commit; the deployment report read status deployed at 2d511a8 for https://openfi.cloud with the CMS healthy, and the live SIWE gate passed."
+          "verifiedAt": "2026-12-03T15:30:00Z",
+          "evidence": "https://openfi.cloud/version",
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/47114609120 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.9.4 at 4c54371 (status matched, official true, manifestStale false, builtAt 2026-12-03T14:07:49Z); /ready reports the same release, GLOBAL_CONNECTED."
         },
         {
           "id": "openfund-backstage",
           "role": "Backstage",
           "provider": "render",
           "resource": "srv-dbsum1u7bikc73chqlfg",
-          "version": "0.9.3",
-          "commit": "2d511a8aa67bdbfece7dd9aeadbc207acc9ab633",
+          "version": "0.9.4",
+          "commit": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
           "official": true,
-          "note": "The v0.9.3 deployment report verified Backstage at commit 2d511a8 (Render deploy dep-dc6535ui0phs73fra3pg).",
-          "verifiedAt": "2026-11-29T16:24:42Z",
-          "evidence": "https://github.com/algomanlife/openfund/actions/runs/46280367871"
+          "note": "https://backstage.openfi.cloud/health reports commit 4c54371, the v0.9.4 release commit (release run https://github.com/algomanlife/openfund/actions/runs/47114609120).",
+          "verifiedAt": "2026-12-03T15:30:00Z",
+          "evidence": "https://backstage.openfi.cloud/health"
         },
         {
           "id": "openfund-cms",
@@ -104,12 +104,12 @@
       "global": {
         "deployed": true,
         "enabled": true,
-        "verified": false,
+        "verified": true,
         "accepted": false,
-        "detail": "paymentsEnabled true; DePay on ethereum, arbitrum, base, polygon, optimism, solana, bsc; 7 manual-transfer chains. Two genuine owner purchases with coupons on 2026-11-18 did NOT activate a challenge: DePay Arbitrum tx 0x8806874d…4444fe settled 10.638 USDC to the treasury for a 10.80 order (rejected insufficient_amount, shown as Verification Pending); the ~$10 manual transfer was not found on Arbitrum, Base, Optimism, Polygon, BNB Chain or Solana (Ethereum not scanned). Root cause report: docs/payments/INCIDENT_2026-11-18.md.",
-        "verifiedAt": "2026-11-18T14:30:00Z",
+        "detail": "v0.9.4 (ADR 0079): /purchases/plans reports paymentsEnabled true, methods wallet and manual (DePay off), and standard, one-phase, instant and free-trial all available with no unavailable reason; the sales gate reads the health of the automatic Forex Factory feed (informational calendar ready, 645 events). History: the two genuine owner purchases of 2026-11-18 did not activate a challenge (docs/payments/INCIDENT_2026-11-18.md).",
+        "verifiedAt": "2026-12-03T15:30:00Z",
         "evidence": "https://openfi.cloud/purchases/plans",
-        "blocker": "Openfund Pay (ADR 0046) released and deployed, the two 2026-11-18 cases reconciled by an operator, then the real-network acceptance checklist (docs/payments/ACTIVATION.md)."
+        "blocker": "Real-network acceptance checklist (docs/payments/ACTIVATION.md) and owner acceptance; purchases are available, not accepted."
       },
       "iran": {
         "deployed": true,
@@ -127,14 +127,14 @@
       "source": "merged",
       "release": "v0.8.0",
       "global": {
-        "deployed": false,
-        "enabled": false,
-        "verified": false,
+        "deployed": true,
+        "enabled": true,
+        "verified": true,
         "accepted": false,
-        "detail": "Historical operational check (2026-11-18), before merge/release; the flags in this row have not been re-verified. Source is now merged (#146) and included in v0.8.0. The GLOBAL Web/API service row records v0.8.0 on 2026-11-20, but payment method activation and real-network acceptance require a fresh check.",
-        "verifiedAt": "2026-11-18T14:30:00Z",
-        "evidence": "https://github.com/algomanlife/openfund/tree/agent/claude/openfund-pay",
-        "blocker": "Re-verify active methods and watcher, reconcile the two 2026-11-18 cases, and complete docs/payments/ACTIVATION.md."
+        "detail": "Released and deployed in v0.9.4: /purchases/plans lists the wallet method on Ethereum, Arbitrum One, Base, Polygon, OP Mainnet and BNB Smart Chain and manual transfer on those chains plus Solana. No real-network payment was made for this check.",
+        "verifiedAt": "2026-12-03T15:30:00Z",
+        "evidence": "https://openfi.cloud/purchases/plans",
+        "blocker": "Real-network acceptance (docs/payments/ACTIVATION.md) and owner acceptance."
       },
       "iran": {
         "deployed": false,
@@ -156,10 +156,10 @@
         "enabled": true,
         "verified": false,
         "accepted": false,
-        "detail": "Engine live with purchases. Backstage one-step creation and checkout coupon persistence are merged to main (#141), not released or deployed.",
-        "verifiedAt": "2026-11-18T07:40:00Z",
-        "evidence": "https://github.com/algomanlife/openfund/pull/141",
-        "blocker": "Next release deployed; then an owner checkout with a real coupon."
+        "detail": "Released and deployed in v0.9.4 (Backstage one-step creation and checkout coupon persistence included). 100% test coupons are excluded from revenue and reported separately.",
+        "verifiedAt": "2026-12-03T15:30:00Z",
+        "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.9.4",
+        "blocker": "An owner checkout with a real coupon."
       },
       "iran": {
         "deployed": true,
@@ -181,8 +181,8 @@
         "enabled": true,
         "verified": true,
         "accepted": false,
-        "detail": "Engine running; execution available_for_fresh_markets.",
-        "verifiedAt": "2026-11-18T07:40:00Z",
+        "detail": "v0.9.4: engine running; execution available_for_fresh_markets; priceSource open-oracle over 496 markets (456 fresh marks at the read).",
+        "verifiedAt": "2026-12-03T15:30:00Z",
         "evidence": "https://openfi.cloud/ready",
         "blocker": null
       },
@@ -206,8 +206,8 @@
         "enabled": false,
         "verified": false,
         "accepted": false,
-        "detail": "Control plane only: executionAdapter none, settlementAdapter none, capacity unknown (capital_not_verified).",
-        "verifiedAt": "2026-11-18T07:40:00Z",
+        "detail": "Control plane only on v0.9.4: executionAdapter none, settlementAdapter none, capacity unknown (capital_not_verified, threshold 500000 USD).",
+        "verifiedAt": "2026-12-03T15:30:00Z",
         "evidence": "https://openfi.cloud/live/status",
         "blocker": "Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation."
       },
@@ -229,12 +229,12 @@
       "global": {
         "deployed": true,
         "enabled": true,
-        "verified": false,
+        "verified": true,
         "accepted": false,
-        "detail": "Serves unreleased commit cd057fa (contains the v0.6.5 console).",
-        "verifiedAt": "2026-11-18T07:40:00Z",
+        "detail": "Serves the v0.9.4 release commit 4c54371.",
+        "verifiedAt": "2026-12-03T15:30:00Z",
         "evidence": "https://backstage.openfi.cloud/health",
-        "blocker": "Deploy the next official release so Backstage runs the release commit and reports it."
+        "blocker": null
       },
       "iran": {
         "deployed": false,
@@ -324,6 +324,31 @@
         "verifiedAt": "2026-11-20T10:24:00Z",
         "evidence": "https://openfi.live/version",
         "blocker": "Deploy the official release to Liara; measure GEO_CLIENT_HOP; license and configure the IP database."
+      }
+    },
+    {
+      "name": "On-chain records (ADR 0063, ADR 0073)",
+      "source": "merged",
+      "release": "v0.9.4",
+      "global": {
+        "deployed": true,
+        "enabled": true,
+        "verified": true,
+        "accepted": false,
+        "detail": "Testnet only: /chain/status reports enabled on Arbitrum Sepolia (421614) with the certificate contract 0x848C753BBD91ef8c0Bdd298960549d92A90dED8C and the ledger 0x9A4f66465e7f598b9280fDE68897cF5034f7B227 deployed; the image and account contracts are prepared, not deployed. Queue at the read: 34 confirmed, 9 pending, 0 failed; operator balance not low. No mainnet deployment and no audit.",
+        "verifiedAt": "2026-12-03T15:30:00Z",
+        "evidence": "https://openfi.cloud/chain/status",
+        "blocker": "Image and account contracts deployment, an audit, and a mainnet decision by the owner."
+      },
+      "iran": {
+        "deployed": false,
+        "enabled": false,
+        "verified": false,
+        "accepted": false,
+        "detail": "Not applicable: one GLOBAL region (ADR 0071).",
+        "verifiedAt": "2026-12-03T15:30:00Z",
+        "evidence": "docs/product/FEATURE_STATUS.md",
+        "blocker": null
       }
     }
   ]

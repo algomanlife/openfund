@@ -21,10 +21,9 @@
     ] },
     { "layer": "Market data and pricing", "items": [
       { "name": "Open Oracle", "version": "GAACP v1 service", "logo": "typescript", "color": "82E7BD" },
-      { "name": "Gains Network", "version": "API · candles and metadata", "logo": "ethereum", "color": "82E7BD" },
+      { "name": "Gains Network", "version": "Open Oracle source · metadata", "logo": "ethereum", "color": "82E7BD" },
       { "name": "Hyperliquid", "version": "public API", "logo": "liquibase", "color": "82E7BD" },
-      { "name": "GMX", "version": "public API", "logo": "ethereum", "color": "82E7BD" },
-      { "name": "Bitpin", "version": "Iran ticker", "logo": "bitcoin", "color": "00D890" }
+      { "name": "GMX", "version": "public API", "logo": "ethereum", "color": "82E7BD" }
     ] },
     { "layer": "Backend", "items": [
       { "name": "Node.js", "from": "apps/backend/package.json:engines.node", "logo": "nodedotjs", "color": "5FA04E" },

@@ -31,8 +31,9 @@ nothing to friction:
 - stop-loss and take-profit filled exactly at their levels, including around news;
 - Open Oracle as the single price authority.
 
-This guarantee is approved policy. Its implementation in the trading engine is
-planned (see [ECONOMY.md](../../ECONOMY.md#execution-guarantee)).
+This guarantee is approved policy and has applied in the simulated engine since
+v0.9.4; the execution-cost line for real capital is still to be recorded (see
+[ECONOMY.md](../../ECONOMY.md#execution-guarantee)).
 
 ## Company and product
 
@@ -48,7 +49,7 @@ challenge evaluation, and read-only Perpetual account review on Gains Network
 | --- | --- | --- |
 | Openfund share of distributable live-trading profit (**core business**) | Implemented control plane, **not active** | Real capital allocated to the strongest traders and strategies. Requires Live Market Access, verified capital above the $500,000 threshold and a real execution adapter (none enabled). Profit-share tiers are pending decision |
 | Prop challenge sales (evaluation fees) | Implemented; **enabled on GLOBAL** (verified 2026-11-18), not offered in IRAN; no genuine production purchase recorded yet | Funds fair measurement, operations, rewards and reserves; not designed to profit from failure. Server-priced orders, coupons, multi-chain DePay checkout with on-chain verification ([lifecycle](../payments/ORDER_LIFECYCLE.md)). GLOBAL reports `paymentsEnabled: true` with DePay on seven chains and manual transfer ([status](../status/README.md)) |
-| Trading commission | Implemented on simulated accounts | Fixed and published per market group, charged on open and close; the only trading charge once the execution guarantee ships |
+| Trading commission | Implemented on simulated accounts | Rulebook §16, charged on open and close: per lot on forex and metals ($5 Standard and One-phase, $7 Instant), none on energies and indices, 0.04% on crypto; the only trading charge |
 | Strategy and data licensing (B2B) | Approved direction; **not implemented** | Verified strategies, signals or aggregate data for firms and institutions. Only with the trader's consent. Attribution, anonymization and the trader's share are pending decision |
 | Subscriptions, protocol fees | Not planned | Not implemented |
 

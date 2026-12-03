@@ -36,9 +36,10 @@ can be checked. Start with the [documentation index](docs/README.md).
 - **Prop trading evaluation.** Traders buy a challenge, trade a simulated
   account under published rules, and the server — never the browser —
   evaluates every rule from a frozen snapshot.
-- **One professional terminal.** Prop and Perpetual share one workspace: Vela
+- **One professional terminal.** Prop accounts trade in one workspace: Vela
   charts with Openfund Pine indicators, order panel with risk preview,
-  positions, portfolio and a trade journal.
+  positions, portfolio and a trade journal. Perpetual is inactive: hidden
+  from users and read-only in the code.
 - **Our own prices: Open Oracle.** Openfund aggregates Gains, Hyperliquid and
   GMX into one composite price per market and executes the demo only on
   fresh prices whose sources agree; the website and terminal read prices,
@@ -77,8 +78,9 @@ partnerships or regulatory approval.
 
 ## <img src="docs/assets/readme/icons/apps.svg" width="30" height="30" alt="apps icon" /> Product ecosystem
 
-Every product shares one wallet identity and one backend, while Prop and
-Perpetual keep separate accounts, orders and financial records. Each card
+Every product shares one wallet identity and one backend, while Prop and the
+hidden, read-only Perpetual product keep separate accounts, orders and
+financial records. Each card
 links to the document that owns its detail; the full walk-through is the
 [platform tour](docs/product/PLATFORM_TOUR.md).
 
@@ -114,7 +116,7 @@ per-capability evidence is in the feature register below.
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/candles.svg" width="26" height="26" alt="candles icon" />&nbsp;<b><a href="docs/trading/TERMINAL.md">Trading workspace</a></b><ul><li>Dashboard, accounts, balances and challenge progress</li><li>Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates</li><li>Market, limit and stop orders with risk preview</li><li>Chart protection: SL/TP handles and P/L zones</li><li>Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market</li><li>Funding and Details tabs with our own hourly funding history</li><li>Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events</li><li>Terminal guide with recorded walkthroughs</li><li>FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/notebook.svg" width="26" height="26" alt="notebook icon" />&nbsp;<b><a href="docs/trading/JOURNAL_METRICS.md">Journal and analytics</a></b><ul><li>Daily journal, notebook, playbooks and missed trades</li><li>Net PnL, win rate, profit factor, drawdown</li><li>Edge Score v2 and calendar performance</li><li>Account-scoped notes with safe import</li></ul></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/layers.svg" width="26" height="26" alt="layers icon" />&nbsp;<b><a href="docs/trading/INDICATORS.md">Charts and Pine indicators</a></b><ul><li>Vela charts with the official Pine addon</li><li>Open Algo V5, Price Action Concepts, Smart Money Concepts</li><li>Original Pine sources run in a worker</li><li>Settings scoped by product and wallet</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/footprint.svg" width="26" height="26" alt="footprint icon" />&nbsp;<b><a href="docs/integrations/FOOTPRINT.md">Hybrid Footprint</a></b><ul><li>Bid/ask ladder and profiles</li><li>Volume and delta profiles, absolute delta</li><li>POC, value area and imbalances</li><li>Gains candles stay unchanged</li></ul></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/layers.svg" width="26" height="26" alt="layers icon" />&nbsp;<b><a href="docs/trading/INDICATORS.md">Charts and Pine indicators</a></b><ul><li>Vela charts with the official Pine addon</li><li>Open Algo V5, Price Action Concepts, Smart Money Concepts</li><li>Original Pine sources run in a worker</li><li>Settings scoped by product and wallet</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/footprint.svg" width="26" height="26" alt="footprint icon" />&nbsp;<b><a href="docs/integrations/FOOTPRINT.md">Hybrid Footprint</a></b><ul><li>Bid/ask ladder and profiles</li><li>Volume and delta profiles, absolute delta</li><li>POC, value area and imbalances</li><li>Open Oracle candles stay unchanged</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/radar.svg" width="26" height="26" alt="radar icon" />&nbsp;<b><a href="docs/integrations/HYPERLIQUID_RADAR.md">Trade Radar</a></b><ul><li>Live large-trade tape from $10K to $1M</li><li>Leaderboards and long/short positioning</li><li>Whale positions and wallet profiles</li><li>Stale data is marked, never hidden</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/heatmap.svg" width="26" height="26" alt="heatmap icon" />&nbsp;<b><a href="docs/integrations/OPEN_ORACLE.md">Market Heatmap</a></b><ul><li>Every Openfund market priced by Open Oracle</li><li>Area by 24h volume or open interest</li><li>Color by 24h change or hourly funding</li><li>Drill-down, search and proportional +N tiles</li><li>Jump from a tile into the chart</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/calculator.svg" width="26" height="26" alt="calculator icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Tools Center</a></b><ul><li>Position size, leverage/margin, liquidation</li><li>Perp PnL, funding rate, risk/reward</li><li>Risk of ruin, prop drawdown, consistency rule</li><li>Journal analyzer in the browser</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/school.svg" width="26" height="26" alt="school icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Learning center</a></b><ul><li>Learning paths and lessons</li><li>Searchable glossary</li><li>FAQ hub, rulebook and whitepaper</li><li>Tools link to the matching lessons</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/wallet.svg" width="26" height="26" alt="wallet icon" />&nbsp;<b><a href="docs/wallet/IDENTITY.md">Wallet identity</a></b><ul><li>Sign-In with Ethereum on Arbitrum One</li><li>Explicit wallet picker over every page, keyboard and phone friendly</li><li>Mobile wallets by QR code through WalletConnect (Reown)</li><li>Server-side HttpOnly sessions, every record scoped to its owner</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/link.svg" width="26" height="26" alt="link icon" />&nbsp;<b><a href="docs/decisions/0063-on-chain-certificates-and-trade-ledger.md">On-chain records</a></b><ul><li>Soulbound certificate NFTs: purchase, Free Trial start, phase pass, final pass, payout</li><li>Every position open, SL/TP change, partial close and close recorded publicly</li><li>Arbitrum Sepolia; Openfund pays, traders never sign</li><li>Transactional outbox with idempotent, retried sends</li><li>Public Smart contracts page: addresses, Arbiscan links, source and audit status</li></ul></td></tr>
@@ -135,7 +137,11 @@ One reviewed source serves one global Render runtime in eight
 interface languages. Every page lives under an explicit locale path
 (`/fa/home`, `/zh-CN/markets`, …) with `hreflang` alternates. The country
 signal never decides authorization, payments or account access
-([ADR 0043](docs/decisions/0043-canonical-domains-geo-routing-and-locale.md)).
+([ADR 0043](docs/decisions/0043-canonical-domains-geo-routing-and-locale.md),
+[ADR 0071](docs/decisions/0071-single-global-region.md)). Spanish, French and
+German are not yet native-reviewed, and AI-written strings in every added
+locale are listed for native review in the
+[reviews index](docs/reviews/README.md).
 
 <!-- regions -->
 
@@ -164,7 +170,7 @@ evidence. A merge is not production until `/version` reports it.
 **Current status** (updated 2026-12-03; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
 - Latest official release: **v0.9.4** (`4c54371`, 2026-12-03).
-- GLOBAL (Render) Web/API: last verified 2026-11-29, v0.9.3 `2d511a8`. Retired-region observations are historical in [docs/status](docs/status/README.md).
+- GLOBAL (Render) Web/API: last verified 2026-12-03, v0.9.4 `4c54371`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
 - Desktop: Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification.
@@ -204,7 +210,7 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Desktop and order flow — Open Trade — four charts | Desktop and order flow — Hybrid Footprint |
 | --- | --- |
-| ![Open Trade 0.0.2 with four independent Vela charts (macOS, recorded 2026-11-15)](docs/assets/screenshots/open-trade-0.0.2/four-charts.png) | ![Footprint Bid/Ask Ladder beside unchanged Gains candles (repository capture)](docs/assets/screenshots/footprint/style-bidAskLadder-1440.png) |
+| ![Open Trade 0.0.2 with four independent Vela charts (macOS, recorded 2026-11-15)](docs/assets/screenshots/open-trade-0.0.2/four-charts.png) | ![Footprint Bid/Ask Ladder beside unchanged Open Oracle candles (repository capture)](docs/assets/screenshots/footprint/style-bidAskLadder-1440.png) |
 
 | Mobile — Persian terminal | Mobile — English navigation |
 | --- | --- |
@@ -219,11 +225,17 @@ Curated from [docs/assets/gallery/gallery.json](docs/assets/gallery/gallery.json
 
 ## <img src="docs/assets/readme/icons/coins.svg" width="30" height="30" alt="coins icon" /> Business model
 
-Openfund sells one-time evaluation fees for simulated challenge accounts.
-Prices come from the CMS plan catalog and the server prices every order;
-current fees are published in the [plan catalog](https://openfi.cloud/purchases/plans).
-A paid order activates exactly one challenge account after on-chain
-verification of token, receiver, sender, amount and finality.
+Openfund is a trader-performance firm, not a prop firm that earns from traders
+failing ([ADR 0069](docs/decisions/0069-trader-performance-business-model.md)).
+Its core revenue is the Openfund share of profit from real-capital trading by
+proven traders, which is not active yet. Today it sells one-time evaluation fees
+for simulated challenge accounts: prices come from the CMS plan catalog, the
+server prices every order, and current fees are published in the
+[plan catalog](https://openfi.cloud/purchases/plans). A paid order activates
+exactly one challenge account after on-chain verification of token, receiver,
+sender, amount and finality. Leverage, cumulative Master margin bands and lot
+caps follow [ADR 0072](docs/decisions/0072-fundingpips-parity.md); every order
+fills under the zero-spread, zero-slippage execution guarantee.
 
 <!-- business -->
 
@@ -231,16 +243,18 @@ verification of token, receiver, sender, amount and finality.
 
 | Revenue | Costs |
 | --- | --- |
-| Openfund share of profit from real-capital trading (core business; not active yet) | Trader rewards under published plan rules |
-| Evaluation fees and a fixed, published trading commission | Execution cost on real capital under the zero-spread, zero-slippage guarantee |
-| Strategy and data licensing (B2B), only with trader consent (planned) | Marketing: Premium League, migration, airdrop, Free Trial, ambassador commissions |
-|  | Coach compensation once live trading exists |
-|  | Refunds and infrastructure |
+| Openfund share of profit from real-capital trading (core business; not active yet) | Trader rewards: Standard weekly 60% / biweekly 80% / on demand 100%; One-phase biweekly 80% / on demand 100%; Instant biweekly 95% |
+| Evaluation fees and the Rulebook §16 trading commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto; open and close) | Execution cost on real capital under the zero-spread, zero-slippage guarantee |
+| Strategy and data licensing (B2B), only with trader consent (planned) | Marketing: Premium League, migration, airdrop, Free Trial, ambassador 10%, coach 10% |
+|  | Refunds (Standard fee refunded with the fourth reward) |
+|  | Infrastructure |
 
 <!-- /business -->
 
 Treasury and funded-reward policies are versioned, and frozen terms are never
-silently rewritten. No revenue, profitability or growth figures have been
+silently rewritten. Revenue is recognised as net collected (gross sales minus
+discounts and refunds); internal 100% test coupons are excluded and reported
+separately. No revenue, profitability or growth figures have been
 published. The approved model is [ECONOMY.md](ECONOMY.md); pricing tables,
 lifecycles, reward splits, treasury allocation and partner programs are in
 [business model in detail](docs/economy/BUSINESS_DETAIL.md) and the
@@ -367,8 +381,8 @@ tokens are in the [design system](docs/design/DESIGN_SYSTEM.md#typography-and-fo
 | **Web** | <img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=0c1412" alt="React 19.3.1" /> <img src="https://img.shields.io/badge/TypeScript-7.0.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="TypeScript 7.0.2" /> <img src="https://img.shields.io/badge/Vite-8.4.0-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1412" alt="Vite 8.4.0" /> <img src="https://img.shields.io/badge/React%20Router-7.18.7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white&labelColor=0c1412" alt="React Router 7.18.7" /> |
 | **Wallet** | <img src="https://img.shields.io/badge/RainbowKit-2.2.11-7B3FE4?style=for-the-badge&logo=rainbow&logoColor=white&labelColor=0c1412" alt="RainbowKit 2.2.11" /> <img src="https://img.shields.io/badge/wagmi-2.19.5-1C1B1B?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="wagmi 2.19.5" /> <img src="https://img.shields.io/badge/viem-2.58.8-FFC517?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="viem 2.58.8" /> <img src="https://img.shields.io/badge/Arbitrum%20One-SIWE-28A0F0?style=for-the-badge&logo=arbitrum&logoColor=white&labelColor=0c1412" alt="Arbitrum One SIWE" /> |
 | **Charts** | <img src="https://img.shields.io/badge/Vela-0.10.19-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela 0.10.19" /> <img src="https://img.shields.io/badge/Vela%20Pine%20addon-0.3.5-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela Pine addon 0.3.5" /> <img src="https://img.shields.io/badge/PineTS-0.13.1-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="PineTS 0.13.1" /> |
-| **Market data and pricing** | <img src="https://img.shields.io/badge/Open%20Oracle-GAACP%20v1%20service-82E7BD?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="Open Oracle GAACP v1 service" /> <img src="https://img.shields.io/badge/Gains%20Network-API%20%C2%B7%20candles%20and%20metadata-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Gains Network API · candles and metadata" /> <img src="https://img.shields.io/badge/Hyperliquid-public%20API-82E7BD?style=for-the-badge&logo=liquibase&logoColor=white&labelColor=0c1412" alt="Hyperliquid public API" /> <img src="https://img.shields.io/badge/GMX-public%20API-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="GMX public API" /> <img src="https://img.shields.io/badge/Bitpin-Iran%20ticker-00D890?style=for-the-badge&logo=bitcoin&logoColor=white&labelColor=0c1412" alt="Bitpin Iran ticker" /> |
-| **Backend** | <img src="https://img.shields.io/badge/Node.js-26-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0c1412" alt="Node.js 26" /> <img src="https://img.shields.io/badge/Express-5.3.0-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=0c1412" alt="Express 5.3.0" /> <img src="https://img.shields.io/badge/pg-8.13.1-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="pg 8.13.1" /> <img src="https://img.shields.io/badge/decimal.js-10.6.0-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white&labelColor=0c1412" alt="decimal.js 10.6.0" /> <img src="https://img.shields.io/badge/ws-8.23.1-FFFFFF?style=for-the-badge&logo=socketdotio&logoColor=white&labelColor=0c1412" alt="ws 8.23.1" /> |
+| **Market data and pricing** | <img src="https://img.shields.io/badge/Open%20Oracle-GAACP%20v1%20service-82E7BD?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="Open Oracle GAACP v1 service" /> <img src="https://img.shields.io/badge/Gains%20Network-Open%20Oracle%20source%20%C2%B7%20metadata-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Gains Network Open Oracle source · metadata" /> <img src="https://img.shields.io/badge/Hyperliquid-public%20API-82E7BD?style=for-the-badge&logo=liquibase&logoColor=white&labelColor=0c1412" alt="Hyperliquid public API" /> <img src="https://img.shields.io/badge/GMX-public%20API-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="GMX public API" /> |
+| **Backend** | <img src="https://img.shields.io/badge/Node.js-26-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0c1412" alt="Node.js 26" /> <img src="https://img.shields.io/badge/Express-5.3.0-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=0c1412" alt="Express 5.3.0" /> <img src="https://img.shields.io/badge/pg-8.23.1-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="pg 8.23.1" /> <img src="https://img.shields.io/badge/decimal.js-10.6.0-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white&labelColor=0c1412" alt="decimal.js 10.6.0" /> <img src="https://img.shields.io/badge/ws-8.23.1-FFFFFF?style=for-the-badge&logo=socketdotio&logoColor=white&labelColor=0c1412" alt="ws 8.23.1" /> |
 | **Data** | <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="PostgreSQL 17" /> <img src="https://img.shields.io/badge/Directus-11.17.4-6644FF?style=for-the-badge&logo=directus&logoColor=white&labelColor=0c1412" alt="Directus 11.17.4" /> |
 | **On-chain records** | <img src="https://img.shields.io/badge/Arbitrum%20Sepolia-certificates%20and%20trade%20ledger-28A0F0?style=for-the-badge&logo=arbitrum&logoColor=white&labelColor=0c1412" alt="Arbitrum Sepolia certificates and trade ledger" /> <img src="https://img.shields.io/badge/ERC--721%20%2F%20ERC--5192-soulbound%20NFT-627EEA?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="ERC-721 / ERC-5192 soulbound NFT" /> <img src="https://img.shields.io/badge/Solidity-0.8.28-363636?style=for-the-badge&logo=solidity&logoColor=white&labelColor=0c1412" alt="Solidity 0.8.28" /> <img src="https://img.shields.io/badge/Foundry-forge%20test-F7931A?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Foundry forge test" /> |
 | **Desktop** | <img src="https://img.shields.io/badge/Electron-45.3.2-47848F?style=for-the-badge&logo=electron&logoColor=white&labelColor=0c1412" alt="Electron 45.3.2" /> <img src="https://img.shields.io/badge/electron--builder-26.18.0-47848F?style=for-the-badge&logo=electron&logoColor=white&labelColor=0c1412" alt="electron-builder 26.18.0" /> |
@@ -466,6 +480,9 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | Payments | The chain verifier decides; the browser never does |
 | Browser | Strict Content Security Policy |
 | Scanning | Semgrep, Trivy, OSV-Scanner, OWASP ZAP baseline, gitleaks and dependency review in CI |
+| Operators | Named operator credentials with batched monitoring ([ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md)); owner step-up for money-moving admin actions ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)) |
+| Operations reviews | The OPS series of the latest release ([reviews index](docs/reviews/README.md)), including price-outage halts (OPS N2); load figures there are local measurements, never production capacity |
+| On-chain records | Testnet only (Arbitrum Sepolia): certificate `0x848C…DE8C` and trade ledger `0x9A4f…B227` deployed; image and account contracts prepared, not deployed; no mainnet deployment and no audit ([ADR 0063](docs/decisions/0063-on-chain-certificates-and-trade-ledger.md), [ADR 0073](docs/decisions/0073-account-state-and-certificate-images.md)) |
 
 The November 2026 [self-assessment](docs/security/SECURITY-AUDIT-2026-11.md) and
 the [27 November assessment](docs/security/SECURITY-ASSESSMENT-2026-11-27.md)

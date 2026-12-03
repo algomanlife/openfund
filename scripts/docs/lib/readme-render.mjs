@@ -209,6 +209,12 @@ function versionOf(spec) {
   const pkg = JSON.parse(read(file))
   const v = key.startsWith('engines.') ? pkg.engines?.[key.slice(8)] : (pkg.dependencies?.[key] ?? pkg.devDependencies?.[key])
   if (!v) throw new Error(`stack.json: ${spec} is not declared`)
+  /* the installed version from the app's own lockfile, when it has one */
+  const lock = file.replace(/package\.json$/, 'package-lock.json')
+  if (!key.startsWith('engines.') && fs.existsSync(path.join(root, lock))) {
+    const installed = JSON.parse(read(lock)).packages?.[`node_modules/${key}`]?.version
+    if (installed) return installed
+  }
   return v.replace(/^[\^~>=<\s]+/, '')
 }
 const shield = s => encodeURIComponent(String(s).replace(/-/g, '--').replace(/_/g, '__'))

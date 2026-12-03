@@ -1,6 +1,6 @@
 # ADR 0079 — Single-source news calendar and feed-health sales gate
 
-- Status: Accepted by the owner (2026-12-03); source only, not deployed.
+- Status: Accepted by the owner (2026-12-03); deployed in v0.9.4 (GLOBAL, 4c54371, verified 2026-12-03).
 - Amends: [ADR 0074](0074-news-rule-calendar.md) (the operator import and the
   seven-day sales horizon are superseded; identity, revisions and High-only
   restriction stay).

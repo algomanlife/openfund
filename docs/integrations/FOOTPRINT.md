@@ -11,8 +11,8 @@ request. Decision record:
 
 | Concern | Source | Notes |
 | :--- | :--- | :--- |
-| Chart price, OHLC candles, market list, indicators | **Gains Network** (unchanged) | `packages/openfund-gains-adapter`, `apps/backend/market-data.js` |
-| Trading engine, positions, SL/TP, PnL, drawdown, evaluation | **Gains Network** (unchanged) | the footprint module cannot reach them |
+| Chart price, OHLC candles, market list, indicators | **Open Oracle** (composite of Gains, Hyperliquid and GMX; unchanged by the footprint) | `packages/openfund-gains-adapter`, `apps/backend/open-oracle.js`, `apps/backend/market-data.js` |
+| Trading engine, positions, SL/TP, PnL, drawdown, evaluation | **Openfund engine on Open Oracle prices** (unchanged) | the footprint module cannot reach them |
 | Aggressor buy/sell volume per price, delta, POC, value area, imbalances | **Hyperliquid executed trades** | read-only, chart-only |
 
 The two sources meet only in the chart's renderer layers. The footprint
@@ -153,7 +153,7 @@ that is meaningful:
   **stale**, never live.
 - The status chip at the bottom left of the price pane always names the
   source (`Footprint · Hyperliquid <coin> · <state>`). Hidden or failed
-  states paint nothing but the chip. Gains candles are never touched.
+  states paint nothing but the chip. Open Oracle candles are never touched.
 
 ## Markets
 
@@ -169,11 +169,11 @@ market".
 `packages/openfund-charts/src/footprint/` — no vendored Vela file is modified.
 
 - **Mode A, chart style "Footprint".** `registerChartType('footprint')`, with
-  a data engine and the `footprint` renderer layer. Gains candles remain the
+  a data engine and the `footprint` renderer layer. Open Oracle candles remain the
   OHLC base and slim down while cells are legible. They cross-fade back to
   full candles when zoomed out.
 - **Mode B, overlay.** The `footprint-overlay` native indicator and its own
-  layer, on top of untouched Gains candles. The default position is right of
+  layer, on top of untouched Open Oracle candles. The default position is right of
   the candle; there is a single instance.
 - Both modes share one page-wide stream per symbol (reference-counted). It
   closes when the last consumer leaves, so a hidden or removed footprint
