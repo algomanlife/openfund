@@ -30,9 +30,12 @@ import { adminRoutes } from '../admin.js'
 import { financialInputs } from '../economy.js'
 import { accountLineages } from '../live-funding.js'
 import { BUILT_IN_TERMS_VERSION } from '../terms.js'
+import { configureRateLimitStore } from '../rate-limit-store.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 30 })
+/* the routes carry their real limiters; widen them as SIM_TEST_MODE does on a test server */
+await configureRateLimitStore(pool, { testMode: true })
 
 /* conduct sales gate: news-dependent plans need verified calendar coverage
    (same labelled fixture the SIM_TEST_MODE server writes at start-up) */

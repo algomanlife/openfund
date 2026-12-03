@@ -382,7 +382,7 @@ export function rewardRoutes({ pool, requireAuth, audit = async () => {}, limit 
   }))
 
   /* D1: one-time reward-cycle choice; activates the funded-demo account */
-  router.post('/rewards/accounts/:id/cycle', limit(10), requireAuth, wrap(async (req, res) => {
+  router.post('/rewards/accounts/:id/cycle', routeLimit(10), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'challenge_not_found')
     const { cycle } = req.body || {}
     const client = await pool.connect()

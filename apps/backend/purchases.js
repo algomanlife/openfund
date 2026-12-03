@@ -905,7 +905,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }
 
   /* 2a — authoritative quote (plan price + optional coupon); creates nothing */
-  router.post('/purchases/quote', limit(30), requireAuth, wrap(async (req, res) => {
+  router.post('/purchases/quote', routeLimit(30), requireAuth, wrap(async (req, res) => {
     const { planSlug, accountSize, couponCode, dailyLossVariant = 'default' } = req.body || {}
     const { plan, size, listPrice } = await planPrice(pool, planSlug, accountSize, dailyLossVariant)
     await labQuoteCheck(pool, { plan, userId: req.user.user_id, graceMinutes: cfg().lateGraceMinutes })
@@ -920,7 +920,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   /* 2 — create an order (server-priced snapshot; idempotent; coupon
      reservation race-safe under the coupon row lock). A 100% discount is
      provisioned here, in the same transaction, without any payment. */
-  router.post('/purchases/orders', limit(30), requireAuth, wrap(async (req, res) => {
+  router.post('/purchases/orders', routeLimit(30), requireAuth, wrap(async (req, res) => {
     const { planSlug, accountSize, idempotencyKey, couponCode, dailyLossVariant = 'default', migrationPassId = null } = req.body || {}
     const key = typeof idempotencyKey === 'string' && idempotencyKey.length <= 120 ? idempotencyKey : null
     const code = couponArg(couponCode)
