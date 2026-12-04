@@ -80,6 +80,15 @@
   .platform-flow .orb-lighter { --orb-size: 30px; inset-inline-start: 104px; bottom: 3px; }
   .platform-flow .platform-orb img { max-width: none; }
 }
+/* the narrowest phones: a tighter cluster so the five orbs stay inside the card */
+@media (max-width: 420px) {
+  .platform-flow .platform-orbs { width: 104px; height: 80px; }
+  .platform-flow .orb-gains { --orb-size: 34px; top: 22px; }
+  .platform-flow .orb-dydx { --orb-size: 28px; inset-inline-start: 26px; }
+  .platform-flow .orb-gmx { --orb-size: 26px; inset-inline-start: 34px; }
+  .platform-flow .orb-hyperliquid { --orb-size: 30px; inset-inline-start: 56px; top: 8px; }
+  .platform-flow .orb-lighter { --orb-size: 26px; inset-inline-start: 78px; bottom: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .platform-flow .platform-orb { animation: none; will-change: auto; }
 }
