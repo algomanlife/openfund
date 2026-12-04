@@ -937,7 +937,7 @@ app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: r
 /* same-origin public CMS content with a last-known-good snapshot on the single runtime */
 const cmsSnapshot = cmsSnapshotRoutes({ pool, origin: cmsSnapshotOrigin(process.env) })
 app.use('/cms', limit(240), cmsSnapshot)
-/* Open Oracle (ADR 0059): Openfund's own composite prices from Gains, Hyperliquid and GMX.
+/* Open Oracle (ADR 0059, ADR 0080): Openfund's own composite prices from Gains, Hyperliquid, GMX, dYdX and Lighter.
    The market-data role runs the pricing service and executes on its usable
    composites; a process without that role can mirror another region's
    public stream (OPEN_ORACLE_UPSTREAM). MARKET_PRICE_SOURCE=gains restores

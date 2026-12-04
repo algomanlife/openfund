@@ -63,8 +63,8 @@ export class MarketRegistry {
   coverage(collectedAt, inventoryStatus = {}) {
     const markets = this.list(), masks = {}, classes = {}, counts = {};
     for (const m of markets) { const mask = m.supportedSources.join('+'); masks[mask] = (masks[mask] ?? 0) + 1; classes[m.assetClass] = (classes[m.assetClass] ?? 0) + 1; }
-    for (const source of ['gains', 'hyperliquid', 'gmx']) counts[source] = markets.reduce((n, m) => n + m.sourceMappings.filter(s => s.source === source).length, 0);
-    return { collectedAt, complete: ['gains', 'hyperliquid', 'gmx'].every(s => inventoryStatus[s]?.complete === true),
+    for (const source of ['gains', 'hyperliquid', 'gmx', 'dydx', 'lighter']) counts[source] = markets.reduce((n, m) => n + m.sourceMappings.filter(s => s.source === source).length, 0);
+    return { collectedAt, complete: Object.keys(counts).filter(s => s in inventoryStatus || ['gains', 'hyperliquid', 'gmx'].includes(s)).every(s => inventoryStatus[s]?.complete === true),
       sourceCounts: counts, canonicalCount: markets.length, exclusiveSourceCombinations: masks,
       ambiguousMappings: markets.filter(m => m.mappingStatus === 'AMBIGUOUS').map(m => m.id),
       sourceScopedMappings: markets.filter(m => m.mappingStatus === 'SOURCE_SCOPED').length,

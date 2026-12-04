@@ -27,7 +27,7 @@ flowchart TB
   Node -->|marks and wallet reads| Gains
   Node -->|Open Oracle composite prices| Oracle[Open Oracle pricing service]
   Oracle -->|price inputs| Gains
-  Oracle -->|price inputs| Providers[Hyperliquid and GMX public APIs]
+  Oracle -->|price inputs| Providers[Hyperliquid, GMX, dYdX and Lighter public APIs]
   Node --> Auth[SIWE sessions and ownership]
   Node --> Engine[Prop simulation and SSE]
   Node --> Product[Product portfolio and journal API]
@@ -111,7 +111,7 @@ ownership and the trading engine remain authoritative. See
 ## Standalone Open Oracle research boundary
 
 [Open Oracle](OPEN_ORACLE_ARCHITECTURE.md) independently calculates composite
-reference prices from eligible Gains, Hyperliquid and GMX data, with quality
+reference prices from eligible Gains, Hyperliquid, GMX, dYdX and Lighter data, with quality
 weights, confidence, native candles and causal audit history. The source-scoped
 registry preserves every discovered instrument without assuming ticker or quote
 equivalence. Its loopback research API is not mounted by the application.

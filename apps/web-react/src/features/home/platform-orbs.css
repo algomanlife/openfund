@@ -1,12 +1,12 @@
-/* Platform flow motion: three glass orbs (Gains, Hyperliquid, GMX), the
-   three Open Oracle price sources (ADR 0059), at the end of the
+/* Platform flow motion: five glass orbs (Gains, Hyperliquid, GMX, dYdX,
+   Lighter), the five Open Oracle price sources (ADR 0059, ADR 0080), at the end of the
    challenges-page platform flow. Each orb links to its provider.
    Motion uses transform/opacity only (compositor-friendly); the logos
    themselves never rotate or distort. Reduced motion shows the same
    composition, static. */
 .platform-flow .platform-orbs {
   position: relative; display: block; flex: 0 0 auto;
-  width: 132px; height: 92px; isolation: isolate;
+  width: 172px; height: 96px; isolation: isolate;
 }
 .platform-flow .platform-orb {
   --orb-size: 52px; --orb-tint: #82e7bd; --orb-deep: #0a2219; --orb-glow: #82e7bd59;
@@ -34,19 +34,31 @@
   width: 54%; height: 54%; max-width: none; object-fit: contain;
   filter: drop-shadow(0 1px 2px #00000059);
 }
-.platform-flow .orb-gains { inset-inline-start: 0; top: 22px; z-index: 3; }
-.platform-flow .orb-hyperliquid {
-  --orb-size: 44px; --orb-tint: #97fce4; --orb-deep: #062b26; --orb-glow: #2fd6c066;
-  --orb-dx: -4px; --orb-dy: 4px; --orb-time: 9s; --orb-delay: -3s;
-  inset-inline-end: 2px; top: 0; z-index: 2;
+.platform-flow .orb-gains { inset-inline-start: 0; top: 24px; z-index: 5; }
+.platform-flow .orb-dydx {
+  --orb-size: 40px; --orb-tint: #6966ff; --orb-deep: #12122a; --orb-glow: #6966ff66;
+  --orb-dx: -3px; --orb-dy: 4px; --orb-time: 8.5s; --orb-delay: -2s;
+  inset-inline-start: 44px; top: 0; z-index: 3;
 }
 .platform-flow .orb-gmx {
   --orb-size: 38px; --orb-tint: #3ab4ff; --orb-deep: #0a1838; --orb-glow: #3a9cff66;
   --orb-dx: 4px; --orb-dy: 3px; --orb-time: 10.5s; --orb-delay: -6s;
-  inset-inline-end: 22px; bottom: 0; z-index: 1;
+  inset-inline-start: 56px; bottom: 0; z-index: 4;
+}
+.platform-flow .orb-hyperliquid {
+  --orb-size: 44px; --orb-tint: #97fce4; --orb-deep: #062b26; --orb-glow: #2fd6c066;
+  --orb-dx: -4px; --orb-dy: 4px; --orb-time: 9s; --orb-delay: -3s;
+  inset-inline-start: 92px; top: 6px; z-index: 2;
+}
+.platform-flow .orb-lighter {
+  --orb-size: 38px; --orb-tint: #e4e6f2; --orb-deep: #101018; --orb-glow: #c9cce066;
+  --orb-dx: 3px; --orb-dy: -4px; --orb-time: 9.5s; --orb-delay: -4.5s;
+  inset-inline-start: 130px; bottom: 4px; z-index: 1;
 }
 .platform-flow .orb-hyperliquid img { width: 58%; }
 .platform-flow .orb-gmx img { width: 56%; }
+.platform-flow .orb-dydx img { width: 50%; }
+.platform-flow .orb-lighter img { width: 40%; }
 /* the shared hover lift applies to the whole orb, not the logo alone */
 .platform-flow .platform-orb:hover img { transform: none; }
 .platform-flow .platform-orb:focus-visible { outline: 2px solid var(--mint, #82e7bd); outline-offset: 3px; }
@@ -60,10 +72,12 @@
 }
 
 @media (max-width: 700px) {
-  .platform-flow .platform-orbs { width: 104px; height: 74px; }
-  .platform-flow .orb-gains { --orb-size: 42px; top: 18px; }
-  .platform-flow .orb-hyperliquid { --orb-size: 36px; }
-  .platform-flow .orb-gmx { --orb-size: 31px; inset-inline-end: 18px; }
+  .platform-flow .platform-orbs { width: 136px; height: 76px; }
+  .platform-flow .orb-gains { --orb-size: 42px; top: 19px; }
+  .platform-flow .orb-dydx { --orb-size: 32px; inset-inline-start: 35px; }
+  .platform-flow .orb-gmx { --orb-size: 30px; inset-inline-start: 45px; }
+  .platform-flow .orb-hyperliquid { --orb-size: 35px; inset-inline-start: 73px; top: 5px; }
+  .platform-flow .orb-lighter { --orb-size: 30px; inset-inline-start: 104px; bottom: 3px; }
   .platform-flow .platform-orb img { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {

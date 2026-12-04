@@ -71,27 +71,35 @@ test('configured community settings can neither replace Telegram nor add Discord
   }
 })
 
-test('the public page lists no unreleased app downloads and eight service credits including Render, Bitpin, Reown and Arbitrum Sepolia', () => {
+test('the public page lists no unreleased app downloads and ten service credits including Hyperliquid, Lighter, Render, Bitpin, Reown and Arbitrum Sepolia', () => {
   const doc = new JSDOM(read('apps/web-react/src/pages/landing-body.html')).window.document
   assert.equal(doc.querySelectorAll('#desktop, .desktop-btns').length, 0)
-  assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 8)
-  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'Forex Factory', 'GMX', 'Render', 'Bitpin', 'Reown', 'Arbitrum Sepolia'])
+  assert.equal(doc.querySelectorAll('.credits-row .service-logo-slot').length, 10)
+  assert.deepEqual([...doc.querySelectorAll('.credits-row > a b')].map(b => b.textContent), ['Gains', 'Vela', 'Forex Factory', 'GMX', 'Render', 'Bitpin', 'Hyperliquid', 'Lighter', 'Reown', 'Arbitrum Sepolia'])
+  /* brands with separate light and dark artwork ship both; the theme shows one */
+  const themed = (href, dark, light) => {
+    const a = doc.querySelector(`.credits-row a[href="${href}"]`)
+    assert.equal(a.querySelector('img.logo-on-dark').getAttribute('src'), dark)
+    assert.equal(a.querySelector('img.logo-on-light').getAttribute('src'), light)
+  }
   /* ADR 0063: the on-chain records network, official logomark (unchanged Offchain Labs SVG) */
   const arbitrum = doc.querySelector('.credits-row a[href="https://sepolia.arbiscan.io"]')
-  assert.ok(arbitrum.querySelector('img[src="assets/arbitrum-logo.svg"]'))
+  themed('https://sepolia.arbiscan.io', 'assets/arbitrum-logo-on-dark.svg', 'assets/arbitrum-logo.svg')
   assert.equal(arbitrum.querySelector('.service-description').textContent, 'بلاکچین و دفتر توزیع‌شدهٔ ثبت اطلاعات')
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://bitpin.ir"] img[src="assets/bitpin-logo.svg"]').length, 1)
   assert.equal(doc.querySelector('.credits-row a[href="https://bitpin.ir"] .service-description').textContent, 'داده‌های بازار و عمق بازار ایران')
   /* Reown (WalletConnect) wallet connection; its official AppKit logo */
   const reown = doc.querySelector('.credits-row a[href="https://reown.com"]')
   assert.equal(reown.getAttribute('rel'), 'noopener noreferrer')
-  assert.equal(reown.querySelector('img').getAttribute('src'), 'assets/reown-logo.svg')
+  themed('https://reown.com', 'assets/reown-logo-on-dark.svg', 'assets/reown-logo-on-light.svg')
   assert.equal(reown.querySelector('.service-description').textContent, 'اتصال کیف پول')
-  assert.equal(doc.querySelectorAll('.credits-row a[href="https://hyperliquid.xyz"]').length, 0)
+  /* Hyperliquid restored and Lighter added (owner request, 2026-12-04): Open Oracle price sources */
+  themed('https://hyperliquid.xyz', 'assets/hyperliquid-logo-on-dark.svg', 'assets/hyperliquid-logo-on-light.svg')
+  themed('https://lighter.xyz', 'assets/lighter-logo-on-dark.svg', 'assets/lighter-logo-on-light.svg')
   /* Forex Factory: its own logo, not a generic calendar icon */
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://www.forexfactory.com/calendar"] img[src="assets/forexfactory-logo.svg"]').length, 1)
-  assert.equal(doc.querySelectorAll('.credits-row img[src="assets/vela-logo.svg"]').length, 1)
-  assert.equal(doc.querySelectorAll('.credits-row a[href="https://render.com"] img[src="assets/render-logo.svg"]').length, 1)
+  themed('https://github.com/LuxAlgo/Vela', 'assets/vela-logo-on-dark.svg', 'assets/vela-logo.svg')
+  themed('https://render.com', 'assets/render-logo-on-dark.svg', 'assets/render-logo-on-light.svg')
   assert.equal(doc.querySelectorAll('.credits-row a[href="https://liara.ir"] img[src="assets/liara-logo.svg"]').length, 0)
 })
 

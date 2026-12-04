@@ -76,7 +76,7 @@ test('the service publishes one composite per Gains symbol with honest modes', (
   assert.ok(Number(btc.price) > 99900 && Number(btc.price) < 100100);
   assert.equal(s.get('EUR/USD').mode, 'SINGLE_SOURCE');
   assert.equal(s.get('AAPL/USD').mode, 'MARKET_CLOSED'); assert.equal(isUsable(s.get('AAPL/USD'), now.t), false);
-  assert.equal(s.status().joinedMarkets, 1); assert.deepEqual(s.status().members, { hyperliquid: 1, gmx: 1 });
+  assert.equal(s.status().joinedMarkets, 1); assert.deepEqual(s.status().members, { hyperliquid: 1, gmx: 1, dydx: 0, lighter: 0 });
   assert.ok(!JSON.stringify(s.snapshot()).includes('rawObservation'), 'provider payloads are never published');
 });
 
@@ -125,4 +125,40 @@ test('markets whose prices arrive after the first rebuild are joined on the next
   now.t += 1000; s.tick(); assert.equal(s.status().joinedMarkets, 0, 'rebuilds are throttled');
   now.t += 5000; feed(s, 'hyperliquid', '100050', now.t, 'RECEIPT'); s.tick();
   assert.equal(s.status().joinedMarkets, 1); assert.equal(s.get('BTC/USD').mode, 'DUAL_SOURCE');
+});
+
+test('dYdX and Lighter join like the other sources: structural identity plus price confirmation, 1000-unit tickers normalized', () => {
+  const gains = gainsInventory([gainsRow('BTC/USD', 'BTC'), gainsRow('PEPE/USD', 'PEPE'), gainsRow('FAKE/USD', 'FAKE'), gainsRow('DUP/USD', 'DUP')]);
+  const perp = (source, id, coin, extra = {}) => ({ sourceMarketId: id, coin, symbol: coin, baseAsset: coin, quoteAsset: 'USD', instrumentType: 'PERPETUAL_UNDERLYING', unit: coin, identityVerified: true, semantics: 'UNDERLYING_REFERENCE', delisted: false, ...extra });
+  const dydx = [perp('dydx', 'BTC-USD', 'BTC'), perp('dydx', 'FAKE-USD', 'FAKE'), perp('dydx', 'OLD-USD', 'OLD', { delisted: true })];
+  const lighter = [perp('lighter', '1', 'BTC'), perp('lighter', '9', '1000PEPE'), perp('lighter', '20', 'DUP'), perp('lighter', '21', 'DUP')];
+  const prices = { gains: new Map([['BTC/USD', '100000'], ['PEPE/USD', '0.00001'], ['FAKE/USD', '2'], ['DUP/USD', '5']]),
+    dydx: new Map([['BTC-USD', '100050'], ['FAKE-USD', '9']]), lighter: new Map([['1', '99980'], ['9', '0.0100'], ['20', '5'], ['21', '5']]) };
+  const { rules, rejected } = buildEquivalences({ gains, dydx, lighter }, prices, { at: TIME });
+  const btc = rules.find(r => r.canonicalId === 'BTC/USD');
+  assert.deepEqual(btc.members.map(m => m.source), ['gains', 'dydx', 'lighter']);
+  const pepe = rules.find(r => r.canonicalId === 'PEPE/USD').members.find(m => m.source === 'lighter');
+  assert.equal(pepe.priceMultiplier, '0.001'); assert.equal(pepe.sourceUnit, '1000PEPE');
+  assert.ok(rejected.some(r => r.market === 'FAKE/USD' && r.source === 'dydx' && r.reason === 'price_unconfirmed'), 'a ticker match alone is never enough');
+  assert.ok(rejected.some(r => r.market === 'DUP/USD' && r.source === 'lighter' && r.reason === 'ambiguous_unit'));
+  assert.ok(!rules.some(r => r.members.some(m => m.sourceMarketId === 'OLD-USD')), 'settled dYdX markets never join');
+});
+
+test('five agreeing sources publish MULTI_SOURCE; the service polls and reports every external source', () => {
+  const now = { t: TIME };
+  const s = new OpenOracleService({ now: () => now.t, logger: { warn() {}, error() {} } });
+  s.setGainsCatalog([gainsRow('BTC/USD', 'BTC')]);
+  s.ingestGains('BTC/USD', { price: '100000', updatedAt: now.t, receivedAt: now.t });
+  const perp = (id, coin) => ({ sourceMarketId: id, coin, symbol: coin, baseAsset: coin, quoteAsset: 'USD', instrumentType: 'PERPETUAL_UNDERLYING', unit: coin, identityVerified: true, semantics: 'UNDERLYING_REFERENCE', delisted: false, dex: '' });
+  s.external.hyperliquid.inventory = [hlMarket('BTC')]; s.external.gmx.inventory = [gmxToken('BTC', '0xbtc')];
+  s.external.dydx.inventory = [perp('BTC-USD', 'BTC')]; s.external.lighter.inventory = [perp('1', 'BTC')];
+  const at = (source, id, price) => s.accept(source, [{ source, sourceMarketId: id, price, timestamp: now.t, receivedAt: now.t, timestampKind: 'RECEIPT', semantics: 'UNDERLYING_REFERENCE' }]);
+  s.accept('gmx', [{ source: 'gmx', sourceMarketId: 'arbitrum/token/0xbtc', price: '99950', timestamp: now.t, receivedAt: now.t, timestampKind: 'PROVIDER', semantics: 'UNDERLYING_REFERENCE' }]);
+  at('hyperliquid', 'main/BTC', '100100'); at('dydx', 'BTC-USD', '100040'); at('lighter', '1', '99980');
+  now.t += 1000; s.tick();
+  const btc = s.get('BTC/USD');
+  assert.equal(btc.mode, 'MULTI_SOURCE'); assert.equal(btc.eligibleSources, 5); assert.ok(isUsable(btc, now.t));
+  assert.deepEqual(btc.sources.map(x => x.source).sort(), ['dydx', 'gains', 'gmx', 'hyperliquid', 'lighter']);
+  assert.deepEqual(s.status().members, { hyperliquid: 1, gmx: 1, dydx: 1, lighter: 1 });
+  assert.equal(SERVICE_CONFIG.algorithmVersion, 'GAACP-v2');
 });

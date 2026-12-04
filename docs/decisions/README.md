@@ -86,3 +86,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0076 — Operator credentials and the batched monitoring pass](0076-operator-credentials-and-batched-monitoring.md)
 - [0077 — Step-up confirmation for money-moving admin actions](0077-step-up-for-money-moving-admin-actions.md)
 - [0078 — Accept the Reown / WalletConnect Community License](0078-reown-walletconnect-community-license.md)
+- [0080 — dYdX and Lighter as Open Oracle price sources (GAACP-v2)](0080-dydx-and-lighter-price-sources.md)

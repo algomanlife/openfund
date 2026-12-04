@@ -11,7 +11,7 @@ request. Decision record:
 
 | Concern | Source | Notes |
 | :--- | :--- | :--- |
-| Chart price, OHLC candles, market list, indicators | **Open Oracle** (composite of Gains, Hyperliquid and GMX; unchanged by the footprint) | `packages/openfund-gains-adapter`, `apps/backend/open-oracle.js`, `apps/backend/market-data.js` |
+| Chart price, OHLC candles, market list, indicators | **Open Oracle** (composite of Gains, Hyperliquid, GMX, dYdX and Lighter; unchanged by the footprint) | `packages/openfund-gains-adapter`, `apps/backend/open-oracle.js`, `apps/backend/market-data.js` |
 | Trading engine, positions, SL/TP, PnL, drawdown, evaluation | **Openfund engine on Open Oracle prices** (unchanged) | the footprint module cannot reach them |
 | Aggressor buy/sell volume per price, delta, POC, value area, imbalances | **Hyperliquid executed trades** | read-only, chart-only |
 

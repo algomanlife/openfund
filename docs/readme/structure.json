@@ -21,7 +21,7 @@
       { "path": "packages/openfund-certificates/", "role": "Certificate drawing shared by the browser and the server image recorded on chain" },
       { "path": "packages/site-search/", "role": "Search normalization, matching and query masking shared by the site and the backend" },
       { "path": "packages/openfund-protocol/", "role": "Dormant protocol source and provenance" },
-      { "path": "packages/open-oracle/", "role": "Open Oracle: multi-source pricing service (Gains, Hyperliquid, GMX), research protocol and live acceptance" },
+      { "path": "packages/open-oracle/", "role": "Open Oracle: multi-source pricing service (Gains, Hyperliquid, GMX, dYdX, Lighter), research protocol and live acceptance" },
       { "path": "packages/openfund-chain-records/", "role": "Soulbound certificate NFTs and the public trade ledger on Arbitrum Sepolia (Solidity, Foundry)" }
     ] },
     { "title": "Content and assets", "icon": "book", "entries": [

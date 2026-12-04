@@ -251,7 +251,7 @@
       "icon": "pulse",
       "href": "docs/integrations/OPEN_ORACLE.md",
       "items": [
-        "One composite price per market from Gains, Hyperliquid and GMX",
+        "One composite price per market from Gains, Hyperliquid, GMX, dYdX and Lighter",
         "Price-confirmed cross-provider equivalences, never ticker guesses",
         "Demo engine executes only on fresh, agreeing composites",
         "Public REST and SSE API, live on GLOBAL since v0.9.0"

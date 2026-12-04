@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TB
-  Providers["Gains, Hyperliquid and GMX public reads"] --> Adapters["Bounded adapters and provenance"]
+  Providers["Gains, Hyperliquid, GMX, dYdX and Lighter public reads"] --> Adapters["Bounded adapters and provenance"]
   Adapters --> Registry["Registry and explicit economic identity"]
   Registry --> Time["Receipt and event-time eligibility"]
   Time --> Price["GAACP v1 and confidence"]

@@ -1,8 +1,8 @@
 import { SCALE, decimal, format, mul, divide, divRound, abs, clamp, ln, exp, LN2, median } from './decimal.ts';
 import type { Source, Observation, OraclePrice, SourceContribution, OracleConfig, PricingMode } from './types.ts';
 export const DEFAULT_CONFIG: OracleConfig = Object.freeze({
-  version: 'gaacp-research-1', algorithmVersion: 'GAACP-v1', confidenceVersion: 'quality-v1',
-  baseWeights: Object.freeze({ gains: '0.4', hyperliquid: '0.3', gmx: '0.3' }),
+  version: 'gaacp-research-2', algorithmVersion: 'GAACP-v2', confidenceVersion: 'quality-v1',
+  baseWeights: Object.freeze({ gains: '0.4', hyperliquid: '0.3', gmx: '0.3', dydx: '0.3', lighter: '0.3' }),
   halfLifeMs: 2000, maxAgeMs: 10000, maxAlignmentMs: 2000,
   sigmaFloor: '0.0001', huberK: '2.5', dualTolerance: '0.01', hardDeviation: '0.05',
   allowReceiptTimestamps: false, reliabilityWindowMs: 300000, watermarkMs: 2000,
@@ -13,8 +13,8 @@ export function validateConfig(c: OracleConfig): void {
   if (c.maxAgeMs / c.halfLifeMs > 64) throw new RangeError('freshness_domain');
   for (const n of [c.sigmaFloor, c.huberK, c.dualTolerance, c.hardDeviation])
     if (decimal(n) <= 0n) throw new RangeError('invalid_threshold');
-  for (const s of ['gains', 'hyperliquid', 'gmx'] as Source[])
-    if (decimal(c.baseWeights[s]) < 0n) throw new RangeError('negative_base_weight');
+  for (const [, weight] of Object.entries(c.baseWeights))
+    if (weight === undefined || decimal(weight) < 0n) throw new RangeError('negative_base_weight');
   for (const policy of Object.values(c.sourcePolicies ?? {}))
     if (!Number.isSafeInteger(policy.halfLifeMs) || !Number.isSafeInteger(policy.maxAgeMs) || policy.halfLifeMs <= 0 || policy.maxAgeMs <= 0 || policy.maxAgeMs / policy.halfLifeMs > 64 ||
         (policy.allowReceiptTimestamps !== undefined && typeof policy.allowReceiptTimestamps !== 'boolean')) throw new RangeError('invalid_source_policy');
@@ -64,7 +64,8 @@ export function calculatePrice(marketId: string, observations: Observation[], ev
     eligible = rows.filter(r => r.c.eligible);
   }
   let sigma = decimal(config.sigmaFloor), spread = 0n, divergent = false;
-  if (eligible.length === 3) {
+  // Robust step for three or more sources (GAACP-v2 generalises the v1 triple rule; three sources behave exactly as before).
+  if (eligible.length >= 3) {
     const center = median(eligible.map(r => r.p));
     const residuals = eligible.map(r => ln(r.p) - ln(center));
     const med = median(residuals);
@@ -76,9 +77,11 @@ export function calculatePrice(marketId: string, observations: Observation[], ev
       r.c.deviation = format(z <= k ? SCALE : divide(k, z));
       // A agreeing pair must carry explicit independent evidence; correlation is insufficient.
       const peers = eligible.filter(p => p !== r);
-      const independent = peers[0]!.o.independentEvidence && peers[1]!.o.independentEvidence &&
-        (!peers[0]!.o.dependencyGroup || peers[0]!.o.dependencyGroup !== peers[1]!.o.dependencyGroup);
-      const peersAgree = abs(ln(peers[0]!.p) - ln(peers[1]!.p)) <= decimal(config.dualTolerance);
+      const first = peers[0]!.o.dependencyGroup;
+      const independent = peers.every(p => p.o.independentEvidence) && !(first && peers.every(p => p.o.dependencyGroup === first));
+      let widest = 0n;
+      for (const a of peers) for (const b of peers) { const d = abs(ln(a.p) - ln(b.p)); if (d > widest) widest = d; }
+      const peersAgree = widest <= decimal(config.dualTolerance);
       if (abs(residual) > decimal(config.hardDeviation)) {
         if (independent && peersAgree) { r.c.eligible = false; r.c.exclusionReason = 'independently_confirmed_outlier'; }
         else divergent = true;
@@ -100,13 +103,13 @@ export function calculatePrice(marketId: string, observations: Observation[], ev
       r.c.independence = format(divRound(SCALE, BigInt(groups.get(r.o.dependencyGroup)!)));
       r.c.dependencyStatus = 'DOCUMENTED';
     }
-    let w = decimal(config.baseWeights[r.o.source]);
+    let w = decimal(config.baseWeights[r.o.source]!);
     for (const factor of [r.c.freshness, r.c.reliability, r.c.deviation, r.c.independence]) w = mul(w, decimal(factor));
     r.c.rawWeight = format(w);
   }
   const total = eligible.reduce((s, r) => s + decimal(r.c.rawWeight), 0n);
   let mode: PricingMode = session === 'CLOSED' ? 'MARKET_CLOSED' : divergent ? 'DIVERGENT' :
-    !eligible.length || total === 0n ? 'UNAVAILABLE' : eligible.length === 3 ? 'TRIPLE_SOURCE' : eligible.length === 2 ? 'DUAL_SOURCE' : 'SINGLE_SOURCE';
+    !eligible.length || total === 0n ? 'UNAVAILABLE' : eligible.length >= 4 ? 'MULTI_SOURCE' : eligible.length === 3 ? 'TRIPLE_SOURCE' : eligible.length === 2 ? 'DUAL_SOURCE' : 'SINGLE_SOURCE';
   let price: string | null = null, confidence = 0, referenceTimestamp: number | null = null;
   if (total > 0n && !divergent && session !== 'CLOSED') {
     // Report weights sum exactly to 1; assign the bounded rounding residue to the largest weight.
@@ -122,7 +125,7 @@ export function calculatePrice(marketId: string, observations: Observation[], ev
       for (const factor of [r.c.freshness, r.c.reliability, r.c.deviation, r.c.independence]) q = mul(q, decimal(factor));
       quality += q;
     }
-    const coverage = eligible.length === 3 ? SCALE : decimal(eligible.length === 2 ? '0.8' : '0.5');
+    const coverage = eligible.length >= 3 ? SCALE : decimal(eligible.length === 2 ? '0.8' : '0.5');
     confidence = Number(format(mul(clamp(mul(quality, coverage)), 100n * SCALE)));
   }
   let stale = false;

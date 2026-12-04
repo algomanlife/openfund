@@ -18,7 +18,7 @@
  *    Responses carry composites and per-source contributions only, never
  *    provider payloads.
  */
-import { OpenOracleService, HyperliquidAdapter, GMXAdapter, PublicTransport } from '../../packages/open-oracle/src/index.mjs'
+import { OpenOracleService, HyperliquidAdapter, GMXAdapter, DydxAdapter, LighterAdapter, PublicTransport } from '../../packages/open-oracle/src/index.mjs'
 
 export const PRICE_SOURCES = Object.freeze(['open-oracle', 'gains'])
 
@@ -45,6 +45,9 @@ export function createOpenOracle({ fetchImpl = fetch, logger = console } = {}) {
       /* main perp dex only: builder dexes and spot are never joined, and skipping them keeps the request budget low */
       hyperliquid: new HyperliquidAdapter({ transport: transport(), includeBuilderDexs: false, includeSpot: false }),
       gmx: new GMXAdapter({ transport: transport(), networks: [{ name: 'arbitrum', oracle: 'https://arbitrum-api.gmxinfra.io', api: 'https://arbitrum.gmxapi.io' }] }),
+      /* dYdX v4 indexer oracle prices and Lighter index prices (both public, read-only, no keys) */
+      dydx: new DydxAdapter({ transport: transport() }),
+      lighter: new LighterAdapter({ transport: transport() }),
     },
   })
 }

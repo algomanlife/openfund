@@ -48,10 +48,17 @@ https://bitpin.ir/assets/logo/bitpin.svg  https://bitpin.ir
 Displayed as a market-data credit only; it does not indicate a commercial
 agreement or a live integration status. Bitpin trademark/brand guidelines apply.
 
-All footer service icons (Gains, Vela, Forex Factory, GMX, Render,
-Bitpin, Reown, Arbitrum Sepolia) use one neutral wrapper; no CSS color filters.
-Hyperliquid is no longer listed in the footer (2026-12-03); its files remain
-for the Open Oracle source graphics. DePay
+Footer service icons (Gains, Vela, Forex Factory, GMX, Render, Bitpin,
+Hyperliquid, Lighter, Reown, Arbitrum Sepolia) are shown without a canvas
+behind them (owner request, 2026-12-04); no CSS color filters. Hyperliquid was
+restored to the footer on 2026-12-04. Where a brand publishes separate artwork
+for light and dark backgrounds, both files ship and the site theme selects one:
+*-logo-on-dark.svg is shown in the dark theme, *-logo-on-light.svg (or the
+original file) in the light theme. Gains, GMX and Bitpin publish one colour
+mark used on both themes. Forex Factory: only the owner-supplied logo exists
+here; forexfactory.com was not reachable for automated retrieval (Cloudflare
+check, 2026-12-04), so the same file is shown on both themes until the owner
+supplies a light version. DePay
 remains the checkout payment widget and is no longer listed in the footer.
 Community destinations remain owner-configured. No Telegram, Discord or
 Instagram destination ownership is verified by these assets or URL validators.
@@ -62,7 +69,7 @@ path (first path) is preserved unchanged; the wordmark paths are omitted.
 hyperliquid-mark.svg: the mark alone in Hyperliquid's mint #97FCE4 (platform
 motion orb). hyperliquid-logo.svg: the same mark on Hyperliquid's dark teal
 #072723 rounded square, as in its app icon, so it reads on light and dark
-footers (footer service listing). Hyperliquid's public API is one of the three
+footers (footer service listing). Hyperliquid's public API is one of the five
 Open Oracle price inputs (ADR 0059); the listing does not indicate a commercial
 agreement, a trading or liquidity integration, or an endorsement.
 Hyperliquid trademark/brand guidelines apply.
@@ -71,7 +78,7 @@ GMX: official brand repository https://github.com/gmx-io/gmx-assets
 Original: GMX-Assets/SVG/GMX_LOGO ONLY.svg. Path and gradient preserved;
 the transparent artboard, clip path and nested transforms are flattened into
 one equivalent translate with a tight viewBox. No artwork traced or recolored.
-GMX's public oracle API is one of the three Open Oracle price inputs (ADR 0059);
+GMX's public oracle API is one of the five Open Oracle price inputs (ADR 0059, ADR 0080);
 the footer listing does not indicate a commercial agreement or an endorsement.
 GMX trademark/brand guidelines apply.
 
@@ -82,3 +89,37 @@ official brand kit, https://arbitrum.io/brand-kit, which the owner supplied as a
 reference on 2026-11-28). Shown as arbitrum-logo.svg for the Arbitrum Sepolia network that
 records Openfund certificates and trades (ADR 0063). It does not indicate a partnership or
 endorsement. Arbitrum trademark/brand guidelines apply.
+
+Theme variants added 2026-12-04 (files byte-identical to the source unless noted):
+- arbitrum-logo-on-dark.svg: https://arbitrum.io/brandkit/icon_white.svg
+  (official white icon, unchanged). Light theme keeps arbitrum-logo.svg
+  (https://arbitrum.io/assets/arbitrum/logo_color.svg, unchanged).
+- render-logo-on-dark.svg / render-logo-on-light.svg: Render Brand Kit
+  (https://render.com/newsroom, "Download Brand Kit"), Logos/White and
+  Logos/Black "Render logomark". Paths unchanged; only the 800x800 artboard is
+  reduced to the mark's own 400x400 clip box (viewBox 206 194 400 400).
+- reown-logo-on-dark.svg / reown-logo-on-light.svg: the same @reown/appkit-ui
+  1.8.19 wordmark with its two theme tokens resolved to AppKit's own values
+  (dist/esm/src/utils/ThemeConstantsUtil.js): dark foregroundTertiary #363636
+  and textPrimary #FFFFFF; light #D0D0D0 and #202020. Paths unchanged.
+- vela-logo-on-dark.svg: the same upstream VELA_MARK_SVG paths with
+  currentColor resolved to white (upstream draws the mark in currentColor).
+- hyperliquid-logo-on-dark.svg / hyperliquid-logo-on-light.svg: official
+  Hyperliquid brand kit (https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit,
+  "Hyperliquid SVG format.zip"), Hyperliquid_Blob_Green.svg (#97fce4) and
+  Hyperliquid_Blob_Dark.svg (#011916). Paths unchanged; the 200x200 artboard
+  is reduced to the blob (viewBox 21.36 44 156 124). Hyper Foundation
+  trademark guidelines apply.
+- lighter-logo-on-dark.svg / lighter-logo-on-light.svg: official Lighter brand
+  kit (https://lighter.xyz/brand-kit, lighter-svg-logos.zip),
+  light_iconmark.svg (#F3F3F3) and dark_iconmark.svg (#06060C), unchanged.
+  Lighter's public API is an Open Oracle price input (ADR 0080); the listing
+  does not indicate a commercial agreement or an endorsement. Lighter
+  trademark/brand guidelines apply.
+- dydx-logo-on-dark.svg / dydx-logo-on-light.svg: official dYdX v4 web
+  repository (https://github.com/dydxprotocol/v4-web, public/logos,
+  commit 813c410434091b310407428077bb54907a8a471b), logo-mark-light.svg and
+  logo-mark-dark.svg, unchanged. The dark-theme mark is shown in the platform
+  motion orb. dYdX's public indexer is an Open Oracle price input (ADR 0080);
+  no commercial agreement or endorsement is implied. dYdX trademark/brand
+  guidelines apply.
