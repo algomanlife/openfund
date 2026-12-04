@@ -11,7 +11,9 @@ the demo engine executes on its usable composites and the public
 `/api/oracle/*` API serves them (see [Pricing service](#pricing-service)).
 The research protocol below keeps its own defaults and acceptance limits.
 Remote CI has verified public inventory, nonempty reference observations and
-provider history for all three sources, and a live service acceptance window.
+provider history for Gains, Hyperliquid and GMX, and a live service acceptance window.
+dYdX and Lighter joined the pricing service in [ADR 0080](../decisions/0080-dydx-and-lighter-price-sources.md);
+their public endpoints and joins were checked locally, not yet in a remote acceptance window.
 
 The Hyperliquid footprint analytics path and the separate dormant Solidity
 `openfund-protocol` package are unchanged.
@@ -22,6 +24,8 @@ The Hyperliquid footprint analytics path and the separate dormant Solidity
 | --- | --- | --- | --- | --- |
 | Gains | `GET https://api.gains.trade/v1/arbitrum/markets` | `GET /prices`, `index` only; preserve `mark` separately | `/markets/{dashed-symbol}/candles?interval=...&from=...&to=...` | `updatedAt`; public discovery, reference observations and provider history verified in the linked capture |
 | Hyperliquid | `POST https://api.hyperliquid.xyz/info`: `perpDexs`, `metaAndAssetCtxs` for every discovered dex, `spotMeta` | `metaAndAssetCtxs.oraclePx`; preserve `markPx`, `midPx`, funding, OI and source notional volume | `candleSnapshot`; trade OHLC stays provider-reference | Context snapshots have no documented per-price timestamp; receipt time is labelled and default-ineligible |
+| dYdX | `GET https://indexer.dydx.trade/v4/perpetualMarkets` (v4 indexer) | `oraclePrice` of `ACTIVE` `BASE-USD` perpetuals; preserve 24 h volume, open interest and next funding rate | `/v4/candles/perpetualMarkets/{ticker}?resolution=...&fromISO=...&toISO=...` | No per-market event time; receipt time is labelled and accepted for this source only |
+| Lighter | `GET https://mainnet.zklighter.elliot.ai/api/v1/orderBookDetails` | `index_price` of `active`, not frozen `perp` books; preserve mark, last trade, 24 h USDC volume and open interest | None (no public history adapter) | No per-market event time; receipt time is labelled and accepted for this source only |
 | GMX | `GET https://{arbitrum,avalanche}-api.gmxinfra.io/tokens` and `/markets` | `GET https://{arbitrum,avalanche}.gmxapi.io/v1/prices/tickers`; midpoint of `minPrice` and `maxPrice`, divided by `10^30` per whole token | Oracle API `/prices/candles?tokenSymbol=...&period=...&limit=...` | `originTs` is the oldest snapshot price timestamp, used conservatively; public catalog/ticker/history payloads verified; conservative oldest-price timing retained |
 
 GMX's whole-token API price encoding is distinct from its Oracle keeper's
@@ -62,6 +66,7 @@ Default discovery does not invent cross-source equivalence based on ticker text.
 | Gains + GMX | `DUAL_SOURCE`, renormalized quality weights, or `DIVERGENT` |
 | Hyperliquid + GMX | `DUAL_SOURCE`, renormalized quality weights, or `DIVERGENT` |
 | All three | `TRIPLE_SOURCE`, robust independently calculated composite |
+| Four or five (with dYdX and/or Lighter) | `MULTI_SOURCE` (GAACP-v2), the same robust median/MAD step over every eligible source |
 | None | `UNAVAILABLE`, or last reference explicitly `STALE` |
 
 Closed sessions produce `MARKET_CLOSED`. Two-source disagreement never proves
@@ -96,19 +101,25 @@ It exposes no signing, order, payment, account or admin operations.
 | Gains | The backend's existing Gains price socket (REST snapshot every 60 s) | `mark` | `updatedAt`; 30 s bound, 8 s half-life (last-change time) |
 | Hyperliquid | `metaAndAssetCtxs`, main perp dex only, every 3 s | `oraclePx` (thousand-unit `k` coins × 0.001) | receipt time, accepted for this source only; 9 s bound |
 | GMX | Arbitrum `/v1/prices/tickers`, every 2 s | min/max midpoint, 30-decimal whole-token encoding | `originTs` (oldest price, conservative); 15 s bound |
+| dYdX | v4 indexer `perpetualMarkets`, every 3 s (about 10 KB gzipped) | `oraclePrice` | receipt time, accepted for this source only; 9 s bound, 3 s half-life |
+| Lighter | `orderBookDetails`, every 6 s (about 430 KB uncompressed per poll) | `index_price` (`1000`-prefixed tickers × 0.001) | receipt time, accepted for this source only; 15 s bound, 5 s half-life |
 
 - **Market universe.** One composite per Gains market; Gains stays the
   catalog for symbols, sessions and specifications.
 - **Equivalence.** `buildEquivalences` joins a Gains crypto/USD market with
-  one Hyperliquid main-dex perp and one GMX Arbitrum token with a unique
-  symbol only when the member's normalized price is within 10 % (log
+  one Hyperliquid main-dex perp, one GMX Arbitrum token, one active dYdX
+  `BASE-USD` perpetual and one active Lighter perp, each with a unique
+  symbol (a duplicate symbol is rejected as `ambiguous_unit`), only when the member's normalized price is within 10 % (log
   distance) of the Gains price at build time. Forex, stocks, indices,
   commodities and stablecoins are never joined. Rules are rebuilt every
   10 minutes; the last composite survives a rebuild as the stale fallback.
-- **Policy** (`SERVICE_CONFIG`, `openfund-service-1`): weights Gains 0.4,
-  Hyperliquid 0.3, GMX 0.3; alignment window 12 s; two-source tolerance 2 %;
-  three-source hard deviation 5 %.
-- **Execution gate** (`isUsable`): `TRIPLE_SOURCE`, `DUAL_SOURCE` or
+- **Policy** (`SERVICE_CONFIG`, `openfund-service-2`, `GAACP-v2`): weights
+  Gains 0.4, Hyperliquid 0.3, GMX 0.3, dYdX 0.3, Lighter 0.3; alignment
+  window 12 s; two-source tolerance 2 %; hard deviation 5 % for three or more
+  sources. A source more than 5 % from the median is excluded only when every
+  other source carries independent evidence and agrees within 2 %; otherwise
+  the market is `DIVERGENT`. Three sources give exactly the GAACP-v1 result.
+- **Execution gate** (`isUsable`): `MULTI_SOURCE`, `TRIPLE_SOURCE`, `DUAL_SOURCE` or
   `SINGLE_SOURCE`, not stale, evaluated within 5 s. `DIVERGENT` and
   `MARKET_CLOSED` composites are kept for valuation but never executed,
   liquidated on or settled on; `STALE` and `UNAVAILABLE` age out.

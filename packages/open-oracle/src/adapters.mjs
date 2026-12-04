@@ -194,3 +194,93 @@ export class GMXAdapter extends Adapter {
     return array(response?.candles).map(c => ({ source: this.source, sourceMarketId, dataKind: 'PROVIDER_REFERENCE', semantics: 'PROVIDER_OHLC', timestamp: timestamp(c[0]), raw: c }));
   }
 }
+/**
+ * dYdX v4 public indexer. One request returns every perpetual market with its
+ * protocol oracle price (`oraclePrice`, USD). The snapshot carries no per-market
+ * event time, so observations use receipt time (allowed only by the dydx
+ * source policy, with a short age bound). Only ACTIVE markets are inventory;
+ * FINAL_SETTLEMENT markets are kept out.
+ */
+export class DydxAdapter extends Adapter {
+  constructor(options = {}) { super('dydx', options); this.url = options.url ?? 'https://indexer.dydx.trade/v4'; }
+  parse(response) {
+    const markets = response?.markets;
+    if (!markets || typeof markets !== 'object' || Array.isArray(markets)) throw new ProviderError('SCHEMA_INVALID');
+    return Object.values(markets);
+  }
+  metadata(m, i) {
+    const ticker = typeof m?.ticker === 'string' ? m.ticker : null, [base, quote] = ticker?.split('-') ?? [];
+    return { sourceMarketId: ticker ?? `unresolved:${i}`, symbol: ticker, coin: base ?? null, baseAsset: base ?? null,
+      quoteAsset: quote === 'USD' ? 'USD' : null, assetClass: 'CRYPTO', instrumentType: 'PERPETUAL_UNDERLYING', unit: base ?? null,
+      priceDecimals: 24, identityVerified: Boolean(ticker && base && quote === 'USD' && m.status === 'ACTIVE'),
+      semantics: 'UNDERLYING_REFERENCE', delisted: m?.status !== 'ACTIVE', marketHours: null, raw: m,
+      identityEvidence: 'dYdX v4 indexer perpetual ticker BASE-USD with the protocol oracle price; source-scoped identity only' };
+  }
+  async discover(signal) {
+    this.inventoryComplete = false;
+    const markets = this.parse(await this.transport.request(`${this.url}/perpetualMarkets`, undefined, signal));
+    this.inventory = markets.map((m, i) => this.metadata(m, i)).filter(m => !m.delisted);
+    this.inventoryComplete = true; return this.inventory;
+  }
+  async snapshot(signal) {
+    const out = [];
+    for (const m of this.parse(await this.transport.request(`${this.url}/perpetualMarkets`, undefined, signal))) {
+      if (m?.status !== 'ACTIVE') continue;
+      try {
+        out.push(this.observation(String(m.ticker), m.oraclePrice, undefined, m, { microstructure: {
+          markPrice: null, lastTradePrice: null, sourceVolume: m.volume24H ?? null, volumeDefinition: '24h_USD_NOTIONAL',
+          openInterest: m.openInterest ?? null, fundingRate: m.nextFundingRate ?? null } }));
+      } catch (error) { this.error(error, m?.ticker); }
+    }
+    return out;
+  }
+  async historical(sourceMarketId, { from, to, interval = '1m', signal } = {}) {
+    const resolution = { '1m': '1MIN', '5m': '5MINS', '15m': '15MINS', '30m': '30MINS', '1h': '1HOUR', '4h': '4HOURS', '1d': '1DAY' }[interval];
+    if (!resolution || !(from > 0 && to >= from)) throw new Error('unsupported_history_request');
+    const response = await this.transport.request(`${this.url}/candles/perpetualMarkets/${encodeURIComponent(sourceMarketId)}?resolution=${resolution}&fromISO=${new Date(from).toISOString()}&toISO=${new Date(to).toISOString()}`, undefined, signal);
+    return array(response?.candles).map(c => ({ source: this.source, sourceMarketId, dataKind: 'PROVIDER_REFERENCE', semantics: 'TRADE_OHLC', timestamp: timestamp(c.startedAt), raw: c }));
+  }
+}
+/**
+ * Lighter public REST API. `orderBookDetails` returns every perpetual market
+ * with its `index_price` (the underlying reference) and `mark_price`. The
+ * snapshot has no per-market event time, so observations use receipt time
+ * (allowed only by the lighter source policy). Lighter quotes in USDC; the
+ * index price is the USD underlying reference, as Hyperliquid's oracle price.
+ * Tickers such as 1000PEPE are quoted per 1,000 units.
+ */
+export class LighterAdapter extends Adapter {
+  constructor(options = {}) { super('lighter', options); this.url = options.url ?? 'https://mainnet.zklighter.elliot.ai/api/v1';
+    this.capabilities = { ...this.capabilities, historical: 'NONE' }; }
+  parse(response) {
+    if (!Array.isArray(response?.order_book_details)) throw new ProviderError('SCHEMA_INVALID');
+    return response.order_book_details;
+  }
+  metadata(m, i) {
+    const symbol = typeof m?.symbol === 'string' ? m.symbol : null, id = Number.isInteger(m?.market_id) ? m.market_id : null;
+    return { sourceMarketId: id === null ? `unresolved:${i}` : String(id), symbol, coin: symbol, baseAsset: symbol,
+      quoteAsset: 'USD', assetClass: 'UNKNOWN', instrumentType: 'PERPETUAL_UNDERLYING', unit: symbol, priceDecimals: 24,
+      identityVerified: Boolean(symbol && id !== null && m.market_type === 'perp' && m.status === 'active' && !m.is_frozen),
+      semantics: 'UNDERLYING_REFERENCE', delisted: m?.status !== 'active' || Boolean(m?.is_frozen), marketHours: null, raw: m,
+      identityEvidence: 'Lighter perp market_id with its USD index price; source-scoped identity only' };
+  }
+  async discover(signal) {
+    this.inventoryComplete = false;
+    this.inventory = this.parse(await this.transport.request(`${this.url}/orderBookDetails`, undefined, signal))
+      .filter(m => m?.market_type === 'perp').map((m, i) => this.metadata(m, i)).filter(m => !m.delisted);
+    this.inventoryComplete = true; return this.inventory;
+  }
+  async snapshot(signal) {
+    const out = [];
+    for (const m of this.parse(await this.transport.request(`${this.url}/orderBookDetails`, undefined, signal))) {
+      if (m?.market_type !== 'perp' || m.status !== 'active' || m.is_frozen) continue;
+      try {
+        out.push(this.observation(String(m.market_id), String(m.index_price), undefined, m, { microstructure: {
+          markPrice: m.mark_price ?? null, lastTradePrice: m.last_trade_price ?? null,
+          sourceVolume: m.daily_quote_token_volume ?? null, volumeDefinition: '24h_USDC_NOTIONAL', openInterest: m.open_interest ?? null } }));
+      } catch (error) { this.error(error, m?.market_id); }
+    }
+    return out;
+  }
+  async historical() { throw new Error('unsupported_history_request'); }
+}

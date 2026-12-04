@@ -84,6 +84,8 @@ export const zhCN: Record<string, string> = {
   'Gains Network — Open Oracle price source and market data': 'Gains Network — Open Oracle 价格来源与市场数据',
   'Hyperliquid — Open Oracle price source': 'Hyperliquid — Open Oracle 价格来源',
   'GMX — Open Oracle price source': 'GMX — Open Oracle 价格来源',
+  'dYdX — Open Oracle price source': 'dYdX — Open Oracle 价格来源',
+  'Lighter — Open Oracle price source': 'Lighter — Open Oracle 价格来源',
   'Vela by LuxAlgo — chart engine': 'Vela by LuxAlgo — 图表引擎',
   'Traders talk on': '交易者社区：',
   'Coming Soon': '即将推出',

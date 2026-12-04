@@ -238,7 +238,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'terminal-assets', category: 'terminal', sort: 2,
     question: text('What assets can I trade?', 'چه دارایی‌هایی می‌توانم معامله کنم؟'),
-    answer: text('Markets come from Gains Network metadata and are grouped into crypto, forex, stocks, indices and commodities — around 488 symbols. Prices are Open Oracle composites: crypto markets combine Gains, Hyperliquid and GMX, other markets use Gains. The available list and each market’s status can change, so check the terminal.', 'بازارها از مشخصات Gains Network می‌آیند و در دسته‌های رمزارز، فارکس، سهام، شاخص و کالا گروه‌بندی می‌شوند — حدود ۴۸۸ نماد. قیمت‌ها، قیمت ترکیبی Open Oracle است: بازارهای رمزارز از Gains، Hyperliquid و GMX تجمیع می‌شوند و سایر بازارها از Gains. فهرستِ در دسترس و وضعیت هر بازار می‌تواند تغییر کند، پس در ترمینال بررسی کن.'),
+    answer: text('Markets come from Gains Network metadata and are grouped into crypto, forex, stocks, indices and commodities — around 488 symbols. Prices are Open Oracle composites: crypto markets combine Gains, Hyperliquid, GMX, dYdX and Lighter, other markets use Gains. The available list and each market’s status can change, so check the terminal.', 'بازارها از مشخصات Gains Network می‌آیند و در دسته‌های رمزارز، فارکس، سهام، شاخص و کالا گروه‌بندی می‌شوند — حدود ۴۸۸ نماد. قیمت‌ها، قیمت ترکیبی Open Oracle است: بازارهای رمزارز از Gains، Hyperliquid، GMX، dYdX و Lighter تجمیع می‌شوند و سایر بازارها از Gains. فهرستِ در دسترس و وضعیت هر بازار می‌تواند تغییر کند، پس در ترمینال بررسی کن.'),
     links: [
       { target: { kind: 'page', slug: 'markets' }, label: text('Markets directory', 'فهرست بازارها') },
       { target: { kind: 'lesson', slug: 'mark-price-vs-index-price' }, label: text('Mark price vs index price', 'قیمت مرجع در برابر قیمت شاخص') },
@@ -272,7 +272,7 @@ export const faqItems: FaqItemContent[] = [
     ] },
   { key: 'terminal-data-freshness', category: 'terminal', sort: 7,
     question: text('Is the terminal data live or delayed?', 'دادهٔ ترمینال زنده است یا با تأخیر؟'),
-    answer: text('Prices are live Open Oracle composites of Gains, Hyperliquid and GMX. The price sources do not provide order-book depth, open interest or a trade tape, and the terminal shows those as unavailable rather than inventing values for them.', 'قیمت‌ها، قیمت ترکیبی زندهٔ Open Oracle از Gains، Hyperliquid و GMX است. منابع قیمت، عمق دفتر سفارش، بهرهٔ باز و نوار معاملات را فراهم نمی‌کند و ترمینال این‌ها را «در دسترس نیست» نشان می‌دهد و برایشان مقدارِ ساختگی نمی‌سازد.'),
+    answer: text('Prices are live Open Oracle composites of Gains, Hyperliquid, GMX, dYdX and Lighter. The price sources do not provide order-book depth, open interest or a trade tape, and the terminal shows those as unavailable rather than inventing values for them.', 'قیمت‌ها، قیمت ترکیبی زندهٔ Open Oracle از Gains، Hyperliquid، GMX، dYdX و Lighter است. منابع قیمت، عمق دفتر سفارش، بهرهٔ باز و نوار معاملات را فراهم نمی‌کند و ترمینال این‌ها را «در دسترس نیست» نشان می‌دهد و برایشان مقدارِ ساختگی نمی‌سازد.'),
     links: [
       { target: { kind: 'glossary', slug: 'open-interest' }, label: text('Open interest', 'بهرهٔ باز') },
       { target: { kind: 'lesson', slug: 'perps-how-they-work' }, label: text('How perpetuals work', 'معاملات دائمی چگونه کار می‌کنند') },

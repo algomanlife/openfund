@@ -84,6 +84,8 @@ export const es: Record<string, string> = {
   'Gains Network — Open Oracle price source and market data': 'Gains Network — fuente de precios de Open Oracle y datos de mercado',
   'Hyperliquid — Open Oracle price source': 'Hyperliquid — fuente de precios de Open Oracle',
   'GMX — Open Oracle price source': 'GMX — fuente de precios de Open Oracle',
+  'dYdX — Open Oracle price source': 'dYdX — fuente de precios de Open Oracle',
+  'Lighter — Open Oracle price source': 'Lighter — fuente de precios de Open Oracle',
   'Vela by LuxAlgo — chart engine': 'Vela by LuxAlgo — motor de gráficos',
   'Traders talk on': 'Los traders conversan en',
   'Coming Soon': 'Próximamente',

@@ -84,6 +84,8 @@ export const ru: Record<string, string> = {
   'Gains Network — Open Oracle price source and market data': 'Gains Network — источник цен Open Oracle и рыночных данных',
   'Hyperliquid — Open Oracle price source': 'Hyperliquid — источник цен Open Oracle',
   'GMX — Open Oracle price source': 'GMX — источник цен Open Oracle',
+  'dYdX — Open Oracle price source': 'dYdX — источник цен Open Oracle',
+  'Lighter — Open Oracle price source': 'Lighter — источник цен Open Oracle',
   'Vela by LuxAlgo — chart engine': 'Vela by LuxAlgo — движок графиков',
   'Traders talk on': 'Сообщество трейдеров в',
   'Coming Soon': 'Скоро',

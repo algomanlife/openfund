@@ -79,3 +79,22 @@ test('per-source publication policies and clock-skew validation', () => {
   assert.equal(calculatePrice('BTC/USD', [o()], TIME + 15000, config).pricingMode, 'SINGLE_SOURCE');
   assert.equal(calculatePrice('BTC/USD', [o('gains', '100', TIME, { receivedAt: TIME - 2000 })], TIME).sources[0].exclusionReason, 'clock_skew');
 });
+
+test('GAACP-v2: four or more agreeing sources are MULTI_SOURCE with full coverage; an unconfirmed outlier still blocks', () => {
+  const five = ['gains', 'hyperliquid', 'gmx', 'dydx', 'lighter'];
+  const agree = calculatePrice('BTC/USD', five.map((s, i) => o(s, String(100 + i * 0.01))), TIME, DEFAULT_CONFIG, null, 'OPEN', 5);
+  assert.equal(agree.pricingMode, 'MULTI_SOURCE'); assert.equal(agree.eligibleSourceCount, 5); assert.ok(agree.price !== null);
+  // One source 10% away without independent evidence on its peers: divergent, never silently dropped.
+  const outlier = calculatePrice('BTC/USD', five.map(s => o(s, s === 'lighter' ? '110' : '100')), TIME, DEFAULT_CONFIG, null, 'OPEN', 5);
+  assert.equal(outlier.pricingMode, 'DIVERGENT'); assert.equal(outlier.price, null);
+  // With independent evidence and agreeing peers the outlier is excluded and the rest still price.
+  const evidence = { independentEvidence: 'separate operators and oracle paths (test)' };
+  const confirmed = calculatePrice('BTC/USD', five.map(s => o(s, s === 'lighter' ? '110' : '100', TIME, evidence)), TIME, DEFAULT_CONFIG, null, 'OPEN', 5);
+  assert.equal(confirmed.sources.find(c => c.source === 'lighter').exclusionReason, 'independently_confirmed_outlier');
+  assert.equal(confirmed.pricingMode, 'MULTI_SOURCE'); assert.equal(confirmed.eligibleSourceCount, 4);
+});
+
+test('GAACP-v2 keeps the v1 result for three sources', () => {
+  const three = calculatePrice('BTC/USD', [o('gains', '100'), o('hyperliquid', '100.2'), o('gmx', '99.9')], TIME);
+  assert.equal(three.pricingMode, 'TRIPLE_SOURCE'); assert.equal(three.eligibleSourceCount, 3);
+});

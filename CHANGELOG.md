@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Open Oracle adds dYdX and Lighter as price sources (ADR 0080, owner request 2026-12-04):
+  - the dYdX v4 indexer `oraclePrice` and the Lighter `index_price` join active crypto USD perpetuals to Gains markets, with the same 10 % price confirmation;
+  - pricing is now GAACP-v2: four or five eligible sources publish `MULTI_SOURCE`, and three sources give the same result as before;
+  - every page that lists the price sources now names all five, in every locale, and the retired copy defaults are registered.
+- Footer and platform logos (owner request, 2026-12-04):
+  - the white boxes behind the footer service logos are removed;
+  - brands that publish separate light and dark artwork show the matching file per theme: Vela, Render, Reown, Arbitrum, Hyperliquid and Lighter;
+  - Hyperliquid is back in the footer and Lighter is added;
+  - the platform section gains animated dYdX and Lighter orbs next to Gains, Hyperliquid and GMX.
+
 - Repository review fixes (issues #339–#353, by Claude): the rate limiter now runs before the auth middleware on 38 routes, so unauthenticated floods get 429 before any session lookup (a test rejects auth-first routes); the product router uses `routeLimit` directly. Public pages are served to clients that accept anything (`*/*`, no `Accept`, `HEAD`), so link previews and the wallet SDK's probe no longer get a JSON 404. The `/cms` proxy allowlists `developer_docs`, so the Developers page can show published docs. The Persian referral title is the full heading instead of stopping on a dangling connective. Tooling: the upstream watcher sends the GitHub token to `api.github.com` only; the PR-description check strips HTML comments until stable; Coinbase CDP SDK 1.64 (zod 4) in the web app and ws 8.23 in the capacity harness. Tests: HTTP and browser suites no longer fall back to port 8080 (the official local app) outside CI; the controlled-checkout test starts from a clean state; the typography check waits for Dastkhat in Backstage.
 
 - Security triage of the open GitHub alerts: authenticated account, portfolio, trading-state, purchase, invoice, withdrawal and reward reads that had no rate limit now allow 240 requests per minute per IP and path; the per-route `limit(n)` is built on express-rate-limit with the same shared counters, so code scanning can see it. The pre-paint script lookup matches `<script>` case-insensitively (no behaviour change). Open Trade's build tools use tar 8.0.2 and ws 8.23 (npm audit: 0 vulnerabilities); packaging verified.

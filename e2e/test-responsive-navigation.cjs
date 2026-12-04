@@ -188,17 +188,17 @@ async function challengesPage(browser) {
     check(`${tag}: Telegram destination`, (await telegram.evaluateAll(links => links.map(a => a.getAttribute('href')))).every(href => href === TELEGRAM));
     check(`${tag}: safe external link`, (await telegram.evaluateAll(links => links.every(a => a.target === '_blank' && a.rel === 'noopener noreferrer'))));
     check(`${tag}: official Telegram icon`, await page.locator('.telegram-community img[src$="telegram-logo.svg"]').count() === 2);
-    // Eight providers (ADR 0063 Arbitrum Sepolia; Reown replaces Hyperliquid, 2026-12-03), balanced rows
+    // Ten providers (ADR 0063 Arbitrum Sepolia; Hyperliquid restored and Lighter added, 2026-12-04), balanced rows
     const credits = await page.locator('.credits-row > a').evaluateAll(cards => cards.map(card => ({ name: card.querySelector('b')?.textContent, href: card.getAttribute('href'), top: Math.round(card.getBoundingClientRect().top), desc: card.querySelector('.service-description')?.textContent })));
-    check(`${tag}: eight service providers`, credits.length === 8, credits.map(c => c.name).join(','));
+    check(`${tag}: ten service providers`, credits.length === 10, credits.map(c => c.name).join(','));
     const rw = credits.find(c => c.name === 'Reown');
     check(`${tag}: Reown card links to reown.com`, rw?.href === 'https://reown.com');
-    check(`${tag}: no Hyperliquid credit`, !credits.some(c => c.name === 'Hyperliquid'));
+    check(`${tag}: Hyperliquid and Lighter credits`, credits.some(c => c.name === 'Hyperliquid' && c.href === 'https://hyperliquid.xyz') && credits.some(c => c.name === 'Lighter' && c.href === 'https://lighter.xyz'));
     const rows = Object.values(credits.reduce((acc, c) => ((acc[c.top] = (acc[c.top] || 0) + 1), acc), {}));
     if (width >= 1280) check(`${tag}: one provider row on desktop`, rows.length === 1, rows.join('/'));
     check(`${tag}: no orphaned provider`, rows.length === 1 || Math.min(...rows) > 1, rows.join('/'));
     check(`${tag}: provider logos load`, await page.locator('.credits-row img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0)));
-    // Task 03: three-platform orbs replace the static Gains mark
+    // Five Open Oracle source orbs (ADR 0059, ADR 0080) replace the static Gains mark
     const orbs = await page.locator('.platform-orbs').evaluate(el => {
       const box = el.getBoundingClientRect(), card = el.closest('article').getBoundingClientRect();
       const imgs = [...el.querySelectorAll('img')];
@@ -208,9 +208,9 @@ async function challengesPage(browser) {
         logoTransform: imgs.every(img => ['none', ''].includes(getComputedStyle(img).transform)),
         links: [...el.querySelectorAll('.platform-orb')].map(orb => orb.tagName === 'A' && orb.target === '_blank' && /noopener/.test(orb.rel) ? new URL(orb.href).host : null) };
     });
-    check(`${tag}: three platform logos`, orbs.names.join(',') === 'Gains,Hyperliquid,GMX', orbs.names.join(','));
+    check(`${tag}: five platform logos`, orbs.names.join(',') === 'Gains,Hyperliquid,GMX,dYdX,Lighter', orbs.names.join(','));
     check(`${tag}: orb logos load`, orbs.loaded);
-    check(`${tag}: every orb links to its provider`, orbs.links.join(',') === 'gains.trade,hyperliquid.xyz,gmx.io', orbs.links.join(','));
+    check(`${tag}: every orb links to its provider`, orbs.links.join(',') === 'gains.trade,hyperliquid.xyz,gmx.io,dydx.xyz,lighter.xyz', orbs.links.join(','));
     check(`${tag}: motion stays inside its card`, orbs.inside);
     check(`${tag}: orbs animate`, orbs.animated);
     check(`${tag}: logos are not rotated or distorted`, orbs.logoTransform);
@@ -230,7 +230,7 @@ async function challengesPage(browser) {
   const page = await context.newPage();
   await page.goto(`${BASE}/en/challenges`, { waitUntil: 'domcontentloaded' });
   await page.locator('.platform-orbs').waitFor({ timeout: 30000 }); await page.waitForTimeout(800);
-  check('reduced motion: orbs static and visible', await page.locator('.platform-orb').evaluateAll(orbs => orbs.length === 3 && orbs.every(orb => getComputedStyle(orb).animationName === 'none' && orb.getBoundingClientRect().width > 0)));
+  check('reduced motion: orbs static and visible', await page.locator('.platform-orb').evaluateAll(orbs => orbs.length === 5 && orbs.every(orb => getComputedStyle(orb).animationName === 'none' && orb.getBoundingClientRect().width > 0)));
   await context.close();
   // light theme readability of footer names and community action
   const light = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });

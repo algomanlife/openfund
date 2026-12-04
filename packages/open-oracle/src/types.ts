@@ -1,5 +1,5 @@
-export type Source = 'gains' | 'hyperliquid' | 'gmx';
-export type PricingMode = 'TRIPLE_SOURCE' | 'DUAL_SOURCE' | 'SINGLE_SOURCE' | 'DIVERGENT' | 'STALE' | 'UNAVAILABLE' | 'MARKET_CLOSED';
+export type Source = 'gains' | 'hyperliquid' | 'gmx' | 'dydx' | 'lighter';
+export type PricingMode = 'MULTI_SOURCE' | 'TRIPLE_SOURCE' | 'DUAL_SOURCE' | 'SINGLE_SOURCE' | 'DIVERGENT' | 'STALE' | 'UNAVAILABLE' | 'MARKET_CLOSED';
 export interface Observation {
   source: Source; sourceMarketId: string; marketId: string; price: string; rawPrice?: string;
   timestamp: number; receivedAt: number; timestampKind: 'PROVIDER' | 'RECEIPT';
@@ -10,7 +10,7 @@ export interface Observation {
 }
 export interface OracleConfig {
   version: string; algorithmVersion: string; confidenceVersion: string;
-  baseWeights: Record<Source, string>; halfLifeMs: number; maxAgeMs: number;
+  baseWeights: Partial<Record<Source, string>>; halfLifeMs: number; maxAgeMs: number;
   maxAlignmentMs: number; sigmaFloor: string; huberK: string;
   dualTolerance: string; hardDeviation: string; allowReceiptTimestamps: boolean;
   reliabilityWindowMs: number; watermarkMs: number;

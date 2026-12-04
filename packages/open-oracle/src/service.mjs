@@ -8,8 +8,8 @@ import { setTimeout as delay } from 'node:timers/promises';
  * Openfund pricing service: the long-running form of Open Oracle.
  *
  * Gains observations are pushed in by the host (the backend already holds
- * the Gains price socket) or polled through a GainsAdapter. Hyperliquid and
- * GMX are polled within a fixed request budget. Every `evaluateMs` the
+ * the Gains price socket) or polled through a GainsAdapter. Hyperliquid,
+ * GMX, dYdX and Lighter are polled within a fixed request budget. Every `evaluateMs` the
  * engine computes one composite per Gains market; joined crypto markets use
  * the price-confirmed equivalences from `buildEquivalences`, every other
  * market is honestly single-source. Composites are published per Gains
@@ -20,18 +20,25 @@ import { setTimeout as delay } from 'node:timers/promises';
  * for execution.
  */
 export const SERVICE_CONFIG = Object.freeze({
-  ...DEFAULT_CONFIG, version: 'openfund-service-1',
+  ...DEFAULT_CONFIG, version: 'openfund-service-2',
   halfLifeMs: 4000, maxAgeMs: 15000, maxAlignmentMs: 12000,
   dualTolerance: '0.02', hardDeviation: '0.05', allowReceiptTimestamps: false,
   sourcePolicies: Object.freeze({
     // Hyperliquid's public context snapshot has no event time; receipt time is accepted only for it, with a short age bound.
     hyperliquid: Object.freeze({ halfLifeMs: 3000, maxAgeMs: 9000, allowReceiptTimestamps: true }),
+    // dYdX (indexer oracle price) and Lighter (index price) snapshots carry no event time either: receipt time, short bounds.
+    // Lighter's full catalog is ~430 KB per poll, so it is polled every 6 s and allowed a longer age.
+    dydx: Object.freeze({ halfLifeMs: 3000, maxAgeMs: 9000, allowReceiptTimestamps: true }),
+    lighter: Object.freeze({ halfLifeMs: 5000, maxAgeMs: 15000, allowReceiptTimestamps: true }),
     // Gains `updatedAt` is the time of the last change, so an unchanged quote ages while still current (live p90 ≈ 14 s):
     // a longer bound, with weight halving every 8 s so fresher sources dominate.
     gains: Object.freeze({ halfLifeMs: 8000, maxAgeMs: 30000 }),
   }),
 });
-export const USABLE_MODES = Object.freeze(new Set(['TRIPLE_SOURCE', 'DUAL_SOURCE', 'SINGLE_SOURCE']));
+export const USABLE_MODES = Object.freeze(new Set(['MULTI_SOURCE', 'TRIPLE_SOURCE', 'DUAL_SOURCE', 'SINGLE_SOURCE']));
+/** Polled providers joined to Gains markets (Gains itself is the reference catalog). */
+export const EXTERNAL_SOURCES = Object.freeze(['hyperliquid', 'gmx', 'dydx', 'lighter']);
+const externalState = () => ({ inventory: [], discoveredAt: 0, latest: new Map(), observations: [], polls: 0, failures: 0, lastPollAt: 0, lastError: null });
 /** Execution gate: a fresh, non-stale composite in a usable mode. */
 export function isUsable(record, now = Date.now(), maxAgeMs = 5000) {
   return Boolean(record && record.price !== null && !record.stale && USABLE_MODES.has(record.mode) && now - record.at <= maxAgeMs);
@@ -41,14 +48,13 @@ const positiveString = value => { if (value === null || value === undefined) ret
 
 export class OpenOracleService {
   constructor({ adapters = {}, config = SERVICE_CONFIG, now = Date.now, evaluateMs = 1000,
-    pollMs = { gains: 2000, hyperliquid: 3000, gmx: 2000 }, rediscoverMs = 600000, gmxNetwork = 'arbitrum',
+    pollMs = { gains: 2000, hyperliquid: 3000, gmx: 2000, dydx: 3000, lighter: 6000 }, rediscoverMs = 600000, gmxNetwork = 'arbitrum',
     maxDeviation = '0.1', logger = console } = {}) {
     validateConfig(config);
     Object.assign(this, { adapters, config, now, evaluateMs, pollMs, rediscoverMs, gmxNetwork, maxDeviation, logger });
     this.catalog = new Map();        // Gains symbol → adapter-shaped inventory metadata
     this.gainsLatest = new Map();    // Gains symbol → last observation
-    this.external = { hyperliquid: { inventory: [], discoveredAt: 0, latest: new Map(), observations: [], polls: 0, failures: 0, lastPollAt: 0, lastError: null },
-      gmx: { inventory: [], discoveredAt: 0, latest: new Map(), observations: [], polls: 0, failures: 0, lastPollAt: 0, lastError: null } };
+    this.external = Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, externalState()]));
     this.records = new Map(); this.listeners = new Set(); this.rules = []; this.rejected = [];
     this.awaitingPrice = new Set(); // markets the last rebuild could not confirm for lack of an input price
     this.engine = null; this.registry = null; this.idToSymbol = new Map();
@@ -87,7 +93,7 @@ export class OpenOracleService {
   start() {
     if (!this.stopped) return this;
     this.stopped = false; this.startedAt = this.now(); this.controller = new AbortController();
-    for (const source of ['gains', 'hyperliquid', 'gmx']) if (this.adapters[source]) this.#loop(source).catch(() => {});
+    for (const source of ['gains', ...EXTERNAL_SOURCES]) if (this.adapters[source]) this.#loop(source).catch(() => {});
     this.timer = setInterval(() => { try { this.tick(); } catch (error) { this.logger.error?.('[open-oracle] evaluation', error.message); } }, this.evaluateMs);
     this.timer.unref?.();
     return this;
@@ -138,12 +144,12 @@ export class OpenOracleService {
   rebuild() {
     const at = this.now(), gains = [...this.catalog.values()];
     const { rules, rejected } = buildEquivalences(
-      { gains, hyperliquid: this.external.hyperliquid.inventory, gmx: this.external.gmx.inventory },
-      { gains: new Map([...this.gainsLatest].map(([k, o]) => [k, o.price])), hyperliquid: this.external.hyperliquid.latest, gmx: this.external.gmx.latest },
+      { gains, ...Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, this.external[source].inventory])) },
+      { gains: new Map([...this.gainsLatest].map(([k, o]) => [k, o.price])), ...Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, this.external[source].latest])) },
       { gmxNetwork: this.gmxNetwork, maxDeviation: this.maxDeviation, at });
     const registry = new MarketRegistry({ equivalences: rules, maxMarkets: 10000 });
     for (const m of gains) registry.register('gains', m);
-    const inventories = { hyperliquid: new Map(this.external.hyperliquid.inventory.map(m => [m.sourceMarketId, m])), gmx: new Map(this.external.gmx.inventory.map(m => [m.sourceMarketId, m])) };
+    const inventories = Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, new Map(this.external[source].inventory.map(m => [m.sourceMarketId, m]))]));
     for (const rule of rules) for (const member of rule.members) if (member.source !== 'gains') {
       const metadata = inventories[member.source]?.get(member.sourceMarketId);
       if (metadata) registry.register(member.source, metadata);
@@ -158,7 +164,7 @@ export class OpenOracleService {
       if (nextId) engine.prices.set(nextId, { ...price, marketId: nextId });
     }
     for (const o of this.gainsLatest.values()) try { engine.ingest(o); } catch { /* skip */ }
-    for (const source of ['hyperliquid', 'gmx']) for (const o of this.external[source].observations) if (registry.resolve(source, o.sourceMarketId)) try { engine.ingest(o); } catch { /* skip */ }
+    for (const source of EXTERNAL_SOURCES) for (const o of this.external[source].observations) if (registry.resolve(source, o.sourceMarketId)) try { engine.ingest(o); } catch { /* skip */ }
     // A market rejected only for a missing price is retried as soon as that price arrives (startup ordering).
     const awaitingPrice = new Set(rejected.filter(r => r.reason === 'no_reference_price' || r.reason === 'no_candidate_price').map(r => r.market));
     Object.assign(this, { registry, engine, idToSymbol, rules, rejected, awaitingPrice, rebuildPending: false, lastRebuildAt: at });
@@ -218,7 +224,7 @@ export class OpenOracleService {
   status() {
     const modes = {};
     for (const r of this.records.values()) modes[r.mode] = (modes[r.mode] ?? 0) + 1;
-    const members = { hyperliquid: 0, gmx: 0 };
+    const members = Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, 0]));
     for (const rule of this.rules) for (const m of rule.members) if (m.source in members) members[m.source]++;
     const external = Object.fromEntries(Object.entries(this.external).map(([source, s]) => [source, {
       enabled: Boolean(this.adapters[source]), inventory: s.inventory.length, prices: s.latest.size, polls: s.polls, failures: s.failures,

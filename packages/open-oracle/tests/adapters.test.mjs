@@ -72,3 +72,29 @@ test('GMX unwraps real catalog envelopes and explicit address-field identities',
   const inventory = await adapter.discover(); assert.equal(inventory.length, 2); assert.equal(inventory[0].identityVerified, true); assert.equal(inventory[0].tokenAddress, '0xtesteth');
   assert.equal((await adapter.snapshot())[0].price, '100');
 });
+
+test('dYdX keeps only ACTIVE BASE-USD perpetuals and prices them from oraclePrice with receipt time', async () => {
+  const { DydxAdapter } = await import('../src/adapters.mjs');
+  const body = { markets: { 'BTC-USD': { ticker: 'BTC-USD', status: 'ACTIVE', oraclePrice: '51619.5', volume24H: '10', openInterest: '1' },
+    'OLD-USD': { ticker: 'OLD-USD', status: 'FINAL_SETTLEMENT', oraclePrice: '1' }, 'BAD-USD': { ticker: 'BAD-USD', status: 'ACTIVE', oraclePrice: '0' } } };
+  const adapter = new DydxAdapter({ now: () => TIME, transport: { metrics: {}, request: async () => body } });
+  const inventory = await adapter.discover();
+  assert.deepEqual(inventory.map(m => m.sourceMarketId), ['BTC-USD', 'BAD-USD']);
+  assert.equal(inventory[0].quoteAsset, 'USD'); assert.equal(inventory[0].identityVerified, true);
+  const observations = await adapter.snapshot();
+  assert.deepEqual(observations.map(x => [x.sourceMarketId, x.price, x.timestampKind]), [['BTC-USD', '51619.5', 'RECEIPT']]);
+  assert.equal(adapter.errors[0].code, 'INVALID_PRICE');
+  await assert.rejects(new DydxAdapter({ transport: { metrics: {}, request: async () => ({ markets: [] }) } }).snapshot(), /SCHEMA_INVALID|ProviderError/);
+});
+
+test('Lighter keeps active, unfrozen perps and prices them from index_price, never mark or last trade', async () => {
+  const { LighterAdapter } = await import('../src/adapters.mjs');
+  const row = (market_id, symbol, extra = {}) => ({ market_id, symbol, market_type: 'perp', status: 'active', is_frozen: false, index_price: '100.5', mark_price: '101', last_trade_price: 102, ...extra });
+  const body = { order_book_details: [row(1, 'BTC'), row(2, 'OFF', { status: 'inactive' }), row(3, 'ICE', { is_frozen: true }), row(4, '1000PEPE', { index_price: '0.01' })] };
+  const adapter = new LighterAdapter({ now: () => TIME, transport: { metrics: {}, request: async () => body } });
+  assert.deepEqual((await adapter.discover()).map(m => [m.sourceMarketId, m.coin]), [['1', 'BTC'], ['4', '1000PEPE']]);
+  const observations = await adapter.snapshot();
+  assert.deepEqual(observations.map(x => [x.sourceMarketId, x.price, x.timestampKind]), [['1', '100.5', 'RECEIPT'], ['4', '0.01', 'RECEIPT']]);
+  assert.equal(observations[0].microstructure.markPrice, '101');
+  await assert.rejects(adapter.historical('1', { from: 1, to: 2 }), /unsupported_history_request/);
+});
