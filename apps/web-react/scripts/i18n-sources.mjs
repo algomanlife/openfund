@@ -133,7 +133,7 @@ if (process.argv.includes('--check')) {
   let failed = false
   for (const locale of LOCALES) {
     const dict = JSON.parse(readFileSync(join(root, `src/i18n/content/${locale}.json`), 'utf8'))
-    const missing = list.filter(s => dict[s] === undefined && !ui[locale].includes(JSON.stringify(s).slice(1, -1)) && !ui[locale].includes(`'${s.replace(/'/g, "\\'")}'`))
+    const missing = list.filter(s => dict[s] === undefined && !ui[locale].includes(JSON.stringify(s).slice(1, -1)) && !ui[locale].includes(`'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`))
     const empty = Object.entries(dict).filter(([, v]) => typeof v !== 'string' || !v.trim()).map(([k]) => k)
     if (missing.length || empty.length) { failed = true; console.error(`${locale}: ${missing.length} missing, ${empty.length} empty`); missing.slice(0, 20).forEach(s => console.error('  - ' + s.slice(0, 120))) }
   }

@@ -164,7 +164,7 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
       pass: pass ? { id: pass.id, plans: pass.plans, maxSizeUsd: pass.max_size_usd, status: pass.status, expiresAt: pass.expires_at, orderId: pass.purchase_order_id } : null })
   }))
 
-  router.post('/migration/requests', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/migration/requests', limit(10), requireAuth, wrap(async (req, res) => {
     if (!storage.configured) throw fail(503, 'migration_opening_soon')
     const { firmId, claimedMaxSizeUsd, fullName, email } = req.body || {}
     const contact = emailOf(email)
@@ -189,7 +189,7 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
   }))
 
   /* evidence without a file: payout certificate links and on-chain payouts */
-  router.post('/migration/requests/:id/evidence', requireAuth, limit(30), wrap(async (req, res) => {
+  router.post('/migration/requests/:id/evidence', limit(30), requireAuth, wrap(async (req, res) => {
     const r = await ownRequest(pool, req.params.id, req.user.user_id)
     if (r.status !== 'draft') throw fail(409, 'request_not_editable')
     const b = req.body || {}
@@ -219,7 +219,7 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
   }))
 
   /* evidence files: the raw body is the file (validated before storage) */
-  router.post('/migration/requests/:id/evidence/upload', requireAuth, limit(20), raw({ type: () => true, limit: MAX_EVIDENCE_BYTES }), wrap(async (req, res) => {
+  router.post('/migration/requests/:id/evidence/upload', limit(20), requireAuth, raw({ type: () => true, limit: MAX_EVIDENCE_BYTES }), wrap(async (req, res) => {
     if (!storage.configured) throw fail(503, 'migration_opening_soon')
     const r = await ownRequest(pool, req.params.id, req.user.user_id)
     if (r.status !== 'draft') throw fail(409, 'request_not_editable')
@@ -253,7 +253,7 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
     res.json({ ok: true })
   }))
 
-  router.post('/migration/requests/:id/submit', requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/migration/requests/:id/submit', limit(10), requireAuth, wrap(async (req, res) => {
     const client = await pool.connect()
     try {
       await client.query('BEGIN')

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { classify, breakingSignals, fetchUpstream, checkAll, refreshRegistry, toMarkdown, semver } from '../check-releases.mjs'
+import { classify, breakingSignals, fetchUpstream, checkAll, refreshRegistry, toMarkdown, semver, sendsGithubToken } from '../check-releases.mjs'
 
 const note = (n) => readFileSync(new URL(`./fixtures/releases/${n}.md`, import.meta.url), 'utf8')
 
@@ -85,4 +85,11 @@ test('refreshRegistry only touches latest_observed and never the installed versi
   assert.deepEqual(out.providers[0].installed, reg.providers[0].installed)
   assert.deepEqual(out.providers[0].latest_observed, { version: '1.1.0', date: '2026-11-10', reviewed: false })
   assert.ok(semver('1.2.3'))
+})
+
+test('the GitHub token is sent to the exact API host only', () => {
+  assert.equal(sendsGithubToken('https://api.github.com/repos/a/b/releases'), true)
+  assert.equal(sendsGithubToken('https://api.github.com.example.net/repos/a/b'), false)
+  assert.equal(sendsGithubToken('http://api.github.com/repos/a/b'), false)
+  assert.equal(sendsGithubToken('not a url'), false)
 })

@@ -9,7 +9,7 @@
  * footer link and /.well-known/security.txt. */
 const { chromium } = require('playwright')
 const path = require('node:path'), fs = require('node:fs'), assert = require('node:assert/strict')
-const BASE = process.env.TEST_FRONTEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const OUT = path.resolve(__dirname, '..', process.env.OUTPUT_DIR || 'output/playwright/bug-bounty')
 fs.mkdirSync(OUT, { recursive: true })
 let passed = 0

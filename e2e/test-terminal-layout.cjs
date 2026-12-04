@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const BASE = process.env.TEST_FRONTEND_URL || 'http://localhost:8080';
+const BASE = process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2));
 const AUTH = process.env.TEST_LAYOUT_AUTH === '1';
 const OUT = path.resolve(__dirname, '../output/playwright/terminal-layout' + (AUTH ? '-authenticated' : ''));
 fs.mkdirSync(OUT, {recursive: true});

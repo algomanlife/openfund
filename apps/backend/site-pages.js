@@ -323,6 +323,18 @@ export function writeResponse(out, plan) {
 }
 
 /** Express handler for HTML navigations; mounted after the static assets. */
+/* A browser navigation (Accept: text/html) gets every document response.
+   Clients that accept anything (no Accept header, or a wildcard: link previews, monitors,
+   the wallet SDK's HEAD probe) get the document only for a real page or app
+   route; API paths and unknown paths keep their JSON answers. */
+export function wantsDocument(req) {
+  const accept = req.headers.accept || ''
+  if (/text\/html/.test(accept)) return true
+  if (accept && !/\*\/\*/.test(accept)) return false
+  const { kind } = resolveDocument(req.path)
+  return kind === 'page' || kind === 'app'
+}
+
 export function siteDocuments({ templatePath, publicOrigin = null, defaultLocale = () => 'en', pool = null, csp, env = process.env }) {
   let template = null, templateAt = 0
   const shell = () => {
@@ -341,7 +353,7 @@ export function siteDocuments({ templatePath, publicOrigin = null, defaultLocale
   }
   const context = { shell, publicOrigin, verification, loadOffers, csp }
   return (req, res, next) => {
-    if ((req.method !== 'GET' && req.method !== 'HEAD') || !/text\/html/.test(req.headers.accept || '')) return next()
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || !wantsDocument(req)) return next()
     const facts = { path: req.path, url: req.originalUrl, host: req.headers.host, protocol: req.protocol, locale: choiceLocale(req.headers.cookie) || defaultLocale(req) }
     documentResponse(facts, context).then(plan => writeResponse(res, plan), next)
   }

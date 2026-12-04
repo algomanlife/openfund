@@ -7,7 +7,7 @@ import pg from 'pg'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
-const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const TOKEN = process.env.ADMIN_API_TOKEN
 let passed = 0, failed = 0
 const ok = (name, cond, extra = '') => { if (cond) { passed++; console.log('PASS -', name) } else { failed++; console.log('FAIL -', name, extra) } }

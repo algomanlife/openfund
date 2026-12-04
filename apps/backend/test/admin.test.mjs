@@ -26,7 +26,7 @@ import { confirmPurchase } from '../purchases.js'
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
 
-const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const ADMIN_TOKEN = process.env.ADMIN_API_TOKEN
 const DOMAIN = 'localhost:5173'
 let passed = 0, failed = 0

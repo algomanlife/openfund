@@ -30,9 +30,12 @@ import { adminRoutes } from '../admin.js'
 import { financialInputs } from '../economy.js'
 import { accountLineages } from '../live-funding.js'
 import { BUILT_IN_TERMS_VERSION } from '../terms.js'
+import { configureRateLimitStore } from '../rate-limit-store.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 30 })
+/* the routes carry their real limiters; widen them as SIM_TEST_MODE does on a test server */
+await configureRateLimitStore(pool, { testMode: true })
 
 /* conduct sales gate: news-dependent plans need verified calendar coverage
    (same labelled fixture the SIM_TEST_MODE server writes at start-up) */
@@ -830,6 +833,9 @@ test('A2 readiness report names what blocks payments without exposing secret val
 })
 
 test('controlled checkout and both Prop lineages use the real evaluation, review and payout engines', async () => {
+  /* each profile can be issued once per database (UNIQUE profile): a database
+     reused from an earlier run or suite already holds them, so start clean */
+  await pool.query(`DELETE FROM controlled_challenge_coupons WHERE profile IN ('instant', 'standard')`)
   const instantOwner = await newUser(), standardOwner = await newUser(), stranger = await newUser()
   const setup = (profile, user, admin = true) => call('POST', '/admin/coupons/controlled', {
     admin, body: { profile, walletAddress: user.wallet },

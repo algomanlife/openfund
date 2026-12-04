@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, offersFromPlans } from '../site-pages.js'
+import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, offersFromPlans, wantsDocument } from '../site-pages.js'
 import { errorPage, ERROR_STATUSES } from '../errors.js'
 import { PUBLIC_SITE_ROUTES, SITE_LOCALES, localesFor } from '../seo.js'
 
@@ -152,4 +152,25 @@ test('a saved language choice in the of_language cookie decides addresses withou
   const ctx = { shell: () => template, csp: "default-src 'self'" }
   const plan = await documentResponse({ path: '/', url: '/', host: 'openfi.cloud', protocol: 'https', locale: choiceLocale('of_language=ru') || 'fa' }, ctx)
   assert.equal(plan.status, 302); assert.equal(plan.headers.Location, '/ru/home'); assert.match(plan.headers.Vary, /Cookie/)
+})
+
+test('pages answer clients that accept anything (link previews, monitors, HEAD probes); API and unknown paths stay JSON', () => {
+  const req = (path, accept) => ({ path, headers: accept === undefined ? {} : { accept } })
+  assert.equal(wantsDocument(req('/fa/home', 'text/html,application/xhtml+xml')), true)
+  assert.equal(wantsDocument(req('/fa/home', '*/*')), true)
+  assert.equal(wantsDocument(req('/fa/home')), true)
+  assert.equal(wantsDocument(req('/en/prop/trade', '*/*')), true)
+  assert.equal(wantsDocument(req('/fa/home', 'application/json')), false)
+  assert.equal(wantsDocument(req('/trading/state', '*/*')), false)
+  assert.equal(wantsDocument(req('/fa/no-such-page', '*/*')), false)
+  assert.equal(wantsDocument(req('/fa/no-such-page', 'text/html')), true)
+})
+
+test('no page title stops on a dangling connective', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../seo-pages.json', import.meta.url), 'utf8')).pages
+  const cut = []
+  for (const [route, byLocale] of Object.entries(catalog)) for (const [locale, page] of Object.entries(byLocale)) {
+    if (/(?:^|\s)(?:که|و|را|and|the|who|to)$/u.test(page.title.replace(/\s*\|\s*Openfund$/, '').trim())) cut.push(`${locale}/${route}: ${page.title}`)
+  }
+  assert.deepEqual(cut, [])
 })

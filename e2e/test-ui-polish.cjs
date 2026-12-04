@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const { chooseLocale, toggleLocale } = require('./helpers/language.cjs');
-const BASE=(process.env.TEST_FRONTEND_URL||'http://localhost:8080').replace(/\/$/,'');
+const BASE=(process.env.TEST_FRONTEND_URL||(process.env.CI?'http://localhost:8080':process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080')||2))).replace(/\/$/,'');
 const OUT=path.resolve(process.env.POLISH_OUTPUT||'output/playwright/ui-polish');
 fs.mkdirSync(OUT,{recursive:true});
 /* Sharding (CI). POLISH_SHARD=i/n runs every n-th locale×theme×width

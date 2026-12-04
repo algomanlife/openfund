@@ -29,7 +29,7 @@ await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, c
   SELECT 'Forex Factory (automatic)', now() - interval '1 day', now() + interval '60 days', 0, 'sim-test-mode'
    WHERE NOT EXISTS (SELECT 1 FROM economic_calendar_coverage WHERE source='Forex Factory (automatic)' AND covers_to > now() + interval '30 days')`)
 
-const BASE = process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+const BASE = process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const DOMAIN = 'localhost:5173'
 const CHAIN = 42161
 

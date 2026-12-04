@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check, REQUIRED_SECTIONS } from './check-pr-description.mjs';
+import { check, REQUIRED_SECTIONS, stripComments } from './check-pr-description.mjs';
 
 const full = answer => REQUIRED_SECTIONS.map(name => `## ${name}\n${answer}\n`).join('\n');
 
@@ -37,4 +37,10 @@ test('titles must be Conventional Commits', () => {
   assert.equal(check(body, { title: '[Cursor] feat(cms): implement universal visual content editing' }).ok, true);
   assert.equal(check(body, { title: 'Feat/terminal chart quick trade' }).ok, false);
   assert.equal(check(body, { title: 'Update README' }).ok, false);
+});
+
+test('comment stripping is repeated until stable and drops an unterminated opener', () => {
+  assert.equal(stripComments('a<!<!-- -->-- hidden -->b'), 'ab');
+  assert.equal(stripComments('keep<!-- open'), 'keep');
+  assert.equal(stripComments('x<!-- one --> y <!-- two -->z'), 'x y z');
 });

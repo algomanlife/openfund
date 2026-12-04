@@ -26,7 +26,7 @@ const { walletInitScript, connect, signIn } = require('./helpers/wallet-ui.cjs')
 const { installMarketFixtures } = require('./helpers/market-fixtures.cjs');
 const { installPerpetualSimulation } = require('./fixtures/perpetual-simulation.cjs');
 
-const BASE = (process.env.TEST_FRONTEND_URL || process.env.TEST_BACKEND_URL || 'http://localhost:8080').replace(/\/$/, '');
+const BASE = (process.env.TEST_FRONTEND_URL || process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '');
 const OUT = path.resolve(__dirname, '../output/playwright/perpetual-simulation');
 fs.mkdirSync(OUT, { recursive: true });
 const results = [];

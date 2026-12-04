@@ -5,7 +5,7 @@
  * no particles; reduced motion shows the static Funded frame; no overflow. */
 const { chromium } = require('playwright')
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict')
-const BASE = (process.env.TEST_FRONTEND_URL || 'http://localhost:8080').replace(/\/$/, '')
+const BASE = (process.env.TEST_FRONTEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_FRONTEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))).replace(/\/$/, '')
 const OUT = path.resolve(process.env.OUTPUT_DIR || path.join(__dirname, '../output/playwright/hero-journey'))
 fs.mkdirSync(OUT, { recursive: true })
 const results = []

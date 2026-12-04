@@ -72,9 +72,13 @@ export function classify({ scheme, installed, latest, notes = [] }) {
   return { risk, action, reasons: [...new Set(reasons)] }
 }
 
+/* The token only ever goes to the GitHub API host itself (an exact hostname
+   match, not a prefix: https://api.github.com.example.net must not get it). */
+export const sendsGithubToken = url => { try { const u = new URL(url); return u.protocol === 'https:' && u.hostname === 'api.github.com' } catch { return false } }
+
 async function getJson(fetchImpl, url, token) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'openfund-upstream-watch' }
-  if (token && url.startsWith('https://api.github.com')) headers.Authorization = `Bearer ${token}`
+  if (token && sendsGithubToken(url)) headers.Authorization = `Bearer ${token}`
   const res = await fetchImpl(url, { headers })
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
   return res.json()
@@ -98,7 +102,7 @@ export async function fetchUpstream(provider, { fetchImpl = fetch, token = proce
     return { version: c.sha, date: c.commit?.committer?.date?.slice(0, 10), url: c.html_url, notes: [c.commit?.message ?? ''] }
   }
   if (w.type === 'npm') {
-    const doc = await getJson(fetchImpl, `https://registry.npmjs.org/${w.package.replace('/', '%2F')}`)
+    const doc = await getJson(fetchImpl, `https://registry.npmjs.org/${w.package.replaceAll('/', '%2F')}`)
     const latest = doc['dist-tags']?.latest
     return { version: latest, date: doc.time?.[latest]?.slice(0, 10), url: `https://www.npmjs.com/package/${w.package}/v/${latest}`, notes: [] }
   }

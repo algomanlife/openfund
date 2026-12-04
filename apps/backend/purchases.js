@@ -905,7 +905,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   }
 
   /* 2a — authoritative quote (plan price + optional coupon); creates nothing */
-  router.post('/purchases/quote', requireAuth, limit(30), wrap(async (req, res) => {
+  router.post('/purchases/quote', routeLimit(30), requireAuth, wrap(async (req, res) => {
     const { planSlug, accountSize, couponCode, dailyLossVariant = 'default' } = req.body || {}
     const { plan, size, listPrice } = await planPrice(pool, planSlug, accountSize, dailyLossVariant)
     await labQuoteCheck(pool, { plan, userId: req.user.user_id, graceMinutes: cfg().lateGraceMinutes })
@@ -920,7 +920,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
   /* 2 — create an order (server-priced snapshot; idempotent; coupon
      reservation race-safe under the coupon row lock). A 100% discount is
      provisioned here, in the same transaction, without any payment. */
-  router.post('/purchases/orders', requireAuth, limit(30), wrap(async (req, res) => {
+  router.post('/purchases/orders', routeLimit(30), requireAuth, wrap(async (req, res) => {
     const { planSlug, accountSize, idempotencyKey, couponCode, dailyLossVariant = 'default', migrationPassId = null } = req.body || {}
     const key = typeof idempotencyKey === 'string' && idempotencyKey.length <= 120 ? idempotencyKey : null
     const code = couponArg(couponCode)
@@ -1094,7 +1094,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
      the stricter per-path limit(10) */
   const verifyLimiter = limiter('purchases.verify', { windowMs: 60_000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false,
     message: { error: 'rate_limited' } })
-  router.post('/purchases/verify', verifyLimiter, requireAuth, limit(10), wrap(async (req, res) => {
+  router.post('/purchases/verify', verifyLimiter, limit(10), requireAuth, wrap(async (req, res) => {
     if (!paymentEnabled()) throw fail(403, 'purchases_disabled')
     const { orderId, txHash } = req.body || {}
     const chainId = req.body?.chainId == null ? cfg().chainId : Number(req.body.chainId)
@@ -1155,7 +1155,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
      on top of the per-path limit(); the status route is polled every 3 s */
   const intentLimiter = limiter('purchases.intent', { windowMs: 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'rate_limited' } })
   const statusLimiter = limiter('purchases.status', { windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'rate_limited' } })
-  router.post('/purchases/orders/:id/intents', intentLimiter, requireAuth, limit(20), wrap(async (req, res) => {
+  router.post('/purchases/orders/:id/intents', intentLimiter, limit(20), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'order_not_found')
     if (!(await paymentMethodSettings(pool)).wallet.enabled) throw fail(403, 'method_disabled')
     const chainId = Number(req.body?.chainId)
@@ -1199,7 +1199,7 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
      (intent + attempt) before anything else, then verify in the background.
      Closing the browser after this call loses nothing: the recovery sweep
      and the watcher continue from these records. */
-  router.post('/purchases/intents/:id/submit', intentLimiter, requireAuth, limit(20), wrap(async (req, res) => {
+  router.post('/purchases/intents/:id/submit', intentLimiter, limit(20), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'intent_not_found')
     const intent = (await pool.query(`SELECT * FROM payment_intents WHERE id=$1 AND user_id=$2`, [req.params.id, req.user.user_id])).rows[0]
     if (!intent) throw fail(404, 'intent_not_found')

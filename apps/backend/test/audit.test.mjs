@@ -131,7 +131,7 @@ test('risk observations persist peak and daily/max drawdown without inventing ch
   assert.equal(after.account.risk.basis,'sampled_equity')
 })
 test('SIWE validates URI, expiry, both product chains and atomic nonce consumption',async()=>{
-  const wallet=privateKeyToAccount(generatePrivateKey()), base=process.env.TEST_BACKEND_URL || 'http://localhost:8080'
+  const wallet=privateKeyToAccount(generatePrivateKey()), base=process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
   const post=async(path,body)=>{const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return {status:r.status,data:await r.json()}}
   async function message(patch={}) {
     const n=await post('/auth/nonce',{address:wallet.address})

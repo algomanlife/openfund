@@ -3,7 +3,9 @@ import path from 'node:path'
 import {markdown,files} from './files.mjs'
 const root=process.cwd(), problems=[]
 let links=0,images=0
-const slug=s=>s.toLowerCase().replace(/<[^>]*>/g,'').replace(/[^\p{L}\p{N}_\-\s]/gu,'').replace(/ /g,'-')
+/* tags are stripped until stable; the character filter then drops any '<' or '>' left */
+const stripTags=s=>{let p;do{p=s;s=s.replace(/<[^>]*>/g,'')}while(s!==p);return s}
+const slug=s=>stripTags(s.toLowerCase()).replace(/[^\p{L}\p{N}_\-\s]/gu,'').replace(/ /g,'-')
 function anchors(file) {
   const text=fs.readFileSync(file,'utf8').replace(/```[\s\S]*?```/g,'')
   const seen=new Map(), result=new Set()

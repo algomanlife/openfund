@@ -20,7 +20,7 @@ const { chromium } = require('playwright')
 const { generatePrivateKey, privateKeyToAccount } = require('../apps/backend/node_modules/viem/_cjs/accounts/index.js')
 const { createSiweMessage } = require('../apps/backend/node_modules/viem/_cjs/utils/siwe/createSiweMessage.js')
 
-const BASE = process.env.BASE_URL || 'http://localhost:8080'
+const BASE = process.env.BASE_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('BASE_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2))
 const host = new URL(BASE).host
 let failed = 0
 const ok = (name, cond, extra = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} - ${name}${cond ? '' : ' ' + extra}`); if (!cond) failed++ }

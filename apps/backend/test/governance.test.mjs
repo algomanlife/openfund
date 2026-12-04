@@ -87,7 +87,7 @@ test('a term creates exactly 10 seats, two per constituency, lasting six months'
   assert.equal(seats.length, 10)
   for (const k of CONSTITUENCIES) assert.equal(seats.filter((s) => s.constituency === k).length, 2)
   const c = await gov.council()
-  assert.equal(new Date(c.term.endsAt).toISOString(), '2027-08-28T12:00:00.000Z'.replace('08-28', '08-28'))
+  assert.equal(new Date(c.term.endsAt).toISOString(), '2027-08-28T12:00:00.000Z')
   assert.equal(c.seats.every((s) => s.status === 'vacant'), true)
   await assert.rejects(pool.query("INSERT INTO gov_seats (term_id, constituency, seat_no) VALUES ($1,'coach',3)", [term.id]))
   await assert.rejects(pool.query("INSERT INTO gov_seats (term_id, constituency, seat_no) VALUES ($1,'coach',1)", [term.id]))

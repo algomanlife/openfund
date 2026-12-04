@@ -23,7 +23,7 @@ import { chromium } from 'playwright'
 import { createBackstage } from '../apps/backstage/operations/server.js'
 import { createVerifier } from '../apps/backstage/operations/password.js'
 
-const site = new URL(process.env.TEST_BACKEND_URL || 'http://localhost:8080')
+const site = new URL(process.env.TEST_BACKEND_URL || (process.env.CI ? 'http://localhost:8080' : process.exit(console.error('TEST_BACKEND_URL is required outside CI: point it at a disposable test server, never the official app on :8080') || 2)))
 const cms = new URL(process.env.DIRECTUS_URL || 'http://localhost:8055')
 const db = new URL(process.env.DATABASE_URL || 'postgres://x@localhost/x')
 const loopback = u => ['localhost', '127.0.0.1'].includes(u.hostname)

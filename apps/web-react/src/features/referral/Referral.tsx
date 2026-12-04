@@ -140,7 +140,7 @@ export default function Referral() {
   const { library } = useSiteLibrary()
   const content = library.referral
 
-  return <InformationShell page="referral" title={`${content.hero.title[locale]} | Openfund`} description={content.hero.intro[locale]}>
+  return <InformationShell page="referral" title={`${content.hero.title[locale]} ${content.hero.accent[locale]} | Openfund`} description={content.hero.intro[locale]}>
     <Hero locale={locale} page="referral"
       title={content.hero.title[locale]}
       accent={content.hero.accent[locale]}
