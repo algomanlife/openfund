@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Open Bot joins the product ecosystem (owner request, 2026-12-06): a README card for Open Bot, the self-hosted alert router in its own repository ([algomanlife/open-bot](https://github.com/algomanlife/open-bot), GPL-3.0). It routes TradingView and Openfund chart alerts to the operator's own DEX accounts, uses the Openfund Vela chart, indicators and Open Oracle data, and is separate from Prop accounts. Listed as a candidate: it has no release yet.
+- Open Bot joins the product ecosystem (owner request, 2026-12-06): a README card for Open Bot, the self-hosted alert router in its own repository ([algomanlife/open-bot](https://github.com/algomanlife/open-bot), GPL-3.0). It routes TradingView and Openfund chart alerts to the operator's own DEX accounts, uses the Openfund Vela chart, indicators and Open Oracle data, and is separate from Prop accounts. It runs at [bot.openfi.cloud](https://bot.openfi.cloud) on Render (Frankfurt) with the same wallet sign-in as openfi.cloud (RainbowKit, SIWE on Arbitrum One), limited to owner wallets. Listed as a candidate: it has no release yet.
 
 - Open Oracle adds dYdX and Lighter as price sources (ADR 0080, owner request 2026-12-04):
   - the dYdX v4 indexer `oraclePrice` and the Lighter `index_price` join active crypto USD perpetuals to Gains markets, with the same 10 % price confirmation;
