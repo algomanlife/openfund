@@ -336,7 +336,7 @@ function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
     if (href) {
       (item as HTMLAnchorElement).href = href
       if (pathname === href) item.setAttribute('aria-current', 'page')
-    } else item.setAttribute('aria-disabled', 'true')
+    }
     const mark = document.createElement('img'); mark.src = productMark(product.id); mark.width = 34; mark.height = 34; mark.alt = ''
     const copy = document.createElement('span'); copy.className = 'product-copy'
     const name = document.createElement('b'); name.textContent = product.name; name.dir = 'ltr'

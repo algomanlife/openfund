@@ -5092,5 +5092,12 @@
   "One-time fee": "Frais uniques",
   "Buy challenge": "Acheter le challenge",
   "Gamified activity challenges for account holders, with cash rewards.": "Défis d’activité ludiques pour les titulaires de compte, avec récompenses en espèces.",
-  "Liquidating": "En liquidation"
+  "Liquidating": "En liquidation",
+  "Automated trading on decentralized exchanges": "Trading automatisé sur les plateformes décentralisées",
+  "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.": "Trading automatisé : les alertes TradingView et des graphiques Openfund sont acheminées vers vos propres comptes DEX.",
+  "Charting and analysis": "Graphiques et analyse",
+  "Live build": "Version en ligne",
+  "Open Bot": "Open Bot",
+  "Openfund products": "Produits Openfund",
+  "The Openfund trading app for desktop": "L’application de trading Openfund pour ordinateur"
 }

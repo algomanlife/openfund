@@ -20,12 +20,19 @@
 .openfund-header .product-switcher-toggle:focus-visible { outline: 2px solid var(--mint, #82e7bd); outline-offset: 2px; }
 
 :root .openfund-header .product-switcher .product-menu {
-  display: block; position: absolute; top: calc(100% + 14px); inset-inline-start: -10px; inset-inline-end: auto;
+  display: none; position: absolute; top: calc(100% + 14px); inset-inline-start: -10px; inset-inline-end: auto;
   width: 300px; max-width: calc(100vw - 24px); padding: 8px; z-index: 120;
   background: var(--surface, #0b100d); border: 1px solid var(--line, #ffffff26); border-radius: 14px;
   box-shadow: 0 18px 50px #0007; text-align: start;
 }
 :root .openfund-header .product-switcher .product-menu::before { display: none; }
+:root .openfund-header .product-switcher.resources-open .product-menu { display: block; }
+/* phones: the switcher sits beside the logo, so a 300 px panel anchored to it
+   would run past the viewport; anchor it to the header and span its width */
+@media (max-width: 600px) {
+  :root .openfund-header .nav > .product-switcher { position: static; }
+  :root .openfund-header .product-switcher .product-menu { top: 100%; inset-inline: 12px; width: auto; max-width: none; }
+}
 .openfund-header .product-menu-heading { display: block; padding: 6px 10px 8px; font-size: 11px; letter-spacing: .06em; color: var(--muted, #7c9185); }
 :root .openfund-header .product-menu .product-item {
   display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px;

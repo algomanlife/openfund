@@ -4763,5 +4763,12 @@
   "One-time fee": "一次性费用",
   "Buy challenge": "购买挑战",
   "Gamified activity challenges for account holders, with cash rewards.": "面向账户持有者的游戏化活动挑战，提供现金奖励。",
-  "Liquidating": "清算中"
+  "Liquidating": "清算中",
+  "Automated trading on decentralized exchanges": "在去中心化交易所上自动交易",
+  "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.": "自动交易：将 TradingView 和 Openfund 图表警报路由到您自己的 DEX 账户。",
+  "Charting and analysis": "图表与分析",
+  "Live build": "当前构建",
+  "Open Bot": "Open Bot",
+  "Openfund products": "Openfund 产品",
+  "The Openfund trading app for desktop": "Openfund 桌面交易应用"
 }
