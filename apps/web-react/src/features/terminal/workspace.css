@@ -220,9 +220,9 @@ html[dir="rtl"] .panel-tabs, html[dir="rtl"] .book-controls { direction: rtl; }
   /* main's compact ticket sizes on short screens */
   /* inset like every other ticket block (the side and order-type groups
      used to run edge to edge on phones and short screens) */
-  .side-group { padding: 6px var(--terminal-space) 0; height: auto; }
-  .side { min-height: 32px; }
-  .otype-group { margin: 6px var(--terminal-space) 0; padding: 0; height: 30px; }
+  .side-group { padding: 4px var(--terminal-space) 0; height: auto; }
+  .side { min-height: 28px; }
+  .otype-group { margin: 4px var(--terminal-space) 0; padding: 0; height: 28px; }
   .ot { padding: 0 2px; }
   .lev-head { min-height: 18px; }
   .lev-val { font-size: 15px; }
