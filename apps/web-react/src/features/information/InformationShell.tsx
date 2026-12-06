@@ -214,15 +214,17 @@ export default function InformationShell({ page, description, footer = true, nav
     <link rel="stylesheet" href={legacyStylesheet('legacy/wallet.css')} precedence="openfund" />
     <a className="skip" href="#main">{pickRecord(locale, labels.skip)}</a>
     {/* Backstage-managed announcement bar above the header; promotional popup */}
-    {header && <AnnouncementBar locale={locale} />}
-    {header && <Chrome locale={locale} part="header" nav={nav} />}
-    {header && <PromoModal locale={locale} />}
+    {header && <>
+      <AnnouncementBar locale={locale} />
+      <Chrome locale={locale} part="header" nav={nav} />
+      <PromoModal locale={locale} />
+    </>}
     <main id="main" className="info-main" tabIndex={-1} ref={setMainEl}>
       <UntranslatedNotice locale={locale} />
       {children}
     </main>
     {footer && <Chrome locale={locale} part="footer" />}
-    {header && locale === 'fa' && <BitpinTicker />}
+    {header && <>{locale === 'fa' && <BitpinTicker />}</>}
   </div>
 }
 
