@@ -42,3 +42,13 @@ test('observed historical title forms translate across every supported added loc
   assert.match(calendarTitleTranslations('RBA Deputy Gov Hauser Speaks').fa, /Hauser/)
   assert.match(calendarTitleTranslations('BOJ Core CPI y/y').fa, /BOJ/)
 })
+
+test('titles first seen in the 2026-12-06 Forex Factory week are covered in every locale', () => {
+  for (const title of ['ECB President-Designate Hernandez de Cos Speaks', 'Italian Bank Holiday', 'Eurogroup Meetings', 'ECOFIN Meetings']) {
+    const translations = calendarTitleTranslations(title)
+    assert.deepEqual(Object.keys(translations).sort(), ['ar', 'de', 'es', 'fa', 'fr', 'ru', 'zh-CN'], title)
+    assert.ok(Object.values(translations).every(v => v.trim() && v !== title), title)
+  }
+  assert.match(calendarTitleTranslations('ECB President-Designate Hernandez de Cos Speaks').fa, /Hernandez de Cos/)
+  assert.doesNotMatch(calendarTitleTranslations('ECB President Lagarde Speaks').de, /Designiert/)
+})

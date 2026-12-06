@@ -60,6 +60,7 @@ const dictionary = {
   'Inflation Expectations': ['انتظارات تورمی','توقعات التضخم','Инфляционные ожидания','通胀预期','Expectativas de inflación','Anticipations d’inflation','Inflationserwartungen'],
   'PMI': ['شاخص مدیران خرید','مؤشر مديري المشتريات','Индекс деловой активности','采购经理指数','Índice de gestores de compras','Indice des directeurs d’achat','Einkaufsmanagerindex'],
   'Meetings': ['نشست‌ها','اجتماعات','Заседания','会议','Reuniones','Réunions','Sitzungen'],
+  'Bank Holiday': ['تعطیلی بانکی','عطلة مصرفية','Банковский выходной','银行假日','Festivo bancario','Jour férié bancaire','Bankfeiertag'],
 }
 const modifiers = {
   Advance: ['پیش‌برآورد','أولي','Предварительный','初步','Avance','Estimation anticipée','Erstschätzung'],
@@ -90,6 +91,7 @@ const roles = {
   'Assist Gov': ['دستیار رئیس بانک مرکزی','مساعد محافظ البنك المركزي','Помощник главы ЦБ','央行助理行长','Gobernador adjunto','Gouverneur adjoint','Assistierender Zentralbankchef'],
   'Chairman': ['رئیس','رئيس','Председатель','主席','Presidente','Président','Vorsitzender'],
   'Gov': ['رئیس بانک مرکزی','محافظ البنك المركزي','Глава центрального банка','央行行长','Gobernador','Gouverneur','Zentralbankchef'],
+  'President-Designate': ['رئیس منتخب','الرئيس المعيّن','Назначенный президент','候任行长','Presidente designado','Président désigné','Designierter Präsident'],
   'President': ['رئیس','رئيس','Президент','行长','Presidente','Président','Präsident'],
   'Member': ['عضو','عضو','Член','委员','Miembro','Membre','Mitglied'],
   'Speaks': ['سخنرانی','خطاب','Выступление','讲话','Discurso','Discours','Rede'],
@@ -107,12 +109,12 @@ export function calendarTitleTranslations(title) {
     parts.push(modifiers[key]); value = value.slice(key.length + 1)
   }
   if (value.endsWith(' Flash Estimate')) { trailing = modifiers['Flash Estimate']; value = value.slice(0, -15) }
-  const speech = value.match(/^(?:(BOJ|BOC|BOE|RBNZ|SNB|ECB|RBA|MPC|FOMC|Buba|Fed) )?(Gov Council Member|Gov Board Member|Deputy Gov|Assist Gov|Gov|President|Chairman|Member) (.+) Speaks$/)
+  const speech = value.match(/^(?:(BOJ|BOC|BOE|RBNZ|SNB|ECB|RBA|MPC|FOMC|Buba|Fed) )?(Gov Council Member|Gov Board Member|Deputy Gov|Assist Gov|Gov|President-Designate|President|Chairman|Member) (.+) Speaks$/)
   let prefix = ''
   const maturity = value.match(/^(\d+-y) (Bond Auction|Loan Prime Rate)$/)
   if (maturity) { prefix = maturity[1]; value = maturity[2] }
   if (!dictionary[value] && !speech) {
-    const brand = value.match(/^(S&P\/CS Composite-20|Cleveland Fed|Empire State|BusinessNZ|Richmond|Westpac|Rightmove|Sentix|Philly Fed|OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM|CBI|ifo|GfK|UBS|CB|RBNZ|BOC|BOJ|RBA|FOMC|ECB|BOE|SNB|MPC|Lloyds|SECO|NAB|NFIB|RICS|HMRC|EU|ZEW|NAHB|TIC|Buba|NBB|NBS|FPC|BSI|Tankan) (.+)$/)
+    const brand = value.match(/^(S&P\/CS Composite-20|Cleveland Fed|Empire State|BusinessNZ|Richmond|Westpac|Rightmove|Sentix|Philly Fed|OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM|CBI|ifo|GfK|UBS|CB|RBNZ|BOC|BOJ|RBA|FOMC|ECB|BOE|SNB|MPC|Lloyds|SECO|NAB|NFIB|RICS|HMRC|EU|ZEW|NAHB|TIC|Buba|NBB|NBS|FPC|BSI|Tankan|Eurogroup|ECOFIN) (.+)$/)
     if (brand) { prefix = brand[1]; value = brand[2] }
   }
   while (!dictionary[value] && !speech) {
