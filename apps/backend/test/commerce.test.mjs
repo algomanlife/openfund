@@ -969,20 +969,33 @@ test('controlled checkout and both Prop lineages use the real evaluation, review
   assert.deepEqual(await accountLineages(pool, instantOwner.id), [])
 
   // Replay seven independently timestamped days of Instant profits. On
-  // weekends the separate suite server enforces its real calendar, so use
-  // closed ledger history with no live position for that worker to sweep.
+  // weekends the separate suite server enforces its real calendar, so record
+  // already-closed positions (order, position and ledger rows) with no live
+  // position for that worker to sweep. Instant payouts hold back 3% of the
+  // account and need a winning closed trade (FundingPips parity), so the
+  // history must clear 300 + the 100 minimum with real positions.
+  const weekendNet = 80
   for (let daysAgo = 0; daysAgo < 7; daysAgo++) {
     if (process.env.TEST_BACKEND_URL && inWeekend(Date.now())) {
-      await pool.query(`INSERT INTO trading_ledger (account_id,user_id,event,amount,balance_after,ts)
-        VALUES ($1,$2,'close',40,$3,now()-make_interval(days => $4))`,
-      [instant.demo_account_id, instantOwner.id, SIZE + (daysAgo + 1) * 40, daysAgo])
+      const { rows: [order] } = await pool.query(`INSERT INTO trading_orders
+        (account_id,user_id,market,side,order_type,margin,leverage,status,filled_price,created_at,updated_at)
+        VALUES ($1,$2,'BTC/USD','long','market',1250,2,'filled',50000,now()-make_interval(days => $3)-interval '1 hour',now()-make_interval(days => $3))
+        RETURNING id`, [instant.demo_account_id, instantOwner.id, daysAgo])
+      const { rows: [position] } = await pool.query(`INSERT INTO trading_positions
+        (order_id,account_id,user_id,market,side,quantity,entry_price,margin,leverage,status,exit_price,exit_reason,realized_pnl,opened_at,closed_at)
+        VALUES ($1,$2,$3,'BTC/USD','long',0.05,50000,1250,2,'closed',51600,'manual',$4,now()-make_interval(days => $5)-interval '1 hour',now()-make_interval(days => $5))
+        RETURNING id`, [order.id, instant.demo_account_id, instantOwner.id, weekendNet, daysAgo])
+      await pool.query('UPDATE trading_orders SET position_id=$2 WHERE id=$1', [order.id, position.id])
+      await pool.query(`INSERT INTO trading_ledger (account_id,user_id,position_id,event,amount,balance_after,ts)
+        VALUES ($1,$2,$3,'close',$4,$5,now()-make_interval(days => $6))`,
+      [instant.demo_account_id, instantOwner.id, position.id, weekendNet, SIZE + (daysAgo + 1) * weekendNet, daysAgo])
     } else {
       const positionId = await trade(instantOwner, instant, 51400, { margin: 500, leverage: 5, sl: 49000 })
       await pool.query(`UPDATE trading_ledger SET ts=ts-make_interval(days => $2) WHERE position_id=$1`, [positionId, daysAgo])
     }
   }
   if (process.env.TEST_BACKEND_URL && inWeekend(Date.now()))
-    await pool.query('UPDATE demo_accounts SET balance=$2, realized_pnl=280 WHERE id=$1', [instant.demo_account_id, SIZE + 280])
+    await pool.query('UPDATE demo_accounts SET balance=$2, realized_pnl=$3 WHERE id=$1', [instant.demo_account_id, SIZE + 7 * weekendNet, 7 * weekendNet])
   const fastPayout = await request(instantOwner, instant.id)
   assert.equal(fastPayout.status, 200, JSON.stringify(fastPayout.data))
   assert.equal((await review(fastPayout.data.id, 'approve')).status, 200)

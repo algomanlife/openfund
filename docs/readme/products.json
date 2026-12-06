@@ -88,10 +88,25 @@
       "highlights": [
         "The Openfund Vela chart, indicators and Open Oracle data",
         "Indicator alert rules for Gains, Hyperliquid, dYdX, GMX",
-        "Owner-wallet SIWE sign-in; GPL-3.0, separate from Prop"
+        "Landing page /:locale/open-bot; owner-wallet SIWE sign-in"
       ],
       "where": "bot.openfi.cloud",
       "href": "https://bot.openfi.cloud"
+    },
+    {
+      "id": "open-chart",
+      "name": "Open Chart",
+      "icon": "candles",
+      "state": "planned",
+      "stateNote": "not built yet",
+      "tagline": "Planned charting and analysis product, third in the Open product family.",
+      "highlights": [
+        "Listed as Soon in the header product switcher",
+        "Plan: built on the Openfund Vela chart and Open Oracle",
+        "Scope and repository not decided yet"
+      ],
+      "where": "planned",
+      "href": "docs/product/FEATURE_STATUS.md"
     },
     {
       "id": "backstage",

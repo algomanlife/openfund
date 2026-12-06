@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5157,
+    "uniqueRecords": 5188,
     "mappedCalls": 2404,
     "exceptions": 67,
     "validationFindings": 0,
@@ -625,6 +625,19 @@
         ],
         "areas": [
           "airdrop"
+        ]
+      },
+      {
+        "path": "/:locale/open-bot",
+        "view": "open-bot",
+        "collections": [
+          "ui_messages",
+          "pages",
+          "navigation_items",
+          "footer_links"
+        ],
+        "areas": [
+          "applications"
         ]
       },
       {
@@ -1644,6 +1657,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 77,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.012f29eb24d5a3c9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن بات، مسیریاب هشدار اوپن‌فاند: وب‌هوک‌های TradingView و هشدارهای نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز، در bot.openfi.cloud.",
+      "en": "Open Bot, the Openfund alert router: TradingView webhooks and Openfund chart alerts routed to your own DEX accounts, at bot.openfi.cloud.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 21,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -2885,6 +2918,26 @@
       ]
     },
     {
+      "key": "react.0369162fbc5eb52d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک هشدار اندیکاتور مثل CHoCH صعودی یا BOS نزولی را به باز یا بسته کردن پوزیشن وصل کن.",
+      "en": "Map an indicator alert such as a Bullish CHoCH or a Bearish BOS to opening or closing a position.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 37,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.036bb185fec3cf75",
       "namespace": "react",
       "area": "Website",
@@ -3191,14 +3244,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 23,
+          "line": 24,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -6281,6 +6334,26 @@
       ]
     },
     {
+      "key": "react.0bef4f998e4819a1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چه می‌کند",
+      "en": "What it does",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 26,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0c07b669fc51d4f7",
       "namespace": "react",
       "area": "Website",
@@ -8048,7 +8121,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -9110,14 +9183,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 35,
+          "line": 36,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 42,
+          "line": 43,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -9131,7 +9204,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 110,
+          "line": 111,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10815,6 +10888,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.16996d8588dd6889",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اپ دسکتاپ می‌خواهی؟ اوپن ترید را ببین",
+      "en": "Prefer a desktop app? See Open Trade",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 31,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -12757,6 +12850,26 @@
       ]
     },
     {
+      "key": "react.1b536388a13a406c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب‌ها، پوزیشن‌ها، معاملات، سود و زیان و گزارش هشدارها در یک داشبورد، با نمایش پوزیشن‌ها روی نمودار.",
+      "en": "Accounts, positions, trades, P&L and the alert log in one dashboard, with positions drawn on the chart.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 38,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.1b73d8a2bb80813a",
       "namespace": "react",
       "area": "Global Content",
@@ -12981,6 +13094,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.1c398d739e7fa675",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ورود به اوپن بات",
+      "en": "Open Open Bot",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 23,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -13386,6 +13519,13 @@
           "component": "apps/web-react/src/features/airdrop/AirdropPage.tsx",
           "line": 24,
           "page": "airdrop",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 27,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -14634,7 +14774,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 112,
+          "line": 113,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14705,6 +14845,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2053bb0f0387404b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمودار و تحلیل",
+      "en": "Charting and analysis",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 22,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -14865,6 +15025,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.209be11865128572",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن بات مثل اوپن‌فاند از ورود با کیف پول (SIWE) استفاده می‌کند.",
+      "en": "Open Bot uses Sign-In with Ethereum, like Openfund.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 42,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -19125,7 +19305,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 114,
+          "line": 115,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21065,6 +21245,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 428,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2ece7c942b77ef12",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هشدارهای تو، مستقیم به صرافی غیرمتمرکزت",
+      "en": "Your alerts, routed to your DEX",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 18,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -24613,7 +24813,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 51,
+          "line": 52,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -26532,7 +26732,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 92,
+          "line": 93,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31125,6 +31325,26 @@
       ]
     },
     {
+      "key": "react.458a94cc0335fdca",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "معامله‌گری خودکار روی صرافی‌های غیرمتمرکز",
+      "en": "Automated trading on decentralized exchanges",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 20,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4593620071353c7e",
       "namespace": "react",
       "area": "Website",
@@ -32395,6 +32615,26 @@
       ]
     },
     {
+      "key": "react.481b30a9df1dd43f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن بات وب‌هوک‌های TradingView و هشدارهای نمودار اوپن‌فاند را به سفارش روی حساب‌های خودت در صرافی‌های غیرمتمرکز تبدیل می‌کند، با کلیدهای خودت. همان نمودار، اندیکاتورها و قیمت‌های Open Oracle اوپن‌فاند را به کار می‌برد.",
+      "en": "Open Bot turns TradingView webhooks and Openfund chart alerts into orders on your own decentralized exchange accounts, with your own keys. It uses the same chart, indicators and Open Oracle prices as Openfund.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 19,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.481c89e52f79c76b",
       "namespace": "react",
       "area": "Website",
@@ -33449,6 +33689,26 @@
       ]
     },
     {
+      "key": "react.4afbea16773b6a50",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "معامله‌گری خودکار: هشدارهای TradingView و نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز.",
+      "en": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 92,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4b01e569e61c2c81",
       "namespace": "react",
       "area": "Website",
@@ -33628,7 +33888,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -33862,7 +34122,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 157,
+          "line": 158,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34758,7 +35018,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 110,
+          "line": 111,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -34938,7 +35198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 21,
+          "line": 22,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -36530,7 +36790,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 118,
+          "line": 119,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38836,6 +39096,26 @@
       ]
     },
     {
+      "key": "react.5780a1e3fd77d075",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ",
+      "en": "The Openfund trading app for desktop",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 21,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5789f8e9391420e9",
       "namespace": "react",
       "area": "Global Content",
@@ -39028,7 +39308,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 120,
+          "line": 121,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39254,6 +39534,26 @@
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 238,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5831a3ac6b03dc78",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک صرافی وصل کن",
+      "en": "Connect an exchange",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 43,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -43071,6 +43371,26 @@
       ]
     },
     {
+      "key": "react.607abd745628d702",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب خودت در صرافی غیرمتمرکز را اضافه کن. کلیدها رمزنگاری‌شده روی سروری که به آن اعتماد داری می‌مانند.",
+      "en": "Add your own DEX account. Keys stay encrypted on the server you trust.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 43,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.607c55949fc5ca92",
       "namespace": "react",
       "area": "Website",
@@ -43157,7 +43477,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 39,
+          "line": 40,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -43277,7 +43597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 155,
+          "line": 156,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43304,7 +43624,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -44574,6 +44894,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 329,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.64bfe0cf0e066339",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن بات روی حساب‌های صرافی خودت و با کلیدهای خودت معامله می‌کند. به حساب‌های پراپ، چلنج‌ها، محدودیت‌های ریسک و برداشت‌های اوپن‌فاند وصل نیست و تا وقتی آن را فعال نکنی هیچ سفارشی ارسال نمی‌شود.",
+      "en": "Open Bot trades on your exchange accounts with your keys. It is not connected to Openfund Prop accounts, challenges, risk limits or payouts, and nothing routes until you arm it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 29,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -46712,6 +47052,26 @@
       ]
     },
     {
+      "key": "react.69c311eb4bf9b42d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "TradingView را به وب‌هوک خودت وصل کن یا روی نمودار قانون بگذار و بعد مسیریابی را فعال کن.",
+      "en": "Point TradingView at your webhook or set rules on the chart, then arm routing.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 44,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.69caabc9eb877275",
       "namespace": "react",
       "area": "Global Content",
@@ -47994,7 +48354,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 24,
+          "line": 25,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -50210,6 +50570,26 @@
       ]
     },
     {
+      "key": "react.71ddf7046ced0782",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هشدار بفرست و مسیریابی را فعال کن",
+      "en": "Send alerts and arm routing",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 44,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.71f21c7d60c3e6e3",
       "namespace": "react",
       "area": "Global Content",
@@ -50950,7 +51330,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 51,
+          "line": 52,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -52301,7 +52681,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 52,
+          "line": 53,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -53650,7 +54030,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 45,
+          "line": 46,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -54548,6 +54928,26 @@
       ]
     },
     {
+      "key": "react.7c8146a124aafa5f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "جدا از پراپ اوپن‌فاند",
+      "en": "Separate from Openfund Prop",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 28,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7c8942f7216e9667",
       "namespace": "react",
       "area": "Website",
@@ -55334,7 +55734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 123,
+          "line": 124,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55669,6 +56069,26 @@
       ]
     },
     {
+      "key": "react.7fc4508589583869",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌ها و سود و زیان",
+      "en": "Positions and P&L",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 38,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7fd0dc5e66cbc588",
       "namespace": "react",
       "area": "Website",
@@ -55995,7 +56415,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 38,
+          "line": 39,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -57255,7 +57675,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 49,
+          "line": 50,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -57317,6 +57737,26 @@
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 18,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.83d9e8581ec57e1c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نسخهٔ فعال",
+      "en": "Live build",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 28,
+          "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -58804,6 +59244,26 @@
       ]
     },
     {
+      "key": "react.8881939b653c7315",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "محیط Vela با اندیکاتورهای Open Algo، Price Action Concepts و Smart Money Concepts روی داده‌های Open Oracle.",
+      "en": "The Vela workspace with Open Algo, Price Action Concepts and Smart Money Concepts, on Open Oracle data.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 36,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.889df79244909e72",
       "namespace": "react",
       "area": "Website",
@@ -59010,7 +59470,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 124,
+          "line": 125,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59157,7 +59617,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -63458,7 +63918,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 98,
+          "line": 99,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63833,6 +64293,26 @@
       ]
     },
     {
+      "key": "react.933617752b98cde1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر هشدار TradingView صرافی خودش را مشخص می‌کند: Gains Network، Hyperliquid، dYdX v4، GMX v2، Perpetual Protocol یا Bluefin.",
+      "en": "A TradingView alert names its exchange: Gains Network, Hyperliquid, dYdX v4, GMX v2, Perpetual Protocol or Bluefin.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 35,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.933ba350ff9e079c",
       "namespace": "react",
       "area": "Website",
@@ -64196,6 +64676,33 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.93e2f8f2b27a8d30",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن بات",
+      "en": "Open Bot",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/information/content.ts",
+          "line": 51,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 17,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -65139,7 +65646,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 166,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69309,7 +69816,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 129,
+          "line": 130,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70096,6 +70603,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a13ff1f6b56613f2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "محصولات اوپن‌فاند",
+      "en": "Openfund products",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 26,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -72577,7 +73104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -73923,7 +74450,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 22,
+          "line": 23,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -74927,7 +75454,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 100,
+          "line": 101,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75103,7 +75630,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -75578,14 +76105,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 35,
+          "line": 36,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 43,
+          "line": 44,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -76511,7 +77038,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 48,
+          "line": 49,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -77071,7 +77598,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 119,
+          "line": 120,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78086,7 +78613,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 99,
+          "line": 100,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79390,7 +79917,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 40,
+          "line": 41,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -80521,7 +81048,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 163,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81231,6 +81758,26 @@
       ]
     },
     {
+      "key": "react.bbe0d7c8c5f85e88",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "به‌زودی",
+      "en": "Soon",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 27,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.bbe4df30629f683a",
       "namespace": "react",
       "area": "Global Content",
@@ -81839,7 +82386,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 44,
+          "line": 45,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -82242,6 +82789,13 @@
           "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
           "line": 32,
           "page": "contracts",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 24,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -85588,14 +86142,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 29,
+          "line": 30,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 125,
+          "line": 126,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90137,14 +90691,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 35,
+          "line": 36,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 41,
+          "line": 42,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -91501,6 +92055,26 @@
           "component": "apps/web-react/src/features/company/contactContent.ts",
           "line": 19,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d44711a9c19fa725",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قانون‌های هشدار اندیکاتور",
+      "en": "Indicator alert rules",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 37,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -93835,6 +94409,26 @@
       ]
     },
     {
+      "key": "react.d9135ae72a5770b3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تا وقتی اوپن بات نسخهٔ آزمایشی است، ورود فقط برای کیف پول‌های مالک باز است.",
+      "en": "Sign-in is open to owner wallets only while Open Bot is a candidate.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 25,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d92107a2e3dffc46",
       "namespace": "react",
       "area": "Website",
@@ -93889,6 +94483,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 101,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d92bb51dea51ae31",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمودار اوپن‌فاند",
+      "en": "The Openfund chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 36,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -94408,7 +95022,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 97,
+          "line": 98,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95584,7 +96198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 33,
+          "line": 34,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -96841,6 +97455,26 @@
       ]
     },
     {
+      "key": "react.e11022e044909674",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک وب‌هوک، شش صرافی",
+      "en": "One webhook, six DEXes",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 35,
+          "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e110c982a33c60d8",
       "namespace": "react",
       "area": "Website",
@@ -96853,7 +97487,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 34,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -98417,6 +99051,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 354,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e42da041dff31971",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با کیف پولت وارد شو",
+      "en": "Sign in with your wallet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
+          "line": 42,
+          "page": "open-bot",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -100578,7 +101232,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 111,
+          "line": 112,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104149,7 +104803,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 131,
+          "line": 132,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104930,7 +105584,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 156,
+          "line": 157,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109013,7 +109667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 130,
+          "line": 131,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110695,7 +111349,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 81,
+      "line": 82,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -110703,7 +111357,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/navigation.ts",
-      "line": 95,
+      "line": 96,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -111242,7 +111896,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 232,
+      "line": 233,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "language-neutral-brand-or-identifier",

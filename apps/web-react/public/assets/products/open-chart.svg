@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Open Chart mark: the Open Trade family. Half of the Openfund "O"; the
+       other half is three rising candles, the chart that Open Trade and Open
+       Bot read. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1f1d"/>
+      <stop offset="1" stop-color="#0a0c0b"/>
+    </linearGradient>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="762">
+      <stop offset="0" stop-color="#a8f3d1"/>
+      <stop offset="1" stop-color="#5ad49c"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <path d="M512.0 762.0 A250 250 0 0 1 512.0 262.0" fill="none" stroke="url(#mint)" stroke-width="96"/>
+  <g stroke="url(#mint)" stroke-width="22" stroke-linecap="round">
+    <path d="M598 420 V700"/>
+    <path d="M674 340 V620"/>
+    <path d="M750 300 V520"/>
+  </g>
+  <g fill="url(#mint)">
+    <rect x="570" y="500" width="56" height="150" rx="10"/>
+    <rect x="646" y="400" width="56" height="160" rx="10"/>
+    <rect x="722" y="340" width="56" height="130" rx="10"/>
+  </g>
+</svg>

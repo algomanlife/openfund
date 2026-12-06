@@ -38,6 +38,7 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/:locale/labs', view: 'labs', collections: site },
   { path: '/:locale/bug-bounty', view: 'bug-bounty', collections: site },
   { path: '/:locale/airdrop', view: 'airdrop', collections: site },
+  { path: '/:locale/open-bot', view: 'open-bot', collections: site },
   { path: '/:locale/smart-contracts', view: 'smart-contracts', collections: site },
   { path: '/:locale/terms', view: 'terms', collections: [...site, 'legal_documents'] },
   { path: '/:locale/privacy', view: 'privacy', collections: [...site, 'legal_documents'] },
