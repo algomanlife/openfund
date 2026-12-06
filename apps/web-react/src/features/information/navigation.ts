@@ -312,10 +312,13 @@ function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
     stamp.setAttribute('aria-hidden', 'true')
     wordmark.append(stamp)
   }
+  /* localized here; the legacy landing translator must leave it alone */
+  wordmark?.querySelector<HTMLElement>('[data-build-stamp], .brand-build')?.setAttribute('data-locale-owned', 'navigation')
   wordmark?.querySelector<HTMLElement>('[data-build-stamp], .brand-build')?.setAttribute('data-build-stamp', locale)
   brand.parentElement?.querySelector(':scope > .product-switcher')?.remove()
   const group = document.createElement('div')
   group.className = 'nav-account product-switcher'
+  group.dataset.localeOwned = 'navigation'
   const trigger = document.createElement('button')
   trigger.type = 'button'
   trigger.className = 'resources-toggle product-switcher-toggle'
