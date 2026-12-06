@@ -97,16 +97,16 @@
       "id": "open-chart",
       "name": "Open Chart",
       "icon": "candles",
-      "state": "planned",
-      "stateNote": "not built yet",
-      "tagline": "Planned charting and analysis product, third in the Open product family.",
+      "state": "in-progress",
+      "stateNote": "phase 1 on a branch",
+      "tagline": "The Openfund chart as its own product: symbol tabs, no sign-up, saved to your wallet.",
       "highlights": [
-        "Listed as Soon in the header product switcher",
-        "Plan: built on the Openfund Vela chart and Open Oracle",
-        "Scope and repository not decided yet"
+        "The terminal's Vela chart with up to 12 symbol tabs",
+        "No sign-up; a signed-in wallet saves tabs, indicators, drawings",
+        "Route /:locale/openchart, in the switcher and Resources menu"
       ],
-      "where": "planned",
-      "href": "docs/product/FEATURE_STATUS.md"
+      "where": "openfi.cloud/en/openchart",
+      "href": "https://openfi.cloud/en/openchart"
     },
     {
       "id": "backstage",

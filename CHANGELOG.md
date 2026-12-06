@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Open Chart, phase 1 (owner request, 2026-12-06): the Openfund chart as its own product at `/:locale/openchart` (every language; `/openchart` opens it in the visitor's language):
+  - the same Vela workspace as the terminal chart (Open Oracle prices, Openfund indicators, drawing tools), plus symbol tabs: up to 12 tabs, each with its own market, timeframe, style, indicators and drawings; the symbol picker is shown;
+  - no sign-up. A connected and signed-in wallet saves the tab list and every tab to its account through the existing per-wallet chart API (workspace `openchart`); a guest's tabs last for the visit only, and the guest's tabs carry over on first sign-in;
+  - the product switcher now opens Open Chart, and the Resources menu's tall Open Trade card is split into two stacked boxes: Open Trade for desktop and Open Chart.
+
 - CI fix (tests only): the commerce suite failed every weekend run since the Instant FundingPips parity terms (3 % reserve and a winning closed trade before a payout). Its weekend fixture still wrote $280 of bare ledger rows with no positions, so the Instant payout answered `409 not_eligible` in the Backend and Release package gates checks. The weekend fixture now records seven closed $80 positions (order, position and ledger rows); weekday runs are unchanged.
 
 - Openfund product family in the header (owner request, 2026-12-06):

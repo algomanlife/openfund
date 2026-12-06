@@ -1,0 +1,117 @@
+/* Open Chart (/:locale/openchart, owner request 2026-12-06, phase 1): the
+   Openfund chart with symbol tabs, no sign-up, saved to the signed-in
+   wallet's account (chart workspace 'openchart'), memory-only for guests. */
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import { buildSync } from 'esbuild'
+
+const require = createRequire(import.meta.url)
+const read = path => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
+function load(path) {
+  const { outputFiles } = buildSync({ entryPoints: [fileURLToPath(new URL(path, import.meta.url))], bundle: true, platform: 'node', format: 'cjs', packages: 'external', write: false, loader: { '.css': 'empty', '.zip': 'text' } })
+  const module = { exports: {} }
+  new Function('require', 'module', 'exports', outputFiles[0].text)(require, module, module.exports)
+  return module.exports
+}
+
+/** run legacy/chart-workspace.js in a fake terminal iframe */
+function workspace({ user = null, entries = [] } = {}) {
+  const store = new Map()
+  const requests = []
+  const events = []
+  const window = {
+    __ofTerminalConfig: { product: 'openchart' },
+    parent: { __ofChartIdentity: { user }, __ofBackendUrl: 'https://api.test' },
+    localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k), key: i => [...store.keys()][i], get length() { return store.size } },
+    addEventListener() {},
+    dispatchEvent: e => events.push(e.type),
+    fetch: async (url, init = {}) => {
+      requests.push({ url, method: init.method || 'GET', body: init.body ? JSON.parse(init.body) : null, headers: init.headers })
+      if ((init.method || 'GET') === 'GET') return { ok: true, status: 200, json: async () => ({ entries }) }
+      return { ok: true, status: 200, json: async () => ({ revision: 1 }) }
+    },
+  }
+  window.parent.parent = window.parent
+  const context = vm.createContext({ window, localStorage: window.localStorage, fetch: window.fetch, setTimeout, clearTimeout, AbortController, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail } }, console })
+  context.window = window
+  vm.runInContext(read('../public/legacy/chart-workspace.js'), context)
+  return { W: window.OpenfundChartWorkspace, store, requests, events }
+}
+
+test('a guest keeps Open Chart tabs in memory only: nothing is stored or sent', async () => {
+  const { W, store, requests } = workspace()
+  assert.equal(W.identity, null)
+  assert.equal(W.workspace, 'openchart')
+  assert.equal(await W.ready, 'guest')
+  assert.equal(W.saveDoc('tabs', { tabs: [{ id: 1, symbol: 'ETH/USD', timeframe: '15' }], active: 1 }), true)
+  assert.deepEqual(W.getDoc('tabs').tabs[0].symbol, 'ETH/USD')
+  await W.flushAll()
+  assert.equal(store.size, 0, 'no browser storage for a guest')
+  assert.equal(requests.length, 0, 'no request for a guest')
+})
+
+test('a signed-in wallet hydrates its tabs and saves each document to its account', async () => {
+  const saved = { scope: 'doc:tabs', revision: 4, data: { tabs: [{ id: 1, symbol: 'XAU/USD', timeframe: '240' }, { id: 2, symbol: 'BTC/USD', timeframe: '60' }], active: 2 } }
+  const { W, requests } = workspace({ user: 'user-1', entries: [saved, { scope: 'doc:tab-2', revision: 1, data: { state: '{"v":1}' } }] })
+  assert.equal(await W.ready, 'synced')
+  assert.equal(requests[0].url, 'https://api.test/chart/workspaces/openchart')
+  assert.equal(requests[0].headers['X-Openfund-Chart-User'], 'user-1')
+  assert.deepEqual(JSON.parse(JSON.stringify(W.getDoc("tabs"))), saved.data)
+  assert.equal(W.getDoc('tab-2').state, '{"v":1}')
+  W.saveDoc('tabs', { ...saved.data, active: 1 })
+  assert.equal(W.status, 'saving')
+  await W.flushAll()
+  const put = requests.find(r => r.method === 'PUT')
+  assert.equal(put.url, 'https://api.test/chart/workspaces/openchart/doc%3Atabs')
+  assert.equal(put.body.baseRevision, 4, 'optimistic revision from the server copy')
+  assert.equal(put.body.data.active, 1)
+  assert.equal(W.status, 'synced')
+})
+
+test('document names are validated before anything is stored', () => {
+  const { W } = workspace({ user: 'user-1' })
+  assert.equal(W.saveDoc('../x', { a: 1 }), false)
+  assert.equal(W.saveDoc('tabs', ['not', 'an', 'object']), false)
+  assert.equal(W.getDoc('bad name'), null)
+})
+
+test('the bridge lets a host replace storage and the toolbar; the terminal keeps its own', () => {
+  for (const file of ['../public/legacy/vela-bridge.js', '../../../packages/openfund-charts/src/vela-bridge.js']) {
+    const bridge = read(file)
+    assert.match(bridge, /storage: opts\.storage \|\| \{/)
+    assert.match(bridge, /topbar: opts\.topbar \|\| \{/)
+  }
+  assert.equal(read('../public/legacy/vela-bridge.js'), read('../../../packages/openfund-charts/src/vela-bridge.js'), 'public copy matches the package source')
+})
+
+test('the chart document loads the chart chain in order and keeps data in a JSON island', () => {
+  const page = read('../src/features/open-chart/OpenChartPage.tsx')
+  const order = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
+  const scripts = page.match(/const SCRIPTS = \[([^\]]+)\]/)[1]
+  assert.deepEqual(scripts.match(/'[^']+'/g).map(s => s.slice(1, -1)), order)
+  assert.match(page, /replaceAll\('<', '\\\\u003c'\)/, 'the island cannot close its script tag')
+  assert.match(page, /id="oc-chart" class="oc-chart" dir="ltr"/, 'the chart stays LTR like the terminal chart')
+  assert.match(page, /key=\{`\$\{locale\}:\$\{chartUser \|\| 'guest'\}`\}/, 'sign-in remounts the chart with that wallet')
+  const app = read('../public/legacy/open-chart.js')
+  assert.match(app, /MAX_TABS = 12/)
+  assert.match(app, /'symbol', 'timeframes', 'style', 'indicators', 'undo-redo'/, 'Open Chart shows the symbol picker')
+  assert.doesNotMatch(app, /localStorage/, 'storage goes through chart-workspace.js only')
+  assert.match(read('../public/legacy/open-chart-boot.js'), /product: 'openchart'/)
+})
+
+test('Open Chart is routed in every locale and reachable from the switcher and the Resources menu', () => {
+  assert.match(read('../src/main.tsx'), /path: '\/:locale\/openchart'/)
+  assert.match(read('../src/main.tsx'), /path: '\/openchart'/)
+  assert.match(read('../src/cms/editorialRoutes.ts'), /path: '\/:locale\/openchart', view: 'openchart'/)
+  const menu = load('../src/features/navigation/megaMenu.ts')
+  const resources = menu.MEGA_BANNERS['website-resources']
+  assert.ok(Array.isArray(resources))
+  assert.deepEqual(resources.map(b => [b.kind, b.route]), [['desktop', 'apps'], ['chart', 'openchart']])
+  assert.ok(menu.MEGA_BANNER_STACK.has('website-resources'), 'the two boxes stack in one column')
+  assert.ok(!menu.MEGA_BANNER_STACK.has('website-economy'), 'Economy keeps its side-by-side pair')
+  for (const b of resources) assert.ok(b.title.fa && b.title.en && b.body.fa && b.body.en && b.cta.fa && b.cta.en)
+})

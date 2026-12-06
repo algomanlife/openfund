@@ -21,6 +21,7 @@ const LabsPage = lazy(() => import('./features/labs/LabsPage'))
 const BugBountyPage = lazy(() => import('./features/bounty/BugBountyPage'))
 const AirdropPage = lazy(() => import('./features/airdrop/AirdropPage'))
 const OpenBotPage = lazy(() => import('./features/open-bot/OpenBotPage'))
+const OpenChartPage = lazy(() => import('./features/open-chart/OpenChartPage'))
 const LegalPage = lazy(() => import('./features/legal/LegalPage'))
 const SmartContractsPage = lazy(() => import('./features/contracts/SmartContractsPage'))
 const TournamentTermsPage = lazy(() => import('./features/tournament/TournamentTermsPage'))
@@ -200,6 +201,8 @@ const routes = [
   { path: '/:locale/bug-bounty', element: <Suspense fallback={null}><BugBountyPage /></Suspense> },
   { path: '/:locale/airdrop', element: <Suspense fallback={null}><AirdropPage /></Suspense> },
   { path: '/:locale/open-bot', element: <Suspense fallback={null}><OpenBotPage /></Suspense> },
+  /* Open Chart: the Openfund chart with symbol tabs, every locale, no sign-up */
+  { path: '/:locale/openchart', element: <Suspense fallback={null}><OpenChartPage /></Suspense> },
   { path: '/:locale/smart-contracts', element: <Suspense fallback={null}><SmartContractsPage /></Suspense> },
   { path: '/:locale/terms', element: <Suspense fallback={null}><LegalPage doc="terms" /></Suspense> },
   { path: '/:locale/privacy', element: <Suspense fallback={null}><LegalPage doc="privacy" /></Suspense> },
@@ -244,6 +247,7 @@ const routes = [
     ]
   })),
   { path: '/terminal', element: <TerminalRedirect page="trade" /> },
+  { path: '/openchart', element: <Navigate to={`/${preferredLocale()}/openchart`} replace /> },
   { path: '/portfolio', element: <TerminalRedirect page="portfolio" /> },
   { path: '/journal', element: <TerminalRedirect page="journal" /> },
   ...(['prop', 'perpetual'] as const).map(product => ({ path: `/${product}/:page`, element: <ProductRedirect product={product} /> })),

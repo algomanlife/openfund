@@ -260,7 +260,7 @@ async function walletDisclosureFits(page){
    }
    check(prefix+' challenges banner leads to migration', await page.locator('#website-challenges a.mega-banner.is-flamingo').getAttribute('href') === `/${locale}/migrate`);
    /* the Resources banner is a container (owner fix 3): its main link plus three desktop platform badges */
-   check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`]));
+   check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`, `/${locale}/openchart`]));
    check(prefix+' desktop platform badges', JSON.stringify(await page.locator('#website-resources a.mega-platform').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify(['macos', 'windows', 'linux'].map(p => `/${locale}/apps#download-${p}`)));
    const calendar=page.locator('.credits-row a[href="https://www.forexfactory.com/calendar"]');await calendar.waitFor();
    check(prefix+' Forex Factory description',(await calendar.innerText()).includes(locale==='fa'?'تقویم اقتصادی فارکس فکتوری':'Forex Factory economic calendar'));
@@ -355,7 +355,11 @@ async function walletDisclosureFits(page){
   if(!connected) for(const locale of ['en','fa'])for(const theme of ['dark','light'])for(const surface of ['public','terminal']){
     await page.evaluate(theme=>localStorage.setItem('of-theme-choice',theme),theme);
     await page.goto(BASE+`/${locale}/${surface==='public'?'faq':'prop/dashboard'}`);await page.reload();await page.waitForTimeout(350);
-    await page.locator('header .rk-chip-connect').click();const dialog=page.getByRole('dialog');await dialog.waitFor();
+    /* the wallet button can be clicked before its handler is ready on a slow
+       runner (no dialog then): click again until the dialog opens */
+    const dialog=page.getByRole('dialog');
+    for(let attempt=0;attempt<4&&!await dialog.count();attempt++){await page.locator('header .rk-chip-connect').click();await dialog.waitFor({timeout:8000}).catch(()=>{});}
+    await dialog.waitFor();
     await page.waitForTimeout(300);
     checkGeometry(`${surface}/${locale}/${theme}: wallet failure keeps header bounded`,await settledHeaderGeometry(page,surface==='terminal'));
     check(`${surface}/${locale}/${theme}: native wallet modal palette`,await dialog.evaluate(el=>getComputedStyle(el).filter)==='none');

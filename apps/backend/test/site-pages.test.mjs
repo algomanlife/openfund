@@ -28,7 +28,7 @@ test('public pages are server-rendered pages; private routes are noindex app she
   for (const route of PUBLIC_SITE_ROUTES) for (const locale of localesFor(route)) {
     assert.deepEqual(resolveDocument(`/${locale}/${route}`), { kind: 'page', route, locale })
   }
-  for (const p of ['/fa/checkout', '/en/prop/trade', '/en/governance/workspace', '/fa/search', '/en/ref/abc']) {
+  for (const p of ['/fa/checkout', '/en/prop/trade', '/en/governance/workspace', '/fa/search', '/en/ref/abc', '/fa/openchart', '/zh-CN/openchart']) {
     const doc = resolveDocument(p)
     assert.equal(doc.kind, 'app', p); assert.equal(doc.indexable, false, p)
   }
@@ -48,6 +48,8 @@ test('duplicate addresses collapse with 301; language-dependent entries use 302'
   assert.deepEqual(r('/ar/campaign'), { kind: 'redirect', status: 301, location: '/en/campaign' })
   assert.deepEqual(r('/'), { kind: 'redirect', status: 302, location: '/fa/home' })
   assert.deepEqual(r('/terminal'), { kind: 'redirect', status: 302, location: '/fa/prop/trade' })
+  /* Open Chart's short address keeps the visitor's language */
+  assert.deepEqual(r('/openchart'), { kind: 'redirect', status: 302, location: '/fa/openchart' })
   assert.deepEqual(r('/markets'), { kind: 'redirect', status: 302, location: '/fa/markets' })
   assert.deepEqual(r('/prop/journal'), { kind: 'redirect', status: 302, location: '/fa/prop/journal' })
 })

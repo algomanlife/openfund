@@ -87,9 +87,10 @@ links to the document that owns its detail; the full walk-through is the
 The **Open product family** sits beside the logo in the site header: a
 switcher lists [Open Bot](https://openfi.cloud/en/open-bot) (alert routing to
 your own DEX accounts, live as a candidate at bot.openfi.cloud),
-[Open Trade](https://openfi.cloud/en/apps) (the desktop app) and Open Chart
-(planned, not built yet). Each opens its landing page on openfi.cloud, which
-links to the product itself (the Open Bot page is live after the next deploy). Under the logo and slogan, the header names the
+[Open Trade](https://openfi.cloud/en/apps) (the desktop app) and
+[Open Chart](https://openfi.cloud/en/openchart) (the Openfund chart with symbol
+tabs, free and without sign-up; phase 1 is on a branch). Open Bot and Open Trade
+open their landing pages on openfi.cloud, which link to the product itself (the Open Bot page is live after the next deploy). Under the logo and slogan, the header names the
 version and commit that are deployed (read from `/version`), since a deploy
 can be later than the latest release.
 
@@ -106,7 +107,7 @@ can be later than the latest release.
 <a href="docs/website/WEBSITE_EXPANSION.md"><img src="docs/assets/readme/products/tools.svg" width="49%" alt="Tools Center — Ten browser-side calculators for sizing, risk, funding and journal review." /></a>
 <a href="apps/open-trade/README.md"><img src="docs/assets/readme/products/open-trade.svg" width="49%" alt="Open Trade — Lightweight Electron desktop workspace with one to four independent Vela charts." /></a>
 <a href="https://bot.openfi.cloud"><img src="docs/assets/readme/products/open-bot.svg" width="49%" alt="Open Bot — Self-hosted alert router: TradingView and Openfund chart alerts to your own DEX accounts." /></a>
-<a href="docs/product/FEATURE_STATUS.md"><img src="docs/assets/readme/products/open-chart.svg" width="49%" alt="Open Chart — Planned charting and analysis product, third in the Open product family." /></a>
+<a href="https://openfi.cloud/en/openchart"><img src="docs/assets/readme/products/open-chart.svg" width="49%" alt="Open Chart — The Openfund chart as its own product: symbol tabs, no sign-up, saved to your wallet." /></a>
 <a href="docs/backstage/OPERATIONS_GUIDE.md"><img src="docs/assets/readme/products/backstage.svg" width="49%" alt="Backstage — Bilingual owner console for Prop business operations and website content." /></a>
 <a href="docs/product/PLATFORM_TOUR.md"><img src="docs/assets/readme/products/certificates.svg" width="49%" alt="Certificates — Purchase, Free Trial, phase-pass, final-pass and payout certificates derived from recorded evidence." /></a>
 <a href="packages/openfund-protocol/PROVENANCE.md"><img src="docs/assets/readme/products/protocol.svg" width="49%" alt="Openfund Protocol — Planned venue aggregation and routing; today a dormant imported code base." /></a>
@@ -483,7 +484,7 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | 04 Production infrastructure | in progress | Config and CI delivered; deployed acceptance open |
 | 05 Advanced trading | planned | Execution and authentic depth have gates |
 | 06 Openfund Protocol | planned | Venue adapters, aggregation and routing |
-| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart planned |
+| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart phase 1 in progress |
 
 <!-- /roadmap -->
 

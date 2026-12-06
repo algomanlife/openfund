@@ -4771,5 +4771,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "Продукты Openfund",
   "The Openfund trading app for desktop": "Торговое приложение Openfund для компьютера",
-  "Soon": "Скоро"
+  "Soon": "Скоро",
+  "Chart engine: Vela by LuxAlgo": "Движок графиков: Vela от LuxAlgo",
+  "Chart tabs": "Вкладки графиков",
+  "Close tab": "Закрыть вкладку",
+  "Loading your charts…": "Загрузка ваших графиков…",
+  "New tab": "Новая вкладка",
+  "Not saved": "Не сохранено",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "Не сохранено. Подключите кошелёк, чтобы сохранить вкладки, индикаторы и рисунки.",
+  "Offline: changes will be saved when the connection returns.": "Нет связи: изменения сохранятся, когда соединение восстановится.",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "Рабочая область Open Chart",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart: график Openfund с вкладками инструментов, индикаторами Openfund и ценами Open Oracle. Бесплатно, без регистрации; подключите кошелёк, чтобы сохранять графики.",
+  "Open the chart": "Открыть график",
+  "Saved to your wallet": "Сохранено в вашем кошельке",
+  "Saving…": "Сохранение…",
+  "The Openfund chart in tabs, free and without sign-up.": "График Openfund во вкладках, бесплатно и без регистрации.",
+  "The Openfund chart with symbol tabs, free and without sign-up": "График Openfund с вкладками инструментов, бесплатно и без регистрации",
+  "Up to 12 tabs": "До 12 вкладок"
 }

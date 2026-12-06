@@ -5100,5 +5100,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "Produits Openfund",
   "The Openfund trading app for desktop": "L’application de trading Openfund pour ordinateur",
-  "Soon": "Bientôt"
+  "Soon": "Bientôt",
+  "Chart engine: Vela by LuxAlgo": "Moteur graphique : Vela de LuxAlgo",
+  "Chart tabs": "Onglets du graphique",
+  "Close tab": "Fermer l’onglet",
+  "Loading your charts…": "Chargement de vos graphiques…",
+  "New tab": "Nouvel onglet",
+  "Not saved": "Non enregistré",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "Non enregistré. Connectez votre portefeuille pour enregistrer onglets, indicateurs et tracés.",
+  "Offline: changes will be saved when the connection returns.": "Hors ligne : les modifications seront enregistrées au retour de la connexion.",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "Espace de travail Open Chart",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart : le graphique Openfund avec des onglets de symboles, les indicateurs Openfund et les prix Open Oracle. Gratuit, sans inscription ; connectez un portefeuille pour enregistrer vos graphiques.",
+  "Open the chart": "Ouvrir le graphique",
+  "Saved to your wallet": "Enregistré dans votre portefeuille",
+  "Saving…": "Enregistrement…",
+  "The Openfund chart in tabs, free and without sign-up.": "Le graphique Openfund en onglets, gratuit et sans inscription.",
+  "The Openfund chart with symbol tabs, free and without sign-up": "Le graphique Openfund avec onglets de symboles, gratuit et sans inscription",
+  "Up to 12 tabs": "Jusqu’à 12 onglets"
 }

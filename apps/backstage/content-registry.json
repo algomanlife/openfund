@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5188,
+    "uniqueRecords": 5204,
     "mappedCalls": 2404,
     "exceptions": 67,
     "validationFindings": 0,
@@ -641,6 +641,19 @@
         ]
       },
       {
+        "path": "/:locale/openchart",
+        "view": "openchart",
+        "collections": [
+          "ui_messages",
+          "pages",
+          "navigation_items",
+          "footer_links"
+        ],
+        "areas": [
+          "applications"
+        ]
+      },
+      {
         "path": "/:locale/smart-contracts",
         "view": "smart-contracts",
         "collections": [
@@ -1039,6 +1052,14 @@
       {
         "path": "/terminal",
         "view": "terminal-redirect",
+        "collections": [
+          "ui_messages"
+        ],
+        "areas": []
+      },
+      {
+        "path": "/openchart",
+        "view": "openchart-redirect",
         "collections": [
           "ui_messages"
         ],
@@ -2938,6 +2959,26 @@
       ]
     },
     {
+      "key": "react.036a8edb5c405fab",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ذخیره نمی‌شود",
+      "en": "Not saved",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 31,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.036bb185fec3cf75",
       "namespace": "react",
       "area": "Website",
@@ -3244,7 +3285,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -5628,6 +5669,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.09ecafa7a7d286fb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بستن تب",
+      "en": "Close tab",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 28,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -8121,7 +8182,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -8252,6 +8313,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.10a0f5a7a2ed4fdd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمودار اوپن‌فاند در چند تب، رایگان و بدون ثبت‌نام.",
+      "en": "The Openfund chart in tabs, free and without sign-up.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 138,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -14849,26 +14930,6 @@
       ]
     },
     {
-      "key": "react.2053bb0f0387404b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "نمودار و تحلیل",
-      "en": "Charting and analysis",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/navigation/products.ts",
-          "line": 22,
-          "page": "navigation",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.205714c529ca1437",
       "namespace": "react",
       "area": "Global Content",
@@ -20957,6 +21018,26 @@
       ]
     },
     {
+      "key": "react.2e33fa4969008a1f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در حال ذخیره…",
+      "en": "Saving…",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 33,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2e3e488c980a9b96",
       "namespace": "react",
       "area": "Website",
@@ -24065,6 +24146,26 @@
       ]
     },
     {
+      "key": "react.33e7ce52308bbc70",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن نمودار",
+      "en": "Open the chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 139,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.33eac58b75bd648f",
       "namespace": "react",
       "area": "Website",
@@ -25457,6 +25558,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.374991f978c1dd57",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تب‌های نمودار",
+      "en": "Chart tabs",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 26,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -33888,7 +34009,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -34122,7 +34243,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 158,
+          "line": 167,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39396,6 +39517,26 @@
       ]
     },
     {
+      "key": "react.57fcfc1c238174c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "آفلاین: تغییرات پس از برقراری اتصال ذخیره می‌شوند.",
+      "en": "Offline: changes will be saved when the connection returns.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 35,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.580819947b6ad1c8",
       "namespace": "react",
       "area": "Website",
@@ -39661,6 +39802,26 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 195,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.587ba58daec420ef",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موتور نمودار: Vela از LuxAlgo",
+      "en": "Chart engine: Vela by LuxAlgo",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 36,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -43597,7 +43758,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 156,
+          "line": 165,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43624,7 +43785,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -51330,7 +51491,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 52,
+          "line": 53,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -52681,7 +52842,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -55675,6 +55836,26 @@
       ]
     },
     {
+      "key": "react.7e060410c9a0e49a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در کیف پولت ذخیره شد",
+      "en": "Saved to your wallet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 34,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7e2204bc979da8f0",
       "namespace": "react",
       "area": "Website",
@@ -56439,6 +56620,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.806290410e86a99d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ذخیره نمی‌شود. برای ذخیرهٔ تب‌ها، اندیکاتورها و ترسیم‌ها کیف پولت را وصل کن.",
+      "en": "Not saved. Connect your wallet to save tabs, indicators and drawings.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 30,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -58777,6 +58978,26 @@
       ]
     },
     {
+      "key": "react.87209e36293e32c6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تب جدید",
+      "en": "New tab",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 27,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.872439d7346e059d",
       "namespace": "react",
       "area": "Global Content",
@@ -59617,7 +59838,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -69816,7 +70037,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 130,
+          "line": 132,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73104,7 +73325,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -75001,6 +75222,26 @@
       ]
     },
     {
+      "key": "react.ab69a10f332f40cb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمودار اوپن‌فاند با تب نمادها، رایگان و بدون ثبت‌نام",
+      "en": "The Openfund chart with symbol tabs, free and without sign-up",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/products.ts",
+          "line": 22,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ab6c416b2e450247",
       "namespace": "react",
       "area": "Website",
@@ -75630,7 +75871,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -86404,6 +86645,26 @@
       ]
     },
     {
+      "key": "react.c75d105079564030",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن چارت: نمودار اوپن‌فاند با تب نمادها، اندیکاتورهای اوپن‌فاند و قیمت‌های Open Oracle. رایگان و بدون ثبت‌نام؛ برای ذخیرهٔ نمودارها کیف پولت را وصل کن.",
+      "en": "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 23,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c7699281b73ac665",
       "namespace": "react",
       "area": "Website",
@@ -96781,6 +97042,40 @@
       ]
     },
     {
+      "key": "react.df04062eb4bb701a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن چارت",
+      "en": "Open Chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/information/content.ts",
+          "line": 52,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 137,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 22,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.df1604936343b095",
       "namespace": "react",
       "area": "Global Content",
@@ -102463,6 +102758,26 @@
       ]
     },
     {
+      "key": "react.ec6d951e120f96f0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در حال بارگذاری نمودارهای تو…",
+      "en": "Loading your charts…",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 32,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ec803965a6c441db",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -104617,6 +104932,26 @@
       ]
     },
     {
+      "key": "react.f0e1f2454402bc21",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حداکثر ۱۲ تب",
+      "en": "Up to 12 tabs",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 29,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f0e5a529c43db027",
       "namespace": "react",
       "area": "Global Content",
@@ -104803,7 +105138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 132,
+          "line": 134,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105584,7 +105919,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 157,
+          "line": 166,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109667,7 +110002,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 131,
+          "line": 133,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110912,6 +111247,26 @@
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 322,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ff39ce0ff2841903",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فضای اوپن چارت",
+      "en": "Open Chart workspace",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 25,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }

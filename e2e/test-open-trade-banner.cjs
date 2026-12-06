@@ -33,6 +33,9 @@ const measure = () => {
   const badges = [...card.querySelectorAll('.mega-platform')]
   return {
     card: box(card), sections: box(q('#website-resources .mega-sections')),
+    /* Resources stacks two boxes (owner request 2026-12-06): Open Trade, then Open Chart */
+    column: box(q('#website-resources .mega-banners')), chartCard: box(q('#website-resources .mega-banner.is-chart')),
+    chartHref: q('#website-resources a.mega-banner.is-chart')?.getAttribute('href'),
     window: box(card.querySelector('.mega-art-window')), chart: box(card.querySelector('.mega-art-candles')),
     button: box(card.querySelector('.mega-art-button')), art: box(card.querySelector('.mega-banner-art')), title: box(card.querySelector('.mega-banner-copy b')),
     copy: box(card.querySelector('.mega-banner-copy')), row: box(card.querySelector('.mega-platforms')),
@@ -73,7 +76,8 @@ const apart = (a, b) => a.r <= b.x || b.r <= a.x || a.b <= b.y || b.b <= a.y
           ok(`${tag}: desktop badges link to their /apps card with an accessible name`, [mac, win, linux].every((b, i) => b.tag === 'A' && b.href === `/${loc}/apps#download-${['macos', 'windows', 'linux'][i]}` && b.label.includes(b.name)), JSON.stringify(m.badges))
           ok(`${tag}: Android and iOS are dimmed "coming soon" with no link`, [android, ios].every(b => b.tag === 'SPAN' && !b.href && b.soon && b.label.includes(b.name) && b.label.includes(m.soonText)) && !!m.soonText, JSON.stringify(m.badges))
           ok(`${tag}: a container with sibling links (no nested links) and a labelled list`, !m.cardIsLink && m.nested === 0 && !!m.listLabel)
-          ok(`${tag}: no tall gap (art → title under 64 px; badges end at the card's padding; card level with the tiles)`, m.title.y - m.art.b < 64 && m.card.b - m.row.b <= 20 && Math.abs(m.card.b - m.sections.b) <= 2, JSON.stringify({ art: m.art, title: m.title, row: m.row, card: m.card }))
+          ok(`${tag}: no tall gap (art → title under 64 px; badges end at the card's padding; the two boxes end level with the tiles)`, m.title.y - m.art.b < 64 && m.card.b - m.row.b <= 20 && Math.abs(m.column.b - m.sections.b) <= 2 && Math.abs(m.chartCard.b - m.column.b) <= 1, JSON.stringify({ art: m.art, title: m.title, row: m.row, card: m.card, column: m.column, chart: m.chartCard }))
+          ok(`${tag}: the Open Chart box sits under the Open Trade box and opens /${loc}/openchart`, m.chartCard.y >= m.card.b && m.chartHref === `/${loc}/openchart`, JSON.stringify({ card: m.card, chart: m.chartCard, href: m.chartHref }))
           ok(`${tag}: the pulse runs only while the menu is open`, m.pulse.name === 'mega-pulse' && m.pulse.play === 'running', JSON.stringify(m.pulse))
           ok(`${tag}: no horizontal overflow`, m.overflow <= 0)
           if (w === 1440 && theme === 'dark') await page.screenshot({ path: path.join(OUT, `resources-banner-${loc}-1440.png`) })
