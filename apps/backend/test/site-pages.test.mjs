@@ -20,7 +20,7 @@ test('every client route is a page, an app route or a redirect, never a 404', ()
     const doc = resolveDocument(sample, 'en')
     assert.notEqual(doc.kind, 'notfound', `${p} (${sample}) would answer 404`)
   }
-  for (const child of ['dashboard', 'trade', 'chart', 'radar', 'heatmap', 'portfolio', 'journal', 'inbox', 'certificates', 'purchases', 'withdrawals'])
+  for (const child of ['dashboard', 'trade', 'chart', 'openchart', 'radar', 'heatmap', 'portfolio', 'journal', 'inbox', 'certificates', 'purchases', 'withdrawals'])
     assert.equal(resolveDocument(`/en/prop/${child}`).kind, 'app', child)
 })
 

@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5204,
+    "uniqueRecords": 5219,
     "mappedCalls": 2404,
-    "exceptions": 67,
+    "exceptions": 69,
     "validationFindings": 0,
-    "reviewedExclusions": 48
+    "reviewedExclusions": 50
   },
   "editorial": {
     "locales": [
@@ -950,6 +950,16 @@
         ]
       },
       {
+        "path": "openchart",
+        "view": "terminal-openchart",
+        "collections": [
+          "ui_messages"
+        ],
+        "areas": [
+          "applications"
+        ]
+      },
+      {
         "path": "radar",
         "view": "radar",
         "collections": [
@@ -1165,6 +1175,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.0021c10d81078d8b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "جابه‌جایی",
+      "en": "Navigate",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 37,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -2624,7 +2654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 293,
+          "line": 295,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2970,8 +3000,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 31,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 14,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3523,6 +3553,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.050b0675f83c728f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Oracle",
+      "en": "Open Oracle",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 31,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -5313,6 +5363,26 @@
       ]
     },
     {
+      "key": "react.08e787953dda23a9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن نمودار",
+      "en": "Open chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 38,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.08f12cb40023feee",
       "namespace": "react",
       "area": "Website",
@@ -5684,8 +5754,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 28,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 10,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11139,7 +11209,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 168,
+          "line": 170,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -16389,7 +16459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 292,
+          "line": 294,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17562,6 +17632,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 31,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -17978,7 +18055,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 184,
+          "line": 186,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -20277,8 +20354,15 @@
       "en": "Commodities",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 29,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
           "line": 288,
@@ -20547,6 +20631,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2d1b433dd942dd65",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تغییر پوسته",
+      "en": "Switch theme",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 30,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -21029,8 +21133,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 33,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 16,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21834,6 +21938,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 40,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/purchase/PayoutThread.tsx",
           "line": 51,
           "page": "purchase",
@@ -22541,6 +22652,13 @@
           "line": 34,
           "page": "markets",
           "route": "/:locale/markets",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 27,
+          "page": "open-chart",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -25573,8 +25691,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 26,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 8,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28538,6 +28656,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.3e841428c95a47f2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حداکثر اهرم",
+      "en": "Max leverage",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 33,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -31671,6 +31809,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 25,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
           "line": 284,
           "page": "radar",
@@ -31772,7 +31917,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 269,
+          "line": 271,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32224,6 +32369,13 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 30,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -32409,6 +32561,13 @@
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
           "line": 47,
           "page": "objectives",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 28,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
@@ -34016,7 +34175,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 225,
+          "line": 227,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -37165,14 +37324,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 180,
+          "line": 182,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 191,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38817,6 +38976,26 @@
       ]
     },
     {
+      "key": "react.561748eda248fef3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازارها فعلاً در دسترس نیستند. کمی بعد دوباره امتحان کن.",
+      "en": "Markets are unavailable right now. Try again in a moment.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 43,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.561ce53a6cb6b9b8",
       "namespace": "react",
       "area": "Website",
@@ -39297,6 +39476,26 @@
       ]
     },
     {
+      "key": "react.578ed863c7ed81b5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "جست‌وجوی نماد…",
+      "en": "Search symbol…",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 23,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.579930f71b23f695",
       "namespace": "react",
       "area": "Website",
@@ -39528,8 +39727,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 35,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 18,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39802,26 +40001,6 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 195,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.587ba58daec420ef",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "موتور نمودار: Vela از LuxAlgo",
-      "en": "Chart engine: Vela by LuxAlgo",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 36,
-          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -46351,7 +46530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 257,
+          "line": 259,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48529,14 +48708,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 170,
+          "line": 172,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 189,
+          "line": 191,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -52268,6 +52447,26 @@
       ]
     },
     {
+      "key": "react.76e35317a778ca85",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تغییر نماد",
+      "en": "Change symbol",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 11,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.76e612600d61ecc4",
       "namespace": "react",
       "area": "Website",
@@ -52289,6 +52488,13 @@
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
           "line": 47,
           "page": "objectives",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 26,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
@@ -53507,6 +53713,26 @@
           "page": "whitepaper",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.792abed1ceb6253d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمادی با این عبارت پیدا نشد.",
+      "en": "No symbol matches your search.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 41,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -55847,8 +56073,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 34,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 17,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -56635,8 +56861,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 30,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 13,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -56910,7 +57136,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 301,
+          "line": 303,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58989,8 +59215,28 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 9,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.872184353df07e91",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خانه اوپن‌فاند",
+      "en": "Openfund home",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 27,
+          "line": 29,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63740,6 +63986,26 @@
       ]
     },
     {
+      "key": "react.90e1e661fef8a277",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازار باز است",
+      "en": "Market open",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 35,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.90ee28c906c943fb",
       "namespace": "react",
       "area": "Global Content",
@@ -64626,7 +64892,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 299,
+          "line": 301,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65771,6 +66037,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9623e5ee74bbc0c6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز ۲۴/۷",
+      "en": "Open 24/7",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 34,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -68686,7 +68972,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 174,
+          "line": 176,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -73687,7 +73973,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 348,
+          "line": 350,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -74614,14 +74900,21 @@
     {
       "key": "react.a9f421b26f365294",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "جزئیات",
       "en": "Details",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 32,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
           "line": 57,
@@ -77129,14 +77422,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 178,
+          "line": 180,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 190,
+          "line": 192,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79249,6 +79542,26 @@
       ]
     },
     {
+      "key": "react.b4a60bcf5764d4f5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "جست‌وجوی نماد",
+      "en": "Symbol search",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 22,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b4b449d002975a20",
       "namespace": "react",
       "area": "Website",
@@ -80687,7 +81000,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 195,
+          "line": 197,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84191,6 +84504,26 @@
       ]
     },
     {
+      "key": "react.c0f3b91ca30dfc9a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازار بسته است",
+      "en": "Market closed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 36,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c0f4b3c28c82bf6e",
       "namespace": "react",
       "area": "Global Content",
@@ -85208,6 +85541,13 @@
           "line": 97,
           "page": "markets",
           "route": "/:locale/markets",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 24,
+          "page": "open-chart",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -86657,7 +86997,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 23,
+          "line": 27,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94943,7 +95283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 374,
+          "line": 376,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95504,14 +95844,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 249,
+          "line": 251,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 250,
+          "line": 252,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95693,6 +96033,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 63,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.dba7cec90416609d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تغییر دسته",
+      "en": "Switch category",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 39,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -97068,7 +97428,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 22,
+          "line": 26,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99197,7 +99557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 361,
+          "line": 363,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -99991,7 +100351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 290,
+          "line": 292,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102769,8 +103129,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 32,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 15,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102790,7 +103150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 289,
+          "line": 291,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104943,8 +105303,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 29,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 12,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106101,6 +106461,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 76,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.f3f24564eb4b91fe",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در حال بارگذاری بازارها…",
+      "en": "Loading markets…",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 42,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -111264,8 +111644,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 25,
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 7,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111783,6 +112163,22 @@
       "expression": "pickFormat(locale, v.fa, v.en, values)"
     },
     {
+      "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+      "line": 52,
+      "page": "open-chart",
+      "route": "/:locale/*",
+      "reason": "literal-jsx-review",
+      "text": "Open Chart"
+    },
+    {
+      "component": "apps/web-react/src/features/open-chart/SymbolPicker.tsx",
+      "line": 95,
+      "page": "open-chart",
+      "route": "/:locale/*",
+      "reason": "literal-jsx-review",
+      "text": "Open Oracle"
+    },
+    {
       "component": "apps/web-react/src/features/partners/Coach.tsx",
       "line": 37,
       "page": "partners",
@@ -112072,7 +112468,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 174,
+      "line": 176,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -112080,7 +112476,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 188,
+      "line": 190,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -112088,7 +112484,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 347,
+      "line": 349,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -112251,7 +112647,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 233,
+      "line": 235,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "language-neutral-brand-or-identifier",
@@ -112272,6 +112668,22 @@
       "route": "/:locale/markets",
       "reason": "language-neutral-brand-or-identifier",
       "text": "Ag"
+    },
+    {
+      "component": "apps/web-react/src/features/open-chart/SymbolPicker.tsx",
+      "line": 116,
+      "page": "open-chart",
+      "route": "/:locale/*",
+      "reason": "aria-hidden-not-rendered-copy",
+      "text": "Tab"
+    },
+    {
+      "component": "apps/web-react/src/features/open-chart/SymbolPicker.tsx",
+      "line": 117,
+      "page": "open-chart",
+      "route": "/:locale/*",
+      "reason": "aria-hidden-not-rendered-copy",
+      "text": "Esc"
     },
     {
       "component": "apps/web-react/src/features/partners/Ambassador.tsx",
@@ -112379,7 +112791,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 243,
+      "line": 245,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -112387,7 +112799,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 343,
+      "line": 345,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

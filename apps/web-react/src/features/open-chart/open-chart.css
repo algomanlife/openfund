@@ -1,5 +1,70 @@
-/* /:locale/openchart: the chart document fills the window under the site header */
+/* Open Chart (OpenChartWorkspace.tsx): one compact app bar over the chart
+   document, TradingView-style. Fonts: Ubuntu and Dastkhat only. */
+.oc-workspace{--oc-bg:#060808;--oc-bar:#0d1110;--oc-line:#ffffff17;--oc-text:#e6efe9;--oc-muted:#93a69b;--oc-hover:#ffffff0f;--oc-active:#ffffff14;--oc-mint:#82e7bd;
+  position:relative;display:flex;flex-direction:column;inline-size:100%;block-size:100%;min-block-size:0;background:var(--oc-bg);color:var(--oc-text);
+  font:13px/1.35 Ubuntu,Dastkhat,system-ui,sans-serif}
+html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120d1c;--oc-text:#131a17;--oc-muted:#56655d;--oc-hover:#0a120d0a;--oc-active:#0a120d10;--oc-mint:#17734f}
+.oc-workspace[dir=rtl]{font-family:Dastkhat,Ubuntu,system-ui,sans-serif}
+.oc-appbar{flex:none;display:flex;align-items:center;gap:4px;block-size:44px;padding-inline:8px;background:var(--oc-bar);border-block-end:1px solid var(--oc-line);min-inline-size:0}
+.oc-tabs{flex:0 1 auto;display:flex;align-items:center;gap:2px;min-inline-size:0;overflow-x:auto;scrollbar-width:none}
+.oc-tabs::-webkit-scrollbar{display:none}
+.oc-tab{flex:none;display:flex;align-items:center;block-size:32px;border-radius:7px;color:var(--oc-muted)}
+.oc-tab:hover{background:var(--oc-hover);color:var(--oc-text)}
+.oc-tab.is-active{background:var(--oc-active);color:var(--oc-text)}
+.oc-tab-main{display:flex;align-items:center;gap:6px;block-size:100%;padding-inline:9px 7px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+.oc-tab:not(:has(.oc-tab-close)) .oc-tab-main{padding-inline-end:10px}
+.oc-tab-main b{font-family:Ubuntu,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.01em}
+.oc-tab-main small{font-family:Ubuntu,system-ui,sans-serif;font-size:11.5px;color:var(--oc-muted)}
+.oc-tab-main .oc-sym-icon{flex:none}
+.oc-tab-dot{inline-size:8px;block-size:8px;border-radius:50%;background:var(--oc-muted)}
+.oc-tab-caret{opacity:.7}
+.oc-tab-close{display:grid;place-items:center;inline-size:22px;block-size:22px;margin-inline-end:4px;border:0;border-radius:5px;background:none;color:var(--oc-muted);cursor:pointer;opacity:.75}
+.oc-tab:hover .oc-tab-close,.oc-tab.is-active .oc-tab-close{opacity:1}
+.oc-tab-close:hover{background:var(--oc-active);color:var(--oc-text)}
+.oc-add{flex:none;display:grid;place-items:center;inline-size:32px;block-size:32px;border:0;border-radius:7px;background:none;color:var(--oc-muted);cursor:pointer}
+.oc-add:hover:not(:disabled){background:var(--oc-hover);color:var(--oc-mint)}
+.oc-add:disabled{opacity:.4;cursor:not-allowed}
+.oc-workspace :is(.oc-tab-main,.oc-tab-close,.oc-add,.oc-bar-btn):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
+.oc-status{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-inline-size:0;padding-inline:8px;color:var(--oc-muted);font-size:12px;white-space:nowrap}
+.oc-status-text{overflow:hidden;text-overflow:ellipsis}
+.oc-status svg{flex:none}
+.oc-status[data-status=synced]{color:var(--oc-mint)}
+.oc-status[data-status=offline]{color:#e8b483}
+.oc-frame{display:block;flex:1 1 auto;min-block-size:0;inline-size:100%;border:0;background:var(--oc-bg)}
+/* the app bar's own controls (page lead / trail) */
+.oc-bar-sep{flex:none;inline-size:1px;block-size:22px;margin-inline:4px;background:var(--oc-line)}
+.oc-bar-brand{flex:none;display:flex;align-items:center;gap:8px;padding-inline:4px 6px;color:var(--oc-text);text-decoration:none}
+.oc-bar-brand img{display:block}
+.oc-bar-brand b{font-family:Ubuntu,system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap}
+.oc-product-badge{flex:none;display:inline-flex;align-items:center;gap:7px;block-size:26px;padding-inline:11px;border-radius:999px;font:600 11.5px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
+  color:var(--oc-mint);background:color-mix(in srgb,var(--oc-mint) 10%,transparent);border:1px solid color-mix(in srgb,var(--oc-mint) 28%,transparent)}
+.oc-product-badge i{inline-size:6px;block-size:6px;border-radius:50%;background:var(--oc-mint)}
+.oc-bar-tools{flex:none;display:flex;align-items:center;gap:4px}
+.oc-bar-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-inline-size:32px;block-size:32px;padding-inline:8px;border:0;border-radius:7px;background:none;color:var(--oc-muted);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.oc-bar-btn:hover{background:var(--oc-hover);color:var(--oc-text)}
+.oc-bar-btn.is-primary{background:var(--oc-mint);color:#06110c;font-weight:700;padding-inline:12px}
+.oc-bar-btn.is-primary:hover{filter:brightness(1.06);color:#06110c}
+/* site controls: the terminal header's compact geometry (header-controls.css) */
+:root .oc-bar-tools.of-terminal-actions{--hc-h:32px;--hc-px:10px;--hc-gap:4px;--hc-fs:12px}
+:root .oc-workspace .oc-appbar :is(.oc-add,.oc-bar-btn,.oc-tab-main,.oc-tab-close){min-block-size:0;min-inline-size:0}
+@media (max-width:900px){
+  .oc-product-badge,.oc-status-text{display:none}
+  .oc-status{flex:0 0 auto;padding-inline:6px}
+  .oc-appbar{gap:2px;padding-inline:4px}
+  .oc-appbar>.oc-tabs{flex:1 1 auto}
+}
+@media (max-width:600px){
+  .oc-tab-main small{display:none}.oc-tab-main{padding-inline:7px 5px}
+  /* phones: tabs get the room; brand keeps its mark, the wallet becomes an
+     icon chip and language / trade move out (both are in the site menu) */
+  .oc-bar-brand b,.oc-bar-sep,.oc-bar-tools .of-language-select,.oc-bar-tools .is-primary{display:none}
+  .oc-appbar>.oc-tabs{min-inline-size:96px}
+  :root .oc-bar-tools.of-terminal-actions .rk-chip-connect{inline-size:32px;min-inline-size:32px;padding-inline:0}
+  :root .oc-bar-tools.of-terminal-actions .rk-chip-connect .rk-connect-label{display:none}
+}
+
+/* /:locale/openchart: the workspace fills the window (no site header) */
 .information-page:has(.oc-page) .info-main{padding:0;margin:0;max-inline-size:none}
-.oc-page{position:relative;inline-size:100%;block-size:calc(100dvh - 72px);min-block-size:420px;border-block-start:1px solid var(--line,#ffffff14)}
-.oc-frame{display:block;inline-size:100%;block-size:100%;border:0;background:#060808}
-html[data-theme=light] .oc-frame{background:#fff}
+.oc-page{position:relative;inline-size:100%;block-size:100dvh;min-block-size:420px}
+/* the terminal's Open Chart view fills the main area under the terminal header */
+.oc-in-terminal{block-size:100%}

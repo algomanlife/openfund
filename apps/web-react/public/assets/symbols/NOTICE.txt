@@ -1,0 +1,15 @@
+Open Chart symbol logos (public/assets/symbols/), built by
+apps/web-react/scripts/build-symbol-logos.mjs from:
+
+- crypto/   cryptocurrency-icons 0.18.1 (spothq), CC0-1.0
+            licence: ../notices/cryptocurrency-icons-CC0.txt
+            and @web3icons/core 4.0.62 (0xa3k5), MIT, Copyright (c) 2024 0xa3k5,
+            for coins missing from cryptocurrency-icons
+            licence: ../notices/web3icons-MIT.txt
+- flags/    flag-icons 7.6.0 (lipis), MIT, Copyright (c) 2013 Panayiotis Lipiridis
+            licence: ../notices/flag-icons-MIT.txt
+- brands/   simple-icons 16.40.0, CC0-1.0, drawn on the brand colour
+            licence: ../notices/Simple-Icons-CC0.txt
+
+Company and project logos are trademarks of their owners and identify the
+listed market only; their use implies no endorsement or partnership.

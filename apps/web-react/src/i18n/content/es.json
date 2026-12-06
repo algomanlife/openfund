@@ -5117,5 +5117,17 @@
   "Saving…": "Guardando…",
   "The Openfund chart in tabs, free and without sign-up.": "El gráfico de Openfund en pestañas, gratis y sin registro.",
   "The Openfund chart with symbol tabs, free and without sign-up": "El gráfico de Openfund con pestañas de símbolos, gratis y sin registro",
-  "Up to 12 tabs": "Hasta 12 pestañas"
+  "Up to 12 tabs": "Hasta 12 pestañas",
+  "Change symbol": "Cambiar símbolo",
+  "Market open": "Mercado abierto",
+  "Markets are unavailable right now. Try again in a moment.": "Los mercados no están disponibles ahora. Inténtalo de nuevo en un momento.",
+  "Max leverage": "Apalancamiento máx.",
+  "Navigate": "Navegar",
+  "No symbol matches your search.": "Ningún símbolo coincide con tu búsqueda.",
+  "Open 24/7": "Abierto 24/7",
+  "Open chart": "Abrir gráfico",
+  "Search symbol…": "Buscar símbolo…",
+  "Switch category": "Cambiar categoría",
+  "Switch theme": "Cambiar tema",
+  "Symbol search": "Búsqueda de símbolos"
 }

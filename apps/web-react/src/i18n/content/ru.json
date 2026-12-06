@@ -4788,5 +4788,17 @@
   "Saving…": "Сохранение…",
   "The Openfund chart in tabs, free and without sign-up.": "График Openfund во вкладках, бесплатно и без регистрации.",
   "The Openfund chart with symbol tabs, free and without sign-up": "График Openfund с вкладками инструментов, бесплатно и без регистрации",
-  "Up to 12 tabs": "До 12 вкладок"
+  "Up to 12 tabs": "До 12 вкладок",
+  "Change symbol": "Сменить инструмент",
+  "Market open": "Рынок открыт",
+  "Markets are unavailable right now. Try again in a moment.": "Рынки сейчас недоступны. Попробуйте чуть позже.",
+  "Max leverage": "Макс. плечо",
+  "Navigate": "Навигация",
+  "No symbol matches your search.": "Нет инструментов по вашему запросу.",
+  "Open 24/7": "Открыт 24/7",
+  "Open chart": "Открыть график",
+  "Search symbol…": "Поиск инструмента…",
+  "Switch category": "Сменить категорию",
+  "Switch theme": "Сменить тему",
+  "Symbol search": "Поиск инструмента"
 }

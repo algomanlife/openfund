@@ -64,6 +64,7 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: 'dashboard', view: 'dashboard', collections: react },
   { path: 'trade', view: 'trade', collections: ['ui_messages', 'terminal_sections'] },
   { path: 'chart', view: 'chart', collections: ['ui_messages', 'terminal_sections'] },
+  { path: 'openchart', view: 'terminal-openchart', collections: react },
   { path: 'radar', view: 'radar', collections: react },
   { path: 'heatmap', view: 'heatmap', collections: react },
   { path: 'portfolio', view: 'portfolio', collections: react },

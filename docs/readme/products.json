@@ -98,12 +98,12 @@
       "name": "Open Chart",
       "icon": "candles",
       "state": "in-progress",
-      "stateNote": "phase 1 on a branch",
+      "stateNote": "phase 2 on a branch",
       "tagline": "The Openfund chart as its own product: symbol tabs, no sign-up, saved to your wallet.",
       "highlights": [
         "The terminal's Vela chart with up to 12 symbol tabs",
         "No sign-up; a signed-in wallet saves tabs, indicators, drawings",
-        "Route /:locale/openchart, in the switcher and Resources menu"
+        "Route /:locale/openchart and in the terminal; symbol search with logos"
       ],
       "where": "openfi.cloud/en/openchart",
       "href": "https://openfi.cloud/en/openchart"

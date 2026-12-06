@@ -1,0 +1,67 @@
+/* Open Chart symbol search dialog (SymbolPicker.tsx). Ubuntu for tickers
+   and figures; Dastkhat for Persian/Arabic labels. */
+.oc-picker-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:#0008;backdrop-filter:blur(2px)}
+.oc-picker{--p-bg:#141716;--p-line:#ffffff14;--p-line2:#ffffff22;--p-text:#eef3f0;--p-muted:#8c9a93;--p-hover:#ffffff0d;--p-active:#ffffff12;--oc-icon-ring:#141716;
+  display:flex;flex-direction:column;inline-size:min(892px,100%);block-size:min(656px,100%);overflow:hidden;
+  background:var(--p-bg);color:var(--p-text);border:1px solid var(--p-line2);border-radius:14px;box-shadow:0 30px 80px -20px #000d;
+  font:13px/1.35 Ubuntu,Dastkhat,system-ui,sans-serif}
+html[data-theme=light] .oc-picker{--p-bg:#fff;--p-line:#0a120d14;--p-line2:#0a120d22;--p-text:#101614;--p-muted:#5b6a62;--p-hover:#0a120d08;--p-active:#0a120d0f;--oc-icon-ring:#fff}
+.oc-picker-search{display:flex;align-items:center;gap:10px;margin:16px 16px 0;padding:0 8px 0 14px;block-size:44px;border-radius:10px;background:var(--p-active);color:var(--p-muted)}
+.oc-picker-search input{flex:1;min-inline-size:0;block-size:100%;border:0;outline:0;background:none;color:var(--p-text);font:inherit;font-size:15px}
+.oc-picker-search input::placeholder{color:var(--p-muted)}
+.oc-picker-search input::-webkit-search-cancel-button{display:none}
+.oc-picker-search:focus-within{box-shadow:0 0 0 1px var(--p-line2)}
+.oc-picker-x{display:grid;place-items:center;inline-size:30px;block-size:30px;border:0;border-radius:7px;background:none;color:var(--p-muted);cursor:pointer}
+.oc-picker-x:hover{background:var(--p-hover);color:var(--p-text)}
+.oc-picker-tabs{display:flex;align-items:stretch;gap:4px;margin-block-start:10px;padding-inline:12px;border-block-end:1px solid var(--p-line);overflow-x:auto;scrollbar-width:none}
+.oc-picker-tabs::-webkit-scrollbar{display:none}
+.oc-picker-tabs [role=tab]{flex:none;padding:10px 10px 11px;border:0;border-block-end:2px solid transparent;background:none;color:var(--p-muted);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.oc-picker-tabs [role=tab]:hover{color:var(--p-text)}
+.oc-picker-tabs [role=tab][aria-selected=true]{color:var(--p-text);font-weight:700;border-block-end-color:var(--p-text)}
+.oc-picker-source{display:flex;align-items:center;gap:7px;margin-inline-start:auto;padding-inline:12px 4px;border-inline-start:1px solid var(--p-line);color:var(--p-muted);font-size:12.5px;white-space:nowrap}
+.oc-picker-source i{inline-size:7px;block-size:7px;border-radius:50%;background:#82e7bd}
+.oc-picker-body{flex:1;min-block-size:0;display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.oc-picker-list{margin:0;padding:6px;list-style:none;overflow-y:auto;scrollbar-width:thin;border-inline-end:1px solid var(--p-line)}
+.oc-picker-note{padding:24px 14px;color:var(--p-muted)}
+.oc-pick{display:flex;align-items:center;gap:12px;min-block-size:56px;padding:8px 12px;border-radius:9px;cursor:pointer}
+.oc-pick.is-active{background:var(--p-active)}
+.oc-pick .oc-sym-icon{flex:none}
+.oc-pick-name{flex:1;min-inline-size:0;display:flex;flex-direction:column;gap:2px}
+.oc-pick-name b,.oc-detail-head b{font-size:14px;font-weight:700;letter-spacing:.01em}
+.oc-pick-name small,.oc-pick-meta small,.oc-detail-head small{color:var(--p-muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-pick-meta{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-inline-size:120px;font-size:12.5px}
+.oc-pick.is-current .oc-pick-name b::after{content:'';display:inline-block;inline-size:6px;block-size:6px;margin-inline-start:7px;border-radius:50%;background:#82e7bd;vertical-align:2px}
+.oc-picker-detail{padding:20px;overflow-y:auto}
+.oc-detail-head{display:flex;align-items:center;gap:12px}
+.oc-detail-head span{display:flex;flex-direction:column;gap:3px;min-inline-size:0}
+.oc-detail-head b{font-size:17px}
+.oc-detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-block-start:18px}
+.oc-detail-price b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc-detail-price .up{color:#26c281}.oc-detail-price .down{color:#f0616d}
+.oc-detail-status{display:flex;align-items:center;gap:7px;margin:8px 0 0;color:var(--p-muted);font-size:12.5px}
+.oc-detail-status i{inline-size:7px;block-size:7px;border-radius:50%;background:var(--p-muted)}
+.oc-detail-status.is-open i{background:#26c281}
+.oc-picker-detail h3{margin:22px 0 8px;padding-block-start:16px;border-block-start:1px solid var(--p-line);color:var(--p-muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.oc-picker-detail dl{margin:0;display:grid;gap:9px}
+.oc-picker-detail dl div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+.oc-picker-detail dt{color:var(--p-muted)}.oc-picker-detail dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.oc-picker-foot{display:flex;align-items:center;gap:22px;padding:10px 16px;border-block-start:1px solid var(--p-line);color:var(--p-muted);font-size:12px}
+.oc-picker-foot span{display:flex;align-items:center;gap:6px}
+.oc-picker-foot kbd{display:inline-grid;place-items:center;min-inline-size:22px;block-size:22px;padding-inline:5px;border:1px solid var(--p-line2);border-radius:5px;background:var(--p-hover);color:var(--p-text);font:11px Ubuntu,system-ui,sans-serif}
+/* Persian/Arabic labels keep their own direction inside the LTR dialog */
+.oc-picker [dir=rtl],.oc-picker:lang(fa) .oc-picker-tabs,.oc-picker:lang(ar) .oc-picker-tabs{font-family:Dastkhat,Ubuntu,system-ui,sans-serif}
+@media (max-width:720px){
+  .oc-picker-backdrop{padding:0;place-items:stretch}
+  .oc-picker{inline-size:100%;block-size:100%;border-radius:0;border:0}
+  .oc-picker-body{grid-template-columns:1fr}
+  .oc-picker-detail,.oc-picker-foot,.oc-picker-source{display:none}
+  .oc-picker-list{border:0}
+  .oc-pick-meta{min-inline-size:0;align-items:flex-end}
+  .oc-pick-meta span{display:none}
+}
+/* logo images: round, never stretched; currency pairs overlap two flags */
+.oc-sym-logo{display:block;flex:none;border-radius:50%;object-fit:cover}
+.oc-sym-pair{position:relative;display:inline-block;flex:none}
+.oc-sym-pair img{position:absolute;inline-size:66%;block-size:66%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--oc-icon-ring,#0b0f0e)}
+.oc-sym-pair img:first-child{inset-inline-end:0;inset-block-end:0}
+.oc-sym-pair img:last-child{inset-inline-start:0;inset-block-start:0}
