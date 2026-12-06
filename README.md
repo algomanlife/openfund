@@ -484,7 +484,7 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | 04 Production infrastructure | in progress | Config and CI delivered; deployed acceptance open |
 | 05 Advanced trading | planned | Execution and authentic depth have gates |
 | 06 Openfund Protocol | planned | Venue adapters, aggregation and routing |
-| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart phase 1 in progress |
+| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart phase 2 in progress |
 
 <!-- /roadmap -->
 

@@ -110,7 +110,7 @@ const APP_ROUTES = [
   [/^ref\/[^/]+$/, false],
   /* Open Chart: the chart application (no page copy to index yet) */
   [/^openchart$/, false],
-  [/^(?:prop|perpetual)(?:\/(?:dashboard|trade|chart|radar|heatmap|portfolio|journal|inbox|certificates|purchases|withdrawals))?$/, false],
+  [/^(?:prop|perpetual)(?:\/(?:dashboard|trade|chart|openchart|radar|heatmap|portfolio|journal|inbox|certificates|purchases|withdrawals))?$/, false],
   [/^(?:prop|perpetual)\/[^/]+$/, false],
 ]
 const ALIASES = { economy: 'transparency', coach: 'ambassador#verified-coach' }

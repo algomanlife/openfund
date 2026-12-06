@@ -89,7 +89,7 @@ test('the bridge lets a host replace storage and the toolbar; the terminal keeps
 })
 
 test('the chart document loads the chart chain in order and keeps data in a JSON island', () => {
-  const page = read('../src/features/open-chart/OpenChartPage.tsx')
+  const page = read('../src/features/open-chart/OpenChartWorkspace.tsx')
   const order = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
   const scripts = page.match(/const SCRIPTS = \[([^\]]+)\]/)[1]
   assert.deepEqual(scripts.match(/'[^']+'/g).map(s => s.slice(1, -1)), order)
@@ -98,9 +98,61 @@ test('the chart document loads the chart chain in order and keeps data in a JSON
   assert.match(page, /key=\{`\$\{locale\}:\$\{chartUser \|\| 'guest'\}`\}/, 'sign-in remounts the chart with that wallet')
   const app = read('../public/legacy/open-chart.js')
   assert.match(app, /MAX_TABS = 12/)
-  assert.match(app, /'symbol', 'timeframes', 'style', 'indicators', 'undo-redo'/, 'Open Chart shows the symbol picker')
+  assert.match(app, /left: \['timeframes', 'style', 'indicators', 'undo-redo'\]/, "Vela's symbol chip gives way to the page's symbol search")
+  assert.match(app, /__ofOpenChartHost/, 'the page draws the tab bar from the document snapshot')
+  assert.match(app, /vela-mb-symbol/, "Vela's mobile symbol button opens the page's search")
   assert.doesNotMatch(app, /localStorage/, 'storage goes through chart-workspace.js only')
   assert.match(read('../public/legacy/open-chart-boot.js'), /product: 'openchart'/)
+})
+
+test('one compact app bar with Openfund branding and no extra credit link', () => {
+  const page = read('../src/features/open-chart/OpenChartPage.tsx')
+  assert.match(page, /header=\{false\}/, 'no site header above the chart')
+  assert.match(page, /<BrandWordmark as="b" \/>/, 'the OpenFi wordmark stays')
+  assert.match(page, /mark-mint\.svg/)
+  assert.match(page, /<RainbowConnect \/>/)
+  assert.doesNotMatch(read('../src/features/open-chart/OpenChartWorkspace.tsx'), /github\.com\/LuxAlgo/)
+})
+
+test('the terminal has an Open Chart view beside Chart (Chart keeps Quick Trade)', () => {
+  assert.match(read('../src/main.tsx'), /path: 'openchart', element: <Suspense fallback=\{null\}><TerminalOpenChart \/>/)
+  assert.match(read('../src/main.tsx'), /path: 'chart', element: <Suspense fallback=\{null\}><SharedTradingTerminal \/>/)
+  assert.match(read('../src/features/terminal/model.ts'), /\["openchart", "اوپن چارت", "Open Chart"\]/)
+})
+
+test('symbol search: ranking, categories and descriptions', () => {
+  const s = load('../src/features/open-chart/symbols.ts')
+  const rows = s.toRows([
+    { symbol: 'BTC/USD', base: 'BTC', quote: 'USD', group: 'crypto', isOpen: true, price: 46000, change: 0.05 },
+    { symbol: 'BTCDEGEN/USD', base: 'BTCDEGEN', quote: 'USD', group: 'crypto', isOpen: true, price: 1 },
+    { symbol: 'EUR/USD', base: 'EUR', quote: 'USD', group: 'forex', isOpen: false, price: 0 },
+    { symbol: 'AAPL/USD', base: 'AAPL', quote: 'USD', group: 'stocks', isOpen: false, price: '190.5' },
+    { symbol: 'XAU/USD', base: 'XAU', quote: 'USD', group: 'commodities', isOpen: true, price: 3790 },
+    { bad: true },
+  ])
+  assert.equal(rows.length, 5)
+  assert.equal(rows.find(r => r.base === 'EUR').price, null, 'a closed market reporting 0 has no price')
+  assert.equal(rows.find(r => r.base === 'AAPL').price, 190.5)
+  assert.deepEqual(s.search(rows, 'btc', 'all').map(r => r.base), ['BTC', 'BTCDEGEN'], 'exact ticker first')
+  assert.deepEqual(s.search(rows, 'eur/usd', 'all').map(r => r.base), ['EUR'])
+  assert.deepEqual(s.search(rows, 'apple', 'all').map(r => r.base), ['AAPL'], 'company names are searchable')
+  assert.deepEqual(s.search(rows, '', 'forex').map(r => r.base), ['EUR'])
+  assert.equal(s.describe(rows[2]), 'Euro / U.S. Dollar')
+  assert.equal(s.displayTicker(rows[0]), 'BTCUSD')
+  assert.equal(s.displayTicker(rows[3]), 'AAPL')
+})
+
+test('real symbol logos are shipped with their licences', () => {
+  const logos = JSON.parse(read('../src/features/open-chart/symbol-logos.json'))
+  assert.ok(Object.keys(logos.crypto).length >= 90, 'coin logos')
+  assert.equal(Object.keys(logos.flags).length, 18, 'every forex currency has its flag')
+  assert.ok(Object.keys(logos.brands).length >= 30, 'company marks')
+  for (const file of [...Object.values(logos.crypto), ...Object.values(logos.flags), ...Object.values(logos.brands)])
+    assert.match(read(`../public/assets/symbols/${file}`), /<svg/, file)
+  const notice = read('../public/assets/symbols/NOTICE.txt')
+  for (const name of ['cryptocurrency-icons', 'flag-icons', 'simple-icons']) assert.match(notice, new RegExp(name))
+  assert.match(read('../public/assets/notices/flag-icons-MIT.txt'), /Panayiotis Lipiridis/)
+  assert.match(read('../public/assets/notices/cryptocurrency-icons-CC0.txt'), /CC0/)
 })
 
 test('Open Chart is routed in every locale and reachable from the switcher and the Resources menu', () => {

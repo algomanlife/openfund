@@ -163,7 +163,9 @@ export default function TerminalShell({ product }: { product: Product }) {
   const accountsPath = route(locale, product, "journal");
   const accountsHref = accountsPath + (accountsPath.includes("?") ? "&" : "?") + "section=accounts";
   /* top-level tabs; Trade Radar and Heatmap sit beside the chart */
-  const TOP_LEVEL = ["dashboard", "trade", "chart", "radar", "heatmap", "portfolio"];
+  const TOP_LEVEL = ["dashboard", "trade", "chart", "openchart", "radar", "heatmap", "portfolio"];
+  /* the current page lives in the More list: underline "More" like a tab */
+  const moreActive = !TOP_LEVEL.includes(page) && page !== "journal" && primary[product].some(([id]) => id === page);
   const navigation = (
     <nav id="terminal-navigation" aria-label={t("ناوبری ترمینال", "Terminal navigation")}>
       {/* the Openfund gateway, first in every menu */}
@@ -181,7 +183,7 @@ export default function TerminalShell({ product }: { product: Product }) {
       <details className="of-terminal-more" key={pathname + search} ref={moreMenu} onKeyDown={event => {
         if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); }
       }}>
-        <summary>{t("بیشتر", "More")} <span aria-hidden="true">▾</span></summary>
+        <summary className={moreActive ? "active" : undefined}>{t("بیشتر", "More")}<svg className="of-more-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
         <div className="of-terminal-more-links">
           {primary[product].map(([id, fa, en]) => <Link key={id}
             className={TOP_LEVEL.includes(id) ? "of-compact-destination" : page === id ? "active" : undefined}
@@ -210,7 +212,7 @@ export default function TerminalShell({ product }: { product: Product }) {
     >
       {product === "prop" && context.data?.state?.account && <TradingBridge pricing={context.data?.pricing} accountId={context.data.accountRef}/> }
       <div
-        className={`of-terminal of-terminal-compact ${page === "trade" || page === "chart" ? "of-terminal-trading" : ""} ${page === "dashboard" ? "of-dashboard-page" : ""}`}
+        className={`of-terminal of-terminal-compact ${page === "trade" || page === "chart" || page === "openchart" ? "of-terminal-trading" : ""} ${page === "dashboard" ? "of-dashboard-page" : ""}`}
         dir={dirOf(locale)}
         data-product={product}
       >
@@ -283,7 +285,7 @@ export default function TerminalShell({ product }: { product: Product }) {
           </div>}</ReleaseStatus>
         </header>
         <main id="terminal-main" tabIndex={-1} className="of-terminal-main">
-          {page !== "trade" && page !== "chart" && (
+          {page !== "trade" && page !== "chart" && page !== "openchart" && (
             <p className="of-product-identity" data-product={product}>
               <b>{product === "prop"
                 ? t("اوپن‌فاند پراپ — ارزیابی شبیه‌سازی‌شده", "Openfund Prop — Simulated evaluation")
@@ -293,8 +295,8 @@ export default function TerminalShell({ product }: { product: Product }) {
                 : t("فقط خواندنی · Arbitrum One · اجرای سفارش غیرفعال است.", "Read-only · Arbitrum One · Order execution is disabled.")}</span>
             </p>
           )}
-          {page !== "trade" && page !== "chart" && page !== "purchases" && page !== "certificates" && <Editorial page={page} />}
-          {page !== "trade" && page !== "chart" && context.error && (
+          {page !== "trade" && page !== "chart" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial page={page} />}
+          {page !== "trade" && page !== "chart" && page !== "openchart" && context.error && (
             <div role="alert" className="of-error">
               {t("دریافت حساب ناموفق بود.", "Account could not be loaded.")}{" "}
               <button onClick={() => setRevision((x) => x + 1)}>

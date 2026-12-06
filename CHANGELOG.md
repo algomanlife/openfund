@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open Chart phase 2 and terminal fixes (owner review, 2026-12-06):
+  - Open Chart has no site header now. One 44px bar holds the Openfund mark and OpenFi wordmark with an "Open Chart" badge, the symbol tabs, a "+" button, the save status, theme, language, Trade and the wallet button (32px controls; on phones the wallet is an icon);
+  - a new symbol search dialog (search, category tabs, keyboard navigation, price and market details) replaces Vela's symbol search in Open Chart. Every row shows the symbol's logo: coin logos (cryptocurrency-icons, CC0), currency flags (flag-icons, MIT) and company or project marks (Simple Icons, CC0), copied by `scripts/build-symbol-logos.mjs` into `public/assets/symbols/`. Markets with no logo in those packages keep a drawn badge;
+  - Open Chart is in the terminal of both products at `/:locale/prop/openchart` and `/:locale/perpetual/openchart`, beside Chart (which keeps Quick Trade);
+  - the terminal's More menu opens again (a leaked toggle listener closed it at once) and shows a chevron and an active state; the trade ticket fits short and mobile screens, and Lots sits on one row with the size.
+
 - Open Chart, phase 1 (owner request, 2026-12-06): the Openfund chart as its own product at `/:locale/openchart` (every language; `/openchart` opens it in the visitor's language):
   - the same Vela workspace as the terminal chart (Open Oracle prices, Openfund indicators, drawing tools), plus symbol tabs: up to 12 tabs, each with its own market, timeframe, style, indicators and drawings; the symbol picker is shown;
   - no sign-up. A connected and signed-in wallet saves the tab list and every tab to its account through the existing per-wallet chart API (workspace `openchart`); a guest's tabs last for the visit only, and the guest's tabs carry over on first sign-in;

@@ -74,7 +74,13 @@ export function detailsPopover(details: HTMLDetailsElement): Popover {
       if (restoreFocus && focusInside) details.querySelector('summary')?.focus()
     },
   }
-  details.addEventListener('toggle', () => { if (details.open) closeOthers(popover) })
+  /* Only a registered adapter closes the others. An effect that re-runs
+     (React StrictMode, a route change) registers a fresh adapter for the same
+     <details>; the released one must not treat the fresh one as "another
+     popover" and close the menu the person just opened. */
+  details.addEventListener('toggle', () => {
+    if (details.open && popovers.has(popover)) closeOthers(popover)
+  })
   return popover
 }
 

@@ -166,8 +166,10 @@ export function useUiLocale(): AppLocale {
   return normalizeLocale(useParams().locale, 'fa')
 }
 
-export default function InformationShell({ page, description, footer = true, nav = true, title, children }: {
-  page: InfoPage; description: string; footer?: boolean; nav?: boolean; title?: string; children: ReactNode
+/** `header={false}`: an app-style page (Open Chart) draws its own compact
+ *  bar; the site header, announcement bar, promo and price ticker are left out. */
+export default function InformationShell({ page, description, footer = true, nav = true, header = true, title, children }: {
+  page: InfoPage; description: string; footer?: boolean; nav?: boolean; header?: boolean; title?: string; children: ReactNode
 }) {
   const { locale: routeLocale } = useParams()
   const locale = useUiLocale()
@@ -212,15 +214,15 @@ export default function InformationShell({ page, description, footer = true, nav
     <link rel="stylesheet" href={legacyStylesheet('legacy/wallet.css')} precedence="openfund" />
     <a className="skip" href="#main">{pickRecord(locale, labels.skip)}</a>
     {/* Backstage-managed announcement bar above the header; promotional popup */}
-    <AnnouncementBar locale={locale} />
-    <Chrome locale={locale} part="header" nav={nav} />
-    <PromoModal locale={locale} />
+    {header && <AnnouncementBar locale={locale} />}
+    {header && <Chrome locale={locale} part="header" nav={nav} />}
+    {header && <PromoModal locale={locale} />}
     <main id="main" className="info-main" tabIndex={-1} ref={setMainEl}>
       <UntranslatedNotice locale={locale} />
       {children}
     </main>
     {footer && <Chrome locale={locale} part="footer" />}
-    {locale === 'fa' && <BitpinTicker />}
+    {header && locale === 'fa' && <BitpinTicker />}
   </div>
 }
 

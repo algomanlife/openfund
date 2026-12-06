@@ -899,6 +899,11 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-terminal-more > summary::-webkit-details-marker { display: none; }
 .of-terminal-more > summary:focus-visible { outline: 2px solid var(--of-mint); outline-offset: -3px; }
 .of-terminal-more[open] > summary { color: var(--of-mint); background: var(--of-panel); }
+.of-terminal-compact .of-terminal-more > summary.active { border-color: var(--of-mint); }
+/* a drawn chevron: the "▾" text glyph sat on the Persian baseline, lower than the label */
+.of-more-chevron { flex: none; display: block; opacity: .75; transition: transform .15s ease; }
+.of-terminal-more[open] .of-more-chevron { transform: rotate(180deg); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .of-more-chevron { transition: none; } }
 /* TerminalShell anchors the list under its trigger (anchorMenu in
    popovers.ts: viewport coordinates, clamped to the window). */
 .of-terminal-compact .of-terminal-more-links {

@@ -10,15 +10,16 @@ const keys = [...terminal.matchAll(/'(qt\.[A-Za-z]+)'/g)].map(m => m[1]).filter(
 
 test('Chart tab sits next to Trading and shares the Trading workspace element', () => {
   const model = read('../src/features/terminal/model.ts')
-  assert.match(model, /\["trade", "ترمینال پراپ", "Prop Terminal"\],\s*\["chart", "چارت", "Chart"\]/)
-  assert.match(model, /\["trade", "ترمینال پرپچوال", "Perpetual Terminal"\],\s*\["chart", "چارت", "Chart"\]/)
+  /* Open Chart (its own view) follows the Chart tab */
+  assert.match(model, /\["trade", "ترمینال پراپ", "Prop Terminal"\],\s*\["chart", "چارت", "Chart"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
+  assert.match(model, /\["trade", "ترمینال پرپچوال", "Perpetual Terminal"\],\s*\["chart", "چارت", "Chart"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
   const main = read('../src/main.tsx')
   assert.match(main, /path: 'trade', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
   assert.match(main, /path: 'chart', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
   const shell = read('../src/features/terminal/TerminalShell.tsx')
   /* top-level tabs: Chart directly after Trading; Trade Radar and Heatmap (v0.6.5) follow the chart */
-  assert.match(shell, /TOP_LEVEL = \["dashboard", "trade", "chart", "radar", "heatmap", "portfolio"\]/)
-  assert.match(shell, /page !== "trade" && page !== "chart" && page !== "purchases" && page !== "certificates" && <Editorial/)
+  assert.match(shell, /TOP_LEVEL = \["dashboard", "trade", "chart", "openchart", "radar", "heatmap", "portfolio"\]/)
+  assert.match(shell, /page !== "trade" && page !== "chart" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial/)
 })
 
 test('layout switches by message into the same iframe document, never by rebuilding it', () => {

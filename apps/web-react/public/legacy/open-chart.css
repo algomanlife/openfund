@@ -1,4 +1,4 @@
-/* Open Chart document (legacy/open-chart.js): symbol tabs above the Vela workspace.
+/* Open Chart document (legacy/open-chart.js): the Vela workspace; the page draws the tab bar.
    Fonts: Ubuntu (Latin) and Dastkhat (Persian/Arabic) only. */
 @import url(../assets/fonts/dastkhat/dastkhat.css);
 @font-face{font-family:'Ubuntu';src:url(../assets/ubuntu-400.woff2) format('woff2'),url(../assets/ubuntu-400.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
@@ -14,28 +14,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 html[data-theme=light]{--bg:#fff;--panel:#f4f8f6;--line:#0a120d22;--text:#0f1714;--muted:#4b5a52;--mint:#17734f;color-scheme:only light}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px/1.4 Ubuntu,'Dastkhat',system-ui,sans-serif}
-.oc-bar{display:flex;align-items:center;gap:4px;min-block-size:38px;padding-inline:6px;background:var(--panel);border-block-end:1px solid var(--line);overflow:hidden}
-.oc-tabs{flex:0 1 auto;display:flex;align-items:stretch;gap:2px;min-inline-size:0;overflow-x:auto;scrollbar-width:none}
-.oc-tabs::-webkit-scrollbar{display:none}
-.oc-tab{display:flex;align-items:center;flex:none;block-size:30px;border-radius:7px;border:1px solid transparent;color:var(--muted)}
-.oc-tab:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text)}
-.oc-tab.is-active{background:var(--bg);border-color:var(--line);color:var(--text)}
-.oc-tab-main{block-size:100%;padding-inline:12px 8px;font-weight:700;font-size:12.5px;white-space:nowrap}
-.oc-tab:not(:has(.oc-tab-close)) .oc-tab-main{padding-inline-end:12px}
-.oc-tab-main:focus-visible,.oc-tab-close:focus-visible,.oc-add:focus-visible,.oc-credit:focus-visible{outline:2px solid var(--mint);outline-offset:1px;border-radius:6px}
-.oc-tab-close{inline-size:24px;block-size:24px;margin-inline-end:3px;border-radius:5px;font-size:16px;line-height:1;color:var(--muted)}
-.oc-tab-close:hover{background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
-.oc-add{flex:none;inline-size:30px;block-size:30px;border-radius:7px;font-size:19px;line-height:1;color:var(--muted)}
-.oc-add:hover:not(:disabled){background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--mint)}
-.oc-add:disabled{opacity:.4;cursor:not-allowed}
-.oc-status{flex:1 1 0;min-inline-size:0;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);padding-inline:8px}
-.oc-status[data-status=synced]::before{content:'';display:inline-block;inline-size:7px;block-size:7px;margin-inline-end:6px;border-radius:50%;background:var(--mint);vertical-align:1px}
-.oc-status[data-status=offline]{color:#e8b483}
-.oc-credit{flex:none;font-size:11px;color:var(--muted);padding:4px 6px}
-.oc-credit:hover{color:var(--mint)}
 .oc-chart{position:relative;flex:1 1 auto;min-block-size:0}
 .oc-chart-cell{position:absolute;inset:0}
 /* Open Oracle mark in the chart legend (vela-bridge.js) */
 .of-oracle-badge{display:inline-block;margin-inline-end:3px;color:#82e7bd;font:700 15px/1 Ubuntu,sans-serif;vertical-align:-1px}
 html[data-theme=light] .of-oracle-badge{color:#17734f}
-@media (max-width:600px){.oc-status{font-size:11px;padding-inline:4px}.oc-credit{padding-inline:4px}}

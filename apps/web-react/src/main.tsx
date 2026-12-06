@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider, Navigate, useParams } from 'react-
 import Landing from './pages/Landing'
 import Home from './features/home/Home'
 const Markets = lazy(() => import('./features/markets/Markets'))
+const TerminalOpenChart = lazy(() => import('./features/open-chart/TerminalOpenChart'))
 const Rulebook = lazy(() => import('./features/rulebook/Rulebook'))
 const Transparency = lazy(() => import('./features/transparency/Transparency'))
 const RevenueModel = lazy(() => import('./features/economy/RevenueModel'))
@@ -232,6 +233,8 @@ const routes = [
       { path: 'trade', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
       /* same element type + position as 'trade': React keeps one workspace instance across the two tabs */
       { path: 'chart', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
+      /* Open Chart inside the terminal: symbol tabs, symbol search, per-wallet charts */
+      { path: 'openchart', element: <Suspense fallback={null}><TerminalOpenChart /></Suspense> },
       /* read-only Hyperliquid analytics, lazy so their code never loads with the chart */
       { path: 'radar', element: <Suspense fallback={null}><RadarPage /></Suspense> },
       { path: 'heatmap', element: <Suspense fallback={null}><HeatmapPage /></Suspense> },

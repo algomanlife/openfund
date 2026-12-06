@@ -113,7 +113,7 @@ const VIEW_AREAS = {
   about: ['company'], contact: ['company'], developers: ['developers'], faq: ['faq'], 'faq-question': ['faq'], tools: ['tools'], tool: ['tools'],
   learn: ['learn'], 'learning-path': ['learn'], lesson: ['learn'], glossary: ['learn'], 'glossary-term': ['learn'],
   referral: ['referral'], 'referral-entry': ['referral'], 'product-shell': ['terminal'], dashboard: ['terminal'], trade: ['terminal'],
-  chart: ['terminal'], radar: ['radar'], heatmap: ['radar'], portfolio: ['terminal'], journal: ['terminal'], inbox: ['inbox'],
+  chart: ['terminal'], 'terminal-openchart': ['applications'], radar: ['radar'], heatmap: ['radar'], portfolio: ['terminal'], journal: ['terminal'], inbox: ['inbox'],
   certificates: ['certificates'], purchases: ['purchase'], withdrawals: ['purchase'], leaderboard: ['terminal'], rewards: ['terminal'],
   'terminal-redirect': [], 'openchart-redirect': [], 'portfolio-redirect': [], 'journal-redirect': [], 'legacy-product-redirect': [], 'legacy-anchor': [], fallback: [],
 }
