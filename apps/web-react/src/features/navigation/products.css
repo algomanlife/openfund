@@ -2,13 +2,16 @@
    stamp under the slogan. Markup: navigation.ts renderProducts(). */
 :root .openfund-header .nav > .brand:has(+ .product-switcher),
 :root .openfund-header.nav-overflow .nav > .brand:has(+ .product-switcher) { margin-inline-end: 0; }
-:root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -8px 4px; }
+:root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -12px 0; }
+/* the switcher costs the desktop row ~34 px; a 12 px gap keeps English
+   menus on one row at 1440 px instead of falling back to the compact header */
+:root .openfund-header .nav:has(> .product-switcher) { column-gap: 12px; }
 /* the legacy stylesheet widens every .nav-account to 100% on phones */
 :root .openfund-header.nav-overflow .nav > .product-switcher { margin-inline-end: auto; }
 @media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
 
 :root .openfund-header .product-switcher .product-switcher-toggle {
-  display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0;
   border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 45%, transparent); border-radius: 50%;
   background: color-mix(in srgb, var(--mint, #82e7bd) 8%, transparent); color: var(--mint, #82e7bd); cursor: pointer;
   transition: border-color .2s, background .2s;

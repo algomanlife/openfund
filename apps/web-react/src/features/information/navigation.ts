@@ -507,7 +507,9 @@ export function fitNavigation(root: ParentNode): () => void {
         return style.display !== 'none' && style.position !== 'absolute' && style.position !== 'fixed'
       })
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0
-      return items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + gap * Math.max(0, items.length - 1)
+      /* negative margins (the product switcher tucked against the logo) give space back */
+      const pull = (el: Element) => { const s = getComputedStyle(el); return Math.min(0, parseFloat(s.marginInlineStart) || 0) + Math.min(0, parseFloat(s.marginInlineEnd) || 0) }
+      return items.reduce((sum, el) => sum + el.getBoundingClientRect().width + pull(el), 0) + gap * Math.max(0, items.length - 1)
     }
     const rowFits = () => needed(nav) <= nav.clientWidth - parseFloat(getComputedStyle(nav).paddingInlineStart) - parseFloat(getComputedStyle(nav).paddingInlineEnd) + 1
     /* links hidden by a narrow-screen stylesheet count as compact too, so
