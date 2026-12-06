@@ -100,7 +100,7 @@ export default function OpenChartPage() {
   }, [])
 
   return <InformationShell page="openchart" description={t(c.description)} footer={false}>
-    <h1 className="sr-only">{t(c.title)}</h1>
+    <h1 id="top" className="sr-only">{t(c.title)}</h1>
     <div className="oc-page" ref={box}>
       <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={t(c.frame)} srcDoc={source}
         onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
