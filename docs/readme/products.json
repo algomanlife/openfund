@@ -79,6 +79,21 @@
       "href": "apps/open-trade/README.md"
     },
     {
+      "id": "open-bot",
+      "name": "Open Bot",
+      "icon": "route",
+      "state": "candidate",
+      "stateNote": "separate repository",
+      "tagline": "Self-hosted alert router: TradingView and Openfund chart alerts to your own DEX accounts.",
+      "highlights": [
+        "The Openfund Vela chart, indicators and Open Oracle data",
+        "Indicator alert rules for Gains, Hyperliquid, dYdX, GMX",
+        "Owner-wallet SIWE sign-in; GPL-3.0, separate from Prop"
+      ],
+      "where": "algomanlife/open-bot",
+      "href": "https://github.com/algomanlife/open-bot"
+    },
+    {
       "id": "backstage",
       "name": "Backstage",
       "icon": "sliders",
