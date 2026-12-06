@@ -3,9 +3,11 @@
 :root .openfund-header .nav > .brand:has(+ .product-switcher),
 :root .openfund-header.nav-overflow .nav > .brand:has(+ .product-switcher) { margin-inline-end: 0; }
 :root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -12px 0; }
-/* the switcher costs the desktop row ~34 px; a 12 px gap keeps English
-   menus on one row at 1440 px instead of falling back to the compact header */
+/* the switcher costs the desktop row ~34 px; 12 px row gaps and 16 px link gaps
+   give it back, so English menus stay on one row at 1440 px (with more slack
+   than before the switcher) instead of falling back to the compact header */
 :root .openfund-header .nav:has(> .product-switcher) { column-gap: 12px; }
+:root .openfund-header .nav:has(> .product-switcher) > #navigation { column-gap: 16px; }
 /* the legacy stylesheet widens every .nav-account to 100% on phones */
 :root .openfund-header.nav-overflow .nav > .product-switcher { margin-inline-end: auto; }
 @media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
