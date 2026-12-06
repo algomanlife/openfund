@@ -13,7 +13,7 @@
 @media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
 
 :root .openfund-header .product-switcher .product-switcher-toggle {
-  display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0;
+  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0;
   border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 45%, transparent); border-radius: 50%;
   background: color-mix(in srgb, var(--mint, #82e7bd) 8%, transparent); color: var(--mint, #82e7bd); cursor: pointer;
   transition: border-color .2s, background .2s;
