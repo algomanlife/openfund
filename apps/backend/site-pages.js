@@ -108,13 +108,15 @@ const APP_ROUTES = [
   [/^faq\/q\/[^/]+$/, true], [/^tools\/[^/]+$/, true],
   [/^learn\/(?:paths|lessons)\/[^/]+$/, true], [/^learn\/glossary\/[^/]+$/, true],
   [/^ref\/[^/]+$/, false],
+  /* Open Chart: the chart application (no page copy to index yet) */
+  [/^openchart$/, false],
   [/^(?:prop|perpetual)(?:\/(?:dashboard|trade|chart|radar|heatmap|portfolio|journal|inbox|certificates|purchases|withdrawals))?$/, false],
   [/^(?:prop|perpetual)\/[^/]+$/, false],
 ]
 const ALIASES = { economy: 'transparency', coach: 'ambassador#verified-coach' }
 /* old single-segment section links (pre-gateway landing hashes) */
 const LEGACY_SECTIONS = { markets: 'markets', accounts: 'challenges', how: 'challenges', team: 'challenges', rules: 'challenges', plans: 'challenges' }
-const APP_ENTRY = { terminal: 'prop/trade', portfolio: 'prop/portfolio', journal: 'prop/journal' }
+const APP_ENTRY = { terminal: 'prop/trade', portfolio: 'prop/portfolio', journal: 'prop/journal', openchart: 'openchart' }
 
 /** what the server does with a document request path */
 export function resolveDocument(pathname, defaultLocale = 'en') {

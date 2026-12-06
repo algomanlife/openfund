@@ -36,6 +36,12 @@
   const DEBOUNCE_MS = 1200, RETRY_MS = 15000, HYDRATE_TIMEOUT_MS = 4000;
   const SETTINGS_KEYS = { workspace: 'of-chart-v2-' + product, config: 'of-vela-config', tools: 'of-vela-tools', trading: 'of-chart-trading' };
   const drawingsKey = sym => 'of-vela-drawings-' + sym;
+  /* named documents (Open Chart: the tab list and each tab's Vela state) are
+     scopes 'doc:<name>'. They are saved only for a signed-in wallet; a guest
+     keeps them in memory for this page, so nothing outlives the visit. */
+  const DOC_SCOPE_RE = /^doc:[A-Za-z0-9._-]{1,48}$/;
+  const docKey = name => 'of-chart-doc-' + name;
+  const guestDocs = new Map();
 
   const nsKey = k => identity ? k + '@' + identity : k;
   const rawGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -53,6 +59,7 @@
   let status = identity ? 'hydrating' : 'guest';
 
   const emit = (name, detail) => { try { global.dispatchEvent(new CustomEvent(name, { detail })); } catch (e) {} };
+  const setStatus = next => { if (status !== next) { status = next; emit('of-chart-workspace-status', { status }); } };
   const api = (path, init) => fetch(backend + '/chart/workspaces/' + workspace + path, {
     credentials: 'include', cache: 'no-store', ...init,
     headers: { 'Content-Type': 'application/json', ...(identity ? { 'X-Openfund-Chart-User': identity } : {}), ...(init && init.headers) },
@@ -71,6 +78,8 @@
       if (d.config && typeof d.config === 'object') setLocal(SETTINGS_KEYS.config, JSON.stringify(d.config));
       if (d.tools && typeof d.tools === 'object') setLocal(SETTINGS_KEYS.tools, JSON.stringify(d.tools));
       if (d.trading && typeof d.trading === 'object') setLocal(SETTINGS_KEYS.trading, JSON.stringify(d.trading));
+    } else if (DOC_SCOPE_RE.test(entry.scope)) {
+      setLocal(docKey(entry.scope.slice(4)), JSON.stringify(entry.data));
     } else if (SCOPE_RE.test(entry.scope) && Array.isArray(entry.data.drawings)) {
       setLocal(drawingsKey(entry.scope), JSON.stringify(entry.data));
     }
@@ -120,6 +129,7 @@
   })();
 
   function schedule(scope) {
+    if (status === 'synced') setStatus('saving');
     clearTimeout(timers.get(scope));
     timers.set(scope, setTimeout(() => { void flush(scope); }, DEBOUNCE_MS));
   }
@@ -141,7 +151,11 @@
   function flush(scope, opts) {
     const prev = inflight.get(scope);
     if (prev) return prev.then(() => flush(scope, opts));
-    const run = flushNow(scope, opts).finally(() => { if (inflight.get(scope) === run) inflight.delete(scope); });
+    const run = flushNow(scope, opts).finally(() => {
+      if (inflight.get(scope) === run) inflight.delete(scope);
+      /* nothing left to send (unchanged, adopted or refused): no longer saving */
+      if (status === 'saving' && !pending.size && !inflight.size) setStatus('synced');
+    });
     inflight.set(scope, run);
     return run;
   }
@@ -157,7 +171,7 @@
         body: JSON.stringify({ data, schemaVersion: 1, baseRevision: revisions.get(scope) || 0 }) });
       if (res.ok) {
         const out = await res.json();
-        revisions.set(scope, out.revision); saveRevs(); lastSent.set(scope, json); status = 'synced';
+        revisions.set(scope, out.revision); saveRevs(); lastSent.set(scope, json); setStatus('synced');
         return;
       }
       if (res.status === 409 && (await res.clone().json().catch(() => ({}))).error === 'identity_mismatch') return;
@@ -174,11 +188,25 @@
       if (res.status === 401 || res.status === 403 || res.status === 400 || res.status === 413) return;
       throw new Error('HTTP ' + res.status);
     } catch (e) {
-      status = 'offline';
+      setStatus('offline');
       if (!pending.has(scope)) pending.set(scope, data);
       clearTimeout(timers.get(scope));
       timers.set(scope, setTimeout(() => { void flush(scope); }, RETRY_MS));
     }
+  }
+  function getDoc(name) {
+    if (!DOC_SCOPE_RE.test('doc:' + name)) return null;
+    if (!identity) return guestDocs.has(name) ? parse(guestDocs.get(name)) : null;
+    return parse(getLocal(docKey(name)));
+  }
+  function saveDoc(name, data) {
+    if (!DOC_SCOPE_RE.test('doc:' + name) || !data || typeof data !== 'object' || Array.isArray(data)) return false;
+    const json = JSON.stringify(data);
+    if (!identity) { guestDocs.set(name, json); return true; }
+    setLocal(docKey(name), json);
+    pending.set('doc:' + name, data);
+    schedule('doc:' + name);
+    return true;
   }
   const flushAll = opts => Promise.all([...pending.keys()].map(s => flush(s, opts)));
   global.addEventListener('online', () => { void flushAll(); });
@@ -188,6 +216,6 @@
     identity, workspace, ready,
     get status() { return status; },
     key: nsKey, getLocal, setLocal,
-    saveSymbol, saveSettings, flushAll,
+    saveSymbol, saveSettings, flushAll, getDoc, saveDoc,
   };
 })(window);

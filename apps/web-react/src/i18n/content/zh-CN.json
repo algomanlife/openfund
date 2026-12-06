@@ -4771,5 +4771,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "Openfund 产品",
   "The Openfund trading app for desktop": "Openfund 桌面交易应用",
-  "Soon": "即将推出"
+  "Soon": "即将推出",
+  "Chart engine: Vela by LuxAlgo": "图表引擎：LuxAlgo 的 Vela",
+  "Chart tabs": "图表标签页",
+  "Close tab": "关闭标签页",
+  "Loading your charts…": "正在加载您的图表…",
+  "New tab": "新标签页",
+  "Not saved": "未保存",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "未保存。连接钱包即可保存标签页、指标和绘图。",
+  "Offline: changes will be saved when the connection returns.": "离线：连接恢复后将保存更改。",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "Open Chart 工作区",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart：带有品种标签页、Openfund 指标和 Open Oracle 价格的 Openfund 图表。免费，无需注册；连接钱包即可保存图表。",
+  "Open the chart": "打开图表",
+  "Saved to your wallet": "已保存到您的钱包",
+  "Saving…": "正在保存…",
+  "The Openfund chart in tabs, free and without sign-up.": "多标签页的 Openfund 图表，免费且无需注册。",
+  "The Openfund chart with symbol tabs, free and without sign-up": "带品种标签页的 Openfund 图表，免费且无需注册",
+  "Up to 12 tabs": "最多 12 个标签页"
 }

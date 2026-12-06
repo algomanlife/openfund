@@ -4771,5 +4771,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "منتجات Openfund",
   "The Openfund trading app for desktop": "تطبيق Openfund للتداول على سطح المكتب",
-  "Soon": "قريبًا"
+  "Soon": "قريبًا",
+  "Chart engine: Vela by LuxAlgo": "محرك الرسوم البيانية: Vela من LuxAlgo",
+  "Chart tabs": "علامات تبويب الرسم البياني",
+  "Close tab": "إغلاق علامة التبويب",
+  "Loading your charts…": "جارٍ تحميل رسومك البيانية…",
+  "New tab": "علامة تبويب جديدة",
+  "Not saved": "غير محفوظ",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "غير محفوظ. اربط محفظتك لحفظ علامات التبويب والمؤشرات والرسومات.",
+  "Offline: changes will be saved when the connection returns.": "غير متصل: ستُحفظ التغييرات عند عودة الاتصال.",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "مساحة عمل Open Chart",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart: رسم Openfund البياني مع علامات تبويب للرموز ومؤشرات Openfund وأسعار Open Oracle. مجاني وبدون تسجيل؛ اربط محفظة لحفظ رسومك البيانية.",
+  "Open the chart": "افتح الرسم البياني",
+  "Saved to your wallet": "محفوظ في محفظتك",
+  "Saving…": "جارٍ الحفظ…",
+  "The Openfund chart in tabs, free and without sign-up.": "رسم Openfund البياني في علامات تبويب، مجانًا وبدون تسجيل.",
+  "The Openfund chart with symbol tabs, free and without sign-up": "رسم Openfund البياني مع علامات تبويب للرموز، مجانًا وبدون تسجيل",
+  "Up to 12 tabs": "حتى 12 علامة تبويب"
 }

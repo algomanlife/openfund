@@ -532,6 +532,22 @@
       }
     },
     {
+      "path": "openchart",
+      "view": "openchart",
+      "icon": null,
+      "title": {
+        "fa": "اوپن چارت",
+        "en": "Open Chart",
+        "ar": "Open Chart",
+        "ru": "Open Chart",
+        "zh-CN": "Open Chart",
+        "es": "Open Chart",
+        "fr": "Open Chart",
+        "de": "Open Chart"
+      },
+      "description": null
+    },
+    {
       "path": "smart-contracts",
       "view": "smart-contracts",
       "icon": "smart-contracts",
@@ -896,8 +912,8 @@
         "fa": "تغییرات برای توسعه‌دهندگان"
       },
       "text": {
-        "en": "2026 12 06 — product switcher, Open Bot page and deployed build stamp (source only) New public route /:locale/open bot (features/open bot/OpenBotPage.tsx), registered in main.tsx, editorialRoutes.ts, apps/backend/seo.js (a fa/en publication: other locales answer 301 to /en/open bot) and the search sources. It links to https://bot.openfi.cloud. The public header gains a product switcher beside the logo (features/navigation/products.ts, rendered by renderNavigation): Open Bot opens /:locale/open bot, Open Trade opens /:locale/apps, Open Chart is listed as coming soon. Product marks live in publi",
-        "fa": "انتخابگر محصولات، صفحهٔ اوپن بات و نشان نسخهٔ مستقر — ۲۰۲۶/۱۲/۰۶؛ فقط در کد منبع مسیر عمومی جدید /:locale/open bot (features/open bot/OpenBotPage.tsx) در main.tsx، editorialRoutes.ts، apps/backend/seo.js (انتشار فارسی و انگلیسی؛ زبان‌های دیگر با 301 به /en/open bot می‌روند) و منابع جست‌وجو ثبت شد و به https://bot.openfi.cloud پیوند می‌دهد. سربرگ عمومی کنار لوگو یک انتخابگر محصول دارد (features/navigation/products.ts که renderNavigation آن را می‌سازد): اوپن بات به /:locale/open bot، اوپن ترید به /:locale/apps می‌رود و اوپن چارت «به‌زودی» است. نشان‌های محصول در public/assets/products/ هستند. زیر"
+        "en": "2026 12 06 — Open Chart, phase 1 (source only) New route /:locale/openchart (features/open chart/OpenChartPage.tsx) in every locale, and /openchart, which redirects to the visitor's language (main.tsx, editorialRoutes.ts; apps/backend/site pages.js serves it as a noindex app route). It is not in the sitemap yet. The page hosts a same origin chart document like the terminal: public/legacy/open chart boot.js, gains adapter.js, chart workspace.js, the Vela bundle, vela bridge.js and public/legacy/open chart.js (symbol tabs, max 12). OpenfundCharts.mount(container, opts) accepts opts.storage ({get",
+        "fa": "اوپن چارت، فاز اول — ۲۰۲۶/۱۲/۰۶؛ فقط در کد منبع مسیر جدید /:locale/openchart (features/open chart/OpenChartPage.tsx) در همهٔ زبان‌ها، و /openchart که به زبان بازدیدکننده هدایت می‌شود (main.tsx، editorialRoutes.ts؛ apps/backend/site pages.js آن را مسیر برنامهٔ noindex سرو می‌کند). هنوز در نقشهٔ سایت نیست. صفحه مثل ترمینال یک سند نمودار هم‌مبدأ را میزبانی می‌کند: public/legacy/open chart boot.js، gains adapter.js، chart workspace.js، بستهٔ Vela، vela bridge.js و public/legacy/open chart.js (تب نمادها، حداکثر ۱۲). OpenfundCharts.mount(container, opts) حالا opts.storage ({get, set}) و opts.topbar "
       }
     }
   ]

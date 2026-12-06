@@ -101,7 +101,7 @@ export const RESOURCE_SECTIONS: { id: string; label: { en: string; fa: string };
   { id: 'security', label: text('Security', 'امنیت'), routes: ['bug-bounty', 'smart-contracts'] },
 ]
 
-export type MegaBannerKind = 'council' | 'desktop' | 'flamingo' | 'whitepaper'
+export type MegaBannerKind = 'council' | 'desktop' | 'flamingo' | 'whitepaper' | 'chart'
 /** featured banner per group: copy is editable through the interface registry */
 export interface MegaBannerDef { kind: MegaBannerKind; route: string; hash?: string; title: { en: string; fa: string }; body: { en: string; fa: string }; cta: { en: string; fa: string }; description?: { en: string; fa: string } }
 /** one or more featured banners per group (Economy has two) */
@@ -125,13 +125,22 @@ export const MEGA_BANNERS: Record<string, MegaBannerDef | MegaBannerDef[]> = {
     body: text('How the evaluation, the economy and the council work, in one document.', 'ارزیابی، اقتصاد و شورا چگونه کار می‌کنند، در یک سند.'),
     cta: text('Read the whitepaper', 'مطالعهٔ وایت‌پیپر'),
   }],
-  'website-resources': {
+  /* two boxes stacked in the one banner column (owner request 2026-12-06):
+     Open Trade for desktop, then Open Chart */
+  'website-resources': [{
     kind: 'desktop', route: 'apps', hash: '#desktop-builds',
     title: text('Open Trade for desktop', 'Open Trade برای دسکتاپ'),
     body: text('Desktop app for macOS, Windows and Linux; mobile coming soon.', 'اپ دسکتاپ برای macOS، ویندوز و لینوکس؛ نسخهٔ موبایل به‌زودی.'),
     cta: text('Desktop downloads', 'دانلودهای دسکتاپ'),
-  },
+  }, {
+    kind: 'chart', route: 'openchart',
+    title: text('Open Chart', 'اوپن چارت'),
+    body: text('The Openfund chart in tabs, free and without sign-up.', 'نمودار اوپن‌فاند در چند تب، رایگان و بدون ثبت‌نام.'),
+    cta: text('Open the chart', 'باز کردن نمودار'),
+  }],
 }
+/** groups whose banners stack in one column instead of sitting side by side */
+export const MEGA_BANNER_STACK = new Set(['website-resources'])
 
 /** Open Trade platforms under the desktop banner (owner fix 3). Each glyph is
  *  an original line drawing in the mega icon style — a laptop, a window with
@@ -191,6 +200,34 @@ export function megaBannerArt(kind: MegaBannerKind): SVGSVGElement {
     ;[[90, 66], [98, 56], [105, 61], [114, 47], [124, 53]].forEach(([cx, cy], i) => add('circle', { cx, cy, r: 2, class: `wp-dot d${i}` }))
     for (let i = 0; i < 2; i++) add('rect', { x: 88, y: 22 + i * 9, width: 34 - i * 8, height: 2.4, rx: 1.2, class: `wp-line r${i}` })
     add('path', { d: 'M80 14h46a3 3 0 0 1 3 3v58a3 3 0 0 1-3 3H80z', class: 'wp-page' })
+    return svg
+  }
+  if (kind === 'chart') {
+    /* Open Chart: a chart window with three symbol tabs (the first active)
+       and a "+", rising candles and a dashed price line. Decorative: no
+       market data. */
+    add('rect', { x: 6, y: 6, width: 148, height: 78, rx: 6, class: 'mega-art-window' })
+    add('rect', { x: 12, y: 11, width: 34, height: 9, rx: 2.5, class: 'oc-art-tab is-active' })
+    add('rect', { x: 49, y: 11, width: 30, height: 9, rx: 2.5, class: 'oc-art-tab' })
+    add('rect', { x: 82, y: 11, width: 30, height: 9, rx: 2.5, class: 'oc-art-tab' })
+    add('path', { d: 'M118 15.5h6M121 12.5v6', class: 'oc-art-plus' })
+    add('path', { d: 'M6 24h148', class: 'mega-art-line' })
+    add('path', { d: 'M14 44h132', class: 'oc-art-price' })
+    const candles: [number, number, number, number, number, boolean][] = [
+      [20, 62, 10, 58, 76, false], [30, 56, 9, 52, 69, true], [40, 58, 7, 54, 69, false], [50, 50, 10, 46, 64, true],
+      [60, 47, 7, 43, 58, true], [70, 49, 9, 45, 62, false], [80, 42, 10, 38, 56, true], [90, 37, 9, 33, 50, true],
+      [100, 39, 7, 35, 50, false], [110, 32, 10, 28, 46, true], [120, 29, 8, 26, 41, true], [130, 33, 7, 30, 44, false], [140, 27, 9, 24, 40, true]]
+    const chart = document.createElementNS(SVG_NS, 'g'); chart.setAttribute('class', 'mega-art-candles'); svg.append(chart)
+    candles.forEach(([x, top, h, w0, w1, up], i) => {
+      const g = document.createElementNS(SVG_NS, 'g')
+      g.setAttribute('class', `mega-art-candle ${up ? 'is-up' : 'is-down'}`); g.setAttribute('style', `--i:${i}`)
+      for (const [tag, attrs] of [['path', { d: `M${x} ${w0}V${w1}` }], ['rect', { x: x - 2.6, y: top, width: 5.2, height: h, rx: 0.8 }]] as const) {
+        const el = document.createElementNS(SVG_NS, tag)
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v))
+        g.append(el)
+      }
+      chart.append(g)
+    })
     return svg
   }
   if (kind === 'council') {

@@ -121,7 +121,7 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
               : <a key={banner.kind} className={`mega-banner is-compact is-${banner.kind}`} href={banner.href} onClick={close}>
                 {banner.kind === 'flamingo'
                   ? <FlamingoScene variant="compact" live={open && expanded} />
-                  : <span className="mega-icon"><MegaIcon name={banner.kind === 'council' ? 'governance' : banner.kind === 'whitepaper' ? 'whitepaper' : 'apps'} /></span>}
+                  : <span className="mega-icon"><MegaIcon name={banner.kind === 'council' ? 'governance' : banner.kind === 'whitepaper' ? 'whitepaper' : banner.kind === 'chart' ? 'markets' : 'apps'} /></span>}
                 <span className="mega-banner-copy"><b>{banner.title}</b><small>{banner.body}</small>
                   {banner.description && <span className="mega-sr">{banner.description}</span>}</span>
               </a>)}</div>}

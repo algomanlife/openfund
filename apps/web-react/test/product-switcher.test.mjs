@@ -26,13 +26,14 @@ test('the switcher lists Open Bot, Open Trade and Open Chart, each with its own 
   }
 })
 
-test('each product opens its landing page on this site; Open Chart is not built yet', () => {
+test('each product opens its page on this site', () => {
   const [bot, trade, chart] = products.OPENFUND_PRODUCTS
   assert.equal(products.productHref(bot, 'fa'), '/fa/open-bot')
   assert.equal(products.productHref(bot, 'en'), '/en/open-bot')
   assert.equal(products.productHref(bot, 'ar'), '/en/open-bot', 'a fa/en publication')
   assert.equal(products.productHref(trade, 'ru'), '/ru/apps', 'Open Trade keeps the downloads page')
-  assert.equal(products.productHref(chart, 'en'), null)
+  assert.equal(products.productHref(chart, 'en'), '/en/openchart')
+  assert.equal(products.productHref(chart, 'ar'), '/ar/openchart', 'Open Chart opens in every language')
 })
 
 test('the Open Bot page is routed, registered and links to bot.openfi.cloud', () => {

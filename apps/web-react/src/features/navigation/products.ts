@@ -19,7 +19,7 @@ export type OpenfundProduct = {
 export const OPENFUND_PRODUCTS: readonly OpenfundProduct[] = [
   { id: 'open-bot', name: 'Open Bot', route: 'open-bot', bilingual: true, description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
   { id: 'open-trade', name: 'Open Trade', route: 'apps', description: text('The Openfund trading app for desktop', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ') },
-  { id: 'open-chart', name: 'Open Chart', route: null, description: text('Charting and analysis', 'نمودار و تحلیل') },
+  { id: 'open-chart', name: 'Open Chart', route: 'openchart', description: text('The Openfund chart with symbol tabs, free and without sign-up', 'نمودار اوپن‌فاند با تب نمادها، رایگان و بدون ثبت‌نام') },
 ]
 
 export const productCopy = {

@@ -2,7 +2,7 @@ import brandbookUrl from '../../../../../brand/brandbook/Openfund-brandbook.zip?
 import type { CmsNavItem, CmsFooterLink } from '../../cms/client'
 import { labels, text } from './content'
 import { pickRecord, type AppLocale } from '../../i18n/locales'
-import { MEGA_BANNERS, MEGA_DESCRIPTIONS, MEGA_ICONS, MEGA_PLATFORMS, MEGA_PLATFORM_COPY, RESOURCE_SECTIONS, megaBannerArt, megaIconNode, type MegaBannerKind } from '../navigation/megaMenu'
+import { MEGA_BANNERS, MEGA_BANNER_STACK, MEGA_DESCRIPTIONS, MEGA_ICONS, MEGA_PLATFORMS, MEGA_PLATFORM_COPY, RESOURCE_SECTIONS, megaBannerArt, megaIconNode, type MegaBannerKind } from '../navigation/megaMenu'
 import { PREMIUM_LEAGUE_START, daysUntil } from '../tournament/schedule'
 import { openLabDrop } from '../labs/labsStatus'
 import { intlLocale, pickFormat } from '../../i18n/locales'
@@ -237,8 +237,9 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     body.append(sections)
     if (item.banners.length === 1) body.append(bannerCard(item.banners[0]))
     else if (item.banners.length > 1) {
-      /* two featured banners sit side by side in a wider banner column (owner fix 1) */
-      body.classList.add('has-banner-pair')
+      /* two featured banners sit side by side in a wider banner column (owner
+         fix 1), or stack in the usual column (Resources: Open Trade, Open Chart) */
+      body.classList.add(MEGA_BANNER_STACK.has(item.id) ? 'has-banner-stack' : 'has-banner-pair')
       const column = document.createElement('div'); column.className = 'mega-banners'; column.append(...item.banners.map(bannerCard)); body.append(column)
     }
     dropdown.append(heading, body)

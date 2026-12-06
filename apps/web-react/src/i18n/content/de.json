@@ -5100,5 +5100,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "Openfund-Produkte",
   "The Openfund trading app for desktop": "Die Openfund-Trading-App für den Desktop",
-  "Soon": "Demnächst"
+  "Soon": "Demnächst",
+  "Chart engine: Vela by LuxAlgo": "Chart-Engine: Vela von LuxAlgo",
+  "Chart tabs": "Chart-Tabs",
+  "Close tab": "Tab schließen",
+  "Loading your charts…": "Ihre Charts werden geladen…",
+  "New tab": "Neuer Tab",
+  "Not saved": "Nicht gespeichert",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "Nicht gespeichert. Verbinden Sie Ihre Wallet, um Tabs, Indikatoren und Zeichnungen zu speichern.",
+  "Offline: changes will be saved when the connection returns.": "Offline: Änderungen werden gespeichert, sobald die Verbindung zurück ist.",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "Open-Chart-Arbeitsbereich",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart: der Openfund-Chart mit Symbol-Tabs, Openfund-Indikatoren und Open-Oracle-Preisen. Kostenlos, ohne Registrierung; verbinden Sie eine Wallet, um Ihre Charts zu speichern.",
+  "Open the chart": "Chart öffnen",
+  "Saved to your wallet": "In Ihrer Wallet gespeichert",
+  "Saving…": "Wird gespeichert…",
+  "The Openfund chart in tabs, free and without sign-up.": "Der Openfund-Chart in Tabs, kostenlos und ohne Registrierung.",
+  "The Openfund chart with symbol tabs, free and without sign-up": "Der Openfund-Chart mit Symbol-Tabs, kostenlos und ohne Registrierung",
+  "Up to 12 tabs": "Bis zu 12 Tabs"
 }

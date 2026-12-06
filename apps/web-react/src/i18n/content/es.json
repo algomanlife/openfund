@@ -5100,5 +5100,22 @@
   "Open Bot": "Open Bot",
   "Openfund products": "Productos de Openfund",
   "The Openfund trading app for desktop": "La aplicación de trading de Openfund para escritorio",
-  "Soon": "Próximamente"
+  "Soon": "Próximamente",
+  "Chart engine: Vela by LuxAlgo": "Motor de gráficos: Vela de LuxAlgo",
+  "Chart tabs": "Pestañas del gráfico",
+  "Close tab": "Cerrar pestaña",
+  "Loading your charts…": "Cargando sus gráficos…",
+  "New tab": "Nueva pestaña",
+  "Not saved": "No guardado",
+  "Not saved. Connect your wallet to save tabs, indicators and drawings.": "No guardado. Conecte su billetera para guardar pestañas, indicadores y dibujos.",
+  "Offline: changes will be saved when the connection returns.": "Sin conexión: los cambios se guardarán cuando vuelva la conexión.",
+  "Open Chart": "Open Chart",
+  "Open Chart workspace": "Espacio de trabajo de Open Chart",
+  "Open Chart: the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free, no sign-up; connect a wallet to save your charts.": "Open Chart: el gráfico de Openfund con pestañas de símbolos, indicadores de Openfund y precios de Open Oracle. Gratis y sin registro; conecte una billetera para guardar sus gráficos.",
+  "Open the chart": "Abrir el gráfico",
+  "Saved to your wallet": "Guardado en su billetera",
+  "Saving…": "Guardando…",
+  "The Openfund chart in tabs, free and without sign-up.": "El gráfico de Openfund en pestañas, gratis y sin registro.",
+  "The Openfund chart with symbol tabs, free and without sign-up": "El gráfico de Openfund con pestañas de símbolos, gratis y sin registro",
+  "Up to 12 tabs": "Hasta 12 pestañas"
 }

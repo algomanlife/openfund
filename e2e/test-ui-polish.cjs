@@ -260,7 +260,7 @@ async function walletDisclosureFits(page){
    }
    check(prefix+' challenges banner leads to migration', await page.locator('#website-challenges a.mega-banner.is-flamingo').getAttribute('href') === `/${locale}/migrate`);
    /* the Resources banner is a container (owner fix 3): its main link plus three desktop platform badges */
-   check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`]));
+   check(prefix+' mega menu banners', JSON.stringify(await page.locator('#website-economy a.mega-banner, #website-resources a.mega-banner, #website-resources a.mega-banner-main').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify([`/${locale}/governance`, `/${locale}/whitepaper`, `/${locale}/apps#desktop-builds`, `/${locale}/openchart`]));
    check(prefix+' desktop platform badges', JSON.stringify(await page.locator('#website-resources a.mega-platform').evaluateAll(l => l.map(a => a.getAttribute('href')))) === JSON.stringify(['macos', 'windows', 'linux'].map(p => `/${locale}/apps#download-${p}`)));
    const calendar=page.locator('.credits-row a[href="https://www.forexfactory.com/calendar"]');await calendar.waitFor();
    check(prefix+' Forex Factory description',(await calendar.innerText()).includes(locale==='fa'?'تقویم اقتصادی فارکس فکتوری':'Forex Factory economic calendar'));

@@ -9,6 +9,8 @@
            (esbuild IIFE of the vendored @luxalgo/vela 0.10.19 workspace)
    Contract (packages/openfund-charts):
      OpenfundCharts.mount(container, opts) → controller
+     opts: symbol, timeframe, storageKey; storage ({get,set}) and topbar
+           replace the terminal's per-wallet storage and toolbar (Open Chart)
      controller.setSymbol(symbol)      in-place market switch
      controller.setTimeframe(tf)
      controller.setTheme('dark'|'light')
@@ -121,11 +123,14 @@ function mount(container, opts){
     engines: { pine: () => { const engine = WLib.createPineEngine(); engines.push(engine); return engine; } },
     indicators: WLib.indicators,
     persist: true,
-    /* Per-wallet workspace (legacy/chart-workspace.js): the local cache is
+    /* A host with its own documents (Open Chart: one Vela state per symbol
+       tab, drawings included) passes opts.storage; the terminal uses the
+       per-wallet workspace below. */
+    storage: opts.storage || {
+      /* Per-wallet workspace (legacy/chart-workspace.js): the local cache is
        namespaced by the signed-in identity and mirrored to the backend;
        guests keep the original browser-only key. The terminal mounts the
        chart only after OpenfundChartWorkspace.ready, so get() is synchronous. */
-    storage: {
       get(){
         const k = opts.storageKey || ('of-chart-v2-' + (global.__ofTerminalConfig?.product || 'classic'));
         const W = global.OpenfundChartWorkspace;
@@ -145,7 +150,7 @@ function mount(container, opts){
         } catch(e){}
       }
     },
-    topbar: {
+    topbar: opts.topbar || {
       left: ['timeframes', 'style', 'indicators', 'undo-redo'],
       right: ['actions', 'alerts', 'panels', 'screenshot']
     }

@@ -1,0 +1,5 @@
+/* /:locale/openchart: the chart document fills the window under the site header */
+.information-page:has(.oc-page) .info-main{padding:0;margin:0;max-inline-size:none}
+.oc-page{position:relative;inline-size:100%;block-size:calc(100dvh - 72px);min-block-size:420px;border-block-start:1px solid var(--line,#ffffff14)}
+.oc-frame{display:block;inline-size:100%;block-size:100%;border:0;background:#060808}
+html[data-theme=light] .oc-frame{background:#fff}

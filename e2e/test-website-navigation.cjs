@@ -192,7 +192,8 @@ async function auditRoutes(page) {
     ...library.faqItems.map(item=>'faq/q/'+item.key),
     ...library.paths.flatMap(p=>['learn/paths/'+p.slug,...p.lessons.map(l=>'learn/lessons/'+l.slug)]),
     ...library.glossary.map(t=>'learn/glossary/'+t.slug),...library.tools.map(t=>'tools/'+t.slug)];
-  const allowed = new Set(['/',...['en','fa'].flatMap(locale=>routes.map(route=>'/'+locale+'/'+route))]);
+  /* Open Chart (switcher and Resources box) is an app route with no page heading: linked, not audited here */
+  const allowed = new Set(['/',...['en','fa'].flatMap(locale=>[...routes,'openchart'].map(route=>'/'+locale+'/'+route))]);
   const records=[];
   for(const locale of ['en','fa']) for(const route of routes) {
     await page.goto(BASE+locale+'/'+route);

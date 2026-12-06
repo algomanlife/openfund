@@ -14,12 +14,13 @@
    the API grows. Page paths are the client router's (apps/web-react/src/main.tsx). */
 
 export const PAGE_LOCALES = Object.freeze(['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa'])
-/* exact page paths outside /:locale: the gateway root, the product shells and
-   the legacy single-segment section links (LEGACY_SECTIONS in main.tsx).
+/* exact page paths outside /:locale: the gateway root, the product shells,
+   Open Chart's short address and the legacy single-segment section links
+   (LEGACY_SECTIONS in main.tsx).
    `/accounts` is deliberately absent: it is the authenticated GET /accounts
    API, which already shadows that legacy link on the server. */
 export const PAGE_EXACT = Object.freeze([
-  '/', '/terminal', '/portfolio', '/journal', '/react', '/react/',
+  '/', '/terminal', '/portfolio', '/journal', '/openchart', '/react', '/react/',
   '/markets', '/how', '/team', '/rules', '/platform', '/model', '/legal', '/about', '/contact', '/support',
 ])
 

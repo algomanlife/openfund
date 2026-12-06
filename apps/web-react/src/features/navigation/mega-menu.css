@@ -235,3 +235,21 @@ html[data-theme=light] .mega-platform-name{color:#0f1714}
   .has-banner-pair .mega-banners{grid-template-rows:minmax(72px,auto) auto auto auto}
   .has-banner-pair .mega-banner-art{max-height:96px}
 }
+
+/* Resources with two boxes (owner request 2026-12-06): the tall Open Trade
+   card becomes two cards stacked in the same 260 px column, Open Trade for
+   desktop above Open Chart. Each card keeps its own art, copy and link. */
+.has-banner-stack .mega-banners{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:stretch}
+.has-banner-stack .mega-banner.is-desktop .mega-banner-art{max-height:104px}
+.has-banner-stack .mega-banner.is-desktop{gap:10px}
+/* Open Chart: a compact horizontal card (art beside the copy) so the two
+   boxes stay close to the tile list's height */
+.mega-banner.is-chart,.openfund-header .nav-mega a.mega-banner.is-chart{grid-template-columns:92px minmax(0,1fr);align-items:center;align-content:center;column-gap:12px;padding:14px}
+.mega-banner.is-chart .mega-banner-art{max-height:64px}
+.mega-banner.is-chart .mega-banner-copy{gap:4px}
+.mega-banner.is-chart:hover .mega-art-window{stroke:var(--mint,#82e7bd)}
+.oc-art-tab{fill:color-mix(in srgb,var(--mint,#82e7bd) 10%,transparent);stroke:color-mix(in srgb,var(--mint,#82e7bd) 30%,transparent);stroke-width:.8}
+.oc-art-tab.is-active{fill:color-mix(in srgb,var(--mint,#82e7bd) 32%,transparent);stroke:var(--mint,#82e7bd)}
+.oc-art-plus{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.4;stroke-linecap:round}
+.oc-art-price{fill:none;stroke:var(--mint,#82e7bd);stroke-width:.8;stroke-dasharray:2 2.5;opacity:.6}
+@media (max-width:1180px){.has-banner-stack .mega-banners{grid-template-columns:repeat(2,minmax(0,1fr))}}
