@@ -6,6 +6,7 @@ import { MEGA_BANNERS, MEGA_DESCRIPTIONS, MEGA_ICONS, MEGA_PLATFORMS, MEGA_PLATF
 import { PREMIUM_LEAGUE_START, daysUntil } from '../tournament/schedule'
 import { openLabDrop } from '../labs/labsStatus'
 import { intlLocale, pickFormat } from '../../i18n/locales'
+import { OPENFUND_PRODUCTS, apiOrigin, currentBuild, loadDeployedBuild, paintBuildStamps, productCopy, productHref, productMark } from '../navigation/products'
 type Locale = AppLocale
 
 const primary = ['markets', 'news', 'rulebook'] as const
@@ -254,6 +255,7 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     /* the Openfund gateway leads; Trading challenges keeps the first menu position */
     nav.replaceChildren(anchor(model.home), dropdownGroup(challenges), ...model.primary.map(anchor), ...others.map(dropdownGroup))
   }
+  renderProducts(root, locale, pathname)
   const footer = root.querySelector('#footer-links')
   if (footer) {
     (footer as HTMLElement).dataset.localeOwned = 'react'
@@ -294,6 +296,67 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     else a.removeAttribute('aria-current')
   })
   root.querySelector('.nav-cta')?.setAttribute('href', `/${locale}/prop/trade`)
+}
+
+/* The product switcher beside the logo and the deployed-build stamp under
+   the slogan (products.ts). The switcher reuses the dropdown markup, so
+   click, hover, keyboard and outside-close behave like the other menus. */
+function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
+  const brand = root.querySelector<HTMLAnchorElement>('.openfund-header .nav > .brand')
+  if (!brand) return
+  const wordmark = brand.querySelector('.brand-wordmark')
+  if (wordmark && !wordmark.querySelector('[data-build-stamp]')) {
+    const stamp = document.createElement('span')
+    stamp.className = 'brand-build'
+    /* screen readers get the same line, with its link, in the products menu */
+    stamp.setAttribute('aria-hidden', 'true')
+    wordmark.append(stamp)
+  }
+  /* localized here; the legacy landing translator must leave it alone */
+  wordmark?.querySelector<HTMLElement>('[data-build-stamp], .brand-build')?.setAttribute('data-locale-owned', 'navigation')
+  wordmark?.querySelector<HTMLElement>('[data-build-stamp], .brand-build')?.setAttribute('data-build-stamp', locale)
+  brand.parentElement?.querySelector(':scope > .product-switcher')?.remove()
+  const group = document.createElement('div')
+  group.className = 'nav-account product-switcher'
+  group.dataset.localeOwned = 'navigation'
+  const trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'resources-toggle product-switcher-toggle'
+  trigger.setAttribute('aria-expanded', 'false')
+  trigger.setAttribute('aria-controls', 'openfund-products')
+  trigger.setAttribute('aria-label', pickRecord(locale, productCopy.menu))
+  const chevron = document.createElement('span')
+  chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '⌄'
+  trigger.append(chevron)
+  const panel = document.createElement('div')
+  panel.className = 'nav-dropdown product-menu'; panel.id = 'openfund-products'
+  const heading = document.createElement('span'); heading.className = 'product-menu-heading'; heading.textContent = pickRecord(locale, productCopy.menu)
+  panel.append(heading)
+  for (const product of OPENFUND_PRODUCTS) {
+    const href = productHref(product, locale)
+    const item = document.createElement(href ? 'a' : 'span')
+    item.className = href ? 'product-item' : 'product-item is-soon'
+    if (href) {
+      (item as HTMLAnchorElement).href = href
+      if (pathname === href) item.setAttribute('aria-current', 'page')
+    }
+    const mark = document.createElement('img'); mark.src = productMark(product.id); mark.width = 34; mark.height = 34; mark.alt = ''
+    const copy = document.createElement('span'); copy.className = 'product-copy'
+    const name = document.createElement('b'); name.textContent = product.name; name.dir = 'ltr'
+    if (!href) { const soon = document.createElement('em'); soon.textContent = pickRecord(locale, productCopy.soon); name.append(' ', soon) }
+    const description = document.createElement('small'); description.textContent = pickRecord(locale, product.description)
+    copy.append(name, description)
+    item.append(mark, copy)
+    panel.append(item)
+  }
+  /* the build line also lives in the menu: the slogan and stamp hide on phones */
+  const build = document.createElement('a')
+  build.className = 'product-build'; build.target = '_blank'; build.rel = 'noopener'; build.dir = 'ltr'
+  build.setAttribute('data-build-stamp', locale)
+  panel.append(build)
+  group.append(trigger, panel)
+  brand.after(group)
+  paintBuildStamps(root, currentBuild())
 }
 
 /* a soft scrim under the open mega panel (desktop) */
@@ -363,6 +426,9 @@ export function navigationKeyDown(event: KeyboardEvent, root: ParentNode): boole
 }
 
 export function bindNavigation(root: ParentNode) {
+  /* the commit the server was deployed from replaces the bundle's own */
+  let bound = true
+  void loadDeployedBuild(apiOrigin()).then(build => { if (bound) paintBuildStamps(root, build) })
   const outside = (event: Event) => {
     if (!(event.target as Element)?.closest('.nav-account')) closeDisclosures(root)
   }
@@ -416,6 +482,7 @@ export function bindNavigation(root: ParentNode) {
     root.removeEventListener('pointerout', out)
     view?.removeEventListener('resize', resize)
     clearTimeout(openTimer); clearTimeout(closeTimer)
+    bound = false
     document.documentElement.classList.remove('mega-open')
   }
 }
@@ -434,7 +501,7 @@ export function fitNavigation(root: ParentNode): () => void {
   let frame = 0
   const measure = () => {
     frame = 0
-    header.classList.remove('nav-overflow', 'nav-tight', 'nav-tighter')
+    header.classList.remove('nav-overflow', 'nav-tight', 'nav-products-off', 'nav-tighter')
     /* Sum the in-flow items (scrollWidth would also count the hidden,
        absolutely positioned dropdown panels and report false overflow). */
     const needed = (row: HTMLElement) => {
@@ -443,7 +510,9 @@ export function fitNavigation(root: ParentNode): () => void {
         return style.display !== 'none' && style.position !== 'absolute' && style.position !== 'fixed'
       })
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0
-      return items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) + gap * Math.max(0, items.length - 1)
+      /* negative margins (the product switcher tucked against the logo) give space back */
+      const pull = (el: Element) => { const s = getComputedStyle(el); return Math.min(0, parseFloat(s.marginInlineStart) || 0) + Math.min(0, parseFloat(s.marginInlineEnd) || 0) }
+      return items.reduce((sum, el) => sum + el.getBoundingClientRect().width + pull(el), 0) + gap * Math.max(0, items.length - 1)
     }
     const rowFits = () => needed(nav) <= nav.clientWidth - parseFloat(getComputedStyle(nav).paddingInlineStart) - parseFloat(getComputedStyle(nav).paddingInlineEnd) + 1
     /* links hidden by a narrow-screen stylesheet count as compact too, so
@@ -457,6 +526,9 @@ export function fitNavigation(root: ParentNode): () => void {
        fit, the drawer also takes the terminal entry, then language/theme */
     header.classList.add('nav-overflow')
     if (!rowFits()) header.classList.add('nav-tight')
+    /* the product switcher steps out before language and theme; the drawer
+       lists Open Bot and Open Trade under Product */
+    if (!rowFits()) header.classList.add('nav-products-off')
     if (!rowFits()) header.classList.add('nav-tighter')
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(measure) }

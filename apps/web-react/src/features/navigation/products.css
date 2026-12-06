@@ -1,0 +1,74 @@
+/* Openfund product switcher (beside the header logo) and the deployed-build
+   stamp under the slogan. Markup: navigation.ts renderProducts(). */
+:root .openfund-header .nav > .brand:has(+ .product-switcher),
+:root .openfund-header.nav-overflow .nav > .brand:has(+ .product-switcher) { margin-inline-end: 0; }
+:root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -12px 0; }
+/* the switcher costs the desktop row ~34 px; 12 px row gaps and 16 px link gaps
+   give it back, so English menus stay on one row at 1440 px (with more slack
+   than before the switcher) instead of falling back to the compact header */
+:root .openfund-header .nav:has(> .product-switcher) { column-gap: 12px; }
+:root .openfund-header .nav:has(> .product-switcher) > #navigation { column-gap: 16px; }
+/* the legacy stylesheet widens every .nav-account to 100% on phones */
+:root .openfund-header.nav-overflow .nav > .product-switcher { margin-inline-end: auto; }
+@media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
+
+:root .openfund-header .product-switcher .product-switcher-toggle {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 45%, transparent); border-radius: 50%;
+  background: color-mix(in srgb, var(--mint, #82e7bd) 8%, transparent); color: var(--mint, #82e7bd); cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+:root .openfund-header .product-switcher-toggle .chevron { margin: 0 0 3px; font-size: 13px; color: var(--mint, #82e7bd); transition: transform .2s; }
+:root .openfund-header .product-switcher .product-switcher-toggle:hover,
+:root .openfund-header .product-switcher.resources-open .product-switcher-toggle { border-color: var(--mint, #82e7bd); background: #82e7bd14; }
+:root .openfund-header .product-switcher.resources-open .product-switcher-toggle .chevron { transform: rotate(180deg); margin: 3px 0 0; }
+.openfund-header .product-switcher-toggle:focus-visible { outline: 2px solid var(--mint, #82e7bd); outline-offset: 2px; }
+
+:root .openfund-header .product-switcher .product-menu {
+  display: none; position: absolute; top: calc(100% + 14px); inset-inline-start: -10px; inset-inline-end: auto;
+  width: 300px; max-width: calc(100vw - 24px); padding: 8px; z-index: 120;
+  background: var(--surface, #0b100d); border: 1px solid var(--line, #ffffff26); border-radius: 14px;
+  box-shadow: 0 18px 50px #0007; text-align: start;
+}
+:root .openfund-header .product-switcher .product-menu::before { display: none; }
+:root .openfund-header .product-switcher.resources-open .product-menu { display: block; }
+/* phones: the switcher sits beside the logo, so a 300 px panel anchored to it
+   would run past the viewport; anchor it to the header and span its width */
+@media (max-width: 600px) {
+  :root .openfund-header .nav > .product-switcher { position: static; }
+  :root .openfund-header .product-switcher .product-menu { top: 100%; inset-inline: 12px; width: auto; max-width: none; }
+}
+.openfund-header .product-menu-heading { display: block; padding: 6px 10px 8px; font-size: 11px; letter-spacing: .06em; color: var(--muted, #7c9185); }
+:root .openfund-header .product-menu .product-item {
+  display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px;
+  color: var(--white, #f4f7f5); text-decoration: none;
+}
+.openfund-header .product-menu .product-item img { flex: none; width: 44px; height: 44px; margin: -5px; }
+.openfund-header .product-menu .product-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.openfund-header .product-menu .product-copy b { align-self: flex-start; font-size: 14px; font-weight: 700; }
+.openfund-header .product-menu .product-copy small { font-size: 12px; font-weight: 400; color: var(--muted, #8fa39a); }
+.openfund-header .product-menu .product-copy em {
+  font-style: normal; font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 99px;
+  border: 1px solid var(--line, #ffffff26); color: var(--muted, #8fa39a); vertical-align: 2px;
+}
+.openfund-header .product-menu .product-item.is-soon { opacity: .6; cursor: default; }
+.openfund-header .product-menu a.product-item:hover { background: #82e7bd0f; }
+.openfund-header .product-menu a.product-item:hover b, .openfund-header .product-menu a.product-item[aria-current=page] b { color: var(--mint, #82e7bd); }
+:root .openfund-header .product-menu .product-build {
+  display: block; margin-top: 6px; padding: 9px 10px 4px; border-top: 1px solid var(--line, #ffffff1a); border-radius: 0;
+  font-size: 11px; font-weight: 400; color: var(--muted, #7c9185); font-variant-numeric: tabular-nums; text-align: left;
+}
+:root .openfund-header .product-menu .product-build:hover { background: none; color: var(--mint, #82e7bd); }
+.openfund-header .product-menu .product-build:not([href]) { pointer-events: none; }
+
+/* the stamp under the logo and slogan */
+.brand > .brand-wordmark > .brand-build {
+  /* a fixed readable size: the caption's .2em is under 6px on some headers */
+  width: 0; min-width: 100%; margin-top: 5px; font-size: 9px; line-height: 1; letter-spacing: .03em;
+  white-space: nowrap; font-weight: 400; color: var(--muted, #7c9185); font-variant-numeric: tabular-nums;
+}
+.brand > .brand-wordmark > .brand-build:empty { display: none; }
+@media (max-width: 600px) { .openfund-header .brand-build { display: none; } }
+/* staged by fitNavigation: on phones too narrow for the whole row the
+   switcher leaves the header before language and theme do */
+:root .openfund-header.nav-overflow.nav-products-off .nav > .product-switcher { display: none; }

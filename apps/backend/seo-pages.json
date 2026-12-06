@@ -1139,6 +1139,20 @@
         "lead": "چلنج بخر، یک مأموریت را انجام بده و گواهی‌های اوپن‌فاندت را در شبکه‌های اجتماعی به اشتراک بگذار. هر مأموریت یک جایزهٔ نقدی از ۱٬۰۰۰ تا ۵٬۰۰۰ دلار به کیف پولی می‌دهد که چلنج را خریده است. توکن نیست، قرعه‌کشی نیست و ربطی به لیگ برتر ندارد."
       }
     },
+    "open-bot": {
+      "en": {
+        "title": "Open Bot | Openfund",
+        "description": "Open Bot, the Openfund alert router: TradingView webhooks and Openfund chart alerts routed to your own DEX accounts, at bot.openfi.cloud.",
+        "h1": "Open Bot Your alerts, routed to your DEX",
+        "lead": "Open Bot turns TradingView webhooks and Openfund chart alerts into orders on your own decentralized exchange accounts, with your own keys. It uses the same chart, indicators and Open Oracle prices as Openfund."
+      },
+      "fa": {
+        "title": "اوپن بات | Openfund",
+        "description": "اوپن بات، مسیریاب هشدار اوپن‌فاند: وب‌هوک‌های TradingView و هشدارهای نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز، در bot.openfi.cloud.",
+        "h1": "اوپن بات هشدارهای تو، مستقیم به صرافی غیرمتمرکزت",
+        "lead": "اوپن بات وب‌هوک‌های TradingView و هشدارهای نمودار اوپن‌فاند را به سفارش روی حساب‌های خودت در صرافی‌های غیرمتمرکز تبدیل می‌کند، با کلیدهای خودت. همان نمودار، اندیکاتورها و قیمت‌های Open Oracle اوپن‌فاند را به کار می‌برد."
+      }
+    },
     "smart-contracts": {
       "en": {
         "title": "Smart contracts | Openfund",

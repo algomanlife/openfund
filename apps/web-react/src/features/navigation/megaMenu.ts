@@ -89,13 +89,14 @@ export const MEGA_DESCRIPTIONS: Record<string, { en: string; fa: string }> = {
   contact: text('Reach support, legal and technical teams.', 'تماس با پشتیبانی، واحد حقوقی و فنی.'),
   'bug-bounty': text('Report a vulnerability and get rewarded.', 'آسیب‌پذیری را گزارش کن و جایزه بگیر.'),
   airdrop: text('Gamified activity challenges for account holders, with cash rewards.', 'گیمیفیکیشن و چالش‌های فعالیت برای دارندگان حساب، همراه با جوایز نقدی.'),
+  'open-bot': text('Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.', 'معامله‌گری خودکار: هشدارهای TradingView و نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز.'),
   'smart-contracts': text('Our contracts on Arbitrum Sepolia, open to verify.', 'قراردادهای ما روی Arbitrum Sepolia، قابل بررسی برای همه.'),
 }
 
 /** Resources sub-groups (routes must also be in the Resources list) */
 export const RESOURCE_SECTIONS: { id: string; label: { en: string; fa: string }; routes: string[] }[] = [
   { id: 'learn', label: text('Learn', 'یادگیری'), routes: ['learn', 'glossary', 'faq'] },
-  { id: 'product', label: text('Product', 'محصول'), routes: ['apps', 'tools', 'roadmap', 'developers'] },
+  { id: 'product', label: text('Product', 'محصول'), routes: ['apps', 'open-bot', 'tools', 'roadmap', 'developers'] },
   { id: 'company', label: text('Company', 'شرکت'), routes: ['about', 'contact', 'certificate-verification'] },
   { id: 'security', label: text('Security', 'امنیت'), routes: ['bug-bounty', 'smart-contracts'] },
 ]

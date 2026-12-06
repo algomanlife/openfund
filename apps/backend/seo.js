@@ -15,11 +15,12 @@ export const SITE_LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 /** route → locales that publish it (the whitepaper is a fa/en publication) */
 export const PUBLIC_SITE_ROUTES = [
   'home', 'challenges', 'news', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access',
-  'ambassador', 'governance', 'faq', 'tools', 'learn', 'learn/glossary', 'referral', 'whitepaper', 'campaign', 'about', 'contact', 'apps', 'roadmap', 'developers', 'bug-bounty', 'airdrop', 'smart-contracts', 'terms', 'privacy',
+  'ambassador', 'governance', 'faq', 'tools', 'learn', 'learn/glossary', 'referral', 'whitepaper', 'campaign', 'about', 'contact', 'apps', 'roadmap', 'developers', 'bug-bounty', 'airdrop', 'open-bot', 'smart-contracts', 'terms', 'privacy',
   'tournament', 'tournament/terms', 'trading-objectives', 'labs', 'migrate', 'certificate-verification',
 ]
-/* the whitepaper and the sales-campaign landing are fa/en publications */
-const ROUTE_LOCALES = { whitepaper: ['fa', 'en'], campaign: ['fa', 'en'] }
+/* the whitepaper and the sales-campaign landing are fa/en publications; the
+   Open Bot landing is fa/en until its other locales have reviewed copy */
+const ROUTE_LOCALES = { whitepaper: ['fa', 'en'], campaign: ['fa', 'en'], 'open-bot': ['fa', 'en'] }
 export const localesFor = route => ROUTE_LOCALES[route] || SITE_LOCALES
 
 const HOST = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$|^localhost$|^127\.0\.0\.1$/i

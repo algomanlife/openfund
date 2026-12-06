@@ -9,6 +9,7 @@ import { fetchCmsTranslations, fetchCmsNavigation, fetchCmsFooterLinks, type Cms
 import { RainbowConnect } from '../../wallet/RainbowConnect'
 import { labels, type Locale, type InfoPage } from './content'
 import './information.css'
+import '../navigation/products.css'
 import TelegramCommunity from '../community/TelegramCommunity'
 import AlienBannerSlot from '../footer/AlienBannerSlot'
 import SiteNavDrawer from '../navigation/SiteNavDrawer'

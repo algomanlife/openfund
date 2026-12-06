@@ -4763,5 +4763,13 @@
   "One-time fee": "Разовый платёж",
   "Buy challenge": "Купить челлендж",
   "Gamified activity challenges for account holders, with cash rewards.": "Игровые задания на активность для владельцев счетов с денежными наградами.",
-  "Liquidating": "Ликвидируется"
+  "Liquidating": "Ликвидируется",
+  "Automated trading on decentralized exchanges": "Автоматическая торговля на децентрализованных биржах",
+  "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.": "Автоматическая торговля: оповещения TradingView и графиков Openfund направляются на ваши собственные счета DEX.",
+  "Charting and analysis": "Графики и анализ",
+  "Live build": "Рабочая сборка",
+  "Open Bot": "Open Bot",
+  "Openfund products": "Продукты Openfund",
+  "The Openfund trading app for desktop": "Торговое приложение Openfund для компьютера",
+  "Soon": "Скоро"
 }

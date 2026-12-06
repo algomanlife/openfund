@@ -84,6 +84,15 @@ financial records. Each card
 links to the document that owns its detail; the full walk-through is the
 [platform tour](docs/product/PLATFORM_TOUR.md).
 
+The **Open product family** sits beside the logo in the site header: a
+switcher lists [Open Bot](https://openfi.cloud/en/open-bot) (alert routing to
+your own DEX accounts, live as a candidate at bot.openfi.cloud),
+[Open Trade](https://openfi.cloud/en/apps) (the desktop app) and Open Chart
+(planned, not built yet). Each opens its landing page on openfi.cloud, which
+links to the product itself (the Open Bot page is live after the next deploy). Under the logo and slogan, the header names the
+version and commit that are deployed (read from `/version`), since a deploy
+can be later than the latest release.
+
 <!-- products -->
 
 <p align="center">
@@ -97,6 +106,7 @@ links to the document that owns its detail; the full walk-through is the
 <a href="docs/website/WEBSITE_EXPANSION.md"><img src="docs/assets/readme/products/tools.svg" width="49%" alt="Tools Center — Ten browser-side calculators for sizing, risk, funding and journal review." /></a>
 <a href="apps/open-trade/README.md"><img src="docs/assets/readme/products/open-trade.svg" width="49%" alt="Open Trade — Lightweight Electron desktop workspace with one to four independent Vela charts." /></a>
 <a href="https://bot.openfi.cloud"><img src="docs/assets/readme/products/open-bot.svg" width="49%" alt="Open Bot — Self-hosted alert router: TradingView and Openfund chart alerts to your own DEX accounts." /></a>
+<a href="docs/product/FEATURE_STATUS.md"><img src="docs/assets/readme/products/open-chart.svg" width="49%" alt="Open Chart — Planned charting and analysis product, third in the Open product family." /></a>
 <a href="docs/backstage/OPERATIONS_GUIDE.md"><img src="docs/assets/readme/products/backstage.svg" width="49%" alt="Backstage — Bilingual owner console for Prop business operations and website content." /></a>
 <a href="docs/product/PLATFORM_TOUR.md"><img src="docs/assets/readme/products/certificates.svg" width="49%" alt="Certificates — Purchase, Free Trial, phase-pass, final-pass and payout certificates derived from recorded evidence." /></a>
 <a href="packages/openfund-protocol/PROVENANCE.md"><img src="docs/assets/readme/products/protocol.svg" width="49%" alt="Openfund Protocol — Planned venue aggregation and routing; today a dormant imported code base." /></a>
@@ -473,7 +483,7 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | 04 Production infrastructure | in progress | Config and CI delivered; deployed acceptance open |
 | 05 Advanced trading | planned | Execution and authentic depth have gates |
 | 06 Openfund Protocol | planned | Venue adapters, aggregation and routing |
-| 07 Ecosystem expansion | planned | Integrations, developer services, scaling |
+| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart planned |
 
 <!-- /roadmap -->
 

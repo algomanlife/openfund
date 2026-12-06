@@ -4763,5 +4763,13 @@
   "One-time fee": "رسوم لمرة واحدة",
   "Buy challenge": "شراء التحدي",
   "Gamified activity challenges for account holders, with cash rewards.": "تحديات نشاط بأسلوب الألعاب لأصحاب الحسابات، مع مكافآت نقدية.",
-  "Liquidating": "قيد التصفية"
+  "Liquidating": "قيد التصفية",
+  "Automated trading on decentralized exchanges": "تداول آلي على المنصات اللامركزية",
+  "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.": "تداول آلي: تنبيهات TradingView ورسوم Openfund البيانية تُوجَّه إلى حساباتك الخاصة على المنصات اللامركزية.",
+  "Charting and analysis": "الرسوم البيانية والتحليل",
+  "Live build": "الإصدار المنشور",
+  "Open Bot": "Open Bot",
+  "Openfund products": "منتجات Openfund",
+  "The Openfund trading app for desktop": "تطبيق Openfund للتداول على سطح المكتب",
+  "Soon": "قريبًا"
 }

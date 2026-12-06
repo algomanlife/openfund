@@ -20,6 +20,7 @@ const TradingObjectivesPage = lazy(() => import('./features/objectives/TradingOb
 const LabsPage = lazy(() => import('./features/labs/LabsPage'))
 const BugBountyPage = lazy(() => import('./features/bounty/BugBountyPage'))
 const AirdropPage = lazy(() => import('./features/airdrop/AirdropPage'))
+const OpenBotPage = lazy(() => import('./features/open-bot/OpenBotPage'))
 const LegalPage = lazy(() => import('./features/legal/LegalPage'))
 const SmartContractsPage = lazy(() => import('./features/contracts/SmartContractsPage'))
 const TournamentTermsPage = lazy(() => import('./features/tournament/TournamentTermsPage'))
@@ -198,6 +199,7 @@ const routes = [
   { path: '/:locale/labs', element: <Suspense fallback={null}><LabsPage /></Suspense> },
   { path: '/:locale/bug-bounty', element: <Suspense fallback={null}><BugBountyPage /></Suspense> },
   { path: '/:locale/airdrop', element: <Suspense fallback={null}><AirdropPage /></Suspense> },
+  { path: '/:locale/open-bot', element: <Suspense fallback={null}><OpenBotPage /></Suspense> },
   { path: '/:locale/smart-contracts', element: <Suspense fallback={null}><SmartContractsPage /></Suspense> },
   { path: '/:locale/terms', element: <Suspense fallback={null}><LegalPage doc="terms" /></Suspense> },
   { path: '/:locale/privacy', element: <Suspense fallback={null}><LegalPage doc="privacy" /></Suspense> },

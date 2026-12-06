@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- CI fix (tests only): the commerce suite failed every weekend run since the Instant FundingPips parity terms (3 % reserve and a winning closed trade before a payout). Its weekend fixture still wrote $280 of bare ledger rows with no positions, so the Instant payout answered `409 not_eligible` in the Backend and Release package gates checks. The weekend fixture now records seven closed $80 positions (order, position and ledger rows); weekday runs are unchanged.
+
+- Openfund product family in the header (owner request, 2026-12-06):
+  - a switcher beside the logo lists Open Bot, Open Trade and Open Chart, each with its own mark in the Open Trade style (half of the Openfund "O" plus a motif: circuit traces for Open Bot, rising candles for Open Chart);
+  - Open Bot opens its new landing page `/:locale/open-bot` (fa and en), whose button leads to [bot.openfi.cloud](https://bot.openfi.cloud); Open Trade opens the downloads page `/:locale/apps`; Open Chart is listed as coming soon and is not built yet;
+  - under the logo and slogan a small stamp names the deployed version and commit (for example `v0.9.4 · e6b2ca6`), read from `/version`, because deploys can be manual and later than the latest release. The products menu repeats it with a link to the commit on GitHub.
+
 - Open Bot joins the product ecosystem (owner request, 2026-12-06): a README card for Open Bot, the self-hosted alert router in its own repository ([algomanlife/open-bot](https://github.com/algomanlife/open-bot), GPL-3.0). It routes TradingView and Openfund chart alerts to the operator's own DEX accounts, uses the Openfund Vela chart, indicators and Open Oracle data, and is separate from Prop accounts. It runs at [bot.openfi.cloud](https://bot.openfi.cloud) on Render (Frankfurt) with the same wallet sign-in as openfi.cloud (RainbowKit, SIWE on Arbitrum One), limited to owner wallets. Listed as a candidate: it has no release yet.
 
 - Open Oracle adds dYdX and Lighter as price sources (ADR 0080, owner request 2026-12-04):
