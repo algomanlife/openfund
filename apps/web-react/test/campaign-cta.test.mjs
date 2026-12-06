@@ -34,7 +34,7 @@ test('campaign content: no hard-coded price and no profit promises in the source
 test('campaign SEO: indexable fa/en page with a share card', () => {
   const seo = read('../src/features/loading/seoHead.ts')
   assert.match(seo, /\|campaign\|/)
-  assert.match(seo, /\(\?:whitepaper\|campaign\)/)
+  assert.match(seo, /\(\?:whitepaper\|campaign\|open-bot\)/)
   assert.match(page, /og:image/)
   assert.match(page, /twitter:card/)
   assert.match(page, /title=\{t\(/)

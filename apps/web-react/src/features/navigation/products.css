@@ -64,3 +64,6 @@
 }
 .brand > .brand-wordmark > .brand-build:empty { display: none; }
 @media (max-width: 600px) { .openfund-header .brand-build { display: none; } }
+/* staged by fitNavigation: on phones too narrow for the whole row the
+   switcher leaves the header before language and theme do */
+:root .openfund-header.nav-overflow.nav-products-off .nav > .product-switcher { display: none; }

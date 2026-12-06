@@ -96,7 +96,7 @@ export const MEGA_DESCRIPTIONS: Record<string, { en: string; fa: string }> = {
 /** Resources sub-groups (routes must also be in the Resources list) */
 export const RESOURCE_SECTIONS: { id: string; label: { en: string; fa: string }; routes: string[] }[] = [
   { id: 'learn', label: text('Learn', 'یادگیری'), routes: ['learn', 'glossary', 'faq'] },
-  { id: 'product', label: text('Product', 'محصول'), routes: ['apps', 'tools', 'roadmap', 'developers'] },
+  { id: 'product', label: text('Product', 'محصول'), routes: ['apps', 'open-bot', 'tools', 'roadmap', 'developers'] },
   { id: 'company', label: text('Company', 'شرکت'), routes: ['about', 'contact', 'certificate-verification'] },
   { id: 'security', label: text('Security', 'امنیت'), routes: ['bug-bounty', 'smart-contracts'] },
 ]

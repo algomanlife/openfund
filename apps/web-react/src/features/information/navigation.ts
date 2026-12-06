@@ -498,7 +498,7 @@ export function fitNavigation(root: ParentNode): () => void {
   let frame = 0
   const measure = () => {
     frame = 0
-    header.classList.remove('nav-overflow', 'nav-tight', 'nav-tighter')
+    header.classList.remove('nav-overflow', 'nav-tight', 'nav-products-off', 'nav-tighter')
     /* Sum the in-flow items (scrollWidth would also count the hidden,
        absolutely positioned dropdown panels and report false overflow). */
     const needed = (row: HTMLElement) => {
@@ -521,6 +521,9 @@ export function fitNavigation(root: ParentNode): () => void {
        fit, the drawer also takes the terminal entry, then language/theme */
     header.classList.add('nav-overflow')
     if (!rowFits()) header.classList.add('nav-tight')
+    /* the product switcher steps out before language and theme; the drawer
+       lists Open Bot and Open Trade under Product */
+    if (!rowFits()) header.classList.add('nav-products-off')
     if (!rowFits()) header.classList.add('nav-tighter')
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(measure) }
