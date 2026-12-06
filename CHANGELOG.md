@@ -4,7 +4,7 @@
 
 - Open Chart phase 2 and terminal fixes (owner review, 2026-12-06):
   - Open Chart has no site header now. One 44px bar holds the Openfund mark and OpenFi wordmark with an "Open Chart" badge, the symbol tabs, a "+" button, the save status, theme, language, Trade and the wallet button (32px controls; on phones the wallet is an icon);
-  - a new symbol search dialog (search, category tabs, keyboard navigation, price and market details) replaces Vela's symbol search in Open Chart. Every row shows the symbol's logo: coin logos (cryptocurrency-icons, CC0), currency flags (flag-icons, MIT) and company or project marks (Simple Icons, CC0), copied by `scripts/build-symbol-logos.mjs` into `public/assets/symbols/`. Markets with no logo in those packages keep a drawn badge;
+  - a new symbol search dialog (search, category tabs, keyboard navigation, price and market details) replaces Vela's symbol search in Open Chart. Every row shows the symbol's logo: coin logos (cryptocurrency-icons, CC0), currency flags (flag-icons, MIT) and company or project marks (Simple Icons, CC0), and further coin logos (@web3icons/core, MIT), copied by `scripts/build-symbol-logos.mjs` into `public/assets/symbols/`. 219 of the 375 coins, all 18 currencies and 31 stocks have a logo; the rest keep a drawn badge;
   - Open Chart is in the terminal of both products at `/:locale/prop/openchart` and `/:locale/perpetual/openchart`, beside Chart (which keeps Quick Trade);
   - the terminal's More menu opens again (a leaked toggle listener closed it at once) and shows a chevron and an active state; the trade ticket fits short and mobile screens, and Lots sits on one row with the size.
 

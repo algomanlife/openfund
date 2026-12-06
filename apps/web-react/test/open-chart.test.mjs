@@ -144,15 +144,16 @@ test('symbol search: ranking, categories and descriptions', () => {
 
 test('real symbol logos are shipped with their licences', () => {
   const logos = JSON.parse(read('../src/features/open-chart/symbol-logos.json'))
-  assert.ok(Object.keys(logos.crypto).length >= 90, 'coin logos')
+  assert.ok(Object.keys(logos.crypto).length >= 210, 'coin logos')
   assert.equal(Object.keys(logos.flags).length, 18, 'every forex currency has its flag')
   assert.ok(Object.keys(logos.brands).length >= 30, 'company marks')
   for (const file of [...Object.values(logos.crypto), ...Object.values(logos.flags), ...Object.values(logos.brands)])
     assert.match(read(`../public/assets/symbols/${file}`), /<svg/, file)
   const notice = read('../public/assets/symbols/NOTICE.txt')
-  for (const name of ['cryptocurrency-icons', 'flag-icons', 'simple-icons']) assert.match(notice, new RegExp(name))
+  for (const name of ['cryptocurrency-icons', 'flag-icons', 'simple-icons', '@web3icons/core']) assert.match(notice, new RegExp(name))
   assert.match(read('../public/assets/notices/flag-icons-MIT.txt'), /Panayiotis Lipiridis/)
   assert.match(read('../public/assets/notices/cryptocurrency-icons-CC0.txt'), /CC0/)
+  assert.match(read('../public/assets/notices/web3icons-MIT.txt'), /MIT License[\s\S]*0xa3k5/)
 })
 
 test('Open Chart is routed in every locale and reachable from the switcher and the Resources menu', () => {
