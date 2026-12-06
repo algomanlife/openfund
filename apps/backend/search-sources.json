@@ -523,12 +523,12 @@
       "description": {
         "fa": "معامله‌گری خودکار: هشدارهای TradingView و نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز.",
         "en": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "ar": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "ru": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "zh-CN": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "es": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "fr": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.",
-        "de": "Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts."
+        "ar": "تداول آلي: تنبيهات TradingView ورسوم Openfund البيانية تُوجَّه إلى حساباتك الخاصة على المنصات اللامركزية.",
+        "ru": "Автоматическая торговля: оповещения TradingView и графиков Openfund направляются на ваши собственные счета DEX.",
+        "zh-CN": "自动交易：将 TradingView 和 Openfund 图表警报路由到您自己的 DEX 账户。",
+        "es": "Trading automatizado: las alertas de TradingView y de los gráficos de Openfund se envían a sus propias cuentas DEX.",
+        "fr": "Trading automatisé : les alertes TradingView et des graphiques Openfund sont acheminées vers vos propres comptes DEX.",
+        "de": "Automatisierter Handel: Alarme von TradingView und Openfund-Charts werden an Ihre eigenen DEX-Konten weitergeleitet."
       }
     },
     {
