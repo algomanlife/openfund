@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
+- Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
+
+## v0.10.1 — 2026-12-07
+
+- **Release summary.** Site look fixes from the owner review (terminal "More", product switcher and marks, aligned mega menus, the news page height, contact lookup and map buttons, heatmap scale and colours, transparency redesign), plus the v0.10.0 repository refresh. Deployed on GLOBAL: `/version` reports 0.10.1 at `55a2aa1`, official, matched.
+
 - Site look fixes (owner review, 2026-12-07):
   - the terminal header also folds into "More" when the menu or header overflows its box, so "More" no longer breaks onto two lines after a refresh;
   - the product switcher button is a round launcher icon (narrow enough that the English menu still fits at 1440 px); the Open Chart mark is redrawn (a price line rising out of the "O"), and the Open Bot mark is a circuit so it no longer looks like Open Trade;
