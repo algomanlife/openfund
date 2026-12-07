@@ -70,7 +70,7 @@ html[data-theme=light] .mega-tile,html[data-theme=light] .openfund-header .nav-m
 .of-drawer-mega h3{margin:0}
 .of-drawer-accordion{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:6px 4px;background:none;border:0;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .of-drawer-accordion:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:2px;border-radius:8px}
-.of-drawer-chevron{transition:transform .2s}
+.of-drawer-chevron{flex:none;display:block;opacity:.7;transition:transform .2s}
 .of-drawer-accordion[aria-expanded=true] .of-drawer-chevron{transform:rotate(180deg)}
 .of-drawer-subgroup h4{margin:10px 4px 4px;font-size:11px;color:var(--muted,#8a9a92);font-weight:600}
 /* a tile can be a button (the terminal guide): same look as the links, never the browser's button face */
@@ -253,3 +253,64 @@ html[data-theme=light] .mega-platform-name{color:#0f1714}
 .oc-art-plus{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.4;stroke-linecap:round}
 .oc-art-price{fill:none;stroke:var(--mint,#82e7bd);stroke-width:.8;stroke-dasharray:2 2.5;opacity:.6}
 @media (max-width:1180px){.has-banner-stack .mega-banners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- One tile grid for every menu (owner report 2026-12-07) -------------
+   Every tile is the same three-part grid: a 36 px icon box, then the title
+   row (label + badge) and the description under it. The icon sits on the
+   title's line, not centred against however many description lines follow,
+   so icons, titles and descriptions line up down each column and across the
+   two columns of a group. Each tile fills its grid row, so tiles in one row
+   share their height and hover box. Selectors are two classes deep: the
+   legacy stylesheet's `.nav-dropdown b / small / i` share the old one-class
+   specificity, and whichever file loaded last used to win. */
+.mega-tiles > li{display:grid;min-inline-size:0}
+.mega-tile,.openfund-header .nav-mega a.mega-tile,.openfund-header .nav-dropdown a.mega-tile{
+  display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;align-content:start;
+  box-sizing:border-box;block-size:100%;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:400}
+.mega-tile > .mega-icon{grid-row:1}
+.mega-tile .mega-text{display:grid;align-content:start;row-gap:3px;min-inline-size:0;padding-block-start:1px}
+/* title row: label and badge on one baseline-free flex line, so the badge
+   never pushes the label down or adds height to the row */
+.mega-tile .mega-text b{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px;min-block-size:34px;
+  margin:0;font-size:14px;font-weight:500;line-height:1.45;color:inherit}
+.mega-tile .mega-text:has(small) b{min-block-size:0}
+.mega-tile .mega-text small{display:block;margin:0;font-size:12px;line-height:1.6;color:var(--muted,#8a9a92)}
+.mega-tile .mega-text small.mega-countdown{margin-block-start:2px;color:var(--mint,#82e7bd);font-weight:500;font-variant-numeric:tabular-nums}
+.mega-tile .mega-text .mega-badge{margin:0;vertical-align:baseline}
+.mega-tile .mega-icon{position:static;font:inherit}
+/* drawer and terminal-menu tiles: a single-line label, centred in its box */
+.mega-tiles.is-drawer .mega-tile{grid-template-columns:32px minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 10px;min-block-size:54px}
+.mega-tiles.is-drawer .mega-tile .mega-text{padding:0}
+.mega-tiles.is-drawer .mega-tile .mega-text b{min-block-size:0;font-size:13px}
+.mega-tiles.is-drawer .mega-tile .mega-text small{font-size:11.5px}
+.mega-tiles.is-drawer .mega-tile > .mega-icon{grid-row:auto}
+html[data-theme=light] .mega-tile .mega-text b{color:#0f1714}
+
+/* Section headings start on the tile's text column, not the tile edge */
+.mega-section h3{margin-inline:12px}
+
+/* Every card in every menu has the same corners and border, whether it is a
+   link or a container (the <a> cards used to get the legacy 5 px radius). */
+.mega-banner,.openfund-header .nav-mega a.mega-banner,.openfund-header .nav-dropdown a.mega-banner{border-radius:14px;flex-direction:initial}
+.mega-banner.is-compact,.openfund-header .nav-dropdown a.mega-banner.is-compact{border-radius:12px}
+.mega-banner-main,.openfund-header .nav-mega a.mega-banner-main{border-radius:10px}
+
+/* "New" badge: the same family as "Hot" (gradient, glow ring, a leading
+   mark), in the brand mint, with a light sweep across it. transform and
+   opacity only; static under reduced motion. */
+.mega-badge.is-new{position:relative;overflow:hidden;isolation:isolate;color:#04140c;
+  background:linear-gradient(135deg,#b6f5d8,#5fd6a2);box-shadow:0 0 10px -2px color-mix(in srgb,var(--mint,#82e7bd) 70%,transparent)}
+.mega-badge.is-new::before{content:'✦';margin-inline-end:3px;font-size:8.5px;display:inline-block;animation:mega-new-star 2.6s ease-in-out infinite}
+.mega-badge.is-new::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,#ffffffb3 50%,transparent 70%);transform:translateX(-120%);animation:mega-new-sweep 2.6s ease-in-out infinite}
+@keyframes mega-new-sweep{0%,45%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+@keyframes mega-new-star{0%,100%{transform:scale(1) rotate(0);opacity:.85}50%{transform:scale(1.25) rotate(90deg);opacity:1}}
+html[data-theme=light] .mega-badge.is-new{color:#04140c}
+@media (prefers-reduced-motion:reduce){.mega-badge.is-new::after,.mega-badge.is-new::before{animation:none}.mega-badge.is-new::after{opacity:0}}
+/* Desktop panels: every tile has the height of a two-line description, and
+   descriptions stop at two lines. Rows then line up across every column and
+   section of a panel, not only inside one list. A tile with a countdown (the
+   league) grows by that one line and its grid row grows with it. */
+.openfund-header .nav-mega .mega-tile{min-block-size:86px}
+.openfund-header .nav-mega .mega-tile .mega-text small:not(.mega-countdown){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.openfund-header .nav-mega .mega-section h3{min-block-size:23px;margin-block:4px 6px}

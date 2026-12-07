@@ -2,14 +2,14 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-12-03**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-12-07**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.9.4](https://github.com/algomanlife/openfund/releases/tag/v0.9.4) — commit `4c543715916518d9a11b5a8c25da7aafa56a02c9`, published 2026-12-03.
-- **Next release:** v0.9.5 — in development; candidate commit not yet tagged. No work after v0.9.4 is released. v0.9.4 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.9.4 at 4c54371, official, matched (read 2026-12-03T15:30Z). ([evidence](https://github.com/algomanlife/openfund/compare/v0.9.4...main))
+- **Latest official release:** [v0.10.0](https://github.com/algomanlife/openfund/releases/tag/v0.10.0) — commit `e091098498db46815d97b643691d8ecc0f84ddb9`, published 2026-12-07.
+- **Next release:** v0.10.1 — in development; candidate commit not yet tagged. No work after v0.10.0 is released. v0.10.0 is not yet confirmed as deployed: /version on openfi.cloud and openfund.cloud reported commit e091098 (the v0.10.0 commit) but version 0.9.4, official false (read 2026-12-07T14:20Z). The environment entries below still describe the verified v0.9.4 deployment. ([evidence](https://github.com/algomanlife/openfund/compare/v0.10.0...main))
 
 ## Services
 

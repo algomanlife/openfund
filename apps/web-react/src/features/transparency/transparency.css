@@ -1,0 +1,142 @@
+/* Transparency page (owner request 2026-12-07: redesign with motion).
+   Scoped to this page: .tp-* classes, and .econ-* only inside .tp-page, so
+   the other economy pages keep their look. Tokens: --mint, --surface,
+   --line, --muted, --white, --body. Hidden starting states apply only under
+   html.tp-motion (set by usePageMotion when motion is allowed). */
+
+.tp-sr{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tp-count{font-variant-numeric:tabular-nums}
+
+/* ---- hero visual: where the money goes ---- */
+.tp-flow{position:relative;inline-size:100%;block-size:300px;max-inline-size:520px;margin-inline:auto}
+.tp-flow svg{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
+.tp-flow-path{fill:none;stroke:color-mix(in srgb,var(--mint,#82e7bd) 55%,transparent);stroke-width:1.6;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;
+  animation:tp-flow-dash 1.6s linear infinite}
+.tp-flow-core{fill:color-mix(in srgb,var(--mint,#82e7bd) 22%,var(--surface,#0b1510));stroke:var(--mint,#82e7bd);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tp-flow-ring{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:tp-ring 2.6s ease-out infinite}
+@keyframes tp-flow-dash{to{stroke-dashoffset:-20}}
+@keyframes tp-ring{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.6)}}
+.tp-flow-node{position:absolute;inline-size:24%;display:grid;gap:3px;padding:9px 11px;border-radius:12px;box-sizing:border-box;
+  border:1px solid color-mix(in srgb,var(--mint,#82e7bd) 24%,var(--line));background:color-mix(in srgb,var(--surface,#0b1510) 88%,transparent);
+  box-shadow:0 14px 30px -20px #000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tp-flow-node small{font-size:10.5px;line-height:1.5;color:var(--muted)}
+.tp-flow-node b{font-size:14px;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums;text-align:start}
+.tp-flow-node.is-core{inline-size:24%;text-align:center;border-color:var(--mint,#82e7bd)}
+.tp-flow-node.is-core b{color:var(--mint,#82e7bd);text-align:center}
+.tp-flow-node.is-source b{color:var(--mint,#82e7bd)}
+html.tp-motion .tp-flow-node{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 110ms)}
+html.tp-motion .tp-flow.is-in .tp-flow-node{opacity:1;transform:none}
+
+/* ---- summary ledger ---- */
+.tp-summary{margin-top:8px;padding:18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--mint,#82e7bd) 22%,var(--line));
+  background:radial-gradient(90% 140% at 100% 0%,color-mix(in srgb,var(--mint,#82e7bd) 9%,transparent),transparent 60%),var(--surface)}
+.tp-summary-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:0 4px 14px}
+.tp-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--mint,#82e7bd)}
+.tp-live i{inline-size:8px;block-size:8px;border-radius:50%;background:var(--mint,#82e7bd);box-shadow:0 0 0 0 color-mix(in srgb,var(--mint,#82e7bd) 60%,transparent);animation:tp-live 2s ease-out infinite}
+@keyframes tp-live{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint,#82e7bd) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.tp-summary-time{font-size:12px;color:var(--muted)}
+.tp-summary ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tp-summary a{display:grid;gap:8px;block-size:100%;box-sizing:border-box;padding:16px;border-radius:14px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 70%,#000 0%);color:inherit;text-decoration:none;transition:border-color .25s,transform .25s,background-color .25s}
+.tp-summary a:hover,.tp-summary a:focus-visible{border-color:var(--mint,#82e7bd);transform:translateY(-2px);background:color-mix(in srgb,var(--mint,#82e7bd) 5%,var(--surface))}
+.tp-summary a:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:2px}
+.tp-summary strong{font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--white);line-height:1.2;font-variant-numeric:tabular-nums}
+.tp-summary li:first-child strong{color:var(--mint,#82e7bd)}
+
+/* ---- sticky section nav ---- */
+.tp-nav{position:sticky;top:84px;z-index:20;margin-block:22px 0;padding:6px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}
+.tp-nav::-webkit-scrollbar{display:none}
+.tp-nav ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;min-inline-size:max-content}
+.tp-nav a{display:inline-flex;align-items:center;gap:7px;min-block-size:36px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--body);text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.tp-nav a span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tp-nav a:hover{color:var(--white);background:color-mix(in srgb,var(--mint,#82e7bd) 7%,transparent)}
+.tp-nav a[aria-current]{color:#04140c;background:var(--mint,#82e7bd)}
+/* the number takes the chip colour at full strength: a faded number fails contrast on the light theme's darker mint */
+.tp-nav a[aria-current] span{color:inherit}
+.tp-nav a:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:1px}
+.tp-page .info-notice{margin-top:18px}
+
+/* ---- sections and cards ---- */
+.tp-page .econ-section .section-top .eyebrow{color:var(--mint,#82e7bd)}
+.tp-page .econ-kpi{position:relative;overflow:hidden;isolation:isolate;transition:border-color .25s,transform .25s,box-shadow .25s}
+.tp-page .econ-kpi::before{content:'';position:absolute;inset-inline:0;inset-block-start:0;block-size:2px;z-index:-1;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mint,#82e7bd) 55%,transparent),transparent);opacity:.5;transition:opacity .25s}
+.tp-page .econ-kpi.warn::before{background:linear-gradient(90deg,transparent,#e8b58399,transparent)}
+.tp-page .econ-kpi::after{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(70% 90% at 50% 0%,color-mix(in srgb,var(--mint,#82e7bd) 10%,transparent),transparent 70%)}
+.tp-page .econ-kpi:hover{border-color:color-mix(in srgb,var(--mint,#82e7bd) 45%,var(--line));transform:translateY(-2px);box-shadow:0 16px 36px -24px #000}
+.tp-page .econ-kpi:hover::before{opacity:1}.tp-page .econ-kpi:hover::after{opacity:1}
+.tp-page .econ-kpi strong{font-weight:600}
+.tp-page .econ-panel{transition:border-color .25s}
+.tp-page .econ-panel:hover{border-color:color-mix(in srgb,var(--mint,#82e7bd) 30%,var(--line))}
+
+/* staggered entrance: cards inside a section rise in once it is in view */
+html.tp-motion .tp-reveal :is(.econ-kpi,.econ-panel,.tp-pipeline>li,.model-card,.tp-op){opacity:0;transform:translateY(14px);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+html.tp-motion .tp-reveal.is-in :is(.econ-kpi,.econ-panel,.tp-pipeline>li,.model-card,.tp-op){opacity:1;transform:none}
+html.tp-motion .tp-reveal.is-in .econ-grid>:nth-child(2),html.tp-motion .tp-reveal.is-in .tp-pipeline>:nth-child(2),html.tp-motion .tp-reveal.is-in .tp-equation>:nth-child(2){transition-delay:70ms}
+html.tp-motion .tp-reveal.is-in .econ-grid>:nth-child(3),html.tp-motion .tp-reveal.is-in .tp-pipeline>:nth-child(3),html.tp-motion .tp-reveal.is-in .tp-equation>:nth-child(3){transition-delay:140ms}
+html.tp-motion .tp-reveal.is-in .econ-grid>:nth-child(4),html.tp-motion .tp-reveal.is-in .tp-equation>:nth-child(4){transition-delay:210ms}
+html.tp-motion .tp-reveal.is-in .tp-equation>:nth-child(5){transition-delay:280ms}
+html.tp-motion .tp-reveal.is-in .econ-kpi:hover{transform:translateY(-2px)}
+html.tp-motion .tp-summary li{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
+html.tp-motion .tp-summary.is-in li{opacity:1;transform:none}
+/* bars grow from the baseline when their section arrives */
+html.tp-motion .tp-reveal .econ-bar i{transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html.tp-motion .tp-reveal.is-in .econ-bar i{transform:none}
+html.tp-motion .tp-reveal.is-in .econ-bar:nth-child(2n) i{transition-delay:60ms}
+html.tp-motion .tp-reveal.is-in .econ-bar:nth-child(3n) i{transition-delay:120ms}
+
+/* ---- payouts: review → approved → paid ---- */
+.tp-pipeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:none}
+.tp-pipeline>li{position:relative;display:grid;gap:8px;align-content:start;padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.tp-pipeline strong{font-size:26px;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums}
+.tp-pipeline p{margin:0;font-size:11px;color:var(--muted)}
+.tp-step{display:grid;place-items:center;inline-size:26px;block-size:26px;border-radius:50%;font-size:12px;font-weight:700;
+  color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,#000)}
+.tp-pipeline .is-approved .tp-step{color:#e8b583;border-color:#e8b58366}
+.tp-pipeline .is-approved strong{color:#e8b583}
+.tp-pipeline .is-paid{border-color:color-mix(in srgb,var(--mint,#82e7bd) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--mint,#82e7bd) 8%,var(--surface)),var(--surface) 70%)}
+.tp-pipeline .is-paid .tp-step{color:#04140c;background:var(--mint,#82e7bd);border-color:var(--mint,#82e7bd)}
+.tp-pipeline .is-paid strong{color:var(--mint,#82e7bd)}
+/* a moving connector between steps (in the reading direction) */
+.tp-pipeline>li:not(:last-child)::after{content:'';position:absolute;inset-block-start:32px;inset-inline-end:-14px;inline-size:14px;block-size:2px;
+  background:repeating-linear-gradient(90deg,var(--mint,#82e7bd) 0 4px,transparent 4px 7px);background-size:14px 2px;animation:tp-pipe .9s linear infinite;opacity:.7}
+[dir=rtl] .tp-pipeline>li:not(:last-child)::after{animation-direction:reverse}
+@keyframes tp-pipe{to{background-position:14px 0}}
+
+/* ---- position: gross − obligations = available ---- */
+.tp-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.tp-op{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:50%;font-size:22px;font-weight:300;color:var(--mint,#82e7bd);
+  border:1px solid color-mix(in srgb,var(--mint,#82e7bd) 35%,var(--line));background:color-mix(in srgb,var(--mint,#82e7bd) 6%,transparent)}
+.tp-equation .econ-kpi{block-size:100%;box-sizing:border-box}
+
+/* ---- responsive ---- */
+@media (max-width:1000px){
+  .tp-summary ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .tp-flow{block-size:280px}
+  .tp-flow-node{padding:7px 8px}.tp-flow-node b{font-size:12px}.tp-flow-node small{font-size:9.5px}
+  .tp-pipeline{grid-template-columns:minmax(0,1fr)}
+  .tp-pipeline>li:not(:last-child)::after{inset-inline-end:auto;inset-inline-start:32px;inset-block-start:auto;inset-block-end:-14px;inline-size:2px;block-size:14px;
+    background:repeating-linear-gradient(180deg,var(--mint,#82e7bd) 0 4px,transparent 4px 7px);background-size:2px 14px}
+  .tp-equation{grid-template-columns:minmax(0,1fr)}
+  .tp-op{justify-self:center;inline-size:34px;block-size:34px;font-size:18px}
+  .tp-nav{top:72px}
+}
+@media (max-width:520px){.tp-summary{padding:12px}.tp-summary a{padding:12px}.tp-summary strong{font-size:19px}}
+
+html[data-theme=light] .tp-flow-node{background:#ffffffe6}
+html[data-theme=light] .tp-nav a[aria-current],html[data-theme=light] .tp-pipeline .is-paid .tp-step{color:#fff}
+/* amber on white is ~1.9:1; the light theme uses a darker amber (5.3:1) */
+html[data-theme=light] .tp-pipeline .is-approved strong,html[data-theme=light] .tp-pipeline .is-approved .tp-step{color:#8a5a12}
+html[data-theme=light] .tp-pipeline .is-approved .tp-step{border-color:#8a5a1266}
+
+@media (prefers-reduced-motion:reduce){
+  .tp-flow-path,.tp-flow-ring,.tp-live i,.tp-pipeline>li::after{animation:none}
+  .tp-summary a,.tp-page .econ-kpi{transition:none}
+  .tp-summary a:hover,.tp-page .econ-kpi:hover{transform:none}
+}
+@media print{.tp-nav{display:none}}

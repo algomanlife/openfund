@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5274,
-    "mappedCalls": 2404,
+    "uniqueRecords": 5292,
+    "mappedCalls": 2424,
     "exceptions": 70,
     "validationFindings": 0,
     "reviewedExclusions": 50
@@ -1826,7 +1826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 20,
+          "line": 28,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1980,7 +1980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 89,
+          "line": 97,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2674,7 +2674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 313,
+          "line": 319,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2794,7 +2794,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 160,
+          "line": 179,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3482,7 +3482,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 107,
+          "line": 115,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4243,7 +4243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 125,
+          "line": 141,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4523,7 +4523,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 101,
+          "line": 109,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 203,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5061,7 +5068,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 26,
+          "line": 34,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5148,7 +5155,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 146,
+          "line": 164,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5875,7 +5882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 62,
+          "line": 70,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6095,14 +6102,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 185,
+          "line": 202,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 186,
+          "line": 203,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6597,7 +6604,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 128,
+          "line": 144,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7420,7 +7427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 146,
+          "line": 164,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -8619,7 +8626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 70,
+          "line": 78,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9204,6 +9211,26 @@
           "page": "legal",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.1286aba93cb1aed5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت‌ها",
+      "en": "Payouts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 192,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -10238,7 +10265,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 179,
+          "line": 240,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10566,7 +10593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 66,
+          "line": 74,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10827,7 +10854,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 225,
+          "line": 245,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11263,6 +11290,26 @@
       ]
     },
     {
+      "key": "react.16ce3673d577156b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فروش",
+      "en": "Sales",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 191,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.16e02255363e0053",
       "namespace": "react",
       "area": "Website",
@@ -11349,7 +11396,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 188,
+          "line": 194,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -11658,7 +11705,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 26,
+          "line": 34,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11718,7 +11765,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 160,
+          "line": 179,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12038,7 +12085,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 137,
+          "line": 153,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12158,7 +12205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 164,
+          "line": 183,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14572,6 +14619,26 @@
       ]
     },
     {
+      "key": "react.1eb0058c4153a1a2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فروش تأییدشده",
+      "en": "Confirmed sales",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 218,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1ebb5a17c8472f71",
       "namespace": "react",
       "area": "Website",
@@ -15399,7 +15466,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 44,
+          "line": 52,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16179,7 +16246,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 181,
+          "line": 242,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16586,7 +16653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 91,
+          "line": 99,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16666,7 +16733,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 312,
+          "line": 318,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18275,7 +18342,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 204,
+          "line": 210,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18535,7 +18602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 235,
+          "line": 255,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -18578,6 +18645,26 @@
           "line": 270,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2806d9003ad610f6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بخش‌های گزارش",
+      "en": "Report sections",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 239,
+          "page": "transparency",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -18883,6 +18970,26 @@
       ]
     },
     {
+      "key": "react.286aa083c0b9db79",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هزینه و بازپرداخت",
+      "en": "Expenses & refunds",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 223,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.287abf13ce24412f",
       "namespace": "react",
       "area": "Global Content",
@@ -19102,7 +19209,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 97,
+          "line": 105,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19422,7 +19529,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 38,
+          "line": 46,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19697,7 +19804,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 150,
+          "line": 169,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20284,7 +20391,14 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 82,
+          "line": 90,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 200,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20592,7 +20706,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 288,
+          "line": 308,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21261,7 +21375,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 135,
+          "line": 151,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21441,7 +21555,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 86,
+          "line": 94,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22220,7 +22334,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 262,
+          "line": 282,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22930,7 +23044,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 286,
+          "line": 306,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23304,7 +23418,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 276,
+          "line": 296,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24368,7 +24482,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 143,
+          "line": 159,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24476,14 +24590,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 141,
+          "line": 158,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 194,
+          "line": 214,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24751,7 +24865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 50,
+          "line": 58,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24925,7 +25039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 13,
+          "line": 21,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25052,7 +25166,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 60,
+          "line": 68,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26027,7 +26141,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 121,
+          "line": 137,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26878,7 +26992,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 105,
+          "line": 113,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27459,14 +27573,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 195,
+          "line": 215,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 196,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28471,7 +28585,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 112,
+          "line": 120,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28625,7 +28739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 123,
+          "line": 139,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28785,21 +28899,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 141,
+          "line": 158,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 194,
+          "line": 214,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 268,
+          "line": 288,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29560,7 +29674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 143,
+          "line": 159,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29874,7 +29988,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 62,
+          "line": 70,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29894,7 +30008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 151,
+          "line": 170,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30468,7 +30582,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31783,7 +31897,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 86,
+          "line": 94,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32124,7 +32238,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 284,
+          "line": 304,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32184,28 +32298,8 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 114,
+          "line": 129,
           "page": "transparency",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.461a4696b4d884f8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "هر کاشی یک بازار اوپن‌فاند با قیمت Open Oracle است؛ اندازه بر اساس شاخص انتخاب‌شده و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.",
-      "en": "Each tile is an Openfund market priced by Open Oracle: area follows the size metric, colour the colour metric. It does not show market capitalisation or liquidations.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 177,
-          "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -32224,7 +32318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 289,
+          "line": 295,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32880,7 +32974,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 287,
+          "line": 307,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33761,7 +33855,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 146,
+          "line": 164,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33988,7 +34082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 114,
+          "line": 129,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34489,7 +34583,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 245,
+          "line": 251,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -36012,7 +36106,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 80,
+          "line": 88,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36508,7 +36602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 183,
+          "line": 200,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36722,7 +36816,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 116,
+          "line": 124,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37264,7 +37358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 271,
+          "line": 291,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37638,14 +37732,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 200,
+          "line": 206,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 211,
+          "line": 217,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -37946,7 +38040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 152,
+          "line": 171,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37968,6 +38062,26 @@
           "component": "apps/web-react/src/features/economy/backendCopy.ts",
           "line": 16,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.529bc5faf4386a74",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گزارش زنده",
+      "en": "Live report",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 207,
+          "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -38589,6 +38703,26 @@
       ]
     },
     {
+      "key": "react.5453f015e5e4e2b3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فشرده (جذر)",
+      "en": "Compressed (√)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
+          "line": 211,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.545a021914da01cf",
       "namespace": "react",
       "area": "Website",
@@ -39122,7 +39256,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 227,
+          "line": 247,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39402,7 +39536,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 151,
+          "line": 170,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39782,7 +39916,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 81,
+          "line": 89,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -40442,6 +40576,26 @@
       ]
     },
     {
+      "key": "react.588692021a9f3058",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هزینه‌ها",
+      "en": "Expenses",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 193,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.589082f2e38d4854",
       "namespace": "react",
       "area": "Global Content",
@@ -40796,7 +40950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 66,
+          "line": 74,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41519,7 +41673,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 47,
+          "line": 55,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41764,6 +41918,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 194,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -41947,7 +42108,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 136,
+          "line": 152,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42087,7 +42248,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 128,
+          "line": 144,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42721,7 +42882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 120,
+          "line": 136,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43733,6 +43894,26 @@
           "line": 607,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5faedd5727802e47",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خطی",
+      "en": "Linear",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
+          "line": 211,
+          "page": "radar",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -45950,6 +46131,26 @@
       ]
     },
     {
+      "key": "react.65460ff3310c200d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت به معامله‌گران",
+      "en": "Paid to traders",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 201,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6551556157eccc93",
       "namespace": "react",
       "area": "Website",
@@ -46043,7 +46244,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 163,
+          "line": 182,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46443,7 +46644,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 74,
+          "line": 86,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46911,7 +47112,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 277,
+          "line": 283,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47825,7 +48026,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 122,
+          "line": 138,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49014,7 +49215,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 145,
+          "line": 162,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49129,14 +49330,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 190,
+          "line": 196,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 209,
+          "line": 215,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49324,7 +49525,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 136,
+          "line": 152,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49871,7 +50072,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49898,7 +50099,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 147,
+          "line": 166,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50248,6 +50449,26 @@
       ]
     },
     {
+      "key": "react.6f1fa68785889dc3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت معامله‌گران",
+      "en": "Trader payouts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 221,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6f205d1eff477d10",
       "namespace": "react",
       "area": "Website",
@@ -50260,21 +50481,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 140,
+          "line": 157,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 191,
+          "line": 208,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 267,
+          "line": 287,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50634,14 +50855,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 192,
+          "line": 212,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 193,
+          "line": 213,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52941,7 +53162,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 285,
+          "line": 305,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53041,7 +53262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 100,
+          "line": 108,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53750,7 +53971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 151,
+          "line": 170,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55533,7 +55754,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 86,
+          "line": 94,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55728,7 +55949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 160,
+          "line": 179,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56729,7 +56950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 224,
+          "line": 244,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57196,7 +57417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 57,
+          "line": 65,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57637,7 +57858,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 321,
+          "line": 327,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58039,7 +58260,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 130,
+          "line": 146,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58288,7 +58509,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58449,7 +58670,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 80,
+          "line": 88,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59083,7 +59304,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 18,
+          "line": 26,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59290,7 +59511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 54,
+          "line": 62,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60384,14 +60605,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60959,14 +61180,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 67,
+          "line": 75,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 122,
+          "line": 138,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61758,7 +61979,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 225,
+          "line": 245,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61866,7 +62087,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 74,
+          "line": 86,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62816,7 +63037,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 216,
+          "line": 236,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62956,7 +63177,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 131,
+          "line": 147,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63691,7 +63912,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 15,
+          "line": 23,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63925,7 +64146,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 28,
+          "line": 36,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64326,7 +64547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 100,
+          "line": 108,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65447,7 +65668,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 319,
+          "line": 325,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65567,7 +65788,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 139,
+          "line": 155,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65734,7 +65955,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 175,
+          "line": 233,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66341,14 +66562,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 189,
+          "line": 206,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 190,
+          "line": 207,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67703,7 +67924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 48,
+          "line": 56,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68118,7 +68339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 117,
+          "line": 132,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68465,7 +68686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 115,
+          "line": 126,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69280,7 +69501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 83,
+          "line": 91,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69508,6 +69729,26 @@
       ]
     },
     {
+      "key": "react.9d2209662b863d0c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر کاشی یک بازار اوپن‌فاند با قیمت Open Oracle است؛ اندازه بر اساس شاخص انتخاب‌شده (به‌طور پیش‌فرض با مقیاس فشرده تا بازارهای کوچک هم دیده شوند) و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.",
+      "en": "Each tile is an Openfund market priced by Open Oracle: area follows the size metric (on a compressed scale by default, so smaller markets stay visible), colour the colour metric. It does not show market capitalisation or liquidations.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
+          "line": 194,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.9d28f288b401ca4c",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -69567,7 +69808,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 194,
+          "line": 200,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69882,7 +70123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70343,7 +70584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 199,
+          "line": 219,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71908,7 +72149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 44,
+          "line": 52,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71928,7 +72169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 71,
+          "line": 79,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72188,7 +72429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 74,
+          "line": 86,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72568,14 +72809,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 72,
+          "line": 84,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 188,
+          "line": 205,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73377,6 +73618,26 @@
       ]
     },
     {
+      "key": "react.a47937bdc152bdcb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "درخواست",
+      "en": "requests",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 125,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a47c9c11fd86f2e7",
       "namespace": "react",
       "area": "Global Content",
@@ -73826,7 +74087,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 26,
+          "line": 34,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73886,7 +74147,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 143,
+          "line": 159,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74166,7 +74427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 114,
+          "line": 128,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74587,7 +74848,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 78,
+          "line": 86,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74688,7 +74949,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 368,
+          "line": 374,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -75044,7 +75305,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 26,
+          "line": 34,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75264,21 +75525,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 140,
+          "line": 157,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 191,
+          "line": 208,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 266,
+          "line": 286,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75759,14 +76020,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 254,
+          "line": 274,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 265,
+          "line": 285,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76262,7 +76523,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 44,
+          "line": 52,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78217,14 +78478,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 198,
+          "line": 204,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 210,
+          "line": 216,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -78767,7 +79028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 102,
+          "line": 110,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79514,7 +79775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 181,
+          "line": 242,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80357,6 +80618,26 @@
       ]
     },
     {
+      "key": "react.b4a725f8f98dee1e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تأییدشده",
+      "en": "approved",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 127,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.b4b449d002975a20",
       "namespace": "react",
       "area": "Website",
@@ -80473,6 +80754,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 191,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -80694,6 +80982,33 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b5bb77ad8ad1c8b1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مقیاس اندازه",
+      "en": "Size scale",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
+          "line": 209,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
+          "line": 210,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -81815,7 +82130,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 215,
+          "line": 221,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82652,7 +82967,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 15,
+          "line": 23,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83079,7 +83394,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 78,
+          "line": 86,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83139,7 +83454,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 151,
+          "line": 170,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83379,7 +83694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 117,
+          "line": 133,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83419,7 +83734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 82,
+          "line": 90,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83922,7 +84237,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 289,
+          "line": 309,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84624,7 +84939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 50,
+          "line": 58,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84704,7 +85019,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 106,
+          "line": 114,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84944,7 +85259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 161,
+          "line": 180,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85024,7 +85339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 82,
+          "line": 90,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85565,7 +85880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 272,
+          "line": 292,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86777,7 +87092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 156,
+          "line": 175,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87926,7 +88241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 203,
+          "line": 223,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88975,7 +89290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 36,
+          "line": 44,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89420,7 +89735,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 50,
+          "line": 58,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89444,6 +89759,26 @@
           "page": "legal",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.cb0652a6ec801b8a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کمیسیون و تسویه",
+      "en": "Commissions & settlements",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 222,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -91158,7 +91493,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 99,
+          "line": 107,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91720,7 +92055,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 45,
+          "line": 53,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92596,7 +92931,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 154,
+          "line": 173,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93430,7 +93765,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 78,
+          "line": 86,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 208,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94037,7 +94379,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 49,
+          "line": 57,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94097,7 +94439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 187,
+          "line": 204,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94341,7 +94683,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 217,
+          "line": 237,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96279,7 +96621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 394,
+          "line": 400,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -96523,6 +96865,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.da2602169da93ff0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مسیر پول: فروش تأییدشده به خزانه، و از خزانه به پرداخت معامله‌گران، کمیسیون و تسویه، و هزینه و بازپرداخت.",
+      "en": "How money moves: confirmed sales into the treasury, then out to trader payouts, commissions and settlements, and expenses and refunds.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 217,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -96840,14 +97202,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 269,
+          "line": 275,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 270,
+          "line": 276,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97067,7 +97429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 182,
+          "line": 243,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97435,7 +97797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 174,
+          "line": 191,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98290,7 +98652,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 61,
+          "line": 69,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98390,7 +98752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 175,
+          "line": 233,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98931,7 +99293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 48,
+          "line": 56,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99038,7 +99400,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 99,
+          "line": 107,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99225,7 +99587,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 15,
+          "line": 23,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99325,7 +99687,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 86,
+          "line": 94,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99859,7 +100221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 15,
+          "line": 23,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100573,7 +100935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 381,
+          "line": 387,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101147,7 +101509,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 138,
+          "line": 154,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101367,7 +101729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 310,
+          "line": 316,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101994,7 +102356,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 20,
+          "line": 28,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102355,7 +102717,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 13,
+          "line": 21,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102649,7 +103011,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 100,
+          "line": 108,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102776,7 +103138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 52,
+          "line": 60,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102876,7 +103238,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 90,
+          "line": 98,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103165,7 +103527,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 13,
+          "line": 21,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103492,7 +103854,7 @@
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 143,
+          "line": 159,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104079,7 +104441,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 151,
+          "line": 170,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104186,7 +104548,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 309,
+          "line": 315,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106007,7 +106369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 14,
+          "line": 22,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107917,7 +108279,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 19,
+          "line": 27,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108431,7 +108793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 112,
+          "line": 120,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109025,7 +109387,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 18,
+          "line": 26,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109232,7 +109594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 14,
+          "line": 22,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109752,7 +110114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 14,
+          "line": 22,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110395,6 +110757,26 @@
       ]
     },
     {
+      "key": "react.fa831131788aa413",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موجودی ناخالص خزانه",
+      "en": "Gross treasury",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 202,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.fa8551f998cf77c9",
       "namespace": "react",
       "area": "Website",
@@ -110602,7 +110984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 147,
+          "line": 166,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111085,7 +111467,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 43,
+          "line": 51,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111365,7 +111747,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 97,
+          "line": 105,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111505,7 +111887,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 37,
+          "line": 45,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111625,7 +112007,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
-          "line": 81,
+          "line": 89,
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111885,14 +112267,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 187,
+          "line": 204,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 269,
+          "line": 289,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112618,6 +113000,20 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 192,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 219,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -112932,6 +113328,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ff885e81b9dab47d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت مالی",
+      "en": "Position",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/transparency/Transparency.tsx",
+          "line": 193,
+          "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -113639,7 +114055,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 194,
+      "line": 200,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -113647,7 +114063,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 208,
+      "line": 214,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -113655,7 +114071,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 367,
+      "line": 373,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -113962,7 +114378,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 263,
+      "line": 269,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -113970,7 +114386,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 363,
+      "line": 369,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

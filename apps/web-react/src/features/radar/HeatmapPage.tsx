@@ -5,7 +5,11 @@
    hourly funding) on a symmetric scale. Values a source does not publish stay
    unavailable and are never estimated. Markets too small to label are grouped
    into a "+N more" tile worth exactly their summed metric, which opens them at
-   readable size, so area stays proportional at every level. The squarified
+   readable size. Area follows the metric on a square-root scale by default
+   (one giant like BTC no longer leaves the long tail unreadable, owner report
+   2026-12-07); the linear scale stays one click away. At the top level each
+   group keeps a minimum share of the map so no group shrinks to a sliver;
+   inside a group, areas compare exactly. The squarified
    layout is adapted from drkxbt/charts (MIT); tiles are DOM buttons so the map
    works with keyboard, touch and screen readers. Data: GET /api/oracle/overview. */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -21,6 +25,7 @@ import DirArrow from '../../ui/DirArrow'
 type Metric = 'dayVolume' | 'openInterest'
 type Grouping = 'leverage' | 'asset' | 'none'
 type ColourBy = 'change' | 'funding'
+type Scale = 'sqrt' | 'linear'
 const HEADER = 24, GAP = 2, MIN_W = 56, MIN_H = 34, ESCAPE_KEY = 'Esc'
 const RANGES: Record<ColourBy, number[]> = { change: [0.02, 0.05, 0.1, 0.2], funding: [0.00002, 0.00005, 0.0001, 0.0005] }
 const DEFAULT_RANGE: Record<ColourBy, number> = { change: 0.1, funding: 0.0001 }
@@ -32,11 +37,17 @@ const keepAt = (level: number) => (level === 0 ? 0 : 1)
 interface Entry { m: RadarMarket | null; key: string; value: number; others?: RadarMarket[] }
 interface Laid { group: string; rect: Rect; count: number; tiles: { e: Entry; rect: Rect }[] }
 
+/* three stops per side (flat → deep → bright): a single linear mix put +7 %
+   and +11 % within a few shades of each other; the bright stop keeps the
+   strongest moves visibly apart from the ordinary ones */
 function colour(weight: number | null) {
   if (weight == null) return 'var(--hm-flat)'
-  const strength = Math.round(16 + Math.abs(weight) * 74)
-  return `color-mix(in srgb, ${weight >= 0 ? 'var(--hm-up)' : 'var(--hm-down)'} ${strength}%, var(--hm-flat))`
+  const side = weight >= 0 ? 'up' : 'down', w = Math.abs(weight)
+  if (w <= 0.5) return `color-mix(in srgb, var(--hm-${side}-deep) ${Math.round(12 + w * 2 * 88)}%, var(--hm-flat))`
+  return `color-mix(in srgb, var(--hm-${side}) ${Math.round((w - 0.5) * 2 * 100)}%, var(--hm-${side}-deep))`
 }
+/* each group keeps at least this share of the top-level map */
+const groupFloor = (groups: number) => (groups > 1 ? Math.min(0.18, 0.6 / groups) : 0)
 
 export default function HeatmapPage() {
   const { t, locale, product } = useTerminal(), navigate = useNavigate()
@@ -46,6 +57,7 @@ export default function HeatmapPage() {
   const [grouping, setGrouping] = useState<Grouping>('leverage')
   const [colourBy, setColourBy] = useState<ColourBy>('change')
   const [range, setRange] = useState(DEFAULT_RANGE.change)
+  const [scale, setScale] = useState<Scale>('sqrt')
   /* drill-down path: [] → all groups; [g] → group g; [g, OTHERS, …] → its grouped small markets */
   const [path, setPath] = useState<string[]>([])
   const [selected, setSelected] = useState<string | null>(null)
@@ -74,6 +86,8 @@ export default function HeatmapPage() {
     : (m.maxLeverage ?? 0) >= 100 ? t('اهرم بالا (۱۰۰× و بیشتر)', 'High leverage (100×+)') : (m.maxLeverage ?? 0) >= 25 ? t('اهرم متوسط (۲۵–۹۹×)', 'Mid leverage (25–99×)') : t('اهرم پایین (زیر ۲۵×)', 'Low leverage (under 25×)'), [grouping, t])
   const markets = useMemo(() => (data.data?.markets || []).filter(m => (m[metric] ?? 0) > 0), [data.data, metric])
   const valueOf = useCallback((m: RadarMarket) => m[metric] || 0, [metric])
+  /* the value tiles are sized by; labels and the details always show valueOf */
+  const areaOf = useCallback((m: RadarMarket) => (scale === 'sqrt' ? Math.sqrt(valueOf(m)) : valueOf(m)), [scale, valueOf])
   const colourValue = (m: RadarMarket) => (colourBy === 'change' ? m.change : m.funding)
 
   /* the market list of the current level and where each market lives */
@@ -83,7 +97,7 @@ export default function HeatmapPage() {
     return groups
   }, [markets, groupOf])
 
-  const scopeOf = useCallback((group: string, level: number) => `t:${grouping}:${metric}:${group}:${level}`, [grouping, metric])
+  const scopeOf = useCallback((group: string, level: number) => `t:${grouping}:${metric}:${scale}:${group}:${level}`, [grouping, metric, scale])
   const ordered = useCallback(<T,>(scope: string, items: T[], key: (x: T) => string, value: (x: T) => number) => {
     const next = stableOrder(items, key, value, order.current.get(scope) ?? null)
     order.current.set(scope, next.map(key))
@@ -96,7 +110,7 @@ export default function HeatmapPage() {
      Layout, drill-down and search all use this, so "+N" means the same set
      everywhere. Reads the stored tile order without changing it. */
   const split = useCallback((items: RadarMarket[], inner: Rect, level: number, scope: string) => {
-    const pool = items.map(m => ({ m, value: valueOf(m) }))
+    const pool = items.map(m => ({ m, value: areaOf(m) }))
     let { kept, others } = collapseSmall(pool, inner, MIN_W * MIN_H, keepAt(level))
     for (let pass = 0; ; pass++) {
       const entries: Entry[] = stableOrder(kept.map(x => ({ m: x.m, key: x.m.coin, value: x.value })), e => e.key, e => e.value, order.current.get(scope) ?? null)
@@ -107,14 +121,17 @@ export default function HeatmapPage() {
       others = [...others, ...kept.filter(x => thin.has(x.m.coin))]
       kept = kept.filter(x => !thin.has(x.m.coin))
     }
-  }, [valueOf])
+  }, [areaOf])
 
   const layout = useMemo((): Laid[] => {
     if (!size.w || !size.h) return []
     const full = { x: 0, y: 0, w: size.w, h: size.h }
-    const groupEntries = [...levels].map(([name, items]) => ({ name, items, value: items.reduce((s, m) => s + valueOf(m), 0) }))
+    const groupEntries = [...levels].map(([name, items]) => ({ name, items, value: items.reduce((s, m) => s + areaOf(m), 0) }))
     const visible = path.length ? groupEntries.filter(g => g.name === path[0]) : groupEntries
-    const blocks = squarify(ordered(`g:${grouping}:${metric}`, visible, g => g.name, g => g.value), full, true)
+    /* a small group gets at least its floor share, so its header and tiles stay readable */
+    const total = visible.reduce((s, g) => s + g.value, 0), floor = total * groupFloor(visible.length)
+    const sized = visible.map(g => ({ ...g, value: Math.max(g.value, floor) }))
+    const blocks = squarify(ordered(`g:${grouping}:${metric}:${scale}`, sized, g => g.name, g => g.value), full, true)
     return blocks.map(({ item: g, rect }) => {
       const inner = { x: rect.x + GAP / 2, y: rect.y + HEADER, w: Math.max(0, rect.w - GAP), h: Math.max(0, rect.h - HEADER - GAP / 2) }
       /* descend into grouped small markets along the path */
@@ -124,7 +141,7 @@ export default function HeatmapPage() {
       order.current.set(scope, entries.filter(e => e.m).map(e => e.key))
       return { group: g.name, rect, count: items.length, tiles: tiles.map(({ item, rect }) => ({ e: item, rect })) }
     })
-  }, [levels, path, size, metric, grouping, split, ordered, scopeOf])
+  }, [levels, path, size, metric, grouping, scale, areaOf, split, ordered, scopeOf])
 
   /* Escape steps back one level, then closes the details */
   useEffect(() => {
@@ -174,8 +191,8 @@ export default function HeatmapPage() {
   const crumbs = path.map(step => step === OTHERS ? t('بازارهای کوچک‌تر', 'Smaller markets') : step).map((label, i) => ({ label, depth: i + 1 }))
   return <div className="of-radar of-heatmap">
     <header className="of-radar-head">
-      <p>{t('هر کاشی یک بازار اوپن‌فاند با قیمت Open Oracle است؛ اندازه بر اساس شاخص انتخاب‌شده و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.',
-        'Each tile is an Openfund market priced by Open Oracle: area follows the size metric, colour the colour metric. It does not show market capitalisation or liquidations.')}</p>
+      <p>{t('هر کاشی یک بازار اوپن‌فاند با قیمت Open Oracle است؛ اندازه بر اساس شاخص انتخاب‌شده (به‌طور پیش‌فرض با مقیاس فشرده تا بازارهای کوچک هم دیده شوند) و رنگ بر اساس شاخص رنگ. این نقشه ارزش بازار یا لیکوییدیشن را نشان نمی‌دهد.',
+        'Each tile is an Openfund market priced by Open Oracle: area follows the size metric (on a compressed scale by default, so smaller markets stay visible), colour the colour metric. It does not show market capitalisation or liquidations.')}</p>
     </header>
 
     <div className="of-hm-toolbar">
@@ -189,6 +206,9 @@ export default function HeatmapPage() {
           <label><span>{t('اندازهٔ کاشی', 'Tile size')}</span>
             <select aria-label={t('اندازهٔ کاشی', 'Tile size')} value={metric} onChange={e => { setMetric(e.target.value as Metric); setPath([]) }}>
               <option value="dayVolume">{t('حجم معاملات ۲۴ ساعته', '24h notional volume')}</option><option value="openInterest">{t('موقعیت‌های باز (USD)', 'Open interest (USD)')}</option></select></label>
+          <label><span>{t('مقیاس اندازه', 'Size scale')}</span>
+            <select aria-label={t('مقیاس اندازه', 'Size scale')} value={scale} onChange={e => { setScale(e.target.value as Scale); setPath([]) }}>
+              <option value="sqrt">{t('فشرده (جذر)', 'Compressed (√)')}</option><option value="linear">{t('خطی', 'Linear')}</option></select></label>
           <label><span>{t('رنگ', 'Colour')}</span>
             <select aria-label={t('رنگ', 'Colour')} value={colourBy} onChange={e => { const c = e.target.value as ColourBy; setColourBy(c); setRange(DEFAULT_RANGE[c]) }}>
               <option value="change">{t('تغییر ۲۴ ساعته', '24h change')}</option><option value="funding">{t('فاندینگ ساعتی', 'Hourly funding')}</option></select></label>
@@ -224,26 +244,33 @@ export default function HeatmapPage() {
       <div className="of-hm" ref={setBox} role="group" aria-label={`${t('نقشه حرارتی بازار', 'Market Heatmap')} — ${metricLabel} · ${colourLabel}`} onMouseLeave={() => setHover(null)}>
         {!markets.length && <p className="of-radar-empty" role={data.error ? 'alert' : 'status'}>{data.error ? t('دادهٔ بازار در دسترس نیست.', 'Market data is unavailable.') : t('در حال دریافت…', 'Loading…')}</p>}
         {layout.map(g => <div key={g.group} className="of-hm-group" style={{ left: g.rect.x, top: g.rect.y, width: g.rect.w, height: g.rect.h }}>
-          <button type="button" className="of-hm-ghead" disabled={path.length > 0} onClick={() => setPath([g.group])} aria-label={`${g.group} — ${t('بزرگ‌نمایی', 'zoom in')}`}>
-            <span dir="auto">{g.group}</span><small dir="ltr">{g.count}</small></button>
+          <button type="button" className="of-hm-ghead" disabled={path.length > 0} onClick={() => setPath([g.group])} >
+            <span dir="auto">{g.group}</span><span className="of-hm-sr"> · </span><small dir="ltr">{g.count}</small><span className="of-hm-sr"> — {t('بزرگ‌نمایی', 'zoom in')}</span></button>
           {g.tiles.map(({ e, rect }) => {
             const style = { left: rect.x - g.rect.x, top: rect.y - g.rect.y, width: Math.max(0, rect.w - GAP), height: Math.max(0, rect.h - GAP) }
             if (!e.m) {
-              const n = e.others!.length
+              const n = e.others!.length, sum = e.others!.reduce((a, x) => a + valueOf(x), 0)
               return <button key={e.key} type="button" className="of-hm-tile of-hm-more" style={style}
                 onClick={() => setPath(path.length ? [...path, OTHERS] : [g.group])}
-                aria-label={`${t('${count} بازار کوچک‌تر', '${count} smaller markets').replace('${count}', String(n))} — ${metricLabel} ${usd(e.value)}`}>
-                {rect.w >= 46 && rect.h >= 26 && <><b dir="ltr">+{n}</b>{rect.h >= 40 && <span dir="ltr">{usd(e.value)}</span>}</>}
+>
+                {rect.w >= 46 && rect.h >= 26 && <b dir="ltr" aria-hidden="true">+{n}</b>}
+                <span className="of-hm-sr">{t('${count} بازار کوچک‌تر', '${count} smaller markets').replace('${count}', String(n))} — {metricLabel} </span>
+                {rect.w >= 46 && rect.h >= 40 ? <span dir="ltr">{usd(sum)}</span> : <span className="of-hm-sr">{usd(sum)}</span>}
               </button>
             }
             const m = e.m, cv = colourValue(m), large = rect.w >= 92 && rect.h >= 58, labelled = rect.w >= MIN_W - 1 && rect.h >= MIN_H - 1, compact = !labelled && rect.w >= 40 && rect.h >= 22
             return <button key={e.key} type="button" data-coin={m.coin} className={`of-hm-tile${selected === m.coin ? ' is-selected' : ''}${labelled ? '' : compact ? ' is-compact' : ' is-small'}`}
-              aria-label={`${m.coin}, ${colourLabel} ${fmtColour(cv)}, ${metricLabel} ${usd(valueOf(m))}`} aria-pressed={selected === m.coin}
+              aria-pressed={selected === m.coin}
               style={{ ...style, background: colour(colourWeight(cv, range)) }}
               onClick={() => setSelected(s => (s === m.coin ? null : m.coin))}
               onMouseEnter={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onFocus={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onBlur={() => setHover(null)}>
-              {labelled && <><b>{m.coin}</b><span dir="ltr">{fmtColour(cv)}</span>{large && <small dir="ltr">{usd(valueOf(m))}</small>}</>}
-              {compact && <b>{m.coin}</b>}
+              {/* the name comes from the content (visible text plus hidden labels),
+                  so what is read out always contains what is shown */}
+              {labelled || compact ? <b>{m.coin}</b> : <span className="of-hm-sr">{m.coin}</span>}
+              <span className="of-hm-sr">, {colourLabel} </span>
+              {labelled ? <span dir="ltr">{fmtColour(cv)}</span> : <span className="of-hm-sr">{fmtColour(cv)}</span>}
+              <span className="of-hm-sr">, {metricLabel} </span>
+              {labelled && large ? <small dir="ltr">{usd(valueOf(m))}</small> : <span className="of-hm-sr">{usd(valueOf(m))}</span>}
             </button>
           })}
         </div>)}

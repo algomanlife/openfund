@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <!-- Open Chart mark: the Open Trade family. Half of the Openfund "O"; the
-       other half is three rising candles, the chart that Open Trade and Open
-       Bot read. -->
+       other half is a price line that climbs out of the open half to the rim,
+       over a soft area fill and three faint grid rules. Open Trade draws that
+       half with lotus curves and Open Bot with circuit traces; Open Chart is the
+       only mark with a filled area, so the three read apart at 16 px. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1b1f1d"/>
@@ -11,18 +13,23 @@
       <stop offset="0" stop-color="#a8f3d1"/>
       <stop offset="1" stop-color="#5ad49c"/>
     </linearGradient>
+    <linearGradient id="area" gradientUnits="userSpaceOnUse" x1="0" y1="380" x2="0" y2="762">
+      <stop offset="0" stop-color="#82e7bd" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#82e7bd" stop-opacity="0"/>
+    </linearGradient>
+    <!-- the open (right) half of the O -->
+    <clipPath id="half"><path d="M512 262 A250 250 0 0 1 512 762 Z"/></clipPath>
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
   <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
   <path d="M512.0 762.0 A250 250 0 0 1 512.0 262.0" fill="none" stroke="url(#mint)" stroke-width="96"/>
-  <g stroke="url(#mint)" stroke-width="22" stroke-linecap="round">
-    <path d="M598 420 V700"/>
-    <path d="M674 340 V620"/>
-    <path d="M750 300 V520"/>
+  <g clip-path="url(#half)">
+    <g stroke="#82e7bd" stroke-opacity="0.16" stroke-width="10">
+      <path d="M512 387 H762"/><path d="M512 512 H762"/><path d="M512 637 H762"/>
+    </g>
+    <path d="M512 700 L576 598 L626 640 L682 500 L722 538 L752 392 L762 392 V762 H512 Z" fill="url(#area)"/>
   </g>
-  <g fill="url(#mint)">
-    <rect x="570" y="500" width="56" height="150" rx="10"/>
-    <rect x="646" y="400" width="56" height="160" rx="10"/>
-    <rect x="722" y="340" width="56" height="130" rx="10"/>
-  </g>
+  <path d="M520 688 L576 598 L626 640 L682 500 L722 538 L748 404" fill="none" stroke="url(#mint)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="748" cy="404" r="62" fill="#82e7bd" fill-opacity="0.16"/>
+  <circle cx="748" cy="404" r="38" fill="#a8f3d1"/>
 </svg>
