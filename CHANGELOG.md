@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Status sync (docs only): read-only probes on 2026-12-07T18:45Z of `/version`, `/ready`, Backstage `/health`, `/chain/status` and the CMS health; Backstage now runs the v0.10.1 commit `55a2aa1` (no skew), the on-chain records queue reads 72 confirmed, 45 pending, 0 failed.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
