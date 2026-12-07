@@ -1,0 +1,86 @@
+name: Open Chart app
+# Open Chart desktop (apps/open-chart-app): policy tests, then internal
+# unsigned installers on each OS (macOS DMG arm64 and x64, Windows NSIS x64,
+# Linux AppImage and deb x64) with SHA-256 sums, kept as workflow artifacts.
+# Nothing is signed, published or deployed here; no secrets are used.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - apps/open-chart-app/**
+      - apps/web-react/public/assets/products/open-chart.svg
+      - .github/workflows/open-chart-app.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/open-chart-app/**
+      - .github/workflows/open-chart-app.yml
+permissions:
+  contents: read
+concurrency:
+  group: open-chart-app-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Policy tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/open-chart-app/package-lock.json
+      - run: npm ci --prefix apps/open-chart-app --no-audit --no-fund --ignore-scripts
+      - run: npm test --prefix apps/open-chart-app
+
+  desktop:
+    name: Installer ${{ matrix.name }}
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS, os: macos-15 }
+          - { name: Windows x64, os: windows-2025, builder: --x64 }
+          - { name: Linux x64, os: ubuntu-22.04, builder: --x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/open-chart-app/package-lock.json
+      - run: npm ci --prefix apps/open-chart-app --no-audit --no-fund
+      - name: Package internal unsigned installers
+        working-directory: apps/open-chart-app
+        env:
+          BUILDER_ARCH: ${{ matrix.builder }}
+        shell: bash
+        run: |
+          npm run icons
+          node scripts/package.mjs $BUILDER_ARCH
+      - name: Artifact name
+        id: meta
+        shell: bash
+        run: echo "version=$(node -p "require('./apps/open-chart-app/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Open-Chart-${{ steps.meta.outputs.version }}-internal-unsigned-${{ runner.os }}
+          path: |
+            apps/open-chart-app/release/*.exe
+            apps/open-chart-app/release/*.dmg
+            apps/open-chart-app/release/*.AppImage
+            apps/open-chart-app/release/*.deb
+            apps/open-chart-app/release/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
