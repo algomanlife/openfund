@@ -1,5 +1,7 @@
 # Operations: monitoring, reporting and incident handling
 
+Open gates that only the owner can clear: [Pending owner actions](PENDING_OWNER_ACTIONS.md).
+
 This page lists what exists today for running Openfund in production and
 names the gaps. It does not claim alerting or monitoring that is not
 configured.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Operations: docs/operations/PENDING_OWNER_ACTIONS.md lists every open owner gate. Each has its current state, read-only evidence (2026-12-07), the exact next step and its runbook: payment acceptance, a real coupon, desktop signing and complete checksums, a clean-machine test, WalletConnect mobile pairing, the Directus 12 licence, Premium League email and terms, Migration storage, the first Labs drop, treasury, social URLs, the Search Console token, native translation review and legal review. Nothing is marked done.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
