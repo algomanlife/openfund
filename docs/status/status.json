@@ -4,18 +4,18 @@
   "updatedAt": "2026-12-07",
   "release": {
     "latestOfficial": {
-      "version": "0.10.0",
-      "tag": "v0.10.0",
-      "commit": "e091098498db46815d97b643691d8ecc0f84ddb9",
+      "version": "0.10.1",
+      "tag": "v0.10.1",
+      "commit": "55a2aa19854faa0bb934e4c2e177af05aa8e3135",
       "publishedAt": "2026-12-07",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.10.0"
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.10.1"
     },
     "next": {
-      "version": "0.10.1",
+      "version": "0.10.2",
       "candidateCommit": null,
       "state": "in_development",
-      "note": "No work after v0.10.0 is released. v0.10.0 is not yet confirmed as deployed: /version on openfi.cloud and openfund.cloud reported commit e091098 (the v0.10.0 commit) but version 0.9.4, official false (read 2026-12-07T14:20Z). The environment entries below still describe the verified v0.9.4 deployment.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.10.0...main"
+      "note": "No work after v0.10.1 is released. v0.10.1 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.10.1 at 55a2aa1, official, matched (read 2026-12-07T16:50Z). v0.10.0 was never deployed (its pending production deployment was rejected in favour of v0.10.1).",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.10.1...main"
     }
   },
   "environments": {
@@ -27,12 +27,12 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.9.4",
-          "commit": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
+          "version": "0.10.1",
+          "commit": "55a2aa19854faa0bb934e4c2e177af05aa8e3135",
           "official": true,
-          "verifiedAt": "2026-12-03T15:30:00Z",
+          "verifiedAt": "2026-12-07T16:50:00Z",
           "evidence": "https://openfi.cloud/version",
-          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/47114609120 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.9.4 at 4c54371 (status matched, official true, manifestStale false, builtAt 2026-12-03T14:07:49Z); /ready reports the same release, GLOBAL_CONNECTED."
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/47850507554 and the owner's production approval (the first Render deploy failed on a transient migration deadlock and the retried deploy went live), /version on https://openfi.cloud and https://openfund.cloud reports 0.10.1 at 55a2aa1 (status matched, official true)."
         },
         {
           "id": "openfund-backstage",

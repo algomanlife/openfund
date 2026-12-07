@@ -8,14 +8,14 @@ documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.10.0](https://github.com/algomanlife/openfund/releases/tag/v0.10.0) — commit `e091098498db46815d97b643691d8ecc0f84ddb9`, published 2026-12-07.
-- **Next release:** v0.10.1 — in development; candidate commit not yet tagged. No work after v0.10.0 is released. v0.10.0 is not yet confirmed as deployed: /version on openfi.cloud and openfund.cloud reported commit e091098 (the v0.10.0 commit) but version 0.9.4, official false (read 2026-12-07T14:20Z). The environment entries below still describe the verified v0.9.4 deployment. ([evidence](https://github.com/algomanlife/openfund/compare/v0.10.0...main))
+- **Latest official release:** [v0.10.1](https://github.com/algomanlife/openfund/releases/tag/v0.10.1) — commit `55a2aa19854faa0bb934e4c2e177af05aa8e3135`, published 2026-12-07.
+- **Next release:** v0.10.2 — in development; candidate commit not yet tagged. No work after v0.10.1 is released. v0.10.1 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.10.1 at 55a2aa1, official, matched (read 2026-12-07T16:50Z). v0.10.0 was never deployed (its pending production deployment was rejected in favour of v0.10.1). ([evidence](https://github.com/algomanlife/openfund/compare/v0.10.1...main))
 
 ## Services
 
 | Environment | Service | Role | Version | Commit | Official | Verified | Evidence | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GLOBAL — Render | `openfund` | Web/API | 0.9.4 | `4c54371` | yes | 2026-12-03 15:30 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/47114609120 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.9.4 at 4c54371 (status matched, official true, manifestStale false, builtAt 2026-12-03T14:07:49Z); /ready reports the same release, GLOBAL_CONNECTED. |
+| GLOBAL — Render | `openfund` | Web/API | 0.10.1 | `55a2aa1` | yes | 2026-12-07 16:50 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/47850507554 and the owner's production approval (the first Render deploy failed on a transient migration deadlock and the retried deploy went live), /version on https://openfi.cloud and https://openfund.cloud reports 0.10.1 at 55a2aa1 (status matched, official true). |
 | GLOBAL — Render | `openfund-backstage` | Backstage | 0.9.4 | `4c54371` | yes | 2026-12-03 15:30 UTC | [evidence](https://backstage.openfi.cloud/health) | https://backstage.openfi.cloud/health reports commit 4c54371, the v0.9.4 release commit (release run https://github.com/algomanlife/openfund/actions/runs/47114609120). |
 | GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:11.17.4 | — | — | 2026-11-18 07:40 UTC | [evidence](https://cms.openfi.cloud/server/health) | Independent image identity; health verified, image digest not re-verified on this date. |
 | Historical IRAN — retired by ADR 0071 | `openfund-iran` | Web/API | 0.6.5 | `a87804a` | no | 2026-11-20 10:24 UTC | [evidence](https://openfi.live/version) | Built without RELEASE_OFFICIAL (reports official: false). Runs OPENFUND_ROLES=http, so it holds no market data (execution suspended_no_authoritative_marks). On 2026-11-28 the v0.9.2 deploy's two-region identity report got HTTP 502 from IRAN /version (release run 46162134809), so the state above is the last verified one. |
