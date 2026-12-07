@@ -365,9 +365,13 @@ async function walletDisclosureFits(page){
        first click's dialog can still be mounting after 8 s, and a second click
        then lands on it (or its toggle) and closes it again */
     const anyDialog=page.locator('[role="dialog"]');
-    for(let attempt=0;attempt<8&&!await dialog.isVisible();attempt++){
+    /* a loaded runner can also re-mount the header just after the click and
+       drop the picker: only continue once the dialog has stayed open 1.5 s */
+    const dialogStaysOpen=async()=>{for(let t=0;t<10;t++){if(!await dialog.isVisible())return false;await page.waitForTimeout(150);}return true};
+    for(let attempt=0;attempt<8;attempt++){
       if(!await anyDialog.count()){await chip.waitFor({timeout:15000});await chip.click();}
       await dialog.waitFor({state:'visible',timeout:8000}).catch(()=>{});
+      if(await dialogStaysOpen())break;
     }
     await dialog.waitFor({state:'visible'});
     await page.waitForTimeout(300);
