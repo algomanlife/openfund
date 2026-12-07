@@ -70,7 +70,7 @@ html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn
   /* phones: tabs get the room; brand keeps its mark, the wallet becomes an
      icon chip and language / trade move out (both are in the site menu) */
   .oc-bar-brand b,.oc-bar-sep,.oc-bar-tools .of-language-select,.oc-bar-tools .is-primary{display:none}
-  .oc-appbar>.oc-tabs{min-inline-size:96px}
+  .oc-appbar>.oc-tabs{min-inline-size:64px}
   :root .oc-bar-tools.of-terminal-actions .rk-chip-connect{inline-size:32px;min-inline-size:32px;padding-inline:0}
   :root .oc-bar-tools.of-terminal-actions .rk-chip-connect .rk-connect-label{display:none}
 }
@@ -106,12 +106,25 @@ html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn
 html[data-theme=light] .oc-preview{box-shadow:0 12px 32px #0a120d26}
 /* tab drag and drop (OpenChartWorkspace.tsx) */
 .oc-tab{position:relative;touch-action:pan-x}
-.oc-tab.is-dragging{opacity:.55;cursor:grabbing}
-.oc-tab.drop-before::before,.oc-tab.drop-after::after{content:"";position:absolute;inset-block:4px;inline-size:2px;border-radius:2px;background:var(--oc-mint)}
-.oc-tab.drop-before::before{inset-inline-start:-3px}
-.oc-tab.drop-after::after{inset-inline-end:-3px}
-/* chart + side panels (panels/SidePanels.tsx): the rail sits on the end side */
-.oc-body{flex:1 1 auto;display:flex;min-block-size:0;min-inline-size:0}
+.oc-tab.is-sorting{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+.oc-tab.is-dragging{z-index:3;transition:none;cursor:grabbing;background:var(--oc-active);color:var(--oc-text);box-shadow:0 6px 18px #0006,0 0 0 1px var(--oc-line)}
+html[data-theme=light] .oc-tab.is-dragging{box-shadow:0 6px 18px #0a120d29,0 0 0 1px var(--oc-line)}
+.oc-tabs:has(.is-dragging){overflow:visible}
+/* chart + side panels (panels/SidePanels.tsx): the rail is always on the right.
+   Everything under the app bar wears Vela's palette (vela-bridge.js VELA_THEMES);
+   only the app bar keeps the Openfund theme (owner request 2026-12-07). */
+.oc-body{flex:1 1 auto;display:flex;min-block-size:0;min-inline-size:0;
+  --oc-bg:#151619;--oc-bar:#151619;--oc-line:#2a2b30;--oc-text:#d1d4dc;--oc-muted:#868a96;--oc-hover:#ffffff0f;--oc-active:#ffffff1a;
+  background:var(--oc-bg);color:var(--oc-text);font-family:Ubuntu,system-ui,sans-serif}
+html[data-theme=light] .oc-body{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#d4dae3;--oc-text:#1e293b;--oc-muted:#6a7186;--oc-hover:#1e293b0a;--oc-active:#1e293b14}
+/* panel width: drag the left edge (SidePanels.tsx) */
+.oc-panel{position:relative}
+.oc-panel-resize{position:absolute;inset-block:0;inset-inline-start:-3px;z-index:5;inline-size:6px;cursor:col-resize;touch-action:none}
+.oc-panel-resize::after{content:"";position:absolute;inset-block:0;inset-inline-start:2px;inline-size:2px;background:transparent;transition:background .15s}
+.oc-panel-resize:hover::after,.oc-panel-resize:focus-visible::after,body.oc-resizing .oc-panel-resize::after{background:var(--oc-mint)}
+.oc-panel-resize:focus-visible{outline:none}
+body.oc-resizing{cursor:col-resize;user-select:none}
+body.oc-resizing .oc-frame{pointer-events:none}
 .oc-body>.oc-frame{flex:1 1 auto;min-inline-size:0;inline-size:auto;block-size:auto}
 .oc-rail{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;inline-size:46px;padding-block:8px;background:var(--oc-bar);border-inline-start:1px solid var(--oc-line)}
 .oc-rail-btn{display:grid;place-items:center;inline-size:36px;block-size:36px;border:0;border-radius:8px;background:none;color:var(--oc-muted);cursor:pointer}
@@ -229,10 +242,53 @@ html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .o
 /* narrow windows: the open panel lies over the chart */
 @media (max-width:900px){
   .oc-body{position:relative}
-  .oc-panel{position:absolute;inset-block:0;inset-inline-end:46px;z-index:20;inline-size:min(360px,calc(100% - 46px));box-shadow:0 0 30px #0006}
+  .oc-panel{position:absolute;inset-block:0;inset-inline-end:46px;z-index:20;inline-size:min(360px,calc(100% - 46px));max-inline-size:calc(100% - 46px);box-shadow:0 0 30px #0006}
   .oc-panel.is-pine{inline-size:min(460px,calc(100% - 46px))}
 }
-@media (max-width:600px){ .oc-rail{inline-size:40px}.oc-rail-btn{inline-size:32px;block-size:32px}.oc-panel,.oc-panel.is-pine{inset-inline-end:40px;inline-size:calc(100% - 40px)} }
+@media (max-width:600px){ .oc-rail{inline-size:40px}.oc-rail-btn{inline-size:32px;block-size:32px}.oc-panel,.oc-panel.is-pine{inset-inline-end:40px;inline-size:calc(100% - 40px)!important;max-inline-size:none}.oc-panel-resize{display:none} }
 /* panel controls keep their compact chart-app geometry (the site's touch minimums are for pages) */
 :root .oc-workspace :is(.oc-panel,.oc-rail) :is(button,select,input,textarea){min-block-size:0;min-inline-size:0}
 .oc-btn.is-primary:hover:not(:disabled){background:var(--oc-mint);filter:brightness(1.06)}
+/* web app bar (OpenChartPage.tsx): back to the site, the logo with "by Openfund",
+   and the Download app menu (AppDownloadMenu.tsx); the app drops back / terminal / download */
+.oc-back{gap:4px;padding-inline:6px 10px;color:var(--oc-muted)}
+.oc-back-text{font-size:12.5px;font-weight:600}
+.oc-workspace[dir=rtl] .oc-back svg{transform:scaleX(-1)}
+.oc-bar-brand{cursor:default}
+.oc-bar-name{display:flex;flex-direction:column;justify-content:center;line-height:1}
+.oc-bar-name b{line-height:1.05}
+.oc-bar-name small{margin-block-start:2px;color:var(--oc-muted);font-size:10.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.oc-dl{position:relative}
+.oc-dl-toggle[aria-expanded=true]{background:var(--oc-active);color:var(--oc-text)}
+.oc-dl-menu{position:absolute;inset-block-start:calc(100% + 8px);inset-inline-end:0;z-index:70;inline-size:300px;padding:10px;border:1px solid var(--oc-line);border-radius:12px;background:var(--oc-bar);color:var(--oc-text);box-shadow:0 14px 36px #0008}
+html[data-theme=light] .oc-dl-menu{box-shadow:0 14px 36px #0a120d26}
+.oc-dl-title{margin:2px 6px 8px;color:var(--oc-muted);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.oc-dl-menu ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.oc-dl-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
+.oc-dl-row>svg{flex:none;color:var(--oc-muted)}
+.oc-dl-row.is-mine{background:color-mix(in srgb,var(--oc-mint) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--oc-mint) 30%,transparent)}
+.oc-dl-row.is-mine>svg{color:var(--oc-mint)}
+.oc-dl-name{flex:1;display:flex;flex-direction:column;min-inline-size:0}
+.oc-dl-name b{font:700 13px Ubuntu,system-ui,sans-serif}
+.oc-dl-name small{color:var(--oc-mint);font-size:11px}
+.oc-dl-files{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.oc-dl-file{display:inline-flex;align-items:center;gap:4px;block-size:26px;padding-inline:9px;border:1px solid var(--oc-line);border-radius:6px;color:var(--oc-text);font:600 12px Ubuntu,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.oc-dl-file small{color:var(--oc-muted);font-weight:400}
+.oc-dl-file:hover{border-color:var(--oc-mint);color:var(--oc-mint)}
+.oc-dl-soon{padding:3px 8px;border-radius:999px;background:var(--oc-active);color:var(--oc-muted);font-size:11px;white-space:nowrap}
+.oc-workspace :is(.oc-dl-file,.oc-back):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
+@media (max-width:1180px){ .oc-dl-label,.oc-back-text{display:none} .oc-back{padding-inline:6px} }
+@media (max-width:900px){ .oc-bar-name small{display:none} }
+/* narrower windows: the wallet becomes an icon chip, so Download app (an icon) stays on phones too (Android) */
+@media (max-width:900px){
+  :root .oc-bar-tools.of-terminal-actions .rk-chip-connect{inline-size:32px;min-inline-size:32px;padding-inline:0}
+  :root .oc-bar-tools.of-terminal-actions .rk-chip-connect .rk-connect-label{display:none}
+}
+@media (max-width:420px){ .oc-dl{display:none} }
+/* phones: the language moves out of the bar (it is in the site menu), whatever the header-controls display rule */
+@media (max-width:600px){ :root .oc-bar-tools.of-terminal-actions .of-language-select{display:none} }
+@media (max-width:600px){ :root .oc-workspace .oc-appbar .oc-dl-toggle{inline-size:32px;min-inline-size:32px;padding-inline:0} .oc-dl-menu{position:fixed;inset-inline:8px;inset-block-start:52px;inline-size:auto} }
+@media (max-width:480px){ .oc-back{display:none} }
+/* panel prices in Vela's up / down colours, like the candles */
+.oc-body .up{color:#089981}.oc-body .down{color:#f23645}
+html[data-theme=light] .oc-body .up{color:#067a67}html[data-theme=light] .oc-body .down{color:#d4202f}
