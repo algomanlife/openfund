@@ -14,7 +14,7 @@
    The tab bar and the symbol search are drawn by the page around this
    document (OpenChartWorkspace.tsx): this script owns the tab model and
    reports it through parent.__ofOpenChartHost; the page calls back through
-   window.__openChart (add, close, activate, setSymbol).
+   window.__openChart (add, close, move, activate, setSymbol, runScript, removeScript).
    No keys, signatures or session material pass through here.
    ============================================================ */
 (function (global) {
@@ -364,5 +364,22 @@
     if (wanted) open(wanted);
   });
 
-  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, open, close, move, activate, setSymbol, refresh: renderTabs };
+  /* Pine editor (OpenChartWorkspace): run a user script on the active tab's
+     chart as indicator `id` (a re-run replaces it), or take it off again.
+     The tab's Vela state keeps it like any other indicator. */
+  async function runScript(id, source, title){
+    const chart = controller && controller.chart;
+    if (!chart || typeof chart.runIndicator !== 'function') return { ok: false, error: 'chart_not_ready' };
+    try { const old = chart.indicators().find(h => h.id === id); if (old) old.remove(); } catch (e) {}
+    const opts = { id, language: 'pine' };
+    if (title) opts.title = String(title).slice(0, 60);
+    const r = await chart.runIndicator(String(source), opts);
+    return { ok: !!r.ok, error: r.error ? String(r.error.message || r.error) : null, title: r.handle ? r.handle.title : null };
+  }
+  function removeScript(id){
+    try { const h = controller && controller.chart && controller.chart.indicators().find(x => x.id === id); if (h) { h.remove(); return true; } } catch (e) {}
+    return false;
+  }
+
+  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, open, close, move, activate, setSymbol, runScript, removeScript, refresh: renderTabs };
 })(window);

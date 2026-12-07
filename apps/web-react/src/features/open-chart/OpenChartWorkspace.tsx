@@ -6,7 +6,9 @@ import SymbolIcon from './SymbolIcon'
 import SymbolPicker from './SymbolPicker'
 import TabPreview, { tfLabel, type Thumb } from './TabPreview'
 import { useMarketRows } from './useMarketRows'
-import { OC_LABELS, PICKER_LABELS } from './labels'
+import { OC_LABELS, PANEL_LABELS, PICKER_LABELS } from './labels'
+import SidePanels from './panels/SidePanels'
+import type { ChartDocument, PanelLabels } from './panels/shared'
 import './open-chart.css'
 
 /* Open Chart workspace: one app bar (TradingView-style: compact, one row)
@@ -39,14 +41,17 @@ export function openChartDocument({ base, locale, theme }: { base: string; local
     + `</body></html>`
 }
 
-export default function OpenChartWorkspace({ locale, lead, trail, className = '' }: { locale: AppLocale; lead?: ReactNode; trail?: ReactNode; className?: string }) {
+export default function OpenChartWorkspace({ locale, lead, trail, className = '', panels = false }: { locale: AppLocale; lead?: ReactNode; trail?: ReactNode; className?: string; panels?: boolean }) {
   const L = useMemo(() => Object.fromEntries(Object.entries(OC_LABELS).map(([k, v]) => [k, tx(locale, v)])) as Record<keyof typeof OC_LABELS, string>, [locale])
+  const PL = useMemo(() => Object.fromEntries(Object.entries(PANEL_LABELS).map(([k, v]) => [k, tx(locale, v)])) as PanelLabels, [locale])
   const P = useMemo(() => Object.fromEntries(Object.entries(PICKER_LABELS).map(([k, v]) => [k, tx(locale, v)])) as never, [locale])
   const session = useSession()
   const frame = useRef<HTMLIFrameElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const [snap, setSnap] = useState<Snapshot | null>(null)
-  const [picker, setPicker] = useState<null | 'change' | 'add'>(null)
+  const [picker, setPicker] = useState<null | 'change' | 'add' | 'watch'>(null)
+  /* a symbol picked for the watchlist (the panel adds it to its open list) */
+  const [watchAdd, setWatchAdd] = useState<null | { symbol: string; at: number }>(null)
   const [initialQuery, setInitialQuery] = useState('')
   /* hover card of another tab (several tabs open) */
   const [hover, setHover] = useState<null | { id: number; rect: DOMRect }>(null)
@@ -81,6 +86,7 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
     return () => observer.disconnect()
   }, [locale])
 
+  const chartDoc = useMemo(() => () => (frame.current?.contentWindow as ChartDocument | null | undefined) || null, [])
   const api = () => (frame.current?.contentWindow as (Window & { __openChart?: ChartApi }) | null | undefined)?.__openChart
   const tabs = snap?.tabs || []
   const active = tabs.find(t => t.id === snap?.active)
@@ -196,12 +202,20 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
       return <TabPreview tab={tab} row={bySymbol.get(tab.symbol)} thumb={snap?.thumbs?.[tab.id]} anchor={hover.rect} locale={locale}
         seenLabel={L.seen} fetchCandles={doc?.OpenfundGains?.fetchCandles} />
     })()}
-    <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
-      onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
+    <div className="oc-body">
+      <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
+        onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
+      {/* the panel rail (Open Chart page): watchlist, economic calendar, Pine Editor;
+         remounted with the chart document so a wallet switch reads that wallet's lists */}
+      {panels && snap && <SidePanels key={`panels:${locale}:${chartUser || 'guest'}`} L={PL} locale={locale} chart={chartDoc} activeSymbol={active?.symbol}
+        saveable={!!chartUser && status !== 'guest'} onWatchAdd={() => setPicker('watch')} pendingAdd={watchAdd} />}
+    </div>
     {picker && <SymbolPicker labels={P} dir={dirOf(locale)} current={picker === 'change' ? active?.symbol : undefined} initialQuery={initialQuery}
       onClose={() => { setPicker(null); setInitialQuery(''); if (active) focusTab(active.id) }}
       onSelect={symbol => {
-        if (picker === 'add') api()?.add(symbol); else api()?.setSymbol(symbol)
+        if (picker === 'add') api()?.add(symbol)
+        else if (picker === 'watch') setWatchAdd({ symbol, at: Date.now() })
+        else api()?.setSymbol(symbol)
         setPicker(null); setInitialQuery('')
       }} />}
   </div>

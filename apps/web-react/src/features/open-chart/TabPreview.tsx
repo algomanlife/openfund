@@ -20,8 +20,8 @@ export function tfLabel(tf: string): string {
   return m ? `${m[1]}${m[2] === 'd' ? 'D' : m[2]}` : s
 }
 
-const fmtPrice = (v: number | null) => v == null ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: v >= 1000 ? 2 : v >= 1 ? 4 : 8 })
-const fmtChange = (v: number | null) => v == null ? '' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(2)}%`
+export const fmtPrice = (v: number | null) => v == null ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: v >= 1000 ? 2 : v >= 1 ? 4 : 8 })
+export const fmtChange = (v: number | null) => v == null ? '' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(2)}%`
 
 const lines = new Map<string, { at: number; closes: number[] }>()
 function useCloses(symbol: string, fetchCandles: Fetch | undefined, skip: boolean) {

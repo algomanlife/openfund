@@ -19,6 +19,9 @@ export type MarketRow = {
   price: number | null
   change: number | null
   maxLeverage: number | null
+  /** price 24 hours ago and the 24h traded volume (USD) of the joined venues, when known */
+  prevDay?: number | null
+  dayVolume?: number | null
 }
 
 /* Crypto: project name and brand colour (colour used only for the badge). */
@@ -156,7 +159,7 @@ export function toRows(data: unknown): MarketRow[] {
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v !== '' && Number.isFinite(Number(v)) ? Number(v) : null)
     const price = num(m.price)
     /* a closed market without a last price reports 0: show it as unknown */
-    rows.push({ symbol: m.symbol, base: m.base, quote: typeof m.quote === 'string' ? m.quote : 'USD', group, isOpen: m.isOpen !== false, price: price && price > 0 ? price : null, change: num(m.change), maxLeverage: num(m.maxLeverage) })
+    rows.push({ symbol: m.symbol, base: m.base, quote: typeof m.quote === 'string' ? m.quote : 'USD', group, isOpen: m.isOpen !== false, price: price && price > 0 ? price : null, change: num(m.change), maxLeverage: num(m.maxLeverage), prevDay: num(m.prevDay), dayVolume: num(m.dayVolume) })
   }
   return rows
 }
