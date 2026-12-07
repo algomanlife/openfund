@@ -55,9 +55,13 @@ function resolution(timeframe){
   const direct = TF_MAP[timeframe];
   if (direct) return { interval: direct, ms: TF_MS[direct] };
   if (/^(?:1)?[WM]$/.test(timeframe)) return { interval: '1d', calendar: timeframe.endsWith('W') ? 'week' : 'month' };
-  const match = /^(\d+)(m|h)?$/.exec(timeframe);
-  const minutes = match && Number(match[1]) * (match[2] === 'h' ? 60 : 1);
-  if (!minutes || minutes > 1440 || 1440 % minutes !== 0) throw new Error('Unsupported Gains/Pine timeframe: ' + timeframe);
+  /* any count of minutes, hours or days (Open Chart's typed timeframes:
+     22m, 3h, 2D): built from the largest verified interval that divides it,
+     buckets aligned to the Unix epoch (UTC) */
+  const match = /^(\d+)(m|h|H|d|D)?$/.exec(timeframe) || /^()(D)$/.exec(timeframe);
+  const unit = match && match[2] ? match[2].toLowerCase() : 'm';
+  const minutes = match && (Number(match[1]) || 1) * (unit === 'h' ? 60 : unit === 'd' ? 1440 : 1);
+  if (!minutes || minutes > 30 * 1440) throw new Error('Unsupported Gains/Pine timeframe: ' + timeframe);
   const ms = minutes * 60000;
   const interval = Object.keys(TF_MS).reverse().find(tf => ms % TF_MS[tf] === 0);
   return { interval, ms };

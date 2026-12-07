@@ -24,7 +24,49 @@
   const MAX_TABS = 12;
   const DEFAULT_TAB = { symbol: 'BTC/USD', timeframe: '60' };
   const SYMBOL_RE = /^[A-Za-z0-9._:/-]{1,40}$/;
-  const TF_RE = /^(?:1|5|15|30|60|240|D)$/;
+  /* Open Chart's timeframe menu (minutes, hours, days, weeks, months); any
+     typed minute / hour / day count is accepted too (gains-adapter.js
+     resolution()), and each tab's state keeps the user's favourites */
+  const TIMEFRAMES = ['1', '3', '5', '15', '30', '45', '60', '120', '180', '240', 'D', '2D', '3D', 'W', 'M'];
+  const TF_RE = /^(?:\d{1,5}[mhHdD]?|[DWM]|1[WM])$/;
+  const MAX_CUSTOM_TF = 20;
+  /** duration in minutes of a menu timeframe ('45', '2D', 'W', 'M') */
+  const tfMinutes = tf => {
+    const s = String(tf);
+    if (s === 'W' || s === '1W') return 10080;
+    if (s === 'M' || s === '1M') return 43200;
+    const m = /^(\d*)([dD])$/.exec(s);
+    if (m) return (Number(m[1]) || 1) * 1440;
+    const h = /^(\d+)[hH]$/.exec(s);
+    return h ? Number(h[1]) * 60 : Number(s);
+  };
+  /** a typed timeframe ("22m", "22", "3h", "2D", "1W", "1M") as a menu value, or null.
+     Lower-case m is minutes; M, W, D as in the menu. Up to 30 days (gains-adapter.js). */
+  function parseTyped(text) {
+    const m = /^(\d{1,4})?\s*([mhdwHDWM]?)$/.exec(String(text || '').trim());
+    if (!m || (!m[1] && !m[2])) return null;
+    const n = m[1] ? Number(m[1]) : 1;
+    if (!n) return null;
+    const u = m[2];
+    if (u === 'W' || u === 'w') return n === 1 ? 'W' : null;
+    if (u === 'M') return n === 1 ? 'M' : null;
+    const minutes = u === 'h' || u === 'H' ? n * 60 : u === 'd' || u === 'D' ? n * 1440 : n;
+    if (minutes > 30 * 1440) return null;
+    if (minutes % 1440 === 0) return minutes === 1440 ? 'D' : minutes / 1440 + 'D';
+    return String(minutes);
+  }
+  /* the menu: the presets plus this wallet's own timeframes ('doc:timeframes';
+     memory only for a guest). One array, updated in place, so an added
+     timeframe shows in the open chart's menu at once. */
+  const tfList = TIMEFRAMES.slice();
+  function customTimeframes() {
+    const d = W.getDoc('timeframes');
+    return d && Array.isArray(d.list) ? d.list.filter(tf => typeof tf === 'string' && TF_RE.test(tf) && parseTyped(tf) === tf).slice(0, MAX_CUSTOM_TF) : [];
+  }
+  function rebuildTimeframes() {
+    const all = [...new Set([...TIMEFRAMES, ...customTimeframes()])].sort((a, b) => tfMinutes(a) - tfMinutes(b));
+    tfList.splice(0, tfList.length, ...all);
+  }
   const parentWin = (() => { try { return global.parent !== global ? global.parent : null; } catch (e) { return null; } })();
 
   const host = document.getElementById('oc-chart');
@@ -62,8 +104,24 @@
     if (!parentWin) return;
     try {
       const notify = parentWin.__ofOpenChartHost;
-      if (typeof notify === 'function') notify({ tabs: JSON.parse(JSON.stringify(model.tabs)), active: model.active, max: MAX_TABS, status: W.identity ? W.status : 'guest' });
+      if (typeof notify === 'function') notify({ tabs: JSON.parse(JSON.stringify(model.tabs)), active: model.active, max: MAX_TABS, status: W.identity ? W.status : 'guest', thumbs: { ...thumbs } });
     } catch (e) { /* cross-origin parent: nothing to draw */ }
+  }
+
+  /* hover previews of the other tabs: a small snapshot of each tab's chart,
+     taken when the user leaves it (memory only, this visit) */
+  const thumbs = {};
+  function snapshotTab() {
+    if (!controller || mountedId == null) return;
+    try {
+      const r = controller.chart && controller.chart.renderer;
+      const src = r && typeof r.screenshotCanvas === 'function' ? r.screenshotCanvas() : null;
+      if (!src || !src.width || !src.height) return;
+      const w = 280, h = Math.round(w * Math.min(src.height / src.width, 0.6));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(src, 0, 0, w, h);
+      thumbs[mountedId] = { src: c.toDataURL('image/jpeg', 0.78), at: Date.now() };
+    } catch (e) { /* no preview for this tab */ }
   }
 
   function mount(tab) {
@@ -82,9 +140,13 @@
         get: () => tabState(id),
         set: (_key, value) => { if (mountedId === id) { W.saveDoc('tab-' + id, { state: String(value) }); rememberGuest(); } },
       },
+      timeframes: tfList,
+      /* Vela's multi-chart layouts (up to 4 × 4) with symbol, interval,
+         crosshair, time and style sync; saved in the tab's state */
+      layout: true,
       /* the symbol chip is the page's own search (SymbolPicker.tsx) */
       topbar: {
-        left: ['timeframes', 'style', 'indicators', 'undo-redo'],
+        left: ['timeframes', 'layout', 'style', 'indicators', 'undo-redo'],
         right: ['actions', 'alerts', 'panels', 'screenshot', 'fullscreen'],
       },
     });
@@ -105,6 +167,7 @@
     const tab = model.tabs.find(t => t.id === id);
     if (!tab) return;
     const changed = model.active !== id;
+    if (mountedId !== id) snapshotTab();
     model.active = id;
     if (changed) saveTabs();
     renderTabs();
@@ -150,6 +213,7 @@
     const index = model.tabs.findIndex(t => t.id === id);
     if (index < 0) return;
     model.tabs.splice(index, 1);
+    delete thumbs[id];
     W.saveDoc('tab-' + id, { state: null });
     if (model.active === id) {
       const next = model.tabs[Math.min(index, model.tabs.length - 1)];
@@ -180,6 +244,72 @@
     openHostPicker(typed);
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
+  /* The timeframe menu (Vela's dropdown) gets a typed entry at the top
+     ("22m", "3h", "2D") and section titles: minutes, hours, days and up.
+     A typed timeframe opens on the active tab and joins this wallet's menu.
+     The chart UI stays English like the rest of Vela (docs/integrations/VELA.md). */
+  function useTyped(text) {
+    const tf = parseTyped(text);
+    if (!tf) return false;
+    if (!tfList.includes(tf)) {
+      const list = customTimeframes().filter(x => x !== tf);
+      list.unshift(tf);
+      W.saveDoc('timeframes', { list: list.slice(0, MAX_CUSTOM_TF) });
+      rebuildTimeframes();
+    }
+    try { controller && controller.setTimeframe(tf); } catch (e) { return false; }
+    return true;
+  }
+  const SECTION = tf => { const m = tfMinutes(tf); return m < 60 ? 'Minutes' : m < 1440 ? 'Hours' : 'Days and up'; };
+  function decorateTimeframeMenu(list) {
+    const items = [...list.querySelectorAll(':scope > .vela-menu-item')];
+    if (!items.length || !items.every(li => tfList.includes(li.dataset.veiId))) return;
+    /* already decorated for these rows (this observer sees its own changes too) */
+    const sig = items.map(li => li.dataset.veiId).join(',');
+    if (list.dataset.ocTf === sig && list.querySelector(':scope > .oc-tf-entry') && list.querySelector(':scope > .oc-tf-section')) return;
+    list.dataset.ocTf = sig;
+    if (!list.querySelector(':scope > .oc-tf-entry')) {
+      const row = document.createElement('li');
+      row.className = 'oc-tf-entry';
+      row.setAttribute('role', 'none');
+      const input = document.createElement('input');
+      input.type = 'text'; input.inputMode = 'text'; input.maxLength = 6; input.spellcheck = false; input.autocomplete = 'off';
+      input.placeholder = 'Type any timeframe: 22m, 3h, 2D';
+      input.setAttribute('aria-label', 'Custom timeframe');
+      const stop = e => e.stopPropagation();
+      input.addEventListener('pointerdown', stop);
+      input.addEventListener('click', stop);
+      input.addEventListener('input', () => { input.classList.toggle('is-bad', !!input.value.trim() && !parseTyped(input.value)); });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Escape') return;
+        e.stopPropagation();
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (useTyped(input.value)) { input.value = ''; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); list.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }
+        else input.classList.add('is-bad');
+      });
+      row.append(input);
+      list.prepend(row);
+    }
+    list.querySelectorAll(':scope > .vela-menu-sep, :scope > .oc-tf-section').forEach(el => el.remove());
+    let last = null;
+    items.forEach(li => {
+      const name = SECTION(li.dataset.veiId);
+      if (name === last) return;
+      last = name;
+      const title = document.createElement('li');
+      title.className = 'oc-tf-section';
+      title.setAttribute('role', 'presentation');
+      title.textContent = name;
+      li.before(title);
+    });
+  }
+  new MutationObserver(records => {
+    const lists = new Set();
+    records.forEach(r => { const el = r.target.nodeType === 1 ? r.target : r.target.parentElement; const list = el && el.closest && el.closest('ul.vela-menu'); if (list) lists.add(list); });
+    lists.forEach(list => { if (!list.hidden) decorateTimeframeMenu(list); });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+
   /* theme follows the page (same message as the terminal) */
   global.addEventListener('message', e => {
     if (e.origin !== global.location.origin || !e.data || e.data.type !== 'openfund-display') return;
@@ -196,12 +326,13 @@
     model = next;
     renderTabs();
     const tab = model.tabs.find(t => t.id === model.active);
-    if (tab && mountedId !== tab.id) mount(tab);
+    if (tab && mountedId !== tab.id) { snapshotTab(); mount(tab); }
   });
 
   renderStatus();
 
   W.ready.then(() => {
+    rebuildTimeframes();
     const saved = sanitize(W.getDoc('tabs'));
     let guest = null;
     try { guest = parentWin && parentWin.__ofOpenChartGuest; } catch (e) {}

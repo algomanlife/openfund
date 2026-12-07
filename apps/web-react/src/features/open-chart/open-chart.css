@@ -86,3 +86,21 @@ html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn
   .oc-status{display:none}
   .oc-appbar>.oc-tabs{min-inline-size:56px}
 }
+
+/* tab hover card (TabPreview.tsx) */
+.oc-preview{position:fixed;z-index:60;overflow:hidden;border:1px solid var(--oc-line);border-radius:10px;background:var(--oc-bar);color:var(--oc-text);box-shadow:0 12px 32px #0007;pointer-events:none}
+.oc-preview-shot{position:relative;block-size:150px;background:var(--oc-bg);border-block-end:1px solid var(--oc-line)}
+.oc-preview-shot img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.oc-preview-spark{display:block;inline-size:100%;block-size:100%}
+.oc-preview-spark .line{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.oc-preview-spark.up .line{stroke:#82e7bd}.oc-preview-spark.down .line{stroke:#e89483}
+.oc-preview-spark.up .area{fill:#82e7bd1a;stroke:none}.oc-preview-spark.down .area{fill:#e894831a;stroke:none}
+.oc-preview-seen{position:absolute;inset-block-start:8px;inset-inline-start:8px;padding:3px 7px;border-radius:5px;background:#000a;color:#e6efe9;font-size:11px}
+.oc-preview-info{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.oc-preview-name{display:flex;flex-direction:column;min-inline-size:0;flex:1}
+.oc-preview-name b,.oc-preview-price b{font:700 13px/1.3 Ubuntu,system-ui,sans-serif}
+.oc-preview-name small{font-size:11.5px;color:var(--oc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-preview-price{display:flex;flex-direction:column;align-items:flex-end}
+.oc-preview-price small{font:11.5px Ubuntu,system-ui,sans-serif}
+.oc-preview-price .up{color:#22c58b}.oc-preview-price .down{color:#e8705f}
+html[data-theme=light] .oc-preview{box-shadow:0 12px 32px #0a120d26}

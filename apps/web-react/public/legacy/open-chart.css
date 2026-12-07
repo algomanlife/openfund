@@ -19,3 +19,20 @@ body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);f
 /* Open Oracle mark in the chart legend (vela-bridge.js) */
 .of-oracle-badge{display:inline-block;margin-inline-end:3px;color:#82e7bd;font:700 15px/1 Ubuntu,sans-serif;vertical-align:-1px}
 html[data-theme=light] .of-oracle-badge{color:#17734f}
+/* Openfund chart mark, as in the terminal (terminal.css .chart-brand): big O, hover reveals "penfund" */
+.chart-brand{position:absolute;bottom:46px;left:56px;z-index:6;display:flex;align-items:baseline;gap:1px;color:#F1F3EF;user-select:none;direction:ltr;cursor:default;font-family:Ubuntu,system-ui,sans-serif;line-height:1;padding:6px 8px 6px 2px;margin:-6px 0 0 -2px}
+.chart-brand.in-plot{left:calc(var(--vela-toolbar-gutter,0px) + 10px);bottom:calc(var(--vela-price-pane-bottom,0px) + 10px);margin:0;padding:6px 8px 4px 0;z-index:6}
+.chart-brand.in-plot.above-footprint{bottom:calc(var(--vela-price-pane-bottom,0px) + 34px)}
+.chart-brand .brand-o{font-size:24px;font-weight:700;color:#82E7BD;transition:text-shadow .3s;line-height:1}
+.chart-brand:hover .brand-o{text-shadow:0 0 12px #82e7bd88}
+.chart-brand .brand-rest{font-size:17px;font-weight:700;color:#F1F3EF;max-width:0;overflow:hidden;opacity:0;transition:max-width .45s cubic-bezier(.16,1,.3,1),opacity .3s;white-space:nowrap;letter-spacing:-.4px}
+.chart-brand:hover .brand-rest{max-width:100px;opacity:1}
+.chart-brand small{font-size:8.5px;color:#B7C8BD;margin-left:10px;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap;font-weight:500}
+.chart-brand:hover small{opacity:1;transform:none}
+html[data-theme=light] :is(.chart-brand,.chart-brand .brand-rest,.chart-brand small){color:var(--muted)}
+/* timeframe menu additions (open-chart.js decorateTimeframeMenu) */
+.oc-tf-entry{list-style:none;padding:6px 6px 4px}
+.oc-tf-entry input{inline-size:100%;min-inline-size:210px;block-size:30px;padding-inline:9px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);font:12.5px Ubuntu,system-ui,sans-serif;outline:none}
+.oc-tf-entry input:focus{border-color:var(--mint)}
+.oc-tf-entry input.is-bad{border-color:#e89483}
+.oc-tf-section{list-style:none;padding:8px 10px 3px;font:700 10.5px/1.2 Ubuntu,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
