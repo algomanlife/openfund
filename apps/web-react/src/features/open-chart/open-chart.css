@@ -104,3 +104,9 @@ html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn
 .oc-preview-price small{font:11.5px Ubuntu,system-ui,sans-serif}
 .oc-preview-price .up{color:#22c58b}.oc-preview-price .down{color:#e8705f}
 html[data-theme=light] .oc-preview{box-shadow:0 12px 32px #0a120d26}
+/* tab drag and drop (OpenChartWorkspace.tsx) */
+.oc-tab{position:relative;touch-action:pan-x}
+.oc-tab.is-dragging{opacity:.55;cursor:grabbing}
+.oc-tab.drop-before::before,.oc-tab.drop-after::after{content:"";position:absolute;inset-block:4px;inline-size:2px;border-radius:2px;background:var(--oc-mint)}
+.oc-tab.drop-before::before{inset-inline-start:-3px}
+.oc-tab.drop-after::after{inset-inline-end:-3px}

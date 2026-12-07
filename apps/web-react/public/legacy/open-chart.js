@@ -208,6 +208,17 @@
     try { controller && controller.setSymbol(next); } catch (e) { mount(tab); }
   }
 
+  /* the user dragged a tab to another place in the bar (saved with the tab list) */
+  function move(id, toIndex) {
+    const from = model.tabs.findIndex(t => t.id === id);
+    const to = Math.max(0, Math.min(model.tabs.length - 1, Number(toIndex) | 0));
+    if (from < 0 || from === to) return;
+    const [tab] = model.tabs.splice(from, 1);
+    model.tabs.splice(to, 0, tab);
+    saveTabs();
+    renderTabs();
+  }
+
   function close(id) {
     if (model.tabs.length <= 1) return;
     const index = model.tabs.findIndex(t => t.id === id);
@@ -353,5 +364,5 @@
     if (wanted) open(wanted);
   });
 
-  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, open, close, activate, setSymbol, refresh: renderTabs };
+  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, open, close, move, activate, setSymbol, refresh: renderTabs };
 })(window);

@@ -21,7 +21,7 @@ import './open-chart.css'
 
 type Tab = { id: number; symbol: string; timeframe: string }
 type Snapshot = { tabs: Tab[]; active: number; max: number; status: string; thumbs?: Record<number, Thumb> }
-type ChartApi = { add(symbol?: string): void; close(id: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
+type ChartApi = { add(symbol?: string): void; close(id: number): void; move(id: number, toIndex: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
 
 const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
 
@@ -51,6 +51,10 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   /* hover card of another tab (several tabs open) */
   const [hover, setHover] = useState<null | { id: number; rect: DOMRect }>(null)
   const hoverTimer = useRef(0)
+  /* drag a tab to another place in the bar (pointer drag; Alt+arrows from the keyboard) */
+  const [drag, setDrag] = useState<null | { id: number; over: number }>(null)
+  const dragFrom = useRef<null | { id: number; x: number; moved: boolean }>(null)
+  const justDragged = useRef(false)
   const rows = useMarketRows()
   const bySymbol = useMemo(() => new Map((rows || []).map(r => [r.symbol, r])), [rows])
 
@@ -88,7 +92,11 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   const onTabKey = (e: React.KeyboardEvent, index: number, tab: Tab) => {
     const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'
     const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0
-    if (step) {
+    if (step && e.altKey) {
+      e.preventDefault()
+      const to = index + step
+      if (to >= 0 && to < tabs.length) { api()?.move(tab.id, to); focusTab(tab.id) }
+    } else if (step) {
       e.preventDefault()
       const next = tabs[(index + step + tabs.length) % tabs.length]
       api()?.activate(next.id); focusTab(next.id)
@@ -123,7 +131,30 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
         {tabs.map((tab, index) => {
           const row = bySymbol.get(tab.symbol)
           const selected = tab.id === snap?.active
-          return <div key={tab.id} className={`oc-tab${selected ? ' is-active' : ''}`}
+          const dropSide = drag && drag.id !== tab.id && drag.over === index ? (tabs.findIndex(t => t.id === drag.id) < index ? ' drop-after' : ' drop-before') : ''
+          return <div key={tab.id} data-index={index} className={`oc-tab${selected ? ' is-active' : ''}${drag?.id === tab.id ? ' is-dragging' : ''}${dropSide}`}
+            onPointerDown={e => {
+              if (e.button !== 0 || tabs.length < 2 || (e.target as HTMLElement).closest('.oc-tab-close')) return
+              dragFrom.current = { id: tab.id, x: e.clientX, moved: false }
+            }}
+            onPointerMove={e => {
+              const from = dragFrom.current
+              if (!from || (e.buttons & 1) === 0) return
+              if (!from.moved && Math.abs(e.clientX - from.x) < 6) return
+              if (!from.moved) { from.moved = true; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); window.clearTimeout(hoverTimer.current); setHover(null) }
+              const under = document.elementsFromPoint(e.clientX, e.clientY).find(el => (el as HTMLElement).dataset?.index !== undefined && el.classList.contains('oc-tab')) as HTMLElement | undefined
+              const over = under ? Number(under.dataset.index) : (drag?.over ?? index)
+              if (!drag || drag.over !== over || drag.id !== from.id) setDrag({ id: from.id, over })
+            }}
+            onPointerUp={() => {
+              const from = dragFrom.current
+              dragFrom.current = null
+              if (from?.moved) { justDragged.current = true; window.setTimeout(() => { justDragged.current = false }, 0) }
+              if (from?.moved && drag) api()?.move(from.id, drag.over)
+              setDrag(null)
+            }}
+            onPointerCancel={() => { dragFrom.current = null; setDrag(null) }}
+            onClickCapture={e => { if (justDragged.current) { e.stopPropagation(); e.preventDefault() } }}
             onMouseEnter={e => {
               window.clearTimeout(hoverTimer.current)
               if (selected || tabs.length < 2) return
