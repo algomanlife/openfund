@@ -55,9 +55,11 @@ the schemas load and:
 - `npm run test:browser:depay`: 40 passed.
 
 **Not verified:** a live WalletConnect / Reown pairing with a mobile wallet.
-Production has no `VITE_WALLETCONNECT_PROJECT_ID`, so that path cannot be run
-end to end yet. It is listed as an owner action, together with mobile
-pairing. Run that pairing test when the project ID is configured.
+Production does set a WalletConnect project ID (`walletConnectProjectId` in
+`https://openfi.cloud/runtime-config.js`), so the AppKit path is live there.
+The pairing is listed as an owner action
+(`docs/operations/PENDING_OWNER_ACTIONS.md`). Run it on the release that
+carries this override.
 
 ## Removal
 

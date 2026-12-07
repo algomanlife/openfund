@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Security (#341): `zod` is overridden to `^4.6.7` only under `@reown/appkit-wallet`, which still pins `zod@3.22.4` in its latest release (2.0.0). `npm audit --omit=dev` in apps/web-react goes from 11 high to 0. Wallet and DePay browser suites pass; a live WalletConnect mobile pairing is not verified (no project ID in production). Decision: docs/security/ZOD_WALLET_OVERRIDE.md.
+- Security (#341): `zod` is overridden to `^4.6.7` only under `@reown/appkit-wallet`, which still pins `zod@3.22.4` in its latest release (2.0.0). `npm audit --omit=dev` in apps/web-react goes from 11 high to 0. Wallet and DePay browser suites pass; a live WalletConnect mobile pairing on the release is not verified yet (owner action). Decision: docs/security/ZOD_WALLET_OVERRIDE.md.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
