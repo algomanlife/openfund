@@ -244,26 +244,33 @@ export default function HeatmapPage() {
       <div className="of-hm" ref={setBox} role="group" aria-label={`${t('نقشه حرارتی بازار', 'Market Heatmap')} — ${metricLabel} · ${colourLabel}`} onMouseLeave={() => setHover(null)}>
         {!markets.length && <p className="of-radar-empty" role={data.error ? 'alert' : 'status'}>{data.error ? t('دادهٔ بازار در دسترس نیست.', 'Market data is unavailable.') : t('در حال دریافت…', 'Loading…')}</p>}
         {layout.map(g => <div key={g.group} className="of-hm-group" style={{ left: g.rect.x, top: g.rect.y, width: g.rect.w, height: g.rect.h }}>
-          <button type="button" className="of-hm-ghead" disabled={path.length > 0} onClick={() => setPath([g.group])} aria-label={`${g.group} — ${t('بزرگ‌نمایی', 'zoom in')}`}>
-            <span dir="auto">{g.group}</span><small dir="ltr">{g.count}</small></button>
+          <button type="button" className="of-hm-ghead" disabled={path.length > 0} onClick={() => setPath([g.group])} >
+            <span dir="auto">{g.group}</span><span className="of-hm-sr"> · </span><small dir="ltr">{g.count}</small><span className="of-hm-sr"> — {t('بزرگ‌نمایی', 'zoom in')}</span></button>
           {g.tiles.map(({ e, rect }) => {
             const style = { left: rect.x - g.rect.x, top: rect.y - g.rect.y, width: Math.max(0, rect.w - GAP), height: Math.max(0, rect.h - GAP) }
             if (!e.m) {
               const n = e.others!.length, sum = e.others!.reduce((a, x) => a + valueOf(x), 0)
               return <button key={e.key} type="button" className="of-hm-tile of-hm-more" style={style}
                 onClick={() => setPath(path.length ? [...path, OTHERS] : [g.group])}
-                aria-label={`${t('${count} بازار کوچک‌تر', '${count} smaller markets').replace('${count}', String(n))} — ${metricLabel} ${usd(sum)}`}>
-                {rect.w >= 46 && rect.h >= 26 && <><b dir="ltr">+{n}</b>{rect.h >= 40 && <span dir="ltr">{usd(sum)}</span>}</>}
+>
+                {rect.w >= 46 && rect.h >= 26 && <b dir="ltr" aria-hidden="true">+{n}</b>}
+                <span className="of-hm-sr">{t('${count} بازار کوچک‌تر', '${count} smaller markets').replace('${count}', String(n))} — {metricLabel} </span>
+                {rect.w >= 46 && rect.h >= 40 ? <span dir="ltr">{usd(sum)}</span> : <span className="of-hm-sr">{usd(sum)}</span>}
               </button>
             }
             const m = e.m, cv = colourValue(m), large = rect.w >= 92 && rect.h >= 58, labelled = rect.w >= MIN_W - 1 && rect.h >= MIN_H - 1, compact = !labelled && rect.w >= 40 && rect.h >= 22
             return <button key={e.key} type="button" data-coin={m.coin} className={`of-hm-tile${selected === m.coin ? ' is-selected' : ''}${labelled ? '' : compact ? ' is-compact' : ' is-small'}`}
-              aria-label={`${m.coin}, ${colourLabel} ${fmtColour(cv)}, ${metricLabel} ${usd(valueOf(m))}`} aria-pressed={selected === m.coin}
+              aria-pressed={selected === m.coin}
               style={{ ...style, background: colour(colourWeight(cv, range)) }}
               onClick={() => setSelected(s => (s === m.coin ? null : m.coin))}
               onMouseEnter={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onFocus={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onBlur={() => setHover(null)}>
-              {labelled && <><b>{m.coin}</b><span dir="ltr">{fmtColour(cv)}</span>{large && <small dir="ltr">{usd(valueOf(m))}</small>}</>}
-              {compact && <b>{m.coin}</b>}
+              {/* the name comes from the content (visible text plus hidden labels),
+                  so what is read out always contains what is shown */}
+              {labelled || compact ? <b>{m.coin}</b> : <span className="of-hm-sr">{m.coin}</span>}
+              <span className="of-hm-sr">, {colourLabel} </span>
+              {labelled ? <span dir="ltr">{fmtColour(cv)}</span> : <span className="of-hm-sr">{fmtColour(cv)}</span>}
+              <span className="of-hm-sr">, {metricLabel} </span>
+              {labelled && large ? <small dir="ltr">{usd(valueOf(m))}</small> : <span className="of-hm-sr">{usd(valueOf(m))}</span>}
             </button>
           })}
         </div>)}

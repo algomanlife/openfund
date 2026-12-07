@@ -82,8 +82,10 @@
 .of-radar-spark path { fill: none; stroke: var(--of-mint); stroke-width: 1.5; }
 
 /* heatmap */
-.of-heatmap { --hm-up: #35e09a; --hm-up-deep: #1d7a55; --hm-down: #ff6b7d; --hm-down-deep: #8f2f3c; --hm-flat: #1c2622; }
-html[data-theme=light] .of-heatmap { --hm-up: #0b8a55; --hm-up-deep: #7fcfa8; --hm-down: #c42f43; --hm-down-deep: #ef9aa5; --hm-flat: #e7ece9; }
+/* tile text is one colour per theme, so every stop of the scale keeps at
+   least 4.5:1 against it (light text on dark tiles, dark text on light) */
+.of-heatmap { --hm-up: #0f7f52; --hm-up-deep: #155c3e; --hm-down: #c23447; --hm-down-deep: #7d2a36; --hm-flat: #1c2622; }
+html[data-theme=light] .of-heatmap { --hm-up: #5fcf9a; --hm-up-deep: #b2e4ca; --hm-down: #ee7d8c; --hm-down-deep: #f5c3ca; --hm-flat: #e7ece9; }
 .of-hm-toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px; }
 .of-hm-controls { min-inline-size: 0; }
 .of-hm-controls > summary { display: none; }
@@ -200,3 +202,7 @@ html[data-theme=light] .of-heatmap .of-hm-tile :is(b, span, small) { text-shadow
 .of-heatmap .of-hm-more b { font-size: .95rem; }
 .of-heatmap .of-hm-more:hover { border-color: var(--of-mint, #82e7bd); }
 @media (prefers-reduced-motion: reduce) { .of-heatmap .of-hm-tile { transition: none; } }
+
+/* full-strength numbers (faded text failed contrast on the strongest tiles) */
+.of-heatmap .of-hm-tile span, .of-heatmap .of-hm-tile small { opacity: 1; }
+.of-hm-sr { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
