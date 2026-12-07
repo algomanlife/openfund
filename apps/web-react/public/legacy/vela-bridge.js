@@ -112,12 +112,17 @@ function mount(container, opts){
     locale: 'en',
     /* Openfund names its own data service, never a venue, in the chart */
     messages: { 'footprint.source': 'Footprint · Open Oracle' },
-    layout: false,                    /* single-chart mode */
+    /* single-chart mode, except where the host asks for Vela's multi-chart
+       layouts and sync (Open Chart) */
+    /* (a host layout starts on one chart; the user's choice is restored from its state) */
+    layout: opts.layout ? '1' : false,
     symbol: 'openoracle:' + String(opts.symbol || 'BTC/USD').replace(/^(?:gains|openoracle):/, ''),
     timeframe: canonicalTimeframe(opts.timeframe || '1'),
     /* the chart legend shows the provider id: Open Oracle serves catalog, candles and prices */
     providers: { openoracle: () => G.createVelaProvider() },
-    timeframes: TIMEFRAMES,
+    /* the host may offer more (Open Chart); each entry must resolve in
+       gains-adapter.js resolution() */
+    timeframes: Array.isArray(opts.timeframes) && opts.timeframes.length ? opts.timeframes : TIMEFRAMES,
     live: true,
     theme: THEMES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'],
     engines: { pine: () => { const engine = WLib.createPineEngine(); engines.push(engine); return engine; } },

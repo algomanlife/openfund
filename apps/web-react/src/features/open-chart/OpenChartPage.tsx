@@ -5,9 +5,9 @@ import { text, tx, type Localized } from '../information/content'
 import { RainbowConnect } from '../../wallet/RainbowConnect'
 import LanguageSelect from '../../i18n/LanguageSelect'
 import { pick, switchLocalePath } from '../../i18n/locales'
-import { chooseTheme, currentTheme, type Theme } from '../../theme'
+import { chooseTheme, currentTheme, DAY_NIGHT_MARKUP, type Theme } from '../../theme'
+import { productMark } from '../navigation/products'
 import OpenChartWorkspace from './OpenChartWorkspace'
-import { BrandWordmark } from '../../brand/BrandWordmark'
 
 /* /:locale/openchart — Open Chart, the Openfund chart as its own product
    (owner request 2026-12-06). No sign-up: anyone can open the chart.
@@ -42,22 +42,19 @@ export default function OpenChartPage() {
     return () => observer.disconnect()
   }, [])
 
-  /* Openfund branding as in the site and terminal headers: mark, OpenFi
-     wordmark and the product badge */
+  /* the Open Chart product logo (owner request 2026-12-07), as in the
+     header product switcher; links to the Openfund home */
   const lead = <>
     <Link className="oc-bar-brand" to={`/${locale}/home`} title={t(c.home)}>
-      <img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="20" height="24" alt="" /><BrandWordmark as="b" />
+      <img src={productMark('open-chart')} width="26" height="26" alt="" /><b dir="ltr">Open Chart</b>
     </Link>
-    <span className="oc-product-badge" dir="ltr"><i aria-hidden="true" />Open Chart</span>
     <span className="oc-bar-sep" aria-hidden="true" />
   </>
   const trail = <div className="oc-bar-tools of-terminal-actions">
     <span className="oc-bar-sep" aria-hidden="true" />
-    <button type="button" className="oc-bar-btn" aria-label={t(c.theme)} title={t(c.theme)} onClick={() => chooseTheme(theme === 'dark' ? 'light' : 'dark')}>
-      {theme === 'dark'
-        ? <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-        : <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>}
-    </button>
+    {/* the terminal's day/night switch */}
+    <button type="button" className="of-daynight" aria-pressed={theme === 'dark'} aria-label={t(c.theme)}
+      onClick={() => chooseTheme(theme === 'dark' ? 'light' : 'dark')} dangerouslySetInnerHTML={{ __html: DAY_NIGHT_MARKUP }} />
     <LanguageSelect locale={locale} onChange={next => navigate(switchLocalePath(location.pathname, next) + location.search)} />
     <Link className="oc-bar-btn is-primary" to={`/${locale}/prop/trade`}>{pick(locale, 'ورود به ترمینال', 'Enter Terminal')}</Link>
     <RainbowConnect />

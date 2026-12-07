@@ -4,6 +4,7 @@ import { dirOf, type AppLocale } from '../../i18n/locales'
 import { tx } from '../information/content'
 import SymbolIcon from './SymbolIcon'
 import SymbolPicker from './SymbolPicker'
+import TabPreview, { tfLabel, type Thumb } from './TabPreview'
 import { useMarketRows } from './useMarketRows'
 import { OC_LABELS, PICKER_LABELS } from './labels'
 import './open-chart.css'
@@ -19,11 +20,10 @@ import './open-chart.css'
    draws its snapshot and calls window.__openChart in that document. */
 
 type Tab = { id: number; symbol: string; timeframe: string }
-type Snapshot = { tabs: Tab[]; active: number; max: number; status: string }
+type Snapshot = { tabs: Tab[]; active: number; max: number; status: string; thumbs?: Record<number, Thumb> }
 type ChartApi = { add(symbol?: string): void; close(id: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
 
 const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
-const TF_LABEL: Record<string, string> = { '1': '1m', '5': '5m', '15': '15m', '30': '30m', '60': '1h', '240': '4h', D: '1D' }
 
 /** the chart document (same-origin srcdoc; all data through a JSON island) */
 export function openChartDocument({ base, locale, theme }: { base: string; locale: string; theme: string }) {
@@ -32,6 +32,9 @@ export function openChartDocument({ base, locale, theme }: { base: string; local
   return `<!doctype html><html lang="${esc(locale)}" dir="${dirOf(locale as never)}" data-theme="${theme === 'light' ? 'light' : 'dark'}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><base href="${esc(base)}"><link rel="stylesheet" href="legacy/open-chart.css"></head><body>`
     + `<script type="application/json" id="oc-boot-data">${safe({ locale })}</script>`
     + `<div id="oc-chart" class="oc-chart" dir="ltr"></div>`
+    /* the terminal's Openfund chart mark (terminal-body.html); vela-bridge.js
+       moves it into the plot's bottom-left corner */
+    + `<div class="chart-brand" id="chart-brand" dir="ltr" lang="en"><span class="brand-o">O</span><span class="brand-rest">penfund</span><small>Chart by Openfund Data</small></div>`
     + SCRIPTS.map(src => `<script src="${src}"></script>`).join('')
     + `</body></html>`
 }
@@ -45,6 +48,9 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   const [snap, setSnap] = useState<Snapshot | null>(null)
   const [picker, setPicker] = useState<null | 'change' | 'add'>(null)
   const [initialQuery, setInitialQuery] = useState('')
+  /* hover card of another tab (several tabs open) */
+  const [hover, setHover] = useState<null | { id: number; rect: DOMRect }>(null)
+  const hoverTimer = useRef(0)
   const rows = useMarketRows()
   const bySymbol = useMemo(() => new Map((rows || []).map(r => [r.symbol, r])), [rows])
 
@@ -117,14 +123,21 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
         {tabs.map((tab, index) => {
           const row = bySymbol.get(tab.symbol)
           const selected = tab.id === snap?.active
-          return <div key={tab.id} className={`oc-tab${selected ? ' is-active' : ''}`}>
+          return <div key={tab.id} className={`oc-tab${selected ? ' is-active' : ''}`}
+            onMouseEnter={e => {
+              window.clearTimeout(hoverTimer.current)
+              if (selected || tabs.length < 2) return
+              const rect = e.currentTarget.getBoundingClientRect()
+              hoverTimer.current = window.setTimeout(() => setHover({ id: tab.id, rect }), 250)
+            }}
+            onMouseLeave={() => { window.clearTimeout(hoverTimer.current); setHover(null) }}>
             <button type="button" role="tab" className="oc-tab-main" data-tab={tab.id} aria-selected={selected} tabIndex={selected ? 0 : -1} dir="ltr"
               title={selected ? L.change : undefined}
               onClick={() => selected ? setPicker('change') : api()?.activate(tab.id)}
               onAuxClick={e => { if (e.button === 1 && tabs.length > 1) { e.preventDefault(); api()?.close(tab.id) } }}
               onKeyDown={e => onTabKey(e, index, tab)}>
               {row ? <SymbolIcon row={row} size={16} /> : <span className="oc-tab-dot" aria-hidden="true" />}
-              <b>{tab.symbol.replace('/', '')}</b><small>{TF_LABEL[tab.timeframe] || tab.timeframe}</small>
+              <b>{tab.symbol.replace('/', '')}</b><small>{tfLabel(tab.timeframe)}</small>
               {selected && <svg className="oc-tab-caret" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </button>
             {tabs.length > 1 && <button type="button" className="oc-tab-close" aria-label={`${L.close}: ${tab.symbol}`} title={L.close}
@@ -145,6 +158,13 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
       </span>
       {trail}
     </div>
+    {hover && (() => {
+      const tab = tabs.find(t => t.id === hover.id)
+      if (!tab || tab.id === snap?.active) return null
+      const doc = frame.current?.contentWindow as (Window & { OpenfundGains?: { fetchCandles?: never } }) | null | undefined
+      return <TabPreview tab={tab} row={bySymbol.get(tab.symbol)} thumb={snap?.thumbs?.[tab.id]} anchor={hover.rect} locale={locale}
+        seenLabel={L.seen} fetchCandles={doc?.OpenfundGains?.fetchCandles} />
+    })()}
     <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
       onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
     {picker && <SymbolPicker labels={P} dir={dirOf(locale)} current={picker === 'change' ? active?.symbol : undefined} initialQuery={initialQuery}

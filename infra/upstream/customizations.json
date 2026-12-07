@@ -31,8 +31,8 @@
       "provider": "vela",
       "area": "layout",
       "file": "packages/openfund-charts/src/vela-bridge.js",
-      "contains": "layout: false",
-      "why": "Single-chart workspace; Openfund owns the terminal tabs and layouts."
+      "contains": "layout: opts.layout ? '1' : false",
+      "why": "Single-chart workspace by default; Openfund owns the terminal tabs and layouts. Only Open Chart asks for Vela's multi-chart layouts (starting on one chart)."
     },
     {
       "id": "vela-toolbar",
