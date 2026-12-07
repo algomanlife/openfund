@@ -232,7 +232,8 @@ const routes = [
       { path: 'dashboard', element: <Suspense fallback={null}><ProductDashboard /></Suspense> },
       { path: 'trade', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
       /* same element type + position as 'trade': React keeps one workspace instance across the two tabs */
-      { path: 'chart', element: <Suspense fallback={null}><SharedTradingTerminal /></Suspense> },
+      /* the terminal Chart page was replaced by Open Chart (owner decision 2026-12-07); old links open it */
+      { path: 'chart', element: <Navigate to="../openchart" replace /> },
       /* Open Chart inside the terminal: symbol tabs, symbol search, per-wallet charts */
       { path: 'openchart', element: <Suspense fallback={null}><TerminalOpenChart /></Suspense> },
       /* read-only Hyperliquid analytics, lazy so their code never loads with the chart */

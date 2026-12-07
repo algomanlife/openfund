@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Open Chart replaces the terminal Chart tab, and terminal header fix (owner review, 2026-12-07):
+  - the terminal's Chart tab is removed: Open Chart, with symbol tabs and the symbol search, is the terminal's chart in both products. Old `/:locale/{prop,perpetual}/chart` links open Open Chart, and Radar and Heatmap open their symbol there as a tab;
+  - the Open Chart bar and its symbol search dialog now follow the page direction like the site and terminal headers (right to left in Persian and Arabic; tickers, names and prices stay left to right), shows a symbol search box (also opened with "/"), and its terminal button uses the site's own label, "Enter Terminal";
+  - the terminal header re-measures whenever any header item changes width, so "More" no longer drops out of line when the wallet button, account box, a font or a stylesheet loads late.
+
 - Open Chart phase 2 and terminal fixes (owner review, 2026-12-06):
   - Open Chart has no site header now. One 44px bar holds the Openfund mark and OpenFi wordmark with an "Open Chart" badge, the symbol tabs, a "+" button, the save status, theme, language, Trade and the wallet button (32px controls; on phones the wallet is an icon);
   - a new symbol search dialog (search, category tabs, keyboard navigation, price and market details) replaces Vela's symbol search in Open Chart. Every row shows the symbol's logo: coin logos (cryptocurrency-icons, CC0), currency flags (flag-icons, MIT) and company or project marks (Simple Icons, CC0), and further coin logos (@web3icons/core, MIT), copied by `scripts/build-symbol-logos.mjs` into `public/assets/symbols/`. 219 of the 375 coins, all 18 currencies and 31 stocks have a logo; the rest keep a drawn badge;

@@ -8,18 +8,18 @@ const locales = (() => { const ctx = { window: {} }; ctx.global = ctx.window; vm
 const quickSection = terminal.slice(terminal.lastIndexOf('/*', terminal.indexOf('QUICK TRADE (Chart tab)')), terminal.lastIndexOf('/*', terminal.indexOf('VELA POSITION OVERLAYS')))
 const keys = [...terminal.matchAll(/'(qt\.[A-Za-z]+)'/g)].map(m => m[1]).filter((k, i, a) => a.indexOf(k) === i)
 
-test('Chart tab sits next to Trading and shares the Trading workspace element', () => {
+test('Open Chart replaces the terminal Chart tab next to Trading (owner decision 2026-12-07)', () => {
   const model = read('../src/features/terminal/model.ts')
-  /* Open Chart (its own view) follows the Chart tab */
-  assert.match(model, /\["trade", "ترمینال پراپ", "Prop Terminal"\],\s*\["chart", "چارت", "Chart"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
-  assert.match(model, /\["trade", "ترمینال پرپچوال", "Perpetual Terminal"\],\s*\["chart", "چارت", "Chart"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
+  assert.match(model, /\["trade", "ترمینال پراپ", "Prop Terminal"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
+  assert.match(model, /\["trade", "ترمینال پرپچوال", "Perpetual Terminal"\],\s*\["openchart", "اوپن چارت", "Open Chart"\]/)
+  assert.doesNotMatch(model, /\["chart", "چارت", "Chart"\]/)
   const main = read('../src/main.tsx')
   assert.match(main, /path: 'trade', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
-  assert.match(main, /path: 'chart', element: (?:<Suspense fallback=\{null\}>)?<SharedTradingTerminal \/>/)
+  /* old Chart links open Open Chart */
+  assert.match(main, /path: 'chart', element: <Navigate to="\.\.\/openchart" replace \/>/)
   const shell = read('../src/features/terminal/TerminalShell.tsx')
-  /* top-level tabs: Chart directly after Trading; Trade Radar and Heatmap (v0.6.5) follow the chart */
-  assert.match(shell, /TOP_LEVEL = \["dashboard", "trade", "chart", "openchart", "radar", "heatmap", "portfolio"\]/)
-  assert.match(shell, /page !== "trade" && page !== "chart" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial/)
+  assert.match(shell, /TOP_LEVEL = \["dashboard", "trade", "openchart", "radar", "heatmap", "portfolio"\]/)
+  assert.match(shell, /page !== "trade" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial/)
 })
 
 test('layout switches by message into the same iframe document, never by rebuilding it', () => {

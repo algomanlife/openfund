@@ -114,9 +114,13 @@ test('one compact app bar with Openfund branding and no extra credit link', () =
   assert.doesNotMatch(read('../src/features/open-chart/OpenChartWorkspace.tsx'), /github\.com\/LuxAlgo/)
 })
 
-test('the terminal has an Open Chart view beside Chart (Chart keeps Quick Trade)', () => {
+test('the terminal Chart tab is replaced by Open Chart; Radar and Heatmap open symbols in it', () => {
   assert.match(read('../src/main.tsx'), /path: 'openchart', element: <Suspense fallback=\{null\}><TerminalOpenChart \/>/)
-  assert.match(read('../src/main.tsx'), /path: 'chart', element: <Suspense fallback=\{null\}><SharedTradingTerminal \/>/)
+  assert.match(read('../src/main.tsx'), /path: 'chart', element: <Navigate to="\.\.\/openchart" replace \/>/)
+  for (const page of ['RadarPage', 'HeatmapPage']) assert.match(read(`../src/features/radar/${page}.tsx`), /navigate\(route\(locale, product, 'openchart'\)\)/)
+  const js = read('../public/legacy/open-chart.js')
+  assert.match(js, /sessionStorage\.getItem\('of-terminal-symbol'\)/)
+  assert.match(js, /function open\(symbol\)/)
   assert.match(read('../src/features/terminal/model.ts'), /\["openchart", "اوپن چارت", "Open Chart"\]/)
 })
 

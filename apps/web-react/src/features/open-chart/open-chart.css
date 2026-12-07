@@ -24,7 +24,13 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-add{flex:none;display:grid;place-items:center;inline-size:32px;block-size:32px;border:0;border-radius:7px;background:none;color:var(--oc-muted);cursor:pointer}
 .oc-add:hover:not(:disabled){background:var(--oc-hover);color:var(--oc-mint)}
 .oc-add:disabled{opacity:.4;cursor:not-allowed}
-.oc-workspace :is(.oc-tab-main,.oc-tab-close,.oc-add,.oc-bar-btn):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
+.oc-search{flex:none;display:flex;align-items:center;gap:8px;inline-size:204px;block-size:32px;margin-inline-end:6px;padding-inline:10px 6px;border:1px solid var(--oc-line);border-radius:8px;background:var(--oc-hover);color:var(--oc-muted);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.oc-search:hover:not(:disabled){border-color:color-mix(in srgb,var(--oc-mint) 45%,transparent);color:var(--oc-text)}
+.oc-search:disabled{opacity:.5;cursor:default}
+.oc-search svg{flex:none}
+.oc-search-text{flex:1;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.oc-search kbd{flex:none;display:grid;place-items:center;min-inline-size:18px;block-size:18px;border:1px solid var(--oc-line);border-radius:4px;font:11px/1 Ubuntu,system-ui,sans-serif;color:var(--oc-muted)}
+.oc-workspace :is(.oc-search,.oc-tab-main,.oc-tab-close,.oc-add,.oc-bar-btn):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
 .oc-status{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-inline-size:0;padding-inline:8px;color:var(--oc-muted);font-size:12px;white-space:nowrap}
 .oc-status-text{overflow:hidden;text-overflow:ellipsis}
 .oc-status svg{flex:none}
@@ -44,11 +50,17 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-bar-btn:hover{background:var(--oc-hover);color:var(--oc-text)}
 .oc-bar-btn.is-primary{background:var(--oc-mint);color:#06110c;font-weight:700;padding-inline:12px}
 .oc-bar-btn.is-primary:hover{filter:brightness(1.06);color:#06110c}
+html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn.is-primary:hover{color:#fff}
 /* site controls: the terminal header's compact geometry (header-controls.css) */
 :root .oc-bar-tools.of-terminal-actions{--hc-h:32px;--hc-px:10px;--hc-gap:4px;--hc-fs:12px}
-:root .oc-workspace .oc-appbar :is(.oc-add,.oc-bar-btn,.oc-tab-main,.oc-tab-close){min-block-size:0;min-inline-size:0}
+:root .oc-workspace .oc-appbar :is(.oc-search,.oc-add,.oc-bar-btn,.oc-tab-main,.oc-tab-close){min-block-size:0;min-inline-size:0}
 @media (max-width:900px){
   .oc-product-badge,.oc-status-text{display:none}
+  /* the search keeps its icon and opens the same dialog */
+  .oc-search{inline-size:32px;padding:0;justify-content:center;margin-inline-end:2px}
+  .oc-search kbd{display:none}
+  /* hidden only visually: the label stays the button's accessible name */
+  .oc-search-text{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .oc-status{flex:0 0 auto;padding-inline:6px}
   .oc-appbar{gap:2px;padding-inline:4px}
   .oc-appbar>.oc-tabs{flex:1 1 auto}
@@ -68,3 +80,9 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-page{position:relative;inline-size:100%;block-size:100dvh;min-block-size:420px}
 /* the terminal's Open Chart view fills the main area under the terminal header */
 .oc-in-terminal{block-size:100%}
+/* the smallest phones (320–420px): the save status icon steps aside and the
+   tab strip may shrink further, so the bar never overflows */
+@media (max-width:420px){
+  .oc-status{display:none}
+  .oc-appbar>.oc-tabs{min-inline-size:56px}
+}

@@ -90,7 +90,7 @@ async function liveMark(symbol) {
     if (!mark) throw new Error('Live Gains reference price unavailable')
     const inject = () => call(page, '/internal/inject-price', { symbol: 'BTC/USD', price: String(mark), metadata: { base: 'BTC', group: 'crypto', maxLeverage: 100, pricePrecision: 2 } })
     await inject(); pulse = setInterval(() => inject().catch(() => {}), 1500)
-    await page.goto(`${BASE}/en/prop/chart?account=${trial.id}`)
+    await page.goto(`${BASE}/en/prop/trade?account=${trial.id}`)
     await page.waitForFunction(() => window.__ofServerTP?.canTrade, null, { timeout: 30000 })
     const frame = page.frameLocator('iframe.of-trading-workspace')
     const state = async () => (await call(page, `/trading/state?account=${trial.id}`)).data.positions
@@ -143,7 +143,7 @@ async function liveMark(symbol) {
         await frame.locator('[data-vei-id="candles"]').click()
         for (const locale of ['en', 'fa']) for (const theme of ['light', 'dark']) {
           await page.evaluate(theme => { localStorage.setItem('of-theme', theme); localStorage.setItem('of-theme-choice', theme) }, theme)
-          await page.goto(`${BASE}/${locale}/prop/chart?account=${trial.id}`)
+          await page.goto(`${BASE}/${locale}/prop/trade?account=${trial.id}`)
           for (const width of [1440, 1024, 768, 390, 360]) {
             await page.setViewportSize({ width, height: 900 })
             await frame.locator(`[data-pos-rr-toggle="${p.id}"]`).waitFor()
@@ -170,7 +170,7 @@ async function liveMark(symbol) {
         check('mobile: native touch drag updates only SL', true)
         await touch.send('Emulation.setTouchEmulationEnabled', { enabled: false })
         await page.setViewportSize({ width: 1440, height: 900 })
-        await page.goto(`${BASE}/en/prop/chart?account=${trial.id}`)
+        await page.goto(`${BASE}/en/prop/trade?account=${trial.id}`)
         await frame.locator(`[data-risk-remove="${p.id}"][data-level="sl"]`).waitFor()
       }
       await frame.locator(`[data-risk-remove="${p.id}"][data-level="sl"]`).click()

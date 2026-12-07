@@ -45,7 +45,7 @@ export function campaignPage(pathname: string, placement: Placement = 'modal'): 
   const trading = pathname.match(/\/(?:prop|perpetual)\/([a-z-]+)/i)?.[1] ?? (/\/terminal\b/i.test(pathname) ? 'trade' : null)
   if (trading) {
     if (placement !== 'announcement_bar') return null
-    return ['trade', 'chart', 'radar', 'heatmap'].includes(trading) ? 'terminal' : 'portfolio'
+    return ['trade', 'chart', 'openchart', 'radar', 'heatmap'].includes(trading) ? 'terminal' : 'portfolio'
   }
   if (/\/(account|perpetual|prop)\b/i.test(pathname)) return null
   const segment = pathname.split('/').filter(Boolean)[1] ?? 'home'

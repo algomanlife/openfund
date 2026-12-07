@@ -140,7 +140,7 @@ export default function HeatmapPage() {
   const metricLabel = metric === 'dayVolume' ? t('حجم معاملات ۲۴ ساعته', '24h notional volume') : t('موقعیت‌های باز (USD)', 'Open interest (USD)')
   const colourLabel = colourBy === 'change' ? t('تغییر ۲۴ ساعته', '24h change') : t('فاندینگ ساعتی', 'Hourly funding')
   const fmtColour = (v: number | null) => (colourBy === 'change' ? pct(v) : pct(v, 4))
-  const openChart = (symbol: string) => { chartLink(symbol); navigate(route(locale, product, 'chart')) }
+  const openChart = (symbol: string) => { chartLink(symbol); navigate(route(locale, product, 'openchart')) }
 
   /* symbol search: opens the level where the market is and selects it */
   /* symbol search: select the market, then walk the DISPLAYED layout until

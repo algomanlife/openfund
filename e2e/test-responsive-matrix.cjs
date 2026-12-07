@@ -39,7 +39,7 @@ const LOCALES = list('MATRIX_LOCALES', ['fa', 'ar', 'en', 'ru', 'zh-CN', 'es', '
 const THEMES = list('MATRIX_THEMES', ['dark', 'light']);
 const RTL = new Set(['fa', 'ar']);
 const PUBLIC = ['home', 'challenges', 'markets', 'news', 'rulebook', 'transparency', 'whitepaper', 'roadmap', 'checkout'];
-const TERMINAL = ['prop/dashboard', 'prop/trade', 'prop/chart', 'prop/radar', 'prop/heatmap', 'prop/portfolio', 'prop/journal', 'perpetual/trade'];
+const TERMINAL = ['prop/dashboard', 'prop/trade', 'prop/openchart', 'prop/radar', 'prop/heatmap', 'prop/portfolio', 'prop/journal', 'perpetual/trade'];
 const ROUTES = list('MATRIX_ROUTES', [...PUBLIC, ...TERMINAL]);
 const OUT = path.resolve(process.env.MATRIX_OUTPUT || 'output/playwright/responsive-matrix');
 const CAPTURE = process.env.MATRIX_CAPTURE === '1';

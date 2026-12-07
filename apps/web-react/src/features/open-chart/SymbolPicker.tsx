@@ -15,8 +15,11 @@ export type PickerLabels = Record<'search' | 'all' | SymbolGroup | 'navigate' | 
 const fmtPrice = (v: number | null) => v == null ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: v >= 1000 ? 2 : v >= 1 ? 4 : 8 })
 const fmtChange = (v: number | null) => v == null ? '' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(2)}%`
 
-export default function SymbolPicker({ labels, current, initialQuery = '', onSelect, onClose }: {
+export default function SymbolPicker({ labels, current, initialQuery = '', dir = 'ltr', onSelect, onClose }: {
   labels: PickerLabels
+  /* the page direction: the dialog mirrors in Persian and Arabic; tickers,
+     English names and figures stay left to right (bdi) */
+  dir?: 'ltr' | 'rtl'
   current?: string
   initialQuery?: string
   onSelect: (symbol: string) => void
@@ -67,10 +70,10 @@ export default function SymbolPicker({ labels, current, initialQuery = '', onSel
   const status = (row: MarketRow) => row.group === 'crypto' ? labels.open247 : row.isOpen ? labels.marketOpen : labels.marketClosed
 
   return <div className="oc-picker-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}>
-    <div ref={dialog} className="oc-picker" role="dialog" aria-modal="true" aria-label={labels.title} onKeyDown={onKey} dir="ltr">
+    <div ref={dialog} className="oc-picker" role="dialog" aria-modal="true" aria-label={labels.title} onKeyDown={onKey} dir={dir}>
       <div className="oc-picker-search">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
-        <input ref={input} type="search" value={query} placeholder={labels.search} aria-label={labels.search} autoComplete="off" spellCheck={false}
+        <input ref={input} type="search" value={query} placeholder={labels.search} aria-label={labels.search} autoComplete="off" spellCheck={false} dir="auto"
           role="combobox" aria-expanded="true" aria-controls="oc-picker-list" aria-activedescendant={active ? `oc-pick-${index}` : undefined}
           onChange={e => setQuery(e.target.value)} />
         <button type="button" className="oc-picker-x" onClick={onClose} aria-label={labels.close}>
@@ -91,21 +94,21 @@ export default function SymbolPicker({ labels, current, initialQuery = '', onSel
             className={`oc-pick${i === index ? ' is-active' : ''}${row.symbol === current ? ' is-current' : ''}`}
             onMouseMove={() => { if (i !== index) setIndex(i) }} onClick={() => choose(row)}>
             <SymbolIcon row={row} size={32} />
-            <span className="oc-pick-name"><b>{displayTicker(row)}</b><small>{describe(row)}</small></span>
+            <span className="oc-pick-name"><b><bdi dir="ltr">{displayTicker(row)}</bdi></b><small><bdi dir="ltr">{describe(row)}</bdi></small></span>
             <span className="oc-pick-meta"><span>Open Oracle</span><small>{labels[row.group]}{!row.isOpen && row.group !== 'crypto' ? ` · ${labels.marketClosed}` : ''}</small></span>
           </li>)}
         </ul>
         <aside className="oc-picker-detail" aria-live="polite">
           {active && <>
-            <div className="oc-detail-head"><SymbolIcon row={active} size={44} /><span><b>{displayTicker(active)}</b><small>{describe(active)}</small></span></div>
-            <div className="oc-detail-price"><b>{fmtPrice(active.price)}</b>
-              {active.change != null && <span className={active.change >= 0 ? 'up' : 'down'}>{fmtChange(active.change)}</span>}</div>
+            <div className="oc-detail-head"><SymbolIcon row={active} size={44} /><span><b><bdi dir="ltr">{displayTicker(active)}</bdi></b><small><bdi dir="ltr">{describe(active)}</bdi></small></span></div>
+            <div className="oc-detail-price"><b><bdi dir="ltr">{fmtPrice(active.price)}</bdi></b>
+              {active.change != null && <span className={active.change >= 0 ? 'up' : 'down'}><bdi dir="ltr">{fmtChange(active.change)}</bdi></span>}</div>
             <p className={`oc-detail-status${active.isOpen || active.group === 'crypto' ? ' is-open' : ''}`}><i aria-hidden="true" />{status(active)}</p>
             <h3>{labels.details}</h3>
             <dl>
               <div><dt>{labels.category}</dt><dd>{labels[active.group]}</dd></div>
-              {active.maxLeverage != null && <div><dt>{labels.maxLeverage}</dt><dd>{active.maxLeverage}×</dd></div>}
-              <div><dt>{labels.source}</dt><dd>{active.symbol}</dd></div>
+              {active.maxLeverage != null && <div><dt>{labels.maxLeverage}</dt><dd><bdi dir="ltr">{active.maxLeverage}×</bdi></dd></div>}
+              <div><dt>{labels.source}</dt><dd><bdi dir="ltr">{active.symbol}</bdi></dd></div>
             </dl>
           </>}
         </aside>

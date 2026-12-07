@@ -1,7 +1,7 @@
 {
   "$comment": "Machine-readable registry of retired, legacy-only and dormant items. Edit this file, then run `node scripts/docs/check-retired.mjs --write` to regenerate RETIRED.md and the README block. `npm run docs:check` fails if a `retired` item still has an active reference, if a retired component is listed in the active license table, or if a generated output is stale. Contract: docs/development/README_STRUCTURE.md.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-07",
   "statuses": {
     "retired": "Removed. Zero active references allowed; history may still name it.",
     "legacy-only pending removal": "Still shipped for compatibility; no new work; replacement named; remaining references are counted, not gated.",
@@ -415,6 +415,22 @@
           "\\bvalidateCalendarImport\\b",
           "\\bcalendarAdminRoutes\\b",
           "/admin/calendar\\b"
+        ],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "terminal-chart-tab",
+      "item": "The terminal Chart tab (`/:locale/{prop,perpetual}/chart`, the trading workspace in chart layout with Quick Trade)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-07",
+      "replacement": "Open Chart in the terminal (`/:locale/{prop,perpetual}/openchart`): symbol tabs and symbol search; old Chart links redirect there",
+      "note": "Owner decision 2026-12-07: with Open Chart in the terminal the Chart tab had no use. The Quick Trade code in public/legacy/terminal.js stays dormant.",
+      "gate": {
+        "files": [],
+        "text": [
+          "\\[\"chart\", \"چارت\", \"Chart\"\\]"
         ],
         "scope": "active"
       }
