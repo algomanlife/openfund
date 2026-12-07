@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CMS public read check (issue #347): `npm run ops:cms-reads` and the read-only *CMS public read check* workflow (daily and on demand) request every Directus collection and field the public pages and site search query through the same-origin `/cms/` proxy, and fail on 403/503 or a snapshot fallback. CI tests seeded drift and source coverage. Production today: 14 of 29 reads live; the schema fix is an owner action ([runbook](docs/operations/CMS_SCHEMA_APPLY.md)).
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
