@@ -38,6 +38,11 @@ export const SERVICE_CONFIG = Object.freeze({
 export const USABLE_MODES = Object.freeze(new Set(['MULTI_SOURCE', 'TRIPLE_SOURCE', 'DUAL_SOURCE', 'SINGLE_SOURCE']));
 /** Polled providers joined to Gains markets (Gains itself is the reference catalog). */
 export const EXTERNAL_SOURCES = Object.freeze(['hyperliquid', 'gmx', 'dydx', 'lighter']);
+/* venues whose public trade candles carry traded volume, as USD notional per candle */
+const VOLUME_SOURCES = Object.freeze({
+  hyperliquid: raw => Number(raw?.v) * Number(raw?.c),
+  dydx: raw => Number(raw?.usdVolume),
+});
 const externalState = () => ({ inventory: [], discoveredAt: 0, latest: new Map(), observations: [], polls: 0, failures: 0, lastPollAt: 0, lastError: null });
 /** Execution gate: a fresh, non-stale composite in a usable mode. */
 export function isUsable(record, now = Date.now(), maxAgeMs = 5000) {
@@ -217,6 +222,37 @@ export class OpenOracleService {
       out.set(symbol, { prevDay, dayVolume: hasVolume ? volume : null });
     }
     return out;
+  }
+  /**
+   * Traded volume per candle for a Gains symbol: the USD notional traded on
+   * the joined venues that publish trade candles (Hyperliquid: base volume ×
+   * close; dYdX: usdVolume), summed by candle start time. A venue joins the
+   * sum only when it covers (nearly) the whole range, so the series never
+   * jumps where one venue's history ends. Empty when no joined venue trades
+   * the market; nothing is estimated.
+   */
+  async candleVolumes(symbol, { interval, from, to, signal } = {}) {
+    const rule = (this.rules || []).find(r => r.members.some(m => m.source === 'gains' && m.sourceMarketId === symbol));
+    if (!rule) return new Map();
+    const series = [];
+    await Promise.all(rule.members.filter(m => VOLUME_SOURCES[m.source] && this.adapters[m.source]?.historical).map(async member => {
+      try {
+        const rows = await this.adapters[member.source].historical(member.sourceMarketId, { from, to, interval, signal });
+        const out = new Map();
+        for (const row of rows) {
+          const usd = VOLUME_SOURCES[member.source](row.raw);
+          if (Number.isFinite(row.timestamp) && Number.isFinite(usd) && usd >= 0) out.set(row.timestamp, (out.get(row.timestamp) || 0) + usd);
+        }
+        if (out.size) series.push(out);
+      } catch { /* that venue adds nothing to this range */ }
+    }));
+    const longest = Math.max(0, ...series.map(m => m.size));
+    const total = new Map();
+    for (const m of series) {
+      if (m.size < longest * 0.9) continue;
+      for (const [t, v] of m) total.set(t, (total.get(t) || 0) + v);
+    }
+    return total;
   }
   onUpdate(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   get(symbol) { return this.records.get(symbol) ?? null; }

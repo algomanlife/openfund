@@ -198,3 +198,41 @@ test('layout mode and tab previews', () => {
   assert.match(page, /<TabPreview /, 'hovering another tab shows its preview')
   assert.match(read('../public/legacy/open-chart.js'), /controller\.chart\.renderer[\s\S]*?screenshotCanvas\(\)/)
 })
+
+test('tabs reorder by drag and drop (and Alt+arrows), saved with the tab order', () => {
+  const doc = read('../public/legacy/open-chart.js')
+  assert.match(doc, /function move\(id, toIndex\)/)
+  assert.match(doc, /add, open, close, move, activate/)
+  const page = read('../src/features/open-chart/OpenChartWorkspace.tsx')
+  assert.match(page, /onPointerDown=/)
+  assert.match(page, /api\(\)\?\.move\(from\.id, drag\.over\)/)
+  assert.match(page, /e\.altKey/)
+})
+
+test('the Volume indicator draws Open Oracle venue volume; nothing is derived from prices', () => {
+  const adapter = read('../public/legacy/gains-adapter.js')
+  assert.equal(adapter, read('../../../packages/openfund-gains-adapter/src/gains-adapter.js'))
+  assert.match(adapter, /capabilities: \{ history: true, live: true, volume: true \}/)
+  assert.match(adapter, /Number\.isFinite\(Number\(c\.volume\)\) && c\.volume != null \? \{ volume: Number\(c\.volume\) \}/, 'a candle without venue volume carries none')
+  assert.match(adapter, /last\.volume = \(last\.volume \|\| 0\) \+ bar\.volume/, 'longer timeframes add up the volume of their candles')
+})
+
+test('side panels: watchlist, economic calendar and Pine editor, saved to the wallet', () => {
+  const panels = read('../src/features/open-chart/panels/SidePanels.tsx')
+  for (const id of ['watchlist', 'calendar', 'pine']) assert.match(panels, new RegExp(`'${id}'`))
+  assert.match(read('../src/features/open-chart/OpenChartPage.tsx'), /<OpenChartWorkspace [^>]*\bpanels\b/)
+  const shared = read('../src/features/open-chart/panels/shared.ts')
+  assert.match(shared, /\/api\/calendar\/events\?locale=/, 'the calendar is the Openfund news calendar in the page language')
+  assert.match(shared, /if \(!w\?\.identity\) return null/, 'documents are read only for a signed-in wallet')
+  assert.match(read('../src/features/open-chart/panels/WatchlistPanel.tsx'), /writeDoc\(chart\(\), 'watchlist', next\)/)
+  const pine = read('../src/features/open-chart/panels/PinePanel.tsx')
+  assert.match(pine, /writeDoc\(chart\(\), 'scripts', \{ list \}\)/)
+  assert.match(pine, /runScript\('pine-' \+ draft\.id, draft\.source, draft\.name\)/)
+  const doc = read('../public/legacy/open-chart.js')
+  assert.match(doc, /chart\.runIndicator\(String\(source\), opts\)/)
+  assert.match(doc, /const opts = \{ id, language: 'pine' \}/)
+  /* both document names pass the chart workspace's validation */
+  const { W } = workspace({ user: 'u-1' })
+  assert.equal(W.saveDoc('watchlist', { lists: [] }), true)
+  assert.equal(W.saveDoc('scripts', { list: [] }), true)
+})

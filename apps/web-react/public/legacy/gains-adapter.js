@@ -24,6 +24,8 @@
 
    Not provided by this API (never fabricated):
      volume, open interest, executed trades, order-book depth.
+   Candle volume comes from Open Oracle instead: /api/oracle candles carry
+   `volume` (USD traded on the joined venues) where a venue covers the market.
      1w candles are NOT supported (verified: empty response).
 
    Exposes:
@@ -80,7 +82,10 @@ function aggregate(bars, spec){
   for (const bar of bars){
     const time = bucket(bar.time, spec), last = out[out.length - 1];
     if (!last || last.time !== time) out.push({ ...bar, time });
-    else { last.high = Math.max(last.high, bar.high); last.low = Math.min(last.low, bar.low); last.close = bar.close; }
+    else {
+      last.high = Math.max(last.high, bar.high); last.low = Math.min(last.low, bar.low); last.close = bar.close;
+      if (bar.volume != null) last.volume = (last.volume || 0) + bar.volume;
+    }
   }
   return out;
 }
@@ -185,7 +190,10 @@ async function fetchCandles(symbol, interval, fromMs, toMs){
       open: Number.isFinite(open) ? open : close,
       high: Number.isFinite(high) ? high : close,
       low: Number.isFinite(low) ? low : close,
-      close
+      close,
+      /* traded USD volume from Open Oracle's joined venues; absent when no
+         venue covers the market (never derived from prices) */
+      ...(Number.isFinite(Number(c.volume)) && c.volume != null ? { volume: Number(c.volume) } : {})
     });
   }
   out.sort((a, b) => a.time - b.time);
@@ -433,7 +441,7 @@ function createVelaProvider(){
        or Gains marks on the fallback); stale composites never print a bar */
     subscribe(ticker, timeframe, onBar){
       const spec = resolution(timeframe);
-      let bucketStart = 0, open = null, high = -Infinity, low = Infinity;
+      let bucketStart = 0, open = null, high = -Infinity, low = Infinity, volume;
       const onPrice = p => {
         if (p.market !== ticker || p.stale) return;
         const now = Date.now();
@@ -445,11 +453,13 @@ function createVelaProvider(){
           open = tail?.time === start ? tail.open : price;
           high = Math.max(tail?.time === start ? tail.high : price, price);
           low = Math.min(tail?.time === start ? tail.low : price, price);
+          /* the forming candle keeps the volume history reported for it */
+          volume = tail?.time === start ? tail.volume : undefined;
         } else {
           if (open == null) open = price;
           high = Math.max(high, price); low = Math.min(low, price);
         }
-        onBar({ time: bucketStart, open, high, low, close: price });
+        onBar({ time: bucketStart, open, high, low, close: price, ...(volume != null ? { volume } : {}) });
       };
       const unsub = subscribePrices(onPrice);
       return unsub;
@@ -458,7 +468,7 @@ function createVelaProvider(){
       return {
         name: 'Gains Network',
         timeframes: Object.keys(TF_MS),
-        capabilities: { history: true, live: true, volume: false }
+        capabilities: { history: true, live: true, volume: true }
       };
     }
   };

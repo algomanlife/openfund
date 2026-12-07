@@ -162,3 +162,31 @@ test('five agreeing sources publish MULTI_SOURCE; the service polls and reports 
   assert.deepEqual(s.status().members, { hyperliquid: 1, gmx: 1, dydx: 1, lighter: 1 });
   assert.equal(SERVICE_CONFIG.algorithmVersion, 'GAACP-v2');
 });
+
+test('candle volume sums the traded USD of joined venues and never estimates', async () => {
+  const s = new OpenOracleService({ now: () => TIME, logger: {} });
+  s.rules = [{ canonicalId: 'BTC/USD', members: [
+    { source: 'gains', sourceMarketId: 'BTC/USD' },
+    { source: 'hyperliquid', sourceMarketId: 'main/BTC' },
+    { source: 'dydx', sourceMarketId: 'BTC-USD' },
+    { source: 'gmx', sourceMarketId: 'BTC' },
+  ] }];
+  const asked = [];
+  s.adapters = {
+    hyperliquid: { historical: async (id, q) => { asked.push(['hyperliquid', id, q.interval]); return [
+      { timestamp: 1000, raw: { v: '2', c: '100' } }, { timestamp: 2000, raw: { v: '1', c: '110' } }] } },
+    dydx: { historical: async () => [{ timestamp: 1000, raw: { usdVolume: '50' } }, { timestamp: 2000, raw: { usdVolume: '25' } }] },
+    gmx: { historical: async () => { throw new Error('price candles only'); } },
+  };
+  const v = await s.candleVolumes('BTC/USD', { interval: '1h', from: 1, to: 3000 });
+  assert.deepEqual([...v], [[1000, 250], [2000, 135]]);
+  assert.deepEqual(asked, [['hyperliquid', 'main/BTC', '1h']]);
+  // a venue whose history covers only part of the range is left out, not spliced in
+  s.adapters.dydx.historical = async () => [{ timestamp: 2000, raw: { usdVolume: '25' } }];
+  s.adapters.hyperliquid.historical = async () => Array.from({ length: 10 }, (_, i) => ({ timestamp: i * 1000, raw: { v: '1', c: '1' } }));
+  assert.equal((await s.candleVolumes('BTC/USD', { interval: '1h', from: 1, to: 9000 })).get(2000), 1);
+  // markets without a joined venue (forex) and failing venues report nothing
+  assert.equal((await s.candleVolumes('EUR/USD', { interval: '1h', from: 1, to: 3000 })).size, 0);
+  s.adapters.hyperliquid.historical = s.adapters.dydx.historical = async () => { throw new Error('down'); };
+  assert.equal((await s.candleVolumes('BTC/USD', { interval: '1h', from: 1, to: 3000 })).size, 0);
+});
