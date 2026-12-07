@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Database roles switch (OF-2026-11-12): the owner-dispatched *Production database roles* workflow now refuses `apply` without the evidence (SHA-256 and time) of a passing `scripts/ops/backup-drill.mjs` run from the last 24 hours, checked before any credential is read. `docs/security/DATABASE_ROLES.md` has a step-by-step owner runbook (drill, plan, apply with the exact confirmation, probe login, restore on error, drift check, record). Not run in production; the finding stays open.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 

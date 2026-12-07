@@ -7,6 +7,9 @@
  *                                                    password, switch and verify
  *   node scripts/ops/db-roles-production.mjs verify  read-only drift check
  *
+ * apply first requires the evidence of a passing scripts/ops/backup-drill.mjs
+ * run from the last 24 hours (BACKUP_DRILL_SHA256, BACKUP_DRILL_AT).
+ *
  * Runs only from the "Production database roles" workflow, in the protected
  * production environment. It needs RENDER_API_TOKEN and RELEASE_CMS_URL; the
  * owner connection is read from the Render API at run time and never stored.
@@ -97,10 +100,30 @@ async function cmsUp(base, deadline) {
   return false;
 }
 
+/* OF-2026-11-12 prerequisite: a restorable backup taken just before the
+   switch. backup-drill.mjs dumps the database, restores it into a new local
+   scratch database and compares every table; its drill-report.json carries
+   `sha256` and `drillAt`. apply refuses to start without that evidence from a
+   passing drill in the last 24 hours. The workflow cannot see the owner's
+   machine, so this is an attestation the owner types in, recorded in the run
+   summary; it is checked for shape and age, not re-computed. */
+export const DRILL_MAX_AGE_MS = 24 * 60 * 60_000;
+export function checkBackupDrill({ sha256, at }, now = Date.now()) {
+  const sum = String(sha256 || '').trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(sum)) throw Error('apply needs backup_drill_sha256: the sha256 from drill-report.json of a passing scripts/ops/backup-drill.mjs run.');
+  const when = Date.parse(String(at || '').trim());
+  if (!Number.isFinite(when) || !/^\d{4}-\d{2}-\d{2}T/.test(String(at).trim())) throw Error('apply needs backup_drill_at: the drillAt time (ISO 8601) from the same drill-report.json.');
+  if (when > now + 5 * 60_000) throw Error('backup_drill_at is in the future.');
+  if (now - when > DRILL_MAX_AGE_MS) throw Error('The backup drill is older than 24 hours; run scripts/ops/backup-drill.mjs again right before the switch.');
+  return { sha256: sum, drillAt: new Date(when).toISOString() };
+}
+
 async function main() {
   const [command] = process.argv.slice(2);
   if (!['plan', 'apply', 'verify'].includes(command)) throw Error('Usage: db-roles-production.mjs plan|apply|verify');
   for (const k of ['RENDER_API_TOKEN', ...(command === 'apply' ? ['RELEASE_CMS_URL'] : [])]) if (!process.env[k]) throw Error(`Configure ${k} in the production environment.`);
+  const drill = command === 'apply' ? checkBackupDrill({ sha256: process.env.BACKUP_DRILL_SHA256, at: process.env.BACKUP_DRILL_AT }) : null;
+  if (drill) summary([`Backup drill attested by the dispatcher: sha256 ${drill.sha256}, at ${drill.drillAt}.`]);
 
   const db = await byName('postgres', DB_NAME);
   const info = await render('GET', `/postgres/${db.id}/connection-info`);

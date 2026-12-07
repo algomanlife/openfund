@@ -142,8 +142,10 @@ The steps change the production database and the Render configuration, so
 the owner runs them. Do them in this order, and never revoke anything before
 step 4 passes.
 
-1. **Backup.** Take a Render on-demand backup, or a `pg_dump`, and run
-   `scripts/ops/backup-drill.mjs` against a local scratch database.
+1. **Backup (mandatory).** Take a Render on-demand backup, and run
+   `scripts/ops/backup-drill.mjs` against a local scratch database. The
+   report must say `"ok": true`. The automated path refuses `apply` without
+   this drill's evidence (see [Step by step](#step-by-step-owner)).
 2. **Check that the owner can create roles.** Run
    `SELECT rolcreaterole FROM pg_roles WHERE rolname = current_user` as the
    `openfund-db` user. If it returns false, create `openfund_directus` (LOGIN)
@@ -181,28 +183,83 @@ The production steps above are automated by the **Production database roles
 protected `production` environment, with the existing `RENDER_API_TOKEN`
 secret and `RELEASE_CMS_URL` variable. Nothing else needs to be configured.
 
-1. Dispatch it with `step: plan`. It reads the owner connection from the
-   Render API (masked in the log, never stored) and prints the redacted
-   statements. Nothing changes.
-2. Dispatch it with `step: apply` and the confirmation text
-   `switch openfund-cms to openfund_directus`. In one run it:
+**Status:** owner action, not yet run successfully in production. Finding
+OF-2026-11-12 stays open until step 6 below is recorded.
+
+### Step by step (owner)
+
+1. **Backup drill (mandatory, at most 24 hours before step 3).** From a
+   trusted machine with PostgreSQL 17 client tools, `npm ci --prefix apps/backend`,
+   a local PostgreSQL server, and a read-only production connection string in
+   the environment (never as a literal argument in shell history):
+
+   ```bash
+   node scripts/ops/backup-drill.mjs --source "$PROD_READONLY_DATABASE_URL" \
+     --scratch postgres://localhost:5432/openfund_restore_drill_$(date +%Y%m%d) --out ./drill
+   ```
+
+   The drill dumps the database in one consistent snapshot, records the
+   dump's SHA-256, restores into a **new local** scratch database and compares
+   every table's row count and the schema. Continue only when
+   `drill/drill-report.json` has `"ok": true`. Keep the dump private (it holds
+   wallet addresses, orders and payment records), and also take a Render
+   on-demand backup of `openfund-db`.
+2. **Plan.** Actions → *Production database roles (OF-2026-11-12)* → *Run
+   workflow* on `main` with `step: plan`. Approve the `production`
+   environment. The run reads the owner connection from the Render API
+   (masked in the log, never stored) and prints the redacted statements.
+   Nothing changes. Review the statements.
+3. **Apply.** Run it again with:
+   - `step: apply`;
+   - `confirm`: exactly `switch openfund-cms to openfund_directus`;
+   - `backup_drill_sha256`: the `sha256` value from `drill-report.json`;
+   - `backup_drill_at`: the `drillAt` value from the same file.
+
+   The run stops before reading any credential if the confirmation is wrong,
+   or the drill evidence is missing, malformed, in the future or older than
+   24 hours. The evidence is recorded in the run summary. It is an
+   attestation from the dispatcher: the workflow cannot see the owner's
+   machine, so it checks the evidence's shape and age, and cannot re-compute
+   the drill. In one run it:
    - applies the roles and grants (one transaction);
    - generates a new `openfund_directus` password and sets it (the rotation);
-   - proves that the new credential connects as `openfund_directus`;
+   - **probe login:** connects with the new credential and requires
+     `current_user = openfund_directus` before anything is switched;
    - sets `openfund-cms` → `DB_CONNECTION_STRING` to the role's internal
      connection string and restarts the service;
    - waits for `/server/ping` and for a live `openfund_directus` session;
    - runs the drift check.
-   If Directus does not come back on the new role, the previous
-   `DB_CONNECTION_STRING` is restored and the service restarted.
-3. Check a Backstage content edit and a public published read, then record
-   the run in `docs/status/status.json` (step 6 above).
+
+   **Restore on error:** if Directus does not answer `/server/ping` within 8
+   minutes, or no `openfund_directus` session appears, the run puts back the
+   previous `DB_CONNECTION_STRING`, restarts `openfund-cms`, reports whether
+   the CMS came back, and fails. The grants stay; Directus runs as the owner
+   again, as before.
+4. **Drift check.** Run the workflow with `step: verify` (read-only). It must
+   pass. Run it again after every migration, Directus upgrade or CMS
+   bootstrap.
+5. **Manual checks.** Confirm the following, as in step 4 of
+   [Deployment](#deployment-owner-action):
+   - a Backstage content edit;
+   - coupon administration;
+   - a public published read
+     (`GET https://openfi.cloud/cms/items/ui_messages?limit=1` returns 200
+     with `X-Openfund-Content: live`);
+   - an administrator `PATCH /items/openfund_challenges/<id>` is refused.
+6. **Record.** Add the run URLs (plan, apply, verify), the time and the
+   checks to `docs/status/status.json` in a pull request, without
+   credentials. Only then can OF-2026-11-12 be marked fixed.
+
+**Credential masking:** every connection string, the generated password and
+the previous `DB_CONNECTION_STRING` are registered with `::add-mask::` before
+use, and none is printed (`scripts/ops/test/db-roles-production.test.mjs`
+checks the source). Inputs reach the shell only through environment
+variables.
 
 TLS to the external database host is verified by default. Only if Render's
 certificate chain does not verify on the runner, set the environment variable
-`DB_SSLMODE=encrypt-only` (encrypted, not verified) for the run. Run
-`step: verify` after every migration, Directus upgrade or bootstrap. Rotating
-the password again is another `apply`.
+`DB_SSLMODE=encrypt-only` (encrypted, not verified) for the run. Rotating the
+password again is another `apply`, with a fresh drill.
 
 ## New environments and backend schema changes
 
