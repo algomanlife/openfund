@@ -2,7 +2,7 @@
    stamp under the slogan. Markup: navigation.ts renderProducts(). */
 :root .openfund-header .nav > .brand:has(+ .product-switcher),
 :root .openfund-header.nav-overflow .nav > .brand:has(+ .product-switcher) { margin-inline-end: 0; }
-:root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -12px 0; }
+:root .openfund-header .nav > .product-switcher { position: relative; display: flex; align-items: center; flex: 0 0 auto; width: auto; min-width: 0; margin-inline: -4px 0; }
 /* the switcher costs the desktop row ~34 px; 12 px row gaps and 16 px link gaps
    give it back, so English menus stay on one row at 1440 px (with more slack
    than before the switcher) instead of falling back to the compact header */
@@ -13,15 +13,30 @@
 @media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
 
 :root .openfund-header .product-switcher .product-switcher-toggle {
-  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0;
-  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 45%, transparent); border-radius: 50%;
-  background: color-mix(in srgb, var(--mint, #82e7bd) 8%, transparent); color: var(--mint, #82e7bd); cursor: pointer;
-  transition: border-color .2s, background .2s;
+  /* a pill beside the wordmark: launcher grid + turning chevron, 28 px like
+     the other header controls; both icons are drawn, so they centre exactly */
+  display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 6px 0 7px; margin: 0;
+  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 28%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--mint, #82e7bd) 6%, transparent); color: var(--muted, #8fa39a); cursor: pointer;
+  line-height: 0; transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
-:root .openfund-header .product-switcher-toggle .chevron { margin: 0 0 3px; font-size: 13px; color: var(--mint, #82e7bd); transition: transform .2s; }
+:root .openfund-header .product-switcher-toggle svg { display: block; flex: none; }
+.openfund-header .product-switcher-grid { width: 14px; height: 14px; fill: currentColor; opacity: .8; }
+.openfund-header .product-switcher-grid rect { transition: transform .25s cubic-bezier(.2,.7,.2,1), fill .2s ease; transform-box: fill-box; transform-origin: center; }
+.openfund-header .product-switcher-grid .is-accent { fill: var(--mint, #82e7bd); }
+.openfund-header .product-switcher-chevron { width: 12px; height: 12px; opacity: .75; transition: transform .2s ease; }
 :root .openfund-header .product-switcher .product-switcher-toggle:hover,
-:root .openfund-header .product-switcher.resources-open .product-switcher-toggle { border-color: var(--mint, #82e7bd); background: #82e7bd14; }
-:root .openfund-header .product-switcher.resources-open .product-switcher-toggle .chevron { transform: rotate(180deg); margin: 3px 0 0; }
+:root .openfund-header .product-switcher.resources-open .product-switcher-toggle {
+  color: var(--mint, #82e7bd); border-color: color-mix(in srgb, var(--mint, #82e7bd) 60%, transparent);
+  background: color-mix(in srgb, var(--mint, #82e7bd) 12%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint, #82e7bd) 10%, transparent);
+}
+.openfund-header .product-switcher-toggle:hover .product-switcher-grid rect:not(.is-accent) { transform: scale(.82); }
+.openfund-header .product-switcher.resources-open .product-switcher-grid .is-accent { transform: rotate(45deg) scale(.9); }
+.openfund-header .product-switcher.resources-open .product-switcher-chevron { transform: rotate(180deg); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .openfund-header .product-switcher-grid rect, .openfund-header .product-switcher-chevron { transition: none; }
+}
 .openfund-header .product-switcher-toggle:focus-visible { outline: 2px solid var(--mint, #82e7bd); outline-offset: 2px; }
 
 :root .openfund-header .product-switcher .product-menu {

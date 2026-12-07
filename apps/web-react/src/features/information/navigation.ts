@@ -61,7 +61,7 @@ export function navigationHref(route: string, locale: Locale): string {
   return `/${locale}/${route}`
 }
 
-export interface NavigationLink { route: string; href: string; label: string; current: boolean; activeSection: boolean; description: string; icon: string; badge?: string; badgeTone?: 'hot'; countdown?: string }
+export interface NavigationLink { route: string; href: string; label: string; current: boolean; activeSection: boolean; description: string; icon: string; badge?: string; badgeTone?: 'hot' | 'new'; countdown?: string }
 export interface NavigationSection { id: string; label: string; links: NavigationLink[] }
 /** one platform badge under the desktop banner: a link to its /apps card, or dimmed "coming soon" */
 export interface NavigationPlatform { id: string; name: string; glyph: string; href: string | null; label: string }
@@ -107,7 +107,7 @@ export function navigationModel(locale: Locale, pathname: string, navItems: CmsN
     if (route === 'airdrop') { item.badge = pickRecord(locale, hotBadge); item.badgeTone = 'hot' }
     if (route === 'tournament') {
       const days = daysUntil(PREMIUM_LEAGUE_START, now)
-      item.badge = pickRecord(locale, newBadge)
+      item.badge = pickRecord(locale, newBadge); item.badgeTone = 'new'
       if (days !== null) item.countdown = pickFormat(locale, '${days} روز تا شروع', 'Starts in ${days} d', { days: new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en-US').format(days) })
     }
     return item
@@ -211,8 +211,10 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     trigger.setAttribute('aria-controls', item.id)
     if (item.current) trigger.setAttribute('data-active-section', 'true')
     trigger.append(item.label + ' ')
+    /* a drawn chevron: the "⌄" glyph sat on the font baseline, above the label's centre */
     const chevron = document.createElement('span')
-    chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '⌄'
+    chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true')
+    chevron.innerHTML = '<svg viewBox="0 0 12 12" width="10" height="10" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     trigger.append(chevron)
     /* mega panel: icon tiles (with sub-groups) and a featured banner */
     const dropdown = document.createElement('div')
@@ -326,9 +328,12 @@ function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
   trigger.setAttribute('aria-expanded', 'false')
   trigger.setAttribute('aria-controls', 'openfund-products')
   trigger.setAttribute('aria-label', pickRecord(locale, productCopy.menu))
-  const chevron = document.createElement('span')
-  chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '⌄'
-  trigger.append(chevron)
+  /* drawn icons, not text glyphs: a "⌄" glyph sits on the font baseline and
+     lands off-centre in the round button (and differs between Ubuntu and
+     Dastkhat). A 2×2 launcher grid says "product family"; the chevron turns. */
+  const svg = (cls: string, body: string) => `<svg class="${cls}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">${body}</svg>`
+  trigger.innerHTML = svg('product-switcher-grid', '<rect x="2" y="2" width="5" height="5" rx="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.6"/><rect class="is-accent" x="9" y="9" width="5" height="5" rx="2.5"/>')
+    + svg('product-switcher-chevron', '<path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>')
   const panel = document.createElement('div')
   panel.className = 'nav-dropdown product-menu'; panel.id = 'openfund-products'
   const heading = document.createElement('span'); heading.className = 'product-menu-heading'; heading.textContent = pickRecord(locale, productCopy.menu)

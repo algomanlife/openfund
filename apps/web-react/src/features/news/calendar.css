@@ -65,7 +65,12 @@
 .calendar-zone { padding: 2px 8px; border: 1px solid var(--cal-line); border-radius: 999px; font-size: 11px; }
 
 /* Events table */
-.calendar-scroll { flex: 1; min-height: 80px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--cal-line); border-radius: 12px; }
+/* position: relative makes the scroller the containing block of the
+   per-row screen-reader labels (.calendar-sr, position: absolute). Without
+   it they escaped the scroller's clipping, sat at their row's place down the
+   page and stretched the news page by the whole table's height, about 10,000
+   px of empty black below the footer (owner report 2026-12-07). */
+.calendar-scroll { position: relative; flex: 1; min-height: 80px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--cal-line); border-radius: 12px; }
 .calendar-scroll:focus-visible { outline: 2px solid var(--cal-mint); outline-offset: 2px; }
 .calendar-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 .calendar-table th, .calendar-table td { padding: 9px 12px; border-bottom: 1px solid var(--cal-line); text-align: start; vertical-align: middle; }
@@ -85,7 +90,7 @@
 .news-host[dir="ltr"] .calendar-table tbody tr[data-impact="high"] td:first-child { box-shadow: inset 3px 0 0 var(--cal-high); }
 .calendar-table time { display: block; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cal-text); }
 .calendar-dayname { display: block; font-size: 10.5px; color: var(--cal-mint); margin-bottom: 2px; }
-.calendar-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.calendar-sr { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .calendar-ccy {
   display: inline-block; min-width: 42px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
   color: var(--cal-text); background: color-mix(in srgb, var(--cal-text) 8%, transparent); border: 1px solid var(--cal-line); border-radius: 6px;

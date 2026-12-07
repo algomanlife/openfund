@@ -31,23 +31,37 @@ export default function ContactThreadLookup({ locale }: { locale: Locale }) {
     } catch { if (id === request.current) setError(tx(locale, T.unavailable)) }
     finally { if (id === request.current) setBusy(false) }
   }
+  /* One card: title and hint, the reference field with its button on the
+     same row, then a footer that separates "read only" from the wallet
+     action (owner report 2026-12-07: the button, note and wallet link were
+     stacked loosely with no hierarchy). */
   return <section className="co-section co-thread-lookup" aria-labelledby="thread-lookup-title">
-    <h2 id="thread-lookup-title">{tx(locale, T.title)}</h2>
-    <p id="thread-lookup-hint">{tx(locale, T.hint)}</p>
-    <form className="co-form" onSubmit={lookup} aria-describedby="thread-lookup-hint">
-      <label className="co-field"><span>{tx(locale, F.reference)}</span>
-        <input name="supportReference" dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={16} required value={reference}
-          onChange={event => { request.current++; setReference(event.target.value); setThread(null); setError(null); setBusy(false) }} />
-      </label>
-      <div className="co-actions start"><button className="button" type="submit" disabled={busy || !reference.trim()} aria-busy={busy}>
-        {tx(locale, busy ? T.loading : T.lookup)}
-      </button></div>
-    </form>
-    {error && <p className="co-error" role="alert">{error}</p>}
-    <p className="co-muted">{tx(locale, T.readOnly)}</p>
-    {session.status === 'authenticated'
-      ? <Link className="text-link" to={`/${locale}/inbox`}>{tx(locale, T.inbox)}</Link>
-      : <button className="text-link" type="button" onClick={() => (window as any).__ofOpenConnect?.()}>{tx(locale, T.connect)}</button>}
+    <div className="co-lookup-card">
+      <div className="co-lookup-head">
+        <span className="co-lookup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2.5 2.5 0 0 1 4 13.5z" /><path d="M8.5 9h7M8.5 12h4.5" /></svg></span>
+        <div>
+          <h2 id="thread-lookup-title">{tx(locale, T.title)}</h2>
+          <p id="thread-lookup-hint">{tx(locale, T.hint)}</p>
+        </div>
+      </div>
+      <form className="co-form co-lookup-form" onSubmit={lookup} aria-describedby="thread-lookup-hint">
+        <label className="co-field"><span>{tx(locale, F.reference)}</span>
+          <input name="supportReference" dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={16} required value={reference}
+            placeholder="OF-000000-XXXXXX"
+            onChange={event => { request.current++; setReference(event.target.value); setThread(null); setError(null); setBusy(false) }} />
+        </label>
+        <button className="button co-lookup-submit" type="submit" disabled={busy || !reference.trim()} aria-busy={busy}>
+          {tx(locale, busy ? T.loading : T.lookup)}
+        </button>
+      </form>
+      {error && <p className="co-error" role="alert">{error}</p>}
+      <div className="co-lookup-foot">
+        <p className="co-muted"><svg className="co-lookup-lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>{tx(locale, T.readOnly)}</p>
+        {session.status === 'authenticated'
+          ? <Link className="text-link co-lookup-connect" to={`/${locale}/inbox`}>{tx(locale, T.inbox)}</Link>
+          : <button className="text-link co-lookup-connect" type="button" onClick={() => (window as any).__ofOpenConnect?.()}>{tx(locale, T.connect)}</button>}
+      </div>
+    </div>
     {thread && <article className="co-public-thread" aria-live="polite" aria-label={tx(locale, T.conversation)}>
       <h3 dir="auto">{thread.subject}</h3>
       <p>{tx(locale, departments.find(d => d.key === thread.department)?.title)}{' · '}

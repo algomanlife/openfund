@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Site look fixes (owner review, 2026-12-07):
+  - the terminal header also folds into "More" when the menu or header overflows its box, so "More" no longer breaks onto two lines after a refresh;
+  - the product switcher button is a pill with a launcher icon; the Open Chart mark is redrawn (a price line rising out of the "O"), and the Open Bot mark is a circuit so it no longer looks like Open Trade;
+  - mega menu and drawer items line up on one grid (icon, title, description), with equal heights; every large card has the same rounded corners (an old dropdown link rule gave some cards 5px corners); the "New" badge has a glow like "Hot";
+  - the news page no longer scrolls on into a black area: the calendar's screen-reader labels were positioned against the page instead of the calendar;
+  - contact: the support request lookup is redesigned, and the two map buttons are the same size (a map rule also shrank their icons);
+  - heatmap: tile sizes use a square-root scale by default (a linear scale is still offered), and each group gets a minimum share, so small groups show their tiles; new colours and legend;
+  - transparency page redesign: a money flow diagram, live summary, section navigation, numbers that count up, a payout pipeline and the position equation, with entrance motion (off when the visitor prefers reduced motion).
+
 - Open Chart desktop-ready bar, timeframes, layouts and tab previews (owner request, 2026-12-07; the page is kept self-contained so a desktop (Electron) build can wrap it later):
   - the Open Chart bar shows only the Open Chart logo on its leading side, and the same day/night switch as the terminal;
   - the chart carries the terminal's Openfund mark ("O", hover reveals "Openfund · Chart by Openfund Data") in the plot's corner;

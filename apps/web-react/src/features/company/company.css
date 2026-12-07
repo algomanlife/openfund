@@ -106,9 +106,23 @@ html[data-theme=light] .co-error{color:#b3132e}
 .co-ref strong{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--white)}
 .co-address address{font-style:normal;color:var(--white);line-height:1.9;margin-bottom:10px}
 .co-map{margin:0}
-.co-map svg{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line)}
+/* the map illustration only: `.co-map svg` also matched the arrow icons in
+   the buttons below and blew them up to the map's width (owner report 2026-12-07) */
+.co-map>svg{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line)}
 .co-map figcaption{color:var(--muted);font-size:11px;margin-top:8px}
-.co-map-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:12px}
+.co-map-actions{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;max-inline-size:100%}
+.co-map-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-block-size:44px;padding:0 18px;border-radius:12px;white-space:nowrap;
+  font-size:13.5px;font-weight:500;text-decoration:none;color:var(--white);border:1px solid var(--line);background:color-mix(in srgb,var(--surface-2) 70%,transparent);
+  transition:border-color .2s,background-color .2s,color .2s,transform .2s}
+.co-map-link .of-arrow{inline-size:14px;block-size:14px;opacity:.7}
+.co-map-link-pin{flex:none;color:var(--mint)}
+.co-map-link.is-primary{color:#04140c;background:var(--mint);border-color:var(--mint)}
+.co-map-link.is-primary .co-map-link-pin{color:currentColor}
+.co-map-link:hover,.co-map-link:focus-visible{border-color:var(--mint);color:var(--mint);transform:translateY(-1px)}
+.co-map-link.is-primary:hover,.co-map-link.is-primary:focus-visible{color:#04140c;background:color-mix(in srgb,var(--mint) 88%,#fff)}
+.co-map-link:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media (max-width:560px){.co-map-actions{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.co-map-link,.co-map-link:hover{transition:none;transform:none}}
 .co-map-bg{fill:#050b08}
 .co-map-dot{fill:#82e7bd;opacity:.08}
 .co-map-minor line{stroke:#18241e;stroke-width:1.2}
@@ -175,7 +189,27 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
 .co-public-thread ol{list-style:none;padding:0;display:grid;gap:16px}
 .co-public-thread li{padding:16px;border:1px solid var(--line);border-radius:12px}
 .co-public-thread li p{white-space:pre-wrap;overflow-wrap:anywhere}
-.co-thread-lookup input{width:100%;max-width:28rem;min-height:44px}
+.co-thread-lookup input{width:100%;min-height:46px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+/* support lookup: one card, input and button on a row, read-only note and
+   the wallet action in a footer */
+.co-lookup-card{max-width:760px;margin-top:6px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 5%,var(--surface)),var(--surface) 60%)}
+.co-lookup-head{display:flex;align-items:flex-start;gap:14px}
+.co-lookup-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--mint);
+  background:color-mix(in srgb,var(--mint) 10%,transparent);border:1px solid color-mix(in srgb,var(--mint) 24%,transparent)}
+.co-thread-lookup .co-lookup-head h2{margin:2px 0 6px;font-size:clamp(20px,2.2vw,26px)}
+.co-lookup-head p{margin:0;color:var(--body);font-size:14px;line-height:1.85}
+.co-lookup-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-top:20px}
+.co-lookup-form .co-lookup-submit{min-block-size:46px;padding-inline:22px;margin:0;white-space:nowrap}
+.co-lookup-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.co-lookup-foot .co-muted{display:flex;align-items:flex-start;gap:8px;flex:1 1 320px;margin:0;font-size:12.5px}
+.co-lookup-lock{flex:none;margin-top:4px;color:var(--mint)}
+.co-thread-lookup .co-lookup-connect{display:inline-flex;align-items:center;justify-content:center;min-block-size:40px;padding:0 16px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--mint) 45%,var(--line));background:color-mix(in srgb,var(--mint) 8%,transparent);color:var(--mint);
+  font:inherit;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.co-thread-lookup .co-lookup-connect:hover{background:color-mix(in srgb,var(--mint) 16%,transparent);border-color:var(--mint)}
+.co-thread-lookup .co-lookup-connect:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media (max-width:560px){.co-lookup-form{grid-template-columns:minmax(0,1fr)}.co-lookup-form .co-lookup-submit{inline-size:100%}}
 .co-telegram-card{grid-area:telegram;border-style:dashed}
 .co-contact-teams h2,.co-form-card h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.35;margin:0 0 12px;color:var(--white)}
 #contact-form{scroll-margin-top:calc(85px + 1.25rem)}
@@ -215,7 +249,7 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
 /* location: full-width map with the address card floating over it */
 .co-location{max-width:none}
 .co-location-stage{position:relative;margin-top:12px}
-.co-location-stage .co-map svg{aspect-ratio:21/9}
+.co-location-stage .co-map>svg{aspect-ratio:21/9}
 .co-location-stage .co-address{position:absolute;inset-block-start:22px;inset-inline-end:22px;width:min(360px,42%);padding:18px 20px;border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));border-radius:14px;
   background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px -24px #000c}
 .co-location-stage .co-address h3{margin:0 0 6px;font-size:15px}
@@ -237,7 +271,7 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
   .co-dept-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .co-location-stage .co-map svg{aspect-ratio:16/10}
+  .co-location-stage .co-map>svg{aspect-ratio:16/10}
   .co-location-stage .co-address{position:static;width:auto;margin-top:12px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 }
 @media (max-width:560px){

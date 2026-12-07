@@ -51,9 +51,13 @@ export default function ShirazMap({ locale }: { locale: Locale }) {
       <text x="24" y="380" className="co-map-city">{tx(locale, c.city)}</text>
     </svg>
     <figcaption>{tx(locale, c.credit)}</figcaption>
+    {/* two matching buttons: same height, icon, one-line label and arrow */}
     <div className="co-map-actions">
-      <a className="button" href={osm} target="_blank" rel="noopener noreferrer">{tx(locale, c.openOsm)} <DirArrow kind="external" /></a>
-      <a className="text-link" href={google} target="_blank" rel="noopener noreferrer">{tx(locale, c.openGoogle)} <DirArrow kind="external" /></a>
+      {[[osm, c.openOsm, 'is-primary'], [google, c.openGoogle, '']].map(([href, label, tone]) =>
+        <a key={href as string} className={`co-map-link ${tone}`} href={href as string} target="_blank" rel="noopener noreferrer">
+          <svg className="co-map-link-pin" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M8 14.5s4.5-4.1 4.5-7.6a4.5 4.5 0 0 0-9 0c0 3.5 4.5 7.6 4.5 7.6z" /><circle cx="8" cy="6.9" r="1.6" /></svg>
+          <span>{tx(locale, label as typeof c.openOsm)}</span><DirArrow kind="external" />
+        </a>)}
     </div>
   </figure>
 }

@@ -82,8 +82,8 @@
 .of-radar-spark path { fill: none; stroke: var(--of-mint); stroke-width: 1.5; }
 
 /* heatmap */
-.of-heatmap { --hm-up: #2fbf86; --hm-down: #e0596a; --hm-flat: #1c2622; }
-html[data-theme=light] .of-heatmap { --hm-up: #0f9d63; --hm-down: #d23d4f; --hm-flat: #e7ece9; }
+.of-heatmap { --hm-up: #35e09a; --hm-up-deep: #1d7a55; --hm-down: #ff6b7d; --hm-down-deep: #8f2f3c; --hm-flat: #1c2622; }
+html[data-theme=light] .of-heatmap { --hm-up: #0b8a55; --hm-up-deep: #7fcfa8; --hm-down: #c42f43; --hm-down-deep: #ef9aa5; --hm-flat: #e7ece9; }
 .of-hm-toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px; }
 .of-hm-controls { min-inline-size: 0; }
 .of-hm-controls > summary { display: none; }
@@ -93,7 +93,7 @@ html[data-theme=light] .of-heatmap { --hm-up: #0f9d63; --hm-down: #d23d4f; --hm-
 .of-hm-notfound { font-size: .76rem; color: var(--r-down); padding-block-end: 8px; }
 .of-hm-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .of-hm-legend { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--of-muted); direction: ltr; }
-.of-hm-scale { inline-size: 96px; block-size: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--hm-down), var(--hm-flat), var(--hm-up)); border: 1px solid var(--of-line); }
+.of-hm-scale { inline-size: 120px; block-size: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--hm-down), var(--hm-down-deep) 25%, var(--hm-flat) 50%, var(--hm-up-deep) 75%, var(--hm-up)); border: 1px solid var(--of-line); }
 .of-hm-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .84rem; }
 .of-hm-crumbs button { padding: 4px 10px; border: 1px solid var(--of-line); border-radius: 8px; background: none; color: var(--of-text); font: inherit; cursor: pointer; }
 .of-hm-crumbs > span { display: inline-flex; align-items: center; gap: 6px; color: var(--of-muted); }
@@ -178,3 +178,25 @@ html[data-theme=light] .of-radar .is-down { color: #a8322b; }
 .of-heatmap .of-hm-tile, .of-heatmap .of-hm-tile[aria-pressed=true] { color: #f4faf6; }
 html[data-theme=light] .of-heatmap .of-hm-tile, html[data-theme=light] .of-heatmap .of-hm-tile[aria-pressed=true] { color: #0e1d15; }
 .of-heatmap .of-hm-more, .of-heatmap .of-hm-more[aria-pressed] { color: var(--of-text); }
+
+/* Heatmap polish (owner report 2026-12-07) -------------------------------
+   The terminal page header (.of-editorial) spans the main column; the radar
+   and heatmap body used their own 1440 px box with extra padding, so the
+   title and the content started at different edges. They now share the
+   main column's edges. */
+.of-terminal .of-radar { max-inline-size: none; padding-inline: 0; }
+/* labels stay readable on any tile colour */
+.of-heatmap .of-hm-tile b, .of-heatmap .of-hm-tile span, .of-heatmap .of-hm-tile small { text-shadow: 0 1px 2px #0008; }
+html[data-theme=light] .of-heatmap .of-hm-tile :is(b, span, small) { text-shadow: none; }
+.of-heatmap .of-hm-tile { border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.of-heatmap .of-hm-tile:hover { filter: brightness(1.12); }
+.of-heatmap .of-hm-tile.is-compact b { font-size: .66rem; letter-spacing: 0; }
+/* a group header never loses its title: it ellipsises, the count stays */
+.of-heatmap .of-hm-ghead { border-radius: 6px 6px 0 0; padding-inline: 10px; }
+.of-heatmap .of-hm-ghead > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.of-heatmap .of-hm-ghead > small { flex: none; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--of-text) 8%, transparent); }
+.of-heatmap .of-hm-ghead:not(:disabled):hover { color: var(--of-mint, #82e7bd); }
+.of-heatmap .of-hm-more { display: grid; place-content: center; gap: 2px; }
+.of-heatmap .of-hm-more b { font-size: .95rem; }
+.of-heatmap .of-hm-more:hover { border-color: var(--of-mint, #82e7bd); }
+@media (prefers-reduced-motion: reduce) { .of-heatmap .of-hm-tile { transition: none; } }

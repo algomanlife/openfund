@@ -102,8 +102,13 @@ export default function TerminalShell({ product }: { product: Product }) {
         const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
         return kids.reduce((sum, kid) => sum + kid.getBoundingClientRect().width, 0) + gap * Math.max(0, kids.length - 1);
       }
-      return el.getBoundingClientRect().width;
+      /* an item the row has already squeezed reports its squeezed box; its
+         scrollWidth is the width its content actually needs */
+      return Math.max(el.getBoundingClientRect().width, (el as HTMLElement).scrollWidth || 0);
     };
+    /* true when content spills out of its box: the direct signal that tabs
+       would overlap the account box, independent of the width sum above */
+    const spills = (el: HTMLElement | null) => !!el && el.scrollWidth > el.clientWidth + 1;
     const measure = () => {
       frame = 0;
       root.classList.remove("of-nav-collapsed");
@@ -112,7 +117,8 @@ export default function TerminalShell({ product }: { product: Product }) {
       const gap = parseFloat(style.columnGap) || 0;
       const items = [...top.children].filter(shown);
       const needed = items.reduce((sum, el) => sum + contentWidth(el), 0) + gap * Math.max(0, items.length - 1);
-      if (needed > top.clientWidth - pad + 1) root.classList.add("of-nav-collapsed");
+      const nav = top.querySelector<HTMLElement>("#terminal-navigation");
+      if (needed > top.clientWidth - pad + 1 || spills(nav) || spills(top)) root.classList.add("of-nav-collapsed");
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
     /* Re-measure whenever any header item changes width, not only the row:
