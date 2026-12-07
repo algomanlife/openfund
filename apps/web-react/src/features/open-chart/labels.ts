@@ -10,6 +10,7 @@ export const OC_LABELS = {
   close: text('Close tab', 'بستن تب'),
   change: text('Change symbol', 'تغییر نماد'),
   limit: text('Up to 12 tabs', 'حداکثر ۱۲ تب'),
+  seen: text('Last seen', 'آخرین بازدید'),
   guest: text('Not saved. Connect your wallet to save tabs, indicators and drawings.', 'ذخیره نمی‌شود. برای ذخیرهٔ تب‌ها، اندیکاتورها و ترسیم‌ها کیف پولت را وصل کن.'),
   guestShort: text('Not saved', 'ذخیره نمی‌شود'),
   hydrating: text('Loading your charts…', 'در حال بارگذاری نمودارهای تو…'),

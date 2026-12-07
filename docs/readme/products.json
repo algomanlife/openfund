@@ -103,7 +103,8 @@
       "highlights": [
         "The terminal's Vela chart with up to 12 symbol tabs",
         "No sign-up; a signed-in wallet saves tabs, indicators, drawings",
-        "Route /:locale/openchart; the terminal's chart; symbol search with logos"
+        "Route /:locale/openchart; the terminal's chart; symbol search with logos",
+        "Any timeframe, multi-chart layouts and tab previews"
       ],
       "where": "openfi.cloud/en/openchart",
       "href": "https://openfi.cloud/en/openchart"
