@@ -36,3 +36,21 @@ test('an empty Render response body (restart answers 202 with no body) is null, 
   assert.deepEqual(parseRenderBody('{"key":"DB_CONNECTION_STRING"}'), { key: 'DB_CONNECTION_STRING' })
   assert.throws(() => parseRenderBody('<html>'), SyntaxError)
 })
+
+test('apply refuses to start without a passing backup drill from the last 24 hours', async () => {
+  const { checkBackupDrill } = await import('../db-roles-production.mjs')
+  const now = Date.parse('2026-12-07T20:00:00Z')
+  const sha = 'a'.repeat(64)
+  assert.deepEqual(checkBackupDrill({ sha256: sha.toUpperCase(), at: '2026-12-07T18:00:00.000Z' }, now), { sha256: sha, drillAt: '2026-12-07T18:00:00.000Z' })
+  assert.throws(() => checkBackupDrill({ sha256: '', at: '2026-12-07T18:00:00Z' }, now), /backup_drill_sha256/)
+  assert.throws(() => checkBackupDrill({ sha256: 'abc', at: '2026-12-07T18:00:00Z' }, now), /backup_drill_sha256/)
+  assert.throws(() => checkBackupDrill({ sha256: sha, at: '' }, now), /backup_drill_at/)
+  assert.throws(() => checkBackupDrill({ sha256: sha, at: 'yesterday' }, now), /backup_drill_at/)
+  assert.throws(() => checkBackupDrill({ sha256: sha, at: '2026-12-06T19:59:00Z' }, now), /older than 24 hours/)
+  assert.throws(() => checkBackupDrill({ sha256: sha, at: '2026-12-07T21:00:00Z' }, now), /future/)
+  const src = fs.readFileSync(new URL('../db-roles-production.mjs', import.meta.url), 'utf8')
+  /* the drill check runs before anything reads credentials or changes production */
+  assert.ok(src.indexOf('checkBackupDrill({ sha256: process.env') < src.indexOf("byName('postgres'"))
+  const wf = fs.readFileSync(new URL('../../../.github/workflows/db-roles-production.yml', import.meta.url), 'utf8')
+  assert.match(wf, /BACKUP_DRILL_SHA256: \$\{\{ inputs\.backup_drill_sha256 \}\}/)
+})
