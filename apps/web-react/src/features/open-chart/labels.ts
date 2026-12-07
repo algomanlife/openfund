@@ -48,6 +48,7 @@ export const PICKER_LABELS = {
 export const PANEL_LABELS = {
   rail: text('Chart panels', 'پنل‌های نمودار'),
   closePanel: text('Close panel', 'بستن پنل'),
+  resize: text('Resize panel', 'تغییر اندازهٔ پنل'),
   watchlist: text('Watchlist', 'واچ‌لیست'),
   calendar: text('Economic calendar', 'تقویم اقتصادی'),
   pine: text('Pine Editor', 'ویرایشگر پاین'),

@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "note": "Open Chart app installers offered by the web version's Download app menu (appDownloads.ts). Only assets of a published open-chart-v* GitHub release belong here.",
+  "releases": []
+}

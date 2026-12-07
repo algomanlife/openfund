@@ -4875,5 +4875,12 @@
   "Treasury": "الخزانة",
   "approved": "معتمد",
   "requests": "طلبات",
-  "Position": "المركز المالي"
+  "Position": "المركز المالي",
+  "Back to Openfund": "العودة إلى Openfund",
+  "Download app": "تنزيل التطبيق",
+  "Not published yet": "لم يُنشر بعد",
+  "Open Chart app": "تطبيق Open Chart",
+  "Resize panel": "تغيير حجم اللوحة",
+  "by Openfund": "من Openfund",
+  "not signed yet: your system warns before opening it": "غير موقّع بعد: سيحذّرك نظامك قبل فتحه"
 }

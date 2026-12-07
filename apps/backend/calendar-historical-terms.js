@@ -21,6 +21,7 @@ export const historicalTerms = {
   'Wholesale Inventories': ['موجودی عمده‌فروشی','مخزونات الجملة','Запасы оптовой торговли','批发库存','Inventarios mayoristas','Stocks des grossistes','Großhandelslagerbestände'],
   'Autumn Forecast Statement': ['بیانیه پیش‌بینی پاییزی','بيان توقعات الخريف','Осеннее прогнозное заявление','秋季预测声明','Declaración de previsiones de otoño','Déclaration des prévisions d’automne','Herbstprognoseerklärung'],
   'Annual Budget Release': ['انتشار بودجه سالانه','إصدار الميزانية السنوية','Публикация годового бюджета','年度预算发布','Publicación del presupuesto anual','Publication du budget annuel','Veröffentlichung des Jahreshaushalts'],
+  'Mid-Year Economic and Fiscal Outlook': ['چشم‌انداز اقتصادی و مالی میان‌سال','التوقعات الاقتصادية والمالية لمنتصف العام','Экономический и бюджетный прогноз на середину года','年中经济和财政展望','Perspectivas económicas y fiscales de mitad de año','Perspectives économiques et budgétaires de mi-année','Wirtschafts- und Haushaltsausblick zur Jahresmitte'],
   'Leading Index': ['شاخص پیشرو','المؤشر الرائد','Опережающий индекс','领先指数','Índice adelantado','Indice avancé','Frühindikator'],
   'Overnight Rate': ['نرخ بهره شبانه','سعر الفائدة لليلة واحدة','Ставка овернайт','隔夜利率','Tipo de interés a un día','Taux au jour le jour','Tagesgeldsatz'],
   'Monetary Policy Report': ['گزارش سیاست پولی','تقرير السياسة النقدية','Отчёт о денежной политике','货币政策报告','Informe de política monetaria','Rapport de politique monétaire','Geldpolitischer Bericht'],
