@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           npm run icons
-          node scripts/package.mjs $BUILDER_ARCH
+          node scripts/package.mjs ${BUILDER_ARCH:+"$BUILDER_ARCH"}
       - name: Artifact name
         id: meta
         shell: bash
