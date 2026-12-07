@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open Chart volume, tab reordering, watchlist, economic calendar and Pine Editor (owner request, 2026-12-07):
+  - the Volume indicator now draws real bars: Open Oracle candles carry the USD volume traded on the joined venues that publish trade candles (Hyperliquid, dYdX). Markets no joined venue trades (for example forex) show no volume; nothing is derived from prices;
+  - symbol tabs can be dragged to a new place in the bar (or moved with Alt + arrow keys); the order is saved with the tabs;
+  - a rail on the chart's side opens three panels. Watchlist: lists with last price and 24h change, All / Gainers / Losers, and the active symbol's 24h range, open, high, low, volume and upcoming calendar events. Economic calendar: the Openfund news calendar (Forex Factory) in the page language, with a day strip, impact and Actual / Forecast / Prior. Pine Editor: write a Pine Script indicator, add it to the chart and read the compile and run logs;
+  - a connected wallet saves its watchlists and Pine scripts; a guest's lists and draft last for the visit.
+
 - Open Chart desktop-ready bar, timeframes, layouts and tab previews (owner request, 2026-12-07; the page is kept self-contained so a desktop (Electron) build can wrap it later):
   - the Open Chart bar shows only the Open Chart logo on its leading side, and the same day/night switch as the terminal;
   - the chart carries the terminal's Openfund mark ("O", hover reveals "Openfund · Chart by Openfund Data") in the plot's corner;
