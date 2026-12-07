@@ -111,8 +111,8 @@
     "js-yaml": "^4.1.0",
     "jsdom": "27.4.0",
     "markdownlint-cli2": "0.24.2",
-    "mermaid": "12.4.0",
-    "playwright": "^1.65.1"
+    "mermaid": "12.4.1",
+    "playwright": "^1.65.2"
   },
   "overrides": {
     "markdownlint": {
