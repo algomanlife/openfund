@@ -361,8 +361,19 @@ async function walletDisclosureFits(page){
     const dialog=page.getByRole('dialog');
     const chip=page.locator('header .rk-wrap:not([aria-hidden="true"]) .rk-chip-connect:enabled');
     await page.waitForLoadState('load');
-    for(let attempt=0;attempt<8&&!await dialog.isVisible();attempt++){await chip.waitFor({timeout:15000});await chip.click();await dialog.waitFor({timeout:8000}).catch(()=>{});}
-    await dialog.waitFor();
+    /* click again only when no dialog is mounted at all: on a slow runner the
+       first click's dialog can still be mounting after 8 s, and a second click
+       then lands on it (or its toggle) and closes it again */
+    const anyDialog=page.locator('[role="dialog"]');
+    /* a loaded runner can also re-mount the header just after the click and
+       drop the picker: only continue once the dialog has stayed open 1.5 s */
+    const dialogStaysOpen=async()=>{for(let t=0;t<10;t++){if(!await dialog.isVisible())return false;await page.waitForTimeout(150);}return true};
+    for(let attempt=0;attempt<8;attempt++){
+      if(!await anyDialog.count()){await chip.waitFor({timeout:15000});await chip.click();}
+      await dialog.waitFor({state:'visible',timeout:8000}).catch(()=>{});
+      if(await dialogStaysOpen())break;
+    }
+    await dialog.waitFor({state:'visible'});
     await page.waitForTimeout(300);
     checkGeometry(`${surface}/${locale}/${theme}: wallet failure keeps header bounded`,await settledHeaderGeometry(page,surface==='terminal'));
     check(`${surface}/${locale}/${theme}: native wallet modal palette`,await dialog.evaluate(el=>getComputedStyle(el).filter)==='none');
