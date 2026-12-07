@@ -401,6 +401,11 @@ function createVelaProvider(){
       if (tail && (!tails.has(key) || tail.time >= tails.get(key).time)) tails.set(key, tail);
       return result;
     },
+    /* optional — the legend's symbol logo (Open Chart publishes __ofSymbolLogo;
+       elsewhere Vela keeps its monogram) */
+    resolveSymbolIcon(symbol){
+      try { return typeof global.__ofSymbolLogo === 'function' ? global.__ofSymbolLogo(symbol && symbol.ticker) : undefined; } catch(e){ return undefined; }
+    },
     /* optional — full verified symbol list (488 markets) */
     async listSymbols(){
       const list = await marketList(true);

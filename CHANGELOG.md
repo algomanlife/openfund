@@ -3,6 +3,17 @@
 ## Unreleased
 
 - Database roles switch (OF-2026-11-12): the owner-dispatched *Production database roles* workflow now refuses `apply` without the evidence (SHA-256 and time) of a passing `scripts/ops/backup-drill.mjs` run from the last 24 hours, checked before any credential is read. `docs/security/DATABASE_ROLES.md` has a step-by-step owner runbook (drill, plan, apply with the exact confirmation, probe login, restore on error, drift check, record). Not run in production; the finding stays open.
+- Economic calendar: curated translations for the new Forex Factory title "Mid-Year Economic and Fiscal Outlook" in all seven translated locales (the locale gate failed on it as untranslated English).
+- Open Chart (owner review, 2026-12-07):
+  - the chart side stays English and left to right in every language, like the chart itself: the watchlist, economic calendar and Pine Editor panels and their rail; the language changes only the app bar. The rail is always on the right;
+  - the side panels can be resized by dragging their left edge (or with the arrow keys on it); each panel's width is remembered;
+  - everything under the app bar uses Vela's own colours (chart, toolbars, drawing bar, rail and panels); the app bar keeps the Openfund theme;
+  - switching between dark and light now changes the chart at once: the chart document ignored the theme message (inside the chart frame `location.origin` is `"null"`);
+  - the chart legend shows the market's logo (coin logos, company marks, and both flags for a currency pair);
+  - the timeframe menu is a grid as in the owner's reference: a typed entry ("22m, 3h, 2D"), Minutes 1m 5m 15m 30m, Hours 1h 2h 4h, Days and up 1D 1W 1M, and key hints. Enter charts a typed timeframe for the visit; Shift+Enter also pins it to the wallet's menu;
+  - dragging a tab moves it with the pointer while the other tabs slide aside;
+  - the web version has a back button to the Openfund site, "by Openfund" under the logo in the page language, and a Download app menu (macOS, Windows, Linux, Android; iOS coming soon) that recommends the visitor's system and links only to published Open Chart installers. Inside the Open Chart app, back, Enter Terminal and Download app are not shown.
+- Openfund Pay watcher: failed every run in production with "JSON is not a valid request object" (-32600). The chain RPC caps the `eth_getLogs` block range below `PAYMENT_WATCHER_MAX_RANGE`, and the reorg rescan made each window wider. A rejected range is now halved and retried (kept per chain for an hour), the reorg window is rescanned once per run, and the failure log names the chain.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
