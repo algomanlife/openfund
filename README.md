@@ -349,6 +349,7 @@ for each part is in the [engineering reference](docs/development/ENGINEERING_REF
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/web-react/` | Website, shared Web Terminal, wallet UI, tools, CMS adapters, locales |
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/backend/` | API, sessions, Prop engine and evaluation, payments, rewards, migrations |
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/open-trade/` | Open Trade Electron desktop app, packaging and acceptance |
+| <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/open-chart-app/` | Open Chart Electron desktop app (the site's Open Chart page in a sandboxed window) |
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/backstage/` | Owner operations console plus Directus schema utilities |
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/terminal/` | Ownership boundary for the terminal (no separate service) |
 | <img src="docs/assets/readme/icons/apps.svg" width="18" height="18" alt="apps icon" /> | `apps/web/` | Ownership boundary for the public web (not deployed alone) |

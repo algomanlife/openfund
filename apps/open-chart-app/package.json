@@ -1,0 +1,21 @@
+{
+  "name": "open-chart-app",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Open Chart by Openfund: the chart as a desktop app (macOS, Windows, Linux)",
+  "author": "Openfund",
+  "homepage": "https://openfi.cloud/en/openchart",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "dev": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "package": "npm run icons && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  }
+}

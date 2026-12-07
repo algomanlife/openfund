@@ -1,0 +1,44 @@
+# Open Chart desktop installers (scripts/package.mjs). Internal builds are
+# unsigned and named "internal-unsigned": macOS and Windows warn on first
+# launch until owner signing credentials (Developer ID, Authenticode) exist.
+appId: cloud.openfund.openchart
+productName: Open Chart
+copyright: Copyright © Openfund
+asar: true
+npmRebuild: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/**
+  - package.json
+  - '!node_modules/**'
+artifactName: Open-Chart-${version}-internal-unsigned-${os}-${arch}.${ext}
+mac:
+  category: public.app-category.finance
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  icon: build/icon.png
+  hardenedRuntime: true
+  identity: null
+  notarize: false
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  shortcutName: Open Chart
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+linux:
+  target: [AppImage, deb]
+  category: Finance
+  icon: build/icon.png
+  maintainer: Openfund
+  synopsis: Open Chart by Openfund
+  description: Open Chart by Openfund, the Openfund chart with symbol tabs, any timeframe and multi-chart layouts.
+publish: null
