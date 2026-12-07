@@ -88,7 +88,7 @@ export default function RadarPage() {
     ['positions', t('پوزیشن‌های نهنگ‌ها', 'Whale positions')],
     ['leaderboard', t('لیدربورد', 'Leaderboard')],
   ]
-  const openChart = (symbol: string) => { chartLink(symbol); navigate(route(locale, product, 'chart')) }
+  const openChart = (symbol: string) => { chartLink(symbol); navigate(route(locale, product, 'openchart')) }
   const sideLabel = (s: string) => (s === 'long' || s === 'buy' ? t('خرید', 'Long') : t('فروش', 'Short'))
 
   return <div className="of-radar">

@@ -8,7 +8,6 @@ export const primary: Readonly<Record<Product, ReadonlyArray<readonly [id: strin
   prop: [
     ["dashboard", "داشبورد", "Dashboard"],
     ["trade", "ترمینال پراپ", "Prop Terminal"],
-    ["chart", "چارت", "Chart"],
     ["openchart", "اوپن چارت", "Open Chart"],
     ["radar", "رادار معاملات", "Trade Radar"],
     ["heatmap", "نقشه حرارتی بازار", "Heatmap"],
@@ -22,7 +21,6 @@ export const primary: Readonly<Record<Product, ReadonlyArray<readonly [id: strin
   perpetual: [
     ["dashboard", "داشبورد", "Dashboard"],
     ["trade", "ترمینال پرپچوال", "Perpetual Terminal"],
-    ["chart", "چارت", "Chart"],
     ["openchart", "اوپن چارت", "Open Chart"],
     ["radar", "رادار معاملات", "Trade Radar"],
     ["heatmap", "نقشه حرارتی بازار", "Heatmap"],

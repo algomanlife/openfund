@@ -115,11 +115,29 @@ export default function TerminalShell({ product }: { product: Product }) {
       if (needed > top.clientWidth - pad + 1) root.classList.add("of-nav-collapsed");
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    /* Re-measure whenever any header item changes width, not only the row:
+       the wallet button, the account box, a late font or stylesheet can widen
+       the content after the first measure, and the row then overflowed with
+       "More" pushed out of line (owner report 2026-12-07). measure() toggles
+       the class within one frame, so the observers settle after one pass. */
     const resize = new ResizeObserver(schedule);
-    resize.observe(top);
+    const observeItems = () => {
+      resize.disconnect();
+      resize.observe(top);
+      for (const el of top.querySelectorAll(":scope > *, #terminal-navigation > *")) resize.observe(el);
+    };
+    const mutations = new MutationObserver(() => { observeItems(); schedule(); });
+    mutations.observe(top, { childList: true, subtree: true, characterData: true });
+    observeItems();
+    const onLoad = (event: Event) => { if (event.target instanceof HTMLLinkElement || event.target === window) schedule(); };
+    document.addEventListener("load", onLoad, true);
+    window.addEventListener("load", onLoad);
     void document.fonts?.ready.then(schedule);
     schedule();
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); };
+    return () => {
+      cancelAnimationFrame(frame); resize.disconnect(); mutations.disconnect();
+      document.removeEventListener("load", onLoad, true); window.removeEventListener("load", onLoad);
+    };
   }, [locale, pathname, messages]);
   useEffect(() => {
     let active = true;
@@ -163,7 +181,7 @@ export default function TerminalShell({ product }: { product: Product }) {
   const accountsPath = route(locale, product, "journal");
   const accountsHref = accountsPath + (accountsPath.includes("?") ? "&" : "?") + "section=accounts";
   /* top-level tabs; Trade Radar and Heatmap sit beside the chart */
-  const TOP_LEVEL = ["dashboard", "trade", "chart", "openchart", "radar", "heatmap", "portfolio"];
+  const TOP_LEVEL = ["dashboard", "trade", "openchart", "radar", "heatmap", "portfolio"];
   /* the current page lives in the More list: underline "More" like a tab */
   const moreActive = !TOP_LEVEL.includes(page) && page !== "journal" && primary[product].some(([id]) => id === page);
   const navigation = (
@@ -212,7 +230,7 @@ export default function TerminalShell({ product }: { product: Product }) {
     >
       {product === "prop" && context.data?.state?.account && <TradingBridge pricing={context.data?.pricing} accountId={context.data.accountRef}/> }
       <div
-        className={`of-terminal of-terminal-compact ${page === "trade" || page === "chart" || page === "openchart" ? "of-terminal-trading" : ""} ${page === "dashboard" ? "of-dashboard-page" : ""}`}
+        className={`of-terminal of-terminal-compact ${page === "trade" || page === "openchart" ? "of-terminal-trading" : ""} ${page === "dashboard" ? "of-dashboard-page" : ""}`}
         dir={dirOf(locale)}
         data-product={product}
       >
@@ -285,7 +303,7 @@ export default function TerminalShell({ product }: { product: Product }) {
           </div>}</ReleaseStatus>
         </header>
         <main id="terminal-main" tabIndex={-1} className="of-terminal-main">
-          {page !== "trade" && page !== "chart" && page !== "openchart" && (
+          {page !== "trade" && page !== "openchart" && (
             <p className="of-product-identity" data-product={product}>
               <b>{product === "prop"
                 ? t("اوپن‌فاند پراپ — ارزیابی شبیه‌سازی‌شده", "Openfund Prop — Simulated evaluation")
@@ -295,8 +313,8 @@ export default function TerminalShell({ product }: { product: Product }) {
                 : t("فقط خواندنی · Arbitrum One · اجرای سفارش غیرفعال است.", "Read-only · Arbitrum One · Order execution is disabled.")}</span>
             </p>
           )}
-          {page !== "trade" && page !== "chart" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial page={page} />}
-          {page !== "trade" && page !== "chart" && page !== "openchart" && context.error && (
+          {page !== "trade" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial page={page} />}
+          {page !== "trade" && page !== "openchart" && context.error && (
             <div role="alert" className="of-error">
               {t("دریافت حساب ناموفق بود.", "Account could not be loaded.")}{" "}
               <button onClick={() => setRevision((x) => x + 1)}>

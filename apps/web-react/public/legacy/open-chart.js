@@ -123,6 +123,17 @@
     activate(id);
   }
 
+  /* open a market from another page (Radar, Heatmap, Markets): its tab if
+     one is open, else a new tab, else the active tab when all are in use */
+  function open(symbol) {
+    const wanted = bare(symbol);
+    if (!SYMBOL_RE.test(wanted)) return;
+    const tab = model.tabs.find(t => t.symbol === wanted);
+    if (tab) activate(tab.id);
+    else if (model.tabs.length < MAX_TABS) add(wanted);
+    else setSymbol(wanted);
+  }
+
   /* the symbol search picked a market for the active tab */
   function setSymbol(symbol) {
     const next = bare(symbol);
@@ -205,7 +216,11 @@
     renderStatus();
     renderTabs();
     mount(model.tabs.find(t => t.id === model.active) || model.tabs[0]);
+    /* the one-shot handshake of the Radar, Heatmap and Markets links */
+    let wanted = null;
+    try { wanted = sessionStorage.getItem('of-terminal-symbol'); if (wanted) sessionStorage.removeItem('of-terminal-symbol'); } catch (e) {}
+    if (wanted) open(wanted);
   });
 
-  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, close, activate, setSymbol, refresh: renderTabs };
+  global.__openChart = { get model() { return JSON.parse(JSON.stringify(model)); }, add, open, close, activate, setSymbol, refresh: renderTabs };
 })(window);

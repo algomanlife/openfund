@@ -220,9 +220,9 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       await page.screenshot({ path: path.join(OUT, name + '.png') })
       await context.close()
     }
-    /* the chart and trading terminal still work */
+    /* the terminal chart (Open Chart, which replaced the Chart tab) still works */
     {
-      const { context, page } = await open('/en/prop/chart', 1440, 900, 'dark', { fixtures: false })
+      const { context, page } = await open('/en/prop/openchart', 1440, 900, 'dark', { fixtures: false })
       await page.waitForTimeout(6000)
       const frame = await page.evaluate(() => { const f = document.querySelector('iframe'); const r = f?.getBoundingClientRect(); return r ? { w: Math.round(r.width), h: Math.round(r.height) } : null })
       ok('the chart route still renders its chart frame', frame && frame.w > 400 && frame.h > 250, JSON.stringify(frame))

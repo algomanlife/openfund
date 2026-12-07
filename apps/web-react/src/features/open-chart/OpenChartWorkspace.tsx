@@ -102,9 +102,17 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   }, [picker])
 
   return <div className={`oc-workspace ${className}`} dir={dirOf(locale)}>
-    {/* left to right in every locale, like the chart toolbar under it */}
-    <div className="oc-appbar" dir="ltr">
+    {/* follows the locale like the site and terminal headers (right to left
+       in Persian and Arabic); tickers and figures stay left to right */}
+    <div className="oc-appbar">
       {lead}
+      {/* symbol search, always visible (as in desktop chart apps): changes the
+         active tab's market; "/" opens it too */}
+      <button type="button" className="oc-search" aria-haspopup="dialog" title={`${(P as Record<string, string>).title} (/)`} disabled={!snap} onClick={() => setPicker('change')}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10.4 10.4 14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+        <span className="oc-search-text">{(P as Record<string, string>).search}</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
       <div ref={strip} className="oc-tabs" role="tablist" aria-label={L.tabs}>
         {tabs.map((tab, index) => {
           const row = bySymbol.get(tab.symbol)
@@ -139,7 +147,7 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
     </div>
     <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
       onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
-    {picker && <SymbolPicker labels={P} current={picker === 'change' ? active?.symbol : undefined} initialQuery={initialQuery}
+    {picker && <SymbolPicker labels={P} dir={dirOf(locale)} current={picker === 'change' ? active?.symbol : undefined} initialQuery={initialQuery}
       onClose={() => { setPicker(null); setInitialQuery(''); if (active) focusTab(active.id) }}
       onSelect={symbol => {
         if (picker === 'add') api()?.add(symbol); else api()?.setSymbol(symbol)
