@@ -176,10 +176,14 @@ test('Open Chart is routed in every locale and reachable from the switcher and t
   for (const b of resources) assert.ok(b.title.fa && b.title.en && b.body.fa && b.body.en && b.cta.fa && b.cta.en)
 })
 
-test('timeframes: more presets, any typed count, saved per wallet', () => {
+test('timeframes: the reference grid, any typed count, pinned per wallet', () => {
   const app = read('../public/legacy/open-chart.js')
-  assert.match(app, /const TIMEFRAMES = \['1', '3', '5', '15', '30', '45', '60', '120', '180', '240', 'D', '2D', '3D', 'W', 'M'\]/)
-  assert.match(app, /W\.saveDoc\('timeframes'/, "typed timeframes join the wallet's menu")
+  /* owner reference 2026-12-07: MINUTES 1m 5m 15m 30m · HOURS 1h 2h 4h · DAYS AND UP 1D 1W 1M */
+  assert.match(app, /const TIMEFRAMES = \['1', '5', '15', '30', '60', '120', '240', 'D', 'W', 'M'\]/)
+  assert.match(app, /W\.saveDoc\('timeframes'/, "Shift+Enter pins a typed timeframe to the wallet's menu")
+  assert.match(app, /useTyped\(typed, pin\)/, 'Enter charts it, Shift+Enter charts and pins')
+  assert.match(app, /chart it[\s\S]*chart and pin[\s\S]*move/, 'the key hints under the grid')
+  assert.match(read('../public/legacy/open-chart.css'), /ul\.vela-menu\.oc-tf-grid\{display:grid;grid-template-columns:repeat\(4,/)
   assert.match(app, /Type any timeframe: 22m, 3h, 2D/)
   const adapter = read('../public/legacy/gains-adapter.js')
   assert.match(adapter, /minutes > 30 \* 1440/, 'typed timeframes stop at 30 days')
@@ -235,4 +239,49 @@ test('side panels: watchlist, economic calendar and Pine editor, saved to the wa
   const { W } = workspace({ user: 'u-1' })
   assert.equal(W.saveDoc('watchlist', { lists: [] }), true)
   assert.equal(W.saveDoc('scripts', { list: [] }), true)
+})
+
+test('Open Chart: Vela theme under the app bar, English chart side, theme messages accepted in the srcdoc frame', () => {
+  const bridge = read('../public/legacy/vela-bridge.js')
+  assert.match(bridge, /background: '#151619', textColor: '#B2B5BE', gridColor: '#20222C'/, "Vela's own dark palette")
+  assert.match(read('../public/legacy/open-chart.js'), /palette: 'vela'/)
+  /* a srcdoc document's location.origin is "null": the theme message is matched on self.origin */
+  assert.match(read('../public/legacy/open-chart.js'), /e\.origin !== global\.origin/)
+  const ws = read('../src/features/open-chart/OpenChartWorkspace.tsx')
+  assert.match(ws, /tx\('en', v\)/, 'panel labels stay English in every locale')
+  assert.match(ws, /className="oc-body" dir="ltr" lang="en"/, 'the panel rail stays on the right in RTL locales')
+  assert.match(read('../src/features/open-chart/panels/SidePanels.tsx'), /role="separator" aria-orientation="vertical"/, 'panels resize from their edge')
+})
+
+test('Open Chart: legend logos from the market logo set; currency pairs as two flags', () => {
+  const boot = read('../public/legacy/open-chart-boot.js')
+  const g = {}
+  const doc = { getElementById: () => ({ textContent: JSON.stringify({ locale: 'en', logos: { crypto: { BTC: 'crypto/btc.svg' }, flags: { EUR: 'flags/eu.svg', USD: 'flags/us.svg' }, brands: { AAPL: 'brands/apple.svg' } } }) }) }
+  new Function('window', 'document', boot)(g, doc)
+  assert.equal(g.__ofSymbolLogo('BTC/USD'), 'assets/symbols/crypto/btc.svg')
+  assert.equal(g.__ofSymbolLogo('openoracle:EUR/USD'), 'assets/symbols/flags/eu.svg#pair=flags/us.svg')
+  assert.equal(g.__ofSymbolLogo('AAPL/USD'), 'assets/symbols/brands/apple.svg')
+  assert.equal(g.__ofSymbolLogo('XAU/USD'), undefined)
+  assert.match(read('../public/legacy/gains-adapter.js'), /resolveSymbolIcon\(symbol\)/)
+})
+
+test('Open Chart app bar: web-only controls, app detection and reviewed download links', async () => {
+  const page = read('../src/features/open-chart/OpenChartPage.tsx')
+  assert.match(page, /\{!app && <AppDownloadMenu/)
+  assert.match(page, /\{!app && <Link className="oc-bar-btn is-primary"/, 'no Enter Terminal inside the app')
+  assert.match(page, /byline: text\('by Openfund', 'محصولی از اوپن‌فاند'\)/)
+  const src = read('../src/features/open-chart/appDownloads.ts').replace(/^import manifest.*$/m, 'const manifest = { releases: [] }')
+  /* Node strips the (erasable) types of a .ts module */
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path')
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'oc-dl-')), 'appDownloads.ts')
+  fs.writeFileSync(file, src)
+  const m = await import(file)
+  assert.equal(m.inOpenChartApp('Mozilla/5.0 Chrome/140 Electron/45 OpenChartDesktop/0.1.0'), true)
+  assert.equal(m.inOpenChartApp('Mozilla/5.0 (Macintosh) Chrome/140'), false)
+  assert.equal(m.detectPlatform('Mozilla/5.0 (Linux; Android 15) Chrome/140'), 'android')
+  assert.equal(m.detectPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)'), 'windows')
+  const ok = { platform: 'android', version: '0.1.0', architecture: 'universal', format: 'apk', bytes: 10, tag: 'open-chart-v0.1.0', file: 'Open-Chart-0.1.0.apk', sha256: 'a'.repeat(64), downloadUrl: 'https://github.com/algomanlife/openfund/releases/download/open-chart-v0.1.0/Open-Chart-0.1.0.apk' }
+  assert.ok(m.validatedAppRelease(ok))
+  assert.equal(m.validatedAppRelease({ ...ok, downloadUrl: 'https://example.com/Open-Chart-0.1.0.apk' }), null, 'only Openfund release assets')
+  assert.equal(m.validatedAppRelease({ ...ok, platform: 'ios', format: 'ipa', file: 'x.ipa' }), null, 'iOS is coming soon')
 })

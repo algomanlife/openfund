@@ -10,8 +10,9 @@
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 }
-:root{--bg:#060808;--panel:#0b0f0e;--line:#ffffff18;--text:#e6efe9;--muted:#9fb4a8;--mint:#82e7bd;color-scheme:only dark}
-html[data-theme=light]{--bg:#fff;--panel:#f4f8f6;--line:#0a120d22;--text:#0f1714;--muted:#4b5a52;--mint:#17734f;color-scheme:only light}
+/* Vela's own palette (vela-bridge.js VELA_THEMES): the chart document is Vela-themed */
+:root{--bg:#151619;--panel:#1b1c20;--line:#2a2b30;--text:#d1d4dc;--muted:#868a96;--mint:#82e7bd;color-scheme:only dark}
+html[data-theme=light]{--bg:#fff;--panel:#f8f9fb;--line:#d4dae3;--text:#1e293b;--muted:#6a7186;--mint:#17734f;color-scheme:only light}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px/1.4 Ubuntu,'Dastkhat',system-ui,sans-serif}
 .oc-chart{position:relative;flex:1 1 auto;min-block-size:0}
@@ -30,9 +31,29 @@ html[data-theme=light] .of-oracle-badge{color:#17734f}
 .chart-brand small{font-size:8.5px;color:#B7C8BD;margin-left:10px;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap;font-weight:500}
 .chart-brand:hover small{opacity:1;transform:none}
 html[data-theme=light] :is(.chart-brand,.chart-brand .brand-rest,.chart-brand small){color:var(--muted)}
-/* timeframe menu additions (open-chart.js decorateTimeframeMenu) */
-.oc-tf-entry{list-style:none;padding:6px 6px 4px}
-.oc-tf-entry input{inline-size:100%;min-inline-size:210px;block-size:30px;padding-inline:9px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);font:12.5px Ubuntu,system-ui,sans-serif;outline:none}
-.oc-tf-entry input:focus{border-color:var(--mint)}
-.oc-tf-entry input.is-bad{border-color:#e89483}
-.oc-tf-section{list-style:none;padding:8px 10px 3px;font:700 10.5px/1.2 Ubuntu,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* timeframe menu: a grid as in the owner's reference (open-chart.js decorateTimeframeMenu)
+   typed entry · MINUTES 1m 5m 15m 30m · HOURS 1h 2h 4h · DAYS AND UP 1D 1W 1M · key hints */
+ul.vela-menu.oc-tf-grid{display:grid;grid-template-columns:repeat(4,62px);gap:6px;padding:0 12px;min-inline-size:0!important;inline-size:max-content;background:var(--vela-surface-elev,var(--bg));border:1px solid var(--vela-border,var(--line));border-radius:10px}
+.oc-tf-grid>:is(.oc-tf-entry,.oc-tf-section,.oc-tf-keys){grid-column:1/-1;list-style:none}
+.oc-tf-entry{display:flex;align-items:center;gap:8px;margin-inline:-12px;padding:12px 12px 11px;border-block-end:1px solid var(--vela-border,var(--line))}
+.oc-tf-clock{flex:none;inline-size:15px;block-size:15px;color:var(--vela-fg-muted,var(--muted))}
+.oc-tf-entry input{flex:1;min-inline-size:0;block-size:22px;padding:0;border:0;background:transparent;color:var(--vela-fg,var(--text));font:13px Ubuntu,system-ui,sans-serif;outline:none}
+.oc-tf-entry input::placeholder{color:var(--vela-fg-muted,var(--muted))}
+.oc-tf-entry input.is-bad{color:#f23645}
+.oc-tf-section{padding:10px 0 0;font:700 11px/1.2 Ubuntu,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--vela-fg-muted,var(--muted))}
+.oc-tf-grid>.vela-menu-item{display:flex;align-items:center;justify-content:center;block-size:34px;min-block-size:0;padding:0;border:1px solid var(--vela-border-strong,var(--line));border-radius:6px;color:var(--vela-fg,var(--text));font:600 13px Ubuntu,system-ui,sans-serif}
+.oc-tf-grid>.vela-menu-item .vela-menu-label{flex:none;margin:0}
+.oc-tf-grid>.vela-menu-item .vela-menu-star{display:none}
+.oc-tf-grid>.vela-menu-item[data-checked]{background:var(--vela-hover-strong,#ffffff29);border-color:transparent;color:var(--vela-fg-bright,#fff)}
+.oc-tf-grid>.vela-menu-item[data-highlighted]:not([data-checked]){background:var(--vela-hover,#ffffff0f)}
+.oc-tf-keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px -12px 0;padding:9px 12px 10px;border-block-start:1px solid var(--vela-border,var(--line));color:var(--vela-fg-muted,var(--muted));font:12px Ubuntu,system-ui,sans-serif}
+.oc-tf-keys span{display:inline-flex;align-items:center;gap:4px}
+.oc-tf-keys kbd{display:inline-flex;align-items:center;font:inherit;color:var(--vela-fg,var(--text))}
+/* the timeframe button: an up caret while its menu is open (30m ⌃) */
+#vela-topbar-tf .vela-icon{transition:transform .15s}
+#vela-topbar-tf[data-state=open] .vela-icon{transform:rotate(180deg)}
+/* the legend's currency-pair logo: base flag in front of the quote flag (vela-bridge.js) */
+.vela-sl-avatar.of-pair{position:relative;background:none!important;overflow:visible}
+.vela-sl-avatar.of-pair>img{position:absolute;inline-size:13px!important;block-size:13px!important;border-radius:50%;box-shadow:0 0 0 1.5px var(--vela-bg,var(--bg))}
+.vela-sl-avatar.of-pair>img:first-child{inset-inline-end:0;inset-block-end:0}
+.vela-sl-avatar.of-pair>img:last-child{inset-inline-start:0;inset-block-start:0}

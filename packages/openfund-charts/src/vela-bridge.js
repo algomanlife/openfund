@@ -45,6 +45,23 @@ const THEMES = {
   }
 };
 
+/* Vela's own default palette (the bundle's dark / light themes), for hosts
+   that ask for it with opts.palette: 'vela' — Open Chart keeps the Openfund
+   theme for its app bar only and the chart, toolbars and panels in Vela's
+   colours (owner request 2026-12-07). */
+const VELA_THEMES = {
+  dark: {
+    background: '#151619', textColor: '#B2B5BE', gridColor: '#20222C',
+    borderColor: '#2A2B30', upColor: '#089981', downColor: '#F23645',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  },
+  light: {
+    background: '#FFFFFF', textColor: '#1E293B', gridColor: '#CCCCCC',
+    borderColor: '#D4DAE3', upColor: '#089981', downColor: '#F23645',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  }
+};
+
 /* Retired indicator inputs (the removed Open Algo dashboard) are stripped
    from saved workspaces before Vela restores them; unparseable or current
    documents are returned unchanged. */
@@ -61,6 +78,7 @@ function mount(container, opts){
   const el = typeof container === 'string' ? document.querySelector(container) : container;
   if (!el) throw new Error('Vela mount: container not found');
   const engines = [];
+  const palettes = opts.palette === 'vela' ? VELA_THEMES : THEMES;
 
   let footprintInstalled = false;
   /* Footprint (order flow, chart-only): registered before the workspace
@@ -104,7 +122,21 @@ function mount(container, opts){
     if (footprintInstalled) brand.classList.add('above-footprint');
     host.append(brand);
   };
-  new MutationObserver(() => { brandLegend(); placeBrand(); }).observe(el, { subtree: true, childList: true, characterData: true });
+  /* a currency pair's legend logo (open-chart-boot.js __ofSymbolLogo:
+     "…/eu.svg#pair=flags/us.svg"): base flag in front of the quote flag */
+  const pairAvatars = () => {
+    for (const img of el.querySelectorAll('.vela-sl-avatar > img[src*="#pair="]')) {
+      const avatar = img.parentElement;
+      if (avatar.classList.contains('of-pair')) continue;
+      const quote = /#pair=([a-z0-9/_.-]+\.svg)$/i.exec(img.getAttribute('src') || '');
+      if (!quote) continue;
+      const back = document.createElement('img');
+      back.alt = ''; back.src = 'assets/symbols/' + quote[1];
+      avatar.classList.add('of-pair');
+      avatar.prepend(back);
+    }
+  };
+  new MutationObserver(() => { brandLegend(); pairAvatars(); placeBrand(); }).observe(el, { subtree: true, childList: true, characterData: true });
 
   const ws = new WLib.VelaWorkspace(el, {
     /* Vela's own UI is English-only and LTR in every Openfund locale
@@ -124,7 +156,7 @@ function mount(container, opts){
        gains-adapter.js resolution() */
     timeframes: Array.isArray(opts.timeframes) && opts.timeframes.length ? opts.timeframes : TIMEFRAMES,
     live: true,
-    theme: THEMES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'],
+    theme: palettes[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'],
     engines: { pine: () => { const engine = WLib.createPineEngine(); engines.push(engine); return engine; } },
     indicators: WLib.indicators,
     persist: true,
@@ -189,7 +221,7 @@ function mount(container, opts){
       });
     },
     setTheme(theme){
-      const palette = THEMES[theme === 'light' ? 'light' : 'dark'];
+      const palette = palettes[theme === 'light' ? 'light' : 'dark'];
       ws.setTheme(palette);
       // Persisted chart cosmetics can pin the previous plot palette even when
       // workspace chrome follows setTheme. The application owns these colors.
@@ -216,5 +248,5 @@ function mount(container, opts){
   return controller;
 }
 
-global.OpenfundCharts = { mount, migrateStored, THEMES, TIMEFRAMES };
+global.OpenfundCharts = { mount, migrateStored, THEMES, VELA_THEMES, TIMEFRAMES };
 })(window);

@@ -24,10 +24,12 @@
   const MAX_TABS = 12;
   const DEFAULT_TAB = { symbol: 'BTC/USD', timeframe: '60' };
   const SYMBOL_RE = /^[A-Za-z0-9._:/-]{1,40}$/;
-  /* Open Chart's timeframe menu (minutes, hours, days, weeks, months); any
+  /* Open Chart's timeframe menu, as a grid (owner reference 2026-12-07):
+     minutes 1m 5m 15m 30m · hours 1h 2h 4h · days and up 1D 1W 1M. Any
      typed minute / hour / day count is accepted too (gains-adapter.js
-     resolution()), and each tab's state keeps the user's favourites */
-  const TIMEFRAMES = ['1', '3', '5', '15', '30', '45', '60', '120', '180', '240', 'D', '2D', '3D', 'W', 'M'];
+     resolution()): Enter charts it for this visit, Shift+Enter charts it
+     and pins it to this wallet's menu. */
+  const TIMEFRAMES = ['1', '5', '15', '30', '60', '120', '240', 'D', 'W', 'M'];
   const TF_RE = /^(?:\d{1,5}[mhHdD]?|[DWM]|1[WM])$/;
   const MAX_CUSTOM_TF = 20;
   /** duration in minutes of a menu timeframe ('45', '2D', 'W', 'M') */
@@ -59,12 +61,14 @@
      memory only for a guest). One array, updated in place, so an added
      timeframe shows in the open chart's menu at once. */
   const tfList = TIMEFRAMES.slice();
+  /* typed with Enter (not pinned): in the menu for this visit only */
+  const visitTimeframes = new Set();
   function customTimeframes() {
     const d = W.getDoc('timeframes');
     return d && Array.isArray(d.list) ? d.list.filter(tf => typeof tf === 'string' && TF_RE.test(tf) && parseTyped(tf) === tf).slice(0, MAX_CUSTOM_TF) : [];
   }
   function rebuildTimeframes() {
-    const all = [...new Set([...TIMEFRAMES, ...customTimeframes()])].sort((a, b) => tfMinutes(a) - tfMinutes(b));
+    const all = [...new Set([...TIMEFRAMES, ...customTimeframes(), ...visitTimeframes])].sort((a, b) => tfMinutes(a) - tfMinutes(b));
     tfList.splice(0, tfList.length, ...all);
   }
   const parentWin = (() => { try { return global.parent !== global ? global.parent : null; } catch (e) { return null; } })();
@@ -141,6 +145,8 @@
         set: (_key, value) => { if (mountedId === id) { W.saveDoc('tab-' + id, { state: String(value) }); rememberGuest(); } },
       },
       timeframes: tfList,
+      /* Vela's own colours for the chart and its toolbars (the page's app bar keeps the Openfund theme) */
+      palette: 'vela',
       /* Vela's multi-chart layouts (up to 4 × 4) with symbol, interval,
          crosshair, time and style sync; saved in the tab's state */
       layout: true,
@@ -259,26 +265,38 @@
      ("22m", "3h", "2D") and section titles: minutes, hours, days and up.
      A typed timeframe opens on the active tab and joins this wallet's menu.
      The chart UI stays English like the rest of Vela (docs/integrations/VELA.md). */
-  function useTyped(text) {
+  function useTyped(text, pin) {
     const tf = parseTyped(text);
     if (!tf) return false;
-    if (!tfList.includes(tf)) {
+    if (pin && !TIMEFRAMES.includes(tf) && !customTimeframes().includes(tf)) {
       const list = customTimeframes().filter(x => x !== tf);
       list.unshift(tf);
       W.saveDoc('timeframes', { list: list.slice(0, MAX_CUSTOM_TF) });
+      visitTimeframes.delete(tf);
+      rebuildTimeframes();
+    } else if (!tfList.includes(tf)) {
+      visitTimeframes.add(tf);
       rebuildTimeframes();
     }
     try { controller && controller.setTimeframe(tf); } catch (e) { return false; }
     return true;
   }
   const SECTION = tf => { const m = tfMinutes(tf); return m < 60 ? 'Minutes' : m < 1440 ? 'Hours' : 'Days and up'; };
+  /* the menu's own labels: 1D, 1W, 1M as in the reference */
+  const GRID_LABEL = { D: '1D', W: '1W', M: '1M' };
   function decorateTimeframeMenu(list) {
     const items = [...list.querySelectorAll(':scope > .vela-menu-item')];
     if (!items.length || !items.every(li => tfList.includes(li.dataset.veiId))) return;
     /* already decorated for these rows (this observer sees its own changes too) */
     const sig = items.map(li => li.dataset.veiId).join(',');
-    if (list.dataset.ocTf === sig && list.querySelector(':scope > .oc-tf-entry') && list.querySelector(':scope > .oc-tf-section')) return;
+    if (list.dataset.ocTf === sig && list.querySelector(':scope > .oc-tf-entry') && list.querySelector(':scope > .oc-tf-section') && list.lastElementChild?.classList.contains('oc-tf-keys')) return;
     list.dataset.ocTf = sig;
+    list.classList.add('oc-tf-grid');
+    items.forEach(li => {
+      const label = li.querySelector('.vela-menu-label');
+      const want = GRID_LABEL[li.dataset.veiId] || (/^(\d+)D$/.test(li.dataset.veiId) ? li.dataset.veiId : null);
+      if (label && want && label.textContent !== want) label.textContent = want;
+    });
     if (!list.querySelector(':scope > .oc-tf-entry')) {
       const row = document.createElement('li');
       row.className = 'oc-tf-entry';
@@ -287,6 +305,9 @@
       input.type = 'text'; input.inputMode = 'text'; input.maxLength = 6; input.spellcheck = false; input.autocomplete = 'off';
       input.placeholder = 'Type any timeframe: 22m, 3h, 2D';
       input.setAttribute('aria-label', 'Custom timeframe');
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 16 16'); icon.setAttribute('aria-hidden', 'true'); icon.setAttribute('class', 'oc-tf-clock');
+      icon.innerHTML = '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
       const stop = e => e.stopPropagation();
       input.addEventListener('pointerdown', stop);
       input.addEventListener('click', stop);
@@ -294,15 +315,44 @@
       input.addEventListener('keydown', e => {
         if (e.key === 'Escape') return;
         e.stopPropagation();
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          /* ↑↓ move into the grid */
+          e.preventDefault();
+          const target = list.querySelector(':scope > .vela-menu-item[data-checked]') || list.querySelector(':scope > .vela-menu-item');
+          list.focus();
+          if (target) target.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+          return;
+        }
         if (e.key !== 'Enter') return;
         e.preventDefault();
-        if (useTyped(input.value)) { input.value = ''; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); list.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }
-        else input.classList.add('is-bad');
+        const typed = input.value, pin = e.shiftKey;
+        if (!parseTyped(typed)) { input.classList.add('is-bad'); return; }
+        /* close the menu first: Vela drops a market change made while its
+           timeframe menu is still open */
+        input.value = '';
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        list.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        setTimeout(() => useTyped(typed, pin), 0);
       });
-      row.append(input);
+      row.append(icon, input);
       list.prepend(row);
     }
+    if (!list.querySelector(':scope > .oc-tf-keys')) {
+      const keys = document.createElement('li');
+      keys.className = 'oc-tf-keys';
+      keys.setAttribute('role', 'presentation');
+      /* key glyphs as icons (no arrow characters in copy: test/dir-arrow.test.mjs) */
+      const ENTER = '<path d="M12.5 3.5v4.5a1.5 1.5 0 0 1-1.5 1.5H4M6.5 7 4 9.5 6.5 12"/>';
+      const SHIFT = '<path d="M8 2.5 3 8h2.8v5h4.4V8H13z"/>';
+      const UPDOWN = '<path d="M5.5 6.5 8 4l2.5 2.5M5.5 9.5 8 12l2.5-2.5"/>';
+      const glyph = path => '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+      keys.innerHTML = '<span><kbd aria-label="Enter">' + glyph(ENTER) + '</kbd> chart it</span>'
+        + '<span><kbd aria-label="Shift Enter">' + glyph(SHIFT) + glyph(ENTER) + '</kbd> chart and pin</span>'
+        + '<span><kbd aria-label="Up and down">' + glyph(UPDOWN) + '</kbd> move</span>';
+      list.append(keys);
+    } else if (list.lastElementChild && !list.lastElementChild.classList.contains('oc-tf-keys')) list.append(list.querySelector(':scope > .oc-tf-keys'));
     list.querySelectorAll(':scope > .vela-menu-sep, :scope > .oc-tf-section').forEach(el => el.remove());
+    /* the timeframe button shows an up caret while its menu is open (CSS) */
     let last = null;
     items.forEach(li => {
       const name = SECTION(li.dataset.veiId);
@@ -323,7 +373,9 @@
 
   /* theme follows the page (same message as the terminal) */
   global.addEventListener('message', e => {
-    if (e.origin !== global.location.origin || !e.data || e.data.type !== 'openfund-display') return;
+    /* a srcdoc document's location.origin is "null": compare with its inherited
+       origin (self.origin), or every theme message was dropped (2026-12-07) */
+    if (e.origin !== global.origin || !e.data || e.data.type !== 'openfund-display') return;
     const theme = e.data.theme === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     try { controller && controller.setTheme(theme); } catch (err) {}
