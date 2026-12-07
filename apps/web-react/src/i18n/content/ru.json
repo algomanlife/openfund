@@ -4875,5 +4875,12 @@
   "Treasury": "Казна",
   "approved": "одобрено",
   "requests": "запросов",
-  "Position": "Финансовое положение"
+  "Position": "Финансовое положение",
+  "Back to Openfund": "Назад в Openfund",
+  "Download app": "Скачать приложение",
+  "Not published yet": "Ещё не опубликовано",
+  "Open Chart app": "Приложение Open Chart",
+  "Resize panel": "Изменить размер панели",
+  "by Openfund": "от Openfund",
+  "not signed yet: your system warns before opening it": "пока не подписано: система предупредит перед открытием"
 }
