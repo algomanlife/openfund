@@ -4875,5 +4875,12 @@
   "Treasury": "金库",
   "approved": "已批准",
   "requests": "个请求",
-  "Position": "财务状况"
+  "Position": "财务状况",
+  "Back to Openfund": "返回 Openfund",
+  "Download app": "下载应用",
+  "Not published yet": "尚未发布",
+  "Open Chart app": "Open Chart 应用",
+  "Resize panel": "调整面板大小",
+  "by Openfund": "Openfund 出品",
+  "not signed yet: your system warns before opening it": "尚未签名：打开前系统会发出警告"
 }
