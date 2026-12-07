@@ -640,6 +640,28 @@ test('P13b watcher: an unsettled observation that leaves the canonical chain is 
   assert.equal((await one(`SELECT status FROM payment_transactions WHERE tx_hash=$1`, [tx])).status, 'reorged')
 })
 
+test('watcher: an RPC that caps eth_getLogs ranges (-32600, 2026-12-07 incident) is scanned in smaller spans', async () => {
+  await pool.query(`UPDATE payment_monitor_cursors SET lease_until = now() - interval '1 second'`)
+  const ranges = []
+  const capped = { ...BASE.client, request: async args => {
+    const [{ fromBlock, toBlock }] = args.params
+    const width = BigInt(toBlock) - BigInt(fromBlock) + 1n
+    ranges.push(width)
+    if (width > 10n) throw Object.assign(new Error('JSON is not a valid request object.'), { code: -32600, shortMessage: 'JSON is not a valid request object.' })
+    return BASE.client.request(args)
+  } }
+  const c = await customer(), o = await order(c)
+  BASE.mine(40)
+  BASE.transfer({ from: c.wallet, units: u6(10.8) })
+  BASE.mine(3)
+  const res = await watcher({ clientFactory: () => capped }).runOnce()
+  const base = res.find(r => r.chainId === 8453)
+  assert.equal(base.error, undefined)
+  assert.equal(BigInt(base.cursor), BASE.head())
+  assert.equal(await challenges(o.id), 1)
+  assert.ok(ranges.some(w => w <= 10n) && ranges.filter(w => w > 10n).length < 8)
+})
+
 test('watcher Solana: memo-attributed transfer settles without a submitted signature', async () => {
   const c = await customer(), o = await order(c)
   solTransfer({ memo: o.id, units: 10_800_000n })
