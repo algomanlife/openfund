@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Status sync (docs only): read-only probes on 2026-12-07T18:45Z of `/version`, `/ready`, Backstage `/health`, `/chain/status` and the CMS health; Backstage now runs the v0.10.1 commit `55a2aa1` (no skew), the on-chain records queue reads 72 confirmed, 45 pending, 0 failed.
 - Economic calendar: curated translations for the new Forex Factory title "Mid-Year Economic and Fiscal Outlook" in all seven translated locales (the locale gate failed on it as untranslated English).
 - Open Chart (owner review, 2026-12-07):
   - the chart side stays English and left to right in every language, like the chart itself: the watchlist, economic calendar and Pine Editor panels and their rail; the language changes only the app bar. The rail is always on the right;
