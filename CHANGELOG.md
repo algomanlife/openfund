@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Operations: chain records queue report (docs/operations/CHAIN_QUEUE_2026-12-07.md). Pending 45 / confirmed 72 / failed 0 stayed unchanged while the worker ticked, and no operator transaction was sent since 2026-12-06. The waiting rows are `account` and `certificate_image` records, whose contracts are not deployed (owner action). Drain pace (~2 s a record) and RPC latency (p50 ~220 ms) are normal. The OPS N4 detector already separates `waitingForContract`. No behaviour change.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 

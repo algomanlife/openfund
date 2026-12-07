@@ -166,3 +166,7 @@ re-records the full history there.
 policy. Directus receives no access; the backend worker owns record updates.
 Public certificate verification exposes only the network, recording status
 and explorer links, never the outbox payload or worker error details.
+
+## Queue reports
+
+- [2026-12-07: pending 9 → 45](CHAIN_QUEUE_2026-12-07.md). Image and account records are waiting for their contracts. Drain pace and RPC are normal.
