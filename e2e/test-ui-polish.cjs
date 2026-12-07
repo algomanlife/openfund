@@ -356,9 +356,12 @@ async function walletDisclosureFits(page){
     await page.evaluate(theme=>localStorage.setItem('of-theme-choice',theme),theme);
     await page.goto(BASE+`/${locale}/${surface==='public'?'faq':'prop/dashboard'}`);await page.reload();await page.waitForTimeout(350);
     /* the wallet button can be clicked before its handler is ready on a slow
-       runner (no dialog then): click again until the dialog opens */
+       runner (no dialog then): wait for the mounted, enabled chip and click
+       again until a *visible* dialog opens (count() also sees hidden ones) */
     const dialog=page.getByRole('dialog');
-    for(let attempt=0;attempt<4&&!await dialog.count();attempt++){await page.locator('header .rk-chip-connect').click();await dialog.waitFor({timeout:8000}).catch(()=>{});}
+    const chip=page.locator('header .rk-wrap:not([aria-hidden="true"]) .rk-chip-connect:enabled');
+    await page.waitForLoadState('load');
+    for(let attempt=0;attempt<8&&!await dialog.isVisible();attempt++){await chip.waitFor({timeout:15000});await chip.click();await dialog.waitFor({timeout:8000}).catch(()=>{});}
     await dialog.waitFor();
     await page.waitForTimeout(300);
     checkGeometry(`${surface}/${locale}/${theme}: wallet failure keeps header bounded`,await settledHeaderGeometry(page,surface==='terminal'));

@@ -6,7 +6,9 @@ import SymbolIcon from './SymbolIcon'
 import SymbolPicker from './SymbolPicker'
 import TabPreview, { tfLabel, type Thumb } from './TabPreview'
 import { useMarketRows } from './useMarketRows'
-import { OC_LABELS, PICKER_LABELS } from './labels'
+import { OC_LABELS, PANEL_LABELS, PICKER_LABELS } from './labels'
+import SidePanels from './panels/SidePanels'
+import type { ChartDocument, PanelLabels } from './panels/shared'
 import './open-chart.css'
 
 /* Open Chart workspace: one app bar (TradingView-style: compact, one row)
@@ -21,7 +23,7 @@ import './open-chart.css'
 
 type Tab = { id: number; symbol: string; timeframe: string }
 type Snapshot = { tabs: Tab[]; active: number; max: number; status: string; thumbs?: Record<number, Thumb> }
-type ChartApi = { add(symbol?: string): void; close(id: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
+type ChartApi = { add(symbol?: string): void; close(id: number): void; move(id: number, toIndex: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
 
 const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
 
@@ -39,18 +41,25 @@ export function openChartDocument({ base, locale, theme }: { base: string; local
     + `</body></html>`
 }
 
-export default function OpenChartWorkspace({ locale, lead, trail, className = '' }: { locale: AppLocale; lead?: ReactNode; trail?: ReactNode; className?: string }) {
+export default function OpenChartWorkspace({ locale, lead, trail, className = '', panels = false }: { locale: AppLocale; lead?: ReactNode; trail?: ReactNode; className?: string; panels?: boolean }) {
   const L = useMemo(() => Object.fromEntries(Object.entries(OC_LABELS).map(([k, v]) => [k, tx(locale, v)])) as Record<keyof typeof OC_LABELS, string>, [locale])
+  const PL = useMemo(() => Object.fromEntries(Object.entries(PANEL_LABELS).map(([k, v]) => [k, tx(locale, v)])) as PanelLabels, [locale])
   const P = useMemo(() => Object.fromEntries(Object.entries(PICKER_LABELS).map(([k, v]) => [k, tx(locale, v)])) as never, [locale])
   const session = useSession()
   const frame = useRef<HTMLIFrameElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const [snap, setSnap] = useState<Snapshot | null>(null)
-  const [picker, setPicker] = useState<null | 'change' | 'add'>(null)
+  const [picker, setPicker] = useState<null | 'change' | 'add' | 'watch'>(null)
+  /* a symbol picked for the watchlist (the panel adds it to its open list) */
+  const [watchAdd, setWatchAdd] = useState<null | { symbol: string; at: number }>(null)
   const [initialQuery, setInitialQuery] = useState('')
   /* hover card of another tab (several tabs open) */
   const [hover, setHover] = useState<null | { id: number; rect: DOMRect }>(null)
   const hoverTimer = useRef(0)
+  /* drag a tab to another place in the bar (pointer drag; Alt+arrows from the keyboard) */
+  const [drag, setDrag] = useState<null | { id: number; over: number }>(null)
+  const dragFrom = useRef<null | { id: number; x: number; moved: boolean }>(null)
+  const justDragged = useRef(false)
   const rows = useMarketRows()
   const bySymbol = useMemo(() => new Map((rows || []).map(r => [r.symbol, r])), [rows])
 
@@ -77,6 +86,7 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
     return () => observer.disconnect()
   }, [locale])
 
+  const chartDoc = useMemo(() => () => (frame.current?.contentWindow as ChartDocument | null | undefined) || null, [])
   const api = () => (frame.current?.contentWindow as (Window & { __openChart?: ChartApi }) | null | undefined)?.__openChart
   const tabs = snap?.tabs || []
   const active = tabs.find(t => t.id === snap?.active)
@@ -88,7 +98,11 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   const onTabKey = (e: React.KeyboardEvent, index: number, tab: Tab) => {
     const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'
     const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0
-    if (step) {
+    if (step && e.altKey) {
+      e.preventDefault()
+      const to = index + step
+      if (to >= 0 && to < tabs.length) { api()?.move(tab.id, to); focusTab(tab.id) }
+    } else if (step) {
       e.preventDefault()
       const next = tabs[(index + step + tabs.length) % tabs.length]
       api()?.activate(next.id); focusTab(next.id)
@@ -123,7 +137,30 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
         {tabs.map((tab, index) => {
           const row = bySymbol.get(tab.symbol)
           const selected = tab.id === snap?.active
-          return <div key={tab.id} className={`oc-tab${selected ? ' is-active' : ''}`}
+          const dropSide = drag && drag.id !== tab.id && drag.over === index ? (tabs.findIndex(t => t.id === drag.id) < index ? ' drop-after' : ' drop-before') : ''
+          return <div key={tab.id} data-index={index} className={`oc-tab${selected ? ' is-active' : ''}${drag?.id === tab.id ? ' is-dragging' : ''}${dropSide}`}
+            onPointerDown={e => {
+              if (e.button !== 0 || tabs.length < 2 || (e.target as HTMLElement).closest('.oc-tab-close')) return
+              dragFrom.current = { id: tab.id, x: e.clientX, moved: false }
+            }}
+            onPointerMove={e => {
+              const from = dragFrom.current
+              if (!from || (e.buttons & 1) === 0) return
+              if (!from.moved && Math.abs(e.clientX - from.x) < 6) return
+              if (!from.moved) { from.moved = true; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); window.clearTimeout(hoverTimer.current); setHover(null) }
+              const under = document.elementsFromPoint(e.clientX, e.clientY).find(el => (el as HTMLElement).dataset?.index !== undefined && el.classList.contains('oc-tab')) as HTMLElement | undefined
+              const over = under ? Number(under.dataset.index) : (drag?.over ?? index)
+              if (!drag || drag.over !== over || drag.id !== from.id) setDrag({ id: from.id, over })
+            }}
+            onPointerUp={() => {
+              const from = dragFrom.current
+              dragFrom.current = null
+              if (from?.moved) { justDragged.current = true; window.setTimeout(() => { justDragged.current = false }, 0) }
+              if (from?.moved && drag) api()?.move(from.id, drag.over)
+              setDrag(null)
+            }}
+            onPointerCancel={() => { dragFrom.current = null; setDrag(null) }}
+            onClickCapture={e => { if (justDragged.current) { e.stopPropagation(); e.preventDefault() } }}
             onMouseEnter={e => {
               window.clearTimeout(hoverTimer.current)
               if (selected || tabs.length < 2) return
@@ -165,12 +202,20 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
       return <TabPreview tab={tab} row={bySymbol.get(tab.symbol)} thumb={snap?.thumbs?.[tab.id]} anchor={hover.rect} locale={locale}
         seenLabel={L.seen} fetchCandles={doc?.OpenfundGains?.fetchCandles} />
     })()}
-    <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
-      onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
+    <div className="oc-body">
+      <iframe key={`${locale}:${chartUser || 'guest'}`} ref={frame} className="oc-frame" title={L.frame} srcDoc={source}
+        onLoad={() => frame.current?.contentWindow?.postMessage({ type: 'openfund-display', locale, theme: document.documentElement.dataset.theme || 'dark' }, location.origin)} />
+      {/* the panel rail (Open Chart page): watchlist, economic calendar, Pine Editor;
+         remounted with the chart document so a wallet switch reads that wallet's lists */}
+      {panels && snap && <SidePanels key={`panels:${locale}:${chartUser || 'guest'}`} L={PL} locale={locale} chart={chartDoc} activeSymbol={active?.symbol}
+        saveable={!!chartUser && status !== 'guest'} onWatchAdd={() => setPicker('watch')} pendingAdd={watchAdd} />}
+    </div>
     {picker && <SymbolPicker labels={P} dir={dirOf(locale)} current={picker === 'change' ? active?.symbol : undefined} initialQuery={initialQuery}
       onClose={() => { setPicker(null); setInitialQuery(''); if (active) focusTab(active.id) }}
       onSelect={symbol => {
-        if (picker === 'add') api()?.add(symbol); else api()?.setSymbol(symbol)
+        if (picker === 'add') api()?.add(symbol)
+        else if (picker === 'watch') setWatchAdd({ symbol, at: Date.now() })
+        else api()?.setSymbol(symbol)
         setPicker(null); setInitialQuery('')
       }} />}
   </div>

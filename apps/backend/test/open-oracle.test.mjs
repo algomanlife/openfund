@@ -168,6 +168,23 @@ test('Open Oracle market API: catalog, validated candles closed at the composite
   assert.ok(calls.every(u => u.startsWith('https://api.gains.trade/v1/arbitrum/markets/')))
 })
 
+test('Open Oracle candles carry joined-venue volume, and stay intact when venues are slow or absent', async () => {
+  const { oracleMarketData } = await import('../open-oracle.js')
+  const clock = 1_800_000_000_000
+  const markets = new Map([['BTC/USD', { symbol: 'BTC/USD', base: 'BTC' }], ['EUR/USD', { symbol: 'EUR/USD', base: 'EUR' }]])
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ data: [
+    { time: clock - 7_200_000, open: 1, high: 2, low: 1, close: 2 }, { time: clock - 3_600_000, open: 2, high: 3, low: 2, close: 3 }] }) })
+  const asked = []
+  const oracle = { get: () => null, candleVolumes: async (symbol, q) => { asked.push([symbol, q.interval]); return symbol === 'BTC/USD' ? new Map([[clock - 7_200_000, 1234.6]]) : new Map() } }
+  const api = oracleMarketData({ markets: () => markets, oracle: () => oracle, fetchImpl, now: () => clock })
+  const btc = await api.candles('BTC-USD', '1h', clock - 7_200_000, clock)
+  assert.equal(btc.data[0].volume, 1235)
+  assert.equal('volume' in btc.data[1], false, 'a candle without venue volume gets none, not zero')
+  const eur = await api.candles('EUR-USD', '1h', clock - 7_200_000, clock)
+  assert.ok(eur.data.every(c => !('volume' in c)))
+  assert.deepEqual(asked, [['BTC/USD', '1h'], ['EUR/USD', '1h']])
+})
+
 test('Open Oracle overview: joined-source day statistics, venue open interest, and no estimates', async () => {
   const { oracleMarketData } = await import('../open-oracle.js')
   const service = new OpenOracleService({ logger: {} })

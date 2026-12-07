@@ -217,7 +217,20 @@ export function oracleMarketData({ markets, oracle, upstream = null, fetchImpl =
       /* round the end to the candle cadence so concurrent viewers share a cache entry */
       const bucket = Math.floor(t / 15_000) * 15_000
       const query = `/markets/${symbol.replace('/', '-')}/candles?interval=${interval}&from=${f}&to=${bucket}`
-      const body = await cached('c' + query, 15_000, () => !local() && upstream ? remote(query) : read(api + query))
+      const body = await cached('c' + query, 15_000, async () => {
+        if (!local() && upstream) return remote(query)
+        const candles = await read(api + query)
+        /* traded volume per candle from the joined venues (OpenOracleService
+           candleVolumes); a slow or failing venue never delays the prices */
+        const o = oracle()
+        if (!Array.isArray(candles?.data) || typeof o?.candleVolumes !== 'function') return candles
+        const volumes = await Promise.race([
+          o.candleVolumes(symbol, { interval, from: f, to: bucket }).catch(() => null),
+          new Promise(resolve => setTimeout(resolve, 4000, null)),
+        ])
+        if (!volumes || !volumes.size) return candles
+        return { ...candles, data: candles.data.map(c => { const v = volumes.get(Number(c.time)); return v == null ? c : { ...c, volume: Math.round(v) } }) }
+      })
       const data = Array.isArray(body?.data) ? body.data.map(c => ({ ...c })) : []
       /* the open candle follows the Open Oracle composite */
       const record = oracle()?.get?.(symbol), last = data[data.length - 1], price = Number(record?.price)

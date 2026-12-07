@@ -63,7 +63,7 @@ export default function OpenChartPage() {
   return <InformationShell page="openchart" description={t(c.description)} footer={false} header={false}>
     <h1 id="top" className="sr-only">{t(c.title)}</h1>
     <div className="oc-page">
-      <OpenChartWorkspace locale={locale} lead={lead} trail={trail} />
+      <OpenChartWorkspace locale={locale} lead={lead} trail={trail} panels />
     </div>
   </InformationShell>
 }
