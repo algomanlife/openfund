@@ -4,12 +4,17 @@
 
 - Site look fixes (owner review, 2026-12-07):
   - the terminal header also folds into "More" when the menu or header overflows its box, so "More" no longer breaks onto two lines after a refresh;
-  - the product switcher button is a pill with a launcher icon; the Open Chart mark is redrawn (a price line rising out of the "O"), and the Open Bot mark is a circuit so it no longer looks like Open Trade;
+  - the product switcher button is a round launcher icon (narrow enough that the English menu still fits at 1440 px); the Open Chart mark is redrawn (a price line rising out of the "O"), and the Open Bot mark is a circuit so it no longer looks like Open Trade;
   - mega menu and drawer items line up on one grid (icon, title, description), with equal heights; every large card has the same rounded corners (an old dropdown link rule gave some cards 5px corners); the "New" badge has a glow like "Hot";
   - the news page no longer scrolls on into a black area: the calendar's screen-reader labels were positioned against the page instead of the calendar;
   - contact: the support request lookup is redesigned, and the two map buttons are the same size (a map rule also shrank their icons);
-  - heatmap: tile sizes use a square-root scale by default (a linear scale is still offered), and each group gets a minimum share, so small groups show their tiles; new colours and legend;
+  - heatmap: tile sizes use a square-root scale by default (a linear scale is still offered), and each group gets a minimum share, so small groups show their tiles; new colours that keep tile text readable (4.5:1) in both themes, and tile names that match what is shown;
   - transparency page redesign: a money flow diagram, live summary, section navigation, numbers that count up, a payout pipeline and the position equation, with entrance motion (off when the visitor prefers reduced motion).
+
+- Repository refresh for v0.10.0 (docs only): `docs/status/status.json` records v0.10.0 (`e091098`) as the latest official release (its deployment is not yet verified: production served `e091098` with the pre-tag label 0.9.4), the CHANGELOG gets its v0.10.0 heading, and the README gallery is re-captured from the production deployment at `e091098` (the plan-card images need a signed-in test wallet and stay historical).
+
+## v0.10.0 — 2026-12-07
+
 - Open Chart volume, tab reordering, watchlist, economic calendar and Pine Editor (owner request, 2026-12-07):
   - the Volume indicator now draws real bars: Open Oracle candles carry the USD volume traded on the joined venues that publish trade candles (Hyperliquid, dYdX). Markets no joined venue trades (for example forex) show no volume; nothing is derived from prices;
   - symbol tabs can be dragged to a new place in the bar (or moved with Alt + arrow keys); the order is saved with the tabs;
