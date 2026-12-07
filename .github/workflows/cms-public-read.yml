@@ -1,0 +1,29 @@
+name: CMS public read check
+# Read-only drift report for issue #347: requests every Directus collection and
+# field the public pages and the site search query, through the production
+# site's same-origin /cms/ proxy, and fails when one is not served live.
+# Sends no credentials and changes nothing. Runbook: docs/operations/CMS_SCHEMA_APPLY.md
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: cms-public-read
+  cancel-in-progress: false
+jobs:
+  public-reads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CMS_CHECK_ORIGIN: ${{ vars.RELEASE_PUBLIC_URL || 'https://openfi.cloud' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+      - name: Every public CMS read is served live
+        run: node scripts/ops/cms-public-read-check.mjs
