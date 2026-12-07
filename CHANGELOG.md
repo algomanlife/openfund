@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Security (#353): CodeQL triage table in docs/security/CODEQL_TRIAGE.md. 10 alerts dismissed one by one with documented reasons (1 false positive in the `/react` redirect, test and tooling code, the unused Gains SDK copy, built-in Vela icons); 3 Vela alerts with self-only input stay open as accepted risk pending an upstream fix. No rule disabled.
 - Polish tail: the wallet-dialog check no longer re-clicks while the dialog is mounting and waits for it to stay open (it failed the release package gates on main).
 - Repository refresh for v0.10.1 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `55a2aa1`.
 
