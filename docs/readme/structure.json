@@ -6,6 +6,7 @@
       { "path": "apps/web-react/", "role": "Website, shared Web Terminal, wallet UI, tools, CMS adapters, locales" },
       { "path": "apps/backend/", "role": "API, sessions, Prop engine and evaluation, payments, rewards, migrations" },
       { "path": "apps/open-trade/", "role": "Open Trade Electron desktop app, packaging and acceptance" },
+      { "path": "apps/open-chart-app/", "role": "Open Chart Electron desktop app (the site's Open Chart page in a sandboxed window)" },
       { "path": "apps/backstage/", "role": "Owner operations console plus Directus schema utilities" },
       { "path": "apps/terminal/", "role": "Ownership boundary for the terminal (no separate service)" },
       { "path": "apps/web/", "role": "Ownership boundary for the public web (not deployed alone)" }

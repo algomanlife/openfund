@@ -9,6 +9,8 @@
   - more timeframes (1m, 3m, 5m, 15m, 30m, 45m, 1h, 2h, 3h, 4h, 1D, 2D, 3D, 1W, 1M) in sections, plus a "Type any timeframe" field (for example 22m, 3h, 2D, up to 30 days). A typed timeframe joins the menu and is saved to a signed-in wallet (`doc:timeframes`);
   - Vela's multi-chart layouts (up to 4 × 4, starting on one chart) with symbol, interval, crosshair and style sync, saved with each tab.
 
+- Open Chart desktop app (owner request, 2026-12-07): `apps/open-chart-app/`, an Electron app with one window that shows the site's Open Chart page, so everything on the web version is in the app. No sign-up; connecting a wallet (WalletConnect) saves the user's charts as on the web. The window is sandboxed with no Node access; only Open Chart pages stay in it, other links open in the browser. Internal unsigned installers for macOS (DMG arm64 and x64), Windows (NSIS x64) and Linux (AppImage, deb) are built by the new `Open Chart app` workflow; signing needs owner credentials. Mobile apps follow separately.
+
 - Open Chart replaces the terminal Chart tab, and terminal header fix (owner review, 2026-12-07):
   - the terminal's Chart tab is removed: Open Chart, with symbol tabs and the symbol search, is the terminal's chart in both products. Old `/:locale/{prop,perpetual}/chart` links open Open Chart, and Radar and Heatmap open their symbol there as a tab;
   - the Open Chart bar and its symbol search dialog now follow the page direction like the site and terminal headers (right to left in Persian and Arabic; tickers, names and prices stay left to right), shows a symbol search box (also opened with "/"), and its terminal button uses the site's own label, "Enter Terminal";
