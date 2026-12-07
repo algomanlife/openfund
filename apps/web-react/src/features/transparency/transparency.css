@@ -130,6 +130,9 @@ html.tp-motion .tp-reveal.is-in .econ-bar:nth-child(3n) i{transition-delay:120ms
 
 html[data-theme=light] .tp-flow-node{background:#ffffffe6}
 html[data-theme=light] .tp-nav a[aria-current],html[data-theme=light] .tp-pipeline .is-paid .tp-step{color:#fff}
+/* amber on white is ~1.9:1; the light theme uses a darker amber (5.3:1) */
+html[data-theme=light] .tp-pipeline .is-approved strong,html[data-theme=light] .tp-pipeline .is-approved .tp-step{color:#8a5a12}
+html[data-theme=light] .tp-pipeline .is-approved .tp-step{border-color:#8a5a1266}
 
 @media (prefers-reduced-motion:reduce){
   .tp-flow-path,.tp-flow-ring,.tp-live i,.tp-pipeline>li::after{animation:none}

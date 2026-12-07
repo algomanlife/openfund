@@ -99,7 +99,7 @@ export function FlowDiagram({ sales, treasury, outs, locale, label }: { sales: F
   const ys = [60, 150, 240]
   /* geometry is drawn left→right; Persian mirrors the whole figure */
   const node = (x: number, y: number, n: FlowNode, cls: string, i: number) =>
-    <div className={`tp-flow-node ${cls}`} style={{ insetInlineStart: `${x}%`, top: y, ['--i' as string]: i }}>
+    <div key={i} className={`tp-flow-node ${cls}`} style={{ insetInlineStart: `${x}%`, top: y, ['--i' as string]: i }}>
       <small>{n.label}</small><b dir="ltr">{n.value}</b>
     </div>
   return <div ref={ref} className={`tp-flow${seen ? ' is-in' : ''}`} role="img" aria-label={label}>

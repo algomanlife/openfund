@@ -285,3 +285,6 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
   .co-help a,.co-help a:hover{transform:none;transition:none}
   .co-progress>i>i{transition:none}
 }
+/* the Telegram call to action carries a long handle: let it wrap inside the
+   card on narrow phones (320 px) instead of pushing the page sideways */
+.co-telegram-card .text-link{flex-wrap:wrap;gap:4px 8px;max-inline-size:100%;overflow-wrap:anywhere}
