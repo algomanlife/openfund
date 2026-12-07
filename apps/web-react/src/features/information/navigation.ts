@@ -214,7 +214,7 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     /* a drawn chevron: the "⌄" glyph sat on the font baseline, above the label's centre */
     const chevron = document.createElement('span')
     chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true')
-    chevron.innerHTML = '<svg viewBox="0 0 12 12" width="10" height="10" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    chevron.innerHTML = '<svg viewBox="2 3 8 6" width="8" height="6" focusable="false"><path d="M2.8 4.3 6 7.5l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     trigger.append(chevron)
     /* mega panel: icon tiles (with sub-groups) and a featured banner */
     const dropdown = document.createElement('div')
@@ -330,10 +330,9 @@ function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
   trigger.setAttribute('aria-label', pickRecord(locale, productCopy.menu))
   /* drawn icons, not text glyphs: a "⌄" glyph sits on the font baseline and
      lands off-centre in the round button (and differs between Ubuntu and
-     Dastkhat). A 2×2 launcher grid says "product family"; the chevron turns. */
+     Dastkhat). A 2×2 launcher grid says "product family"; the accent cell turns when open. */
   const svg = (cls: string, body: string) => `<svg class="${cls}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">${body}</svg>`
   trigger.innerHTML = svg('product-switcher-grid', '<rect x="2" y="2" width="5" height="5" rx="1.6"/><rect x="9" y="2" width="5" height="5" rx="1.6"/><rect x="2" y="9" width="5" height="5" rx="1.6"/><rect class="is-accent" x="9" y="9" width="5" height="5" rx="2.5"/>')
-    + svg('product-switcher-chevron', '<path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>')
   const panel = document.createElement('div')
   panel.className = 'nav-dropdown product-menu'; panel.id = 'openfund-products'
   const heading = document.createElement('span'); heading.className = 'product-menu-heading'; heading.textContent = pickRecord(locale, productCopy.menu)

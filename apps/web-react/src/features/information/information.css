@@ -191,7 +191,7 @@ html[lang=en] .information-page .info-hero h1{font-size:58px;letter-spacing:-2px
 @media(prefers-reduced-motion:reduce){.information-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 /* Shared public navigation groups. Compact screens use the off-canvas drawer. */
-.openfund-header .nav-account .chevron{font:10px system-ui;color:#7c9185;margin-inline-start:6px;display:inline-flex;align-items:center;vertical-align:middle;line-height:0;transition:transform .2s}
+.openfund-header .nav-account .chevron{font:10px system-ui;color:#7c9185;margin-inline-start:5px;display:inline-flex;align-items:center;vertical-align:middle;line-height:0;transition:transform .2s}
 /* Plain dropdown links only. Mega-menu tiles, cards and platform badges
    (navigation/mega-menu.css) style themselves: this rule used to reach them
    too and, being more specific, gave <a> cards 5 px corners while <div>
@@ -211,7 +211,7 @@ html[lang=en] .information-page .info-hero h1{font-size:58px;letter-spacing:-2px
 
 /* Match the existing navigation link while using a native disclosure button. */
 .openfund-header .resources-toggle{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.openfund-header .resources-toggle .chevron{font:10px system-ui;color:#7c9185;margin-inline-start:6px;display:inline-flex;align-items:center;vertical-align:middle;line-height:0;transition:transform .2s}
+.openfund-header .resources-toggle .chevron{font:10px system-ui;color:#7c9185;margin-inline-start:5px;display:inline-flex;align-items:center;vertical-align:middle;line-height:0;transition:transform .2s}
 .openfund-header .nav-account.resources-open > .resources-toggle .chevron{transform:rotate(180deg)}
 .openfund-header .nav-account.resources-open .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition:none}
 .openfund-header .navlinks [data-active-section],.openfund-header .navlinks [aria-current=page]{color:var(--mint)}

@@ -52,7 +52,8 @@ html.tp-motion .tp-flow.is-in .tp-flow-node{opacity:1;transform:none}
 .tp-nav a span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tp-nav a:hover{color:var(--white);background:color-mix(in srgb,var(--mint,#82e7bd) 7%,transparent)}
 .tp-nav a[aria-current]{color:#04140c;background:var(--mint,#82e7bd)}
-.tp-nav a[aria-current] span{color:#04140c;opacity:.7}
+/* the number takes the chip colour at full strength: a faded number fails contrast on the light theme's darker mint */
+.tp-nav a[aria-current] span{color:inherit}
 .tp-nav a:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:1px}
 .tp-page .info-notice{margin-top:18px}
 
