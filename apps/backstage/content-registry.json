@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5292,
+    "uniqueRecords": 5299,
     "mappedCalls": 2424,
     "exceptions": 70,
     "validationFindings": 0,
@@ -1766,7 +1766,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 55,
+          "line": 56,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2874,7 +2874,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 79,
+          "line": 80,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5223,6 +5223,26 @@
       ]
     },
     {
+      "key": "react.086082ea5aab12be",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تغییر اندازهٔ پنل",
+      "en": "Resize panel",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/labels.ts",
+          "line": 51,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.087891b721ba2b71",
       "namespace": "react",
       "area": "User Dashboard",
@@ -5542,7 +5562,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 93,
+          "line": 94,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5662,7 +5682,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 96,
+          "line": 97,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6229,7 +6249,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 65,
+          "line": 66,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9067,7 +9087,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 94,
+          "line": 95,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11242,7 +11262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 107,
+          "line": 108,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14411,7 +14431,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 108,
+          "line": 109,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15232,7 +15252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 89,
+          "line": 90,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15806,7 +15826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 88,
+          "line": 89,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17273,7 +17293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 68,
+          "line": 69,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18602,7 +18622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 255,
+          "line": 257,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20438,7 +20458,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 102,
+          "line": 103,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20706,7 +20726,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 308,
+          "line": 315,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20988,7 +21008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 30,
+          "line": 43,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21055,7 +21075,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 100,
+          "line": 101,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22125,7 +22145,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 59,
+          "line": 60,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22334,7 +22354,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 282,
+          "line": 289,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23044,7 +23064,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 306,
+          "line": 313,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23418,7 +23438,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 296,
+          "line": 303,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28659,7 +28679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 92,
+          "line": 93,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28913,7 +28933,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 288,
+          "line": 295,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31171,6 +31191,26 @@
       ]
     },
     {
+      "key": "react.438e0fefdd5c3d25",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازگشت به اوپن‌فاند",
+      "en": "Back to Openfund",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 34,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.43942a8906929c31",
       "namespace": "react",
       "area": "Website",
@@ -32238,7 +32278,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 304,
+          "line": 311,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32974,7 +33014,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 307,
+          "line": 314,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33241,7 +33281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 106,
+          "line": 107,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37358,7 +37398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 291,
+          "line": 298,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39256,7 +39296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 247,
+          "line": 248,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41278,7 +41318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 53,
+          "line": 54,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42662,7 +42702,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 74,
+          "line": 75,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44125,10 +44165,10 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 59,
+          "line": 36,
           "page": "open-chart",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
+          "method": "bilingual-record"
         }
       ]
     },
@@ -46364,7 +46404,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 113,
+          "line": 114,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48380,7 +48420,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 60,
+          "line": 61,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48988,7 +49028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 110,
+          "line": 111,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49319,6 +49359,13 @@
           "line": 25,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 35,
+          "page": "open-chart",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -50495,7 +50542,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 287,
+          "line": 294,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53074,7 +53121,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 75,
+          "line": 76,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53162,7 +53209,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 305,
+          "line": 312,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55794,7 +55841,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 66,
+          "line": 67,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55823,6 +55870,26 @@
           "component": "apps/web-react/src/cms/seed/referralContent.ts",
           "line": 299,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7c1d06b1cd99c4d1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دانلود اپلیکیشن",
+      "en": "Download app",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 37,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -56990,7 +57057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 101,
+          "line": 102,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57791,7 +57858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 99,
+          "line": 100,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58349,6 +58416,26 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 172,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.82784c038e57a13b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هنوز امضا نشده: سیستم پیش از باز کردن هشدار می‌دهد",
+      "en": "not signed yet: your system warns before opening it",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 42,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -59132,6 +59219,26 @@
       ]
     },
     {
+      "key": "react.84d3ad8b0c9f1645",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "محصولی از اوپن‌فاند",
+      "en": "by Openfund",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 33,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.84e65830ef804694",
       "namespace": "react",
       "area": "Website",
@@ -59384,7 +59491,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 90,
+          "line": 91,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59978,7 +60085,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 29,
+          "line": 31,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60545,7 +60652,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 76,
+          "line": 77,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61381,7 +61488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 64,
+          "line": 65,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64774,7 +64881,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 77,
+          "line": 78,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65708,7 +65815,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 85,
+          "line": 86,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69321,7 +69428,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 81,
+          "line": 82,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71032,7 +71139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 105,
+          "line": 106,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71720,7 +71827,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 84,
+          "line": 85,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72309,7 +72416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 114,
+          "line": 115,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73434,6 +73541,13 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 39,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -73710,7 +73824,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 103,
+          "line": 104,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73837,7 +73951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 52,
+          "line": 53,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73938,7 +74052,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 91,
+          "line": 92,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74169,6 +74283,26 @@
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 393,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a5ac5ebff61e157d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اپلیکیشن اوپن چارت",
+      "en": "Open Chart app",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 38,
+          "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -75236,7 +75370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 112,
+          "line": 113,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75325,7 +75459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 69,
+          "line": 70,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75539,7 +75673,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 286,
+          "line": 293,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76020,14 +76154,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 274,
+          "line": 281,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 285,
+          "line": 292,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77294,7 +77428,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 87,
+          "line": 88,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78017,7 +78151,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 97,
+          "line": 98,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81808,7 +81942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 83,
+          "line": 84,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83134,7 +83268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 58,
+          "line": 59,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84237,7 +84371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 309,
+          "line": 316,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85693,7 +85827,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 78,
+          "line": 79,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85880,7 +86014,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 292,
+          "line": 299,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86421,7 +86555,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 70,
+          "line": 71,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86749,7 +86883,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 61,
+          "line": 62,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88201,7 +88335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 71,
+          "line": 72,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88221,7 +88355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 27,
+          "line": 29,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88788,7 +88922,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 73,
+          "line": 74,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93071,7 +93205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 62,
+          "line": 63,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93625,7 +93759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 109,
+          "line": 110,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94212,7 +94346,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 67,
+          "line": 68,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96135,7 +96269,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 82,
+          "line": 83,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97636,7 +97770,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 57,
+          "line": 58,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98806,7 +98940,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-          "line": 26,
+          "line": 28,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103894,7 +104028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 72,
+          "line": 73,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105363,7 +105497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 111,
+          "line": 112,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105882,7 +106016,7 @@
         },
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 56,
+          "line": 57,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107708,6 +107842,13 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 40,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -107748,6 +107889,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f3ba4e75d1cc8187",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هنوز منتشر نشده",
+      "en": "Not published yet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
+          "line": 41,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -108112,7 +108273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 63,
+          "line": 64,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108179,7 +108340,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 98,
+          "line": 99,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109914,7 +110075,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 86,
+          "line": 87,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109974,7 +110135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 51,
+          "line": 52,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112274,7 +112435,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 289,
+          "line": 296,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112314,7 +112475,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
-          "line": 104,
+          "line": 105,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113743,7 +113904,7 @@
     },
     {
       "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
-      "line": 49,
+      "line": 70,
       "page": "open-chart",
       "route": "/:locale/*",
       "reason": "literal-jsx-review",

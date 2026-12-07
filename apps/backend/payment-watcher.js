@@ -59,6 +59,17 @@ export const watcherSettings = (env = process.env) => ({
  *  clientFactory(chain) → { request, getBlockNumber, getBlock } (tests),
  *  solanaRpc(chain) → (method, params) (tests), owner, now, log
  */
+/** an RPC answer that rejects the eth_getLogs block range (provider caps) */
+export function rangeRejected(e) {
+  const codes = new Set([-32600, -32602, -32005, -32000, -32011, 400, 413])
+  for (let x = e, depth = 0; x && depth < 5; x = x.cause, depth++) {
+    if (codes.has(Number(x.code)) || codes.has(Number(x.status))) return true
+    const text = [x.shortMessage, x.details, x.message].filter(Boolean).join(' ')
+    if (/block range|range (?:is )?too|exceed|limit|too (?:many|large)|not a valid request|10 block/i.test(text)) return true
+  }
+  return false
+}
+
 export function createPaymentWatcher({ pool, chains, settle, clientFactory = null, solanaRpc = null, owner = `${os.hostname()}:${process.pid}:${crypto.randomUUID().slice(0, 8)}`, settings = watcherSettings(), lateGraceMinutes = 60, log = () => {} }) {
   const clients = new Map()
   const evmClient = c => {
@@ -160,6 +171,33 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
     }
   }
 
+  /* eth_getLogs block span that the chain's RPC accepts. Some providers cap
+     the range far below PAYMENT_WATCHER_MAX_RANGE (Alchemy's free tier: 10
+     blocks, answered as -32600 "JSON is not a valid request object" —
+     incident 2026-12-07, the watcher failed every run). A range rejection
+     halves the span and retries the same blocks; the span is kept per chain. */
+  const spans = new Map()
+  /* a learned span is retried at full range after an hour (plan upgrades, transient rejections) */
+  const spanOf = c => { const s = spans.get(c.chainId); return s && Date.now() - s.at < 3_600_000 ? s.span : BigInt(settings.maxRange) }
+  async function getLogs(client, c, from, to) {
+    const out = []
+    let start = from
+    while (start <= to) {
+      const span = spanOf(c)
+      const end = start + span - 1n < to ? start + span - 1n : to
+      try {
+        const logs = await client.request({ method: 'eth_getLogs', params: [{ address: c.token, fromBlock: hex(start), toBlock: hex(end),
+          topics: [TRANSFER_TOPIC, null, padAddress(c.receiver)] }] })
+        out.push(...(logs || []))
+        start = end + 1n
+      } catch (e) {
+        if (end > start && rangeRejected(e)) { spans.set(c.chainId, { span: (end - start + 1n) / 2n || 1n, at: Date.now() }); continue }
+        throw e
+      }
+    }
+    return out
+  }
+
   async function scanEvm(c) {
     const key = [c.chainId, c.receiver, c.token]
     const client = evmClient(c)
@@ -169,10 +207,12 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
     if (!cur) return { chainId: c.chainId, skipped: 'lease_held' }
     let last = BigInt(cur.last_block), scanned = 0, observed = 0, matched = 0
     for (let i = 0; i < 20 && last < head; i++) {
-      const from = last + 1n - BigInt(settings.reorgBlocks) > 0n ? last + 1n - BigInt(settings.reorgBlocks) : 0n
-      const to = last + BigInt(settings.maxRange) < head ? last + BigInt(settings.maxRange) : head
-      const logs = await client.request({ method: 'eth_getLogs', params: [{ address: c.token, fromBlock: hex(from), toBlock: hex(to),
-        topics: [TRANSFER_TOPIC, null, padAddress(c.receiver)] }] })
+      /* the reorg window is rescanned once per run, behind the saved cursor */
+      const back = i === 0 ? BigInt(settings.reorgBlocks) : 0n
+      const from = last + 1n - back > 0n ? last + 1n - back : 0n
+      const width = spanOf(c) < BigInt(settings.maxRange) ? spanOf(c) : BigInt(settings.maxRange)
+      const to = last + width < head ? last + width : head
+      const logs = await getLogs(client, c, from, to)
       const byTx = new Map()
       for (const l of logs || []) {
         if (l.removed || lc(l.address) !== lc(c.token)) continue

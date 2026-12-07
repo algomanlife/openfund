@@ -79,7 +79,12 @@ How value is counted and recorded:
 
 - **EVM:** `eth_getLogs` reads Transfer(token → treasury) for each configured
   chain.
-  - Each run rescans `PAYMENT_WATCHER_REORG_BLOCKS` behind the cursor.
+  - Each run rescans `PAYMENT_WATCHER_REORG_BLOCKS` behind the cursor, once
+    per run.
+  - Requests cover at most `PAYMENT_WATCHER_MAX_RANGE` blocks. When the RPC
+    rejects a range (some providers cap `eth_getLogs` far lower, answering
+    -32600), the watcher halves the span and retries the same blocks; the
+    smaller span is kept for that chain for an hour.
   - Unsettled observations that disappear are marked `reorged`; settled ones
     raise an alert.
   - First start: `watchFromBlock` from the chain configuration, otherwise
