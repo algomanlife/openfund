@@ -34,7 +34,7 @@
       { "name": "ws", "from": "apps/backend/package.json:ws", "logo": "socketdotio", "color": "FFFFFF" }
     ] },
     { "layer": "Data", "items": [
-      { "name": "PostgreSQL", "version": "17", "logo": "postgresql", "color": "4169E1" },
+      { "name": "PostgreSQL", "version": "18", "logo": "postgresql", "color": "4169E1" },
       { "name": "Directus", "version": "11.17.4", "logo": "directus", "color": "6644FF" }
     ] },
     { "layer": "On-chain records", "items": [

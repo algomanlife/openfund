@@ -481,7 +481,7 @@
       },
       "policy": {
         "scheme": "semver",
-        "summary": "Database driver: any update needs the backend suite against PostgreSQL 17.",
+        "summary": "Database driver: any update needs the backend suite against PostgreSQL 18.",
         "never_auto_merge": true
       },
       "compatibility": {

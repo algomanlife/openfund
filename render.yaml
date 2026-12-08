@@ -2,7 +2,7 @@
 #
 # Full platform graph, deployable from this one repository:
 #
-#   openfund-db    Render Postgres 17  — the single persistent store (app tables
+#   openfund-db    Render Postgres 18  — the single persistent store (app tables
 #                                     + Directus CMS tables; one database on
 #                                     purpose: Directus is the editing surface
 #                                     for catalog tables such as challenge_plans).
