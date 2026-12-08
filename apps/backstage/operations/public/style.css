@@ -1,4 +1,22 @@
 @import url('/assets/fonts/dastkhat/dastkhat.css');
+@layer base,uikit;
+@layer base{
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{position:sticky;inset-block-start:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 24px;background:var(--nav);border-block-end:1px solid var(--line)}
+button,select,input,textarea{font:inherit}
+button:disabled{cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent);text-underline-offset:3px}
+label{display:grid;gap:5px}
+main{min-inline-size:0;padding:28px clamp(16px,3vw,44px)}
+h1{font-size:clamp(1.65rem,4vw,2.5rem);margin:8px 0 0;letter-spacing:-.025em}
+h2{font-size:1.15rem;margin:0 0 12px}
+dialog{border:1px solid var(--line);border-radius:var(--ds-radius-lg);background:var(--panel);color:var(--text);padding:24px;inline-size:min(94vw,440px)}
+dialog::backdrop{background:#07110db5}
+dialog form{display:grid;gap:15px}
+dialog form details{display:grid;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+dialog form details>summary{cursor:pointer;color:var(--muted);font-weight:600}}
 :root{--ds-font-persian:'Dastkhat','Ubuntu',Tahoma,system-ui,sans-serif;--ds-font-arabic:'Ubuntu','Dastkhat Arabic','Dastkhat',Tahoma,system-ui,sans-serif;--ds-font-latin:'Ubuntu','Dastkhat',system-ui,sans-serif;--ds-font-cjk:'Ubuntu',system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC','Dastkhat',sans-serif;--ds-font-numeric:'Ubuntu','Dastkhat',system-ui,sans-serif;color-scheme:dark;--bg:#060808;--panel:#0d1511;--nav:#0a100d;--line:#ffffff1c;--text:#e9f5ed;--muted:#93a29a;--accent:#82e7bd;--on-accent:#060808;--danger:#e0596a;font-family:var(--ds-font-latin)}
 /* Openfund design tokens (the website's src/styles/design-system.css names): the
    UIkit theme in /vendor/uikit.css reads only these, so Backstage and the site
@@ -7,18 +25,10 @@
 :root[lang=fa]{--ds-font-sans:var(--ds-font-persian)}
 :root[data-theme=light]{color-scheme:light;--bg:#ffffff;--panel:#f6f9f7;--nav:#eef4f0;--line:#0a120d24;--text:#16281e;--muted:#46584e;--accent:#087b4a;--on-accent:#ffffff;--danger:#c23a4a;--ds-brand-strong:#066b40;--ds-positive:#0f9d63;--ds-warning:#8a6510;--ds-info:#2f5fc4;--ds-shadow-1:0 1px 2px #0a120d14;--ds-shadow-2:0 24px 48px -32px #0a120d40}
 :root[lang=fa]{font-family:var(--ds-font-persian)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text)}
-header{position:sticky;inset-block-start:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 24px;background:var(--nav);border-block-end:1px solid var(--line)}
 .brand,.tools,.filters,.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand strong{font-size:1.07rem}
 .brand img{flex:none}
 /* buttons, inputs, selects, textareas and tables are UIkit components (app.js kit()) */
-button,select,input,textarea{font:inherit}
-button:disabled{cursor:wait}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-a{color:var(--accent);text-underline-offset:3px}
-label{display:grid;gap:5px}
 .shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-block-size:calc(100vh - 66px)}
 .sidebar{background:var(--nav);border-inline-end:1px solid var(--line);padding:24px 14px}
 .sidebar nav,.sidebar details{display:grid;gap:4px}
@@ -26,12 +36,9 @@ label{display:grid;gap:5px}
 .sidebar summary{cursor:pointer;font-size:.8rem;font-weight:700}
 .sidebar details a{margin-inline-start:12px}
 .sidebar [aria-current=page]{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--accent)}
-main{min-inline-size:0;padding:28px clamp(16px,3vw,44px)}
 .page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-block-end:26px}
 .crumb,.muted,.empty{color:var(--muted)}
 .crumb{font-size:.84rem}
-h1{font-size:clamp(1.65rem,4vw,2.5rem);margin:8px 0 0;letter-spacing:-.025em}
-h2{font-size:1.15rem;margin:0 0 12px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-block:20px}
 .metric{display:grid;gap:20px;padding:21px;min-block-size:115px}
 .metric a{color:var(--muted)}
@@ -52,9 +59,6 @@ header :is(.uk-select,.uk-input),.tools :is(.uk-select,.uk-input),.filters :is(.
 .login h1{margin:0}
 .login p:empty,dialog p:empty{display:none}
 [role=alert]{color:var(--danger)}
-dialog{border:1px solid var(--line);border-radius:var(--ds-radius-lg);background:var(--panel);color:var(--text);padding:24px;inline-size:min(94vw,440px)}
-dialog::backdrop{background:#07110db5}
-dialog form{display:grid;gap:15px}
 #announcement:not(:empty){position:fixed;inset-block-end:15px;inset-inline-end:15px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 @media(min-width:801px){.shell.nav-collapsed{grid-template-columns:minmax(0,1fr)}.nav-collapsed .sidebar{display:none}}
 @media(max-width:800px){.shell{display:block}.sidebar{display:none}.nav-open .sidebar{display:block;border-block-end:1px solid var(--line)}header{padding:10px 14px}main{padding-block:20px}}
@@ -91,9 +95,7 @@ dialog.wide-dialog{inline-size:min(96vw,1080px);max-block-size:94vh;overflow:aut
 .pv-copy .pv-cta{justify-self:start;background:#82e7bd;color:#06100c;border-radius:6px;padding:6px 12px;font-weight:600}
 @media (max-width:820px){.editor-grid{grid-template-columns:1fr}.editor-preview{position:static}}
 .locale-copy[hidden],.image-pick [hidden]{display:none}
-dialog form details{display:grid;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 dialog form details[open]{gap:12px}
-dialog form details>summary{cursor:pointer;color:var(--muted);font-weight:600}
 dialog form details[open]>*:not(summary){margin-block-start:12px}
 .choices{display:flex;flex-wrap:wrap;gap:6px 14px;border:0;padding:0;margin:0}
 .choices legend{color:var(--muted);margin-block-end:6px;inline-size:100%}
