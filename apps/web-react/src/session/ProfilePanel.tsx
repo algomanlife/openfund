@@ -109,7 +109,7 @@ export function ProfilePanel(props: {
                 <span>{t('تصویر', 'Avatar')}</span>
                 <div className="of-profile-avatarrow">
                   <Avatar url={avatar} displayName={name} size={40} />
-                  <label className="button of-profile-filebtn">
+                  <label className="uk-button uk-button-primary button of-profile-filebtn">
                     {t('انتخاب تصویر', 'Choose image')}
                     <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden
                       onChange={e => pickAvatar(e.target.files?.[0])} />
@@ -119,7 +119,7 @@ export function ProfilePanel(props: {
               </div>
               {err && <p className="of-profile-error" role="alert">{err}</p>}
               <div className="of-profile-formactions">
-                <button className="button" disabled={busy} onClick={save}>{busy ? '…' : t('ذخیره', 'Save')}</button>
+                <button className="uk-button uk-button-primary button" disabled={busy} onClick={save}>{busy ? '…' : t('ذخیره', 'Save')}</button>
                 <button className="of-profile-plainbtn" disabled={busy} onClick={() => { setEditing(false); setErr(null) }}>{t('انصراف', 'Cancel')}</button>
               </div>
             </div>
@@ -155,10 +155,10 @@ export function ProfilePanel(props: {
 
         <div className="of-profile-actions">
           {/* Perpetual is hidden from the interface while the product is inactive */}
-          {(['prop'] as const).map(product => <a key={product} className="button"
+          {(['prop'] as const).map(product => <a key={product} className="uk-button uk-button-primary button"
             href={`/${locale}/${product}/dashboard`} onClick={onClose}>            Openfund {product === 'prop' ? 'Prop' : 'Perpetual'} <DirArrow kind="external" />
           </a>)}
-          <button className="button danger" onClick={onLogout}>{t('خروج از حساب', 'Sign out')}</button>
+          <button className="uk-button uk-button-danger button danger" onClick={onLogout}>{t('خروج از حساب', 'Sign out')}</button>
         </div>
       </dialog>
     </div>,

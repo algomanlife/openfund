@@ -36,7 +36,7 @@ export default function CertificateTemplates({ locale, issued, heading = true }:
           <TemplateImage kind={kind} locale={locale} />
           <div className="of-cert-template-meta">
             <h3>{t(kind)}</h3>
-            <span className="of-cert-chip" data-state={state}>
+            <span className="uk-label of-cert-chip" data-state={state}>
               {state === 'signed-out' ? t('statusSignedOut') : state === 'issued' ? <>{t('issuedCount')} · <bdi>{count}</bdi></> : t('notIssued')}
             </span>
             <p>{t(`${kind}Eligibility`)}</p>

@@ -94,7 +94,7 @@ export default function PromoModal({ locale }: { locale: AppLocale }) {
             <p className="of-promo-coupon"><span>{pick(locale, 'کد تخفیف', 'Coupon code')}</span> <code dir="ltr">{campaign.coupon.code}</code></p>
           )}
           {campaign.ctaUrl && campaign.ctaLabel && (
-            <a className="button of-promo-cta" href={campaign.ctaUrl} onClick={() => close('click')}
+            <a className="uk-button uk-button-primary button of-promo-cta" href={campaign.ctaUrl} onClick={() => close('click')}
               {...(campaign.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{campaign.ctaLabel}</a>
           )}
         </div>

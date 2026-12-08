@@ -11,8 +11,7 @@
 .information-page .tool-group h2 i{font-style:normal;color:var(--mint);font-size:19px}
 .information-page .tool-group h2 b{font-weight:400;font-size:11px;color:var(--muted)}
 .information-page .tool-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-.information-page .tool-card{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid #82e7bd2b;border-radius:16px;background:linear-gradient(155deg,#15262040,#0a120e 70%);text-decoration:none;transition:transform .5s var(--ease-expo),border-color .3s,box-shadow .4s;min-width:0}
-.information-page .tool-card:hover{transform:translateY(-6px);border-color:#82e7bd55;box-shadow:0 16px 50px #0006}
+.information-page .tool-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
 .information-page .tool-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .information-page .tool-card-glyph{font-size:20px;color:var(--mint)}
 .information-page .tool-card h3{font-size:17px;font-weight:500;line-height:1.7;margin:0}
@@ -29,11 +28,9 @@
 .information-page .tool-field{display:grid;gap:8px;min-width:0}
 .information-page .tool-field label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--white)}
 .information-page .tool-field label small{color:var(--muted);font-size:10.5px}
-.information-page .tool-field input,.information-page .tool-field select,.information-page .tool-field textarea{
-  background:var(--surface);border:1px solid #ffffff14;border-radius:7px;color:var(--white);font:inherit;font-size:13.5px;padding:11px 13px;outline:none;transition:border-color .25s}
-.information-page .tool-field input:focus,.information-page .tool-field select:focus,.information-page .tool-field textarea:focus{border-color:#82e7bd80}
+.information-page .tool-field input,.information-page .tool-field select,.information-page .tool-field textarea{transition:border-color .25s}
 .information-page .tool-field input::placeholder,.information-page .tool-field textarea::placeholder{color:#5f6f68}
-.information-page .tool-field textarea{resize:vertical;line-height:1.9;direction:ltr;text-align:left}
+.information-page .tool-field textarea{resize:vertical;direction:ltr;text-align:left}
 .information-page .tool-field input[type=file]{padding:9px;font-size:11.5px}
 .information-page .tool-field-help{font-size:10.5px;line-height:1.9;color:var(--muted);margin:0}
 .information-page .tool-field-error{font-size:11px;line-height:1.8;color:#e89483;margin:0}
@@ -89,8 +86,4 @@
   .information-page .tool-results{padding:20px}
   .information-page .tool-result-main strong{font-size:24px}
   .information-page .tool-group h2{font-size:22px}
-}
-@media(prefers-reduced-motion:reduce){
-  .information-page .tool-card{transition:none}
-  .information-page .tool-card:hover{transform:none}
 }

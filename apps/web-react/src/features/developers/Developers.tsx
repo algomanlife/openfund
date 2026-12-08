@@ -62,13 +62,13 @@ export default function Developers() {
     <div className="container dd-layout">
       <aside className="dd-aside">
         <label className="dd-search"><span className="sr-only">{t('جست‌وجو در مستندات', 'Search the docs')}</span>
-          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('جست‌وجو در مستندات', 'Search the docs')} />
+          <input className="uk-input" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('جست‌وجو در مستندات', 'Search the docs')} />
         </label>
         <details className="dd-index-mobile"><summary>{t('بخش‌های مستندات', 'Documentation sections')}</summary>{index}</details>
         <div className="dd-index-desktop">{index}</div>
       </aside>
       <div className="dd-main">
-        {englishOnly && <p className="dd-note" role="note">{t('این مستندات به انگلیسی و فارسی نوشته شده است؛ تا انتشار ترجمهٔ بازبینی‌شده، متن انگلیسی نمایش داده می‌شود.', 'This documentation is written in English and Persian; the English text is shown until a reviewed translation is published.')}</p>}
+        {englishOnly && <p className="uk-alert dd-note" role="note">{t('این مستندات به انگلیسی و فارسی نوشته شده است؛ تا انتشار ترجمهٔ بازبینی‌شده، متن انگلیسی نمایش داده می‌شود.', 'This documentation is written in English and Persian; the English text is shown until a reviewed translation is published.')}</p>}
         {!visible.length && <p className="dd-empty" role="status">{t('هیچ بخشی با جست‌وجوی تو مطابقت ندارد.', 'No section matches your search.')}</p>}
         {visible.map(s => {
           const x = text(s)

@@ -107,7 +107,7 @@ export default function InboxPage() {
     <h2>{t('صندوق پیام', 'Inbox')}</h2>
     <div className="of-empty">
       <p>{t('برای دیدن اعلان‌ها و پیام‌های پشتیبانی وارد شوید.', 'Sign in to see your notifications and support messages.')}</p>
-      <button className="button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
+      <button className="uk-button uk-button-primary button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
     </div>
   </div>
 
@@ -159,8 +159,8 @@ export default function InboxPage() {
       </li>)}</ol>
       {thread.status !== 'closed'
         ? <form onSubmit={event => { event.preventDefault(); void reply() }}>
-          <label>{t('پیام', 'Message')} <textarea value={message} maxLength={2000} onChange={event => setMessage(event.target.value)} required /></label>
-          <button className="button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
+          <label>{t('پیام', 'Message')} <textarea className="uk-textarea" value={message} maxLength={2000} onChange={event => setMessage(event.target.value)} required /></label>
+          <button className="uk-button uk-button-primary button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
         </form>
         : <p>{t('این گفت‌وگو بسته شده است.', 'This conversation is closed.')}</p>}
     </section>}

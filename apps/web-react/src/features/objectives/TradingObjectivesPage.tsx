@@ -140,11 +140,11 @@ export default function TradingObjectivesPage() {
       {plans === 'error' && <p className="ob-note" role="alert">{t(c.unavailable)}</p>}
       {plan && r && <>
         <div className="ob-controls">
-          <div role="tablist" aria-label={t(c.plan)} className="ob-tabs">{(plans as Plan[]).map(p =>
+          <div role="tablist" aria-label={t(c.plan)} className="of-tabs ob-tabs">{(plans as Plan[]).map(p =>
             <button key={p.slug} role="tab" type="button" aria-selected={p.slug === slug} className={p.slug === slug ? 'is-active' : ''}
               onClick={() => { setSlug(p.slug); if (!p.accountSizesUsd.includes(size)) setSize(p.accountSizesUsd[0]) }}>{planName(p)}</button>)}</div>
           <label className="ob-size">{t(c.size)}
-            <select value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{plan.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
+            <select className="uk-select" value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{plan.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
           </label>
         </div>
         <ObjectiveCards r={r} size={size} locale={locale} />
@@ -158,15 +158,15 @@ export default function TradingObjectivesPage() {
             {r.consistencyPct != null && <Scenario ok={false} title={t(c.breached)} kind="cons-bad" body={f(c.scConsBad, { a: pct(Math.min(95, r.consistencyPct + 20)), pct: pct(r.consistencyPct) })} />}
           </div>
         </section>
-        <div className="hero-actions ob-buy"><Link className="button" to={`/${locale}/checkout?plan=${plan.slug}&size=${size}`}>{t(c.buy)} <DirArrow kind="forward" /></Link></div>
+        <div className="hero-actions ob-buy"><Link className="uk-button uk-button-primary button" to={`/${locale}/checkout?plan=${plan.slug}&size=${size}`}>{t(c.buy)} <DirArrow kind="forward" /></Link></div>
       </>}
     </section>
 
     <section className="container ob-section" aria-labelledby="ob-other">
       <h2 id="ob-other">{t(c.other)}</h2>
       <div className="ob-other">
-        <Link className="ob-path-card is-migrate" to={`/${locale}/migrate`}><b>{t(c.migrate)}</b><span>{t(c.migrateBody)}</span><DirArrow kind="forward" /></Link>
-        <Link className="ob-path-card" to={`/${locale}/tournament`}><b>{t(c.league)}</b><span>{t(c.leagueBody)}</span><DirArrow kind="forward" /></Link>
+        <Link className="uk-card uk-card-default uk-card-hover uk-card-small uk-card-body ob-path-card is-migrate" to={`/${locale}/migrate`}><b>{t(c.migrate)}</b><span>{t(c.migrateBody)}</span><DirArrow kind="forward" /></Link>
+        <Link className="uk-card uk-card-default uk-card-hover uk-card-small uk-card-body ob-path-card" to={`/${locale}/tournament`}><b>{t(c.league)}</b><span>{t(c.leagueBody)}</span><DirArrow kind="forward" /></Link>
       </div>
     </section>
 
@@ -211,7 +211,7 @@ export function ObjectiveCards({ r, size, locale, role = 'tabpanel' }: { r: Rule
 
 function Card({ kind, title, anchor, locale, t, children, style }: { kind: ObjectiveKind; title: string; anchor: string; locale: AppLocale; t: (v: L) => string; children: ReactNode; style?: React.CSSProperties }) {
   const [ref, live] = useLive<HTMLLIElement>()
-  return <li ref={ref} className={`ob-card is-${kind}`} data-live={live || undefined} style={style}>
+  return <li ref={ref} className={`uk-card uk-card-default uk-card-small uk-card-body ob-card is-${kind}`} data-live={live || undefined} style={style}>
     <ObjectiveArt kind={kind} />
     <h3>{title}</h3>
     {children}

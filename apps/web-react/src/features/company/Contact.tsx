@@ -190,26 +190,26 @@ function ContactForm({ locale, initialDepartment, onDepartment }: { locale: Loca
       <i aria-hidden="true"><i style={{ transform: `scaleX(${complete / required.length})` }} /></i>
     </div>
     {/* honeypot: hidden from people and assistive technology */}
-    <div className="co-hp" aria-hidden="true"><label>Website<input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" /></label></div>
+    <div className="co-hp" aria-hidden="true"><label>Website<input className="uk-input" ref={honeypot} name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <div className="co-grid">
-      <label className="co-field"><span>{tx(locale, F.name)} *</span><input name="fullName" value={v.fullName} onChange={e => set('fullName', e.target.value)} autoComplete="name" maxLength={FORM_LIMITS.name[1]} required {...a11y('fullName')} />{err('fullName')}</label>
-      <label className="co-field"><span>{tx(locale, F.email)} *</span><input name="email" type="email" dir="ltr" value={v.email} onChange={e => set('email', e.target.value)} autoComplete="email" maxLength={FORM_LIMITS.email} required {...a11y('email')} />{err('email')}</label>
+      <label className="co-field"><span>{tx(locale, F.name)} *</span><input className="uk-input" name="fullName" value={v.fullName} onChange={e => set('fullName', e.target.value)} autoComplete="name" maxLength={FORM_LIMITS.name[1]} required {...a11y('fullName')} />{err('fullName')}</label>
+      <label className="co-field"><span>{tx(locale, F.email)} *</span><input className="uk-input" name="email" type="email" dir="ltr" value={v.email} onChange={e => set('email', e.target.value)} autoComplete="email" maxLength={FORM_LIMITS.email} required {...a11y('email')} />{err('email')}</label>
       <label className="co-field"><span>{tx(locale, F.department)} *</span>
-        <select name="department" value={v.department} onChange={e => set('department', e.target.value)} required {...a11y('department')}>
+        <select className="uk-select" name="department" value={v.department} onChange={e => set('department', e.target.value)} required {...a11y('department')}>
           {departments.map(d => <option key={d.key} value={d.key}>{tx(locale, d.title)}</option>)}
         </select>{err('department')}</label>
-      <label className="co-field"><span>{tx(locale, F.subject)} *</span><input name="subject" value={v.subject} onChange={e => set('subject', e.target.value)} maxLength={FORM_LIMITS.subject[1]} required {...a11y('subject')} />{err('subject')}</label>
-      <label className="co-field wide"><span>{tx(locale, F.message)} *</span><textarea name="message" rows={7} value={v.message} onChange={e => set('message', e.target.value)} maxLength={FORM_LIMITS.message[1]} required {...a11y('message')} />
+      <label className="co-field"><span>{tx(locale, F.subject)} *</span><input className="uk-input" name="subject" value={v.subject} onChange={e => set('subject', e.target.value)} maxLength={FORM_LIMITS.subject[1]} required {...a11y('subject')} />{err('subject')}</label>
+      <label className="co-field wide"><span>{tx(locale, F.message)} *</span><textarea className="uk-textarea" name="message" rows={7} value={v.message} onChange={e => set('message', e.target.value)} maxLength={FORM_LIMITS.message[1]} required {...a11y('message')} />
         <small className="co-count" aria-live="off">{[...v.message].length} / {FORM_LIMITS.message[1]} {tx(locale, F.charCount)}</small>{err('message')}</label>
-      <label className="co-field"><span>{tx(locale, F.orderId)}</span><input name="orderId" dir="ltr" value={v.orderId} onChange={e => set('orderId', e.target.value)} maxLength={FORM_LIMITS.ref} {...a11y('orderId')} />{err('orderId')}</label>
-      <label className="co-field"><span>{tx(locale, F.challengeId)}</span><input name="challengeId" dir="ltr" value={v.challengeId} onChange={e => set('challengeId', e.target.value)} maxLength={FORM_LIMITS.ref} {...a11y('challengeId')} />{err('challengeId')}</label>
+      <label className="co-field"><span>{tx(locale, F.orderId)}</span><input className="uk-input" name="orderId" dir="ltr" value={v.orderId} onChange={e => set('orderId', e.target.value)} maxLength={FORM_LIMITS.ref} {...a11y('orderId')} />{err('orderId')}</label>
+      <label className="co-field"><span>{tx(locale, F.challengeId)}</span><input className="uk-input" name="challengeId" dir="ltr" value={v.challengeId} onChange={e => set('challengeId', e.target.value)} maxLength={FORM_LIMITS.ref} {...a11y('challengeId')} />{err('challengeId')}</label>
       <p className="co-muted wide">{tx(locale, F.idHint)}</p>
-      <label className="co-check wide"><input type="checkbox" name="privacyConsent" checked={v.privacyConsent} onChange={e => set('privacyConsent', e.target.checked)} {...a11y('privacyConsent')} />
+      <label className="co-check wide"><input className="uk-checkbox" type="checkbox" name="privacyConsent" checked={v.privacyConsent} onChange={e => set('privacyConsent', e.target.checked)} {...a11y('privacyConsent')} />
         <span>{tx(locale, F.consentBefore)} <Link to={`/${locale}/challenges?section=legal`}>{tx(locale, F.consentLink)}</Link>{tx(locale, F.consentAfter)}</span></label>
       {err('privacyConsent')}
     </div>
     {serverError && <p className="co-error" role="alert">{serverError}</p>}
-    <div className="co-actions start"><button className="button" disabled={busy} aria-busy={busy}>{busy ? tx(locale, F.sending) : tx(locale, F.submit)}</button></div>
+    <div className="co-actions start"><button className="uk-button uk-button-primary button" disabled={busy} aria-busy={busy}>{busy ? tx(locale, F.sending) : tx(locale, F.submit)}</button></div>
   </form>
 }
 
@@ -258,7 +258,7 @@ export default function Contact() {
       <RoutingArt active={department} />
     </section>
     <div className="container co-body co-contact-body">
-      <aside className="info-notice co-safety" role="note"><span className="tiny-mark" aria-hidden="true">⚠</span><p>{tx(locale, contactHero.safety)}</p></aside>
+      <aside className="uk-alert uk-alert-primary info-notice co-safety" role="note"><span className="tiny-mark" aria-hidden="true">⚠</span><p>{tx(locale, contactHero.safety)}</p></aside>
 
       <section className="co-contact-teams" aria-labelledby="departments-title">
         <h2 id="departments-title">{tx(locale, contactUi.departmentsTitle)}</h2>
@@ -282,7 +282,7 @@ export default function Contact() {
         <ContactForm locale={locale} initialDepartment={department} onDepartment={setDepartment} />
       </section>
 
-      <article className="co-card co-telegram-card">
+      <article className="uk-card uk-card-default uk-card-small uk-card-body co-card co-telegram-card">
         <div className="co-tech-top"><img src={`${import.meta.env.BASE_URL}assets/telegram-logo.svg`} width="24" height="24" alt="" /></div>
         <h3>{tx(locale, contactUi.telegramTitle)}</h3>
         <p>{tx(locale, contactUi.telegramBody)}</p>

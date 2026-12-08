@@ -113,7 +113,7 @@ export default function MigratePage() {
         <p className="mg-eyebrow">{t(c.eyebrow)}</p>
         <h1>{t(c.title)}</h1>
         <p className="mg-intro">{t(c.intro)}</p>
-        <div className="hero-actions"><a className="button" href="#mg-request">{t(c.start)} <DirArrow kind="down" /></a><a className="text-link" href="#mg-steps">{t(c.how)} <DirArrow kind="down" /></a></div>
+        <div className="hero-actions"><a className="uk-button uk-button-primary button" href="#mg-request">{t(c.start)} <DirArrow kind="down" /></a><a className="text-link" href="#mg-steps">{t(c.how)} <DirArrow kind="down" /></a></div>
       </div>
     </section>
 
@@ -139,7 +139,7 @@ export default function MigratePage() {
     <section className="container mg-section" aria-labelledby="mg-evidence">
       <h2 id="mg-evidence">{t(c.evidenceTitle)}</h2>
       <ul className="mg-evidence">{[c.e1, c.e2, c.e3, c.e4].map((e, i) => <li key={i}>{t(e)}</li>)}</ul>
-      <p className="mg-note">{pickFormat(locale, c.privacy.fa, c.privacy.en, { d: num(rules.retentionDays) })}</p>
+      <p className="uk-text-meta mg-note">{pickFormat(locale, c.privacy.fa, c.privacy.en, { d: num(rules.retentionDays) })}</p>
     </section>
 
     {config?.firms.length ? <section className="container mg-section" aria-labelledby="mg-firms">
@@ -153,8 +153,8 @@ export default function MigratePage() {
           {f.evidenceTypes.length > 0 && <p><b>{t(c.firmEvidence)}:</b> <span dir="auto">{f.evidenceTypes.join(' · ')}</span></p>}
         </div>
       </li>)}</ul>
-      <p className="mg-note">{t(c.notAffiliated)}</p>
-    </section> : <section className="container mg-section"><p className="mg-note">{t(c.notAffiliated)}</p></section>}
+      <p className="uk-text-meta mg-note">{t(c.notAffiliated)}</p>
+    </section> : <section className="container mg-section"><p className="uk-text-meta mg-note">{t(c.notAffiliated)}</p></section>}
 
     <RequestPanel locale={locale} t={t} config={config} />
 
@@ -181,10 +181,10 @@ function RequestPanel({ locale, t, config }: { locale: AppLocale; t: (v: L) => s
   const money = (v: string | number) => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(v))
   let body: ReactNode
   if (!config) body = null
-  else if (!config.open && !me?.request) body = <div className="mg-card"><h3>{t(c.soon)}</h3><p>{t(c.soonBody)}</p></div>
-  else if (!authenticated) body = <div className="mg-card">{session.status === 'unauthenticated'
-    ? <button type="button" className="button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
-    : <button type="button" className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connect)}</button>}</div>
+  else if (!config.open && !me?.request) body = <div className="uk-card uk-card-default uk-card-body mg-card"><h3>{t(c.soon)}</h3><p>{t(c.soonBody)}</p></div>
+  else if (!authenticated) body = <div className="uk-card uk-card-default uk-card-body mg-card">{session.status === 'unauthenticated'
+    ? <button type="button" className="uk-button uk-button-primary button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
+    : <button type="button" className="uk-button uk-button-primary button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connect)}</button>}</div>
   else if (!me) body = null
   else if (!me.request || ['rejected', 'withdrawn'].includes(me.request.status) && !me.pass) body = <>
     {me.request && <Status t={t} me={me} money={money} locale={locale} />}
@@ -244,7 +244,7 @@ function DropZone({ input, t, locale }: { input: RefObject<HTMLInputElement | nu
     <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M14 34h-2a9 9 0 0 1-1-17.9A13 13 0 0 1 36 14a10 10 0 0 1 0 20h-2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M24 40V22m-7 7 7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
     <b>{name || t(c.drop)}</b>
     <small>{t(c.dropHint)}</small>
-    <span className="mg-drop-button">{t(c.choose)}</span>
+    <span className="uk-button uk-button-secondary uk-button-small mg-drop-button">{t(c.choose)}</span>
     <input ref={input} type="file" required onChange={pick} aria-label={t(c.file)} accept=".pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,application/pdf,image/png,image/jpeg,image/webp,video/mp4,video/webm" />
   </label>
 }
@@ -261,12 +261,12 @@ function Monogram({ name }: { name: string }) {
 
 function CreateForm({ t, config, busy, onCreate }: { t: (v: L) => string; config: Config; busy: boolean; onCreate: (b: object) => void }) {
   const [firmId, setFirm] = useState(''), [size, setSize] = useState(''), [name, setName] = useState(''), [email, setEmail] = useState('')
-  return <form className="mg-card mg-form mg-create" onSubmit={e => { e.preventDefault(); onCreate({ firmId, claimedMaxSizeUsd: Number(size), fullName: name, email }) }}>
+  return <form className="uk-card uk-card-default uk-card-body mg-card mg-form mg-create" onSubmit={e => { e.preventDefault(); onCreate({ firmId, claimedMaxSizeUsd: Number(size), fullName: name, email }) }}>
     <FirmPicker firms={config.firms} value={firmId} onChange={setFirm} label={t(c.firm)} />
-    <label>{t(c.email)}<input required type="email" autoComplete="email" dir="ltr" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} /></label>
-    <label>{t(c.size)}<input required type="number" min="1" step="1" dir="ltr" value={size} onChange={e => setSize(e.target.value)} /></label>
-    <label>{t(c.fullName)}<input required maxLength={120} autoComplete="name" value={name} onChange={e => setName(e.target.value)} /></label>
-    <button className="button" disabled={busy}>{t(c.create)}</button>
+    <label>{t(c.email)}<input className="uk-input" required type="email" autoComplete="email" dir="ltr" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} /></label>
+    <label>{t(c.size)}<input className="uk-input" required type="number" min="1" step="1" dir="ltr" value={size} onChange={e => setSize(e.target.value)} /></label>
+    <label>{t(c.fullName)}<input className="uk-input" required maxLength={120} autoComplete="name" value={name} onChange={e => setName(e.target.value)} /></label>
+    <button className="uk-button uk-button-primary button" disabled={busy}>{t(c.create)}</button>
   </form>
 }
 
@@ -275,12 +275,12 @@ function Status({ t, me, money, locale }: { t: (v: L) => string; me: Me; money: 
   const line = { draft: c.stDraft, submitted: c.stSubmitted, approved: c.stApproved, rejected: c.stRejected, withdrawn: c.stWithdrawn }[r.status as 'draft'] ?? c.stDraft
   const p = me.pass
   const date = (iso: string) => new Intl.DateTimeFormat(`${intlLocale(locale)}-u-ca-gregory`, { dateStyle: 'medium' }).format(new Date(iso))
-  return <div className={`mg-card mg-status is-${r.status}`} role="status">
+  return <div className={`uk-card uk-card-default uk-card-body mg-card mg-status is-${r.status}`} role="status">
     <p><b>{t(c.status)}:</b> {t(line)} <span className="mg-status-firm" dir="ltr">{r.firm}</span></p>
     {r.status === 'rejected' && r.decisionReason && <p><b>{t(c.reason)}:</b> {r.decisionReason}</p>}
     {p && p.status === 'issued' && <>
       <p>{pickFormat(locale, c.passLine.fa, c.passLine.en, { plans: p.plans.join(' / '), size: money(p.maxSizeUsd), date: date(p.expiresAt) })}</p>
-      <Link className="button" to={`/${locale}/checkout?migration=${p.id}&plan=${p.plans[0]}`}>{t(c.buy)} <DirArrow kind="forward" /></Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/checkout?migration=${p.id}&plan=${p.plans[0]}`}>{t(c.buy)} <DirArrow kind="forward" /></Link>
     </>}
     {p && p.status === 'redeemed' && <p>{t(c.passUsed)}</p>}
   </div>
@@ -306,7 +306,7 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
     return { ok: r.ok, data }
   })
   return <>
-    <div className="mg-card">
+    <div className="uk-card uk-card-default uk-card-body mg-card">
       <h3>{t(c.checklist)}</h3>
       <div className="mg-progress" role="progressbar" aria-valuemin={0} aria-valuemax={2} aria-valuenow={Number(list.fundedAccount) + Number(list.payouts)}
         aria-label={f(c.progress, { a: new Intl.NumberFormat(intlLocale(locale)).format(Number(list.fundedAccount) + Number(list.payouts)), n: new Intl.NumberFormat(intlLocale(locale)).format(2) })}>
@@ -319,32 +319,32 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
       <ul className="mg-items">{(me.evidence ?? []).map(e => <li key={e.id}>
         <span>{label(e.kind)}{e.payoutDate ? ` · ${e.payoutDate}` : ''}{e.amountUsd ? ` · $${e.amountUsd}` : ''}</span>
         {e.kind === 'payout_tx' && <small>{e.verification?.verified ? t(c.verified) : t(c.notVerified)}</small>}
-        <button type="button" className="mg-btn-remove" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/evidence/${e.id}`, { method: 'DELETE' }))}>{t(c.remove)}</button>
+        <button type="button" className="uk-button uk-button-danger uk-button-small mg-btn-remove" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/evidence/${e.id}`, { method: 'DELETE' }))}>{t(c.remove)}</button>
       </li>)}</ul>
       <div className="mg-actions">
-        <button type="button" className="button" disabled={busy || !list.complete} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/submit`, { method: 'POST', body: '{}' }))}>{t(c.submit)}</button>
-        <button type="button" className="mg-btn-ghost" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/withdraw`, { method: 'POST', body: '{}' }))}>{t(c.withdraw)}</button>
+        <button type="button" className="uk-button uk-button-primary button" disabled={busy || !list.complete} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/submit`, { method: 'POST', body: '{}' }))}>{t(c.submit)}</button>
+        <button type="button" className="uk-button uk-button-default mg-btn-ghost" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/withdraw`, { method: 'POST', body: '{}' }))}>{t(c.withdraw)}</button>
       </div>
     </div>
     <div className="mg-evidence-forms">
-    <form className="mg-card mg-form" onSubmit={e => { e.preventDefault(); void upload() }}>
+    <form className="uk-card uk-card-default uk-card-body mg-card mg-form" onSubmit={e => { e.preventDefault(); void upload() }}>
       <h3>{t(c.addFile)}</h3>
-      <label>{t(c.kind)}<select value={kind} onChange={e => setKind(e.target.value)}>{kinds.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select></label>
-      {payout && <label>{t(c.payoutDate)}<input type="date" required dir="ltr" value={date} onChange={e => setDate(e.target.value)} /></label>}
-      {payout && <label>{t(c.amount)}<input type="number" min="1" dir="ltr" value={amount} onChange={e => setAmount(e.target.value)} /></label>}
+      <label>{t(c.kind)}<select className="uk-select" value={kind} onChange={e => setKind(e.target.value)}>{kinds.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select></label>
+      {payout && <label>{t(c.payoutDate)}<input className="uk-input" type="date" required dir="ltr" value={date} onChange={e => setDate(e.target.value)} /></label>}
+      {payout && <label>{t(c.amount)}<input className="uk-input" type="number" min="1" dir="ltr" value={amount} onChange={e => setAmount(e.target.value)} /></label>}
       <DropZone input={file} t={t} locale={locale} />
-      <button className="button" disabled={busy}>{t(c.upload)}</button>
+      <button className="uk-button uk-button-primary button" disabled={busy}>{t(c.upload)}</button>
     </form>
-    <form className="mg-card mg-form" onSubmit={e => { e.preventDefault(); void act(() => apiFetch(`/migration/requests/${id}/evidence`, { method: 'POST', body: JSON.stringify(
+    <form className="uk-card uk-card-default uk-card-body mg-card mg-form" onSubmit={e => { e.preventDefault(); void act(() => apiFetch(`/migration/requests/${id}/evidence`, { method: 'POST', body: JSON.stringify(
       linkKind === 'payout_tx' ? { kind: linkKind, chainId: Number(chain), txHash: hash.trim(), payoutDate: linkDate } : { kind: linkKind, url: url.trim(), payoutDate: linkDate }) })) }}>
       <h3>{t(c.addLink)}</h3>
-      <label>{t(c.kind)}<select value={linkKind} onChange={e => setLinkKind(e.target.value)}><option value="payout_certificate">{t(c.kCertificate)}</option><option value="payout_tx">{t(c.kTx)}</option></select></label>
+      <label>{t(c.kind)}<select className="uk-select" value={linkKind} onChange={e => setLinkKind(e.target.value)}><option value="payout_certificate">{t(c.kCertificate)}</option><option value="payout_tx">{t(c.kTx)}</option></select></label>
       {linkKind === 'payout_tx'
-        ? <><label>{t(c.chain)}<select value={chain} onChange={e => setChain(e.target.value)} dir="ltr">{[['1', 'Ethereum'], ['42161', 'Arbitrum'], ['8453', 'Base'], ['10', 'Optimism'], ['137', 'Polygon'], ['56', 'BNB Chain']].map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
-          <label>{t(c.tx)}<input required dir="ltr" pattern="0x[0-9a-fA-F]{64}" value={hash} onChange={e => setHash(e.target.value)} /></label></>
-        : <label>{t(c.url)}<input required type="url" dir="ltr" pattern="https://.*" value={url} onChange={e => setUrl(e.target.value)} /></label>}
-      <label>{t(c.payoutDate)}<input type="date" required dir="ltr" value={linkDate} onChange={e => setLinkDate(e.target.value)} /></label>
-      <button className="button" disabled={busy}>{t(c.add)}</button>
+        ? <><label>{t(c.chain)}<select className="uk-select" value={chain} onChange={e => setChain(e.target.value)} dir="ltr">{[['1', 'Ethereum'], ['42161', 'Arbitrum'], ['8453', 'Base'], ['10', 'Optimism'], ['137', 'Polygon'], ['56', 'BNB Chain']].map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+          <label>{t(c.tx)}<input className="uk-input" required dir="ltr" pattern="0x[0-9a-fA-F]{64}" value={hash} onChange={e => setHash(e.target.value)} /></label></>
+        : <label>{t(c.url)}<input className="uk-input" required type="url" dir="ltr" pattern="https://.*" value={url} onChange={e => setUrl(e.target.value)} /></label>}
+      <label>{t(c.payoutDate)}<input className="uk-input" type="date" required dir="ltr" value={linkDate} onChange={e => setLinkDate(e.target.value)} /></label>
+      <button className="uk-button uk-button-primary button" disabled={busy}>{t(c.add)}</button>
     </form>
     </div>
   </>

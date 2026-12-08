@@ -46,12 +46,12 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
       </div>
       <div className="tool-field">
         <label htmlFor="journal-paste"><span>{text('Or paste rows', 'یا سطرها را بچسبان')[locale]}</span></label>
-        <textarea id="journal-paste" rows={6} value={csv} placeholder={'date,symbol,side,qty,entry,exit,pnl\n2026-10-03,BTCUSD,long,0.05,60000,63000,148'}
+        <textarea className="uk-textarea" id="journal-paste" rows={6} value={csv} placeholder={'date,symbol,side,qty,entry,exit,pnl\n2026-10-03,BTCUSD,long,0.05,60000,63000,148'}
           onChange={e => { setCsv(e.target.value); setFileName('') }} />
       </div>
       <div className="tool-field">
         <label htmlFor="journal-capital"><span>{text('Starting capital', 'سرمایهٔ آغازین')[locale]}</span><small dir="ltr">USD</small></label>
-        <input id="journal-capital" type="text" inputMode="decimal" value={startingCapital} onChange={e => setStartingCapital(e.target.value)} />
+        <input className="uk-input" id="journal-capital" type="text" inputMode="decimal" value={startingCapital} onChange={e => setStartingCapital(e.target.value)} />
         <p className="tool-field-help">{text('Used only to express drawdown as a percentage.', 'فقط برای نمایش افت به‌صورت درصدی استفاده می‌شود.')[locale]}</p>
       </div>
       {(fileName || csv) && <button type="button" className="text-link tool-reset" onClick={() => { setCsv(''); setFileName(''); if (fileRef.current) fileRef.current.value = '' }}>

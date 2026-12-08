@@ -13,7 +13,9 @@
  * The content registry is deliberately check-only: writing it would accept
  * new untranslated copy into the baseline and hide the finding the check
  * exists to report (AGENTS.md, Editorial content). Fix the copy, or run its
- * writer by hand after review. The SEO page catalog is not listed because it
+ * writer by hand after review. The UIkit theme (ADR 0081) compiles
+ * apps/web-react/src/styles/uikit/openfund.scss into the website and Backstage
+ * stylesheets. The SEO page catalog is not listed because it
  * needs a production build and a browser (scripts/seo/extract-pages.mjs). */
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -25,6 +27,7 @@ const repo = fileURLToPath(new URL('../../', import.meta.url));
  * read routes and developer docs, the README reads the status register. */
 export const GENERATORS = [
   { name: 'i18n source list', cwd: 'apps/web-react', write: ['scripts/i18n-sources.mjs'], check: ['scripts/i18n-sources.mjs', '--check'] },
+  { name: 'UIkit theme (website and Backstage)', cwd: 'apps/web-react', write: ['scripts/build-uikit.mjs'], check: ['scripts/build-uikit.mjs', '--check'] },
   { name: 'content registry (check only)', cwd: 'apps/web-react', check: ['scripts/content-registry.mjs', '--check'] },
   { name: 'site search sources', write: ['scripts/search/build-sources.mjs'], check: ['scripts/search/build-sources.mjs', '--check'] },
   { name: 'runtime status pages', write: ['scripts/docs/status.mjs'], check: ['scripts/docs/status.mjs', '--check'] },

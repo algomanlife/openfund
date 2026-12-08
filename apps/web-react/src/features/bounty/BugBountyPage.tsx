@@ -110,7 +110,7 @@ export default function BugBountyPage() {
   const [filter, setFilter] = useState<'all' | 'in' | 'out'>('all')
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
   const rows = SCOPE.filter(r => filter === 'all' || (filter === 'in') === r.inScope)
-  const reportLink = <a className="button bb-report" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t(c.report)} <DirArrow kind="external" /></a>
+  const reportLink = <a className="uk-button uk-button-primary button bb-report" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t(c.report)} <DirArrow kind="external" /></a>
 
   return <InformationShell page="bug-bounty" description={t(c.intro)} title={`${t(c.title)} | Openfund`}>
     <section className="bb-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>
@@ -144,7 +144,7 @@ export default function BugBountyPage() {
       <div className="bb-table-wrap"><table className="bb-scope">
         <thead><tr><th scope="col">{t(c.target)}</th><th scope="col">{t(c.status)}</th></tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className={r.inScope ? 'is-in' : 'is-out'}><td>{t(r.text)}</td>
-          <td><span className={`bb-pill ${r.inScope ? 'is-in' : 'is-out'}`}>{t(r.inScope ? c.inScope : c.outScope)}</span></td></tr>)}</tbody>
+          <td><span className={`uk-label bb-pill ${r.inScope ? 'is-in' : 'is-out'}`}>{t(r.inScope ? c.inScope : c.outScope)}</span></td></tr>)}</tbody>
       </table></div>
     </section>
 

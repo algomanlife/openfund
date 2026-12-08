@@ -17,7 +17,7 @@ const CATEGORY_LABELS: Record<ToolSpec['category'], ReturnType<typeof text>> = {
 const CATEGORY_GLYPHS: Record<ToolSpec['category'], string> = { sizing: '⊙', risk: '⌁', analysis: '▤' }
 
 function ToolCard({ tool, locale }: { tool: ToolSpec; locale: Locale }) {
-  return <Link to={`/${locale}/tools/${tool.slug}`} className="tool-card">
+  return <Link to={`/${locale}/tools/${tool.slug}`} className="uk-card uk-card-default uk-card-hover uk-card-body tool-card">
     <span className="tool-card-glyph" aria-hidden="true">{CATEGORY_GLYPHS[tool.category]}</span>
     <h3>{tool.name[locale]}</h3>
     <p>{tool.tagline[locale]}</p>
@@ -49,7 +49,7 @@ export default function Tools() {
     </Hero>
 
     <div className="container tool-index">
-      <aside className="info-notice">
+      <aside className="uk-alert uk-alert-primary info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{text(
           'These are planning aids, not trading advice, and they are not connected to any order, wallet or venue. Where a tool mirrors a challenge rule, the terms are the published terms of record — purchase availability is checked per plan in checkout, and funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours.',
@@ -69,7 +69,7 @@ export default function Tools() {
           'The Learning Center explains the mechanics behind every number these tools produce, and the glossary defines each term without jargon.',
           'مركز آموزش، مکانیکِ پشت هر عددی که این ابزارها می‌سازند را توضیح می‌دهد و واژه‌نامه هر اصطلاح را بدون زبان تخصصی تعریف می‌کند.')[locale]}</p>
         <div className="hero-actions">
-          <Link className="button" to={`/${locale}/learn`}>{labels.learn[locale]} <DirArrow kind="forward-down" /></Link>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{labels.learn[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/learn/glossary`}>{text('Open the glossary', 'واژه‌نامه را باز کن')[locale]} <DirArrow kind="external" /></Link>
         </div>
       </section>

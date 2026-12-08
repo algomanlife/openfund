@@ -163,7 +163,7 @@ export default function TournamentPage() {
       </div>}
       <p className="tl-intro">{t(c.intro)}</p>
       {before && <CapabilityStatus id="premium-league" locale={locale} />}
-      <div className="hero-actions"><a className="button" href="#register">{t(c.register)} <DirArrow kind="down" /></a><a className="text-link" href="#rules">{t(c.rules)} <DirArrow kind="down" /></a></div>
+      <div className="hero-actions"><a className="uk-button uk-button-primary button" href="#register">{t(c.register)} <DirArrow kind="down" /></a><a className="text-link" href="#rules">{t(c.rules)} <DirArrow kind="down" /></a></div>
     </section>
 
     <section className="container tl-section" aria-labelledby="tl-prizes">
@@ -176,9 +176,9 @@ export default function TournamentPage() {
             <span>{t(label as { en: string; fa: string })}</span>
           </div>)}
       </div>
-      <p className="tl-note">{t(c.cashNote)}</p>
+      <p className="uk-text-meta tl-note">{t(c.cashNote)}</p>
       <div className="tl-prize-grid">
-        <article className="tl-card tl-ranks4" ref={sceneRef} data-live={sceneLive || undefined}>
+        <article className="uk-card uk-card-default uk-card-body tl-card tl-ranks4" ref={sceneRef} data-live={sceneLive || undefined}>
           <h3>{t(c.ranks4)}</h3>
           <PrizeWall sign={t(c.wallSign)} markHref={markHref} amount={usd(50000)} illustrative={t(c.illustrative)} />
           {/* product names are plain text; the wall above only illustrates them */}
@@ -186,16 +186,16 @@ export default function TournamentPage() {
             {([['account', t(c.prizeAccount)], ['console', 'PlayStation 5 Pro'], ['game', 'GTA VI'], ['game', 'EA SPORTS FC 27']] as const).map(([icon, name]) =>
               <li key={name}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d={PRIZE_ICONS[icon]} /></svg><span dir="auto">{name}</span></li>)}
           </ul>
-          <p className="tl-note">{t(c.ranks4Note)}</p>
+          <p className="uk-text-meta tl-note">{t(c.ranks4Note)}</p>
         </article>
-        <article className="tl-card tl-ranks11">
+        <article className="uk-card uk-card-default uk-card-body tl-card tl-ranks11">
           <h3>{t(c.ranks11)}</h3>
           <NeonCoupon value={`${num(35)}%`} label={t(c.couponOff)} />
           <h4>{t(c.couponTerms)}</h4>
           <ul className="pw-terms"><li>{t(c.couponSingle)}</li><li>{t(c.couponOne)}</li><li>{t(c.couponValid)}</li></ul>
         </article>
       </div>
-      <p className="tl-note">{t(c.notAffiliated)}</p>
+      <p className="uk-text-meta tl-note">{t(c.notAffiliated)}</p>
     </section>
 
     <section className="container tl-section" id="rules" aria-labelledby="tl-rules">
@@ -207,8 +207,8 @@ export default function TournamentPage() {
         <Gauge value={1} label={usd(rules.accountSizeUsd)} title={t(c.gaugeAccount)} body={t(c.gaugeAccountBody)} />
         <Gauge value={1} label={num(league.tradingDays)} title={t(c.gaugeDays)} body={t(c.gaugeDaysBody)} />
       </div>
-      <p className="tl-note">{t(c.breachNote)}</p>
-      <p className="tl-note">{t(c.rankingNote)}</p>
+      <p className="uk-text-meta tl-note">{t(c.breachNote)}</p>
+      <p className="uk-text-meta tl-note">{t(c.rankingNote)}</p>
     </section>
 
     <section className="container tl-section" aria-labelledby="tl-timeline">
@@ -223,7 +223,7 @@ export default function TournamentPage() {
 
     <section className="container tl-section" aria-labelledby="tl-badges">
       <h2 id="tl-badges">{t(c.badgesTitle)}</h2>
-      <p className="tl-note">{t(c.badgesBody)}</p>
+      <p className="uk-text-meta tl-note">{t(c.badgesBody)}</p>
       <ul className="tl-badges">{BADGES.map(b => {
         const name = b.rank ? pickFormat(locale, 'رتبهٔ ${n}', 'Rank ${n}', { n: num(b.rank) }) : t(c.finisher)
         return <li key={b.id}><Badge badge={b} markHref={markHref} title={name} /><span>{name}</span></li>
@@ -234,7 +234,7 @@ export default function TournamentPage() {
       <h2 id="tl-board">{t(c.leaderboard)}</h2>
       {league.standings?.length ? <Board rows={league.standings.map(r => ({ position: r.rank, name: r.name, equity: r.finalEquity, outOfRanking: false }))} t={t} num={num} />
         : league.leaderboard ? (league.leaderboard.length ? <Board rows={league.leaderboard} t={t} num={num} /> : <p className="tl-empty">{t(c.leaderboardEmpty)}</p>)
-        : <div className="tl-card"><p className="tl-big">{num(league.registered)}</p><p>{pickFormat(locale, '${n} معامله‌گر تاکنون ثبت‌نام کرده‌اند.', '${n} traders registered so far.', { n: num(league.registered) })}</p><p className="tl-note">{t(c.leaderboardLater)}</p></div>}
+        : <div className="uk-card uk-card-default uk-card-body tl-card"><p className="tl-big">{num(league.registered)}</p><p>{pickFormat(locale, '${n} معامله‌گر تاکنون ثبت‌نام کرده‌اند.', '${n} traders registered so far.', { n: num(league.registered) })}</p><p className="uk-text-meta tl-note">{t(c.leaderboardLater)}</p></div>}
     </section>
 
     <Registration league={league} loaded={loaded} t={t} locale={locale} onChange={load} num={num} />
@@ -288,18 +288,18 @@ function Registration({ league, loaded, t, locale, onChange, num }: { league: Le
   let body: ReactNode
   if (me?.registered) body = <Done t={t} locale={locale} me={me} num={num} />
   else if (!reg.beforeStart || league.status !== 'registration') body = <p className="tl-empty">{t(c.closed)}</p>
-  else if (!reg.open) body = <div className="tl-card"><h3>{t(c.opensSoon)}</h3><p>{t(c.opensSoonBody)}</p></div>
-  else if (!authenticated) body = <div className="tl-card"><p>{t(c.walletHint)}</p>
+  else if (!reg.open) body = <div className="uk-card uk-card-default uk-card-body tl-card"><h3>{t(c.opensSoon)}</h3><p>{t(c.opensSoonBody)}</p></div>
+  else if (!authenticated) body = <div className="uk-card uk-card-default uk-card-body tl-card"><p>{t(c.walletHint)}</p>
     {session.status === 'unauthenticated'
-      ? <button type="button" className="button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
-      : <button type="button" className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connect)}</button>}</div>
-  else if (step === 'terms') body = <form className="tl-card tl-form" onSubmit={submit}>
+      ? <button type="button" className="uk-button uk-button-primary button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
+      : <button type="button" className="uk-button uk-button-primary button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connect)}</button>}</div>
+  else if (step === 'terms') body = <form className="uk-card uk-card-default uk-card-body tl-card tl-form" onSubmit={submit}>
     <p>{t(c.walletHint)}</p>
-    <label>{t(c.nickname)}<input maxLength={24} value={nickname} onChange={e => setNickname(e.target.value)} /></label>
-    <label className="tl-check"><input type="checkbox" checked={accept} onChange={e => setAccept(e.target.checked)} required /> {t(c.acceptTerms)}</label>
+    <label>{t(c.nickname)}<input className="uk-input" maxLength={24} value={nickname} onChange={e => setNickname(e.target.value)} /></label>
+    <label className="tl-check"><input className="uk-checkbox" type="checkbox" checked={accept} onChange={e => setAccept(e.target.checked)} required /> {t(c.acceptTerms)}</label>
     <Link className="text-link" to={`/${locale}/tournament/terms`}>{t(c.readTerms)} <DirArrow kind="forward" /></Link>
     {error && <p role="alert" className="tl-error">{error}</p>}
-    <button className="button" disabled={busy}>{t(c.registerNow)}</button></form>
+    <button className="uk-button uk-button-primary button" disabled={busy}>{t(c.registerNow)}</button></form>
   else body = <Done t={t} locale={locale} me={me} num={num} />
   return <section className="container tl-section" id="register" aria-labelledby="tl-register">
     <h2 id="tl-register">{t(c.register)}</h2>
@@ -322,13 +322,13 @@ function Done({ t, locale, me, num }: { t: (v: { en: string; fa: string }) => st
     x.fillStyle = '#ff4fd8'; x.fillRect(80, 360, 240, 6); x.fillStyle = '#38e1ff'; x.fillRect(320, 360, 240, 6)
     const a = document.createElement('a'); a.download = 'openfund-premium-league.png'; a.href = cv.toDataURL('image/png'); a.click()
   }
-  return <div className="tl-card tl-done">
+  return <div className="uk-card uk-card-default uk-card-body tl-card tl-done">
     <canvas ref={canvas} className="tl-confetti" aria-hidden="true" />
     <h3>{t(c.doneTitle)}</h3><p>{t(c.doneBody)}</p>
     {me?.status && <p><b>{t(c.status)}:</b> {me.status === 'active' ? t(c.statusActive) : me.status === 'out_of_ranking' ? t(c.outOfRanking) : me.status}</p>}
     {me?.consistency?.bestDayShare != null && <p className={me.consistency.ok ? '' : 'tl-error'}>{pickFormat(locale, 'بهترین روز تاکنون: ${share} از کل سود (سقف ${limit}).', 'Best day so far: ${share} of total profit (limit ${limit}).',
       { share: num(me.consistency.bestDayShare, { style: 'percent', maximumFractionDigits: 1 }), limit: num(me.consistency.limit, { style: 'percent' }) })}</p>}
-    <button type="button" className="button" onClick={share}>{t(c.shareCard)}</button>
+    <button type="button" className="uk-button uk-button-primary button" onClick={share}>{t(c.shareCard)}</button>
   </div>
 }
 

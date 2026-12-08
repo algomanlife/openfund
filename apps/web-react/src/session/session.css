@@ -82,12 +82,9 @@ html[data-theme='light'] .rk-chip-bal { color: #6b7a70 }
 .of-profile::backdrop { background: rgba(0,0,0,.55) }
 .of-session-error { display: block; max-width: min(32rem,90vw); overflow-wrap: anywhere; font-size: 12px }
 .of-profile-actions .button {
-  display: inline-flex; align-items: center; border-radius: 6px;
-  background: #e8948322; color: #f0b3a6; border: 1px solid #e8948355;
-  padding: 9px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; cursor: pointer;
   transition: background .18s;
 }
-.of-profile-actions .button:hover { background: #e8948344 }
 
 /* A single header control keeps every connected-wallet action available. */
 .rk-account-menu { position:relative; flex:0 0 auto; min-width:0; }
@@ -136,7 +133,6 @@ html[data-theme='light'] .of-profile { background:var(--surface,#fff); color:var
 html[data-theme='light'] .of-profile :is(h3,.of-profile-rows b,.of-challenges b) { color:#304e3d; }
 html[data-theme='light'] .of-profile :is(.of-profile-rows span,.of-profile-close,.of-challenges small) { color:#52665b; }
 html[data-theme='light'] .of-profile :is(.of-ok,.of-count,.of-challenges span) { color:#087b4a; }
-html[data-theme='light'] .of-profile .of-profile-actions .button { background:#fff; color:#087b4a; border-color:#087b4a55; }
 html[data-theme='light'] .of-profile :is(.of-profile-actions .button.danger,.of-bad) { background:#fff; color:#94392f; border-color:#94392f55; }
 html[data-theme='light']:has(.of-terminal) dialog { filter:none; }
 /* Public and terminal wallet UI both use their native theme palette. */
@@ -161,7 +157,7 @@ html[data-theme='light'] .of-wallet-picker { background: #fff; color: #16281e; b
 .of-wallet-picker-close { flex: none; width: 32px; height: 32px; border-radius: 6px }
 .of-wallet-picker-close:focus-visible { outline: 2px solid #82e7bd; outline-offset: 2px }
 .of-wallet-picker-close { background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; line-height: 1 }
-.of-wallet-picker-note { margin: 10px 0; opacity: .75; font-size: 12.5px; line-height: 1.6 }
+.of-wallet-picker-note { margin: 10px 0 }
 .of-wallet-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px }
 .of-wallet-list button, .of-wallet-walletconnect { width: 100%; display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; align-items: center; text-align: start; padding: 10px 12px; border-radius: 8px; border: 1px solid #ffffff22; background: #ffffff08; color: inherit; cursor: pointer; font: inherit }
 html[data-theme='light'] .of-wallet-list button, html[data-theme='light'] .of-wallet-walletconnect { border-color: #0a120d22; background: #0a120d05 }
@@ -174,7 +170,7 @@ html[data-theme='light'] .of-wallet-list button, html[data-theme='light'] .of-wa
 @media (max-width: 480px) { .of-wallet-picker-backdrop { place-items: end center; padding-inline: 0; padding-bottom: 0 } .of-wallet-picker { width: 100%; max-height: 85dvh; border-radius: 14px 14px 0 0; padding-bottom: max(18px, env(safe-area-inset-bottom)) } }
 .of-wallet-walletconnect { display: block; text-align: center; font-weight: 600 }
 .of-wallet-empty { margin: 14px 0; line-height: 1.7 }
-.of-wallet-status { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid #82e7bd55; line-height: 1.6 }
+.of-wallet-status { margin: 12px 0 0 }
 .of-wallet-status-error { border-color: #e8948377; color: #f0b3a6 }
 html[data-theme='light'] .of-wallet-status-error { color: #a33a22 }
 /* Inside the menu the balance is always shown (compact terminal headers hide

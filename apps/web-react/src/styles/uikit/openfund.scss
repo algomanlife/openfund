@@ -137,24 +137,28 @@ $button-default-active-color: $of-emphasis;
 $button-default-border: color-mix(in srgb, var(--ds-text) 22%, transparent);
 $button-default-hover-border: color-mix(in srgb, var(--ds-text) 40%, transparent);
 $button-default-active-border: color-mix(in srgb, var(--ds-text) 50%, transparent);
-$button-primary-background: $of-brand;
-$button-primary-color: $of-on-brand;
-$button-primary-hover-background: var(--ds-brand-strong);
-$button-primary-hover-color: $of-on-brand;
-$button-primary-active-background: var(--ds-brand-strong);
-$button-primary-active-color: $of-on-brand;
-$button-secondary-background: $of-emphasis;
-$button-secondary-color: $of-bg;
-$button-secondary-hover-background: color-mix(in srgb, var(--ds-text) 88%, var(--ds-bg));
-$button-secondary-hover-color: $of-bg;
-$button-secondary-active-background: color-mix(in srgb, var(--ds-text) 80%, var(--ds-bg));
-$button-secondary-active-color: $of-bg;
-$button-danger-background: $of-negative;
-$button-danger-color: #fff;
-$button-danger-hover-background: color-mix(in srgb, var(--ds-negative) 88%, #000);
-$button-danger-hover-color: #fff;
-$button-danger-active-background: color-mix(in srgb, var(--ds-negative) 80%, #000);
-$button-danger-active-color: #fff;
+// primary = the site's main call to action (light fill on dark, dark fill on
+// light, exactly the long-standing `.button`); secondary = the mint brand
+// action used inside products (checkout, connect, submit)
+$button-primary-background: $of-emphasis;
+$button-primary-color: $of-bg;
+$button-primary-hover-background: color-mix(in srgb, var(--ds-text) 86%, #fff);
+$button-primary-hover-color: $of-bg;
+$button-primary-active-background: color-mix(in srgb, var(--ds-text) 92%, var(--ds-bg));
+$button-primary-active-color: $of-bg;
+$button-secondary-background: $of-brand;
+$button-secondary-color: $of-on-brand;
+$button-secondary-hover-background: var(--ds-brand-strong);
+$button-secondary-hover-color: $of-on-brand;
+$button-secondary-active-background: var(--ds-brand-strong);
+$button-secondary-active-color: $of-on-brand;
+// danger = a tinted destructive action (sign out, remove, withdraw), never a solid red block
+$button-danger-background: color-mix(in srgb, var(--ds-negative) 12%, transparent);
+$button-danger-color: $of-negative;
+$button-danger-hover-background: color-mix(in srgb, var(--ds-negative) 22%, transparent);
+$button-danger-hover-color: $of-negative;
+$button-danger-active-background: color-mix(in srgb, var(--ds-negative) 28%, transparent);
+$button-danger-active-color: $of-negative;
 $button-disabled-background: transparent;
 $button-disabled-color: $of-muted;
 $button-disabled-border: $of-line;
@@ -174,7 +178,7 @@ $card-badge-background: $of-brand;
 $card-badge-color: $of-on-brand;
 $card-hover-background: $of-surface;
 $card-default-background: $of-surface;
-$card-default-color: $of-text;
+$card-default-color: inherit;          // a card keeps the text colour of the page around it
 $card-default-title-color: $of-emphasis;
 $card-default-hover-background: $of-raised;
 $card-default-color-mode: none;
@@ -184,7 +188,7 @@ $card-primary-title-color: $of-on-brand;
 $card-primary-hover-background: var(--ds-brand-strong);
 $card-primary-color-mode: none;
 $card-secondary-background: $of-raised;
-$card-secondary-color: $of-text;
+$card-secondary-color: inherit;
 $card-secondary-title-color: $of-emphasis;
 $card-secondary-hover-background: $of-raised;
 $card-secondary-color-mode: none;
@@ -215,9 +219,9 @@ $form-placeholder-color: $of-muted;
 $form-danger-color: $of-negative;
 $form-success-color: $of-positive;
 $form-blank-focus-border: $of-brand;
-$form-border: $of-line;
+$form-border: color-mix(in srgb, var(--ds-text) 20%, transparent);   // visible on cards in both themes
 $form-focus-border: $of-brand;
-$form-disabled-border: $of-line;
+$form-disabled-border: color-mix(in srgb, var(--ds-text) 12%, transparent);
 $form-danger-border: $of-negative;
 $form-success-border: $of-positive;
 $form-radio-background: transparent;
@@ -256,16 +260,16 @@ $alert-warning-background: color-mix(in srgb, var(--ds-warning) 14%, var(--ds-su
 $alert-warning-color: $of-emphasis;
 $alert-danger-background: color-mix(in srgb, var(--ds-negative) 14%, var(--ds-surface));
 $alert-danger-color: $of-emphasis;
-$label-background: color-mix(in srgb, var(--ds-brand) 14%, transparent);
+$label-background: color-mix(in srgb, currentColor 13%, transparent);
 $label-color: $of-brand;
 $label-font-size: 12px;
 $label-padding-horizontal: 10px;
 $label-text-transform: none;
-$label-success-background: color-mix(in srgb, var(--ds-positive) 16%, transparent);
+$label-success-background: color-mix(in srgb, currentColor 13%, transparent);
 $label-success-color: $of-positive;
-$label-warning-background: color-mix(in srgb, var(--ds-warning) 18%, transparent);
+$label-warning-background: color-mix(in srgb, currentColor 13%, transparent);
 $label-warning-color: $of-warning;
-$label-danger-background: color-mix(in srgb, var(--ds-negative) 16%, transparent);
+$label-danger-background: color-mix(in srgb, currentColor 13%, transparent);
 $label-danger-color: $of-negative;
 $badge-background: $of-brand;
 $badge-color: $of-on-brand;
@@ -373,6 +377,8 @@ $divider-small-border: $of-brand;
 $divider-vertical-border: $of-line;
 $text-lead-color: $of-emphasis;
 $text-meta-color: $of-muted;
+$text-meta-font-size: 13px;
+$text-meta-line-height: 1.9;
 $text-meta-link-color: $of-muted;
 $text-meta-link-hover-color: $of-emphasis;
 $text-muted-color: $of-muted;
@@ -470,51 +476,60 @@ $thumbnav-item-gradient: none;
 $sticky-z-index: 980;
 $inverse-global-color-mode: none;
 
-// --- hooks: the Openfund shape language ----------------------------------------
-@mixin hook-button() { border-radius: var(--ds-radius-sm); font-weight: 600; letter-spacing: 0; gap: 10px; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--ds-dur-fast), color var(--ds-dur-fast), border-color var(--ds-dur-fast), transform var(--ds-dur-fast) var(--ds-ease-out), box-shadow var(--ds-dur) var(--ds-ease-out); }
+// --- UIkit -------------------------------------------------------------------
+@import "uikit/variables-theme";
+@import "uikit/mixins-theme";
+
+// Openfund hooks come after UIkit's theme mixins: a later @mixin with the same
+// name replaces UIkit's, so these are the shapes the components render with.
+@mixin hook-button() { min-height: 44px; border-radius: var(--ds-radius-sm); font-weight: 600; letter-spacing: 0; gap: 10px; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--ds-dur-fast), color var(--ds-dur-fast), border-color var(--ds-dur-fast), transform var(--ds-dur-fast) var(--ds-ease-out), box-shadow var(--ds-dur) var(--ds-ease-out); }
 @mixin hook-button-hover() { transform: translateY(-1px); }
-@mixin hook-button-primary-hover() { box-shadow: var(--ds-glow); }
-@mixin hook-button-misc() {
-  .uk-button-small, .uk-button-large { border-radius: var(--ds-radius-sm); }
-  .uk-button-pill { border-radius: var(--ds-radius-pill); }
-  .uk-button:disabled, .uk-button[aria-disabled=true] { transform: none; box-shadow: none; cursor: not-allowed; }
-  @media (prefers-reduced-motion: reduce) { .uk-button { transition: none; } .uk-button:hover { transform: none; } }
-}
+@mixin hook-button-primary-hover() { box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--ds-brand) 33%, transparent); }
+@mixin hook-button-secondary-hover() { box-shadow: var(--ds-glow); }
+@mixin hook-button-danger() { border: 1px solid color-mix(in srgb, var(--ds-negative) 40%, transparent); }
 @mixin hook-card() { border-radius: var(--ds-radius-lg); transition: border-color var(--ds-dur), box-shadow var(--ds-dur), background-color var(--ds-dur); }
-@mixin hook-card-default() { border: 1px solid $of-line; }
+@mixin hook-card-default() { border: 1px solid $of-line; box-shadow: $card-default-box-shadow; }
+@mixin hook-card-default-hover() { border-color: $card-default-hover-border; box-shadow: $card-default-hover-box-shadow; }
 @mixin hook-card-secondary() { border: 1px solid $of-line; }
-@mixin hook-card-misc() {
-  .uk-card-media-top, .uk-card-media-top img { border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
-  .uk-card-media-bottom, .uk-card-media-bottom img { border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
-  .uk-card-glass { background: var(--ds-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid $of-line; }
-}
-@mixin hook-form() { border-radius: var(--ds-radius-sm); }
-@mixin hook-form-focus() { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-brand) 22%, transparent); }
-@mixin hook-form-radio() { border-radius: 4px; }
+@mixin hook-form() { border: 1px solid $form-border; border-radius: var(--ds-radius-sm); transition: color var(--ds-dur-fast), background-color var(--ds-dur-fast), border-color var(--ds-dur-fast), box-shadow var(--ds-dur-fast); }
+@mixin hook-form-focus() { border-color: $form-focus-border; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-brand) 22%, transparent); }
+@mixin hook-form-radio() { border: 1px solid $form-radio-border; transition: background-color var(--ds-dur-fast), border-color var(--ds-dur-fast); }
 @mixin hook-alert() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; }
 @mixin hook-alert-primary() { border-color: color-mix(in srgb, var(--ds-brand) 35%, transparent); }
 @mixin hook-alert-success() { border-color: color-mix(in srgb, var(--ds-positive) 35%, transparent); }
 @mixin hook-alert-warning() { border-color: color-mix(in srgb, var(--ds-warning) 40%, transparent); }
 @mixin hook-alert-danger() { border-color: color-mix(in srgb, var(--ds-negative) 40%, transparent); }
-@mixin hook-label() { border-radius: var(--ds-radius-pill); font-weight: 600; line-height: 1.9; }
+@mixin hook-label() { border-radius: var(--ds-radius-pill); font-weight: 600; line-height: 1.9; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
 @mixin hook-modal-dialog() { border-radius: var(--ds-radius-lg); border: 1px solid $of-line; box-shadow: var(--ds-shadow-2); }
-@mixin hook-modal-header() { border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
-@mixin hook-modal-footer() { border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
-@mixin hook-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; }
-@mixin hook-navbar-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; }
+@mixin hook-modal-header() { border-bottom: 1px solid $modal-header-border; border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
+@mixin hook-modal-footer() { border-top: 1px solid $modal-footer-border; border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
+@mixin hook-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: $dropdown-box-shadow; }
+@mixin hook-navbar-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: $navbar-dropdown-box-shadow; }
 @mixin hook-tooltip() { border-radius: 6px; }
 @mixin hook-notification-message() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: var(--ds-shadow-2); }
-@mixin hook-progress() { border-radius: var(--ds-radius-pill); }
+@mixin hook-progress() { border-radius: var(--ds-radius-pill); overflow: hidden; }
 @mixin hook-table-header-cell() { letter-spacing: 0; }
 @mixin hook-accordion-default-item() { border-color: $of-line; }
 @mixin hook-offcanvas-bar() { border-inline-start: 1px solid $of-line; }
-@mixin hook-placeholder() { border-radius: var(--ds-radius-lg); }
+@mixin hook-placeholder() { border: 1px dashed $placeholder-border; border-radius: var(--ds-radius-lg); }
 @mixin hook-tile() { border-radius: var(--ds-radius-lg); }
 
-// --- UIkit -------------------------------------------------------------------
-@import "uikit/variables-theme";
-@import "uikit/mixins-theme";
 @import "uikit/uikit-theme";
+
+// --- Openfund refinements of UIkit components ------------------------------------
+// (plain rules after UIkit, so UIkit's own *-misc hooks keep their content)
+.uk-button-small, .uk-button-large { border-radius: var(--ds-radius-sm); }
+.uk-button-small { min-height: 34px; }
+.uk-button-large { min-height: 54px; }
+@media (pointer: coarse) { .uk-button-small { min-height: 44px; } }
+.uk-button-pill { border-radius: var(--ds-radius-pill); }
+.uk-button:disabled, .uk-button[aria-disabled=true] { transform: none; box-shadow: none; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .uk-button { transition: none; } .uk-button:hover { transform: none; } }
+.uk-card-media-top, .uk-card-media-top img { border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
+.uk-card-media-bottom, .uk-card-media-bottom img { border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
+.uk-card-glass { background: var(--ds-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid $of-line; }
+.uk-checkbox { border-radius: 4px; }
+.uk-label-muted { color: var(--ds-text-muted); }
 
 // --- Openfund additions on the UIkit grammar --------------------------------------
 // One vocabulary for the parts every page repeats. New pages compose these
@@ -529,3 +544,16 @@ $inverse-global-color-mode: none;
 .of-stat { display: grid; gap: 4px; }
 .of-stat > span { font-size: 12px; color: $of-muted; }
 .of-stat > strong { font-size: 24px; font-weight: 600; color: $of-emphasis; }
+
+// Tabs. ARIA tablists keep their buttons as direct children (role="tab",
+// aria-selected), which UIkit's subnav cannot style without extra <li>
+// wrappers, so the pill look of .uk-subnav-pill is restated for them here.
+.of-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.of-tabs > [role=tab] { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: var(--ds-radius-pill); border: 1px solid $form-border; background: transparent; color: $of-text; font: inherit; font-size: 14px; cursor: pointer; transition: color var(--ds-dur-fast), border-color var(--ds-dur-fast), background-color var(--ds-dur-fast); }
+.of-tabs > [role=tab]:hover { color: $of-emphasis; border-color: color-mix(in srgb, var(--ds-text) 40%, transparent); }
+.of-tabs > [role=tab][aria-selected=true] { color: $of-emphasis; border-color: $of-brand; background: color-mix(in srgb, var(--ds-brand) 12%, transparent); }
+.of-tabs > [role=tab]:disabled { opacity: .5; cursor: not-allowed; }
+// segmented: one bordered track, equal tabs (payment method, view switches)
+.of-tabs-segmented { flex-wrap: nowrap; gap: 4px; padding: 4px; border: 1px solid $of-line; border-radius: var(--ds-radius-md); }
+.of-tabs-segmented > [role=tab] { flex: 1; min-height: 40px; border: 0; border-radius: var(--ds-radius-sm); }
+.of-tabs-segmented > [role=tab][aria-selected=true] { font-weight: 600; }

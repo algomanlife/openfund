@@ -24,6 +24,28 @@ function el(tag, attrs = {}, ...children) {
     else node.setAttribute(name, value)
   }
   for (const child of children.flat()) if (child != null) node.append(child instanceof Node ? child : String(child))
+  return kit(node)
+}
+
+/* UIkit (ADR 0081, docs/design/UIKIT.md). Every control the console renders
+   gets its UIkit class here, in one place, so no screen styles a button, an
+   input or a table by hand. `primary` is the mint product action
+   (uk-button-secondary in the Openfund theme), `danger` the tinted
+   destructive one; everything else is the outlined default. */
+const INPUT_KIT = { checkbox: 'uk-checkbox', radio: 'uk-radio', hidden: null, file: null, range: 'uk-range', submit: null, button: null, color: null }
+export function kit(node) {
+  const has = name => node.classList.contains(name)
+  const add = (...names) => node.classList.add(...names)
+  switch (node.localName) {
+    case 'button': add('uk-button', has('primary') ? 'uk-button-secondary' : has('danger') ? 'uk-button-danger' : 'uk-button-default'); break
+    case 'input': { const type = (node.getAttribute('type') || 'text').toLowerCase(); const cls = type in INPUT_KIT ? INPUT_KIT[type] : 'uk-input'; if (cls) add(cls); break }
+    case 'select': add('uk-select'); break
+    case 'textarea': add('uk-textarea'); break
+    case 'table': add('uk-table', 'uk-table-divider', 'uk-table-small', 'uk-table-hover'); break
+  }
+  if (node.localName === 'a' && has('button')) add('uk-button', 'uk-button-default')
+  if (has('panel')) add('uk-card', 'uk-card-default')
+  if (has('badge')) add('uk-label')
   return node
 }
 

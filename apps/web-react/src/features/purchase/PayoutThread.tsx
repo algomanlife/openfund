@@ -62,8 +62,8 @@ export default function PayoutThread({ id, locale, close }: { id: string; locale
       <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{item.message}</p>
     </li>)}</ol>
     {thread && <form onSubmit={event => { event.preventDefault(); void send('reply') }}>
-      <label>{t('پیام', 'Message')} <textarea value={message} maxLength={1000} onChange={event => setMessage(event.target.value)} required /></label>
-      <button className="button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
+      <label>{t('پیام', 'Message')} <textarea className="uk-textarea" value={message} maxLength={1000} onChange={event => setMessage(event.target.value)} required /></label>
+      <button className="uk-button uk-button-primary button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
       {thread.status === 'rejected' && !thread.appealPending && <button className="of-profile-plainbtn" disabled={busy || !message.trim()}
         type="button" onClick={() => void send('appeal')}>{t('درخواست بازبینی', 'Request reconsideration')}</button>}
     </form>}

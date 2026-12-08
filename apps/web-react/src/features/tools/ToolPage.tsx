@@ -37,12 +37,12 @@ function Field({ field, state, error, locale, onChange }: {
       {field.unit && <small dir="ltr">{field.unit[locale]}</small>}
     </label>
     {field.kind === 'select'
-      ? <select id={id} value={state[field.key] ?? ''} onChange={e => onChange(field.key, e.target.value)}>
+      ? <select className="uk-select" id={id} value={state[field.key] ?? ''} onChange={e => onChange(field.key, e.target.value)}>
         {field.options?.map(option => <option key={option.value} value={option.value}>{option.label[locale]}</option>)}
       </select>
       : field.kind === 'list'
-        ? <textarea id={id} rows={3} value={state[field.key] ?? ''} placeholder={pick(locale, 'مثلاً: 120, -40, 260, 90', 'e.g. 120, -40, 260, 90')} onChange={e => onChange(field.key, e.target.value)} />
-        : <input id={id} type="text" inputMode={field.kind === 'file' ? 'text' : 'decimal'} autoComplete="off"
+        ? <textarea className="uk-textarea" id={id} rows={3} value={state[field.key] ?? ''} placeholder={pick(locale, 'مثلاً: 120, -40, 260, 90', 'e.g. 120, -40, 260, 90')} onChange={e => onChange(field.key, e.target.value)} />
+        : <input className="uk-input" id={id} type="text" inputMode={field.kind === 'file' ? 'text' : 'decimal'} autoComplete="off"
             value={state[field.key] ?? ''} onChange={e => onChange(field.key, e.target.value)} />}
     {field.help && <p className="tool-field-help">{field.help[locale]}</p>}
     {error && <p className="tool-field-error" role="alert">{error}</p>}
@@ -128,7 +128,7 @@ export default function ToolPage() {
   if (!tool) return <InformationShell page="tools" description={text('Tools Center', 'مركز ابزارها')[locale]}>
     <Hero locale={locale} page="tools" title={text('Tool not found', 'ابزار پیدا نشد')[locale]} accent={text('', '')[locale]} intro={text('This calculator does not exist.', 'این محاسبه‌گر وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="button" to={`/${locale}/tools`}>{text('Back to the Tools Center', 'بازگشت به مركز ابزارها')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Back to the Tools Center', 'بازگشت به مركز ابزارها')[locale]}</Link>
     </div></div>
   </InformationShell>
 
@@ -172,7 +172,7 @@ export default function ToolPage() {
         <ul className="tool-assumptions">
           {tool.assumptions.map((item, i) => <li key={i}>{item[locale]}</li>)}
         </ul>
-        <div className="info-notice">
+        <div className="uk-alert uk-alert-primary info-notice">
           <span className="tiny-mark" aria-hidden="true">⚠</span>
           <p>{tool.limitations[locale]}</p>
         </div>
@@ -197,7 +197,7 @@ export default function ToolPage() {
       <div className="info-end">
         <p>{text('Plan the trade on paper first — the terminal is for when you are ready.', 'اول معامله را روی کاغذ بچین — ترمینال برای وقتی است که آماده‌ای.')[locale]}</p>
         <div className="hero-actions">
-          <a className="button" href={`/${locale}/prop/trade`}>{text('Open the terminal', 'ترمینال را باز کن')[locale]} <DirArrow kind="forward-down" /></a>
+          <a className="uk-button uk-button-primary button" href={`/${locale}/prop/trade`}>{text('Open the terminal', 'ترمینال را باز کن')[locale]} <DirArrow kind="forward-down" /></a>
           <Link className="text-link" to={`/${locale}/learn`}>{labels.learn[locale]} <DirArrow kind="external" /></Link>
         </div>
       </div>

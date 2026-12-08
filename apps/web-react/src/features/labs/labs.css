@@ -62,11 +62,11 @@
 .lb-buy h3{margin:0;font-size:16px;color:var(--white)}
 .lb-buy .ob-size,.lb-buy select{inline-size:100%}
 .lb-buy .lb-checkout{display:grid;gap:12px}
-.lb-buy .lb-checkout .button{justify-content:center;min-block-size:50px;font-size:16px;font-weight:700}
+.lb-buy .lb-checkout .button{justify-content:center}
 .lb-capsule-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lb-pill{padding:4px 14px;border-radius:999px;border:1.5px solid var(--mint);color:var(--white);font-weight:600}
 .lb-tag{font-size:12px;letter-spacing:.06em;color:var(--mint)}
-.lb-status{margin-inline-start:auto;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--body)}
+.lb-status{margin-inline-start:auto;color:var(--body)}
 .lb-status.is-open{border-color:var(--mint);color:var(--white)}
 .lb-capsule h2{font-size:clamp(22px,3vw,30px);margin:0}
 .lb-buy-row{display:flex;flex-wrap:wrap;gap:20px;align-items:end}
@@ -87,7 +87,6 @@
 .lb-countdown{font-variant-numeric:tabular-nums;color:var(--white)!important}
 
 .lb-checkout{display:flex;flex-wrap:wrap;gap:16px;align-items:end}
-.lb-checkout .button{min-block-size:44px}
 .lb-checkout .ob-note{flex-basis:100%;margin:0}
 .lb-soon{color:var(--muted)}
 

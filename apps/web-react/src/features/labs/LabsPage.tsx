@@ -182,7 +182,7 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
     <header className="lb-capsule-head">
       <span className="lb-pill">{f(c.drop, { n: nf(drop.number) })}</span>
       <span className="lb-tag">{t(c.experimental)}</span>
-      <span className={`lb-status is-${drop.status}`}>{statusLabel(drop.status, t)}</span>
+      <span className={`uk-label lb-status is-${drop.status}`}>{statusLabel(drop.status, t)}</span>
     </header>
     <h2 id="lb-drop">{planName(drop.name)}</h2>
 
@@ -208,14 +208,14 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
     <aside className="lb-buy" aria-label={t(c.buyTitle)}>
       <h3>{t(c.buyTitle)}</h3>
       <label className="ob-size">{t(c.size)}
-        <select value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{drop.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
+        <select className="uk-select" value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{drop.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
       </label>
       <p className="lb-price"><small>{t(c.price)}</small><b dir="ltr">{usd(Number(drop.priceUsd[size] ?? 0))}</b></p>
     {open ? <div className="lb-checkout">
       <label className="ob-size">{t(c.quantity)}
-        <select value={Math.min(qty, allowance)} onChange={e => setQty(Number(e.target.value))} dir="ltr">{Array.from({ length: allowance }, (_, i) => <option key={i} value={i + 1}>{nf(i + 1)}</option>)}</select>
+        <select className="uk-select" value={Math.min(qty, allowance)} onChange={e => setQty(Number(e.target.value))} dir="ltr">{Array.from({ length: allowance }, (_, i) => <option key={i} value={i + 1}>{nf(i + 1)}</option>)}</select>
       </label>
-      <Link className="button" to={`/${locale}/checkout?plan=${encodeURIComponent(drop.slug)}&size=${size}&lab=${encodeURIComponent(drop.slug)}&qty=${Math.min(qty, allowance)}`}>{t(c.buy)} <DirArrow kind="forward" /></Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/checkout?plan=${encodeURIComponent(drop.slug)}&size=${size}&lab=${encodeURIComponent(drop.slug)}&qty=${Math.min(qty, allowance)}`}>{t(c.buy)} <DirArrow kind="forward" /></Link>
       <p className="ob-note">{f(c.capNote, { cap: nf(drop.perWalletCap) })}</p>
     </div> : drop.status === 'coming_soon' ? <p className="lb-soon">{t(c.notYet)}</p> : null}
     </aside>

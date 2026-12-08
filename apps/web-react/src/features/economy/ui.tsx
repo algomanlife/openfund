@@ -40,7 +40,7 @@ export function Kpi({ label, value, note, tone }: { label: string; value: ReactN
 }
 
 export function Status({ kind, children }: { kind: 'ok' | 'warn' | 'off' | 'info'; children: ReactNode }) {
-  return <span className={`econ-status ${kind}`}>{children}</span>
+  return <span className={`uk-label econ-status ${kind}`}>{children}</span>
 }
 
 /** Backend-authored definition / provenance text, shown in the reader's language. */

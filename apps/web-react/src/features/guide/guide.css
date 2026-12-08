@@ -36,11 +36,8 @@
 .of-guide-optout { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--guide-muted); font-size: 14px; cursor: pointer; }
 .of-guide-optout input { inline-size: 18px; block-size: 18px; accent-color: #82e7bd; }
 .of-guide-nav { display: flex; gap: 10px; margin-inline-start: auto; }
-.of-guide-nav .button { min-block-size: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600;
-  cursor: pointer; border: 1px solid var(--mint, #82e7bd); background: var(--mint, #82e7bd); color: #06140e; }
-.of-guide-nav .button.secondary { background: transparent; color: var(--guide-fg); border-color: var(--guide-line); }
-[data-theme=light] .of-guide-nav .button { background: #13664a; border-color: #13664a; color: #ffffff; }
-[data-theme=light] .of-guide-nav .button.secondary { background: transparent; color: #0f1714; border-color: #1f7a5355; }
+.of-guide-nav .button { display: inline-flex; align-items: center;
+  cursor: pointer; }
 .of-guide-nav .button:not([disabled]):hover { filter: brightness(1.08); }
 .of-guide-nav .button[disabled] { opacity: .45; cursor: not-allowed; }
 .of-guide-close { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; z-index: 2; inline-size: 44px; block-size: 44px;

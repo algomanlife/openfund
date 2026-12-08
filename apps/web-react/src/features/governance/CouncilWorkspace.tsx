@@ -38,7 +38,7 @@ export default function CouncilWorkspace() {
         ? <p className="gv-readonly" data-readonly>{t('Sign in with your wallet to open your workspace.', 'برای باز کردن فضای کار با کیف پول وارد شو.')}</p>
         : <StateBox state={ws.state} locale={locale} empty="" onRetry={ws.reload}>
             {w => <>
-              <section className="gv-card gv-seat-card"><h2>{t('Your seat', 'کرسی تو')}</h2>
+              <section className="uk-card uk-card-default uk-card-body gv-card gv-seat-card"><h2>{t('Your seat', 'کرسی تو')}</h2>
                 <p><strong>{CONSTITUENCY_LABEL[w.seat.constituency as Constituency]?.[locale]}</strong> · {t('seat', 'کرسی')} {number(w.seat.seatNo, locale)} · {w.seat.membershipType === 'elected' ? t('elected', 'انتخابی') : t('appointed', 'انتصابی')}</p>
                 <p>{formatDate(w.seat.startsAt, locale)} <DirArrow kind="forward" /> {formatDate(w.seat.endsAt, locale)}</p>
                 <p>{t('Votes cast', 'آرای ثبت‌شده')}: {number(w.participation.votesCast, locale)} / {number(w.participation.sessionsEligible, locale)} {t('finalised votes you were seated for', 'رأی‌گیری نهایی‌شده‌ای که عضو بودی')}</p>
@@ -66,10 +66,10 @@ export default function CouncilWorkspace() {
 
               <section className="gv-section"><h2>{t('Conflicts of interest', 'تعارض منافع')}</h2>
                 <form className="gv-form" onSubmit={e => { e.preventDefault(); void declare() }}>
-                  <label>{t('Proposal (OFP number)', 'پیشنهاد (شمارهٔ OFP)')}<input value={conflict.ofp} onChange={e => setConflict(s => ({ ...s, ofp: e.target.value }))} pattern="OFP-\d{4,}" placeholder="OFP-0001" dir="ltr" required /></label>
-                  <label>{t('Reason', 'دلیل')}<textarea value={conflict.reason} onChange={e => setConflict(s => ({ ...s, reason: e.target.value }))} minLength={5} maxLength={1000} rows={3} required /></label>
+                  <label>{t('Proposal (OFP number)', 'پیشنهاد (شمارهٔ OFP)')}<input className="uk-input" value={conflict.ofp} onChange={e => setConflict(s => ({ ...s, ofp: e.target.value }))} pattern="OFP-\d{4,}" placeholder="OFP-0001" dir="ltr" required /></label>
+                  <label>{t('Reason', 'دلیل')}<textarea className="uk-textarea" value={conflict.reason} onChange={e => setConflict(s => ({ ...s, reason: e.target.value }))} minLength={5} maxLength={1000} rows={3} required /></label>
                   {err && <p className="gv-error" role="alert">{errorMessage(err, locale)}</p>}{msg && <p className="gv-confirm" role="status">{msg}</p>}
-                  <button className="gv-btn" type="submit">{t('Declare conflict and request recusal', 'اعلام تعارض و درخواست کناره‌گیری')}</button>
+                  <button className="uk-button uk-button-default gv-btn" type="submit">{t('Declare conflict and request recusal', 'اعلام تعارض و درخواست کناره‌گیری')}</button>
                 </form>
                 {w.conflicts.length > 0 && <ul>{w.conflicts.map(c => <li key={c.id}>{c.ofp_id} · {c.status}{c.review_note ? ` — ${c.review_note}` : ''}</li>)}</ul>}
               </section>

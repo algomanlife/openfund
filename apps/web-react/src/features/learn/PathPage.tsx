@@ -15,7 +15,7 @@ export default function PathPage() {
   if (!path) return <InformationShell page="learn" description={text('Learning path', 'مسیر یادگیری')[locale]}>
     <Hero locale={locale} page="learn" title={text('Path not found', 'مسیر پیدا نشد')[locale]} accent={''} intro={text('This learning path does not exist.', 'این مسیر یادگیری وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
     </div></div>
   </InformationShell>
 
@@ -32,7 +32,7 @@ export default function PathPage() {
         {first && <span>{text('starts with', 'شروع با')[locale]} {first.title[locale]}</span>}
       </div>
       {first && <div className="hero-actions">
-        <Link className="button" to={`/${locale}/learn/lessons/${first.slug}`}>{text('Start the path', 'مسیر را شروع کن')[locale]} <DirArrow kind="forward-down" /></Link>
+        <Link className="uk-button uk-button-primary button" to={`/${locale}/learn/lessons/${first.slug}`}>{text('Start the path', 'مسیر را شروع کن')[locale]} <DirArrow kind="forward-down" /></Link>
       </div>}
     </Hero>
 
@@ -64,7 +64,7 @@ export default function PathPage() {
       <div className="info-end">
         <p>{text('Every path ends where the tools begin.', 'هر مسیر همان‌جا تمام می‌شود که ابزارها شروع می‌شوند.')[locale]}</p>
         <div className="hero-actions">
-          <Link className="button" to={`/${locale}/tools`}>{text('Open the Tools Center', 'مركز ابزارها را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Open the Tools Center', 'مركز ابزارها را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/learn`}>{text('All paths', 'همهٔ مسیرها')[locale]} <DirArrow kind="external" /></Link>
         </div>
       </div>

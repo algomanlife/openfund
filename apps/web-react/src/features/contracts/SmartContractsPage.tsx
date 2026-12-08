@@ -53,7 +53,7 @@ export default function SmartContractsPage() {
   const card = (key: 'certificate' | 'ledger', file: string) => {
     const address = s?.contracts?.[key]
     const valid = typeof address === 'string' && ADDRESS.test(address)
-    return <article className="of-contract-card" key={key}>
+    return <article className="uk-card uk-card-default uk-card-body of-contract-card" key={key}>
       <h2>{tx(locale, c[key])}</h2>
       <p>{tx(locale, key === 'certificate' ? c.certificateBody : c.ledgerBody)}</p>
       <dl>

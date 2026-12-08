@@ -27,9 +27,9 @@ export default function ContentCatalog({ locale }: { locale: AppLocale }) {
       {open ? (
         <section role="dialog" aria-label={pick(locale, 'فهرست محتوای قابل ویرایش', 'Editable content catalog')} style={panelStyle}>
           <p style={{ margin: 0 }}>{pick(locale, 'متن‌های ثابت همین نما و رکوردهایی که در صفحه دیده نمی‌شوند. مقادیر قیمت، موجودی و معامله اینجا نیستند.', 'Static copy on this view, plus records that are not on screen. Prices, balances and trades are not listed.')}</p>
-          <input value={query} onChange={event => setQuery(event.target.value)} placeholder={pick(locale, 'جستجو', 'Search')} aria-label={pick(locale, 'جستجوی محتوا', 'Search content')} style={inputStyle} />
+          <input className="uk-input" value={query} onChange={event => setQuery(event.target.value)} placeholder={pick(locale, 'جستجو', 'Search')} aria-label={pick(locale, 'جستجوی محتوا', 'Search content')} style={inputStyle} />
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <input type="checkbox" checked={missingOnly} onChange={event => setMissingOnly(event.target.checked)} />
+            <input className="uk-checkbox" type="checkbox" checked={missingOnly} onChange={event => setMissingOnly(event.target.checked)} />
             {pick(locale, 'فقط ترجمه‌های ناقص', 'Missing translations only')}
           </label>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, overflow: 'auto', maxHeight: '50vh' }}>

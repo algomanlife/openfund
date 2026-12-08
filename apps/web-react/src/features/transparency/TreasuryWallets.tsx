@@ -31,7 +31,7 @@ export default function TreasuryWallets({ locale }: { locale: Locale }) {
   if (state.status !== 'ready') return <StateBlock state={state} locale={locale} />
   const v = state.data
   const addresses = [...new Map(v.networks.map(n => [n.address, n])).values()]
-  return <div className="econ-panel treasury-wallets">
+  return <div className="uk-card uk-card-default uk-card-body econ-panel treasury-wallets">
     <h3>{t('Openfund Treasury wallets', 'کیف پول‌های خزانهٔ اوپن‌فاند')[locale]}</h3>
     <p className="econ-msg">{t('Public addresses that receive challenge payments. Balances are read directly from each blockchain and shown per network. A treasury balance is not revenue, profit, payout liquidity or a guaranteed reserve.', 'نشانی‌های عمومی که پرداخت چالش‌ها را دریافت می‌کنند. موجودی‌ها مستقیماً از هر بلاک‌چین خوانده و به تفکیک شبکه نمایش داده می‌شوند. موجودی خزانه به معنای درآمد، سود، نقدینگی پرداخت سود یا ذخیرهٔ تضمین‌شده نیست.')[locale]}</p>
     {!v.networks.length && <p className="econ-empty">{t('No treasury network is configured on the server yet.', 'هنوز هیچ شبکهٔ خزانه‌ای روی سرور پیکربندی نشده است.')[locale]}</p>}
@@ -52,7 +52,7 @@ export default function TreasuryWallets({ locale }: { locale: Locale }) {
         </header>
         <p className="treasury-network-address"><bdi dir="ltr" className="treasury-hex" title={n.address}>{short(n.address)}</bdi>
           {n.explorerUrl && <> · <a className="text-link" href={n.explorerUrl} target="_blank" rel="noopener noreferrer">{t('Block explorer', 'کاوشگر بلاک')[locale]} <DirArrow kind="external" /></a></>}</p>
-        {n.balances.length > 0 ? <table className="treasury-balance-table">
+        {n.balances.length > 0 ? <table className="uk-table uk-table-divider uk-table-small treasury-balance-table">
           <caption className="sr-only">{t('Balances', 'موجودی‌ها')[locale]}</caption>
           <thead><tr><th scope="col">{t('Token', 'توکن')[locale]}</th><th scope="col">{t('Balance', 'موجودی')[locale]}</th><th scope="col">{t('Decimals', 'اعشار')[locale]}</th></tr></thead>
           <tbody>{n.balances.map(b => <tr key={b.kind + (b.contract || '')}>

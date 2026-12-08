@@ -488,7 +488,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
         {loadError && <p className="of-profile-error" role="alert">{loadError}</p>}
 
         {/* 1 — wallet */}
-        <div className="of-co-card">
+        <div className="uk-card uk-card-default uk-card-body of-co-card">
           <h2>{t('۱. اتصال کیف پول', '1. Connect wallet')}</h2>
           {authenticated ? (
             <p className="of-co-ok" dir="ltr">✓ {session.user?.walletAddress ? session.user.walletAddress.slice(0, 6) + '…' + session.user.walletAddress.slice(-4) : ''}</p>
@@ -496,21 +496,21 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             <>
               <p className="of-co-muted">{t('برای خرید، کیف پول را وصل کن و با امضا وارد شو. ورود به اوپن‌فاند روی آربیتروم انجام می‌شود؛ پرداخت می‌تواند روی هر شبکه‌ای باشد که درگاه DePay پیشنهاد می‌دهد.',
                 'Connect your wallet and sign in to purchase. Openfund sign-in uses Arbitrum; the payment itself can use any network the DePay checkout offers.')}</p>
-              <button className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
+              <button className="uk-button uk-button-primary button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
             </>
           )}
         </div>
 
         {/* 2 — selection, price, customer, review (locked once an order exists) */}
         {!order && (
-          <div className="of-co-card">
+          <div className="uk-card uk-card-default uk-card-body of-co-card">
             <h2>{t('۲. انتخاب چلنج', '2. Choose your challenge')}</h2>
-            {migrationParam && <p className="of-co-note" role="status">{migrationPass
+            {migrationParam && <p className="uk-alert of-co-note" role="status">{migrationPass
               ? pickFormat(locale, 'مسیر مهاجرت: قیمت عادی، شروع از مرحلهٔ فاند، حداکثر ${size}.', 'Migration path: normal price, starts at the funded stage, up to ${size}.', { size: money(migrationPass.maxSizeUsd) })
               : migrationError ?? t('در حال بررسی مجوز مهاجرت…', 'Checking your migration pass…')}</p>}
-            {labPlan?.lab && <p className="of-co-note" role="status">{pickFormat(locale, 'دراپ آزمایشگاه شمارهٔ ${n}: موجودی محدود، حداکثر ${cap} حساب برای هر کیف پول. هر حساب یک سفارش جداست.', 'Labs drop #${n}: limited inventory, up to ${cap} accounts per wallet. Each account is its own order.', { n: labPlan.lab.number, cap: labPlan.lab.perWalletCap })}</p>}
-            {labParam && plans && !labPlan && <p className="of-co-note" role="status">{t('این دراپ اکنون برای خرید باز نیست.', 'This drop is not open for purchase right now.')}</p>}
-            {selectionNotice && <p className="of-co-note" role="status">{t('چلنج انتخاب‌شده در دسترس نیست؛ یکی دیگر انتخاب کن.', 'The selected challenge is not available — choose another.')}</p>}
+            {labPlan?.lab && <p className="uk-alert of-co-note" role="status">{pickFormat(locale, 'دراپ آزمایشگاه شمارهٔ ${n}: موجودی محدود، حداکثر ${cap} حساب برای هر کیف پول. هر حساب یک سفارش جداست.', 'Labs drop #${n}: limited inventory, up to ${cap} accounts per wallet. Each account is its own order.', { n: labPlan.lab.number, cap: labPlan.lab.perWalletCap })}</p>}
+            {labParam && plans && !labPlan && <p className="uk-alert of-co-note" role="status">{t('این دراپ اکنون برای خرید باز نیست.', 'This drop is not open for purchase right now.')}</p>}
+            {selectionNotice && <p className="uk-alert of-co-note" role="status">{t('چلنج انتخاب‌شده در دسترس نیست؛ یکی دیگر انتخاب کن.', 'The selected challenge is not available — choose another.')}</p>}
             {!plans && !loadError && <p className="of-co-muted">…</p>}
             {plans && (
               <>
@@ -526,7 +526,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                     </label>
                   ))}
                 </fieldset>
-                {plan && plan.available === false && <p className="of-co-note" role="status">{t(
+                {plan && plan.available === false && <p className="uk-alert of-co-note" role="status">{t(
                   'این چلنج تا زمانی که همهٔ قوانین آن (از جمله قوانین اخبار با تقویم اقتصادی تأییدشده) قابل اجرا نباشد فروخته نمی‌شود.',
                   'This challenge is not sold until every one of its rules can be enforced, including the news rules, which need a verified economic calendar.')}</p>}
                 {plan && (
@@ -551,7 +551,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               <div className="of-co-coupon">
                 <label htmlFor="of-coupon">{t('کد تخفیف (اختیاری)', 'Coupon code (optional)')}</label>
                 <div className="of-checkout-coupon-row">
-                  <input id="of-coupon" dir="ltr" autoComplete="off" spellCheck={false} maxLength={40} value={couponInput}
+                  <input className="uk-input" id="of-coupon" dir="ltr" autoComplete="off" spellCheck={false} maxLength={40} value={couponInput}
                     onChange={e => { setCouponInput(e.target.value); setQuote(null); setCouponError(null); if (!e.target.value.trim()) setCouponParam(null) }}
                     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void applyCoupon() } }} />
                   <button className="of-profile-plainbtn" disabled={busy || !couponInput.trim()} onClick={() => { void applyCoupon() }}>{t('اعمال', 'Apply')}</button>
@@ -566,10 +566,10 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               <div className="of-co-customer">
                 <h3>{t('اطلاعات خریدار', 'Customer details')}</h3>
                 <label>{t('نام (اختیاری)', 'Name (optional)')}
-                  <input dir="auto" autoComplete="name" maxLength={120} value={name} onChange={e => setName(e.target.value)} />
+                  <input className="uk-input" dir="auto" autoComplete="name" maxLength={120} value={name} onChange={e => setName(e.target.value)} />
                 </label>
                 <label>{t('ایمیل برای رسید', 'Email for the receipt')} <span aria-hidden="true">*</span>
-                  <input dir="ltr" type="email" autoComplete="email" required maxLength={254} value={email}
+                  <input className="uk-input" dir="ltr" type="email" autoComplete="email" required maxLength={254} value={email}
                     aria-invalid={email !== '' && !emailOk} onChange={e => setEmail(e.target.value)} />
                 </label>
                 {email !== '' && !emailOk && <p className="of-profile-error" role="alert">{errText('invalid_email')}</p>}
@@ -592,23 +592,23 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
 
             {authenticated && plan && validSize && (
               <label className="of-co-accept">
-                <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />
+                <input className="uk-checkbox" type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />
                 <span>{t('قوانین چلنج را خوانده‌ام و می‌دانم هزینهٔ ارزیابی یک‌باره و غیرقابل بازگشت است.', 'I have read the challenge rules and understand the evaluation fee is one-time and non-refundable.')} <Link to={`/${locale}/rulebook`}>{t('قوانین', 'Rulebook')}</Link>{' '}
                   {t('شرایط استفاده را هم می‌پذیرم؛ نسخهٔ پذیرفته‌شده همراه سفارش ثبت می‌شود.', 'I also accept the Terms of Use; the accepted version is recorded with the order.')} <Link to={`/${locale}/terms`}>{t('شرایط استفاده', 'Terms of Use')}</Link>{termsVersion && <span dir="ltr"> ({termsVersion})</span>}</span>
               </label>
             )}
 
             {authenticated && plans && !paymentsEnabled && !zeroQuote && (
-              <p className="of-co-note" role="status">{t('پرداخت در حال حاضر فعال نیست. پس از تکمیل تنظیمات پرداخت روی سرور فعال می‌شود.', 'Payment is not active yet. It becomes available once the server payment settings are complete.')}</p>
+              <p className="uk-alert of-co-note" role="status">{t('پرداخت در حال حاضر فعال نیست. پس از تکمیل تنظیمات پرداخت روی سرور فعال می‌شود.', 'Payment is not active yet. It becomes available once the server payment settings are complete.')}</p>
             )}
 
             {authenticated && zeroQuote && (
-              <button className="button full" disabled={busy || !ready} onClick={createManual}>{busy ? '…' : t('فعال‌سازی چلنج', 'Activate challenge')}</button>
+              <button className="uk-button uk-button-primary uk-width-1-1 button full" disabled={busy || !ready} onClick={createManual}>{busy ? '…' : t('فعال‌سازی چلنج', 'Activate challenge')}</button>
             )}
             {authenticated && paymentsEnabled && !zeroQuote && (
               <div className="of-co-methods" role="group" aria-label={t('روش پرداخت', 'Payment method')}>
                 {useWallet && (
-                  <button className="button of-co-pay" disabled={busy || !ready} onClick={() => { void startMethod('wallet') }}>
+                  <button className="uk-button uk-button-primary button of-co-pay" disabled={busy || !ready} onClick={() => { void startMethod('wallet') }}>
                     {busy && method === 'wallet' ? '…' : t('پرداخت با کیف پول', 'Pay with Wallet')}
                   </button>
                 )}
@@ -618,12 +618,12 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   </button>
                 )}
                 {useDePay && (
-                  <button className="button button-secondary" disabled={busy || !ready} onClick={() => { void payWithDePay() }}>
+                  <button className="uk-button uk-button-default button button-secondary" disabled={busy || !ready} onClick={() => { void payWithDePay() }}>
                     {busy && method === 'depay' ? '…' : t('پرداخت با DePay', 'Pay with DePay')}
                   </button>
                 )}
                 {!useDePay && !manualAvailable && !useWallet && (
-                  <button className="button" disabled={busy || !ready} onClick={createManual}>{busy ? '…' : t('ساخت سفارش و دریافت آدرس پرداخت', 'Create order & get payment address')}</button>
+                  <button className="uk-button uk-button-primary button" disabled={busy || !ready} onClick={createManual}>{busy ? '…' : t('ساخت سفارش و دریافت آدرس پرداخت', 'Create order & get payment address')}</button>
                 )}
               </div>
             )}
@@ -640,7 +640,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
 
         {/* 3 — payment / status */}
         {order && orderOpen && (
-          <div className="of-co-card" aria-live="polite">
+          <div className="uk-card uk-card-default uk-card-body of-co-card" aria-live="polite">
             <h2>{t('۳. پرداخت', '3. Payment')}</h2>
             <div className="of-co-summary of-checkout-summary">
               <div><span>{t('سفارش', 'Order')}</span><b dir="ltr">{order.id.slice(0, 8)}</b></div>
@@ -661,7 +661,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             )}
             <div ref={methodsRef} />
             {[useWallet, manualChains.length > 0, useDePay].filter(Boolean).length > 1 && (
-              <div className="of-co-tabs" role="tablist" aria-label={t('روش پرداخت', 'Payment method')}>
+              <div className="of-tabs of-tabs-segmented of-co-tabs" role="tablist" aria-label={t('روش پرداخت', 'Payment method')}>
                 {useWallet && <button type="button" role="tab" aria-selected={method === 'wallet'} className={method === 'wallet' ? 'active' : ''} onClick={() => { closeDePayPayment(); setMethod('wallet') }}>{t('پرداخت با کیف پول', 'Pay with Wallet')}</button>}
                 {manualChains.length > 0 && <button type="button" role="tab" aria-selected={method === 'manual'} className={method === 'manual' ? 'active' : ''} onClick={() => { closeDePayPayment(); setMethod('manual') }}>{t('انتقال دستی', 'Manual Transfer')}</button>}
                 {useDePay && <button type="button" role="tab" aria-selected={method === 'depay'} className={method === 'depay' ? 'active' : ''} onClick={() => setMethod('depay')}>{t('پرداخت با DePay', 'Pay with DePay')}</button>}
@@ -673,7 +673,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             )}
             {useDePay && method === 'depay' && (
               <>
-                <button className="button full of-co-pay" disabled={busy || widget === 'loading' || widget === 'open'} onClick={() => { void payWithDePay() }}>
+                <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={busy || widget === 'loading' || widget === 'open'} onClick={() => { void payWithDePay() }}>
                   {widget === 'loading' ? t('در حال باز کردن DePay…', 'Opening DePay…') : widget === 'idle' ? t('پرداخت با DePay', 'Pay with DePay') : t('باز کردن دوبارهٔ DePay', 'Reopen DePay')}
                 </button>
                 {widget === 'closed' && !sentTx && <p className="of-co-muted">{t('پنجرهٔ پرداخت بسته شد. سفارش باز می‌ماند؛ هر وقت آماده بودی دوباره باز کن.', 'The payment window was closed. Your order stays open — reopen it whenever you are ready.')}</p>}
@@ -685,7 +685,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             {method === 'manual' && manualChain && payment?.manual && (
               <div className="of-co-manual">
                 <label className="of-co-field">{t('۱. شبکه و توکن تسویه', '1. Network and settlement token')}
-                  <select value={manualChain.chainId} onChange={e => { setManualChainId(Number(e.target.value)); setTxHash('') }}>
+                  <select className="uk-select" value={manualChain.chainId} onChange={e => { setManualChainId(Number(e.target.value)); setTxHash('') }}>
                     {manualChains.map(c => <option key={c.chainId} value={c.chainId}>{chainLabel(c.blockchain || c.chainId)}{c.tokenSymbol ? ` · ${c.tokenSymbol}` : ''}</option>)}
                   </select>
                 </label>
@@ -703,10 +703,10 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   {manualChain.receiverExplorerUrl && <a className="of-profile-plainbtn" href={manualChain.receiverExplorerUrl} target="_blank" rel="noreferrer">{t('مشاهده در کاوشگر', 'View in explorer')} <DirArrow kind="external" /></a>}
                 </div>
                 {manualChain.correlation === 'sender' ? (
-                  <p className="of-co-note">{t('تراکنش باید از همان کیف پولی ارسال شود که با آن وارد شده‌ای', 'Send it from the same wallet you signed in with')} (<bdi dir="ltr">{session.user?.walletAddress ? session.user.walletAddress.slice(0, 6) + '…' + session.user.walletAddress.slice(-4) : ''}</bdi>){t('؛ انتقال از صرافی یا کیف پول دیگر به این سفارش منتسب نمی‌شود.', '. A transfer from an exchange or another wallet cannot be matched to this order.')}</p>
+                  <p className="uk-alert of-co-note">{t('تراکنش باید از همان کیف پولی ارسال شود که با آن وارد شده‌ای', 'Send it from the same wallet you signed in with')} (<bdi dir="ltr">{session.user?.walletAddress ? session.user.walletAddress.slice(0, 6) + '…' + session.user.walletAddress.slice(-4) : ''}</bdi>){t('؛ انتقال از صرافی یا کیف پول دیگر به این سفارش منتسب نمی‌شود.', '. A transfer from an exchange or another wallet cannot be matched to this order.')}</p>
                 ) : (
                   <>
-                    <p className="of-co-note">{t('در سولانا، شناسهٔ سفارش زیر را حتماً در فیلد Memo تراکنش وارد کن؛ بدون آن، پرداخت به این سفارش منتسب نمی‌شود.', 'On Solana, put the order ID below in the transaction Memo. Without it, the payment cannot be matched to this order.')}</p>
+                    <p className="uk-alert of-co-note">{t('در سولانا، شناسهٔ سفارش زیر را حتماً در فیلد Memo تراکنش وارد کن؛ بدون آن، پرداخت به این سفارش منتسب نمی‌شود.', 'On Solana, put the order ID below in the transaction Memo. Without it, the payment cannot be matched to this order.')}</p>
                     <div className="of-checkout-addr">
                       <code dir="ltr">{payment.manual.memo}</code>
                       <button type="button" className="of-profile-plainbtn" onClick={() => copy(payment.manual!.memo)}>{t('کپی Memo', 'Copy Memo')}</button>
@@ -717,12 +717,12 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   {manualChain.minConfirmations > 0 && <> {t('تأیید پس از', 'Confirmed after')} <bdi dir="ltr">{manualChain.minConfirmations}</bdi> {t('تأیید بلاک.', 'block confirmations.')}</>}</p>
                 <p className="of-co-muted">{t('اگر از کیف پول واردشده پرداخت کنی و سفارش باز دیگری نداشته باشی، اوپن‌فاند تراکنش را خودکار پیدا می‌کند؛ ثبت شناسهٔ تراکنش اختیاری است و بررسی را سریع‌تر می‌کند.', 'If you pay from your signed-in wallet and have no other open order, Openfund finds the transfer automatically; submitting the transaction ID is optional and speeds it up.')}</p>
                 <label className="of-co-field">{t('۳. شناسهٔ تراکنش (TXID، اختیاری)', '3. Transaction ID (TXID, optional)')}
-                  <input dir="ltr" className="of-checkout-tx" placeholder={manualChain.family === 'solana' ? t('امضای تراکنش سولانا', 'Solana transaction signature') : '0x…'} value={txHash}
+                  <input dir="ltr" className="uk-input of-checkout-tx" placeholder={manualChain.family === 'solana' ? t('امضای تراکنش سولانا', 'Solana transaction signature') : '0x…'} value={txHash}
                     onChange={e => setTxHash(e.target.value)} spellCheck={false} autoComplete="off"
                     aria-invalid={txHash.trim() !== '' && !txIdValid(manualChain.family, txHash)} />
                 </label>
                 {txHash.trim() !== '' && !txIdValid(manualChain.family, txHash) && <p className="of-profile-error" role="alert">{errText('invalid_request')}</p>}
-                <button className="button" disabled={busy || !txIdValid(manualChain.family, txHash)} onClick={() => { void verifyManual() }}>
+                <button className="uk-button uk-button-primary button" disabled={busy || !txIdValid(manualChain.family, txHash)} onClick={() => { void verifyManual() }}>
                   {busy ? '…' : status === 'verification_pending' || status === 'payment_failed' ? t('بررسی مجدد تراکنش', 'Check transaction again') : t('ثبت و بررسی تراکنش', 'Submit & verify transaction')}
                 </button>
                 <p className="of-co-muted">{t('شناسهٔ تراکنش به‌تنهایی مدرک پرداخت نیست: سرور اوپن‌فاند شبکه، توکن، گیرنده، مبلغ، تعداد تأیید و تطابق با سفارش را مستقیماً روی بلاک‌چین بررسی می‌کند. تراکنش در انتظار، خودکار دوباره بررسی می‌شود.', 'A transaction ID alone is not proof of payment: Openfund’s server checks the network, token, receiver, amount, confirmations and the match to this order directly on-chain. A pending transaction is re-checked automatically.')}</p>
@@ -730,7 +730,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               </div>
             )}
             {!useDePay && !useWallet && !manualChain && (
-              <p className="of-co-note">{t('اطلاعات پرداخت دستی در دسترس نیست.', 'Manual payment details are not available.')}</p>
+              <p className="uk-alert of-co-note">{t('اطلاعات پرداخت دستی در دسترس نیست.', 'Manual payment details are not available.')}</p>
             )}
             {widgetNote && <p className="of-checkout-status" role="status">{widgetNote}</p>}
             {waiting && <p className="of-checkout-status" role="status">{waiting}</p>}
@@ -743,20 +743,20 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
         )}
 
         {orderClosed && following && (
-          <div className="of-co-card" aria-live="polite">
+          <div className="uk-card uk-card-default uk-card-body of-co-card" aria-live="polite">
             <p className="of-checkout-status" role="status">{waiting || t('پرداختی برای این سفارش دریافت شده و در حال تأیید است؛ نیازی به پرداخت دوباره نیست.', 'A payment for this order was received and is being verified — you do not need to pay again.')}</p>
           </div>
         )}
         {orderClosed && !following && order!.status !== 'paid' && (
-          <div className="of-co-card">
+          <div className="uk-card uk-card-default uk-card-body of-co-card">
             <p className="of-checkout-status">{t('وضعیت سفارش', 'Order status')}: <b>{order!.status}</b></p>
-            <button className="button" onClick={startOver}>{t('شروع خرید تازه', 'Start a new purchase')}</button>
+            <button className="uk-button uk-button-primary button" onClick={startOver}>{t('شروع خرید تازه', 'Start a new purchase')}</button>
           </div>
         )}
 
         {/* 4 — confirmation + receipt (verified records only) */}
         {receipt && receipt.status === 'paid' && (
-          <div className="of-co-card of-co-receipt" aria-live="polite">
+          <div className="uk-card uk-card-default uk-card-body of-co-card of-co-receipt" aria-live="polite">
             <h2>✓ {t('پرداخت موفق بود؛ چلنج شما آماده است.', 'Payment successful — your challenge is ready.')}</h2>
             <dl>
               <div><dt>{t('شمارهٔ سفارش', 'Order ID')}</dt><dd dir="ltr">{receipt.orderId}</dd></div>
@@ -781,9 +781,9 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             </dl>
             {receipt.ledger && receipt.ledger.transactions.length > 0 && payView && <PaymentStatus t={t} view={{ ...payView, ledger: receipt.ledger }} money={money} dateTime={d => dateTime(d)} />}
             <div className="of-checkout-actions">
-              <a className="button" href={`/${locale}/prop/dashboard`}>{t('رفتن به داشبورد', 'Go to Dashboard')}</a>
-              {labParam && qty > 1 && <a className="button" href={`/${locale}/checkout?plan=${encodeURIComponent(planSlug)}&size=${size}&lab=${encodeURIComponent(labParam)}&qty=${qty - 1}`}>{pickFormat(locale, 'خرید حساب بعدی (${n} باقی‌مانده)', 'Buy the next account (${n} left)', { n: qty - 1 })}</a>}
-              {receipt.invoice && <a className="button" href={`${backendUrl()}/invoices/${receipt.invoice.id}`} target="_blank" rel="noreferrer">{t('دانلود فاکتور PDF', 'Download invoice PDF')}</a>}
+              <a className="uk-button uk-button-primary button" href={`/${locale}/prop/dashboard`}>{t('رفتن به داشبورد', 'Go to Dashboard')}</a>
+              {labParam && qty > 1 && <a className="uk-button uk-button-primary button" href={`/${locale}/checkout?plan=${encodeURIComponent(planSlug)}&size=${size}&lab=${encodeURIComponent(labParam)}&qty=${qty - 1}`}>{pickFormat(locale, 'خرید حساب بعدی (${n} باقی‌مانده)', 'Buy the next account (${n} left)', { n: qty - 1 })}</a>}
+              {receipt.invoice && <a className="uk-button uk-button-primary button" href={`${backendUrl()}/invoices/${receipt.invoice.id}`} target="_blank" rel="noreferrer">{t('دانلود فاکتور PDF', 'Download invoice PDF')}</a>}
               <button className="of-profile-plainbtn" onClick={() => window.print()}>{t('چاپ رسید', 'Print receipt')}</button>
             </div>
           </div>

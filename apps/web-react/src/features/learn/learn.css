@@ -2,8 +2,7 @@
 
 .information-page .learn-index{margin-bottom:90px}
 .information-page .learn-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
-.information-page .learn-path-card{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid #82e7bd2b;border-radius:18px;background:linear-gradient(155deg,#15262040,#0a120e 70%);text-decoration:none;min-width:0;transition:transform .5s var(--ease-expo),border-color .3s,box-shadow .4s}
-.information-page .learn-path-card:hover{transform:translateY(-7px);border-color:#82e7bd55;box-shadow:0 16px 50px #0006}
+.information-page .learn-path-card{display:flex;flex-direction:column;gap:14px;text-decoration:none;min-width:0}
 .information-page .learn-path-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .information-page .learn-path-eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}
 .information-page .learn-path-card h2{font-size:22px;font-weight:500;line-height:1.6;letter-spacing:normal;margin:0}
@@ -103,6 +102,5 @@
 }
 @media(prefers-reduced-motion:reduce){
   .information-page .learn-path-card,.information-page .path-lesson-list a,.information-page .glossary-entry h2 button i{transition:none}
-  .information-page .learn-path-card:hover{transform:none}
   .information-page .lesson-progress i{transition:none}
 }

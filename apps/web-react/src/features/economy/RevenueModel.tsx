@@ -88,28 +88,28 @@ function Scenario({ locale }: { locale: Locale }) {
   })) })
   const nested = (group: 'mix' | 'prices', k: string) => ({ type: 'number', min: 0, step: 'any', value: String(inputs[group][k]), onChange: (e: { target: { value: string } }) => { setInputs(v => ({ ...v, [group]: { ...v[group], [k]: Math.max(0, Number(e.target.value) || 0) } })); if (group === 'prices') setPriceSource('manual') } })
   return <div className="econ-calc">
-    <div className="econ-panel">
+    <div className="uk-card uk-card-default uk-card-body econ-panel">
       <div className="econ-banner" role="note">{t('SCENARIO ONLY. Every input is hypothetical and editable. Results are not company figures, not treasury balances and not forecasts. Defaults for pass and payout rates are illustrative values informed by, but not equal to, the sources below.', 'فقط سناریو. همهٔ ورودی‌ها فرضی و قابل ویرایش‌اند. نتایج، آمار شرکت، موجودی خزانه یا پیش‌بینی نیستند. مقادیر پیش‌فرض نرخ قبولی و پرداخت، نمایشی و الهام‌گرفته از منابع زیرند و با آن‌ها برابر نیستند.')[locale]}</div>
       <div className="econ-form">
-        {ASSUMPTIONS.map(preset => <button key={preset.label.en} type="button" className="button" onClick={() =>
+        {ASSUMPTIONS.map(preset => <button key={preset.label.en} type="button" className="uk-button uk-button-primary button" onClick={() =>
           setInputs(previous => ({ ...previous, ...preset.values }))}>{preset.label[locale]}</button>)}
-        <Field label={t('Challenges sold', 'تعداد چلنج فروخته‌شده')[locale]}><input {...num('challengesSold')} /></Field>
-        <Field label={t('Refunds, % of gross', 'بازپرداخت، ٪ ناخالص')[locale]}><input {...rate('refundRatePct')} /></Field>
-        {SIZES.map(k => <Field key={'m' + k} label={`${t('Mix weight', 'وزن ترکیب')[locale]} ${Number(k) / 1000}K`}><input {...nested('mix', k)} /></Field>)}
-        {SIZES.map(k => <Field key={'p' + k} label={`${t('Price', 'قیمت')[locale]} ${Number(k) / 1000}K (USD)`} hint={priceSource === 'catalog' ? t('Loaded from the live catalog', 'بارگیری‌شده از کاتالوگ فعلی')[locale] : undefined}><input {...nested('prices', k)} /></Field>)}
-        <Field label={t('Pass rate %', 'نرخ قبولی ٪')[locale]}><input {...rate('passRatePct')} /></Field>
-        <Field label={t('First payout rate % (of activated accounts)', 'نرخ اولین پاداش ٪ (از حساب‌های فعال‌شده)')[locale]}><input {...rate('firstPayoutRatePct')} /></Field>
-        <Field label={t('Average total payout per paid trader (USD)', 'میانگین کل پاداش هر دریافت‌کننده (دلار)')[locale]}><input {...num('avgTotalPayoutUsd')} /></Field>
-        <Field label={t('Sales eligible for ambassador commission %', 'فروش مشمول کمیسیون سفیر ٪')[locale]}><input {...rate('ambassadorSharePct')} /></Field>
-        <Field label={t('Funded activation rate %', 'نرخ فعال‌سازی حساب فاندد ٪')[locale]}><input {...rate('activationRatePct')} /></Field>
-        <Field label={t('IB-attributed share of payouts %', 'سهم پرداخت‌های منتسب به IB ٪')[locale]}><input {...rate('attributedIbPct')} /></Field>
-        <Field label={t('Average trader profit share %', 'میانگین سهم سود تریدر ٪')[locale]}><input {...rate('averageTraderSplitPct', 75)} /></Field>
-        <Field label={t('Existing payout liabilities (USD)', 'تعهدات پرداخت موجود (دلار)')[locale]}><input {...num('existingPayoutLiabilitiesUsd')} /></Field>
-        <Field label={t('Operating costs (USD)', 'هزینه‌های عملیاتی (دلار)')[locale]}><input {...num('operatingCostsUsd')} /></Field>
-        <Field label={t('Reserves, % of remaining', 'ذخایر، ٪ از باقی‌مانده')[locale]}><input {...rate('reservePct')} /></Field>
+        <Field label={t('Challenges sold', 'تعداد چلنج فروخته‌شده')[locale]}><input className="uk-input" {...num('challengesSold')} /></Field>
+        <Field label={t('Refunds, % of gross', 'بازپرداخت، ٪ ناخالص')[locale]}><input className="uk-input" {...rate('refundRatePct')} /></Field>
+        {SIZES.map(k => <Field key={'m' + k} label={`${t('Mix weight', 'وزن ترکیب')[locale]} ${Number(k) / 1000}K`}><input className="uk-input" {...nested('mix', k)} /></Field>)}
+        {SIZES.map(k => <Field key={'p' + k} label={`${t('Price', 'قیمت')[locale]} ${Number(k) / 1000}K (USD)`} hint={priceSource === 'catalog' ? t('Loaded from the live catalog', 'بارگیری‌شده از کاتالوگ فعلی')[locale] : undefined}><input className="uk-input" {...nested('prices', k)} /></Field>)}
+        <Field label={t('Pass rate %', 'نرخ قبولی ٪')[locale]}><input className="uk-input" {...rate('passRatePct')} /></Field>
+        <Field label={t('First payout rate % (of activated accounts)', 'نرخ اولین پاداش ٪ (از حساب‌های فعال‌شده)')[locale]}><input className="uk-input" {...rate('firstPayoutRatePct')} /></Field>
+        <Field label={t('Average total payout per paid trader (USD)', 'میانگین کل پاداش هر دریافت‌کننده (دلار)')[locale]}><input className="uk-input" {...num('avgTotalPayoutUsd')} /></Field>
+        <Field label={t('Sales eligible for ambassador commission %', 'فروش مشمول کمیسیون سفیر ٪')[locale]}><input className="uk-input" {...rate('ambassadorSharePct')} /></Field>
+        <Field label={t('Funded activation rate %', 'نرخ فعال‌سازی حساب فاندد ٪')[locale]}><input className="uk-input" {...rate('activationRatePct')} /></Field>
+        <Field label={t('IB-attributed share of payouts %', 'سهم پرداخت‌های منتسب به IB ٪')[locale]}><input className="uk-input" {...rate('attributedIbPct')} /></Field>
+        <Field label={t('Average trader profit share %', 'میانگین سهم سود تریدر ٪')[locale]}><input className="uk-input" {...rate('averageTraderSplitPct', 75)} /></Field>
+        <Field label={t('Existing payout liabilities (USD)', 'تعهدات پرداخت موجود (دلار)')[locale]}><input className="uk-input" {...num('existingPayoutLiabilitiesUsd')} /></Field>
+        <Field label={t('Operating costs (USD)', 'هزینه‌های عملیاتی (دلار)')[locale]}><input className="uk-input" {...num('operatingCostsUsd')} /></Field>
+        <Field label={t('Reserves, % of remaining', 'ذخایر، ٪ از باقی‌مانده')[locale]}><input className="uk-input" {...rate('reservePct')} /></Field>
       </div>
     </div>
-    <div className="econ-panel" aria-live="polite">
+    <div className="uk-card uk-card-default uk-card-body econ-panel" aria-live="polite">
       <h3>{t('Scenario result', 'نتیجهٔ سناریو')[locale]}</h3>
       <div className="econ-list">
         {([['Gross Revenue', out.gross], ['Net Revenue', out.net], ['Trader Payouts', -out.payouts], ['Ambassador Commissions (10%)', -out.commissions], ['Operating Costs', -out.opex], ['Remaining Capital', out.remaining], ['Reserves', -out.reserves]] as const).map(([k, v]) => <div key={k}><span>{k}</span><span>{usd(v, locale)}</span></div>)}
@@ -141,7 +141,7 @@ export default function RevenueModel() {
         <div className="econ-flow" role="list">{FLOW.map(([title, body], i) => <div role="listitem" key={i}><strong>{title[locale]}</strong>{body[locale]}</div>)}</div>
       </section>
       <section className="econ-section" id="streams"><div className="section-top"><div><span className="eyebrow">02 / {t('REVENUE STREAMS', 'منابع درآمد')[locale]}</span><h2>{t('We earn when traders win.', 'ما وقتی سود می‌کنیم که معامله‌گر ببرد.')[locale]}</h2></div></div>
-        <div className="econ-grid three">{STREAMS.map(([title, body]) => <div className="econ-panel" key={title.en}><h3>{title[locale]}</h3><p className="econ-msg">{body[locale]}</p></div>)}</div>
+        <div className="econ-grid three">{STREAMS.map(([title, body]) => <div className="uk-card uk-card-default uk-card-body econ-panel" key={title.en}><h3>{title[locale]}</h3><p className="econ-msg">{body[locale]}</p></div>)}</div>
         <p className="econ-source">{t('Marketing programs are acquisition costs, not revenue:', 'برنامه‌های بازاریابی هزینهٔ جذب‌اند، نه درآمد:')[locale]} {PROGRAMS.map(([name, route], i) => <span key={route + i}>{i ? ' · ' : ''}<Link className="text-link" to={`/${locale}/${route}`}>{name[locale]}</Link></span>)}</p>
       </section>
       <section className="econ-section" id="execution"><div className="section-top"><div><span className="eyebrow">03 / {t('EXECUTION GUARANTEE', 'تضمین اجرا')[locale]}</span><h2>{t('Nothing lost to friction.', 'هیچ چیز به خاطر اصطکاک از دست نمی‌رود.')[locale]}</h2></div></div>
@@ -153,9 +153,9 @@ export default function RevenueModel() {
       </section>
       <section className="econ-section" id="flows"><div className="section-top"><div><span className="eyebrow">05 / {t('REVENUE, COSTS & RESERVES', 'درآمد، هزینه و ذخایر')[locale]}</span><h2>{t('Where each dollar goes.', 'هر دلار کجا می‌رود.')[locale]}</h2></div></div>
         <div className="econ-grid three">
-          <div className="econ-panel"><h3>{t('Inflows', 'ورودی‌ها')[locale]}</h3><p className="econ-msg">{t('Verified challenge payments and commission to the treasury wallet; with Live Market Access, the Openfund share of realized real-capital profit, its main income.', 'پرداخت‌های تأییدشدهٔ چلنج و کمیسیون به کیف پول خزانه؛ با اتصال به بازار، سهم اوپن‌فاند از سود تحقق‌یافتهٔ سرمایهٔ واقعی که درآمد اصلی آن است.')[locale]}</p></div>
-          <div className="econ-panel"><h3>{t('Obligations', 'تعهدات')[locale]}</h3><p className="econ-msg">{t('Approved trader rewards, recognized ambassador commissions, unsettled live profit shares, verified expenses payable and recorded liabilities.', 'پاداش‌های تأییدشده، کمیسیون‌های شناسایی‌شدهٔ سفیران، سهم‌های تسویه‌نشدهٔ سود واقعی، هزینه‌های تأییدشدهٔ پرداخت‌نشده و بدهی‌های ثبت‌شده.')[locale]}</p></div>
-          <div className="econ-panel"><h3>{t('Reserves & allocation', 'ذخایر و تخصیص')[locale]}</h3><p className="econ-msg">{t('Operational and risk reserves set explicitly by management, then capital already allocated to live traders. What remains is allocatable.', 'ذخایر عملیاتی و ریسک که مدیریت صریحاً تعیین می‌کند و سپس سرمایهٔ قبلاً تخصیص‌یافته به معامله‌گران واقعی. باقی‌مانده قابل تخصیص است.')[locale]}</p></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Inflows', 'ورودی‌ها')[locale]}</h3><p className="econ-msg">{t('Verified challenge payments and commission to the treasury wallet; with Live Market Access, the Openfund share of realized real-capital profit, its main income.', 'پرداخت‌های تأییدشدهٔ چلنج و کمیسیون به کیف پول خزانه؛ با اتصال به بازار، سهم اوپن‌فاند از سود تحقق‌یافتهٔ سرمایهٔ واقعی که درآمد اصلی آن است.')[locale]}</p></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Obligations', 'تعهدات')[locale]}</h3><p className="econ-msg">{t('Approved trader rewards, recognized ambassador commissions, unsettled live profit shares, verified expenses payable and recorded liabilities.', 'پاداش‌های تأییدشده، کمیسیون‌های شناسایی‌شدهٔ سفیران، سهم‌های تسویه‌نشدهٔ سود واقعی، هزینه‌های تأییدشدهٔ پرداخت‌نشده و بدهی‌های ثبت‌شده.')[locale]}</p></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Reserves & allocation', 'ذخایر و تخصیص')[locale]}</h3><p className="econ-msg">{t('Operational and risk reserves set explicitly by management, then capital already allocated to live traders. What remains is allocatable.', 'ذخایر عملیاتی و ریسک که مدیریت صریحاً تعیین می‌کند و سپس سرمایهٔ قبلاً تخصیص‌یافته به معامله‌گران واقعی. باقی‌مانده قابل تخصیص است.')[locale]}</p></div>
         </div>
         <p className="econ-source">{t('The live figures for each item are on the Transparency page; this page explains the model and never shows them as scenario output.', 'اعداد واقعی هر مورد در صفحهٔ شفافیت است؛ این صفحه مدل را توضیح می‌دهد و آن‌ها را به‌عنوان خروجی سناریو نشان نمی‌دهد.')[locale]} <Link className="text-link" to={`/${locale}/transparency`}>{labels.transparency[locale]} <DirArrow kind="external" /></Link></p>
       </section>
@@ -166,7 +166,7 @@ export default function RevenueModel() {
       <section className="econ-section" id="scenarios"><div className="section-top"><div><span className="eyebrow">07 / {t('ECONOMIC SCENARIOS', 'سناریوهای اقتصادی')[locale]}</span><h2>{t('Change the assumptions.', 'فرض‌ها را تغییر بده.')[locale]}</h2></div></div>
         <Scenario locale={locale} />
       </section>
-      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Capital reaches live markets only when it is verifiably free.', 'سرمایه فقط وقتی به بازار واقعی می‌رسد که آزاد بودنش قابل اثبات باشد.')[locale]}</p><Link className="button" to={`/${locale}/live-market-access`}>{labels['live-market-access'][locale]} <DirArrow kind="external" /></Link></div>
+      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Capital reaches live markets only when it is verifiably free.', 'سرمایه فقط وقتی به بازار واقعی می‌رسد که آزاد بودنش قابل اثبات باشد.')[locale]}</p><Link className="uk-button uk-button-primary button" to={`/${locale}/live-market-access`}>{labels['live-market-access'][locale]} <DirArrow kind="external" /></Link></div>
     </div>
   </InformationShell>
 }

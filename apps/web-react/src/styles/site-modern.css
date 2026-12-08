@@ -40,7 +40,6 @@ html[data-theme=light] .information-page .info-hero h1 em { background-image: li
 
 /* --- buttons and links: consistent touch targets --------------------------- */
 .information-page main :is(.button, button:not(.of-hm-tile)) { min-block-size: 44px; }
-.information-page main .button { border-radius: var(--ds-radius-sm); }
 
 /* --- scroll reveal (classes added by useSiteMotion) ------------------------- */
 .information-page .site-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ds-ease-out), transform .8s var(--ds-ease-out); }

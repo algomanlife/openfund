@@ -16,7 +16,7 @@ const LEVEL_LABELS: Record<LearningPathContent['level'], ReturnType<typeof text>
 
 function PathCard({ path, locale }: { path: LearningPathContent; locale: Locale }) {
   const minutes = path.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0)
-  return <Link to={`/${locale}/learn/paths/${path.slug}`} className="learn-path-card">
+  return <Link to={`/${locale}/learn/paths/${path.slug}`} className="uk-card uk-card-default uk-card-hover uk-card-body learn-path-card">
     <span className="learn-path-eyebrow">{path.eyebrow[locale]}</span>
     <h2>{path.title[locale]}</h2>
     <p>{path.summary[locale]}</p>
@@ -52,7 +52,7 @@ export default function Learn() {
     </Hero>
 
     <div className="container learn-index">
-      <aside className="info-notice">
+      <aside className="uk-alert uk-alert-primary info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{text(
           'The material explains how markets and instruments work in general, and which parts of Openfund are live today. It is not a promise of profit, and it does not claim features that are not enabled in this release.',
@@ -69,7 +69,7 @@ export default function Learn() {
           'Forty terms traders actually meet — funding, mark price, maintenance margin, drawdown, expectancy — defined in one line and in depth.',
           'چهل اصطلاحی که معامله‌گر واقعاً با آن‌ها روبه‌رو می‌شود — فاندینگ، مارک پرایس، مارجین نگهداری، دراودان، امید ریاضی — با یک خط تعریف و با توضیح کامل.')[locale]}</p>
         <div className="hero-actions">
-          <Link className="button" to={`/${locale}/learn/glossary`}>{text('Open the glossary', 'واژه‌نامه را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/learn/glossary`}>{text('Open the glossary', 'واژه‌نامه را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/tools`}>{labels.tools[locale]} <DirArrow kind="external" /></Link>
         </div>
       </section>
@@ -77,7 +77,7 @@ export default function Learn() {
       <div className="info-end">
         <p>{text('Pick a path and read the first lesson — it takes about ten minutes.', 'یک مسیر را انتخاب کن و درس اولش را بخوان — حدود ده دقیقه وقت می‌برد.')[locale]}</p>
         <div className="hero-actions">
-          {library.paths[0] && <Link className="button" to={`/${locale}/learn/paths/${library.paths[0].slug}`}>{text('Start with', 'شروع کن با')[locale]} {library.paths[0].title[locale]} <DirArrow kind="forward-down" /></Link>}
+          {library.paths[0] && <Link className="uk-button uk-button-primary button" to={`/${locale}/learn/paths/${library.paths[0].slug}`}>{text('Start with', 'شروع کن با')[locale]} {library.paths[0].title[locale]} <DirArrow kind="forward-down" /></Link>}
           <Link className="text-link" to={`/${locale}/faq`}>{labels.faq[locale]} <DirArrow kind="external" /></Link>
         </div>
       </div>

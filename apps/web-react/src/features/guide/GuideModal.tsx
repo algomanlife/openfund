@@ -162,16 +162,16 @@ export default function GuideModal({ locale }: { locale: AppLocale }) {
             </li>)}
           </ol>
           <label className="of-guide-optout">
-            <input type="checkbox" checked={dontShow} onChange={e => setDontShow(e.target.checked)} />
+            <input className="uk-checkbox" type="checkbox" checked={dontShow} onChange={e => setDontShow(e.target.checked)} />
             <span>{pick(locale, 'دیگر نشان نده', "Don't show again")}</span>
           </label>
           <div className="of-guide-nav">
-            <button type="button" className="button secondary" disabled={index === 0} onClick={() => setIndex(i => Math.max(0, i - 1))}>
+            <button type="button" className="uk-button uk-button-default button secondary" disabled={index === 0} onClick={() => setIndex(i => Math.max(0, i - 1))}>
               <DirArrow kind="back" /> {pick(locale, 'قبلی', 'Previous')}
             </button>
             {last
-              ? <button type="button" className="button" onClick={() => close(true)}>{pick(locale, 'شروع معامله', 'Start trading')} <DirArrow kind="forward" /></button>
-              : <button type="button" className="button" onClick={() => setIndex(i => i + 1)}>{pick(locale, 'بعدی', 'Next')} <DirArrow kind="forward" /></button>}
+              ? <button type="button" className="uk-button uk-button-secondary button" onClick={() => close(true)}>{pick(locale, 'شروع معامله', 'Start trading')} <DirArrow kind="forward" /></button>
+              : <button type="button" className="uk-button uk-button-secondary button" onClick={() => setIndex(i => i + 1)}>{pick(locale, 'بعدی', 'Next')} <DirArrow kind="forward" /></button>}
           </div>
         </div>
       </div>

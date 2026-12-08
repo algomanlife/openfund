@@ -17,7 +17,6 @@
 .wallet-panel-details dd { margin: 0; color: var(--white, #f1f3ef); min-width: 0; overflow-wrap: anywhere; }
 .wallet-panel-details bdi { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
 .wallet-panel-ready { color: var(--mint, #82e7bd); font-weight: 500; }
-.wallet-panel-note { color: var(--body, #b5bebb); font-size: 13px; }
 html[data-theme="light"] .wallet-panel-ready { color: #087b4a; }
 @media (prefers-reduced-motion: reduce) { .wallet-panel-status .wallet-panel-dot { animation: none; } }
 /* "Buy Challenge" under "Ready to choose a challenge": opens the shared checkout */

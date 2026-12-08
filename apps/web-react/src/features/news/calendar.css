@@ -20,22 +20,15 @@
 }
 .calendar-field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 130px; min-width: 0; max-width: 220px; }
 .calendar-caption { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--cal-muted); padding-inline: 4px; }
-.calendar-filters input, .calendar-filters select {
-  appearance: none; -webkit-appearance: none; inline-size: 100%; min-height: 38px; padding: 6px 12px; color: var(--cal-text);
-  font: inherit; font-size: 13px; background: var(--cal-surface); border: 1px solid var(--cal-line); border-radius: 6px;
+.calendar-filters input, .calendar-filters select { inline-size: 100%;
   transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
-.calendar-filters select {
-  padding-inline-end: 32px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2398A8A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+.calendar-filters select { cursor: pointer;
   background-repeat: no-repeat; background-position: right 12px center;
 }
 .news-host[dir="rtl"] .calendar-filters select { background-position: left 12px center; }
 .calendar-filters input::-webkit-calendar-picker-indicator { filter: invert(.75); cursor: pointer; opacity: .8; }
 .calendar-filters input:hover, .calendar-filters select:hover { border-color: color-mix(in srgb, var(--cal-mint) 45%, transparent); }
-.calendar-filters input:focus-visible, .calendar-filters select:focus-visible {
-  outline: none; border-color: var(--cal-mint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cal-mint) 22%, transparent);
-}
 /* Same look as the website's primary .button (light fill, 6px radius,
    mint sheen sweep and lift on hover). */
 .calendar-refresh {
