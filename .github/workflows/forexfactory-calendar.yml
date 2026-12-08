@@ -35,6 +35,11 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_calendar_ci
+      # Forex Factory blocks GitHub-hosted runners often enough that a live
+      # fetch on every pull request fails for reasons outside the change. Pull
+      # requests run the offline scraper regressions; the live retrieval and
+      # its acceptance checks run on the half-hourly schedule and on demand.
+      LIVE_SOURCE: ${{ github.event_name != 'pull_request' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -50,6 +55,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m unittest discover -s scripts/calendar -p 'test_*.py' -v
       - name: Retrieve actual past and upcoming Forex Factory events
+        if: env.LIVE_SOURCE == 'true'
         env:
           PYTHONPATH: .calendar-python
           PYTHONDONTWRITEBYTECODE: '1'
@@ -57,20 +63,25 @@ jobs:
           mkdir -p output/forexfactory
           python3 scripts/calendar/forexfactory.py --from "$(date -u -d '30 days ago' +%F)" --to "$(date -u -d '14 days' +%F)" --evidence output/forexfactory/actual-retrieval.json > output/forexfactory/events.json
       - name: Validate real observations and all-locale title coverage
+        if: env.LIVE_SOURCE == 'true'
         run: node scripts/calendar/summarize-real.mjs output/forexfactory/actual-retrieval.json
       - name: Install locked acceptance dependencies and migrate disposable schema
+        if: env.LIVE_SOURCE == 'true'
         run: |
           npm ci
           npm ci --prefix apps/backend
           npm --prefix apps/backend run migrate
       - name: Verify real cache restart and all-locale terminal rendering
+        if: env.LIVE_SOURCE == 'true'
         run: node scripts/calendar/verify-real-cache.mjs output/forexfactory/actual-retrieval.json
       - name: Build the actual website and terminal
+        if: env.LIVE_SOURCE == 'true'
         run: |
           npm ci --prefix apps/web-react
           npm run build:web
           npx playwright install --with-deps chromium
       - name: Verify rendered website news and existing terminal news tab
+        if: env.LIVE_SOURCE == 'true'
         env:
           NODE_ENV: test
           PORT: '8080'
@@ -86,7 +97,7 @@ jobs:
           done
           node e2e/test-news-replacement.cjs
       - name: Preserve genuine retrieval evidence including restrictions
-        if: always()
+        if: always() && env.LIVE_SOURCE == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: forexfactory-real-retrieval
