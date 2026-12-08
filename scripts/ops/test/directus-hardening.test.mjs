@@ -37,6 +37,9 @@ test('render.yaml carries the 11.x compensating controls', () => {
   for (const r of ['0.0.0.0', '0.0.0.0/8', '127.0.0.0/8', '::', '::1', '169.254.0.0/16', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'])
     assert.ok(env.IMPORT_IP_DENY_LIST.split(',').includes(r), r);
   assert.doesNotMatch(env.FILES_MIME_TYPE_ALLOW_LIST, /html|svg|xml|javascript|\*/);
+  /* apply_schema.py uploads the terminal guide seed (video, poster, subtitles) */
+  for (const t of ['video/mp4', 'video/webm', 'image/jpeg', 'text/vtt'])
+    assert.ok(env.FILES_MIME_TYPE_ALLOW_LIST.split(',').includes(t), `guide media type ${t} missing`);
 });
 
 test('GHSA-j5h6-vqc3-phqh: file import cannot reach Directus itself, loopback, link-local or private ranges', { skip }, async () => {
