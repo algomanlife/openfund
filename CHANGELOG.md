@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Repository refresh for v0.10.2 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `9c0d029`.
+
+## v0.10.2 — 2026-12-08
+
+- **Release summary.** Backstage plan Publish fix, migration evidence storage on Backblaze B2 and Cloudflare R2, the production CMS schema apply (#347) with the seed re-login, declared Render plans, CMS video uploads, the CodeQL triage, the zod override, the backup-drill gate for the database roles switch and the CMS public read check. Deployed on GLOBAL: `/version` reports 0.10.2 at `9c0d029`, official, matched.
+
 - Backstage plans: **Publish plan** did nothing after the preview. Any typing in the form, including the decision note and the password, disabled the button without a message, and a missing decision note showed "Enter your password to save". Now only a change to the slug, names or configuration needs a new preview. A missing note has its own message ("Write a decision note to save"). Found while publishing Labs drop 1 on production (2026-12-08).
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
   - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.

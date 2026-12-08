@@ -179,10 +179,10 @@ evidence. A merge is not production until `/version` reports it.
 
 <!-- status:summary -->
 
-**Current status** (updated 2026-12-07; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
+**Current status** (updated 2026-12-08; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
-- Latest official release: **v0.10.1** (`55a2aa1`, 2026-12-07).
-- GLOBAL (Render) Web/API: last verified 2026-12-07, v0.10.1 `55a2aa1`. Retired-region observations are historical in [docs/status](docs/status/README.md).
+- Latest official release: **v0.10.2** (`9c0d029`, 2026-12-08).
+- GLOBAL (Render) Web/API: last verified 2026-12-08, v0.10.2 `9c0d029`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
 - Desktop: Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification.
@@ -202,15 +202,15 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Website — gateway — Persian desktop | Website — gateway — English phone |
 | --- | --- |
-| ![Persian Openfund gateway with the solar-system hero and three actions (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.10.1/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.10.1 55a2aa1)" width="260" /> |
+| ![Persian Openfund gateway with the solar-system hero and three actions (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.10.2/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.10.2 9c0d029)" width="260" /> |
 
 | Website — Arabic (Dastkhat Arabic) | Website — Persian (Dastkhat), light |
 | --- | --- |
-| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/challenges/fa-light-1440.png) |
+| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/challenges/fa-light-1440.png) |
 
 | Web Terminal — English | Web Terminal — Persian, light |
 | --- | --- |
-| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/prop-terminal/fa-light-1440.png) |
+| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/prop-terminal/fa-light-1440.png) |
 
 | Prop plans — Persian plan cards | Prop plans — English phone |
 | --- | --- |
@@ -218,11 +218,11 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Market intelligence — Market Heatmap | Market intelligence — Trade Radar |
 | --- | --- |
-| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/radar/fa-dark-1440.png) |
+| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/radar/fa-dark-1440.png) |
 
 | Trust and news — Smart contracts | Trust and news — Economic news (RTL) |
 | --- | --- |
-| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/news-calendar/fa-dark-1440.png) |
+| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/news-calendar/fa-dark-1440.png) |
 
 | Backstage — English overview | Backstage — Persian sign-in |
 | --- | --- |
@@ -234,7 +234,7 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Mobile — Persian terminal | Mobile — English Heatmap, light |
 | --- | --- |
-| <img src="docs/assets/screenshots/v0.10.1/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.10.1 55a2aa1)" width="260" /> | <img src="docs/assets/screenshots/v0.10.1/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.10.1 55a2aa1)" width="260" /> |
+| <img src="docs/assets/screenshots/v0.10.2/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.10.2 9c0d029)" width="260" /> | <img src="docs/assets/screenshots/v0.10.2/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.10.2 9c0d029)" width="260" /> |
 
 Curated from [docs/assets/gallery/gallery.json](docs/assets/gallery/gallery.json); provenance per image in the
 [screenshot manifest](docs/assets/screenshots/manifest.json); older capture sets are [archived](docs/reviews/_archive/readme-galleries/README.md).
@@ -446,13 +446,11 @@ Backend suites need a disposable database. Guides:
 
 ## <img src="docs/assets/readme/icons/tag.svg" width="30" height="30" alt="tag icon" /> Versioning and releases
 
-The current official platform release is **v0.10.1** (2026-12-07): site look
-fixes (terminal header fit, the product switcher and redrawn Open Chart and Open
-Bot marks, aligned mega menus, the news page height, the contact lookup and map
-buttons, a square-root heatmap scale with readable colours, and a redesigned
-transparency page) on top of the previous release's Open Chart product and desktop app, the
-Open product switcher, dYdX and Lighter price sources and rate-limited
-authenticated reads.
+The current official platform release is **v0.10.2** (2026-12-08): the
+Backstage plan Publish fix, migration evidence storage on Backblaze B2 and
+Cloudflare R2, the production CMS schema apply, declared Render plans, CMS video
+uploads, a CodeQL triage, a backup-drill gate for the database roles switch and
+a daily CMS public read check, on top of the previous release's site look fixes.
 Tags are `vMAJOR.MINOR.PATCH`, allocated from Conventional Commits; Open Trade
 has its own `open-trade-vX.Y.Z` line. `/version` returns the deployed version,
 commit and whether the build is official; merging deploys nothing.
