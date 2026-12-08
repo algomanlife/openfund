@@ -207,7 +207,12 @@ export function createCampaignsApi({ cms, token, backend, fetchImpl = fetch }) {
       try {
         response = await fetchImpl(target, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000), headers: { Authorization: `Bearer ${token}` }, body: form })
       } catch { throw fail(502, 'cms_unavailable') }
-      if (!response.ok) { await response.body?.cancel(); throw fail(502, 'cms_rejected') }
+      if (!response.ok) {
+        /* the Directus error code and message only (no token, no file bytes), so an operator can see why */
+        const reason = await response.json().then(b => b?.errors?.[0], () => null)
+        console.warn(`[campaigns] CMS rejected the upload: HTTP ${response.status} ${reason?.extensions?.code || ''} ${String(reason?.message || '').slice(0, 200)}`)
+        throw fail(502, 'cms_rejected')
+      }
       return { id: (await response.json()).data.id }
     },
     async asset(id, width) {
