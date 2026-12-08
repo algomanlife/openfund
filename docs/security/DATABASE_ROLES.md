@@ -183,8 +183,14 @@ The production steps above are automated by the **Production database roles
 protected `production` environment, with the existing `RENDER_API_TOKEN`
 secret and `RELEASE_CMS_URL` variable. Nothing else needs to be configured.
 
-**Status:** owner action, not yet run successfully in production. Finding
-OF-2026-11-12 stays open until step 6 below is recorded.
+**Status:** in place in production (2026-12-08). Directus connects as
+`openfund_directus`; the owner ran `scripts/ops/db-roles.mjs verify` with the
+owner credential at 2026-12-08T10:25:12Z: `ok: true`, `problems: []`, 150
+backend tables, roles `openfund_directus`, `openfund_runtime` and
+`openfund_readonly`. The first verify had flagged four `site_*` tables owned
+by `openfund_app`; they were moved to `openfund_directus` before this run.
+The roles were applied by hand from the owner's machine rather than through
+this workflow, which stays available for later rotations.
 
 ### Step by step (owner)
 

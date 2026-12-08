@@ -107,6 +107,18 @@ You can also start the read-only **CMS public read check** workflow
 (`.github/workflows/cms-public-read.yml`) from the Actions tab. Its run log is
 the evidence to attach to issue #347. Close #347 only after a green run.
 
+## Production run, 2026-12-08
+
+The owner ran the order above on production; #347 is closed. What went wrong and how it was fixed, for the next environment:
+
+- **Guide video refused** (`HTTP 400 File is of invalid content type`): `FILES_MIME_TYPE_ALLOW_LIST` lacked `video/mp4`, `video/webm` and `text/vtt` (#382 plus the same value on Render).
+- **`site_*` collections returned 403 on `/fields`**: the four `site_*` tables were owned by `openfund_app`. Directus, connected as `openfund_directus`, ignored them. Fix: `ALTER TABLE ... OWNER TO openfund_directus` for `site_campaigns`, `site_campaign_translations`, `site_guides` and `site_guide_steps`, then restart the CMS. Directus caches the schema in memory, so every database-side fix needs a restart.
+- **Coupon relations** (`must be owner of table`): Directus rewrites a foreign key when relation metadata is attached. The seven `directus_relations` rows for the coupon foreign keys were inserted with SQL, followed by a restart (see "New environments" in [DATABASE_ROLES.md](../security/DATABASE_ROLES.md)).
+- **`seed_developer_docs.mjs` `VALUE_TOO_LONG`**: a pasted paragraph had replaced the `releases` slug (#384). A docs gate now checks every slug.
+- **`seed_interface_content.py` `Token expired`**: 5299 strings outlive the ~15-minute access token. The script now signs in again when its token expires. Re-running is safe: existing records are kept.
+
+Result: 29 of 29 public reads live (`npm run ops:cms-reads`; *CMS public read check* run 48032215976).
+
 ## Rollback
 
 - **Normal case: nothing to roll back.** The script only adds collections,

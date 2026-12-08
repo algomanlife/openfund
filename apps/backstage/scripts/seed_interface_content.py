@@ -21,6 +21,27 @@ def payload(row):
         'translations': [{'language_code': locale, 'value': row[locale]} for locale in ('fa', 'en')],
     }
 
+class Session:
+    """Directus admin session that signs in again when the access token expires.
+
+    Thousands of POSTs outlive the ~15-minute access token; a 401 triggers one
+    fresh login and a single retry of that request."""
+    def __init__(self, base, login=None, request=None):
+        self.base, self.request = base, request or req
+        self.login = login or (lambda: self.request('POST', f'{base}/auth/login', body={
+            'email': os.environ['DIRECTUS_ADMIN_EMAIL'], 'password': os.environ['DIRECTUS_ADMIN_PASSWORD']
+        })['data']['access_token'])
+        self.token = self.login()
+
+    def __call__(self, method, path, body=None):
+        try:
+            return self.request(method, f'{self.base}{path}', self.token, body)
+        except SystemExit as e:
+            if not str(e).startswith('HTTP 401'):
+                raise
+            self.token = self.login()
+            return self.request(method, f'{self.base}{path}', self.token, body)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dry-run', action='store_true')
@@ -34,27 +55,25 @@ def main():
         print(json.dumps(registry['summary']))
         return
     base = os.environ['DIRECTUS_URL'].rstrip('/')
-    token = req('POST', f'{base}/auth/login', body={
-        'email': os.environ['DIRECTUS_ADMIN_EMAIL'], 'password': os.environ['DIRECTUS_ADMIN_PASSWORD']
-    })['data']['access_token']
-    license_preflight(base, token)
-    existing = req('GET', f'{base}/items/ui_messages?fields=key&limit=-1', token)['data']
+    api = Session(base)
+    license_preflight(base, api.token)
+    existing = api('GET', '/items/ui_messages?fields=key&limit=-1')['data']
     keys = {r['key'] for r in existing}
     created = 0
     for row in rows:
         if row['key'] in keys:
             continue
-        req('POST', f'{base}/items/ui_messages', token, payload(row))
+        api('POST', '/items/ui_messages', payload(row))
         created += 1
     # Named bookmarks split the existing collection into usable product areas.
     # Preserve any customized bookmarks, filters or layout preferences.
-    presets = req('GET', f'{base}/presets?limit=-1', token)['data']
+    presets = api('GET', '/presets?limit=-1')['data']
     bookmarks = {p.get('bookmark') for p in presets if p.get('collection') == 'ui_messages'}
     for area in sorted({r['area'] for r in rows}):
         name = f'Openfund — {area}'
         if name in bookmarks:
             continue
-        req('POST', f'{base}/presets', token, {
+        api('POST', '/presets', {
             'collection': 'ui_messages', 'bookmark': name, 'layout': 'tabular',
             'filter': {'_and': [{'namespace': {'_eq': 'react'}}, {'product_area': {'_eq': area}}]},
             'layout_query': {'tabular': {'fields': ['key', 'content_page', 'status', 'translation_status', 'date_updated'], 'limit': 25}},
