@@ -50,6 +50,9 @@ const Glossary = lazy(() => import('./features/learn/Glossary'))
 const Referral = lazy(() => import('./features/referral/Referral'))
 const ReferralEntry = lazy(() => import('./features/referral/ReferralEntry'))
 const TerminalShell = lazy(() => import('./features/terminal/TerminalShell'))
+/* UIkit first: it sits in `@layer uikit`, below every site rule (ADR 0081) */
+import './styles/uikit/uikit.css'
+import { startUikit } from './ui/uikit'
 import './theme-toggle.css'
 import './styles/header-controls.css'
 import './styles/design-system.css'
@@ -77,6 +80,7 @@ import { translateSource } from './i18n/messages'
 import { ADDED_LOCALES } from './i18n/localize'
 
 startThemeSync()
+startUikit()
 
 /* Same-origin legacy documents (terminal iframe) translate their static
    English markup for the added locales through the app dictionaries; misses

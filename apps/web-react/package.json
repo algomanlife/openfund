@@ -28,7 +28,9 @@
     "check:product-rules": "node --test test/product-rules.test.mjs",
     "test:content-registry": "node scripts/content-registry.mjs --check && node scripts/validate-locale-contracts.mjs && node scripts/validate-visual-editing.mjs && node --test test/interface-content.test.mjs test/visual-editing.test.mjs",
     "test:typography": "node --test test/typography.test.mjs",
-    "test:components": "node --test --test-timeout=20000 test/components-*.test.mjs"
+    "test:components": "node --test --test-timeout=20000 test/components-*.test.mjs",
+    "build:uikit": "node scripts/build-uikit.mjs",
+    "check:uikit": "node scripts/build-uikit.mjs --check"
   },
   "dependencies": {
     "@luxalgo/vela": "0.11.2",
@@ -40,6 +42,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
+    "uikit": "3.25.32",
     "viem": "^2.58.10",
     "wagmi": "^2.19.5"
   },
@@ -49,6 +52,9 @@
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "0.28.2",
     "jsdom": "27.4.0",
+    "postcss": "8.5.34",
+    "postcss-rtlcss": "6.1.0",
+    "sass-embedded": "1.108.2",
     "typescript": "~7.0.2",
     "typescript-js-api": "npm:typescript@6.0.3",
     "vite": "^8.4.1"
