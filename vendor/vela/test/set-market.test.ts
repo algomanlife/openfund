@@ -22,7 +22,7 @@ import type {
     ExecutionSession,
     ExecutionMarket,
 } from '../src/core/ports/ScriptingEngine';
-import type { MarketDataFeed, BarRange } from '../src/core/ports/MarketDataFeed';
+import type { MarketDataFeed, BarRange, SymbolInfo } from '../src/core/ports/MarketDataFeed';
 import type { MarketConfig } from '../src/core/options';
 import type { OHLCV } from '../src/core/model/ohlcv';
 import type { Pane } from '../src/core/model/scene';
@@ -429,6 +429,29 @@ describe('setMarket — in-place market switch', () => {
         expect(last).toEqual({ from: END - 9 * 7_200_000, to: END + 1 });
     });
 
+    it('the carried view ends on the incoming series when that one stops earlier (a session closed since)', async () => {
+        // All hours trades through the night; extended stopped at the last close, 50 hours
+        // back. A view parked on the newest all-hours bars must land on the newest
+        // extended bars, never on the hours that session did not trade.
+        const END = 1_700_216_000_000;
+        const CLOSE = END - 50 * 3_600_000;
+        const hourly = (end: number): OHLCV[] => Array.from({ length: 60 }, (_, i) => ({ time: end - (59 - i) * 3_600_000, open: 1, high: 2, low: 0, close: 1, volume: 1 }));
+        const closedFeed = {
+            load: (cfg: MarketConfig): Promise<OHLCV[]> => Promise.resolve(hourly(cfg.session === 'all' ? END : CLOSE)),
+            subscribe: (): (() => void) => () => {},
+        } as unknown as MarketDataFeed;
+        const renderer = new FakeRenderer();
+        const chart = make({ symbol: 'AAA', timeframe: '60', session: 'all', volume: false }, { renderer, engines: [], dataFeed: closedFeed });
+        await chart.ready();
+        // The user looks at the last 10 all-hours bars.
+        renderer.visibleRange = { from: END - 9 * 3_600_000, to: END };
+
+        await chart.setMarket({ session: 'extended' });
+        // Ten bars of the NEW series, ending on its last one.
+        const last = renderer.visibleRangeCalls[renderer.visibleRangeCalls.length - 1]!;
+        expect(last).toEqual({ from: CLOSE - 9 * 3_600_000, to: CLOSE + 1 });
+    });
+
     it('a session-only flip DEEPENS the reload to cover the carried window', async () => {
         const feed = new SwitchFeed();
         const renderer = new FakeRenderer();
@@ -494,6 +517,41 @@ describe('setMarket — in-place market switch', () => {
         await chart.ready();
         await flush();
         expect(engine.markets).toHaveLength(1);
+        expect(engine.markets[0]!.session).toBe('extended');
+    });
+
+    it("hands engines 'all' only when the symbol declares an all-hours tape, 'extended' otherwise", async () => {
+        class InfoFeed extends SwitchFeed {
+            symbolInfo(cfg: MarketConfig): SymbolInfo {
+                return { ticker: cfg.symbol ?? '', session: '0930-1600', session_extended: '0400-2000', ...(cfg.symbol === 'AAA' ? { session_all: '2100-2000' } : {}) };
+            }
+        }
+        const engine = new RecordingEngine();
+        const chart = make({ symbol: 'AAA', timeframe: '60', session: 'all', volume: false }, { renderer: new FakeRenderer(), engines: [engine], dataFeed: new InfoFeed() });
+        chart.addIndicator('rec');
+        await chart.ready();
+        await flush();
+        expect(engine.markets[0]!.session).toBe('all');
+        expect(chart.market.session).toBe('all');
+
+        // BBB declares none: the chart keeps the choice, every consumer runs the extended tape.
+        await chart.setMarket({ symbol: 'BBB' });
+        await flush();
+        expect(engine.markets[1]).toMatchObject({ symbol: 'BBB', session: 'extended' });
+        expect(chart.market.session).toBe('all');
+
+        // …and the choice is back in force on a symbol that declares the tape.
+        await chart.setMarket({ symbol: 'AAA' });
+        await flush();
+        expect(engine.markets[2]).toMatchObject({ symbol: 'AAA', session: 'all' });
+    });
+
+    it("a feed that states no symbol metadata never hands 'all' to an engine", async () => {
+        const engine = new RecordingEngine();
+        const chart = make({ symbol: 'AAA', timeframe: '60', session: 'all', volume: false }, { renderer: new FakeRenderer(), engines: [engine], dataFeed: new SwitchFeed() });
+        chart.addIndicator('rec');
+        await chart.ready();
+        await flush();
         expect(engine.markets[0]!.session).toBe('extended');
     });
 
