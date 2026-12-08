@@ -147,7 +147,7 @@
         "packages/openfund-gains-adapter",
         "dist/gains-adapter.js (generated mirror)"
       ],
-      "vendoring": "None \u2014 runtime HTTP/WebSocket calls. Chart acceptance tests use the recorded fixture packages/openfund-charts/test/fixtures/gains-btc-usd.json.",
+      "vendoring": "None — runtime HTTP/WebSocket calls. Chart acceptance tests use the recorded fixture packages/openfund-charts/test/fixtures/gains-btc-usd.json.",
       "localModifications": "n/a",
       "usedAtRuntime": true,
       "tests": [
@@ -164,7 +164,7 @@
     },
     {
       "id": "luxalgo-journal-core",
-      "name": "LuxAlgo Trade Journal \u2014 journal-core only",
+      "name": "LuxAlgo Trade Journal — journal-core only",
       "category": "analytics",
       "upstream": "https://github.com/LuxAlgo/trade-journal",
       "license": "MIT (third_party/luxalgo-trade-journal/LICENSE)",
@@ -308,6 +308,40 @@
       "updateProcedure": "Scheduled grouped minor/patch review; majors one at a time.",
       "risks": [
         "Major jumps (React, Vite) affect the whole frontend."
+      ]
+    },
+    {
+      "id": "uikit",
+      "name": "UIkit (website and Backstage component framework)",
+      "category": "ui",
+      "upstream": "https://github.com/uikit/uikit",
+      "license": "MIT (YOOtheme GmbH)",
+      "version": "3.25.32",
+      "commit": null,
+      "pins": [
+        {
+          "file": "apps/web-react/package.json",
+          "pattern": "\"uikit\": \"3\\.25\\.32\""
+        }
+      ],
+      "locations": [
+        "apps/web-react/src/styles/uikit/ (openfund.scss theme; uikit.css generated)",
+        "apps/web-react/scripts/build-uikit.mjs",
+        "apps/web-react/src/ui/uikit.ts",
+        "apps/backstage/operations/public/vendor/uikit.css (generated, CSS only)"
+      ],
+      "vendoring": "npm dependency pinned to an exact version. Its Sass source is compiled with the Openfund theme by apps/web-react/scripts/build-uikit.mjs into one `@layer uikit` stylesheet (committed, checked by `npm run generate -- --check`); the website lazy-loads the core JavaScript build, Backstage loads the CSS only.",
+      "localModifications": "None to UIkit files. The build rewrites colour functions in UIkit's two variable files to CSS color-mix() at compile time so tokens can be CSS variables, and drops UIkit's bare-element base rules (the Openfund base owns plain elements). ADR 0081.",
+      "usedAtRuntime": true,
+      "tests": [
+        "npm --prefix apps/web-react run test:uikit",
+        "npm --prefix apps/web-react run check:uikit",
+        "npm --prefix apps/backstage test"
+      ],
+      "updateProcedure": "Bump the exact version, run `npm --prefix apps/web-react run build:uikit`, review the generated diff of src/styles/uikit/uikit.css, run the web e2e responsive and theme suites, and record the version here and in THIRD_PARTY_NOTICES.md.",
+      "risks": [
+        "A UIkit minor can rename a Sass variable or hook: the theme then silently falls back to UIkit's default for it, so review the generated CSS diff on every bump.",
+        "UIkit's JavaScript toggles classes on elements React also renders; components use uk-* attributes on elements whose class list React does not re-render (src/ui/uikit.ts)."
       ]
     },
     {

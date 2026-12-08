@@ -64,7 +64,7 @@
 .lb-buy .lb-checkout{display:grid;gap:12px}
 .lb-buy .lb-checkout .button{justify-content:center}
 .lb-capsule-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.lb-pill{padding:4px 14px;border-radius:999px;border:1.5px solid var(--mint);color:var(--white);font-weight:600}
+.lb-pill{color:var(--white)}
 .lb-tag{font-size:12px;letter-spacing:.06em;color:var(--mint)}
 .lb-status{margin-inline-start:auto;color:var(--body)}
 .lb-status.is-open{border-color:var(--mint);color:var(--white)}

@@ -222,7 +222,6 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
 .co-dept-text span{color:var(--muted);font-size:12.5px;line-height:1.7}
 .co-dept-item.active .co-dept-text b{color:var(--mint)}
 .co-dept-item .co-mail{margin:0;padding:0 14px 12px}
-.co-form-card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 5%,var(--surface)),var(--surface) 60%)}
 .co-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;margin-top:14px;font-size:12px;color:var(--muted)}
 .co-progress b{color:var(--mint);font-weight:600}
 .co-progress>i{grid-column:1/-1;height:4px;border-radius:4px;background:color-mix(in srgb,var(--body) 16%,transparent);overflow:hidden}

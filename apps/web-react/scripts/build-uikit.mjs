@@ -14,14 +14,20 @@
  *     switching dark/light at runtime. Sass cannot darken a var().
  *  2. postcss-rtlcss turns physical left/right rules into [dir] pairs, so one
  *     file serves the LTR and the RTL locales (the site flips dir at runtime).
- *  3. The result is wrapped in `@layer uikit`. Unlayered site CSS always wins
- *     over a layer, so adding UIkit never repaints an existing page; a page
- *     moves to UIkit when its own bespoke rules are deleted.
+ *  3. The result is wrapped in `@layer uikit`, after the statement
+ *     `@layer base, uikit;` that fixes the order of the two layers. This file
+ *     is the first stylesheet the site loads, so the order holds even though
+ *     public/legacy/style.css (which fills `base`) arrives later.
+ *     - `base` holds the site's element defaults (`a`, `button`, `th`…). UIkit
+ *       classes win over them: an element default must never repaint a UIkit
+ *       component (an unlayered `a{color:inherit}` once hid the text of every
+ *       primary link button).
+ *     - Unlayered site CSS (feature and page rules) still wins over UIkit, so
+ *       a page keeps its own layout hooks.
  *
  * Outputs (committed, checked by `npm run generate -- --check`):
  *  - apps/web-react/src/styles/uikit/uikit.css            the website
  *  - apps/backstage/operations/public/vendor/uikit.css    Backstage (the same, minified)
- *  - apps/backstage/operations/public/vendor/uikit.js     UIkit runtime for Backstage
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -200,20 +206,17 @@ export async function buildCss() {
    on UIkit ${uikitVersion} (MIT, https://github.com/uikit/uikit). Do not edit by hand. */\n`;
   /* @charset is only valid as a file's first bytes, never inside a layer; the file is UTF-8 anyway */
   const body = rtl.css.replace(/@charset "UTF-8";\s*/g, '').trim();
-  return `${header}@layer uikit {\n${body}\n}\n`;
+  return `${header}@layer base, uikit;\n@layer uikit {\n${body}\n}\n`;
 }
 
 export async function outputs() {
   const css = await buildCss();
-  const js = `/* UIkit ${uikitVersion} (MIT, https://github.com/uikit/uikit), copied by apps/web-react/scripts/build-uikit.mjs. */\n`
-    + readFileSync(path.join(uikitRoot, 'dist/js/uikit.min.js'), 'utf8');
   /* Backstage serves files as they are (no bundler): ship it minified */
   const header = css.slice(0, css.indexOf('*/') + 3);
   const minified = header + (await transform(css, { loader: 'css', minify: true, legalComments: 'none' })).code;
   return new Map([
     [path.join(app, 'src/styles/uikit/uikit.css'), css],
     [path.join(repo, 'apps/backstage/operations/public/vendor/uikit.css'), minified],
-    [path.join(repo, 'apps/backstage/operations/public/vendor/uikit.js'), js],
   ]);
 }
 

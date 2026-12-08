@@ -94,7 +94,11 @@ negative, warning, info), a type scale with an 11px floor for real copy,
 easings, and documented breakpoints (430, 768, 1024, 1440). Light-theme
 overrides live under `html[data-theme=light]`.
 
-Opt-in primitives: `.ds-card`, `.ds-glass`, `.ds-chip`, `.ds-num` (tabular,
+Components (cards, labels, buttons, forms, tables, tabs) come from UIkit
+themed with these tokens: see [UIKIT.md](UIKIT.md) and ADR 0081. `.ds-card`
+and `.ds-chip` are retired in favour of `uk-card` and `uk-label`.
+
+Opt-in primitives: `.ds-glass`, `.ds-num` (tabular,
 isolated LTR numbers inside RTL text), `.ds-sr-only`, `.ds-reveal` (with
 `useReveal`) and `.ds-spotlight` (cursor-following border light with
 `useSpotlight`, inert on touch and reduced motion).

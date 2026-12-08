@@ -75,12 +75,12 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
 
     {data && <>
       <div className="referral-code-panel">
-        <div className="referral-code-field">
+        <div className="uk-card uk-card-default uk-card-small uk-card-body referral-code-field">
           <span>{text('Your invite code', 'کد دعوت تو')[locale]}</span>
           <strong dir="ltr">{data.code}</strong>
           <CopyButton value={data.code} locale={locale} />
         </div>
-        <div className="referral-code-field">
+        <div className="uk-card uk-card-default uk-card-small uk-card-body referral-code-field">
           <span>{text('Your shareable link', 'لینک قابل اشتراک تو')[locale]}</span>
           <strong dir="ltr" className="referral-link">{link}</strong>
           <CopyButton value={link} locale={locale} />

@@ -62,9 +62,10 @@ html[data-theme=light] :is(.tl-hero,.tl-section){--tl-neon-a:#a5127f;--tl-neon-b
 /* prize cards: equal height, no empty areas */
 .tl-prize-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:28px;align-items:stretch}
 .tl-prize-grid>.tl-card{display:flex;flex-direction:column;gap:14px;
-  --pw-pink:#ff4fd8;--pw-cyan:#38e1ff;--pw-mint:var(--mint,#82e7bd);color:#f1eefb}
+  --pw-pink:#ff4fd8;--pw-cyan:#38e1ff;--pw-mint:var(--mint,#82e7bd);
+  background:linear-gradient(180deg,#120a2a,#0a0620);border-color:color-mix(in srgb,var(--pw-cyan) 35%,transparent);color:#f1eefb}
 .tl-prize-grid>.tl-card h3{color:#fff}
-.tl-prize-grid>.tl-card .tl-note{margin:0}
+.tl-prize-grid>.tl-card .tl-note{color:#c9c3de;margin:0}
 
 /* the neon prize wall: a sign over a bento grid */
 .pw-wall{margin:0;position:relative;display:grid;gap:12px;padding:16px;border-radius:14px;background:radial-gradient(120% 80% at 50% 0%,#2a0f4a,#0a0620 70%);border:1px solid #ffffff14;overflow:hidden}

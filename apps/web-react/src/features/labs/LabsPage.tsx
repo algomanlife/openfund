@@ -180,7 +180,7 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
   return <div className="lb-capsule" ref={cardRef} data-live={live || undefined}>
     <div className="lb-capsule-main">
     <header className="lb-capsule-head">
-      <span className="lb-pill">{f(c.drop, { n: nf(drop.number) })}</span>
+      <span className="uk-label lb-pill">{f(c.drop, { n: nf(drop.number) })}</span>
       <span className="lb-tag">{t(c.experimental)}</span>
       <span className={`uk-label lb-status is-${drop.status}`}>{statusLabel(drop.status, t)}</span>
     </header>

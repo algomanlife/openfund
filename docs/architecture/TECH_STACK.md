@@ -11,6 +11,7 @@
 | TypeScript | 7.0.2 (6.0.3 JS API for the docs scanner) | Type-safe app source | Active | Apache-2.0 |
 | Vite | 8.3.8 | Dev server + bundler (`react/` output, base `/`) | Active | MIT |
 | react-router-dom | 7.18.5 | Hash router (locale/product hash routes and compatibility redirects) | Active | MIT |
+| UIkit | 3.25.32 | Component framework for the website and Backstage, themed with the `--ds-*` tokens (`src/styles/uikit/openfund.scss`, ADR 0081, docs/design/UIKIT.md); not used in the terminal or Open Chart | Active | MIT |
 
 ## Backend (apps/backend)
 

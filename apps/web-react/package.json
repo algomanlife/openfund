@@ -30,7 +30,8 @@
     "test:typography": "node --test test/typography.test.mjs",
     "test:components": "node --test --test-timeout=20000 test/components-*.test.mjs",
     "build:uikit": "node scripts/build-uikit.mjs",
-    "check:uikit": "node scripts/build-uikit.mjs --check"
+    "check:uikit": "node scripts/build-uikit.mjs --check",
+    "test:uikit": "node --test test/uikit.test.mjs"
   },
   "dependencies": {
     "@luxalgo/vela": "0.11.2",

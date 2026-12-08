@@ -277,7 +277,7 @@ export default function Contact() {
         </ul>
       </section>
 
-      <section className="co-form-card" id="contact-form" aria-labelledby="form-title">
+      <section className="uk-card uk-card-default uk-card-body co-form-card" id="contact-form" aria-labelledby="form-title">
         <h2 id="form-title">{tx(locale, F.title)}</h2>
         <ContactForm locale={locale} initialDepartment={department} onDepartment={setDepartment} />
       </section>

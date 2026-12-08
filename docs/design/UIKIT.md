@@ -1,0 +1,158 @@
+# UIkit on Openfund: the page standard
+
+Openfund's website and Backstage are built on [UIkit](https://getuikit.com)
+3.25.32 (MIT, pinned in `apps/web-react/package.json`). UIkit supplies the
+component structure. The Openfund theme supplies every colour, radius, font and
+motion value through the existing `--ds-*` tokens, so the site keeps its look.
+Decision record: [ADR 0081](../decisions/0081-uikit-component-framework.md).
+
+**Out of scope:** the terminal (`/terminal`, `src/terminal*`, `public/legacy`
+terminal code) and Open Chart, plus the news calendar and the guide window,
+which the terminal shows inside its own frame without UIkit CSS. They keep their
+own dense trading UI, and a test fails if a `uk-` class appears in them.
+
+## How it is built
+
+| Piece | Where | What it does |
+|---|---|---|
+| Theme source | `apps/web-react/src/styles/uikit/openfund.scss` | UIkit Sass variables mapped to `--ds-*` tokens, Openfund hooks, and the `.of-*` page grammar |
+| Build | `apps/web-react/scripts/build-uikit.mjs` (`npm run build:uikit`) | Compiles the theme on top of UIkit's Sass, drops bare-element selectors, adds RTL pairs, wraps everything in `@layer uikit` |
+| Website CSS | `src/styles/uikit/uikit.css` (generated, committed) | Imported first in `src/main.tsx`, so feature CSS always wins over UIkit |
+| Website JS | `src/ui/uikit.ts` | Loads `uikit-core` after the page is idle (dropdowns, modals, toggles). No icons or extra components |
+| Backstage CSS | `apps/backstage/operations/public/vendor/uikit.css` (generated, minified) | Linked before `style.css`. Backstage loads **no UIkit JavaScript** |
+| Gate | `npm run check:uikit`, `npm run test:uikit`, `npm run generate -- --check` | CI fails when the generated CSS is stale or a rule below is broken |
+
+Rules the build enforces:
+
+- **Tokens only.** The theme has no literal colours. The one exception is the
+  data-URI icons (select arrow, checkbox tick), which cannot read CSS variables.
+  UIkit's Sass colour functions (`lighten`, `darken`, `fade-out`, `mix`) are
+  rewritten into `color-mix()` and `oklch()` so they work on variables. Light
+  and dark themes therefore follow `html[data-theme]` with no second build.
+- **One cascade layer.** Everything sits in `@layer uikit`. Any unlayered
+  Openfund rule beats it without `!important`.
+- **No element reset.** UIkit's rules for bare `h1`, `p`, `img`, `svg` and
+  similar are removed. The Openfund base keeps typography exactly as before.
+- **RTL.** Every directional rule has an `[dir=rtl]` pair. Persian pages need
+  no `uk-*-rtl` classes.
+
+## Components and roles
+
+Use these classes in new pages and in any page you touch. Do not write a new
+card, badge, button or input style in feature CSS.
+
+### Buttons
+
+| Role | Class | Use for |
+|---|---|---|
+| Primary | `uk-button uk-button-primary` | The one main action on a page or section (light fill on dark, dark fill on light) |
+| Secondary | `uk-button uk-button-secondary` | Brand product actions in mint (guide steps, "open the product") |
+| Default | `uk-button uk-button-default` | Outline buttons: cancel, back, secondary actions |
+| Danger | `uk-button uk-button-danger` | Remove, withdraw, revoke |
+| Text | `uk-button uk-button-text` | Inline actions inside text |
+
+Add `uk-button-small` for dense rows and `uk-width-1-1` for full width.
+Every button is at least 44 px tall; small buttons are 34 px, and 44 px again on
+touch screens. Existing `button` classes stay next to the UIkit classes as hooks
+for page-specific spacing only.
+
+### Surfaces and status
+
+- **Card:** `uk-card uk-card-default uk-card-body`. Add `uk-card-hover` when the
+  whole card is a link, and `uk-card-small` for dense panels.
+- **Label:** `uk-label`, with `uk-label-success`, `uk-label-warning` or
+  `uk-label-danger`. Labels are a tint of `currentColor`, so a feature can
+  recolour a label by setting `color` on it.
+- **Alert:** `uk-alert` plus `uk-alert-primary`, `uk-alert-success`,
+  `uk-alert-warning` or `uk-alert-danger` for notices that the reader must see.
+- **Small print:** `uk-text-meta` for notes, footnotes and table captions.
+- **Table:** `uk-table uk-table-divider`, plus `uk-table-small` and
+  `uk-table-hover` for data tables.
+
+### Forms
+
+- `uk-input`, `uk-select`, `uk-textarea`, `uk-checkbox`, `uk-radio`, `uk-range`.
+- Layout with `uk-form-stacked` and `uk-form-label`, or the page's own grid.
+- Do **not** put `uk-input` on an input that sits inside a styled wrapper
+  (search fields, drop zones, card pickers with hidden radios). The wrapper owns
+  the border there.
+
+### Tabs
+
+`.of-tabs` is an ARIA tablist: a container with `role="tablist"` and direct
+`button[role=tab]` children with `aria-selected`. Add `.of-tabs-segmented` for
+the segmented look (checkout). Tabs are React state, not UIkit JS.
+
+### Page grammar
+
+| Class | Use |
+|---|---|
+| `.of-eyebrow` | Small mint label above a title |
+| `.of-page-title` | The page `h1` |
+| `.of-lead` | The intro paragraph under the title |
+| `.of-section-title` | Section `h2` |
+| `.of-num` | Numbers in text (tabular, isolated LTR inside Persian) |
+| `.of-stat` | A big number with a caption |
+
+Layout uses UIkit: `uk-container` (1240 px, 16/24/40 px padding), `uk-grid`,
+`uk-child-width-*`, `uk-flex`, `uk-margin-*` and `uk-width-*`.
+
+## A new page
+
+```tsx
+<section className="uk-section">
+  <div className="uk-container">
+    <p className="of-eyebrow">{t('page.eyebrow')}</p>
+    <h1 className="of-page-title">{t('page.title')}</h1>
+    <p className="of-lead">{t('page.lead')}</p>
+
+    <div className="uk-grid-small uk-child-width-1-2@m" data-uk-grid>
+      <div>
+        <div className="uk-card uk-card-default uk-card-body">
+          <span className="uk-label uk-label-success">{t('page.live')}</span>
+          <p className="uk-text-meta">{t('page.note')}</p>
+          <button className="uk-button uk-button-primary" type="button">{t('page.cta')}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+Feature CSS for a page holds layout and the things UIkit has no component for.
+It does not restyle UIkit components.
+
+## Brand components
+
+A few components are Openfund's own design and stay as they are. They are
+listed in `BRAND_COMPONENTS` in `apps/web-react/test/uikit.test.mjs`:
+`community-button`, `co-dept-select`, `glossary-letter-badge`, `mk-card`,
+`mega-badge`, `of-search-field`, `of-language-select`, `rk-chip`, `of-dn-pill`.
+Adding one needs a reason in the pull request.
+
+## Backstage
+
+`kit(node)` in `apps/backstage/operations/public/app.js` adds UIkit classes
+when `el()` builds a node, so every Backstage screen gets them in one place:
+
+| Element | Classes |
+|---|---|
+| `button` | `uk-button` plus `uk-button-primary`, or `-secondary`, `-danger`, `-default` from the old class |
+| `input` | `uk-input`, `uk-checkbox`, `uk-radio` or `uk-range` by type |
+| `select`, `textarea` | `uk-select`, `uk-textarea` |
+| `table` | `uk-table uk-table-divider uk-table-small uk-table-hover` |
+| `.panel` | `uk-card uk-card-default` |
+| `.badge` | `uk-label` |
+
+Backstage `style.css` defines the same `--ds-*` tokens as the website for dark
+and light, so the admin console uses the site palette. Backstage is CSS-only on
+purpose: the admin console keeps its script surface small.
+
+## Changing the theme
+
+1. Edit `src/styles/uikit/openfund.scss` (variables first, then hooks placed
+   after the `uikit/mixins-theme` import).
+2. Run `npm run build:uikit` in `apps/web-react` and commit both generated files.
+3. Run `npm run test:uikit`.
+4. Upgrading UIkit: change the exact pin, rebuild, and update the entry in
+   `docs/integrations/upstream-registry.json`.

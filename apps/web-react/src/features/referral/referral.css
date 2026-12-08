@@ -37,7 +37,7 @@
 .information-page .referral-loading,.information-page .referral-dashboard-note{font-size:12px;color:var(--muted);line-height:2}
 .information-page .referral-error{font-size:12px;color:#e89483}
 .information-page .referral-code-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
-.information-page .referral-code-field{display:grid;gap:10px;padding:18px;border:1px solid #82e7bd30;border-radius:11px;background:#82e7bd08;min-width:0;align-content:start}
+.information-page .referral-code-field{display:grid;gap:10px;min-width:0;align-content:start}
 .information-page .referral-code-field>span{font-size:11px;color:var(--body)}
 .information-page .referral-code-field strong{font-size:21px;font-weight:500;color:var(--mint);letter-spacing:2px;overflow-wrap:anywhere}
 .information-page .referral-link{font-size:12.5px;letter-spacing:0;color:#b4ecd2}
