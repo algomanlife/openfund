@@ -11,7 +11,7 @@ import landingBody from './landing-body.html?raw'
 import { withBrandWordmark } from '../brand/wordmark'
 import { mountHeroJourney } from '../features/home/heroJourney'
 import { RainbowConnect } from '../wallet/RainbowConnect'
-import { legacyStylesheet } from '../config/legacyAssets'
+import { legacyStylesheet, versioned } from '../config/legacyAssets'
 import ChallengeWalletPanel from '../wallet/ChallengeWalletPanel'
 import AnnouncementBar from '../features/campaigns/AnnouncementBar'
 import PromoModal from '../features/campaigns/PromoModal'
@@ -328,7 +328,7 @@ export default function Landing() {
       // allows precisely these script contents in the application-document
       // policy — nothing else may run inline.
       const sources = await Promise.all(SCRIPTS.map(async src => {
-        const response = await fetch(base + src)
+        const response = await fetch(base + versioned(src))
         if (!response.ok) throw new Error(`Landing asset unavailable: ${src}`)
         return { src, code: await response.text() }
       })).catch(error => { if (pageRoot?.isConnected) console.error(error); return null })
