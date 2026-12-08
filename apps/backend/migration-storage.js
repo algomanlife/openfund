@@ -9,7 +9,10 @@
  *   MIGRATION_STORAGE_SECRET_ACCESS_KEY secret (render.yaml sync:false)
  *   MIGRATION_STORAGE_PATH_STYLE        '1' for path-style URLs (most S3-compatible providers)
  *
- * Every object is written with server-side encryption (AES256) and is never
+ * Every object is encrypted at rest and is never public. Objects are written
+ * with the `x-amz-server-side-encryption: AES256` header, except on
+ * Cloudflare R2 (`*.r2.cloudflarestorage.com`), which rejects that header
+ * and always encrypts objects at rest itself (AES-256-GCM). Objects are never
  * public: reviewers receive a presigned GET that expires in minutes and
  * forces a download (Content-Disposition: attachment). Until every value is
  * present `configured` is false and the request form says "opening soon".
@@ -37,6 +40,8 @@ export function createMigrationStorage(env = process.env, { fetchImpl = fetch, n
     const local = ['localhost', '127.0.0.1'].includes(u.hostname) && env.NODE_ENV !== 'production'
     if ((u.protocol === 'https:' || (local && u.protocol === 'http:')) && !u.username && !u.password && u.pathname === '/' && !u.search) origin = u
   } catch { /* not configured */ }
+  /* Cloudflare R2 encrypts every object and does not implement the SSE header */
+  const encryptsByDefault = !!origin && /(^|\.)r2\.cloudflarestorage\.com$/.test(origin.hostname)
   const configured = !!(origin && /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket) && /^[a-z0-9-]{2,30}$/.test(region) && accessKey.length >= 8 && secretKey.length >= 16)
 
   const target = key => {
@@ -75,8 +80,10 @@ export function createMigrationStorage(env = process.env, { fetchImpl = fetch, n
 
   return {
     configured,
+    /** 'provider' when the provider always encrypts at rest (R2), else 'AES256' header */
+    encryption: encryptsByDefault ? 'provider' : 'AES256',
     /** Store one object, encrypted at rest by the provider. */
-    put: (key, body, contentType) => signed('PUT', key, { body, headers: { 'content-type': contentType, 'x-amz-server-side-encryption': 'AES256' } }),
+    put: (key, body, contentType) => signed('PUT', key, { body, headers: { 'content-type': contentType, ...(encryptsByDefault ? {} : { 'x-amz-server-side-encryption': 'AES256' }) } }),
     /** Delete one object (a missing object counts as deleted). */
     remove: key => signed('DELETE', key),
     /** Presigned GET that expires after `seconds` and forces a download. */
