@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CMS: Directus 12.7.0 (from 11.17.4) with the Open Innovation Grant licence the owner obtained on 2026-12-08 (OF-2026-11-11). `render.yaml`, the local compose file, CI and the release workflow use 12.7.0. CI and the release boot it with the `DIRECTUS_LICENSE_KEY` repository secret, and every Directus job stops with a clear error without it. The Blueprint validator requires the `LICENSE_KEY` secret slot on 12.x and keeps the 11.x compensating controls (cache off, import deny list, upload allow list, WebSockets off) as defence in depth. Merging deploys the CMS through the Blueprint sync: follow docs/backstage/DIRECTUS_12_UPGRADE.md (backup, inventory, Render `LICENSE_KEY`, then merge and verify).
+
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
   - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.
   - The production CMS schema apply (#347 closed, 29/29 public reads).

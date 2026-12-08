@@ -112,7 +112,12 @@ jobs:
           npm ci --include=dev
           bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx --no-install playwright install --with-deps chromium
       - name: Start isolated Directus and seed bilingual content
+        env:
+          # Directus 12 licence (Open Innovation Grant); without it a fresh
+          # instance is locked to the Core tier and the bootstrap is refused
+          LICENSE_KEY: ${{ secrets.DIRECTUS_LICENSE_KEY }}
         run: |
+          [ -n "$LICENSE_KEY" ] || { echo "::error::the DIRECTUS_LICENSE_KEY repository secret is required for Directus 12 (docs/backstage/DIRECTUS_12_UPGRADE.md)"; exit 1; }
           npm ci --include=dev --prefix apps/web-react
           npm ci --prefix apps/backend
           npm --prefix apps/backend run migrate
@@ -120,11 +125,12 @@ jobs:
           DIRECTUS_ADMIN_PASSWORD="$(openssl rand -hex 20)"
           export DIRECTUS_ADMIN_EMAIL=release-ci@example.com DIRECTUS_ADMIN_PASSWORD
           docker run --rm -d --name openfund-package-cms --network host \
+            -e LICENSE_KEY \
             -e DB_CLIENT=pg -e DB_HOST=127.0.0.1 -e DB_PORT=5432 \
             -e DB_DATABASE=openfund_release_ci -e DB_USER=openfund_ci -e DB_PASSWORD=openfund_ci \
             -e KEY="$(openssl rand -hex 16)" -e SECRET="$(openssl rand -hex 32)" \
             -e ADMIN_EMAIL="$DIRECTUS_ADMIN_EMAIL" -e ADMIN_PASSWORD="$DIRECTUS_ADMIN_PASSWORD" \
-            -e CORS_ENABLED=true -e CORS_ORIGIN=true directus/directus:11.17.4
+            -e CORS_ENABLED=true -e CORS_ORIGIN=true directus/directus:12.7.0
           ready=false
           for _ in $(seq 1 90); do
             if curl -fsS "$DIRECTUS_URL/server/ping" >/dev/null; then ready=true; break; fi
@@ -235,17 +241,23 @@ jobs:
           npm ci --include=dev --prefix apps/web-react
           npm ci --prefix apps/backend
           npm --prefix apps/backend run migrate
-      - name: Fresh Directus 11.17.4 bootstrap, rerun and draft isolation
+      - name: Fresh Directus 12.7.0 bootstrap, rerun and draft isolation
+        env:
+          # Directus 12 licence (Open Innovation Grant); without it a fresh
+          # instance is locked to the Core tier and the bootstrap is refused
+          LICENSE_KEY: ${{ secrets.DIRECTUS_LICENSE_KEY }}
         run: |
+          [ -n "$LICENSE_KEY" ] || { echo "::error::the DIRECTUS_LICENSE_KEY repository secret is required for Directus 12 (docs/backstage/DIRECTUS_12_UPGRADE.md)"; exit 1; }
           export DIRECTUS_URL=http://127.0.0.1:8055
           DIRECTUS_ADMIN_PASSWORD="$(openssl rand -hex 20)"
           export DIRECTUS_ADMIN_EMAIL=release-ci@example.com DIRECTUS_ADMIN_PASSWORD
           docker run --rm -d --name openfund-cms-ci --network host \
+            -e LICENSE_KEY \
             -e DB_CLIENT=pg -e DB_HOST=127.0.0.1 -e DB_PORT=5432 \
             -e DB_DATABASE=openfund_cms_ci -e DB_USER=openfund_ci -e DB_PASSWORD=openfund_ci \
             -e KEY="$(openssl rand -hex 16)" -e SECRET="$(openssl rand -hex 32)" \
             -e ADMIN_EMAIL="$DIRECTUS_ADMIN_EMAIL" -e ADMIN_PASSWORD="$DIRECTUS_ADMIN_PASSWORD" \
-            -e CORS_ENABLED=true -e CORS_ORIGIN=true directus/directus:11.17.4
+            -e CORS_ENABLED=true -e CORS_ORIGIN=true directus/directus:12.7.0
           trap 'docker stop openfund-cms-ci >/dev/null' EXIT
           ready=false
           for _ in $(seq 1 90); do
