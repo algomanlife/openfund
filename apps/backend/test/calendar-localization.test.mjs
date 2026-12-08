@@ -33,6 +33,7 @@ test('editor-provided event translations override terminology; unknown text rema
 test('observed historical title forms translate across every supported added locale', () => {
   for (const title of ['BOJ Core CPI y/y', 'German ifo Business Climate', 'S&P/CS Composite-20 HPI y/y',
     'RBA Deputy Gov Hauser Speaks', 'Gov Council Member Gravelle Speaks', 'President Trump Speaks',
+    'Treasury Sec Bessent Speaks',
     'Revised UoM Inflation Expectations', 'German 30-y Bond Auction', '5-y Loan Prime Rate',
     'Index of Services 3m/3m', 'Fixed Asset Investment ytd/y', 'Trimmed Mean CPI m/m', 'SNB Quarterly Bulletin']) {
     const translations = calendarTitleTranslations(title)
@@ -40,6 +41,7 @@ test('observed historical title forms translate across every supported added loc
     assert.ok(Object.values(translations).every(v => v.trim() && v !== title), title)
   }
   assert.match(calendarTitleTranslations('RBA Deputy Gov Hauser Speaks').fa, /Hauser/)
+  assert.match(calendarTitleTranslations('Treasury Sec Bessent Speaks').fa, /وزیر خزانه‌داری · Bessent/)
   assert.match(calendarTitleTranslations('BOJ Core CPI y/y').fa, /BOJ/)
 })
 

@@ -18,7 +18,7 @@ if [ -z "${KEEP_DB:-}" ]; then
   ( cd "$BACKEND_DIR" && npm run -s migrate >/dev/null && npm run -s migrate >/dev/null && npm run -s seed-plans >/dev/null )
   # synthetic, event-free coverage window: the calendar feed is not reachable offline
   psql -q "$DATABASE_URL" -c "INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor)
-    VALUES ('a14-synthetic', now() - interval '1 day', now() + interval '30 days', 0, 'a14-load-test')"
+    VALUES ('Forex Factory (automatic)', now() - interval '1 day', now() + interval '30 days', 0, 'a14-load-test')"
 fi
 
 node "$CAP_DIR/harness/mock-chain.mjs" 18091 > "$RUN/mock-chain.log" 2>&1 &
