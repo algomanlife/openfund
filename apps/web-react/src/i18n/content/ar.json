@@ -4882,5 +4882,22 @@
   "Open Chart app": "تطبيق Open Chart",
   "Resize panel": "تغيير حجم اللوحة",
   "by Openfund": "من Openfund",
-  "not signed yet: your system warns before opening it": "غير موقّع بعد: سيحذّرك نظامك قبل فتحه"
+  "not signed yet: your system warns before opening it": "غير موقّع بعد: سيحذّرك نظامك قبل فتحه",
+  "${a} of ${n} done": "${a} من ${n} مكتمل",
+  "A cap per wallet": "حد لكل محفظة",
+  "A sale window": "نافذة بيع محددة",
+  "Choose file": "اختر ملفًا",
+  "Drag a file here, or choose one": "اسحب ملفًا إلى هنا أو اختر ملفًا",
+  "Fixed inventory": "مخزون ثابت",
+  "Get this drop": "احصل على هذا الإصدار",
+  "Hours": "ساعات",
+  "Inventory": "المخزون",
+  "Minutes": "دقائق",
+  "Openfund funded stage": "مرحلة التمويل في Openfund",
+  "PDF, PNG, JPEG, WebP up to 10 MB · MP4, WebM up to 40 MB": "PDF وPNG وJPEG وWebP حتى 10 ميغابايت · MP4 وWebM حتى 40 ميغابايت",
+  "Prop trading challenges with a funded account at the end": "تحديات تداول ممولة مع حساب ممول في نهاية الطريق",
+  "Sale ends in": "ينتهي البيع خلال",
+  "Sale opens in": "يبدأ البيع خلال",
+  "Seconds": "ثوانٍ",
+  "Your firm": "شركتك الحالية"
 }

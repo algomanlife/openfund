@@ -211,7 +211,7 @@
       "kind": "code",
       "status": "retired",
       "retiredSince": "2026-11-28",
-      "replacement": "One-screen Openfund gateway: an animated solar-system scene under the hero line with three actions, Start trading, Buy a challenge and Trading rules (`apps/web-react/src/features/home/solarScene.ts`)",
+      "replacement": "One-screen Openfund gateway: an animated solar-system scene under the hero line (`apps/web-react/src/features/home/solarScene.ts`); since 2026-12-08 the four Openfund products as app tiles (see `home-gateway-actions`)",
       "note": "Owner decision. The Home content row in Directus keeps only its SEO title and description in use; the product-card fields are no longer rendered.",
       "gate": {
         "files": [
@@ -224,6 +224,24 @@
           "TechnicalFeatureStrip",
           "LeveragedMarketIllustration",
           "AnimatedTradingTerminalIllustration"
+        ],
+        "scope": "active"
+      }
+    },
+    {
+      "id": "home-gateway-actions",
+      "item": "The three gateway buttons on /:locale/home: Start trading, Buy a challenge and Trading rules (`solar-trade`, `solar-buy`, `solar-rules`)",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-08",
+      "replacement": "A row of four product tiles, Openfund Prop, Open Chart, Open Trade and Open Bot, from the same list as the header product switcher (`apps/web-react/src/features/navigation/products.ts`); the black hole sound toggle stays",
+      "note": "Owner decision. Checkout, the rulebook and the terminal stay reachable from the header and the Prop product page.",
+      "gate": {
+        "files": [],
+        "text": [
+          "solar-buy",
+          "solar-rules",
+          "solar-trade"
         ],
         "scope": "active"
       }

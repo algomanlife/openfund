@@ -50,9 +50,11 @@ test('campaign attribution keeps only safe utm_* values and never personal data'
   assert.doesNotMatch(code(tracking), /walletAddress|email|orderId|fetch\(/)
 })
 
-test('landing CTA 1: the gateway sends "Buy a challenge" straight to the shared checkout', () => {
-  assert.match(home, /<Link className="button solar-buy" to=\{CHECKOUT_HREF\(locale\)\} data-cta="home-quick-buy">/)
-  assert.match(home, /pick\(locale, 'خرید سریع چلنج', 'Buy a challenge'\)/)
+test('landing CTA 1: the gateway presents the four products; the shared checkout route stays one constant', () => {
+  /* owner request 2026-12-08: the three gateway buttons gave way to the product tiles */
+  /* the retired buttons are gated in docs/development/RETIRED.json (home-gateway-actions) */
+  assert.match(home, /OPENFUND_PRODUCTS\.map\(product =>/)
+  assert.match(home, /data-cta=\{`home-product-\$\{product\.id\}`\}/)
   assert.match(home, /export const CHECKOUT_HREF = \(locale: string\) => `\/\$\{locale\}\/checkout`/)
 })
 

@@ -674,8 +674,27 @@ html[dir="rtl"] :is(.sltp-id, .sltp-meta bdi, .sltp-hint bdi, .pos-rr-chip bdi, 
 
 /* ---------- News & Information (Forex Factory) ---------- */
 .chart-panel { position: relative; }
-.chart-tabs { display: flex; gap: 2px; flex: 0 0 auto; height: 30px; padding: 0 6px; align-items: stretch; border-bottom: 1px solid var(--line); background: var(--surface); }
+/* the bar holds the view tabs and, in its free part, the market tabs */
+.chart-bar { display: flex; flex: 0 0 auto; height: 30px; min-width: 0; align-items: stretch; border-bottom: 1px solid var(--line); background: var(--surface); }
+.chart-tabs { display: flex; gap: 2px; flex: 0 0 auto; padding: 0 6px; align-items: stretch; }
 html[dir="rtl"] .chart-tabs { direction: rtl; }
+.mkt-tabs { display: flex; flex: 1 1 auto; min-width: 0; gap: 2px; align-items: center; padding: 0 6px; overflow-x: auto; scrollbar-width: none; border-inline-start: 1px solid var(--line); }
+.mkt-tabs::-webkit-scrollbar { display: none; }
+.mkt-tab { position: relative; display: flex; flex: 0 0 auto; align-items: center; height: 24px; border-radius: 6px; color: var(--muted); }
+.mkt-tab:hover { background: color-mix(in srgb, var(--white) 6%, transparent); color: var(--body); }
+.mkt-tab.on { background: color-mix(in srgb, var(--mint) 14%, transparent); color: var(--white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 40%, transparent); }
+.mkt-tab-go { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 8px; font-size: 12px; color: inherit; white-space: nowrap; }
+.mkt-tab-go b { font-weight: 600; }
+.mkt-tab-go small { font-size: 11px; color: var(--muted); }
+.mkt-tab.on .mkt-tab-go small { color: var(--mint); }
+.mkt-tab-go .cur-ic, .mkt-tab-go .cur-ic svg, .mkt-tab-go .mkt-logo { width: 16px; height: 16px; }
+.mkt-logo { display: block; border-radius: 50%; object-fit: cover; }
+.mkt-tab-x { display: grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 3px; border-radius: 4px; color: var(--muted); opacity: .6; }
+.mkt-tab:hover .mkt-tab-x, .mkt-tab.on .mkt-tab-x, .mkt-tab-x:focus-visible { opacity: 1; }
+.mkt-tab-x:hover { background: color-mix(in srgb, var(--white) 10%, transparent); color: var(--white); }
+.mkt-tab-add { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; color: var(--muted); }
+.mkt-tab-add:hover { background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--white); }
+.mkt-tab-go:focus-visible, .mkt-tab-x:focus-visible, .mkt-tab-add:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
 .chart-tabs button { padding: 0 12px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
 .chart-tabs button[aria-selected="true"] { color: var(--white); border-bottom-color: var(--mint); }
 .chart-tabs button:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
@@ -689,7 +708,7 @@ html[dir="rtl"] .chart-tabs { direction: rtl; }
 .news-host { flex: 1 1 auto; min-height: 0; padding: 0 6px 6px; }
 /* compact layouts switch with the workspace views instead of the in-panel tabs */
 @media (max-width: 1100px), (max-height: 635px) {
-  .chart-tabs { display: none; }
+  .chart-bar { display: none; }
   .news-panel { inset: 0; }
 }
 

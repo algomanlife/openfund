@@ -40,14 +40,14 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
     for (const [width,height,locale] of [[1920,1080,'fa'],[1440,900,'fa'],[1366,768,'en'],[1280,720,'fa'],[1024,768,'fa'],[768,1024,'en'],[390,844,'fa'],[375,667,'fa'],[320,568,'fa'],[844,390,'fa'],[430,932,'ar']]) {
       await page.setViewportSize({width,height}); await page.goto(`${BASE}/${locale}/home`);
-      await page.locator('.solar-gateway .solar-actions .button').last().waitFor(); await page.evaluate(()=>document.fonts.ready);
+      await page.locator('.solar-gateway .solar-actions .solar-product').last().waitFor(); await page.evaluate(()=>document.fonts.ready);
       await page.waitForFunction(() => { const s = document.querySelector('.solar-gateway'); return s && s.style.getPropertyValue('--gateway-top') !== '' });
       await page.waitForTimeout(300);
       const geometry = await page.evaluate(() => {
         const stage = document.querySelector('.solar-gateway').getBoundingClientRect();
         const header = document.querySelector('header').getBoundingClientRect();
         const strip = document.querySelector('.bitpin-ticker')?.getBoundingClientRect().height || 0;
-        const buttons = [...document.querySelectorAll('.solar-actions .button')].map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, text: e.textContent.trim(),
+        const buttons = [...document.querySelectorAll('.solar-actions .solar-product')].map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, text: e.textContent.trim(),
           clipped: e.scrollWidth > e.clientWidth + 1 } });
         const hit = (a, b) => !(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t);
         const overlap = buttons.some((a, i) => buttons.slice(i + 1).some(b => hit(a, b)));
@@ -65,9 +65,9 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
       check(`${tag} one screen: nothing scrolls`, geometry.scrollWidth <= width + 1 && geometry.scrollHeight <= height + 1);
       check(`${tag} stage sits between the header and the price strip`, Math.abs(geometry.stageTop - geometry.headerBottom) <= 1 && Math.abs(geometry.stageBottom - (height - geometry.strip)) <= 1);
       check(`${tag} canvas fills the stage`, Math.abs(geometry.canvas.w - width) <= 1 && Math.abs(geometry.canvas.h - (geometry.stageBottom - geometry.stageTop)) <= 1);
-      check(`${tag} three actions inside the stage`, geometry.buttons.length === 3 && geometry.buttons.every(b => b.l >= -.5 && b.r <= width + .5 && b.t >= geometry.stageTop - .5 && b.b <= geometry.stageBottom + .5));
-      check(`${tag} actions do not overlap or clip`, !geometry.overlap && geometry.buttons.every(b => !b.clipped));
-      check(`${tag} 44px action targets`, geometry.buttons.every(b => b.w >= 44 && b.h >= 42));
+      check(`${tag} four product tiles inside the stage`, geometry.buttons.length === 4 && geometry.buttons.every(b => b.l >= -.5 && b.r <= width + .5 && b.t >= geometry.stageTop - .5 && b.b <= geometry.stageBottom + .5));
+      check(`${tag} product tiles do not overlap or clip`, !geometry.overlap && geometry.buttons.every(b => !b.clipped));
+      check(`${tag} 44px tile targets`, geometry.buttons.every(b => b.w >= 44 && b.h >= 42));
       check(`${tag} hero line inside the stage and clear of the actions`, geometry.heroClear && geometry.hero.t >= geometry.stageTop - .5 && geometry.hero.l >= -.5 && geometry.hero.r <= width + .5);
       check(`${tag} no footer on the gateway`, geometry.footerCount === 0);
       check(`${tag} site navigation present`, geometry.nav);
@@ -101,7 +101,7 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     const q1 = await digest(quiet); await quiet.waitForTimeout(900); const q2 = await digest(quiet);
     check('reduced motion draws one still frame', q1.lit > 20 && q1.sum === q2.sum);
     await still.close();
-    for (const [selector,target] of [['.solar-buy',/\/fa\/checkout$/],['.solar-rules',/\/fa\/rulebook$/],['.solar-trade',/\/fa\/prop\/trade$/]]) {
+    for (const [selector,target] of [['.solar-product[data-cta="home-product-openfund-prop"]',/\/fa\/challenges$/],['.solar-product[data-cta="home-product-open-chart"]',/\/fa\/openchart$/],['.solar-product[data-cta="home-product-open-bot"]',/\/fa\/open-bot$/]]) {
       await page.goto(BASE+'/fa/home'); await page.locator(selector).click(); await page.waitForURL(target);
       check(`${selector} opens ${target}`, target.test(page.url()));
       /* the URL changes before a lazy route has rendered: wait for the gateway to unmount */
@@ -111,12 +111,12 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     await page.goto(BASE+'/fa/home');
     await page.locator('.of-language-select').first().waitFor({ state: 'attached' });
     await toggleLanguage(page); await page.waitForFunction(()=>document.documentElement.lang==='en'); await page.locator('.solar-gateway').waitFor();
-    check('English gateway', page.url().includes('/en/home') && await page.locator('.solar-actions .button').count()===3);
+    check('English gateway', page.url().includes('/en/home') && await page.locator('.solar-actions .solar-product').count()===4);
     await toggleLanguage(page); await page.waitForFunction(()=>document.documentElement.lang==='fa'); await page.locator('.solar-gateway').waitFor();
     check('language round trip returns the Persian gateway', page.url().includes('/fa/home'));
     const touch = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); await fixture(touch);
-    const mobile = await touch.newPage(); await mobile.goto(BASE+'/fa/home'); await mobile.locator('.solar-buy').tap(); await mobile.waitForURL(/\/fa\/checkout$/);
-    check('touch opens the checkout', /\/fa\/checkout$/.test(mobile.url()));
+    const mobile = await touch.newPage(); await mobile.goto(BASE+'/fa/home'); await mobile.locator('.solar-product[data-cta="home-product-openfund-prop"]').tap(); await mobile.waitForURL(/\/fa\/challenges$/);
+    check('touch opens the Prop product', /\/fa\/challenges$/.test(mobile.url()));
     await touch.close();
     check('no browser exceptions',errors.length===0);
     fs.writeFileSync(path.join(OUT,'validation.json'),JSON.stringify({source:process.env.LANDING_CMS_FIXTURE==='1'||process.env.GITHUB_ACTIONS==='true'?'repository CMS editorial seed fixture':'local Directus',checks,matrix,errors},null,2));

@@ -30,6 +30,7 @@ const SCRIPTS = [
   'legacy/chart-workspace.js',
   'assets/vela-workspace.global.min.js',
   'legacy/vela-bridge.js',
+  'legacy/timeframe-menu.js',
   'legacy/terminal-data.js',
   'legacy/numeric-input.js',
   'legacy/position-overlay.js',
@@ -38,7 +39,7 @@ const SCRIPTS = [
   'legacy/economic-calendar.js',
   'legacy/terminal.js'
 ]
-const STYLES = ['legacy/terminal.css']
+const STYLES = ['legacy/terminal.css', 'legacy/chart-shared.css']
 
 const w = () => window as any
 
