@@ -31,7 +31,7 @@ databases:
   - name: openfund-db
     databaseName: openfund
     user: openfund_app
-    postgresMajorVersion: "17"
+    postgresMajorVersion: "18"
     plan: 0.5c-1g             # matches production (owner upgrade; a Blueprint sync must never downgrade it)
     region: frankfurt          # closest to the primary audience
 

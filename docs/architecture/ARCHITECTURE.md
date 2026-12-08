@@ -33,7 +33,7 @@ flowchart TB
   Node --> Product[Product portfolio and journal API]
   Node --> Commerce[Gated purchases invoices and withdrawal requests]
   Commerce --> DB
-  Auth --> DB[(openfund-db PostgreSQL 17)]
+  Auth --> DB[(openfund-db PostgreSQL 18)]
   Engine --> DB
   Product --> DB
   CMS -->|editorial catalog and CMS tables| DB

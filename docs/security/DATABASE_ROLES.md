@@ -195,7 +195,7 @@ this workflow, which stays available for later rotations.
 ### Step by step (owner)
 
 1. **Backup drill (mandatory, at most 24 hours before step 3).** From a
-   trusted machine with PostgreSQL 17 client tools, `npm ci --prefix apps/backend`,
+   trusted machine with PostgreSQL 18 client tools, `npm ci --prefix apps/backend`,
    a local PostgreSQL server, and a read-only production connection string in
    the environment (never as a literal argument in shell history):
 

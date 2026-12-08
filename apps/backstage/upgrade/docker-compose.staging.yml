@@ -1,5 +1,5 @@
 # Image-level Directus rehearsal stack (disposable). Executed on 2026-11-16/17 with
-# directus/directus:11.17.4 + postgres:17-alpine for the launch-completion rehearsal
+# directus/directus:11.17.4 + postgres:18-alpine for the launch-completion rehearsal
 # (docs/reviews/launch-completion/CMS_REHEARSAL.md). Run it before any production change.
 #
 #   export STAGING_PG_PASSWORD=$(openssl rand -hex 16)
@@ -15,13 +15,13 @@
 # Binds to localhost only; throw-away secrets; never point at the production database.
 services:
   database:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: openfund_cms_staging
       POSTGRES_USER: openfund_cms
       POSTGRES_PASSWORD: ${STAGING_PG_PASSWORD:?set a throw-away password}
     volumes:
-      - ./staging-data/database:/var/lib/postgresql/data
+      - ./staging-data/database-18:/var/lib/postgresql   # PostgreSQL 18 image layout
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U openfund_cms -d openfund_cms_staging"]
       interval: 5s

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Database: PostgreSQL 18. CI, the release workflow, the scheduled jobs and the local compose files run `postgres:18-alpine`, and the backup-restore job uses 18 client tools. The PostgreSQL 18 image keeps data under `/var/lib/postgresql`, so local compose mounts `database-18`. `render.yaml` declares `postgresMajorVersion: "18"`. Production moves with Render's in-place upgrade (owner action with downtime). docs/operations/POSTGRES_18_UPGRADE.md has the rehearsal on a clone, the backup, the upgrade, the verification and the rollback. This pull request merges only after production runs 18.
+
 - Backstage plans: **Publish plan** did nothing after the preview. Any typing in the form, including the decision note and the password, disabled the button without a message, and a missing decision note showed "Enter your password to save". Now only a change to the slug, names or configuration needs a new preview. A missing note has its own message ("Write a decision note to save"). Found while publishing Labs drop 1 on production (2026-12-08).
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
   - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.
