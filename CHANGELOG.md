@@ -3,6 +3,11 @@
 ## Unreleased
 
 - CMS: Directus 12.7.0 (from 11.17.4) with the Open Innovation Grant licence the owner obtained on 2026-12-08 (OF-2026-11-11). `render.yaml`, the local compose file, CI and the release workflow use 12.7.0. CI and the release boot it with the `DIRECTUS_LICENSE_KEY` repository secret, and every Directus job stops with a clear error without it. The Blueprint validator requires the `LICENSE_KEY` secret slot on 12.x and keeps the 11.x compensating controls (cache off, import deny list, upload allow list, WebSockets off) as defence in depth. Merging deploys the CMS through the Blueprint sync: follow docs/backstage/DIRECTUS_12_UPGRADE.md (backup, inventory, Render `LICENSE_KEY`, then merge and verify).
+- Repository refresh for v0.10.2 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `9c0d029`.
+
+## v0.10.2 — 2026-12-08
+
+- **Release summary.** Backstage plan Publish fix, migration evidence storage on Backblaze B2 and Cloudflare R2, the production CMS schema apply (#347) with the seed re-login, declared Render plans, CMS video uploads, the CodeQL triage, the zod override, the backup-drill gate for the database roles switch and the CMS public read check. Deployed on GLOBAL: `/version` reports 0.10.2 at `9c0d029`, official, matched.
 
 - Backstage plans: **Publish plan** did nothing after the preview. Any typing in the form, including the decision note and the password, disabled the button without a message, and a missing decision note showed "Enter your password to save". Now only a change to the slug, names or configuration needs a new preview. A missing note has its own message ("Write a decision note to save"). Found while publishing Labs drop 1 on production (2026-12-08).
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
