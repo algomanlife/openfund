@@ -37,8 +37,10 @@ triage was made.
 
 ## Follow-up (owner)
 
-- Report #2, #3 and #13 to LuxAlgo Vela (`vendor/vela/SECURITY.md` describes
-  how), and adopt the fixed release through `npm run update:vendor`. Sending
-  the report is an outward action for the owner.
+- #2, #3 and #13 were reported to LuxAlgo Vela by email
+  (`security@velacharts.dev`, as `vendor/vela/SECURITY.md` asks) on
+  2026-12-08 by the owner. Their repository has private vulnerability
+  reporting off, and the policy asks for no public issue. Next: adopt the
+  fixed release through `npm run update:vendor`, then close the three alerts.
 - Re-run this triage when CodeQL opens a new alert. Add a row here for every
   dismissal.
