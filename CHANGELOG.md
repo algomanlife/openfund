@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Backstage plans: **Publish plan** did nothing after the preview. Any typing in the form, including the decision note and the password, disabled the button without a message, and a missing decision note showed "Enter your password to save". Now only a change to the slug, names or configuration needs a new preview. A missing note has its own message ("Write a decision note to save"). Found while publishing Labs drop 1 on production (2026-12-08).
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
   - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.
   - The production CMS schema apply (#347 closed, 29/29 public reads).
