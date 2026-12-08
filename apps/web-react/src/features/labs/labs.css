@@ -129,3 +129,4 @@
 @media (max-width:760px){.lb-stage{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:40px 72px}.lb-orb{max-inline-size:240px}.lb-capsule{padding:18px}.lb-status{margin-inline-start:0}
   .lb-clock ol{gap:6px}.lb-clock li{min-inline-size:0;flex:1 1 0;padding:10px 4px}}
 @media (prefers-reduced-motion:reduce){.lb-hero *,.lb-capsule *,.lb-capsule *::before,.lb-capsule *::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.lb-orb::after{animation:none!important}}
