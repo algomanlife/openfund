@@ -970,6 +970,9 @@ function planEditor(record, template) {
   const reason = areaInput({ required: '' }), password = el('input', { type: 'password', dir: 'ltr', autocomplete: 'current-password', required: '' })
   const feedback = el('p', { role: 'alert' })
   const publish = el('button', { class: 'primary', type: 'button', disabled: '' }, t('publishPlan'))
+  /* Only a change to the plan itself needs a fresh preview; typing the
+     decision note or the password must not disable Publish. */
+  for (const input of [slug, nameFa, nameEn, config]) input.addEventListener('input', () => { publish.disabled = true; feedback.textContent = '' })
   const draft = () => { try { return { slug: slug.value.trim(), nameFa: nameFa.value, nameEn: nameEn.value, configuration: JSON.parse(config.value) } } catch { throw Object.assign(new Error('invalid_configuration'), { details: [] }) } }
   const preview = async () => {
     feedback.textContent = ''; publish.disabled = true
@@ -985,14 +988,15 @@ function planEditor(record, template) {
     } catch (error) { feedback.textContent = errorText(error) }
   }
   publish.addEventListener('click', async () => {
-    if (!password.value || !reason.value.trim()) { feedback.textContent = t('passwordRequired'); return }
+    if (!reason.value.trim()) { feedback.textContent = t('reasonRequired'); reason.focus(); return }
+    if (!password.value) { feedback.textContent = t('passwordRequired'); password.focus(); return }
     publish.disabled = true
     try {
       await api('plans/' + encodeURIComponent(slug.value.trim()), { action: 'publish', ...draft(), reason: reason.value, password: password.value })
       dialog.close(); render(); announce('success')
     } catch (error) { feedback.textContent = errorText(error); publish.disabled = false } finally { password.value = '' }
   })
-  const form = el('form', { class: 'wide', on: { submit: e => e.preventDefault(), input: () => { publish.disabled = true } } },
+  const form = el('form', { class: 'wide', on: { submit: e => e.preventDefault() } },
     el('h2', {}, t(record ? 'editPlan' : 'createPlan')), el('p', { class: 'muted' }, t('plansHint')),
     field('plan', slug), el('div', { class: 'tools' }, field('nameFa', nameFa), field('nameEn', nameEn)),
     field('configuration', config), el('div', { class: 'tools' }, button('previewDiff', () => { void preview() })), result,
