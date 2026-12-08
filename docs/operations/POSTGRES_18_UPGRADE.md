@@ -23,6 +23,10 @@ PostgreSQL 17 to **18**, using Render's in-place upgrade
   database does not have yet. This is the same rule as for the plans in #383:
   `render.yaml` names what production actually runs.
 
+## Record
+
+- 2026-12-08: the owner upgraded production `openfund-db` from 17 to 18 in place from the Render dashboard. Afterwards `https://openfi.cloud/ready` reported `database.ok: true` and the site answered 200.
+
 ## Before (owner)
 
 1. **Green CI on this pull request.** Every backend, browser, Directus,
