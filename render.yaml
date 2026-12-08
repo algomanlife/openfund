@@ -8,7 +8,7 @@
 #                                     for catalog tables such as challenge_plans).
 #                                     Directus connects as its own least-privilege
 #                                     role (openfund_directus, OF-2026-11-12)
-#   openfund-cms   Directus 11.17.4 (official Docker image) — editorial content,
+#   openfund-cms   Directus 12.7.0 (official Docker image) — editorial content,
 #                                     plan catalog editing, media (persistent disk)
 #   openfund       Node web service   — backend API (SIWE auth, demo trading
 #                                     engine, portfolio/journal APIs) AND the
@@ -42,7 +42,7 @@ services:
     region: frankfurt        # private PostgreSQL connection stays in-region
     runtime: image
     image:
-      url: docker.io/directus/directus:11.17.4
+      url: docker.io/directus/directus:12.7.0
     plan: starter
     autoDeployTrigger: off      # data plane: deploy only after review
     healthCheckPath: /server/ping   # public liveness; /server/health needs a token on Directus 12 (works on 11 too)
@@ -97,9 +97,9 @@ services:
       - key: CONTENT_SECURITY_POLICY_DIRECTIVES__CHILD_SRC
         sync: false               # public: "'self' <site origins>" so the Studio visual editor can frame the site
                                   # (docs/deployment/ENVIRONMENT.md); unset = visual editor cannot frame it
-      - key: LICENSE_KEY          # Directus 12+ licence / Open Innovation Grant key (secret). Required before the
-        sync: false               # image moves to 12.x (Core ignores field-level and row-level permission rules);
-                                  # unset on 11.x. Never set together with LICENSE_TOKEN.
+      - key: LICENSE_KEY          # Directus 12 licence / Open Innovation Grant key (secret, owner-entered).
+        sync: false               # Required on 12.x: without it the instance is Core (25 collections, no
+                                  # field- or row-level rules). Never set together with LICENSE_TOKEN.
 
   # ------------------------------------------------- API + web (one origin) --
   - type: web

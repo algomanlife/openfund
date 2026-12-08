@@ -31,8 +31,8 @@
     "test:components": "node --test --test-timeout=20000 test/components-*.test.mjs"
   },
   "dependencies": {
-    "@luxalgo/vela": "0.10.19",
-    "@luxalgo/vela-pinets": "0.3.5",
+    "@luxalgo/vela": "0.11.2",
+    "@luxalgo/vela-pinets": "0.3.6",
     "@rainbow-me/rainbowkit": "^2.2.11",
     "@tanstack/react-query": "^5.108.4",
     "pinets": "0.13.1",

@@ -179,10 +179,10 @@ evidence. A merge is not production until `/version` reports it.
 
 <!-- status:summary -->
 
-**Current status** (updated 2026-12-07; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
+**Current status** (updated 2026-12-08; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
-- Latest official release: **v0.10.1** (`55a2aa1`, 2026-12-07).
-- GLOBAL (Render) Web/API: last verified 2026-12-07, v0.10.1 `55a2aa1`. Retired-region observations are historical in [docs/status](docs/status/README.md).
+- Latest official release: **v0.10.2** (`9c0d029`, 2026-12-08).
+- GLOBAL (Render) Web/API: last verified 2026-12-08, v0.10.2 `9c0d029`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
 - Desktop: Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification.
@@ -202,15 +202,15 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Website — gateway — Persian desktop | Website — gateway — English phone |
 | --- | --- |
-| ![Persian Openfund gateway with the solar-system hero and three actions (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.10.1/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.10.1 55a2aa1)" width="260" /> |
+| ![Persian Openfund gateway with the solar-system hero and three actions (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.10.2/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.10.2 9c0d029)" width="260" /> |
 
 | Website — Arabic (Dastkhat Arabic) | Website — Persian (Dastkhat), light |
 | --- | --- |
-| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/challenges/fa-light-1440.png) |
+| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/challenges/fa-light-1440.png) |
 
 | Web Terminal — English | Web Terminal — Persian, light |
 | --- | --- |
-| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/prop-terminal/fa-light-1440.png) |
+| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/prop-terminal/fa-light-1440.png) |
 
 | Prop plans — Persian plan cards | Prop plans — English phone |
 | --- | --- |
@@ -218,11 +218,11 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Market intelligence — Market Heatmap | Market intelligence — Trade Radar |
 | --- | --- |
-| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/radar/fa-dark-1440.png) |
+| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/radar/fa-dark-1440.png) |
 
 | Trust and news — Smart contracts | Trust and news — Economic news (RTL) |
 | --- | --- |
-| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.10.1 55a2aa1)](docs/assets/screenshots/v0.10.1/news-calendar/fa-dark-1440.png) |
+| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.10.2 9c0d029)](docs/assets/screenshots/v0.10.2/news-calendar/fa-dark-1440.png) |
 
 | Backstage — English overview | Backstage — Persian sign-in |
 | --- | --- |
@@ -234,7 +234,7 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Mobile — Persian terminal | Mobile — English Heatmap, light |
 | --- | --- |
-| <img src="docs/assets/screenshots/v0.10.1/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.10.1 55a2aa1)" width="260" /> | <img src="docs/assets/screenshots/v0.10.1/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.10.1 55a2aa1)" width="260" /> |
+| <img src="docs/assets/screenshots/v0.10.2/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.10.2 9c0d029)" width="260" /> | <img src="docs/assets/screenshots/v0.10.2/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.10.2 9c0d029)" width="260" /> |
 
 Curated from [docs/assets/gallery/gallery.json](docs/assets/gallery/gallery.json); provenance per image in the
 [screenshot manifest](docs/assets/screenshots/manifest.json); older capture sets are [archived](docs/reviews/_archive/readme-galleries/README.md).
@@ -401,7 +401,7 @@ tokens are in the [design system](docs/design/DESIGN_SYSTEM.md#typography-and-fo
 | --- | --- |
 | **Web** | <img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=0c1412" alt="React 19.3.1" /> <img src="https://img.shields.io/badge/TypeScript-7.0.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="TypeScript 7.0.2" /> <img src="https://img.shields.io/badge/Vite-8.4.1-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=0c1412" alt="Vite 8.4.1" /> <img src="https://img.shields.io/badge/React%20Router-7.18.7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white&labelColor=0c1412" alt="React Router 7.18.7" /> |
 | **Wallet** | <img src="https://img.shields.io/badge/RainbowKit-2.2.11-7B3FE4?style=for-the-badge&logo=rainbow&logoColor=white&labelColor=0c1412" alt="RainbowKit 2.2.11" /> <img src="https://img.shields.io/badge/wagmi-2.19.5-1C1B1B?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="wagmi 2.19.5" /> <img src="https://img.shields.io/badge/viem-2.58.10-FFC517?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="viem 2.58.10" /> <img src="https://img.shields.io/badge/Arbitrum%20One-SIWE-28A0F0?style=for-the-badge&logo=arbitrum&logoColor=white&labelColor=0c1412" alt="Arbitrum One SIWE" /> |
-| **Charts** | <img src="https://img.shields.io/badge/Vela-0.10.19-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela 0.10.19" /> <img src="https://img.shields.io/badge/Vela%20Pine%20addon-0.3.5-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela Pine addon 0.3.5" /> <img src="https://img.shields.io/badge/PineTS-0.13.1-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="PineTS 0.13.1" /> |
+| **Charts** | <img src="https://img.shields.io/badge/Vela-0.11.2-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela 0.11.2" /> <img src="https://img.shields.io/badge/Vela%20Pine%20addon-0.3.6-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="Vela Pine addon 0.3.6" /> <img src="https://img.shields.io/badge/PineTS-0.13.1-82E7BD?style=for-the-badge&logo=tradingview&logoColor=white&labelColor=0c1412" alt="PineTS 0.13.1" /> |
 | **Market data and pricing** | <img src="https://img.shields.io/badge/Open%20Oracle-GAACP%20v1%20service-82E7BD?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0c1412" alt="Open Oracle GAACP v1 service" /> <img src="https://img.shields.io/badge/Gains%20Network-Open%20Oracle%20source%20%C2%B7%20metadata-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="Gains Network Open Oracle source · metadata" /> <img src="https://img.shields.io/badge/Hyperliquid-public%20API-82E7BD?style=for-the-badge&logo=liquibase&logoColor=white&labelColor=0c1412" alt="Hyperliquid public API" /> <img src="https://img.shields.io/badge/GMX-public%20API-82E7BD?style=for-the-badge&logo=ethereum&logoColor=white&labelColor=0c1412" alt="GMX public API" /> <img src="https://img.shields.io/badge/Bitpin-Persian%20site%20ticker%20(Toman)-00D890?style=for-the-badge&logo=bitcoin&logoColor=white&labelColor=0c1412" alt="Bitpin Persian site ticker (Toman)" /> |
 | **Backend** | <img src="https://img.shields.io/badge/Node.js-26-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0c1412" alt="Node.js 26" /> <img src="https://img.shields.io/badge/Express-5.3.0-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=0c1412" alt="Express 5.3.0" /> <img src="https://img.shields.io/badge/pg-8.23.1-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="pg 8.23.1" /> <img src="https://img.shields.io/badge/decimal.js-10.6.0-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white&labelColor=0c1412" alt="decimal.js 10.6.0" /> <img src="https://img.shields.io/badge/ws-8.23.1-FFFFFF?style=for-the-badge&logo=socketdotio&logoColor=white&labelColor=0c1412" alt="ws 8.23.1" /> |
 | **Data** | <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0c1412" alt="PostgreSQL 17" /> <img src="https://img.shields.io/badge/Directus-11.17.4-6644FF?style=for-the-badge&logo=directus&logoColor=white&labelColor=0c1412" alt="Directus 11.17.4" /> |
@@ -446,13 +446,11 @@ Backend suites need a disposable database. Guides:
 
 ## <img src="docs/assets/readme/icons/tag.svg" width="30" height="30" alt="tag icon" /> Versioning and releases
 
-The current official platform release is **v0.10.1** (2026-12-07): site look
-fixes (terminal header fit, the product switcher and redrawn Open Chart and Open
-Bot marks, aligned mega menus, the news page height, the contact lookup and map
-buttons, a square-root heatmap scale with readable colours, and a redesigned
-transparency page) on top of the previous release's Open Chart product and desktop app, the
-Open product switcher, dYdX and Lighter price sources and rate-limited
-authenticated reads.
+The current official platform release is **v0.10.2** (2026-12-08): the
+Backstage plan Publish fix, migration evidence storage on Backblaze B2 and
+Cloudflare R2, the production CMS schema apply, declared Render plans, CMS video
+uploads, a CodeQL triage, a backup-drill gate for the database roles switch and
+a daily CMS public read check, on top of the previous release's site look fixes.
 Tags are `vMAJOR.MINOR.PATCH`, allocated from Conventional Commits; Open Trade
 has its own `open-trade-vX.Y.Z` line. `/version` returns the deployed version,
 commit and whether the build is official; merging deploys nothing.

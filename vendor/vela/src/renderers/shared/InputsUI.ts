@@ -222,6 +222,8 @@ export class InputsUI {
     private legendActions: ((indicatorId: string) => LegendActionView[]) | null = null;
     /** Host-contributed callout bubbles, resolved PER ROW at render time (see setLegendCallouts). */
     private legendCallouts: ((indicatorId: string) => LegendCalloutView[]) | null = null;
+    /** Host opener of an indicator's settings, asked before the dialog opens (see setSettingsOpener). */
+    private settingsOpener: ((indicatorId: string) => boolean) | null = null;
     /** Chrome-tooltip disposers, per row id — a tip open at removal must not outlive its row. */
     private readonly rowTips = new Map<string, Array<() => void>>();
     /** Same, for the contributed extras only (rebuilt independently by setLegendActions). */
@@ -357,6 +359,15 @@ export class InputsUI {
      *  no-op for an unknown id. */
     openSettingsFor(id: string): void {
         if (this.rows.has(id)) this.openDialog(id);
+    }
+
+    /**
+     * Let the host open an indicator's settings itself: the opener is asked each time the
+     * gear, a double-click on the row or {@link openSettingsFor} would open the dialog,
+     * and `true` means it showed a surface of its own. `null` restores the dialog for all.
+     */
+    setSettingsOpener(opener: ((indicatorId: string) => boolean) | null): void {
+        this.settingsOpener = opener;
     }
 
     /** Attach a themed chrome tooltip to a control, recording its disposer under `id`. */
@@ -884,9 +895,14 @@ export class InputsUI {
             existing.propValues = { ...(opts.propValues ?? {}) };
             existing.titleEl.textContent = title;
             if (existing.paneId !== paneId) { // re-routed to a different pane
+                const prev = existing.paneId;
                 existing.paneId = paneId;
                 this.attach(this.legendFor(paneId), existing.el, existing.native);
                 this.syncFoldToggle(); // a re-routed row must follow the fold state in its new pane
+                if (prev !== 'price') {
+                    const lg = this.legends.get(prev);
+                    if (lg && lg.childElementCount === 0) { lg.remove(); this.legends.delete(prev); }
+                }
             }
             return;
         }
@@ -1240,7 +1256,10 @@ export class InputsUI {
 
     private openDialog(id: string): void {
         const row = this.rows.get(id);
-        if (row) this.inputsDialog.open(row);
+        if (!row) return;
+        // The host's own surface for this indicator, when it has one, replaces the dialog.
+        if (this.settingsOpener?.(id)) return;
+        this.inputsDialog.open(row);
     }
 
     /** Idle legend-row fill — a translucent wash of the chart background, so the title keeps

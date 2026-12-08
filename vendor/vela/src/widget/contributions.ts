@@ -4,7 +4,7 @@
 // project the same descriptors. Register at import time, before widgets are constructed.
 import type { Vela } from '../Vela';
 import type { DrawingActionView, LegendActionView, LegendCalloutView } from '../core/ports/IChartRenderer';
-import type { SerializedDrawing } from '../core/drawings';
+import type { SerializedDrawing, ToolbarDefinition, ToolGroupAction } from '../core/drawings';
 import type { ScriptingEngine } from '../core/ports/ScriptingEngine';
 import type { SymbolDescriptor } from '../core/ports/DataProvider';
 import type { InputValue } from '../core/model/inputs';
@@ -223,8 +223,9 @@ export interface ExternalIndicatorEntry {
     hidden?: boolean;
 }
 
-/** Where an action is projected. */
-export type WidgetActionTarget = 'topbar' | 'sidebar' | 'context:body' | 'context:price-axis' | 'context:time-axis';
+/** Where an action is projected. `'drawings'` is the menu of a drawing toolbar group (see
+ *  {@link WidgetActionDescriptor.group}). */
+export type WidgetActionTarget = 'topbar' | 'sidebar' | 'drawings' | 'context:body' | 'context:price-axis' | 'context:time-axis';
 
 export interface WidgetActionDescriptor {
     /** Stable id — re-registering an id replaces it. */
@@ -261,6 +262,12 @@ export interface WidgetActionDescriptor {
      *  three-dots menu — a left (primary) action right after Layout, a right one at the
      *  end. Default: `'bar'` for `align: 'left'`, `'menu'` otherwise. */
     mobile?: 'bar' | 'menu';
+    /** Drawings only, and required there: the id of the toolbar group whose menu lists the
+     *  action, after the group's tools — a built-in group's id (`'text'`, `'measurements'`…)
+     *  or a group of yours (`registerDrawingGroup`). The mobile drawings drawer lists it at
+     *  the end of the same group. An action that names no group on the bar shows nowhere:
+     *  register the group with `showEmpty` to have the menu before its first tool. */
+    group?: string;
     /** Runtime gate — omitted ⇒ always shown. */
     when?: (ctx: WidgetContext) => boolean;
     /** Sidebar only: the pressed look of a toggle that is on (a panel of the plugin's own,
@@ -466,6 +473,24 @@ export function widgetActions(target: WidgetActionTarget, ctx?: WidgetContext): 
     return ctx ? list.filter((d) => !d.when || d.when(ctx)) : list;
 }
 
+/**
+ * `def` with the `'drawings'` actions added to the groups they name — what a shell hands
+ * its drawing toolbar and its drawings drawer. `when` is read now, against `context()`;
+ * `run` gets a fresh context per click (the widget context rule).
+ */
+export function toolbarWithActions(def: ToolbarDefinition, i18n: Translator | null | undefined, context: () => WidgetContext): ToolbarDefinition {
+    const byGroup = new Map<string, ToolGroupAction[]>();
+    for (const action of widgetActions('drawings', context())) {
+        if (!action.group) continue;
+        const view: ToolGroupAction = { id: action.id, label: textOf(i18n, action.label), run: () => action.run(context()) };
+        if (action.icon) view.icon = action.icon;
+        if (!byGroup.has(action.group)) byGroup.set(action.group, []);
+        byGroup.get(action.group)!.push(view);
+    }
+    if (byGroup.size === 0) return def;
+    return { groups: def.groups.map((g) => (byGroup.has(g.id) ? { ...g, actions: byGroup.get(g.id)! } : g)) };
+}
+
 // ── Legend actions ─────────────────────────────────────────────────────────────────
 
 /** What a legend action sees about the indicator whose row it sits on. */
@@ -480,6 +505,9 @@ export interface LegendIndicatorInfo {
      *  undefined for a NATIVE indicator. The `when` gate for actions that only make sense
      *  for one language, such as opening the row in that language's editor. */
     language?: string;
+    /** The type id of a NATIVE indicator (`IndicatorHandle.nativeType`); undefined for a
+     *  script. The `when` gate for contributions that belong to one native indicator. */
+    nativeType?: string;
 }
 
 /**
@@ -522,13 +550,15 @@ export function legendActions(): LegendActionDescriptor[] {
     return [...legendRegistry.values()].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
-/** The {@link LegendIndicatorInfo} of one indicator — natives carry neither `source` nor `language`. */
+/** The {@link LegendIndicatorInfo} of one indicator — natives carry neither `source` nor
+ *  `language`, scripts no `nativeType`. */
 function legendInfoOf(h: IndicatorHandle): LegendIndicatorInfo {
     return {
         id: h.id,
         title: h.title,
         ...(h.source !== undefined ? { source: h.source } : {}),
         ...(h.language !== undefined ? { language: h.language } : {}),
+        ...(h.nativeType !== undefined ? { nativeType: h.nativeType } : {}),
     };
 }
 
@@ -548,6 +578,64 @@ export function legendActionsProviderFor(chart: Vela, context: () => WidgetConte
         return legendActions()
             .filter((d) => !d.when || d.when(info))
             .map((d) => ({ id: d.id, icon: d.icon, tooltip: textOf(chart.i18n, d.tooltip), run: () => d.run(context(), legendInfoOf(find() ?? handle)) }));
+    };
+}
+
+// ── Indicator settings ─────────────────────────────────────────────────────────────
+
+/**
+ * A contributed SETTINGS SURFACE for some indicators: what opens in place of the built-in
+ * settings dialog wherever the chrome opens an indicator's settings (the legend row's gear,
+ * a double-click on the row, an object tree's settings entry). `when` picks the indicators
+ * it stands for; `open` receives the shell's {@link WidgetContext} and the indicator, and
+ * shows the surface. The indicator's inputs stay what they are: the surface reads and
+ * writes them through the chart (`ctx.chart.indicators()`, `setInputs`).
+ */
+export interface IndicatorSettingsDescriptor {
+    /** Stable id — re-registering an id replaces it. */
+    id: string;
+    /** Which one answers when several stand for an indicator: the lowest (default 0;
+     *  registration order breaks ties). */
+    order?: number;
+    /** Per-indicator gate — omitted ⇒ every indicator. */
+    when?: (indicator: LegendIndicatorInfo) => boolean;
+    open(ctx: WidgetContext, indicator: LegendIndicatorInfo): void;
+}
+
+const indicatorSettingsRegistry = new Map<string, IndicatorSettingsDescriptor>();
+
+/** Register (or replace) an indicator settings surface. Returns an unregister disposer. */
+export function registerIndicatorSettings(desc: IndicatorSettingsDescriptor): () => void {
+    indicatorSettingsRegistry.set(desc.id, desc);
+    return () => {
+        if (indicatorSettingsRegistry.get(desc.id) === desc) indicatorSettingsRegistry.delete(desc.id);
+    };
+}
+
+export function unregisterIndicatorSettings(id: string): void {
+    indicatorSettingsRegistry.delete(id);
+}
+
+/** Every registered settings surface, `order`-sorted (registration order breaks ties). */
+export function indicatorSettings(): IndicatorSettingsDescriptor[] {
+    return [...indicatorSettingsRegistry.values()].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+/**
+ * The opener a shell hands to `chart.renderer.setIndicatorSettingsOpener` — resolves the
+ * indicator on THAT chart and opens the first contributed surface that stands for it, with
+ * a fresh context (the widget context rule). It answers whether one did: `false` leaves
+ * the built-in dialog to open. Read at call time, so a late registration needs no re-wiring.
+ */
+export function indicatorSettingsOpenerFor(chart: Vela, context: () => WidgetContext): (indicatorId: string) => boolean {
+    return (indicatorId) => {
+        const handle = chart.indicators().find((h) => h.id === indicatorId);
+        if (!handle) return false;
+        const info = legendInfoOf(handle);
+        const surface = indicatorSettings().find((d) => !d.when || d.when(info));
+        if (!surface) return false;
+        surface.open(context(), info);
+        return true;
     };
 }
 
@@ -677,27 +765,31 @@ export function legendCalloutsProviderFor(chart: Vela, context: () => WidgetCont
 // ── Drawing actions ────────────────────────────────────────────────────────────────
 
 /** Where a contributed drawing action shows: the selection toolbar that floats by a
- *  selected drawing, and the drawing's settings dialog. */
-export type DrawingActionSurface = 'toolbar' | 'settings';
+ *  selected drawing, the drawing's settings dialog, and the drawing's menus (`'menu'`: the
+ *  toolbar's overflow menu, and the chart's right-click menu over the drawing). */
+export type DrawingActionSurface = 'toolbar' | 'settings' | 'menu';
 
 /**
  * A contributed DRAWING action: an icon button on the toolbar that floats by a selected
  * drawing, placed before its settings wheel, and a labelled button at the start of the
- * drawing's settings dialog footer. It acts on one drawing, so a multi-selection's toolbar
- * leaves it out. `when` gates per drawing (its type, its anchors); `run` receives the
- * shell's {@link WidgetContext} and the drawing as it is at click time.
+ * drawing's settings dialog footer. With the `'menu'` surface it is a row at the end of the
+ * toolbar's overflow menu and at the top of the chart's right-click menu over the drawing.
+ * It acts on one drawing, so a multi-selection's toolbar leaves it out. `when` gates per
+ * drawing (its type, its anchors); `run` receives the shell's {@link WidgetContext} and the
+ * drawing as it is at click time.
  */
 export interface DrawingActionDescriptor {
     /** Stable id — re-registering an id replaces it. */
     id: string;
     /** Icon id from the `vela/ui` icon registry (register yours with `registerIcon`). */
     icon: string;
-    /** The toolbar button's tooltip and accessible name, and the settings dialog button's
-     *  text. A message (`msg(id, 'English')`) follows the chart's language. */
+    /** The toolbar button's tooltip and accessible name, and the text of the settings dialog
+     *  button and of the menu rows. A message (`msg(id, 'English')`) follows the chart's
+     *  language. */
     label: MessageLike;
     /** Sort key within the contributed group (ascending; default 0; ties keep registration order). */
     order?: number;
-    /** Where the action shows (default: both). */
+    /** Where the action shows (default: the toolbar and the settings dialog). */
     surfaces?: readonly DrawingActionSurface[];
     /** Per-drawing gate — omitted ⇒ shown on every drawing. */
     when?: (drawing: SerializedDrawing) => boolean;
@@ -744,6 +836,7 @@ export function drawingActionsProviderFor(chart: Vela, context: () => WidgetCont
                     label: textOf(chart.i18n, d.label),
                     toolbar: on.includes('toolbar'),
                     settings: on.includes('settings'),
+                    menu: on.includes('menu'),
                     // Read the drawing AGAIN at click time: the toolbar outlives drags and edits.
                     run: () => d.run(context(), find() ?? drawing),
                 };

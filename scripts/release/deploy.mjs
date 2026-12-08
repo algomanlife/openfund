@@ -87,7 +87,7 @@ try {
  state.backstage='verified';
  // CMS is an independent service. An app deploy cannot certify the whole platform without its health evidence.
  if(!process.env.RELEASE_CMS_URL)throw Error('Application identity verified; RELEASE_CMS_URL is required for full platform deployment acceptance.');
- if(!(await fetch(new URL('/server/health',process.env.RELEASE_CMS_URL),{signal:AbortSignal.timeout(15000)})).ok)throw Error('CMS health check failed.');
+ if(!(await fetch(new URL('/server/ping',process.env.RELEASE_CMS_URL),{signal:AbortSignal.timeout(15000)})).ok)throw Error('CMS health check failed.');
  state={...state,status:'deployed',finishedAt:new Date().toISOString(),url:publicUrl.origin,cms:'healthy',scope:'API/frontend exact manifest and Backstage at the same commit; existing CMS image and additive migration startup'};
 } catch(error){state={...state,status:state.status==='deploying'?'failed_or_partial':'blocked',error:error.message};process.exitCode=1;}
 writeJson(report,state);console.log(JSON.stringify(state,null,2));

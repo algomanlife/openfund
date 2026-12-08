@@ -17,7 +17,7 @@ validateEnv(process.env);
 if (!process.env.CMS_PUBLIC_URL) throw Error('Release candidate requires CMS_PUBLIC_URL for real public CMS acceptance.');
 const cmsOrigin = runtimeCmsUrl(process.env);
 for (const route of [
-  '/server/health',
+  '/server/ping',
   '/items/ui_messages?fields=key,namespace,translations.language_code,translations.value&filter[status][_eq]=published&limit=1',
   '/items/home_content?fields=status,translations.language_code,translations.headline',
 ]) {

@@ -11,8 +11,8 @@
       "official_source": "https://github.com/LuxAlgo/Vela",
       "license": "Apache-2.0 with NOTICE attribution requirement",
       "installed": {
-        "version": "0.10.19",
-        "ref": "6a691039b66d98269e952a1e110935f8dc3af233",
+        "version": "0.11.2",
+        "ref": "3f2e31d42d96a87a064eacecf33cca4c881669ad",
         "path": "vendor/vela",
         "manifest": "vendor/vela/package.json"
       },
@@ -38,9 +38,9 @@
       },
       "compatibility": {
         "status": "candidate-unreviewed",
-        "evidence": "update-vendor --apply (0.10.15 -> 0.10.19, 2 patches clean); bundles rebuilt by the upstream-update-candidate workflow; browser regression and owner review pending in the pull request"
+        "evidence": "update-vendor --apply ran; regression suite and review pending"
       },
-      "last_upgrade": "2026-11-28 (0.10.19 via 0.10.15; OF-VELA-003 ported by hand)",
+      "last_upgrade": "2026-12-08 (candidate 0.11.2; not yet reviewed)",
       "tests": [
         "npm run test:upstream",
         "npm run test:charts",
@@ -65,13 +65,13 @@
       "official_source": "https://www.npmjs.com/package/@luxalgo/vela-pinets",
       "license": "AGPL-3.0",
       "installed": {
-        "version": "0.3.5",
+        "version": "0.3.6",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "@luxalgo/vela-pinets"
       },
       "latest_observed": {
-        "version": "0.3.4",
-        "date": "2026-11-12",
+        "version": "0.3.6",
+        "date": "2026-12-08",
         "reviewed": true
       },
       "integration_path": [
@@ -242,16 +242,16 @@
       "official_source": "https://github.com/directus/directus",
       "license": "MSCL-1.0-GPL from 12.0.0 (BUSL-1.1 before); licence tiers enforced from 12.0.0",
       "installed": {
-        "version": "11.17.4",
-        "ref": "docker.io/directus/directus:11.17.4@sha256:eb326f679ae847c0a776f93b972761dc2ebe84980e0b9d274a6bc31cd62809f7",
+        "version": "12.7.0",
+        "ref": "docker.io/directus/directus:12.7.0@sha256:f197911d949a37d882f781b0381955b851c86625435014cd67bdaf3eabcff2a7",
         "path": "render.yaml",
         "image_pattern": "docker.io/directus/directus:"
       },
       "latest_observed": {
-        "version": "12.6.1",
-        "date": "2026-11-10",
+        "version": "12.7.0",
+        "date": "2026-12-08",
         "reviewed": true,
-        "note": "blocked: licence decision, see docs/backstage/DIRECTUS_12_ASSESSMENT.md"
+        "note": "Open Innovation Grant licence obtained by the owner (2026-12-08); upgrade runbook docs/backstage/DIRECTUS_12_UPGRADE.md"
       },
       "integration_path": [
         "apps/backstage/scripts",
@@ -270,10 +270,10 @@
         "never_auto_merge": true
       },
       "compatibility": {
-        "status": "blocked-on-owner-decision",
+        "status": "candidate-licensed",
         "evidence": "11.9.1 baseline 98/98; 11.9.1 to 11.17.4 restored-backup rehearsal 103/104 (2026-11-12, only Directus's own-profile permission gained the provider field); docs/reviews/directus-12-staging: 12.6.1 preserved all data but locks the 43-collection, status-filtered content model without a licence (Core: 25 collections, no custom permission rules)"
       },
-      "last_upgrade": "2026-11-12 (candidate 11.17.4; not yet deployed)",
+      "last_upgrade": "2026-12-08 (candidate 12.7.0 with the Open Innovation Grant licence; production still 11.17.4 until the owner runs the upgrade runbook)",
       "tests": [
         "node apps/backstage/upgrade/cms-check.mjs verify --baseline <inventory>",
         "node apps/backstage/upgrade/cms-check.mjs inventory",

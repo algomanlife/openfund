@@ -190,6 +190,7 @@ try {
   await dialog.getByLabel('Delay (seconds)').fill('3')
   await dialog.locator('input[type=file]').first().setInputFiles('docs/assets/screenshots/website-tool-risk-en.jpg')
   await dialog.getByText('Uploaded to the media library').first().waitFor({ timeout: 20000 })
+    .catch(async error => { throw new Error(`image upload: ${await dialog.locator('[role=alert], [role=status]').allInnerTexts().catch(() => [])} (${error.message.split('\n')[0]})`) })
   const en = dialog.locator('fieldset.locale-copy[data-locale="en"]'), fa = dialog.locator('fieldset.locale-copy[data-locale="fa"]')
   await en.getByLabel('Headline').fill('20% off your first challenge'); await en.getByLabel('Text').fill('Apply the code at checkout. Terms apply.')
   await en.getByLabel('Button label').fill('Choose a challenge'); await en.getByLabel('Image description').fill('Openfund risk tool')

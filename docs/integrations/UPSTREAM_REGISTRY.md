@@ -10,13 +10,13 @@ The process for changing any of these is in [Dependency governance](../developme
 
 | Dependency | Version | License | Runtime | Primary location |
 | --- | --- | --- | --- | --- |
-| LuxAlgo Vela (charting core) | 0.10.19 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
-| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.5 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
+| LuxAlgo Vela (charting core) | 0.11.2 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
+| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.6 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
 | PineTS (Pine Script runtime) | 0.13.1 | AGPL-3.0-only | yes | apps/web-react node_modules/pinets |
 | Gains Network SDK (@gainsnetwork/sdk) | 1.8.10 | MIT | no | vendor/gains-sdk |
 | Gains Network public APIs (market data) | unversioned external service (path /v1) | Service terms of the provider | yes | apps/backend/market-data.js |
 | LuxAlgo Trade Journal — journal-core only | @luxalgo/journal-core (see packages-core/package.json) | MIT | yes | third_party/luxalgo-trade-journal/packages-core |
-| Directus (CMS) | 11.17.4 | BSL 1.1 for the Directus core | yes | render.yaml |
+| Directus (CMS) | 12.7.0 | BSL 1.1 for the Directus core | yes | render.yaml |
 | Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
 | Openfund Protocol (MUX protocol source, dormant) | revision 0f70a70b9b3410c2ae7209900e5d2521635249d1 (2025-07-14) | GPL-2.0 | no | packages/openfund-protocol |
 | Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
@@ -33,9 +33,9 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela
 - **License:** Apache-2.0 plus a NOTICE attribution requirement (vendor/vela/NOTICE: visible Vela attribution wherever a Vela chart is displayed)
-- **Pinned version:** 0.10.19
-- **Source commit:** 6a691039b66d98269e952a1e110935f8dc3af233 (upstream tag v0.10.19). Written by the controlled update tool; byte-identical to the tag except the two registered patches
-- **Where:** vendor/vela (source, Apache-2.0); apps/web-react node_modules/@luxalgo/vela (npm 0.10.19, with @luxalgo/vela-ui 0.4.5); packages/openfund-charts (Openfund bridge); apps/web-react/public/assets/vela-workspace.global.min.js (built bundle, mirrored to dist/ and react/)
+- **Pinned version:** 0.11.2
+- **Source commit:** 3f2e31d42d96a87a064eacecf33cca4c881669ad (upstream tag v0.11.2). Written by the controlled update tool; byte-identical to the tag except the two registered patches
+- **Where:** vendor/vela (source, Apache-2.0); apps/web-react node_modules/@luxalgo/vela (npm 0.11.2, with @luxalgo/vela-ui 0.4.7); packages/openfund-charts (Openfund bridge); apps/web-react/public/assets/vela-workspace.global.min.js (built bundle, mirrored to dist/ and react/)
 - **Vendoring method:** Two sources: the npm package is the runtime dependency; vendor/vela is a source copy used by scripts/build-charts.mjs through an esbuild alias for `@luxalgo/vela/plugin` only. Output is bundled by `npm run build:charts`.
 - **Local Openfund modifications:** Yes, exactly two files, registered as reversible patches OF-VELA-002 (no picker badge) and OF-VELA-003 (proprietary studies first) in infra/upstream/patches.json. OF-VELA-001 (menu z-index) was retired with 0.10.6, which keeps menus above the chart upstream. Every vendored file is checksummed in infra/upstream/vendor-manifest.json.
 - **Used by the running application:** yes
@@ -47,7 +47,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela-pinets
 - **License:** AGPL-3.0-only (npm metadata)
-- **Pinned version:** 0.3.5
+- **Pinned version:** 0.3.6
 - **Where:** apps/web-react node_modules/@luxalgo/vela-pinets (npm); apps/web-react/public/assets/openfund-pine-worker.min.js (worker extracted and patched by scripts/build-charts.mjs)
 - **Vendoring method:** npm dependency. scripts/build-charts.mjs extracts the embedded worker from dist/index.js and inserts packages/openfund-charts/src/pine-compatibility.mjs; it locates the worker entry and the indicator class structurally (minified names change between releases) and throws unless each matches exactly once.
 - **Local Openfund modifications:** Build-time wrapper OF-BUILD-001 (Pine worker compatibility), registered in infra/upstream/patches.json. No forked source.
@@ -114,8 +114,8 @@ The process for changing any of these is in [Dependency governance](../developme
 ### Directus (CMS)
 
 - **Upstream:** https://github.com/directus/directus
-- **License:** BSL 1.1 for the Directus core (inventory note, not legal advice; confirm the licence terms of the pinned image)
-- **Pinned version:** 11.17.4
+- **License:** BSL 1.1 for the Directus core (inventory note, not legal advice; confirm the licence terms of the pinned image; 12.x runs with the Open Innovation Grant licence key, docs/backstage/DIRECTUS_12_UPGRADE.md)
+- **Pinned version:** 12.7.0
 - **Where:** render.yaml (openfund-cms, official Docker image); .github/workflows/release.yml (package and cms jobs); infrastructure/directus/compose.yaml (local); apps/backstage/scripts (schema + seed)
 - **Vendoring method:** Official container image pinned by tag; no source in the repository.
 - **Local Openfund modifications:** None to Directus. Openfund schema is applied by apps/backstage/scripts/apply_schema.py.

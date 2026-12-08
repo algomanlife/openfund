@@ -5,7 +5,7 @@
 
 services:
   directus:
-    image: directus/directus:11.17.4
+    image: directus/directus:12.7.0
     ports:
       - "8055:8055"
     volumes:
@@ -14,6 +14,7 @@ services:
     environment:
       KEY: ${DIRECTUS_KEY}
       SECRET: ${DIRECTUS_SECRET}
+      LICENSE_KEY: ${DIRECTUS_LICENSE_KEY:?set DIRECTUS_LICENSE_KEY (Directus 12 licence)}
       ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL}
       ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD}
       DB_CLIENT: pg

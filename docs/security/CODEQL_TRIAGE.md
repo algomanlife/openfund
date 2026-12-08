@@ -42,5 +42,6 @@ triage was made.
   2026-12-08 by the owner. Their repository has private vulnerability
   reporting off, and the policy asks for no public issue. Next: adopt the
   fixed release through `npm run update:vendor`, then close the three alerts.
+- #166 (js/polynomial-redos, `vendor/vela/src/core/drawings/style.ts`, Vela 0.11.2) is the colour-alpha pattern of #3, moved upstream from `DrawingPainter.ts` into `isTransparentStrokeColor`. Same input (the user's own drawing colour), same accepted risk, covered by the 2026-12-08 upstream report; kept open with #2 and #13.
 - Re-run this triage when CodeQL opens a new alert. Add a row here for every
   dismissal.
