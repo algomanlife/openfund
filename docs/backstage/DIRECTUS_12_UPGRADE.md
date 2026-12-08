@@ -21,9 +21,17 @@ Rolling back means restoring the database backup.
 
 1. **GitHub secret.** Settings → Secrets and variables → Actions → New
    repository secret, named `DIRECTUS_LICENSE_KEY`, with the licence key as its value.
-   CI and the release workflow boot Directus 12 with it. Every Directus job
+   CI and the release workflow boot Directus 12 with it and with
+   `PUBLIC_URL=http://127.0.0.1:8055` (a licence needs an absolute
+   `PUBLIC_URL`; without one the instance stays on Core). Every Directus job
    stops with a clear error while the secret is missing. Never paste the key
    into chat, an issue or a commit.
+
+   CI does not use up activations. A new activation is pending for 24 hours
+   and counts only if the instance is still running after that; every CI
+   instance has a fresh database and is stopped within the job
+   ([Directus licensing](https://directus.com/docs/licensing/open-innovation-grant)).
+   The grant allows 5 activations per project (local, staging, production).
 2. **Green CI** on the pull request with that secret set. This covers the
    bootstrap twice, the Backstage editor role, the database-role switch, the
    OF-2026-11-11 controls (`directus-hardening.test.mjs`), the campaigns
@@ -35,9 +43,11 @@ Rolling back means restoring the database backup.
    Keep the export until the upgrade is verified.
 4. **Inventory before.** `node apps/backstage/upgrade/cms-check.mjs inventory > inventory-before-12.json`
    with the admin credentials, as in the #347 run.
-5. **Licence on Render.** Render → `openfund-cms` → Environment →
-   `LICENSE_KEY` = the key → **Save**. 11.17.4 ignores it, so this is safe
-   before the upgrade.
+5. **Licence on Render.** Render → `openfund-cms` → Environment: check that
+   `PUBLIC_URL` is `https://cms.openfi.cloud` (the licence binds to it), then
+   add `LICENSE_KEY` = the key → **Save**. 11.17.4 ignores it, so this is safe
+   before the upgrade. This is the environment-variable activation; the key
+   is then read-only under Settings → License in the Studio.
 
 ## Merge and verify
 
@@ -59,12 +69,22 @@ Rolling back means restoring the database backup.
 8. Record the evidence (times, the licence tier, the check outputs) in the
    assessment and close OF-2026-11-11 in the security plan.
 
+If Settings → License still shows Core a few minutes after the deploy, read
+the `openfund-cms` logs for the licence warning (an invalid `PUBLIC_URL` is
+the usual cause). Directus keeps running and retries every hour, and a
+project above the Core limits gets a 30-day grace period after the upgrade
+to 12, so content is not locked while the licence is fixed. Licence
+enforcement never deletes data.
+
 ## Rollback
 
 - **Before the migrations ran** (the deploy failed to start): revert the
   pull request. The Blueprint sync returns the image to 11.17.4.
 - **After the migrations ran:** restore the database from the step 3 backup,
   then revert the pull request. 11.17.4 cannot read a 12-migrated schema.
+- Before destroying a licensed instance for good, deactivate it under
+  Settings → License → Deactivate License; removing the variable alone does
+  not free the activation.
 
 ## Known differences on 12.x
 
