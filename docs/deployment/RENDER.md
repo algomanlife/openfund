@@ -40,7 +40,7 @@ Blueprint (`render.yaml`, root). Applying the Blueprint is a reviewed manual ope
 
 | Resource | Render type | Why |
 | :--- | :--- | :--- |
-| `openfund-db` | Managed Postgres 17 (0.1c-256mb) | the single persistent store — application tables (users, sessions, challenges, trading engine, portfolio) AND Directus CMS tables. One database **on purpose**: Directus is the editing surface for catalog tables (`challenge_plans`), so splitting it would create a second source of truth. |
+| `openfund-db` | Managed Postgres 17 (0.5c-1g) | the single persistent store — application tables (users, sessions, challenges, trading engine, portfolio) AND Directus CMS tables. One database **on purpose**: Directus is the editing surface for catalog tables (`challenge_plans`), so splitting it would create a second source of truth. |
 | `openfund-cms` | web service from the official `directus/directus:11.17.4` image | editorial content, challenge catalog editing, media. `KEY`/`SECRET` auto-generated; admin credentials prompted at first apply; uploads on a persistent 5GB disk. |
 | `openfund` | Node web service | the whole product surface: builds the React app (`apps/web-react`), runs the backend (`apps/backend`), serves the app same-origin from the site root with a browser-history SPA fallback (HttpOnly session cookies stay first-party; `/react/` permanently redirects to `/`). |
 
@@ -190,10 +190,10 @@ encrypted and no redirect loop occurs.
 
 ## Limitations of the current plan tier (documented, by design)
 
-- `0.1c-256mb` Postgres: a small configured database plan; measure capacity and confirm current provider limits before evaluation traffic.
+- `0.5c-1g` Postgres (0.5 CPU, 1 GB RAM): the plan production runs. `render.yaml` must name the plan production actually uses, because merging a `render.yaml` change syncs the Blueprint, and a sync applies this value (on 2026-12-08 a sync with the stale `0.1c-256mb` downgraded the database and caused two short outages).
 - Persistent disk (5GB) on `openfund-cms`: cannot downsize later; S3-compatible
   storage can replace it via `DIRECTUS_STORAGE_*` env vars without code changes.
-- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured services use paid starter plans.
+- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured plans match production: `openfund` on `pro` (2 CPU, 4 GB), `openfund-cms` and `openfund-backstage` on `starter`, `openfund-db` on `0.5c-1g`. Change a plan in the dashboard and in `render.yaml` together; a Blueprint sync applies the file.
 
 ### Integration audit corrections (2026-11-02)
 
