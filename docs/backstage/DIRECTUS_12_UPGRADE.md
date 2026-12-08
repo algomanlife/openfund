@@ -55,7 +55,13 @@ Rolling back means restoring the database backup.
    first start runs the Directus migrations (about a minute). The site reads
    the CMS through the `/cms` snapshot, so public pages keep their last-known
    content during the restart.
-7. Check:
+7. **Backstage editor permissions.** Right after the deploy, rerun
+   `python3 apps/backstage/scripts/register_backstage_editor.py --url https://cms.openfi.cloud`
+   with the admin credentials in the environment. Directus 12 filters folder
+   reads on `directus_folders.type`, and the editor policy needs read access
+   to that field; without it every Backstage image upload (campaigns, guides,
+   content) answers "The CMS refused the change".
+8. Check:
    - `https://cms.openfi.cloud/server/ping` → `pong`.
    - The admin signs in at `https://cms.openfi.cloud/admin`. Settings →
      License shows the grant tier, not Core. A collection limit of at least 43
@@ -66,7 +72,7 @@ Rolling back means restoring the database backup.
      mode uploads and deletes one temporary file.
    - Backstage: edit a draft and publish it; the coupon form opens for the
      Commerce Admin.
-8. Record the evidence (times, the licence tier, the check outputs) in the
+9. Record the evidence (times, the licence tier, the check outputs) in the
    assessment and close OF-2026-11-11 in the security plan.
 
 If Settings → License still shows Core a few minutes after the deploy, read
