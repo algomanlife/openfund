@@ -83,6 +83,18 @@ for page-specific spacing only.
 `button[role=tab]` children with `aria-selected`. Add `.of-tabs-segmented` for
 the segmented look (checkout). Tabs are React state, not UIkit JS.
 
+### Header
+
+The website header is a UIkit navbar: `uk-navbar uk-navbar-container
+uk-navbar-transparent` on the `<nav>`, `uk-navbar-nav` on the link row and
+`uk-navbar-item` on the action group. Search and the product launcher are
+`uk-icon-button`. One height token, `--hc-h` in
+`src/styles/header-controls.css` (36 px, 40 px on phones), sizes every nav
+link, dropdown trigger and control; `$navbar-nav-item-height` in the theme
+matches it. On the gateway (`/:locale/home`) the menu is the four products
+(`productNavItems()` in `features/information/navigation.ts`), on desktop and
+in the phone drawer.
+
 ### Page grammar
 
 | Class | Use |

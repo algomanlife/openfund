@@ -60,6 +60,6 @@ The rules for building pages are in [docs/design/UIKIT.md](../design/UIKIT.md).
   diff.
 - The terminal and Open Chart keep their own styles. Bringing them in later
   would need a separate decision.
-- Pages that UIkit does not yet cover (portfolio, purchase history,
-  withdrawals, profile) keep their current styles. They move when
-  they are next changed.
+- Every website page outside the terminal scope is on UIkit, including
+  portfolio, purchase history, withdrawals, inbox and profile. The site
+  header is a UIkit navbar with one control height.
