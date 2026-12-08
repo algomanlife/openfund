@@ -6910,7 +6910,7 @@ select.uk-form-width-xsmall {
   column-gap: 0.25em;
   /* 3 */
   box-sizing: border-box;
-  min-height: 80px;
+  min-height: 36px;
   /* 4 */
   font-size: 14px;
   font-family: var(--ds-font-sans);

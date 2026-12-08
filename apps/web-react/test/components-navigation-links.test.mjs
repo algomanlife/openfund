@@ -28,9 +28,9 @@ const ids = new Set(sources.flatMap(t => [...t.matchAll(/\bid=["{`']+([a-z][\w-]
 const idPrefixes = sources.flatMap(t => [...t.matchAll(/\bid=\{`([a-z][\w-]*)\$\{/g)].map(m => m[1]))
 const anchored = id => ids.has(id) || idPrefixes.some(prefix => id.startsWith(prefix) && id.length > prefix.length)
 
-function links(locale) {
+function links(locale, page = 'challenges') {
   document.body.innerHTML = '<header id="navigation"></header><footer></footer>'
-  renderNavigation(document.body, locale, `/${locale}/home`, null, null)
+  renderNavigation(document.body, locale, `/${locale}/${page}`, null, null)
   return [...document.querySelectorAll('header a[href], footer a[href]')].map(a => a.getAttribute('href'))
 }
 
@@ -50,4 +50,17 @@ test('every header and footer destination is a mounted route in every locale', (
     }
   }
   assert.deepEqual(problems, [])
+})
+
+test('the gateway menu is the four Openfund products, each a mounted route', () => {
+  for (const locale of LOCALES) {
+    document.body.innerHTML = '<header id="navigation"></header><footer></footer>'
+    renderNavigation(document.body, locale, `/${locale}/home`, null, null)
+    const items = [...document.querySelectorAll('header > a')]
+    assert.deepEqual(items.map(a => a.dataset.product), ['openfund-prop', 'open-chart', 'open-trade', 'open-bot'], `${locale}: gateway menu`)
+    for (const a of items) {
+      assert.ok(a.querySelector('img') && a.textContent.trim(), `${locale}: ${a.dataset.product} has a mark and a name`)
+      assert.ok(patterns.some(re => re.test(new URL(a.getAttribute('href'), 'http://localhost').pathname)), `${locale}: ${a.getAttribute('href')} matches no route`)
+    }
+  }
 })

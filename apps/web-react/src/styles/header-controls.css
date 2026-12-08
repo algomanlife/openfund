@@ -10,7 +10,10 @@
    breakpoint rules (legacy style.css, information.css) without !important,
    except where the animated toggle itself already uses !important. */
 
-:root :is(.openfund-header .nav-actions, .of-terminal-actions) {
+/* The tokens live on the whole website header (and the terminal action
+   group), so the product launcher beside the wordmark and the nav row use
+   the same control height as the action buttons. */
+:root :is(.openfund-header, .of-terminal-actions) {
   --hc-h: 36px;          /* control height */
   --hc-r: 6px;           /* border radius */
   --hc-px: 12px;         /* inline padding */
@@ -18,13 +21,15 @@
   --hc-fs: 12.5px;       /* label size */
   --hc-icon: 16px;       /* icon size inside square controls */
   --hc-line: var(--line, #ffffff25);
+}
+:root :is(.openfund-header .nav-actions, .of-terminal-actions) {
   display: flex; flex-wrap: nowrap; align-items: center; gap: var(--hc-gap); min-width: 0;
 }
 /* The terminal header row is 40px tall: same system, compact scale. */
 :root .of-terminal-header .of-terminal-actions { --hc-h: 30px; --hc-px: 10px; --hc-gap: 6px; --hc-fs: 12px; }
 @media (max-width: 700px) {
   /* Comfortable touch targets on phones; labels never shrink below 11px. */
-  :root .openfund-header .nav-actions { --hc-h: 40px; --hc-px: 10px; --hc-gap: 6px; --hc-fs: 12px; }
+  :root .openfund-header { --hc-h: 40px; --hc-px: 10px; --hc-gap: 6px; --hc-fs: 12px; }
 }
 @media (max-width: 650px) {
   :root .of-terminal-header .of-terminal-actions { --hc-h: 32px; --hc-px: 8px; --hc-gap: 4px; --hc-fs: 11.5px; }
@@ -153,7 +158,7 @@ html[data-theme='light'] :is(.openfund-header .nav-actions, .of-terminal-actions
    spacing and no decorative arrow, so every control fits on one row without
    shrinking or truncating its label. */
 @media (max-width: 420px) {
-  :root .openfund-header .nav-actions { --hc-px: 8px; --hc-gap: 4px; }
+  :root .openfund-header { --hc-px: 8px; --hc-gap: 4px; }
   :root .openfund-header .nav-actions .nav-cta > span { display: none; }
   :root .openfund-header .nav-actions .of-globe-icon { display: none; }
   :root .openfund-header .nav-actions .of-daynight { --dn-w: 40px; --dn-pad: 5px; }
@@ -170,3 +175,16 @@ html[data-theme='light'] :is(.openfund-header .nav-actions, .of-terminal-actions
   :root .of-terminal-actions .rk-chip-addr { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   :root .of-terminal-header .of-terminal-actions .of-daynight { --dn-w: 40px; --dn-pad: 5px; }
 }
+
+/* ---- nav row (UIkit .uk-navbar-nav): every item is one control tall ---- */
+/* Links and dropdown triggers share the action buttons' height and centre
+   line, so text, chevrons and product marks sit on one axis. */
+:root .openfund-header .uk-navbar-nav { align-items: center; }
+:root .openfund-header .uk-navbar-nav > a,
+:root .openfund-header .uk-navbar-nav > .nav-account > .resources-toggle {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--hc-h); line-height: 1;
+}
+/* gateway menu: the four products, each with its mark */
+:root .openfund-header .uk-navbar-nav > a.nav-product { gap: 8px; font-weight: 500; }
+:root .openfund-header .uk-navbar-nav > a.nav-product > img { width: 20px; height: 20px; flex: none; display: block; border-radius: 5px; }

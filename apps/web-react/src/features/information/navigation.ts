@@ -124,6 +124,32 @@ export function navigationModel(locale: Locale, pathname: string, navItems: CmsN
   }
 }
 
+/** the Openfund gateway, where the menu is the four products */
+export const isGatewayPath = (pathname: string) => /^\/[^/]+\/home\/?$/.test(pathname)
+/* Persian names; every other locale shows the brand name (products.ts) */
+const productNavLabelsFa: Record<string, string> = {
+  'openfund-prop': 'اوپن‌فاند پراپ', 'open-chart': 'اوپن‌چارت', 'open-trade': 'اوپن‌ترید', 'open-bot': 'اوپن‌بات',
+}
+/** the gateway menu: one entry per product with its mark, name and destination */
+export function productNavItems(locale: Locale) {
+  return OPENFUND_PRODUCTS.flatMap(product => {
+    const href = productHref(product, locale)
+    return href ? [{ id: product.id, href, mark: productMark(product.id), description: pickRecord(locale, product.description),
+      label: locale === 'fa' ? productNavLabelsFa[product.id] : product.name, ltr: locale !== 'fa' }] : []
+  })
+}
+export function productNavLinks(locale: Locale): HTMLAnchorElement[] {
+  return productNavItems(locale).map(item => {
+    const a = document.createElement('a')
+    a.href = item.href; a.className = 'nav-product'; a.dataset.product = item.id; a.title = item.description
+    const mark = document.createElement('img'); mark.src = item.mark; mark.width = 20; mark.height = 20; mark.alt = ''
+    const label = document.createElement('span'); label.textContent = item.label
+    if (item.ltr) label.dir = 'ltr'
+    a.append(mark, label)
+    return a
+  })
+}
+
 /** Shared navigation only; the legacy page keeps its body and runtime. */
 export function renderNavigation(root: ParentNode, locale: Locale, pathname: string, navItems: CmsNavItem[] | null, footerLinks: CmsFooterLink[] | null) {
   const cmsLabels = new Map(navItems?.map(item => [item.route as string, item.label]))
@@ -256,7 +282,10 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     /* Trading challenges keeps the first position the primary link had */
     const [challenges, ...others] = model.groups
     /* the Openfund gateway leads; Trading challenges keeps the first menu position */
-    nav.replaceChildren(anchor(model.home), dropdownGroup(challenges), ...model.primary.map(anchor), ...others.map(dropdownGroup))
+    /* the gateway (/:locale/home) leads to the four Openfund products, so its
+       menu is those four destinations instead of the Prop site's menu */
+    if (isGatewayPath(pathname)) nav.replaceChildren(...productNavLinks(locale))
+    else nav.replaceChildren(anchor(model.home), dropdownGroup(challenges), ...model.primary.map(anchor), ...others.map(dropdownGroup))
   }
   renderProducts(root, locale, pathname)
   const footer = root.querySelector('#footer-links')
@@ -324,7 +353,7 @@ function renderProducts(root: ParentNode, locale: Locale, pathname: string) {
   group.dataset.localeOwned = 'navigation'
   const trigger = document.createElement('button')
   trigger.type = 'button'
-  trigger.className = 'resources-toggle product-switcher-toggle'
+  trigger.className = 'resources-toggle product-switcher-toggle uk-icon-button'
   trigger.setAttribute('aria-expanded', 'false')
   trigger.setAttribute('aria-controls', 'openfund-products')
   trigger.setAttribute('aria-label', pickRecord(locale, productCopy.menu))
