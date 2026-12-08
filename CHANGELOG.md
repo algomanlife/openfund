@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
+  - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.
+  - The production CMS schema apply (#347 closed, 29/29 public reads).
+  - The image and account contracts on Arbitrum Sepolia (`/chain/status`: all four contracts, queue 121 confirmed, 0 pending).
+  - Database role separation is in place (`db-roles.mjs verify` at 2026-12-08T10:25:12Z: ok, no problems, 150 backend tables). The treasury address is configured on Arbitrum One with Chainlink-priced ETH, USDC and DAI; reserves are still to set.
+  - docs/operations/CMS_SCHEMA_APPLY.md has the production run's problems and fixes. ENVIRONMENT.md has the B2 values.
+- `seed_interface_content.py` signs in again when its Directus access token expires (one fresh login and one retry on HTTP 401). A full seed of 5299 strings outlives the ~15-minute token, and production needed a retry loop.
+
 - Migration evidence storage works with Cloudflare R2. R2 rejects the `x-amz-server-side-encryption` header and encrypts every object at rest itself, so `migration-storage.js` leaves the header out for `*.r2.cloudflarestorage.com` endpoints. Other providers still get `AES256`. A test covers R2 (region `auto`, path style, no SSE header), AWS (header kept) and a look-alike host. docs/deployment/ENVIRONMENT.md has the R2 values. Storage is not configured in production yet (owner action).
 
 - Developer portal: the `releases` section slug carried a pasted paragraph (since 2026-12-03), which broke the section anchor and stopped `seed_developer_docs.mjs` on the production CMS (`VALUE_TOO_LONG`, issue #347). The slug is `releases` again and the paragraph (sign-in hardening, OPS C6) is back in the Testing and CI body. A docs gate test now checks every section's slug, commit and date against the `developer_docs` columns.
