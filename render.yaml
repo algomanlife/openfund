@@ -32,7 +32,7 @@ databases:
     databaseName: openfund
     user: openfund_app
     postgresMajorVersion: "17"
-    plan: 0.1c-256mb          # smallest stable plan; upgrade path documented
+    plan: 0.5c-1g             # matches production (owner upgrade; a Blueprint sync must never downgrade it)
     region: frankfurt          # closest to the primary audience
 
 services:
@@ -106,7 +106,7 @@ services:
     name: openfund
     region: frankfurt
     runtime: node
-    plan: starter
+    plan: pro                 # 2 CPU / 4 GB, matches production (owner upgrade, 2026-12-08)
     numInstances: 1           # one existing engine/SSE process
     autoDeployTrigger: off
     healthCheckPath: /health
