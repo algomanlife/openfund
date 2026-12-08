@@ -1,6 +1,8 @@
 # Directus 12 upgrade assessment
 
-**Status: upgrade to Directus 12 is BLOCKED on a licensing decision. Nothing was upgraded in production, and no production credential, backup or database was touched.**
+**Status (2026-12-08): licence obtained.** The owner obtained an Open Innovation Grant key (option A below). A pull request moves the image to 12.7.0 and boots Directus 12 with the licence in CI. The production upgrade follows [DIRECTUS_12_UPGRADE.md](DIRECTUS_12_UPGRADE.md); production stays on 11.17.4 until then.
+
+*Earlier status: upgrade to Directus 12 was blocked on a licensing decision. Nothing was upgraded in production, and no production credential, backup or database was touched.*
 This page records what was verified from official sources, what a staged rehearsal showed, and what the owner must decide. Evidence was produced on 2026-11-10 against an isolated local PostgreSQL 17 cluster; see [staging evidence](../reviews/directus-12-staging/README.md).
 
 ## Re-verification and compensating controls (2026-11-19)
@@ -124,7 +126,7 @@ Compiled from the official release notes and breaking-changes page.
 | Change (version) | Openfund impact | Action |
 | :--- | :--- | :--- |
 | Licence enforcement, Core limits (12.0.0) | **Blocking** (see above) | Decision A |
-| `/server/health` requires a token (12.0.0) | Render health check and `release.yml` curl probes | `/server/ping` (done for Render and `release.yml`) |
+| `/server/health` requires a token (12.0.0) | Render health check and `release.yml` curl probes | `/server/ping` (done for Render, `release.yml`, the release scripts and the Cloudflare public check) |
 | `IP_TRUST_PROXY` default `false` (12.0.0) | Client IP behind Render | Set explicitly (done) |
 | Node.js 26 minimum (12.6.0) | CMS image only | Image already ships Node 26.13.0; do not run the npm package on Node 22 |
 | Published items in versioned collections are locked; `?version=main` becomes `published` (12.0.0) | Openfund collections do not enable content versioning | Re-check if versioning is enabled later |

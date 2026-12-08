@@ -128,7 +128,12 @@ export function createCampaignsApi({ cms, token, backend, fetchImpl = fetch }) {
         body: raw ?? (body ? JSON.stringify(body) : undefined),
       })
     } catch { throw fail(502, 'cms_unavailable') }
-    if (!response.ok) { await response.body?.cancel(); throw fail(response.status === 404 ? 404 : 502, 'cms_rejected') }
+    if (!response.ok) {
+      /* the path (no query values), status and Directus error code only, so an operator can see why */
+      const reason = await response.json().then(b => b?.errors?.[0], () => null)
+      console.warn(`[campaigns] CMS answered ${method} ${target.pathname} with HTTP ${response.status} ${reason?.extensions?.code || ''} ${String(reason?.message || '').slice(0, 200)}`)
+      throw fail(response.status === 404 ? 404 : 502, 'cms_rejected')
+    }
     return response.status === 204 ? null : (await response.json()).data
   }
   const couponStatus = async (code, correlationId) => code
@@ -197,7 +202,7 @@ export function createCampaignsApi({ cms, token, backend, fetchImpl = fetch }) {
       if (contentType === 'image/webp' && bytes.subarray(8, 12).toString('latin1') !== 'WEBP') throw fail(400, 'invalid_image')
       /* the only publicly readable folder (apply_schema.py) */
       const folder = (await directus('/folders?filter[name][_eq]=campaign-media&fields=id&limit=1'))?.[0]?.id
-      if (!folder) throw fail(503, 'media_folder_missing')
+      if (!folder) { console.warn('[campaigns] the campaign-media folder is not readable'); throw fail(503, 'media_folder_missing') }
       const form = new FormData()
       form.append('folder', folder)
       form.append('title', filename)
@@ -206,8 +211,13 @@ export function createCampaignsApi({ cms, token, backend, fetchImpl = fetch }) {
       let response
       try {
         response = await fetchImpl(target, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000), headers: { Authorization: `Bearer ${token}` }, body: form })
-      } catch { throw fail(502, 'cms_unavailable') }
-      if (!response.ok) { await response.body?.cancel(); throw fail(502, 'cms_rejected') }
+      } catch (error) { console.warn(`[campaigns] CMS upload request failed: ${error?.name} ${String(error?.cause?.code || error?.message || '').slice(0, 200)}`); throw fail(502, 'cms_unavailable') }
+      if (!response.ok) {
+        /* the Directus error code and message only (no token, no file bytes), so an operator can see why */
+        const reason = await response.json().then(b => b?.errors?.[0], () => null)
+        console.warn(`[campaigns] CMS rejected the upload: HTTP ${response.status} ${reason?.extensions?.code || ''} ${String(reason?.message || '').slice(0, 200)}`)
+        throw fail(502, 'cms_rejected')
+      }
       return { id: (await response.json()).data.id }
     },
     async asset(id, width) {

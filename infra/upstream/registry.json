@@ -242,16 +242,16 @@
       "official_source": "https://github.com/directus/directus",
       "license": "MSCL-1.0-GPL from 12.0.0 (BUSL-1.1 before); licence tiers enforced from 12.0.0",
       "installed": {
-        "version": "11.17.4",
-        "ref": "docker.io/directus/directus:11.17.4@sha256:eb326f679ae847c0a776f93b972761dc2ebe84980e0b9d274a6bc31cd62809f7",
+        "version": "12.7.0",
+        "ref": "docker.io/directus/directus:12.7.0@sha256:f197911d949a37d882f781b0381955b851c86625435014cd67bdaf3eabcff2a7",
         "path": "render.yaml",
         "image_pattern": "docker.io/directus/directus:"
       },
       "latest_observed": {
-        "version": "12.6.1",
-        "date": "2026-11-10",
+        "version": "12.7.0",
+        "date": "2026-12-08",
         "reviewed": true,
-        "note": "blocked: licence decision, see docs/backstage/DIRECTUS_12_ASSESSMENT.md"
+        "note": "Open Innovation Grant licence obtained by the owner (2026-12-08); upgrade runbook docs/backstage/DIRECTUS_12_UPGRADE.md"
       },
       "integration_path": [
         "apps/backstage/scripts",
@@ -270,10 +270,10 @@
         "never_auto_merge": true
       },
       "compatibility": {
-        "status": "blocked-on-owner-decision",
+        "status": "candidate-licensed",
         "evidence": "11.9.1 baseline 98/98; 11.9.1 to 11.17.4 restored-backup rehearsal 103/104 (2026-11-12, only Directus's own-profile permission gained the provider field); docs/reviews/directus-12-staging: 12.6.1 preserved all data but locks the 43-collection, status-filtered content model without a licence (Core: 25 collections, no custom permission rules)"
       },
-      "last_upgrade": "2026-11-12 (candidate 11.17.4; not yet deployed)",
+      "last_upgrade": "2026-12-08 (candidate 12.7.0 with the Open Innovation Grant licence; production still 11.17.4 until the owner runs the upgrade runbook)",
       "tests": [
         "node apps/backstage/upgrade/cms-check.mjs verify --baseline <inventory>",
         "node apps/backstage/upgrade/cms-check.mjs inventory",

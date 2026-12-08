@@ -12,7 +12,7 @@ const fetchFor = (overrides = {}) => async url => {
   const route = String(url);
   if (route.includes('/version')) return respond(overrides.version || liveVersion);
   if (route.includes('/react/release-manifest.json')) return respond(overrides.frontend || liveFrontend);
-  if (route.includes('/server/health')) return overrides.cms || { ok: true };
+  if (route.includes('/server/ping')) return overrides.cms || { ok: true };
   throw Error(`unexpected fetch ${route}`);
 };
 const siweCalls = [];

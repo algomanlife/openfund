@@ -86,7 +86,9 @@ def wanted_permissions():
         ('bug_bounty_tiers', 'read', ['*']), ('bug_bounty_tiers', 'update', ['reward_min_usd', 'reward_max_usd']),
         ('bug_bounty_hall_of_fame', 'read', ['*']), ('bug_bounty_hall_of_fame', 'create', ['*']),
         ('bug_bounty_hall_of_fame', 'update', ['status', 'display_name', 'profile_url', 'year', 'severity', 'consent', 'advisory_reference']),
-        ('directus_files', 'create', ['*']), ('directus_files', 'read', ['*']), ('directus_folders', 'read', ['id', 'name']),
+        # Directus 12 (12.4.0) keeps flow folders in directus_folders too and
+        # filters folder reads on `type`, so a role without `type` gets 403
+        ('directus_files', 'create', ['*']), ('directus_files', 'read', ['*']), ('directus_folders', 'read', ['id', 'name', 'type']),
         # owner-gated protected editor (Backstage validates each address)
         ('site_settings', 'update', ['support_email', 'legal_email', 'technical_email', 'community_email']),
         # site search (ADR 0052): the analytics dashboard's one-click "add
