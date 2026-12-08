@@ -128,7 +128,12 @@ export function createCampaignsApi({ cms, token, backend, fetchImpl = fetch }) {
         body: raw ?? (body ? JSON.stringify(body) : undefined),
       })
     } catch { throw fail(502, 'cms_unavailable') }
-    if (!response.ok) { await response.body?.cancel(); throw fail(response.status === 404 ? 404 : 502, 'cms_rejected') }
+    if (!response.ok) {
+      /* the path (no query values), status and Directus error code only, so an operator can see why */
+      const reason = await response.json().then(b => b?.errors?.[0], () => null)
+      console.warn(`[campaigns] CMS answered ${method} ${target.pathname} with HTTP ${response.status} ${reason?.extensions?.code || ''} ${String(reason?.message || '').slice(0, 200)}`)
+      throw fail(response.status === 404 ? 404 : 502, 'cms_rejected')
+    }
     return response.status === 204 ? null : (await response.json()).data
   }
   const couponStatus = async (code, correlationId) => code
