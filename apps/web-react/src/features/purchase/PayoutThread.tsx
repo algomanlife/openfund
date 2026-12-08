@@ -45,10 +45,10 @@ export default function PayoutThread({ id, locale, close }: { id: string; locale
     } catch { setFailed(true) }
     finally { setBusy(false) }
   }
-  return <section className="of-reward-block" aria-label={t('پیام‌های پرداخت', 'Payout messages')}>
+  return <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('پیام‌های پرداخت', 'Payout messages')}>
     <div className="of-reward-head">
       <h3>{t('پیام‌های پرداخت', 'Payout messages')}</h3>
-      <button className="of-profile-plainbtn" type="button" onClick={close}>{t('بستن', 'Close')}</button>
+      <button className="uk-button uk-button-text of-profile-plainbtn" type="button" onClick={close}>{t('بستن', 'Close')}</button>
     </div>
     {failed && <p role="alert">{t('بارگذاری یا ارسال پیام ناموفق بود.', 'Could not load or send messages.')}</p>}
     {thread?.rejectionReason && <p><strong>{t('دلیل رد', 'Rejection reason')}</strong> {thread.rejectionReason}</p>}
@@ -64,7 +64,7 @@ export default function PayoutThread({ id, locale, close }: { id: string; locale
     {thread && <form onSubmit={event => { event.preventDefault(); void send('reply') }}>
       <label>{t('پیام', 'Message')} <textarea className="uk-textarea" value={message} maxLength={1000} onChange={event => setMessage(event.target.value)} required /></label>
       <button className="uk-button uk-button-primary button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
-      {thread.status === 'rejected' && !thread.appealPending && <button className="of-profile-plainbtn" disabled={busy || !message.trim()}
+      {thread.status === 'rejected' && !thread.appealPending && <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy || !message.trim()}
         type="button" onClick={() => void send('appeal')}>{t('درخواست بازبینی', 'Request reconsideration')}</button>}
     </form>}
   </section>

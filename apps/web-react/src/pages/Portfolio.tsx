@@ -349,7 +349,7 @@ export default function Portfolio() {
       <div className="pf-page container">
         <div className="pf-timerange">
           {(['7d', '30d', '90d', 'ytd', 'all'] as const).map(r => (
-            <button key={r} className={timeRange === r ? 'active' : ''} onClick={() => { setTimeRange(r); setPage(0) }}>
+            <button key={r} type="button" className={`uk-button uk-button-default uk-button-small${timeRange === r ? ' active' : ''}`} onClick={() => { setTimeRange(r); setPage(0) }}>
               {r === 'all' ? t('همه', 'All') : r === 'ytd' ? 'YTD' : r.toUpperCase()}
             </button>
           ))}
@@ -379,21 +379,21 @@ export default function Portfolio() {
                   <Gauge value={m?.winRate} label={t('نرخ برد', 'TRADE WIN %')} />
                   <Card label={t('فاکتور سود', 'PROFIT FACTOR')} value={m?.profitFactorIsInfinite ? '∞' : m?.profitFactor?.toFixed(2) ?? '—'} />
                   <Gauge value={m?.dayWinRate} label={t('نرخ روز برد', 'DAY WIN %')} />
-                  <div className="pf-card wl-bar">
+                  <div className="uk-card uk-card-default uk-card-small uk-card-body pf-card wl-bar">
                     <span className="k">{t('میانگین س/ز', 'AVG W/L')}</span>
                     <b className="v">{m?.avgWinLossRatio?.toFixed(2) ?? '—'}</b>
                     <small className="s">{t('سود', 'W')}: {fmtUsd(m?.avgWin)} · {t('زیان', 'L')}: {fmtUsd(m?.avgLoss)}</small>
                   </div>
                 </div>
                 <div className="pf-grid-2">
-                  <div className="pf-section">
+                  <div className="uk-card uk-card-default uk-card-body pf-section">
                     <h2>{t('امتیاز لبه', 'Edge Score')}</h2>
                     <div className="pf-radar-wrap">
                       <Radar data={radar} />
                       <div className="pf-radar-score"><b>{(radar.reduce((s, d) => s + d.value, 0) / (radar.length || 1) * 100).toFixed(1)}</b><span>/100</span></div>
                     </div>
                   </div>
-                  <div className="pf-section">
+                  <div className="uk-card uk-card-default uk-card-body pf-section">
                     <h2>{t('سود تجمعی', 'Daily Net Cumulative P&L')}</h2>
                     <LineChart data={equity.map(e => ({ t: e.t, v: e.cumNetPnl }))} height={100} />
                     <h3>{t('افت نسبی', 'Rel. Drawdown')} · {t('بیشترین', 'Max')} {fmtPct(dd?.maxDrawdownPct)}</h3>
@@ -404,11 +404,11 @@ export default function Portfolio() {
                   </div>
                 </div>
                 <div className="pf-grid-2">
-                  <div className="pf-section">
+                  <div className="uk-card uk-card-default uk-card-body pf-section">
                     <h2>{t('سود خالص روزانه', 'Net Daily P&L')}</h2>
                     <BarChart data={dailyBars} height={120} />
                   </div>
-                  <div className="pf-section">
+                  <div className="uk-card uk-card-default uk-card-body pf-section">
                     <h2>{t('اکتیویتی', 'Activity')}</h2>
                     <div className="pf-activity">
                       {recent.map(tr => (
@@ -426,35 +426,35 @@ export default function Portfolio() {
             )}
 
             {tab === 'calendar' && (
-              <div className="pf-section">
+              <div className="uk-card uk-card-default uk-card-body pf-section">
                 <h2>{t('تقویم سود/زیان', 'PnL Calendar')} <small>{ov?.timeZone}</small></h2>
                 <Calendar days={daily} fa={fa} />
               </div>
             )}
 
             {tab === 'trades' && (
-              <div className="pf-section">
+              <div className="uk-card uk-card-default uk-card-body pf-section">
                 <h2>{t('معاملات', 'Trades')} <small>{history.total}</small></h2>
                 <div className="pf-filters">
-                  <select value={filter.side || ''} onChange={e => setFilter({ ...filter, side: e.target.value })}>
+                  <select className="uk-select uk-form-small" value={filter.side || ''} onChange={e => setFilter({ ...filter, side: e.target.value })}>
                     <option value="">{t('همه', 'All')}</option>
                     <option value="long">{t('لانگ', 'Long')}</option>
                     <option value="short">{t('شورت', 'Short')}</option>
                   </select>
-                  <select value={filter.status || ''} onChange={e => setFilter({ ...filter, status: e.target.value })}>
+                  <select className="uk-select uk-form-small" value={filter.status || ''} onChange={e => setFilter({ ...filter, status: e.target.value })}>
                     <option value="">{t('همه', 'All')}</option>
                     <option value="open">{t('باز', 'Open')}</option>
                     <option value="closed">{t('بسته', 'Closed')}</option>
                     <option value="liquidated">{t('لیکویید', 'Liq')}</option>
                   </select>
-                  <input placeholder={t('نماد…', 'Symbol…')} value={filter.market || ''} onChange={e => setFilter({ ...filter, market: e.target.value })} />
-                  <select value={filter.sort || 'closed_desc'} onChange={e => setFilter({ ...filter, sort: e.target.value })}>
+                  <input className="uk-input uk-form-small" placeholder={t('نماد…', 'Symbol…')} value={filter.market || ''} onChange={e => setFilter({ ...filter, market: e.target.value })} />
+                  <select className="uk-select uk-form-small" value={filter.sort || 'closed_desc'} onChange={e => setFilter({ ...filter, sort: e.target.value })}>
                     <option value="closed_desc">{t('جدیدترین', 'Latest')}</option>
                     <option value="pnl_desc">{t('بیشترین سود', 'Most')}</option>
                     <option value="pnl_asc">{t('کمترین', 'Least')}</option>
                   </select>
                 </div>
-                <table className="pf-table">
+                <table className="uk-table uk-table-divider uk-table-small uk-table-hover pf-table">
                   <thead><tr>
                     <th>{t('نماد', 'Symbol')}</th><th>{t('جهت', 'Side')}</th><th>{t('باز', 'Opened')}</th>
                     <th>{t('بسته', 'Closed')}</th><th>{t('نقطه ورود', 'Entry')}</th><th>{t('خروج', 'Exit')}</th>
@@ -474,24 +474,24 @@ export default function Portfolio() {
                         <td className="num">{tr.ofLeverage}×</td>
                         <td className={`num ${tone(tr.netPnl)}`}>{fmtUsd(tr.netPnl)}</td>
                         <td className="num">{fmtUsd(tr.fees)}</td>
-                        <td><span className={`tag ${tr.ofStatus}`}>{tr.ofStatus}</span></td>
-                        <td><button className="act-btn" onClick={() => void openDetail(tr.ofPositionId)}>{t('جزئیات', 'Details')}</button></td>
+                        <td><span className={`uk-label tag ${tr.ofStatus}`}>{tr.ofStatus}</span></td>
+                        <td><button type="button" className="uk-button uk-button-default uk-button-small act-btn" onClick={() => void openDetail(tr.ofPositionId)}>{t('جزئیات', 'Details')}</button></td>
                       </tr>
                     ))}
                     {!history.trades.length && <tr className="empty-tr"><td colSpan={12}>{t('معامله‌ای نیست', 'No trades')}</td></tr>}
                   </tbody>
                 </table>
                 <div className="pf-pager">
-                  <button disabled={page === 0} onClick={() => setPage(page - 1)}>{t('قبلی', 'Prev')}</button>
+                  <button type="button" className="uk-button uk-button-default uk-button-small" disabled={page === 0} onClick={() => setPage(page - 1)}>{t('قبلی', 'Prev')}</button>
                   <span>{page + 1} / {Math.max(1, Math.ceil(history.total / PER))}</span>
-                  <button disabled={(page + 1) * PER >= history.total} onClick={() => setPage(page + 1)}>{t('بعدی', 'Next')}</button>
+                  <button type="button" className="uk-button uk-button-default uk-button-small" disabled={(page + 1) * PER >= history.total} onClick={() => setPage(page + 1)}>{t('بعدی', 'Next')}</button>
                 </div>
               </div>
             )}
 
             {tab === 'reports' && (
               <>
-                <div className="pf-section">
+                <div className="uk-card uk-card-default uk-card-body pf-section">
                   <h2>{t('خلاصه حساب', 'Account Summary')}</h2>
                   <div className="pf-cards sm">
                     <Card label={t('موجودی', 'Balance')} value={fmtUsd(a?.balance)} />
@@ -513,7 +513,7 @@ export default function Portfolio() {
             )}
 
             {tab === 'journal' && (
-              <div className="pf-section">
+              <div className="uk-card uk-card-default uk-card-body pf-section">
                 <h2>{t('ژورنال معاملات', 'Trade Journal')}</h2>
                 <p className="pf-sub">{t('یادداشت‌های شخصی — جدا از داده‌های معاملاتی', 'Personal notes — separate from trading data')}</p>
                 {history.trades.filter(tr => tr.closedAt).slice(0, 10).map(tr => (
@@ -523,7 +523,7 @@ export default function Portfolio() {
                       <span className={tr.direction === 'long' ? 'up' : 'down'}>{tr.direction === 'long' ? t('لانگ', 'Long') : t('شورت', 'Short')}</span>
                       <span className={`pnl ${tone(tr.netPnl)}`}>{fmtUsd(tr.netPnl)}</span>
                     </div>
-                    <button className="act-btn" onClick={() => void openDetail(tr.ofPositionId)}>{t('یادداشت', 'Note')}</button>
+                    <button type="button" className="uk-button uk-button-default uk-button-small act-btn" onClick={() => void openDetail(tr.ofPositionId)}>{t('یادداشت', 'Note')}</button>
                   </div>
                 ))}
                 {!history.trades.filter(tr => tr.closedAt).length && <p className="pf-empty-line">{t('معامله بسته نشده', 'No closed trades')}</p>}
@@ -554,16 +554,16 @@ export default function Portfolio() {
               <Row k={t('سود خالص', 'Net PnL')} v={fmtUsd(detail.trade.netPnl)} tone={tone(detail.trade.netPnl)} />
             </div>
             <h3>{t('دفتر حساب', 'Ledger')}</h3>
-            <table className="pf-table sm"><tbody>
+            <table className="uk-table uk-table-divider uk-table-small pf-table sm"><tbody>
               {detail.ledger.map((l: any, i: number) => (
                 <tr key={i}><td>{l.event}</td><td className={`num ${tone(Number(l.amount))}`}>{fmtUsd(l.amount)}</td><td className="num">{fmtUsd(l.balanceAfter)}</td></tr>
               ))}
             </tbody></table>
             <h3>{t('یادداشت', 'Note')}</h3>
-            <textarea value={noteDraft.notes} maxLength={4000} onChange={e => setNoteDraft({ ...noteDraft, notes: e.target.value })} />
-            <input className="pf-tags-input" value={noteDraft.tags} onChange={e => setNoteDraft({ ...noteDraft, tags: e.target.value })} placeholder={t('برچسب‌ها', 'Tags')} />
+            <textarea className="uk-textarea" value={noteDraft.notes} maxLength={4000} onChange={e => setNoteDraft({ ...noteDraft, notes: e.target.value })} />
+            <input className="uk-input pf-tags-input" value={noteDraft.tags} onChange={e => setNoteDraft({ ...noteDraft, tags: e.target.value })} placeholder={t('برچسب‌ها', 'Tags')} />
             <div className="pf-detail-actions">
-              <button className="button" onClick={() => void saveNote()}>{t('ذخیره', 'Save')}</button>
+              <button type="button" className="uk-button uk-button-primary button" onClick={() => void saveNote()}>{t('ذخیره', 'Save')}</button>
             </div>
           </dialog>
         </div>
@@ -574,7 +574,7 @@ export default function Portfolio() {
 
 function Card({ label, value, sub, tone: tn, big }: { label: string; value: string; sub?: string; tone?: string; big?: boolean }) {
   return (
-    <div className={`pf-card ${tn || ''} ${big ? 'big' : ''}`}>
+    <div className={`uk-card uk-card-default uk-card-small uk-card-body pf-card ${tn || ''} ${big ? 'big' : ''}`}>
       <span className="k">{label}</span>
       <b className="v">{value}</b>
       {sub && <small className="s">{sub}</small>}

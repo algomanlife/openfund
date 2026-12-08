@@ -102,7 +102,7 @@ export function ProfilePanel(props: {
             <div className="of-profile-editform">
               <label className="of-profile-field">
                 <span>{t('نام نمایشی', 'Display name')}</span>
-                <input dir="auto" maxLength={60} value={name} onChange={e => setName(e.target.value)}
+                <input className="uk-input" dir="auto" maxLength={60} value={name} onChange={e => setName(e.target.value)}
                   placeholder={t('نامی که دیگران می‌بینند', 'Name others will see')} />
               </label>
               <div className="of-profile-field">
@@ -114,13 +114,13 @@ export function ProfilePanel(props: {
                     <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden
                       onChange={e => pickAvatar(e.target.files?.[0])} />
                   </label>
-                  {avatar && <button className="of-profile-plainbtn" onClick={() => setAvatar(null)}>{t('حذف', 'Remove')}</button>}
+                  {avatar && <button className="uk-button uk-button-text of-profile-plainbtn" onClick={() => setAvatar(null)}>{t('حذف', 'Remove')}</button>}
                 </div>
               </div>
               {err && <p className="of-profile-error" role="alert">{err}</p>}
               <div className="of-profile-formactions">
                 <button className="uk-button uk-button-primary button" disabled={busy} onClick={save}>{busy ? '…' : t('ذخیره', 'Save')}</button>
-                <button className="of-profile-plainbtn" disabled={busy} onClick={() => { setEditing(false); setErr(null) }}>{t('انصراف', 'Cancel')}</button>
+                <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy} onClick={() => { setEditing(false); setErr(null) }}>{t('انصراف', 'Cancel')}</button>
               </div>
             </div>
           )}

@@ -60,9 +60,9 @@ export default function PurchaseHistory() {
     <div className="of-purchase-page" dir={dirOf(locale)}>
       <div className="of-purchase-heading">
         <div><h1>{c('title')}</h1><p>{c('description')}</p></div>
-        <Link className="button of-purchase-cta" to={`/${locale}/checkout`}>{c('buy')}</Link>
+        <Link className="uk-button uk-button-primary button of-purchase-cta" to={`/${locale}/checkout`}>{c('buy')}</Link>
       </div>
-      {session.status !== 'authenticated' && <div className="of-empty"><p>{c('signIn')}</p><button className="button" onClick={() => (window as any).__ofOpenConnect?.()}>{c('connect')}</button></div>}
+      {session.status !== 'authenticated' && <div className="of-empty"><p>{c('signIn')}</p><button type="button" className="uk-button uk-button-primary button" onClick={() => (window as any).__ofOpenConnect?.()}>{c('connect')}</button></div>}
       {error && <p className="of-profile-error" role="alert">{error}</p>}
       {session.status === 'authenticated' && !rows && !error && <p className="of-empty" role="status">{c('loading')}</p>}
       {rows && rows.length === 0 && (
@@ -70,7 +70,7 @@ export default function PurchaseHistory() {
           <p>{c('empty')}</p>        </div>
       )}
       {rows && rows.length > 0 && (
-        <div className="of-purchase-scroll" role="region" aria-label={c('title')} tabIndex={0}><table className="of-purchase-table" dir={dirOf(locale)}>
+        <div className="of-purchase-scroll" role="region" aria-label={c('title')} tabIndex={0}><table className="uk-table uk-table-divider uk-table-small of-purchase-table" dir={dirOf(locale)}>
           <thead>
             <tr>
               <th scope="col">{c('plan')}</th>
@@ -96,8 +96,8 @@ export default function PurchaseHistory() {
                   {(o.refunds || []).length > 0 && <small> · {(o.refunds || []).some(r => OPEN_REFUND.has(r.status)) ? c('refundPending') : c('refundCompleted')}</small>}
                 </td>
                 <td>
-                  <span className={`of-status-pill of-status-${o.status}`}>{pickRecord(locale, purchaseStatuses[o.lifecycle_state || ''] || purchaseStatuses[o.status]) || c('unknown')}</span>
-                  {o.lifecycle_state === 'partially_paid' && <Link className="button small of-purchase-complete" to={`/${locale}/checkout?order=${o.id}`}>{c('completeRemaining')}</Link>}
+                  <span className={`uk-label of-status-pill of-status-${o.status}`}>{pickRecord(locale, purchaseStatuses[o.lifecycle_state || ''] || purchaseStatuses[o.status]) || c('unknown')}</span>
+                  {o.lifecycle_state === 'partially_paid' && <Link className="uk-button uk-button-primary uk-button-small button small of-purchase-complete" to={`/${locale}/checkout?order=${o.id}`}>{c('completeRemaining')}</Link>}
                 </td>
                 <td>{fmtDate(o.created_at)}</td>
                 <td dir="ltr" className="of-payment-cell">
@@ -105,7 +105,7 @@ export default function PurchaseHistory() {
                 </td>
                 <td>
                   {o.invoice ? (
-                    <a className="button small" href={`${backendUrl()}/invoices/${o.invoice.id}`} target="_blank" rel="noreferrer">
+                    <a className="uk-button uk-button-default uk-button-small button small" href={`${backendUrl()}/invoices/${o.invoice.id}`} target="_blank" rel="noreferrer">
                       {c('pdf')}
                     </a>
                   ) : <span className="of-receipt-unavailable">{c('unavailable')}</span>}

@@ -159,7 +159,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
           <div><span>{t('توکن', 'Token')}</span><b dir="ltr">{intent.tokenSymbol || '—'}</b></div>
           <div><span>{t('قرارداد توکن', 'Token contract')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.token}</b></div>
           <div><span>{t('خزانهٔ اوپن‌فاند', 'Openfund treasury')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.receiver}{' '}
-            <button type="button" className="of-profile-plainbtn" onClick={() => copyText(intent.receiver)}>{t('کپی', 'Copy')}</button></b></div>
+            <button type="button" className="uk-button uk-button-text of-profile-plainbtn" onClick={() => copyText(intent.receiver)}>{t('کپی', 'Copy')}</button></b></div>
           <div><span>{t('موجودی کیف پول', 'Wallet balance')}</span><b dir="ltr">{typeof balance === 'bigint' ? `${formatUnits(balance, intent.tokenDecimals)} ${intent.tokenSymbol || ''}` : '—'}</b></div>
           <div><span>{t('کارمزد تقریبی شبکه', 'Estimated network fee')}</span><b dir="ltr">{fee ? `≈ ${fee}` : '—'}</b></div>
           <div><span>{t('اعتبار درخواست تا', 'Request valid until')}</span><b dir="ltr">{new Date(intent.expiresAt).toLocaleTimeString()}</b></div>

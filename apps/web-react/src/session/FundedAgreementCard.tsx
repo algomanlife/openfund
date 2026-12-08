@@ -45,7 +45,7 @@ export default function FundedAgreementCard() {
       <span dir="ltr" className="of-mono">{r.challengeId.slice(0, 8)}</span>
       {r.signed
         ? <span className="of-agreement-ok">{t('امضا شد', 'Signed')} · {t('نسخه', 'version')} <bdi dir="ltr">{r.termsVersion}</bdi> · {r.signedAt ? new Date(r.signedAt).toLocaleDateString(locale === 'fa' ? 'fa-IR' : 'en-US') : ''}</span>
-        : <button type="button" className="of-profile-plainbtn" disabled={busy === r.challengeId} onClick={() => { void sign(r.challengeId) }}>{t('امضای توافق‌نامه', 'Sign the agreement')}</button>}
+        : <button type="button" className="uk-button uk-button-text of-profile-plainbtn" disabled={busy === r.challengeId} onClick={() => { void sign(r.challengeId) }}>{t('امضای توافق‌نامه', 'Sign the agreement')}</button>}
     </li>)}</ul>
     {error && <p role="alert" className="of-error">{error}</p>}
   </section>

@@ -554,7 +554,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   <input className="uk-input" id="of-coupon" dir="ltr" autoComplete="off" spellCheck={false} maxLength={40} value={couponInput}
                     onChange={e => { setCouponInput(e.target.value); setQuote(null); setCouponError(null); if (!e.target.value.trim()) setCouponParam(null) }}
                     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void applyCoupon() } }} />
-                  <button className="of-profile-plainbtn" disabled={busy || !couponInput.trim()} onClick={() => { void applyCoupon() }}>{t('اعمال', 'Apply')}</button>
+                  <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy || !couponInput.trim()} onClick={() => { void applyCoupon() }}>{t('اعمال', 'Apply')}</button>
                 </div>
                 {couponError && <p className="of-profile-error" role="alert">{couponError}</p>}
                 {couponPending && !couponError && !busy && <p className="of-checkout-status" role="status">{t('برای ادامه، کد تخفیف را اعمال کنید یا آن را پاک کنید.', 'Apply the coupon code, or clear it, to continue.')}</p>}
@@ -699,8 +699,8 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                 <p className="of-checkout-step">{t('۲. دقیقاً همین مبلغ از همین توکن را به آدرس خزانهٔ اوپن‌فاند در همین شبکه بفرست:', '2. Send exactly this amount of this token to the Openfund treasury address on this network:')}</p>
                 <div className="of-checkout-addr">
                   <code dir="ltr">{manualChain.receiver}</code>
-                  <button type="button" className="of-profile-plainbtn" onClick={() => copy(manualChain.receiver)}>{t('کپی', 'Copy')}</button>
-                  {manualChain.receiverExplorerUrl && <a className="of-profile-plainbtn" href={manualChain.receiverExplorerUrl} target="_blank" rel="noreferrer">{t('مشاهده در کاوشگر', 'View in explorer')} <DirArrow kind="external" /></a>}
+                  <button type="button" className="uk-button uk-button-text of-profile-plainbtn" onClick={() => copy(manualChain.receiver)}>{t('کپی', 'Copy')}</button>
+                  {manualChain.receiverExplorerUrl && <a className="uk-button uk-button-text of-profile-plainbtn" href={manualChain.receiverExplorerUrl} target="_blank" rel="noreferrer">{t('مشاهده در کاوشگر', 'View in explorer')} <DirArrow kind="external" /></a>}
                 </div>
                 {manualChain.correlation === 'sender' ? (
                   <p className="uk-alert of-co-note">{t('تراکنش باید از همان کیف پولی ارسال شود که با آن وارد شده‌ای', 'Send it from the same wallet you signed in with')} (<bdi dir="ltr">{session.user?.walletAddress ? session.user.walletAddress.slice(0, 6) + '…' + session.user.walletAddress.slice(-4) : ''}</bdi>){t('؛ انتقال از صرافی یا کیف پول دیگر به این سفارش منتسب نمی‌شود.', '. A transfer from an exchange or another wallet cannot be matched to this order.')}</p>
@@ -709,7 +709,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                     <p className="uk-alert of-co-note">{t('در سولانا، شناسهٔ سفارش زیر را حتماً در فیلد Memo تراکنش وارد کن؛ بدون آن، پرداخت به این سفارش منتسب نمی‌شود.', 'On Solana, put the order ID below in the transaction Memo. Without it, the payment cannot be matched to this order.')}</p>
                     <div className="of-checkout-addr">
                       <code dir="ltr">{payment.manual.memo}</code>
-                      <button type="button" className="of-profile-plainbtn" onClick={() => copy(payment.manual!.memo)}>{t('کپی Memo', 'Copy Memo')}</button>
+                      <button type="button" className="uk-button uk-button-text of-profile-plainbtn" onClick={() => copy(payment.manual!.memo)}>{t('کپی Memo', 'Copy Memo')}</button>
                     </div>
                   </>
                 )}
@@ -737,7 +737,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             {attemptError && <p className="of-profile-error" role="alert">{attemptError}</p>}
             <p className="of-co-muted">{t('این صفحه وضعیت پرداخت را از سرور می‌خواند؛ اگر صفحه را ببندی یا کیف پول قطع شود، پرداخت از دست نمی‌رود و با همین لینک می‌توانی برگردی.', 'This page reads the payment status from the server. If you close it or your wallet disconnects, the payment is not lost — come back with this link.')}</p>
             {order.lifecycle_state === 'awaiting_payment' && widget !== 'sent' && !payView?.status?.checking && (
-              <button className="of-profile-plainbtn" disabled={busy} onClick={() => { void cancelOrder() }}>{t('لغو سفارش', 'Cancel order')}</button>
+              <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy} onClick={() => { void cancelOrder() }}>{t('لغو سفارش', 'Cancel order')}</button>
             )}
           </div>
         )}
@@ -784,7 +784,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               <a className="uk-button uk-button-primary button" href={`/${locale}/prop/dashboard`}>{t('رفتن به داشبورد', 'Go to Dashboard')}</a>
               {labParam && qty > 1 && <a className="uk-button uk-button-primary button" href={`/${locale}/checkout?plan=${encodeURIComponent(planSlug)}&size=${size}&lab=${encodeURIComponent(labParam)}&qty=${qty - 1}`}>{pickFormat(locale, 'خرید حساب بعدی (${n} باقی‌مانده)', 'Buy the next account (${n} left)', { n: qty - 1 })}</a>}
               {receipt.invoice && <a className="uk-button uk-button-primary button" href={`${backendUrl()}/invoices/${receipt.invoice.id}`} target="_blank" rel="noreferrer">{t('دانلود فاکتور PDF', 'Download invoice PDF')}</a>}
-              <button className="of-profile-plainbtn" onClick={() => window.print()}>{t('چاپ رسید', 'Print receipt')}</button>
+              <button className="uk-button uk-button-text of-profile-plainbtn" onClick={() => window.print()}>{t('چاپ رسید', 'Print receipt')}</button>
             </div>
           </div>
         )}
