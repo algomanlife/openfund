@@ -193,7 +193,7 @@ encrypted and no redirect loop occurs.
 - `0.5c-1g` Postgres (0.5 CPU, 1 GB RAM): the plan production runs. `render.yaml` must name the plan production actually uses, because merging a `render.yaml` change syncs the Blueprint, and a sync applies this value (on 2026-12-08 a sync with the stale `0.1c-256mb` downgraded the database and caused two short outages).
 - Persistent disk (5GB) on `openfund-cms`: cannot downsize later; S3-compatible
   storage can replace it via `DIRECTUS_STORAGE_*` env vars without code changes.
-- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured services use paid starter plans.
+- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured plans match production: `openfund` on `pro` (2 CPU, 4 GB), `openfund-cms` and `openfund-backstage` on `starter`, `openfund-db` on `0.5c-1g`. Change a plan in the dashboard and in `render.yaml` together; a Blueprint sync applies the file.
 
 ### Integration audit corrections (2026-11-02)
 

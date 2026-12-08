@@ -106,7 +106,7 @@ services:
     name: openfund
     region: frankfurt
     runtime: node
-    plan: starter
+    plan: pro                 # 2 CPU / 4 GB, matches production (owner upgrade, 2026-12-08)
     numInstances: 1           # one existing engine/SSE process
     autoDeployTrigger: off
     healthCheckPath: /health
