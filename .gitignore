@@ -1,5 +1,5 @@
 .qa/
-node_modules/
+node_modules
 .calendar-python/
 publish-openfund/
 
