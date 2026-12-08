@@ -89,6 +89,26 @@ test('the signer matches the published AWS SigV4 presigned-URL example', () => {
   assert.equal(createMigrationStorage({ MIGRATION_STORAGE_ENDPOINT: 'http://s3.example.com', MIGRATION_STORAGE_BUCKET: 'b-1', MIGRATION_STORAGE_ACCESS_KEY_ID: 'AAAAAAAA', MIGRATION_STORAGE_SECRET_ACCESS_KEY: 'x'.repeat(20) }).configured, false, 'plain http only for local tests')
 })
 
+test('Cloudflare R2: no SSE header (R2 rejects it and encrypts at rest); other providers keep AES256', async () => {
+  const seen = []
+  const fetchImpl = async (url, init) => { seen.push({ url, headers: init.headers }); return new Response(null, { status: 200 }) }
+  const keys = { MIGRATION_STORAGE_BUCKET: 'openfund-migration', MIGRATION_STORAGE_ACCESS_KEY_ID: 'AAAAAAAAAAAA', MIGRATION_STORAGE_SECRET_ACCESS_KEY: 'x'.repeat(40), MIGRATION_STORAGE_PATH_STYLE: '1' }
+  const r2 = createMigrationStorage({ ...keys, MIGRATION_STORAGE_ENDPOINT: 'https://0123456789abcdef0123456789abcdef.eu.r2.cloudflarestorage.com', MIGRATION_STORAGE_REGION: 'auto' }, { fetchImpl })
+  assert.equal(r2.configured, true, "region 'auto' is accepted")
+  assert.equal(r2.encryption, 'provider')
+  await r2.put('migration/a/file.pdf', Buffer.from('x'), 'application/pdf')
+  assert.equal(seen[0].url, 'https://0123456789abcdef0123456789abcdef.eu.r2.cloudflarestorage.com/openfund-migration/migration/a/file.pdf')
+  assert.ok(!('x-amz-server-side-encryption' in seen[0].headers))
+  assert.match(seen[0].headers.Authorization, /\/auto\/s3\/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date,/)
+  const aws = createMigrationStorage({ ...keys, MIGRATION_STORAGE_ENDPOINT: 'https://s3.eu-central-1.amazonaws.com', MIGRATION_STORAGE_REGION: 'eu-central-1' }, { fetchImpl })
+  assert.equal(aws.encryption, 'AES256')
+  await aws.put('migration/a/file.pdf', Buffer.from('x'), 'application/pdf')
+  assert.equal(seen[1].headers['x-amz-server-side-encryption'], 'AES256')
+  /* a look-alike host is not treated as R2 */
+  const fake = createMigrationStorage({ ...keys, MIGRATION_STORAGE_ENDPOINT: 'https://r2.cloudflarestorage.com.example.com', MIGRATION_STORAGE_REGION: 'auto' }, { fetchImpl })
+  assert.equal(fake.encryption, 'AES256')
+})
+
 test('files are accepted by content, not by name: type, size and active PDF content', () => {
   assert.equal(validateEvidenceFile(png, 'image/png').ext, 'png')
   assert.equal(validateEvidenceFile(pdf, 'application/pdf').ext, 'pdf')
