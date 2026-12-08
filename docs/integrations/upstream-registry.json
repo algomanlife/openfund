@@ -197,21 +197,21 @@
       "name": "Directus (CMS)",
       "category": "cms",
       "upstream": "https://github.com/directus/directus",
-      "license": "BSL 1.1 for the Directus core (inventory note, not legal advice; confirm the licence terms of the pinned image)",
-      "version": "11.17.4",
+      "license": "BSL 1.1 for the Directus core (inventory note, not legal advice; confirm the licence terms of the pinned image; 12.x runs with the Open Innovation Grant licence key, docs/backstage/DIRECTUS_12_UPGRADE.md)",
+      "version": "12.7.0",
       "commit": null,
       "pins": [
         {
           "file": "render.yaml",
-          "pattern": "directus/directus:(11\\.17\\.4)"
+          "pattern": "directus/directus:(12\\.7\\.0)"
         },
         {
           "file": ".github/workflows/release.yml",
-          "pattern": "directus/directus:(11\\.17\\.4)"
+          "pattern": "directus/directus:(12\\.7\\.0)"
         },
         {
           "file": "infrastructure/directus/compose.yaml",
-          "pattern": "directus/directus:(11\\.17\\.4)"
+          "pattern": "directus/directus:(12\\.7\\.0)"
         }
       ],
       "locations": [
