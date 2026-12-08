@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Open Chart: Vela 0.11.2 (from 0.10.19) and `@luxalgo/vela-pinets` 0.3.6. Openfund's two chart patches re-apply cleanly, and no Openfund code needed changes for the upstream drawing-type notes. New upstream behaviour visible to traders: Long/Short Position boxes show trade progress (open, target hit, stopped), horizontal line and ray labels can be placed left, middle or right and above or below, and touch keeps working on Android in-app browsers after a lost finger. The built-in Support, Resistance, Projection, Demand and Supply styles leave the styles menu; existing drawings keep their look. Details: docs/integrations/VELA_UPGRADE.md.
+
 - Owner gates recorded (2026-12-08). docs/operations/PENDING_OWNER_ACTIONS.md marks done, with evidence:
   - Migration evidence storage: private Backblaze B2 bucket, prefix-limited key, `/migration/config` open, owner test upload seen in the bucket.
   - The production CMS schema apply (#347 closed, 29/29 public reads).
