@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { legacyAsset } from '../config/legacyAssets'
 import terminalTemplate from './terminal-body.html?raw'
 import { withBrandWordmark } from '../brand/wordmark'
 import { RainbowConnect } from '../wallet/RainbowConnect'
@@ -81,13 +82,13 @@ export default function Terminal() {
         STYLES.forEach(href => {
           const l = document.createElement('link')
           l.rel = 'stylesheet'
-          l.href = href
+          l.href = legacyAsset(href)
           l.dataset.page = 'terminal'
           document.head.appendChild(l)
         })
         SCRIPTS.forEach(src => {
           const s = document.createElement('script')
-          s.src = src
+          s.src = legacyAsset(src)
           s.async = false
           s.dataset.page = 'terminal'
           document.body.appendChild(s)

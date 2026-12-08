@@ -36,7 +36,7 @@
     ] },
     { "layer": "Data", "items": [
       { "name": "PostgreSQL", "version": "17", "logo": "postgresql", "color": "4169E1" },
-      { "name": "Directus", "version": "11.17.4", "logo": "directus", "color": "6644FF" }
+      { "name": "Directus", "version": "12.7.0", "logo": "directus", "color": "6644FF" }
     ] },
     { "layer": "On-chain records", "items": [
       { "name": "Arbitrum Sepolia", "version": "certificates and trade ledger", "logo": "arbitrum", "color": "28A0F0" },
