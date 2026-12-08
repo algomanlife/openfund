@@ -382,7 +382,7 @@
       "official_source": "https://github.com/vitejs/vite",
       "license": "MIT",
       "installed": {
-        "version": "8.4.0",
+        "version": "8.4.1",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "vite"
       },
