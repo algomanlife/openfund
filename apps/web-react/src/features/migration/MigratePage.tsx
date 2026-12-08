@@ -292,6 +292,7 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
   const [kind, setKind] = useState('funded_account'), [date, setDate] = useState(''), [amount, setAmount] = useState('')
   const [linkKind, setLinkKind] = useState('payout_certificate'), [url, setUrl] = useState(''), [chain, setChain] = useState('42161'), [hash, setHash] = useState(''), [linkDate, setLinkDate] = useState('')
   const file = useRef<HTMLInputElement>(null)
+  const f = (v: L, values: Record<string, string | number>) => pickFormat(locale, v.fa, v.en, values)
   const kinds: [string, L][] = [['funded_account', c.kFunded], ['statement', c.kStatement], ['recording', c.kRecording], ['payout_certificate', c.kCertificate]]
   const label = (k: string) => t(([...kinds, ['payout_tx', c.kTx]] as [string, L][]).find(([v]) => v === k)?.[1] ?? c.kFunded)
   const payout = ['statement', 'payout_certificate'].includes(kind)
@@ -308,7 +309,7 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
     <div className="mg-card">
       <h3>{t(c.checklist)}</h3>
       <div className="mg-progress" role="progressbar" aria-valuemin={0} aria-valuemax={2} aria-valuenow={Number(list.fundedAccount) + Number(list.payouts)}
-        aria-label={pickFormat(locale, c.progress.fa, c.progress.en, { a: new Intl.NumberFormat(intlLocale(locale)).format(Number(list.fundedAccount) + Number(list.payouts)), n: new Intl.NumberFormat(intlLocale(locale)).format(2) })}>
+        aria-label={f(c.progress, { a: new Intl.NumberFormat(intlLocale(locale)).format(Number(list.fundedAccount) + Number(list.payouts)), n: new Intl.NumberFormat(intlLocale(locale)).format(2) })}>
         <i style={{ ['--mg-p' as string]: (Number(list.fundedAccount) + Number(list.payouts)) / 2 }} />
       </div>
       <ul className="mg-checklist">
