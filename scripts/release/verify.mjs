@@ -36,7 +36,7 @@ export async function verifyRuntime({ baseUrl, cmsUrl, manifest: source, require
   if (frontend.version !== source.version || frontend.commit !== source.commit || frontend.frontend?.id !== source.frontend?.id)
     throw Error('Runtime verification: frontend manifest does not match the release version/commit/frontend id.');
   if (!cmsUrl) throw Error('Runtime verification requires the CMS URL for platform health.');
-  const cms = await fetchImpl(new URL('/server/health', cmsUrl), { signal: AbortSignal.timeout(20000) });
+  const cms = await fetchImpl(new URL('/server/ping', cmsUrl), { signal: AbortSignal.timeout(20000) });
   if (!cms.ok) throw Error(`Runtime verification: CMS health returned ${cms.status}.`);
   const { liveSiweSmoke, smokeDomains } = await (siwe ? Promise.resolve(siwe) : import('./live-siwe-smoke.mjs'));
   await liveSiweSmoke({ baseUrl, domains: siweDomains || smokeDomains() });

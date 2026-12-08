@@ -64,7 +64,7 @@ try {
   let verified=false;
   for(let i=0;i<30;i++){try{if(matches(await identities())){verified=true;break;}}catch{/* retry transient public reads */}if(i<29)await sleep(5000);}
   if(!verified)throw Error('Live frontend/backend differ from the verified candidate package.');
-  if(!(await fetch(new URL('/server/health',process.env.RELEASE_CMS_URL),{signal:AbortSignal.timeout(15000)})).ok)throw Error('CMS health check failed.');
+  if(!(await fetch(new URL('/server/ping',process.env.RELEASE_CMS_URL),{signal:AbortSignal.timeout(15000)})).ok)throw Error('CMS health check failed.');
   state={...state,status:'deployed',finishedAt:new Date().toISOString(),url:origin.origin,cms:'healthy'};
 }catch(error){state={...state,status:state.status==='deploying'?'failed_or_partial':'blocked',error:error.message};process.exitCode=1;}
 writeJson(report,state);console.log(JSON.stringify(state,null,2));

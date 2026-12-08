@@ -42,7 +42,7 @@ export const CASES = [
   /* a document navigation to an API path is not a page: not redirected either */
   { url: 'https://openfund.cloud/trading/state', statusNot: [301, 302, 307, 308] },
   { url: 'http://openfi.cloud/fa/home', status: 301, location: 'https://openfi.cloud/fa/home' },
-  { url: 'https://cms.openfi.cloud/server/health', status: 200 },
+  { url: 'https://cms.openfi.cloud/server/ping', status: 200 },
   { url: 'https://backstage.openfi.cloud/', statusNot: [301, 302, 307, 308, 502, 503] },
 ]
 export const RETIRED_ALIAS_CASES = ['openfi.live', 'www.openfi.live', 'iran.openfi.cloud', 'iran.openfund.cloud'].map(host => ({

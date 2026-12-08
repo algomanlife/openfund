@@ -85,7 +85,7 @@ pin and the content to the live service.
 2. **Image.** In Render, `openfund-cms` → *Settings* → *Image URL*:
    `docker.io/directus/directus:11.17.4`. Deploy. Directus runs its own
    migrations on start. Check: `GET <cms>/server/ping` returns `pong` and
-   `GET <cms>/server/health` returns `{"status":"ok"}`.
+   `GET <cms>/server/ping` returns `pong` (`/server/health` needs a token on Directus 12).
 3. **Visual-editor CSP.** Confirm `CONTENT_SECURITY_POLICY_DIRECTIVES__CHILD_SRC`
    from step 2 is set and redeploy. In Directus *Settings → Visual Editor
    URLs*, add `https://openfi.cloud/fa/` and `https://openfi.cloud/en/` (and

@@ -4,7 +4,7 @@ if (!process.env.CMS_PUBLIC_URL)
   throw Error('Publication requires RELEASE_DIRECTUS_URL.');
 const origin = runtimeCmsUrl(process.env, true);
 for (const route of [
-  '/server/health',
+  '/server/ping',
   '/items/ui_messages?fields=key,namespace,translations.language_code,translations.value&filter[status][_eq]=published&limit=1',
   '/items/home_content?fields=status,translations.language_code,translations.headline',
 ]) {

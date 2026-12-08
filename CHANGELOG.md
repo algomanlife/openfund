@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- CMS: Directus 12.7.0 (from 11.17.4) with the Open Innovation Grant licence the owner obtained on 2026-12-08 (OF-2026-11-11). `render.yaml`, the local compose file, CI and the release workflow use 12.7.0. CI and the release boot it with the `DIRECTUS_LICENSE_KEY` repository secret, and every Directus job stops with a clear error without it. The Blueprint validator requires the `LICENSE_KEY` secret slot on 12.x and keeps the 11.x compensating controls (cache off, import deny list, upload allow list, WebSockets off) as defence in depth. Merging deploys the CMS through the Blueprint sync: follow docs/backstage/DIRECTUS_12_UPGRADE.md (backup, inventory, Render `LICENSE_KEY`, then merge and verify).
+- CMS: Directus 12.7.0 (from 11.17.4) with the Open Innovation Grant licence the owner obtained on 2026-12-08 (OF-2026-11-11). `render.yaml`, the local compose file, CI and the release workflow use 12.7.0. CI and the release boot it with the `DIRECTUS_LICENSE_KEY` repository secret, and every Directus job stops with a clear error without it. The Blueprint validator requires the `LICENSE_KEY` secret slot on 12.x and keeps the 11.x compensating controls (cache off, import deny list, upload allow list, WebSockets off) as defence in depth. Merging deploys the CMS through the Blueprint sync: follow docs/backstage/DIRECTUS_12_UPGRADE.md (backup, inventory, Render `LICENSE_KEY`, then merge and verify). The release scripts and the Cloudflare public check probe the CMS on `/server/ping`, since `/server/health` needs a token on 12.
 - Repository refresh for v0.10.2 (docs only): status, CHANGELOG, README release paragraph and the gallery re-captured from production at `9c0d029`.
 
 ## v0.10.2 — 2026-12-08

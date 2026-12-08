@@ -92,6 +92,7 @@ enforcement never deletes data.
   before saving, and `<div>` wrappers are dropped on edit.
 - Telemetry to `telemetry.directus.com` cannot be disabled on Core. Grant
   tiers may allow it; outbound access is expected either way.
-- `/server/health` needs a token. Render and the release probes already use
-  `/server/ping`.
+- `/server/health` needs a token. Render, `release.yml`, the release scripts
+  (`build.mjs`, `check-public-cms.mjs`, `verify.mjs`, `deploy.mjs`,
+  `deploy-candidate.mjs`) and the Cloudflare public check use `/server/ping`.
 - `IP_TRUST_PROXY` defaults to `false` on 12. `render.yaml` sets it to `true`.

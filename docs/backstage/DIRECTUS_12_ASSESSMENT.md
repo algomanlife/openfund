@@ -126,7 +126,7 @@ Compiled from the official release notes and breaking-changes page.
 | Change (version) | Openfund impact | Action |
 | :--- | :--- | :--- |
 | Licence enforcement, Core limits (12.0.0) | **Blocking** (see above) | Decision A |
-| `/server/health` requires a token (12.0.0) | Render health check and `release.yml` curl probes | `/server/ping` (done for Render and `release.yml`) |
+| `/server/health` requires a token (12.0.0) | Render health check and `release.yml` curl probes | `/server/ping` (done for Render, `release.yml`, the release scripts and the Cloudflare public check) |
 | `IP_TRUST_PROXY` default `false` (12.0.0) | Client IP behind Render | Set explicitly (done) |
 | Node.js 26 minimum (12.6.0) | CMS image only | Image already ships Node 26.13.0; do not run the npm package on Node 22 |
 | Published items in versioned collections are locked; `?version=main` becomes `published` (12.0.0) | Openfund collections do not enable content versioning | Re-check if versioning is enabled later |
