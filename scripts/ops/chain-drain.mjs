@@ -46,7 +46,7 @@ const md = new Market(), engine = new Engine(pool, md)
 try {
   const { rows: [{ n }] } = await pool.query('SELECT count(*)::int n FROM chain_records')
   if (n !== 0) throw Error('Refuse a database that already holds chain records')
-  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('drain fixture', now() - interval '30 days', now() + interval '14 days', 0, 'load')`)
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '30 days', now() + interval '14 days', 0, 'load')`)
   const plan = (await pool.query(`INSERT INTO challenge_plans (slug,name,configuration) VALUES ('standard',$1,$2) ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name RETURNING id`,
     [PLAN_SEEDS[0].name, JSON.stringify(PLAN_SEEDS.find(p => p.slug === 'standard').configuration)])).rows[0]
   /* ten accounts, `trades` round trips spread over them */

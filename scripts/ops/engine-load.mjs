@@ -65,8 +65,9 @@ const ms = t => Math.round(Number(process.hrtime.bigint() - t) / 1e5) / 10;
 const users = [], accounts = [];
 const plans = {};
 if (kind === 'challenge') {
-  /* synthetic verified coverage without events: the news rule is evaluated, never hit */
-  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('load fixture', now() - interval '30 days', now() + interval '14 days', 0, 'load')`);
+  /* synthetic verified coverage without events: the news rule is evaluated, never hit.
+     The rules read only the automatic feed's coverage (conduct.js RULE_SOURCE, ADR 0079). */
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '30 days', now() + interval '14 days', 0, 'load')`);
   const { PLAN_SEEDS } = await import(path.join(root, 'apps/backend/plan-catalog.js'));
   for (const p of PLAN_SEEDS) plans[p.slug] = (await pool.query(`INSERT INTO challenge_plans (slug,name,configuration) VALUES ($1,$2,$3)
     ON CONFLICT (slug) DO UPDATE SET name=EXCLUDED.name RETURNING id, configuration`, [p.slug, p.name, JSON.stringify(p.configuration)])).rows[0];
