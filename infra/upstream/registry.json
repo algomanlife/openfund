@@ -382,7 +382,7 @@
       "official_source": "https://github.com/vitejs/vite",
       "license": "MIT",
       "installed": {
-        "version": "8.4.0",
+        "version": "8.4.1",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "vite"
       },
@@ -543,7 +543,7 @@
       "official_source": "https://github.com/wevm/viem",
       "license": "MIT",
       "installed": {
-        "version": "2.58.8",
+        "version": "2.58.10",
         "lockfile": "apps/backend/package-lock.json",
         "package": "viem"
       },
