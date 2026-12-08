@@ -118,7 +118,14 @@ export default function TerminalShell({ product }: { product: Product }) {
       const items = [...top.children].filter(shown);
       const needed = items.reduce((sum, el) => sum + contentWidth(el), 0) + gap * Math.max(0, items.length - 1);
       const nav = top.querySelector<HTMLElement>("#terminal-navigation");
-      if (needed > top.clientWidth - pad + 1 || spills(nav) || spills(top)) root.classList.add("of-nav-collapsed");
+      /* any tab or "More" outside the row's band means the row broke (a
+         wrapped or pushed-down item does not spill sideways) */
+      const band = top.getBoundingClientRect();
+      const offRow = !!nav && [...nav.children].filter(shown).some(el => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 && (box.top < band.top - 1 || box.bottom > band.bottom + 1);
+      });
+      if (needed > top.clientWidth - pad + 1 || spills(nav) || spills(top) || offRow) root.classList.add("of-nav-collapsed");
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
     /* Re-measure whenever any header item changes width, not only the row:

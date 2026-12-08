@@ -214,11 +214,11 @@ async function realThemeClicks(browser) {
     }
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     await page.goto(`${BASE}/fa/home`);
-    await page.locator('.solar-gateway .solar-actions .button').last().waitFor();
+    await page.locator('.solar-gateway .solar-actions .solar-product').last().waitFor();
     await page.evaluate(() => document.fonts.ready);
     check('Persian Home has no footer', await page.locator('footer').count() === 0);
     check('Persian Home has no Instagram promo', await page.locator('.instagram-community').count() === 0);
-    check('Persian Home is the one-screen gateway with three actions', await page.locator('.solar-actions .button').count() === 3 &&
+    check('Persian Home is the one-screen gateway with the four product tiles', await page.locator('.solar-actions .solar-product').count() === 4 &&
       await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1));
     await shot(page, 'home-fa', '/fa/home');
     await page.close();
@@ -228,13 +228,13 @@ async function realThemeClicks(browser) {
       const ready = await englishHome.waitForFunction(() => {
         const state = {
           path: location.pathname, lang: document.documentElement.lang,
-          actions: document.querySelectorAll('.solar-actions .button').length,
+          actions: document.querySelectorAll('.solar-actions .solar-product').length,
           footers: document.querySelectorAll('footer').length,
         };
-        return state.lang === 'en' && state.footers === 0 && state.actions === 3 ? state : false;
+        return state.lang === 'en' && state.footers === 0 && state.actions === 4 ? state : false;
       }, null, { timeout: 30000 });
       const homeState = await ready.jsonValue();
-      check(`English Home shows the gateway without a footer: ${JSON.stringify(homeState)}`, homeState.actions === 3 && homeState.footers === 0);
+      check(`English Home shows the gateway without a footer: ${JSON.stringify(homeState)}`, homeState.actions === 4 && homeState.footers === 0);
     } finally { await englishHome.close(); }
     // These are direct-entry checks, not transition checks. Isolate each entry
     // from the preceding legacy Landing teardown's scheduled document reload.

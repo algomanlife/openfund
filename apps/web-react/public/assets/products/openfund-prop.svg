@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Openfund Prop mark: the Open Trade family. Half of the Openfund "O"; the
+       other half holds three rising steps, the challenge phases that lead to a
+       funded account, with a lit node on the last step. Open Trade draws that
+       half with lotus petals, Open Bot with circuit traces and Open Chart with
+       a price line over a filled area; Prop is the only mark built of solid
+       blocks, so the four read apart at 16 px. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1f1d"/>
+      <stop offset="1" stop-color="#0a0c0b"/>
+    </linearGradient>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="762">
+      <stop offset="0" stop-color="#a8f3d1"/>
+      <stop offset="1" stop-color="#5ad49c"/>
+    </linearGradient>
+    <!-- the open (right) half of the O -->
+    <clipPath id="half"><path d="M512 262 A250 250 0 0 1 512 762 Z"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="185" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <!-- the three phases (evaluation, verification, funded) as rising steps
+       that fill the open half; the rim of the O closes over their edge -->
+  <g clip-path="url(#half)">
+    <rect x="550" y="590" width="50" height="200" rx="14" fill="url(#mint)" fill-opacity="0.45"/>
+    <rect x="616" y="500" width="50" height="290" rx="14" fill="url(#mint)" fill-opacity="0.72"/>
+    <rect x="682" y="408" width="50" height="382" rx="14" fill="url(#mint)"/>
+  </g>
+  <path d="M512.0 762.0 A250 250 0 0 1 512.0 262.0" fill="none" stroke="url(#mint)" stroke-width="96"/>
+</svg>

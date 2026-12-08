@@ -26,13 +26,13 @@ type Tab = { id: number; symbol: string; timeframe: string }
 type Snapshot = { tabs: Tab[]; active: number; max: number; status: string; thumbs?: Record<number, Thumb> }
 type ChartApi = { add(symbol?: string): void; close(id: number): void; move(id: number, toIndex: number): void; activate(id: number): void; setSymbol(symbol: string): void; refresh(): void }
 
-const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
+const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/timeframe-menu.js', 'legacy/open-chart.js']
 
 /** the chart document (same-origin srcdoc; all data through a JSON island) */
 export function openChartDocument({ base, locale, theme }: { base: string; locale: string; theme: string }) {
   const safe = (x: unknown) => JSON.stringify(x).replaceAll('<', '\\u003c')
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-  return `<!doctype html><html lang="en" dir="ltr" data-locale="${esc(locale)}" data-theme="${theme === 'light' ? 'light' : 'dark'}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><base href="${esc(base)}"><link rel="stylesheet" href="legacy/open-chart.css"></head><body>`
+  return `<!doctype html><html lang="en" dir="ltr" data-locale="${esc(locale)}" data-theme="${theme === 'light' ? 'light' : 'dark'}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><base href="${esc(base)}"><link rel="stylesheet" href="legacy/open-chart.css"><link rel="stylesheet" href="legacy/chart-shared.css"></head><body>`
     /* the market logos (symbol-logos.json) feed the chart legend's symbol avatar */
     + `<script type="application/json" id="oc-boot-data">${safe({ locale, logos })}</script>`
     + `<div id="oc-chart" class="oc-chart" dir="ltr"></div>`

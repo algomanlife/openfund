@@ -18,8 +18,8 @@ function load(path) {
 const read = path => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
 const products = load('../src/features/navigation/products.ts')
 
-test('the switcher lists Open Bot, Open Trade and Open Chart, each with its own mark', () => {
-  assert.deepEqual(products.OPENFUND_PRODUCTS.map(p => p.name), ['Open Bot', 'Open Trade', 'Open Chart'])
+test('the switcher lists Openfund Prop, Open Chart, Open Trade and Open Bot, each with its own mark', () => {
+  assert.deepEqual(products.OPENFUND_PRODUCTS.map(p => p.name), ['Openfund Prop', 'Open Chart', 'Open Trade', 'Open Bot'])
   for (const p of products.OPENFUND_PRODUCTS) {
     assert.ok(existsSync(new URL(`../public/assets/products/${p.id}.svg`, import.meta.url)), p.id)
     assert.ok(p.description.en && p.description.fa, `${p.id} copy`)
@@ -27,7 +27,8 @@ test('the switcher lists Open Bot, Open Trade and Open Chart, each with its own 
 })
 
 test('each product opens its page on this site', () => {
-  const [bot, trade, chart] = products.OPENFUND_PRODUCTS
+  const [prop, chart, trade, bot] = products.OPENFUND_PRODUCTS
+  assert.equal(products.productHref(prop, 'fa'), '/fa/challenges', 'Prop opens the challenges page')
   assert.equal(products.productHref(bot, 'fa'), '/fa/open-bot')
   assert.equal(products.productHref(bot, 'en'), '/en/open-bot')
   assert.equal(products.productHref(bot, 'ar'), '/en/open-bot', 'a fa/en publication')

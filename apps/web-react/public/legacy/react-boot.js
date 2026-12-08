@@ -16,6 +16,22 @@
   global.ofLang = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de'].indexOf(data.locale) >= 0 ? data.locale : 'en';
   global.ofCmsTerminal = data.translations || {};
   global.__ofTerminalConfig = { product: data.product === 'perpetual' ? 'perpetual' : 'prop', syntheticMarketData: false };
+  /* market logo of a Vela ticker for the chart legend (gains-adapter.js
+     resolveSymbolIcon), the same table and rules as Open Chart
+     (open-chart-boot.js): coin logos, brand marks and, for currency pairs,
+     the base flag with the quote flag in the fragment (vela-bridge.js). */
+  var logos = data.logos && typeof data.logos === 'object' ? data.logos : {};
+  var logoTable = function (name) { return logos[name] && typeof logos[name] === 'object' ? logos[name] : {}; };
+  var safeLogo = function (p) { return typeof p === 'string' && /^[a-z0-9/_.-]+\.svg$/i.test(p) ? p : null; };
+  global.__ofSymbolLogo = function (ticker) {
+    var parts = String(ticker || '').replace(/^(?:gains|openoracle):/, '').split('/');
+    var base = (parts[0] || '').replace(/_\d+$/, '').toUpperCase(), quote = (parts[1] || '').toUpperCase();
+    var flags = logoTable('flags');
+    var a = safeLogo(flags[base]), b = safeLogo(flags[quote]);
+    if (a && b) return 'assets/symbols/' + a + '#pair=' + b;
+    var file = safeLogo(logoTable('crypto')[base]) || safeLogo(logoTable('brands')[base]);
+    return file ? 'assets/symbols/' + file : undefined;
+  };
 
   /* fallback adapter when no account data is available (guest / error) */
   var unavailableAccountAdapter = {

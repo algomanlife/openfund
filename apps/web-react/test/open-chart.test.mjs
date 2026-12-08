@@ -90,7 +90,7 @@ test('the bridge lets a host replace storage and the toolbar; the terminal keeps
 
 test('the chart document loads the chart chain in order and keeps data in a JSON island', () => {
   const page = read('../src/features/open-chart/OpenChartWorkspace.tsx')
-  const order = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/open-chart.js']
+  const order = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy/chart-workspace.js', 'assets/vela-workspace.global.min.js', 'legacy/vela-bridge.js', 'legacy/timeframe-menu.js', 'legacy/open-chart.js']
   const scripts = page.match(/const SCRIPTS = \[([^\]]+)\]/)[1]
   assert.deepEqual(scripts.match(/'[^']+'/g).map(s => s.slice(1, -1)), order)
   assert.match(page, /replaceAll\('<', '\\\\u003c'\)/, 'the island cannot close its script tag')
@@ -177,13 +177,17 @@ test('Open Chart is routed in every locale and reachable from the switcher and t
 })
 
 test('timeframes: the reference grid, any typed count, pinned per wallet', () => {
-  const app = read('../public/legacy/open-chart.js')
+  /* one menu for Open Chart and the terminal chart (owner reports 2026-12-08) */
+  const open = read('../public/legacy/open-chart.js'), app = read('../public/legacy/timeframe-menu.js'), terminal = read('../public/legacy/terminal.js')
   /* owner reference 2026-12-07: MINUTES 1m 5m 15m 30m · HOURS 1h 2h 4h · DAYS AND UP 1D 1W 1M */
-  assert.match(app, /const TIMEFRAMES = \['1', '5', '15', '30', '60', '120', '240', 'D', 'W', 'M'\]/)
-  assert.match(app, /W\.saveDoc\('timeframes'/, "Shift+Enter pins a typed timeframe to the wallet's menu")
-  assert.match(app, /useTyped\(typed, pin\)/, 'Enter charts it, Shift+Enter charts and pins')
+  assert.match(app, /const PRESETS = \['1', '5', '15', '30', '60', '120', '240', 'D', 'W', 'M'\]/)
+  for (const host of [open, terminal]) {
+    assert.match(host, /W\.saveDoc\('timeframes'/, "Shift+Enter pins a typed timeframe to the wallet's menu")
+    assert.match(host, /(OpenfundTimeframes|TFM)\.install\(\{/, 'both charts install the shared menu')
+  }
+  assert.match(app, /closeThenApply\(list, \(\) => apply\(tf, pin\)\)/, 'the menu closes before the value is charted')
   assert.match(app, /chart it[\s\S]*chart and pin[\s\S]*move/, 'the key hints under the grid')
-  assert.match(read('../public/legacy/open-chart.css'), /ul\.vela-menu\.oc-tf-grid\{display:grid;grid-template-columns:repeat\(4,/)
+  assert.match(read('../public/legacy/chart-shared.css'), /ul\.vela-menu\.oc-tf-grid\{display:grid;grid-template-columns:repeat\(4,/)
   assert.match(app, /Type any timeframe: 22m, 3h, 2D/)
   const adapter = read('../public/legacy/gains-adapter.js')
   assert.match(adapter, /minutes > 30 \* 1440/, 'typed timeframes stop at 30 days')
