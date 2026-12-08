@@ -103,7 +103,8 @@
     "test:browser:migration-flight": "node e2e/test-migration-flight.cjs",
     "launch:check": "node scripts/ops/launch-check.mjs",
     "ops:chain-latency": "node scripts/ops/chain-latency.mjs",
-    "ops:identity": "node scripts/ops/identity.mjs"
+    "ops:identity": "node scripts/ops/identity.mjs",
+    "ops:cms-reads": "node scripts/ops/cms-public-read-check.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

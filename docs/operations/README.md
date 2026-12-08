@@ -1,5 +1,7 @@
 # Operations: monitoring, reporting and incident handling
 
+Open gates that only the owner can clear: [Pending owner actions](PENDING_OWNER_ACTIONS.md).
+
 This page lists what exists today for running Openfund in production and
 names the gaps. It does not claim alerting or monitoring that is not
 configured.
@@ -12,6 +14,7 @@ configured.
 | Running build identity | `GET /version` | Backend and frontend version and commit must match (`status: matched`). This is the deployment authority ([Releases](../deployment/RELEASES.md#version-authority-hierarchy)) |
 | Payments readiness | `GET /purchases/plans` → `paymentsEnabled` | `false` until the payment configuration is complete |
 | On-chain records | `GET /chain/status` | Worker enabled, operator balance (`lowBalance`) and the queue (`pending`, `confirmed`, `failed`) — [runbook](CHAIN_RECORDS.md), [ADR 0063](../decisions/0063-on-chain-certificates-and-trade-ledger.md) |
+| Public CMS reads | `npm run ops:cms-reads -- https://openfi.cloud`; workflow *CMS public read check* (daily, on demand) | Read-only; fails when a collection or field the public pages query is not served live (403/503 or a snapshot fallback) — [runbook](CMS_SCHEMA_APPLY.md), issue #347 |
 | Logs | Render service logs (`render logs`) | Errors are logged without secrets. Payment attempts and DePay deliveries are stored in the database, not only in logs |
 
 ## Payment operations

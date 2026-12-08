@@ -22,7 +22,7 @@ repository secret, and every job has read-only `contents` permission.
 | Release SBOM | `release.yml` → `package`; `publish.mjs` | Release | **Required**: a CycloneDX SBOM of the extracted release archive, checked by `sbom-check.mjs` and attached to the GitHub Release |
 | Database role isolation and Directus controls | `ci.yml` → `CMS security` | PR, `main`, nightly | **Blocking** ([database roles](DATABASE_ROLES.md)) |
 | Protocol activation block | `scripts/ci/protocol-dormant.test.mjs` | PR (`changes` job) | **Blocking** |
-| CodeQL | Default setup | PR, `main` | Unchanged |
+| CodeQL | Default setup | PR, `main` | Unchanged; per-alert decisions in [CODEQL_TRIAGE.md](CODEQL_TRIAGE.md) |
 | gitleaks | `ci.yml` → `secrets`; release secret scan | PR, `main`, release | Unchanged and blocking. `.gitleaksignore` holds only reviewed commit fingerprints |
 | Production dependency gate | `ci.yml` → `audit-production` | PR, `main`, nightly | Unchanged and blocking |
 
