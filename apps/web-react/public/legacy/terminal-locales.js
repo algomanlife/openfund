@@ -9,6 +9,7 @@
   'use strict';
   global.OpenfundTerminalLocales = {
     ar: {
+      'mtab.label': 'علامات تبويب الرسم البياني', 'mtab.new': 'علامة تبويب رسم بياني جديدة', 'mtab.close': 'إغلاق',
       'ctab.funding': 'التمويل', 'ctab.details': 'التفاصيل', 'fund.loading': 'جارٍ تحميل بيانات السوق…', 'fund.unavailable': 'بيانات السوق غير متاحة.', 'fund.retry': 'إعادة المحاولة', 'fund.long': 'شراء', 'fund.short': 'بيع', 'fund.borrowing': 'الاقتراض', 'fund.perHour': 'في الساعة', 'fund.perYear': 'سنويًا', 'fund.oi': 'الفائدة المفتوحة', 'fund.skew': 'الانحراف', 'fund.longs': 'المراكز الشرائية', 'fund.shorts': 'المراكز البيعية', 'fund.range': 'النطاق', 'fund.interval': 'الفاصل', 'fund.series': 'الجهة', 'fund.annualized': 'سنوي', 'fund.r1d': 'يوم', 'fund.r1w': 'أسبوع', 'fund.r1m': 'شهر', 'fund.r3m': '3 أشهر', 'fund.availableFrom': 'البيانات متاحة منذ', 'fund.noSamples': 'لا توجد عينات بعد: يبدأ السجل مع أول عينة كل ساعة.', 'fund.source': 'بيانات السوق من Open Oracle', 'fund.sampled': 'يُسجَّل السجل كل ساعة بواسطة Openfund', 'fund.chart': 'مخطط معدل التمويل', 'det.spec': 'مواصفات السوق في Open Oracle', 'det.limits': 'حدود حسابك في Openfund', 'det.market': 'السوق', 'det.status': 'الحالة', 'det.open': 'مفتوح', 'det.closed': 'مغلق', 'det.minLev': 'أدنى رافعة', 'det.maxLev': 'أقصى رافعة', 'det.minCollateral': 'أدنى ضمان', 'det.minPosition': 'أدنى حجم مركز', 'det.openFee': 'رسوم الفتح', 'det.closeFee': 'رسوم الإغلاق', 'det.spread': 'الفارق', 'det.collaterals': 'الضمانات المقبولة', 'det.margin': 'نمط الهامش', 'det.isolated': 'معزول', 'det.cross': 'متقاطع', 'det.propMax': 'حد الرافعة في سياسة Prop', 'det.effective': 'أقصى رافعة مسموح بها', 'det.ofSpread': 'فارق Openfund', 'det.ofSlippage': 'الانزلاق السعري', 'det.ofStops': 'وقف الخسارة وجني الربح', 'det.ofStopsValue': 'يُنفَّذ عند مستواك تمامًا', 'det.guarantee': 'ضمان التنفيذ على كل حسابات Openfund، حتى أثناء الأخبار.', 'det.planNote': 'قد تحدد خطة التحدي حدًا أدنى؛ يُطبَّق دائمًا الحد الأكثر صرامة.', 'det.perpNote': 'تتبع حسابات Perpetual حدود السوق المنشورة في Open Oracle.',
       'nav.trade': 'تداول', 'nav.markets': 'الأسواق', 'nav.portfolio': 'المحفظة', 'nav.more': 'المزيد', 'nav.notifications': 'الإشعارات',
       'st.last': 'آخر سعر', 'st.oracle': 'المؤشر', 'st.change': 'تغيّر 24 ساعة', 'st.high': 'أعلى 24 ساعة', 'st.low': 'أدنى 24 ساعة',
@@ -84,6 +85,7 @@
       'boot.loading': 'جارٍ الاتصال ببيانات السوق…', 'boot.failed': 'تعذّر تحميل بيانات السوق.', 'boot.retry': 'إعادة المحاولة'
     },
     ru: {
+      'mtab.label': 'Вкладки графика', 'mtab.new': 'Новая вкладка графика', 'mtab.close': 'Закрыть',
       'ctab.funding': 'Фандинг', 'ctab.details': 'Детали', 'fund.loading': 'Загрузка рыночных данных…', 'fund.unavailable': 'Рыночные данные недоступны.', 'fund.retry': 'Повторить', 'fund.long': 'Лонг', 'fund.short': 'Шорт', 'fund.borrowing': 'Заимствование', 'fund.perHour': 'в час', 'fund.perYear': 'в год', 'fund.oi': 'Открытый интерес', 'fund.skew': 'Перекос', 'fund.longs': 'Лонги', 'fund.shorts': 'Шорты', 'fund.range': 'Период', 'fund.interval': 'Интервал', 'fund.series': 'Сторона', 'fund.annualized': 'Годовая ставка', 'fund.r1d': '1Д', 'fund.r1w': '1Н', 'fund.r1m': '1М', 'fund.r3m': '3М', 'fund.availableFrom': 'Данные доступны с', 'fund.noSamples': 'Пока нет данных: история начнётся с первого почасового замера.', 'fund.source': 'Рыночные данные от Open Oracle', 'fund.sampled': 'история записывается Openfund ежечасно', 'fund.chart': 'График ставки фандинга', 'det.spec': 'Спецификация рынка Open Oracle', 'det.limits': 'Лимиты вашего счёта Openfund', 'det.market': 'Рынок', 'det.status': 'Статус', 'det.open': 'Открыт', 'det.closed': 'Закрыт', 'det.minLev': 'Минимальное плечо', 'det.maxLev': 'Максимальное плечо', 'det.minCollateral': 'Минимальный залог', 'det.minPosition': 'Минимальный размер позиции', 'det.openFee': 'Комиссия за открытие', 'det.closeFee': 'Комиссия за закрытие', 'det.spread': 'Спред', 'det.collaterals': 'Принимаемый залог', 'det.margin': 'Режим маржи', 'det.isolated': 'Изолированная', 'det.cross': 'Кросс', 'det.propMax': 'Лимит плеча политики Prop', 'det.effective': 'Максимально допустимое плечо', 'det.ofSpread': 'Спред Openfund', 'det.ofSlippage': 'Проскальзывание', 'det.ofStops': 'Стоп-лосс и тейк-профит', 'det.ofStopsValue': 'Исполняются точно на вашем уровне', 'det.guarantee': 'Гарантия исполнения на всех счетах Openfund, в том числе во время новостей.', 'det.planNote': 'План челленджа может задать более низкий лимит; всегда действует самый строгий.', 'det.perpNote': 'Счета Perpetual следуют лимитам рынка, опубликованным Open Oracle.',
       'nav.trade': 'Торговля', 'nav.markets': 'Рынки', 'nav.portfolio': 'Портфель', 'nav.more': 'Ещё', 'nav.notifications': 'Уведомления',
       'st.last': 'Последняя', 'st.oracle': 'Индекс', 'st.change': 'Изм. 24ч', 'st.high': 'Макс. 24ч', 'st.low': 'Мин. 24ч',
@@ -159,6 +161,7 @@
       'boot.loading': 'Подключение к рыночным данным…', 'boot.failed': 'Не удалось загрузить рыночные данные.', 'boot.retry': 'Повторить'
     },
     'zh-CN': {
+      'mtab.label': '图表标签页', 'mtab.new': '新建图表标签页', 'mtab.close': '关闭',
       'ctab.funding': '资金费率', 'ctab.details': '详情', 'fund.loading': '正在加载市场数据…', 'fund.unavailable': '市场数据不可用。', 'fund.retry': '重试', 'fund.long': '多头', 'fund.short': '空头', 'fund.borrowing': '借贷', 'fund.perHour': '每小时', 'fund.perYear': '每年', 'fund.oi': '未平仓量', 'fund.skew': '偏斜', 'fund.longs': '多头', 'fund.shorts': '空头', 'fund.range': '范围', 'fund.interval': '间隔', 'fund.series': '方向', 'fund.annualized': '年化', 'fund.r1d': '1天', 'fund.r1w': '1周', 'fund.r1m': '1月', 'fund.r3m': '3月', 'fund.availableFrom': '数据起始于', 'fund.noSamples': '暂无样本：历史将从第一个每小时样本开始。', 'fund.source': '市场数据来自 Open Oracle', 'fund.sampled': '历史由 Openfund 每小时采样', 'fund.chart': '资金费率图表', 'det.spec': 'Open Oracle 市场规格', 'det.limits': '您的 Openfund 账户限制', 'det.market': '市场', 'det.status': '状态', 'det.open': '开放', 'det.closed': '关闭', 'det.minLev': '最低杠杆', 'det.maxLev': '最高杠杆', 'det.minCollateral': '最低保证金', 'det.minPosition': '最小仓位', 'det.openFee': '开仓费', 'det.closeFee': '平仓费', 'det.spread': '点差', 'det.collaterals': '可用抵押品', 'det.margin': '保证金模式', 'det.isolated': '逐仓', 'det.cross': '全仓', 'det.propMax': 'Prop 政策杠杆上限', 'det.effective': '允许的最高杠杆', 'det.ofSpread': 'Openfund 点差', 'det.ofSlippage': '滑点', 'det.ofStops': '止损和止盈', 'det.ofStopsValue': '在您设定的价位精确成交', 'det.guarantee': '所有 Openfund 账户均享执行保障，新闻发布期间同样适用。', 'det.planNote': '您的挑战计划可能设定更低的限制；始终适用最严格的限制。', 'det.perpNote': '永续账户遵循 Open Oracle 公布的市场限制。',
       'nav.trade': '交易', 'nav.markets': '市场', 'nav.portfolio': '投资组合', 'nav.more': '更多', 'nav.notifications': '通知',
       'st.last': '最新价', 'st.oracle': '指数价', 'st.change': '24小时涨跌', 'st.high': '24小时最高', 'st.low': '24小时最低',
@@ -824,6 +827,9 @@ global.OpenfundTerminalLocales["es"] = {
  "sz.lotsLabel": "Lotes",
  "pos.entry": "Precio de entrada",
  "ctab.chart": "Gráfico",
+ "mtab.label": "Pestañas del gráfico",
+ "mtab.new": "Nueva pestaña de gráfico",
+ "mtab.close": "Cerrar",
  "ctab.news": "Noticias e info",
  "qt.aria": "Operación rápida",
  "qt.buy": "Comprar",
@@ -1276,6 +1282,9 @@ global.OpenfundTerminalLocales["fr"] = {
  "sz.lotsLabel": "Lots",
  "pos.entry": "Prix d'entrée",
  "ctab.chart": "Graphique",
+ "mtab.label": "Onglets du graphique",
+ "mtab.new": "Nouvel onglet de graphique",
+ "mtab.close": "Fermer",
  "ctab.news": "Actualités et infos",
  "qt.aria": "Trade rapide",
  "qt.buy": "Acheter",
@@ -1728,6 +1737,9 @@ global.OpenfundTerminalLocales["de"] = {
  "sz.lotsLabel": "Lot",
  "pos.entry": "Einstiegspreis",
  "ctab.chart": "Chart",
+ "mtab.label": "Chart-Tabs",
+ "mtab.new": "Neuer Chart-Tab",
+ "mtab.close": "Schließen",
  "ctab.news": "News & Infos",
  "qt.aria": "Schnellhandel",
  "qt.buy": "Kaufen",

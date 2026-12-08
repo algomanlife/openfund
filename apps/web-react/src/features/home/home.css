@@ -56,8 +56,9 @@ html.of-gateway-locked.has-bitpin-ticker body { padding-bottom: 0; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .solar-gateway .solar-product {
-  display: grid; justify-items: center; gap: 6px; width: clamp(68px, 9vw, 96px);
-  padding: 6px 4px 4px; border-radius: 18px; text-decoration: none; color: #e6fff3;
+  /* sized by the longest name ("Openfund Prop"), never narrower than the icon row */
+  display: grid; justify-items: center; gap: 6px; width: auto; min-width: clamp(68px, 8vw, 92px);
+  padding: 6px 8px 4px; border-radius: 18px; text-decoration: none; color: #e6fff3;
   transition: transform .18s ease, background .18s ease;
 }
 /* the mark has its own rounded square; a mint halo lifts it on hover */
@@ -96,7 +97,7 @@ html[data-theme=light] .solar-gateway .solar-hero p span:last-child { color: #12
   .solar-gateway .solar-actions { flex-direction: column-reverse; gap: 10px; }
   .solar-gateway .solar-product-row { gap: 2px; padding: 8px 6px; border-radius: 22px; }
   /* four across even at 320 px: the tile shares what the row leaves */
-  .solar-gateway .solar-product { width: min(76px, calc((100vw - 64px) / 4)); padding-inline: 0; }
+  .solar-gateway .solar-product { width: min(76px, calc((100vw - 64px) / 4)); min-width: 0; padding-inline: 0; }
   .solar-gateway .solar-product img { width: min(52px, calc((100vw - 64px) / 4 - 14px)); }
   .solar-gateway .solar-product span { white-space: normal; font-size: 11px; }
 }

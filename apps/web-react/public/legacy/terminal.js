@@ -100,6 +100,7 @@ const I18N = {
     'sz.qtyLabel': 'اندازه نماد', 'sz.lotsLabel': 'لاتیج', 'pos.entry': 'نقطه ورود',
     'ctab.funding': 'فاندینگ', 'ctab.details': 'جزئیات', 'fund.loading': 'در حال بارگذاری دادهٔ بازار…', 'fund.unavailable': 'دادهٔ بازار در دسترس نیست.', 'fund.retry': 'تلاش دوباره', 'fund.long': 'لانگ', 'fund.short': 'شورت', 'fund.borrowing': 'نرخ قرض', 'fund.perHour': 'در ساعت', 'fund.perYear': 'سالانه', 'fund.oi': 'موقعیت‌های باز', 'fund.skew': 'عدم توازن', 'fund.longs': 'لانگ‌ها', 'fund.shorts': 'شورت‌ها', 'fund.range': 'بازهٔ زمانی', 'fund.interval': 'فاصلهٔ نمونه', 'fund.series': 'سمت', 'fund.annualized': 'سالانه‌شده', 'fund.r1d': '۱ روز', 'fund.r1w': '۱ هفته', 'fund.r1m': '۱ ماه', 'fund.r3m': '۳ ماه', 'fund.availableFrom': 'داده از این تاریخ موجود است:', 'fund.noSamples': 'هنوز نمونه‌ای ثبت نشده است؛ تاریخچه با نخستین نمونهٔ ساعتی آغاز می‌شود.', 'fund.source': 'دادهٔ بازار از Open Oracle', 'fund.sampled': 'تاریخچه هر ساعت توسط اوپن‌فاند نمونه‌برداری می‌شود', 'fund.chart': 'نمودار نرخ فاندینگ', 'det.spec': 'مشخصات بازار در Open Oracle', 'det.limits': 'محدودیت‌های حساب اوپن‌فاند شما', 'det.market': 'بازار', 'det.status': 'وضعیت', 'det.open': 'باز', 'det.closed': 'بسته', 'det.minLev': 'کمترین اهرم', 'det.maxLev': 'بیشترین اهرم', 'det.minCollateral': 'کمترین وثیقه', 'det.minPosition': 'کمترین اندازهٔ پوزیشن', 'det.openFee': 'کارمزد باز کردن', 'det.closeFee': 'کارمزد بستن', 'det.spread': 'اسپرد', 'det.collaterals': 'وثیقه‌های پذیرفته', 'det.margin': 'حالت مارجین', 'det.isolated': 'ایزوله', 'det.cross': 'کراس', 'det.propMax': 'سقف اهرم سیاست پراپ', 'det.effective': 'بیشترین اهرم مجاز', 'det.ofSpread': 'اسپرد اوپن‌فاند', 'det.ofSlippage': 'لغزش قیمت (اسلیپیج)', 'det.ofStops': 'حد ضرر و حد سود', 'det.ofStopsValue': 'اجرا دقیقاً در سطح شما', 'det.guarantee': 'تضمین اجرا در همهٔ حساب‌های اوپن‌فاند، حتی هنگام انتشار اخبار.', 'det.planNote': 'پلن چلنج شما می‌تواند سقف پایین‌تری داشته باشد؛ همیشه سخت‌گیرانه‌ترین محدودیت اعمال می‌شود.', 'det.perpNote': 'حساب‌های پرپچوال از محدودیت‌های بازار اعلام‌شده در Open Oracle پیروی می‌کنند.',
     'ctab.chart': 'نمودار', 'ctab.news': 'اخبار و اطلاعات',
+    'mtab.label': 'تب‌های نمودار', 'mtab.new': 'تب نمودار جدید', 'mtab.close': 'بستن',
     'of.sl': 'استاپ‌لاس <em>USD · اختیاری</em>', 'of.tp': 'تیک‌پرافیت <em>USD · اختیاری</em>',
     'rk.entry': 'نقطه ورود تخمینی', 'rk.oracle': 'قیمت اندیس', 'rk.liq': 'لیکوییدیشن تخمینی',
     'rk.margin': 'مارجین تخمینی', 'rk.fee': 'کارمزد تخمینی (اوپن)', 'rk.impact': 'اثر قیمت',
@@ -226,6 +227,7 @@ const EN = {
   'sz.qtyLabel': 'Quantity', 'sz.lotsLabel': 'Lotage', 'pos.entry': 'Entry Price',
   'ctab.funding': 'Funding', 'ctab.details': 'Details', 'fund.loading': 'Loading market data…', 'fund.unavailable': 'Market data is unavailable.', 'fund.retry': 'Try again', 'fund.long': 'Long', 'fund.short': 'Short', 'fund.borrowing': 'Borrowing', 'fund.perHour': 'per hour', 'fund.perYear': 'per year', 'fund.oi': 'Open interest', 'fund.skew': 'Skew', 'fund.longs': 'Longs', 'fund.shorts': 'Shorts', 'fund.range': 'Range', 'fund.interval': 'Interval', 'fund.series': 'Side', 'fund.annualized': 'Annualized', 'fund.r1d': '1D', 'fund.r1w': '1W', 'fund.r1m': '1M', 'fund.r3m': '3M', 'fund.availableFrom': 'Data available from', 'fund.noSamples': 'No samples yet: the history starts with the first hourly sample.', 'fund.source': 'Market data from Open Oracle', 'fund.sampled': 'history sampled hourly by Openfund', 'fund.chart': 'Funding rate chart', 'det.spec': 'Open Oracle market specification', 'det.limits': 'Your Openfund account limits', 'det.market': 'Market', 'det.status': 'Status', 'det.open': 'Open', 'det.closed': 'Closed', 'det.minLev': 'Minimum leverage', 'det.maxLev': 'Maximum leverage', 'det.minCollateral': 'Minimum collateral', 'det.minPosition': 'Minimum position size', 'det.openFee': 'Opening fee', 'det.closeFee': 'Closing fee', 'det.spread': 'Spread', 'det.collaterals': 'Accepted collateral', 'det.margin': 'Margin mode', 'det.isolated': 'Isolated', 'det.cross': 'Cross', 'det.propMax': 'Prop policy leverage cap', 'det.effective': 'Maximum allowed leverage', 'det.ofSpread': 'Openfund spread', 'det.ofSlippage': 'Slippage', 'det.ofStops': 'Stop-loss and take-profit', 'det.ofStopsValue': 'Filled at your level', 'det.guarantee': 'Execution guarantee on every Openfund account, also during news.', 'det.planNote': 'Your challenge plan can set a lower limit; the strictest limit always applies.', 'det.perpNote': 'Perpetual accounts follow the market limits published by Open Oracle.',
   'ctab.chart': 'Chart', 'ctab.news': 'News & info',
+  'mtab.label': 'Chart tabs', 'mtab.new': 'New chart tab', 'mtab.close': 'Close',
   'of.sl': 'Stop Loss <em>USD · optional</em>', 'of.tp': 'Take Profit <em>USD · optional</em>',
   'rk.entry': 'Est. Entry Price', 'rk.oracle': 'Index price', 'rk.liq': 'Est. liquidation',
   'rk.margin': 'Est. margin', 'rk.fee': 'Est. fee (open)', 'rk.impact': 'Price impact',
@@ -516,7 +518,7 @@ function mktTabsSave(){
 function mktTabsRender(){
   const host = $('mkt-tabs');
   if (!host) return;
-  host.setAttribute('aria-label', window.ofLang === 'fa' ? 'تب‌های نمودار' : 'Chart tabs');
+  host.setAttribute('aria-label', t('mtab.label'));
   host.replaceChildren();
   mktTabs.list.forEach((tab, i) => {
     const item = document.createElement('div');
@@ -530,7 +532,7 @@ function mktTabsRender(){
     if (mktTabs.list.length > 1) {
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'mkt-tab-x';
-      x.setAttribute('aria-label', (window.ofLang === 'fa' ? 'بستن ' : 'Close ') + tab.symbol);
+      x.setAttribute('aria-label', t('mtab.close') + ' ' + tab.symbol);
       x.innerHTML = '<svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
       x.addEventListener('click', e => { e.stopPropagation(); mktTabsClose(i); });
       item.append(x);
@@ -540,7 +542,7 @@ function mktTabsRender(){
   if (mktTabs.list.length < MKT_TABS_MAX) {
     const add = document.createElement('button');
     add.type = 'button'; add.className = 'mkt-tab-add';
-    add.setAttribute('aria-label', window.ofLang === 'fa' ? 'تب نمودار جدید' : 'New chart tab');
+    add.setAttribute('aria-label', t('mtab.new'));
     add.title = add.getAttribute('aria-label');
     add.innerHTML = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     add.addEventListener('click', mktTabsAdd);
