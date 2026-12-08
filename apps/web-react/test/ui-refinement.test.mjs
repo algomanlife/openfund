@@ -300,13 +300,13 @@ test('the public header measures real widths instead of a fixed English-length b
   assert.match(src('styles/header-controls.css'), /--hc-h: 36px/)
 })
 
-test('Home is the one-screen solar gateway with the hero line and three actions', () => {
+test('Home is the one-screen solar gateway with the hero line and the four product tiles', () => {
   const home = src('features/home/Home.tsx'), css = src('features/home/home.css')
   assert.match(home, /startSolarScene\(element, \{ still: reduced\.matches, theme: current, anchor, logoSrc \}\)/)
-  assert.match(home, /pick\(locale, 'خرید سریع چلنج', 'Buy a challenge'\)/)
-  assert.match(home, /pick\(locale, 'قوانین معاملاتی', 'Trading rules'\)/)
-  assert.match(home, /pick\(locale, 'شروع معاملات', 'Start trading'\)/)
-  assert.match(home, /to=\{`\/\$\{locale\}\/prop\/trade`\}/)
+  /* owner request 2026-12-08: the products as app tiles; the sound toggle stays */
+  assert.match(home, /OPENFUND_PRODUCTS\.map\(product =>/)
+  assert.match(home, /<img src=\{productMark\(product\.id\)\}/)
+  assert.match(home, /<BlackHoleSound locale=\{locale\} \/>/)
   assert.match(home, /داستان معامله‌گری تو از اینجا شروع خواهد شد…/)
   /* the hero text sits on the scene itself: no site-header element, no band */
   assert.doesNotMatch(home, /<header className="solar-hero"/)

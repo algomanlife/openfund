@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { text, tx } from '../information/content'
@@ -75,6 +75,11 @@ const c = {
   q1: text('Is migration cheaper?', 'آیا مهاجرت ارزان‌تر است؟'), a1: text('No. You pay the normal plan price; you skip the evaluation and start with the plan’s normal funded rules.', 'خیر. قیمت عادی پلن را می‌پردازی؛ از ارزیابی عبور می‌کنی و با قوانین عادی مرحلهٔ فاند شروع می‌کنی.'),
   q2: text('Which plans can I buy?', 'کدام پلن‌ها را می‌توانم بخرم؟'), a2: text('Standard or One-phase, at a size no larger than your largest proven funded account.', 'استاندارد یا تک‌مرحله‌ای، با اندازه‌ای نه بزرگ‌تر از بزرگ‌ترین حساب فاندشدهٔ اثبات‌شده.'),
   q3: text('Can I migrate twice?', 'آیا می‌توانم دو بار مهاجرت کنم؟'), a3: text('No. One migration per person. If a request is rejected you may apply again with better evidence.', 'خیر. هر نفر یک بار. اگر درخواستی رد شود می‌توانی با مدارک کامل‌تر دوباره درخواست بدهی.'),
+  drop: text('Drag a file here, or choose one', 'فایل را اینجا بکش یا انتخاب کن'),
+  dropHint: text('PDF, PNG, JPEG, WebP up to 10 MB · MP4, WebM up to 40 MB', 'PDF، PNG، JPEG، WebP تا ۱۰ مگابایت · MP4، WebM تا ۴۰ مگابایت'),
+  choose: text('Choose file', 'انتخاب فایل'),
+  progress: text('${a} of ${n} done', '${a} از ${n} انجام شد'),
+  pathFrom: text('Your firm', 'شرکت فعلی تو'), pathTo: text('Openfund funded stage', 'مرحلهٔ فاند اوپن‌فاند'),
   errors: text('Something went wrong. Please try again.', 'مشکلی پیش آمد. دوباره تلاش کن.'),
 }
 const ERR: Record<string, L> = {
@@ -190,10 +195,58 @@ function RequestPanel({ locale, t, config }: { locale: AppLocale; t: (v: L) => s
     {me.request.status === 'draft' && <Evidence t={t} me={me} busy={busy} act={act} locale={locale} />}
   </>
   return <section className="container mg-section" id="mg-request" aria-labelledby="mg-request-title">
-    <h2 id="mg-request-title">{t(c.requestTitle)}</h2>
+    <div className="mg-request-head">
+      <h2 id="mg-request-title">{t(c.requestTitle)}</h2>
+      <MigrationPath from={t(c.pathFrom)} to={t(c.pathTo)} />
+    </div>
     {body}
     {error && <p role="alert" className="mg-error">{error}</p>}
   </section>
+}
+
+/* the request's path, drawn: a firm badge, a dashed flight and the
+   Openfund mark at the funded stage (original line art, decorative) */
+function MigrationPath({ from, to }: { from: string; to: string }) {
+  return <figure className="mg-path" aria-hidden="true">
+    <svg viewBox="0 0 360 96" focusable="false">
+      <defs><linearGradient id="mg-path-line" x1="0" x2="1"><stop offset="0" stopColor="var(--flamingo)" /><stop offset="1" stopColor="var(--mint)" /></linearGradient></defs>
+      <path d="M58 52 C 130 4, 230 4, 300 46" fill="none" stroke="url(#mg-path-line)" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round" />
+      <path d="M290 34l12 13-17 4" fill="none" stroke="var(--mint)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36 30l22-12 22 12v26L58 68 36 56z" className="mg-path-firm" />
+      <circle cx="312" cy="56" r="26" className="mg-path-home" />
+      <path d="M312 40a16 16 0 1 0 0 32" fill="none" stroke="var(--mint)" strokeWidth="6" />
+      <path d="M314 50h8M314 56h11M314 62h8" stroke="var(--mint)" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+    <figcaption><span>{from}</span><span>{to}</span></figcaption>
+  </figure>
+}
+
+/* the firm picker: one card per accepted firm, its uploaded logo or an
+   original monogram, as native radios (keyboard and form validation) */
+function FirmPicker({ firms, value, onChange, label }: { firms: Firm[]; value: string; onChange: (id: string) => void; label: string }) {
+  return <fieldset className="mg-picker">
+    <legend>{label}</legend>
+    <div className="mg-picker-grid">{firms.map(f => <label key={f.id} className={`mg-pick${value === f.id ? ' is-on' : ''}`}>
+      <input type="radio" name="mg-firm" required value={f.id} checked={value === f.id} onChange={() => onChange(f.id)} />
+      {f.logoUrl ? <img className="mg-firm-logo" src={`${backendUrl()}${f.logoUrl}`} alt="" width="40" height="40" loading="lazy" /> : <Monogram name={f.name} />}
+      <span dir="ltr">{f.name}</span>
+    </label>)}</div>
+  </fieldset>
+}
+
+/* a drop zone around the native file input: click, keyboard or drag */
+function DropZone({ input, t, locale }: { input: RefObject<HTMLInputElement | null>; t: (v: L) => string; locale: AppLocale }) {
+  const [over, setOver] = useState(false), [name, setName] = useState('')
+  const pick = () => { const f = input.current?.files?.[0]; setName(f ? `${f.name} · ${new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 }).format(f.size / 1048576)} MB` : '') }
+  return <label className={`mg-drop${over ? ' is-over' : ''}${name ? ' has-file' : ''}`}
+      onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
+      onDrop={e => { e.preventDefault(); setOver(false); if (input.current && e.dataTransfer.files.length) { input.current.files = e.dataTransfer.files; pick() } }}>
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M14 34h-2a9 9 0 0 1-1-17.9A13 13 0 0 1 36 14a10 10 0 0 1 0 20h-2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="M24 40V22m-7 7 7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    <b>{name || t(c.drop)}</b>
+    <small>{t(c.dropHint)}</small>
+    <span className="mg-drop-button">{t(c.choose)}</span>
+    <input ref={input} type="file" required onChange={pick} aria-label={t(c.file)} accept=".pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,application/pdf,image/png,image/jpeg,image/webp,video/mp4,video/webm" />
+  </label>
 }
 
 /* an original monogram badge for a firm without an uploaded logo (never a recreation of its logo) */
@@ -208,9 +261,9 @@ function Monogram({ name }: { name: string }) {
 
 function CreateForm({ t, config, busy, onCreate }: { t: (v: L) => string; config: Config; busy: boolean; onCreate: (b: object) => void }) {
   const [firmId, setFirm] = useState(''), [size, setSize] = useState(''), [name, setName] = useState(''), [email, setEmail] = useState('')
-  return <form className="mg-card mg-form" onSubmit={e => { e.preventDefault(); onCreate({ firmId, claimedMaxSizeUsd: Number(size), fullName: name, email }) }}>
+  return <form className="mg-card mg-form mg-create" onSubmit={e => { e.preventDefault(); onCreate({ firmId, claimedMaxSizeUsd: Number(size), fullName: name, email }) }}>
+    <FirmPicker firms={config.firms} value={firmId} onChange={setFirm} label={t(c.firm)} />
     <label>{t(c.email)}<input required type="email" autoComplete="email" dir="ltr" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} /></label>
-    <label>{t(c.firm)}<select required value={firmId} onChange={e => setFirm(e.target.value)}><option value="" />{config.firms.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
     <label>{t(c.size)}<input required type="number" min="1" step="1" dir="ltr" value={size} onChange={e => setSize(e.target.value)} /></label>
     <label>{t(c.fullName)}<input required maxLength={120} autoComplete="name" value={name} onChange={e => setName(e.target.value)} /></label>
     <button className="button" disabled={busy}>{t(c.create)}</button>
@@ -223,7 +276,7 @@ function Status({ t, me, money, locale }: { t: (v: L) => string; me: Me; money: 
   const p = me.pass
   const date = (iso: string) => new Intl.DateTimeFormat(`${intlLocale(locale)}-u-ca-gregory`, { dateStyle: 'medium' }).format(new Date(iso))
   return <div className={`mg-card mg-status is-${r.status}`} role="status">
-    <p><b>{t(c.status)}:</b> {t(line)} <span className="mg-firm">{r.firm}</span></p>
+    <p><b>{t(c.status)}:</b> {t(line)} <span className="mg-status-firm" dir="ltr">{r.firm}</span></p>
     {r.status === 'rejected' && r.decisionReason && <p><b>{t(c.reason)}:</b> {r.decisionReason}</p>}
     {p && p.status === 'issued' && <>
       <p>{pickFormat(locale, c.passLine.fa, c.passLine.en, { plans: p.plans.join(' / '), size: money(p.maxSizeUsd), date: date(p.expiresAt) })}</p>
@@ -239,6 +292,7 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
   const [kind, setKind] = useState('funded_account'), [date, setDate] = useState(''), [amount, setAmount] = useState('')
   const [linkKind, setLinkKind] = useState('payout_certificate'), [url, setUrl] = useState(''), [chain, setChain] = useState('42161'), [hash, setHash] = useState(''), [linkDate, setLinkDate] = useState('')
   const file = useRef<HTMLInputElement>(null)
+  const f = (v: L, values: Record<string, string | number>) => pickFormat(locale, v.fa, v.en, values)
   const kinds: [string, L][] = [['funded_account', c.kFunded], ['statement', c.kStatement], ['recording', c.kRecording], ['payout_certificate', c.kCertificate]]
   const label = (k: string) => t(([...kinds, ['payout_tx', c.kTx]] as [string, L][]).find(([v]) => v === k)?.[1] ?? c.kFunded)
   const payout = ['statement', 'payout_certificate'].includes(kind)
@@ -248,12 +302,16 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
     const q = new URLSearchParams({ kind }); if (date) q.set('payoutDate', date); if (amount) q.set('amountUsd', amount)
     const r = await fetch(`${backendUrl()}/migration/requests/${id}/evidence/upload?${q}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f })
     const data = await r.json().catch(() => null)
-    if (r.ok && file.current) file.current.value = ''
+    if (r.ok && file.current) { file.current.value = ''; file.current.dispatchEvent(new Event('change', { bubbles: true })) }
     return { ok: r.ok, data }
   })
   return <>
     <div className="mg-card">
       <h3>{t(c.checklist)}</h3>
+      <div className="mg-progress" role="progressbar" aria-valuemin={0} aria-valuemax={2} aria-valuenow={Number(list.fundedAccount) + Number(list.payouts)}
+        aria-label={f(c.progress, { a: new Intl.NumberFormat(intlLocale(locale)).format(Number(list.fundedAccount) + Number(list.payouts)), n: new Intl.NumberFormat(intlLocale(locale)).format(2) })}>
+        <i style={{ ['--mg-p' as string]: (Number(list.fundedAccount) + Number(list.payouts)) / 2 }} />
+      </div>
       <ul className="mg-checklist">
         <li className={list.fundedAccount ? 'is-done' : ''}>{t(c.cFunded)}</li>
         <li className={list.payouts ? 'is-done' : ''}>{pickFormat(locale, c.cPayouts.fa, c.cPayouts.en, { have: new Intl.NumberFormat(intlLocale(locale)).format(list.payoutCount), need: new Intl.NumberFormat(intlLocale(locale)).format(list.minPayouts), m: new Intl.NumberFormat(intlLocale(locale)).format(list.windowMonths) })}</li>
@@ -261,19 +319,20 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
       <ul className="mg-items">{(me.evidence ?? []).map(e => <li key={e.id}>
         <span>{label(e.kind)}{e.payoutDate ? ` · ${e.payoutDate}` : ''}{e.amountUsd ? ` · $${e.amountUsd}` : ''}</span>
         {e.kind === 'payout_tx' && <small>{e.verification?.verified ? t(c.verified) : t(c.notVerified)}</small>}
-        <button type="button" className="text-link" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/evidence/${e.id}`, { method: 'DELETE' }))}>{t(c.remove)}</button>
+        <button type="button" className="mg-btn-remove" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/evidence/${e.id}`, { method: 'DELETE' }))}>{t(c.remove)}</button>
       </li>)}</ul>
       <div className="mg-actions">
         <button type="button" className="button" disabled={busy || !list.complete} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/submit`, { method: 'POST', body: '{}' }))}>{t(c.submit)}</button>
-        <button type="button" className="text-link" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/withdraw`, { method: 'POST', body: '{}' }))}>{t(c.withdraw)}</button>
+        <button type="button" className="mg-btn-ghost" disabled={busy} onClick={() => void act(() => apiFetch(`/migration/requests/${id}/withdraw`, { method: 'POST', body: '{}' }))}>{t(c.withdraw)}</button>
       </div>
     </div>
+    <div className="mg-evidence-forms">
     <form className="mg-card mg-form" onSubmit={e => { e.preventDefault(); void upload() }}>
       <h3>{t(c.addFile)}</h3>
       <label>{t(c.kind)}<select value={kind} onChange={e => setKind(e.target.value)}>{kinds.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select></label>
       {payout && <label>{t(c.payoutDate)}<input type="date" required dir="ltr" value={date} onChange={e => setDate(e.target.value)} /></label>}
       {payout && <label>{t(c.amount)}<input type="number" min="1" dir="ltr" value={amount} onChange={e => setAmount(e.target.value)} /></label>}
-      <label>{t(c.file)}<input ref={file} type="file" required accept=".pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,application/pdf,image/png,image/jpeg,image/webp,video/mp4,video/webm" /></label>
+      <DropZone input={file} t={t} locale={locale} />
       <button className="button" disabled={busy}>{t(c.upload)}</button>
     </form>
     <form className="mg-card mg-form" onSubmit={e => { e.preventDefault(); void act(() => apiFetch(`/migration/requests/${id}/evidence`, { method: 'POST', body: JSON.stringify(
@@ -287,5 +346,6 @@ function Evidence({ t, me, busy, act, locale }: { t: (v: L) => string; me: Me; l
       <label>{t(c.payoutDate)}<input type="date" required dir="ltr" value={linkDate} onChange={e => setLinkDate(e.target.value)} /></label>
       <button className="button" disabled={busy}>{t(c.add)}</button>
     </form>
+    </div>
   </>
 }

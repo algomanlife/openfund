@@ -64,6 +64,10 @@ const c = {
   a3: text('Your order reserves one account until it expires. After that the account returns to the drop for someone else.', 'سفارش تو تا زمان انقضا یک حساب را رزرو می‌کند. پس از آن حساب برای دیگران به دراپ برمی‌گردد.'),
   q4: text('Why are some rules missing from Labs?', 'چرا بعضی قوانین در آزمایشگاه نیست؟'),
   a4: text('A drop can only use rules the evaluation engine enforces. Rules it cannot enforce yet are refused when the drop is published.', 'هر دراپ فقط می‌تواند از قوانینی استفاده کند که موتور ارزیابی اجرا می‌کند. قوانینی که هنوز اجرا نمی‌شوند هنگام انتشار دراپ پذیرفته نمی‌شوند.'),
+  chipStock: text('Fixed inventory', 'موجودی ثابت'), chipWindow: text('A sale window', 'بازهٔ فروش مشخص'), chipCap: text('A cap per wallet', 'سقف برای هر کیف پول'),
+  opensLabel: text('Sale opens in', 'شروع فروش تا'), endsLabel: text('Sale ends in', 'پایان فروش تا'),
+  days: text('Days', 'روز'), hours: text('Hours', 'ساعت'), minutes: text('Minutes', 'دقیقه'), seconds: text('Seconds', 'ثانیه'),
+  stock: text('Inventory', 'موجودی'), buyTitle: text('Get this drop', 'خرید این دراپ'),
   disclaimer: text('Simulated accounts. Past drops do not predict future results.', 'حساب‌های شبیه‌سازی‌شده. دراپ‌های گذشته نشان‌دهندهٔ نتایج آینده نیستند.'),
 }
 
@@ -92,13 +96,21 @@ export default function LabsPage() {
   const planName = (name: string) => planDisplayName(locale, name)
 
   return <InformationShell page="labs" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
-    <section className="lb-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>
-      <div className="lb-hero-copy">
-        <p className="ob-eyebrow">{t(c.eyebrow)}</p>
-        <h1>{t(c.title)}</h1>
-        <p className="ob-intro">{t(c.intro)}</p>
+    {/* launch stage (owner request 2026-12-08): a dark band with the drop's
+        number lit beside the glassware; the copy names what makes a drop */}
+    <section className="lb-hero" id="top" ref={heroRef} data-live={heroLive || undefined}>
+      <div className="container lb-stage">
+        <div className="lb-hero-copy">
+          <p className="lb-eyebrow">{t(c.eyebrow)}{active && <> · <b>{f(c.drop, { n: nf(active.number) })}</b></>}</p>
+          <h1>{t(c.title)}</h1>
+          <p className="lb-intro">{t(c.intro)}</p>
+          <ul className="lb-chips">{[c.chipStock, c.chipWindow, c.chipCap].map((x, i) => <li key={i}>{t(x)}</li>)}</ul>
+        </div>
+        <div className="lb-orb">
+          <LabHeroArt />
+          {active && <span className="lb-orb-number" aria-hidden="true" dir="ltr">#{nf(active.number)}</span>}
+        </div>
       </div>
-      <LabHeroArt />
     </section>
 
     <section className="container ob-section" aria-labelledby="lb-drop">
@@ -107,14 +119,17 @@ export default function LabsPage() {
       {drops && !active && <div className="lb-empty">
         <h2 id="lb-drop">{t(c.none)}</h2>
         <p>{t(c.noneBody)}</p>
-        <h3>{t(c.how)}</h3>
-        <ul className="lb-how">{[c.how1, c.how2, c.how3, c.how4].map((x, i) => <li key={i}>{t(x)}</li>)}</ul>
       </div>}
       {drops && active && <ActiveDrop drop={active} reference={drops.reference} skew={skew} locale={locale} t={t} f={f} nf={nf} planName={planName} />}
       {drops && drops.current.length > 1 && <div className="lb-upcoming">
         <h3>{t(c.upcoming)}</h3>
         <ul>{drops.current.slice(1).map(d => <li key={d.slug}><b>{f(c.drop, { n: nf(d.number) })}</b> · {planName(d.name)} · {statusLabel(d.status, t)}</li>)}</ul>
       </div>}
+    </section>
+
+    <section className="container ob-section" aria-labelledby="lb-how">
+      <h2 id="lb-how">{t(c.how)}</h2>
+      <ol className="lb-steps">{[c.how1, c.how2, c.how3, c.how4].map((x, i) => <li key={i}><span aria-hidden="true">{nf(i + 1)}</span><p>{t(x)}</p></li>)}</ol>
     </section>
 
     <section className="container ob-section" aria-labelledby="lb-previous">
@@ -144,7 +159,7 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
   const [size, setSize] = useState(drop.accountSizesUsd[0] ?? 0)
   const allowance = Math.max(1, Math.min(drop.perWalletCap, drop.available))
   const [qty, setQty] = useState(1)
-  const now = useClock(skew)
+  const now = useClock(skew, drop.status === 'coming_soon' || !!drop.saleEndsAt)
   const [cardRef, live] = useLive<HTMLDivElement>()
   const pct = (n: number) => nf(n / 100, { style: 'percent', maximumFractionDigits: 2 })
   const usd = (n: number) => nf(n, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
@@ -161,29 +176,41 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
     return out.filter(g => g.values.length)
   }, [drop.rules, reference])
 
+  const parts = left != null ? split(left) : null
   return <div className="lb-capsule" ref={cardRef} data-live={live || undefined}>
+    <div className="lb-capsule-main">
     <header className="lb-capsule-head">
       <span className="lb-pill">{f(c.drop, { n: nf(drop.number) })}</span>
       <span className="lb-tag">{t(c.experimental)}</span>
       <span className={`lb-status is-${drop.status}`}>{statusLabel(drop.status, t)}</span>
     </header>
     <h2 id="lb-drop">{planName(drop.name)}</h2>
-    <div className="lb-buy-row">
-      <label className="ob-size">{t(c.size)}
-        <select value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{drop.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
-      </label>
-      <p className="lb-price"><small>{t(c.price)}</small><b dir="ltr">{usd(Number(drop.priceUsd[size] ?? 0))}</b></p>
-    </div>
+
+    {parts && <div className="lb-clock">
+      <small>{t(drop.status === 'coming_soon' ? c.opensLabel : c.endsLabel)}</small>
+      <ol role="timer" aria-label={f(drop.status === 'coming_soon' ? c.opensIn : c.endsIn, { t: duration(left!, locale) })}>
+        {([[parts.d, c.days], [parts.h, c.hours], [parts.m, c.minutes], [parts.s, c.seconds]] as const).map(([v, l], i) =>
+          <li key={i}><b dir="ltr">{nf(v, { minimumIntegerDigits: 2 })}</b><span>{t(l)}</span></li>)}
+      </ol>
+    </div>}
 
     <div className="lb-inventory">
+      <div className="lb-inventory-head"><small>{t(c.stock)}</small><b dir="ltr">{nf(drop.available)} / {nf(drop.inventory)}</b></div>
       <div className="lb-bar" role="meter" aria-valuemin={0} aria-valuemax={drop.inventory} aria-valuenow={drop.available} aria-label={f(c.left, { a: nf(drop.available), n: nf(drop.inventory) })}>
         <i style={{ ['--lb-sold' as string]: drop.sold / drop.inventory, ['--lb-held' as string]: (drop.sold + drop.reserved) / drop.inventory }} />
       </div>
       <p><b>{f(c.left, { a: nf(drop.available), n: nf(drop.inventory) })}</b> · {f(c.sold, { n: nf(drop.sold) })}{drop.reserved > 0 && <> · {f(c.reserved, { n: nf(drop.reserved) })}</>}</p>
       {drop.reserved > 0 && <p className="ob-note">{t(c.reservedNote)}</p>}
-      <p className="lb-countdown" role="timer">{left != null ? f(drop.status === 'coming_soon' ? c.opensIn : c.endsIn, { t: duration(left, locale) }) : t(c.noEnd)}</p>
+      {left == null && <p className="lb-countdown">{t(c.noEnd)}</p>}
+    </div>
     </div>
 
+    <aside className="lb-buy" aria-label={t(c.buyTitle)}>
+      <h3>{t(c.buyTitle)}</h3>
+      <label className="ob-size">{t(c.size)}
+        <select value={size} onChange={e => setSize(Number(e.target.value))} dir="ltr">{drop.accountSizesUsd.map(s => <option key={s} value={s}>{usd(s)}</option>)}</select>
+      </label>
+      <p className="lb-price"><small>{t(c.price)}</small><b dir="ltr">{usd(Number(drop.priceUsd[size] ?? 0))}</b></p>
     {open ? <div className="lb-checkout">
       <label className="ob-size">{t(c.quantity)}
         <select value={Math.min(qty, allowance)} onChange={e => setQty(Number(e.target.value))} dir="ltr">{Array.from({ length: allowance }, (_, i) => <option key={i} value={i + 1}>{nf(i + 1)}</option>)}</select>
@@ -191,6 +218,7 @@ function ActiveDrop({ drop, reference, skew, locale, t, f, nf, planName }: { dro
       <Link className="button" to={`/${locale}/checkout?plan=${encodeURIComponent(drop.slug)}&size=${size}&lab=${encodeURIComponent(drop.slug)}&qty=${Math.min(qty, allowance)}`}>{t(c.buy)} <DirArrow kind="forward" /></Link>
       <p className="ob-note">{f(c.capNote, { cap: nf(drop.perWalletCap) })}</p>
     </div> : drop.status === 'coming_soon' ? <p className="lb-soon">{t(c.notYet)}</p> : null}
+    </aside>
 
     {gauges.length > 0 && <div className="lb-gauges">
       <h3>{t(c.gauges)}</h3>
@@ -221,15 +249,21 @@ function Gauge({ label, value, values, lowerIsTighter, pct, t, f }: { label: str
   </li>
 }
 
-/* a server-aligned clock that ticks once a minute (text only, no animation) */
-function useClock(skew: number) {
+/* a server-aligned clock (text only, no animation): every second while a
+   countdown is shown, otherwise twice a minute */
+function useClock(skew: number, seconds = false) {
   const [now, setNow] = useState(() => Date.now() + skew)
   useEffect(() => {
     setNow(Date.now() + skew)
-    const id = setInterval(() => setNow(Date.now() + skew), 30_000)
+    const id = setInterval(() => setNow(Date.now() + skew), seconds ? 1000 : 30_000)
     return () => clearInterval(id)
-  }, [skew])
+  }, [skew, seconds])
   return now
+}
+
+const split = (ms: number) => {
+  const s = Math.floor(ms / 1000)
+  return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 }
 }
 
 function duration(ms: number, locale: string) {

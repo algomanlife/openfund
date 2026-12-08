@@ -40,6 +40,10 @@ let unit = () => (meta() ? meta().base : '');
    ============================================================ */
 const CAT_COLOR = { crypto: '#2f7d5c', forex: '#3D6BE8', stocks: '#8a5cf6', indices: '#B08D3E', commodities: '#c96a1d' };
 function iconHTML(symbol){
+  /* the market's own logo (react-boot.js __ofSymbolLogo, the Open Chart
+     table); a currency pair shows its base flag. Else a lettered disc. */
+  const logo = (() => { try { return window.__ofSymbolLogo?.(symbol); } catch(e){ return null; } })();
+  if (logo) return `<img class="mkt-logo" src="${esc(String(logo).split('#')[0])}" alt="" width="18" height="18" loading="lazy" decoding="async">`;
   const m = board.getMeta(symbol);
   const base = m ? m.base : symbol.split('/')[0];
   const cat = m ? m.group : 'crypto';
@@ -96,6 +100,7 @@ const I18N = {
     'sz.qtyLabel': 'اندازه نماد', 'sz.lotsLabel': 'لاتیج', 'pos.entry': 'نقطه ورود',
     'ctab.funding': 'فاندینگ', 'ctab.details': 'جزئیات', 'fund.loading': 'در حال بارگذاری دادهٔ بازار…', 'fund.unavailable': 'دادهٔ بازار در دسترس نیست.', 'fund.retry': 'تلاش دوباره', 'fund.long': 'لانگ', 'fund.short': 'شورت', 'fund.borrowing': 'نرخ قرض', 'fund.perHour': 'در ساعت', 'fund.perYear': 'سالانه', 'fund.oi': 'موقعیت‌های باز', 'fund.skew': 'عدم توازن', 'fund.longs': 'لانگ‌ها', 'fund.shorts': 'شورت‌ها', 'fund.range': 'بازهٔ زمانی', 'fund.interval': 'فاصلهٔ نمونه', 'fund.series': 'سمت', 'fund.annualized': 'سالانه‌شده', 'fund.r1d': '۱ روز', 'fund.r1w': '۱ هفته', 'fund.r1m': '۱ ماه', 'fund.r3m': '۳ ماه', 'fund.availableFrom': 'داده از این تاریخ موجود است:', 'fund.noSamples': 'هنوز نمونه‌ای ثبت نشده است؛ تاریخچه با نخستین نمونهٔ ساعتی آغاز می‌شود.', 'fund.source': 'دادهٔ بازار از Open Oracle', 'fund.sampled': 'تاریخچه هر ساعت توسط اوپن‌فاند نمونه‌برداری می‌شود', 'fund.chart': 'نمودار نرخ فاندینگ', 'det.spec': 'مشخصات بازار در Open Oracle', 'det.limits': 'محدودیت‌های حساب اوپن‌فاند شما', 'det.market': 'بازار', 'det.status': 'وضعیت', 'det.open': 'باز', 'det.closed': 'بسته', 'det.minLev': 'کمترین اهرم', 'det.maxLev': 'بیشترین اهرم', 'det.minCollateral': 'کمترین وثیقه', 'det.minPosition': 'کمترین اندازهٔ پوزیشن', 'det.openFee': 'کارمزد باز کردن', 'det.closeFee': 'کارمزد بستن', 'det.spread': 'اسپرد', 'det.collaterals': 'وثیقه‌های پذیرفته', 'det.margin': 'حالت مارجین', 'det.isolated': 'ایزوله', 'det.cross': 'کراس', 'det.propMax': 'سقف اهرم سیاست پراپ', 'det.effective': 'بیشترین اهرم مجاز', 'det.ofSpread': 'اسپرد اوپن‌فاند', 'det.ofSlippage': 'لغزش قیمت (اسلیپیج)', 'det.ofStops': 'حد ضرر و حد سود', 'det.ofStopsValue': 'اجرا دقیقاً در سطح شما', 'det.guarantee': 'تضمین اجرا در همهٔ حساب‌های اوپن‌فاند، حتی هنگام انتشار اخبار.', 'det.planNote': 'پلن چلنج شما می‌تواند سقف پایین‌تری داشته باشد؛ همیشه سخت‌گیرانه‌ترین محدودیت اعمال می‌شود.', 'det.perpNote': 'حساب‌های پرپچوال از محدودیت‌های بازار اعلام‌شده در Open Oracle پیروی می‌کنند.',
     'ctab.chart': 'نمودار', 'ctab.news': 'اخبار و اطلاعات',
+    'mtab.label': 'تب‌های نمودار', 'mtab.new': 'تب نمودار جدید', 'mtab.close': 'بستن',
     'of.sl': 'استاپ‌لاس <em>USD · اختیاری</em>', 'of.tp': 'تیک‌پرافیت <em>USD · اختیاری</em>',
     'rk.entry': 'نقطه ورود تخمینی', 'rk.oracle': 'قیمت اندیس', 'rk.liq': 'لیکوییدیشن تخمینی',
     'rk.margin': 'مارجین تخمینی', 'rk.fee': 'کارمزد تخمینی (اوپن)', 'rk.impact': 'اثر قیمت',
@@ -222,6 +227,7 @@ const EN = {
   'sz.qtyLabel': 'Quantity', 'sz.lotsLabel': 'Lotage', 'pos.entry': 'Entry Price',
   'ctab.funding': 'Funding', 'ctab.details': 'Details', 'fund.loading': 'Loading market data…', 'fund.unavailable': 'Market data is unavailable.', 'fund.retry': 'Try again', 'fund.long': 'Long', 'fund.short': 'Short', 'fund.borrowing': 'Borrowing', 'fund.perHour': 'per hour', 'fund.perYear': 'per year', 'fund.oi': 'Open interest', 'fund.skew': 'Skew', 'fund.longs': 'Longs', 'fund.shorts': 'Shorts', 'fund.range': 'Range', 'fund.interval': 'Interval', 'fund.series': 'Side', 'fund.annualized': 'Annualized', 'fund.r1d': '1D', 'fund.r1w': '1W', 'fund.r1m': '1M', 'fund.r3m': '3M', 'fund.availableFrom': 'Data available from', 'fund.noSamples': 'No samples yet: the history starts with the first hourly sample.', 'fund.source': 'Market data from Open Oracle', 'fund.sampled': 'history sampled hourly by Openfund', 'fund.chart': 'Funding rate chart', 'det.spec': 'Open Oracle market specification', 'det.limits': 'Your Openfund account limits', 'det.market': 'Market', 'det.status': 'Status', 'det.open': 'Open', 'det.closed': 'Closed', 'det.minLev': 'Minimum leverage', 'det.maxLev': 'Maximum leverage', 'det.minCollateral': 'Minimum collateral', 'det.minPosition': 'Minimum position size', 'det.openFee': 'Opening fee', 'det.closeFee': 'Closing fee', 'det.spread': 'Spread', 'det.collaterals': 'Accepted collateral', 'det.margin': 'Margin mode', 'det.isolated': 'Isolated', 'det.cross': 'Cross', 'det.propMax': 'Prop policy leverage cap', 'det.effective': 'Maximum allowed leverage', 'det.ofSpread': 'Openfund spread', 'det.ofSlippage': 'Slippage', 'det.ofStops': 'Stop-loss and take-profit', 'det.ofStopsValue': 'Filled at your level', 'det.guarantee': 'Execution guarantee on every Openfund account, also during news.', 'det.planNote': 'Your challenge plan can set a lower limit; the strictest limit always applies.', 'det.perpNote': 'Perpetual accounts follow the market limits published by Open Oracle.',
   'ctab.chart': 'Chart', 'ctab.news': 'News & info',
+  'mtab.label': 'Chart tabs', 'mtab.new': 'New chart tab', 'mtab.close': 'Close',
   'of.sl': 'Stop Loss <em>USD · optional</em>', 'of.tp': 'Take Profit <em>USD · optional</em>',
   'rk.entry': 'Est. Entry Price', 'rk.oracle': 'Index price', 'rk.liq': 'Est. liquidation',
   'rk.margin': 'Est. margin', 'rk.fee': 'Est. fee (open)', 'rk.impact': 'Price impact',
@@ -489,6 +495,107 @@ document.querySelectorAll('[data-chart-tab]').forEach(b => {
     setChartTab(next); document.querySelector(`[data-chart-tab="${next}"]`)?.focus();
   });
 });
+/* Chart tabs (owner request 2026-12-08): the free part of the chart bar
+   holds market tabs as in Open Chart. Each tab is one market and its
+   timeframe; choosing a tab switches the terminal (chart, order form, book)
+   to it. A signed-in wallet keeps the list ('doc:market-tabs' of this
+   workspace, legacy/chart-workspace.js); a guest keeps it for this visit. */
+const MKT_TABS_MAX = 8;
+const mktTabs = { list: [], active: 0 };
+function tfShort(tf){
+  const s = String(tf);
+  if (s === 'D' || s === '1D') return '1D';
+  if (s === 'W') return '1W';
+  if (s === 'M') return '1M';
+  if (/^\d+D$/.test(s)) return s;
+  const n = Number(s);
+  if (!Number.isFinite(n)) return s;
+  return n % 60 === 0 ? (n / 60) + 'h' : n + 'm';
+}
+function mktTabsSave(){
+  try { window.OpenfundChartWorkspace?.saveDoc?.('market-tabs', { tabs: mktTabs.list, active: mktTabs.active }); } catch(e){}
+}
+function mktTabsRender(){
+  const host = $('mkt-tabs');
+  if (!host) return;
+  host.setAttribute('aria-label', t('mtab.label'));
+  host.replaceChildren();
+  mktTabs.list.forEach((tab, i) => {
+    const item = document.createElement('div');
+    item.className = 'mkt-tab' + (i === mktTabs.active ? ' on' : '');
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'mkt-tab-go';
+    go.setAttribute('aria-pressed', String(i === mktTabs.active));
+    go.innerHTML = `<span class="cur-ic">${iconHTML(tab.symbol)}</span><b dir="ltr">${esc(tab.symbol.replace('/', ''))}</b><small dir="ltr">${esc(tfShort(tab.tf))}</small>`;
+    go.addEventListener('click', () => mktTabsActivate(i));
+    item.append(go);
+    if (mktTabs.list.length > 1) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'mkt-tab-x';
+      x.setAttribute('aria-label', t('mtab.close') + ' ' + tab.symbol);
+      x.innerHTML = '<svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      x.addEventListener('click', e => { e.stopPropagation(); mktTabsClose(i); });
+      item.append(x);
+    }
+    host.append(item);
+  });
+  if (mktTabs.list.length < MKT_TABS_MAX) {
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'mkt-tab-add';
+    add.setAttribute('aria-label', t('mtab.new'));
+    add.title = add.getAttribute('aria-label');
+    add.innerHTML = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    add.addEventListener('click', mktTabsAdd);
+    host.append(add);
+  }
+}
+function mktTabsApply(tab){
+  setChartTab('chart');
+  if (tab.symbol !== S.marketId && board.meta.has(tab.symbol)) selectMarket(tab.symbol);
+  if (String(tab.tf) !== String(chartTimeframe())) { try { vc && vc.setTimeframe(tab.tf); } catch(e){} }
+}
+function mktTabsActivate(i){
+  if (!mktTabs.list[i]) return;
+  mktTabs.active = i; mktTabsSave(); mktTabsRender(); mktTabsApply(mktTabs.list[i]);
+}
+function mktTabsAdd(){
+  if (mktTabs.list.length >= MKT_TABS_MAX) return;
+  mktTabs.list.push({ symbol: S.marketId, tf: String(chartTimeframe()) });
+  mktTabs.active = mktTabs.list.length - 1;
+  mktTabsSave(); mktTabsRender();
+  /* the new tab starts on the current market: open the market search for it */
+  $('market-select-btn')?.click();
+}
+function mktTabsClose(i){
+  if (mktTabs.list.length < 2) return;
+  mktTabs.list.splice(i, 1);
+  if (mktTabs.active >= mktTabs.list.length) mktTabs.active = mktTabs.list.length - 1;
+  else if (i < mktTabs.active) mktTabs.active--;
+  const wasActive = i === mktTabs.active || i === mktTabs.active + 1;
+  mktTabsSave(); mktTabsRender();
+  if (wasActive) mktTabsApply(mktTabs.list[mktTabs.active]);
+}
+/* the active tab follows the market and timeframe the terminal shows */
+function mktTabsSync(){
+  const tab = mktTabs.list[mktTabs.active];
+  if (!tab) return;
+  const tf = String(chartTimeframe());
+  if (tab.symbol === S.marketId && tab.tf === tf) return;
+  tab.symbol = S.marketId; tab.tf = tf;
+  mktTabsSave(); mktTabsRender();
+}
+function mktTabsInit(){
+  const doc = window.OpenfundChartWorkspace?.getDoc?.('market-tabs');
+  const ok = x => x && typeof x.symbol === 'string' && board.meta.has(x.symbol) && typeof x.tf === 'string' && /^[\w]{1,6}$/.test(x.tf);
+  const saved = doc && Array.isArray(doc.tabs) ? doc.tabs.filter(ok).slice(0, MKT_TABS_MAX) : [];
+  mktTabs.list = saved.length ? saved.map(x => ({ symbol: x.symbol, tf: x.tf })) : [{ symbol: S.marketId, tf: String(S.tf) }];
+  mktTabs.active = Math.min(Math.max(0, Number(doc?.active) || 0), mktTabs.list.length - 1);
+  /* the terminal opens on its requested market: that tab becomes active */
+  const at = mktTabs.list.findIndex(x => x.symbol === S.marketId);
+  if (at >= 0) mktTabs.active = at; else mktTabs.list[mktTabs.active].symbol = S.marketId;
+  mktTabsRender();
+}
+
 /* the theme toggle and the compact "News" workspace view drive the panel */
 /* Calendar uses workspace CSS tokens and follows theme changes automatically. */
 new MutationObserver(() => {
@@ -544,13 +651,41 @@ function chartOverlay(html){
   msg.innerHTML = '<span>' + html + '</span>';
 }
 
+/* The chart's timeframe menu: the same grid as Open Chart (owner request
+   2026-12-08; legacy/timeframe-menu.js): presets 1m to 1M plus any typed
+   count up to 30 days. Shift+Enter pins a typed timeframe to this wallet's
+   menu ('doc:timeframes' of this workspace; memory only for a guest). One
+   array, updated in place, so the open menu shows an added value at once. */
+const TFM = window.OpenfundTimeframes;
+const tfList = TFM ? TFM.PRESETS.slice() : null;
+const visitTimeframes = new Set();
+function pinnedTimeframes(){
+  const d = window.OpenfundChartWorkspace?.getDoc?.('timeframes');
+  return d && Array.isArray(d.list) ? d.list.filter(tf => typeof tf === 'string' && TFM.TF_RE.test(tf) && TFM.parseTyped(tf) === tf).slice(0, 20) : [];
+}
+function chartTimeframes(){
+  if (!tfList) return undefined;
+  tfList.splice(0, tfList.length, ...TFM.sortTimeframes([...TFM.PRESETS, ...pinnedTimeframes(), ...visitTimeframes, TFM.parseTyped(String(S.tf)) || String(S.tf)].filter(tf => TFM.parseTyped(tf) === tf || TFM.PRESETS.includes(tf))));
+  return tfList;
+}
+if (TFM) TFM.install({ list: tfList, apply(tf, pin){
+  const W = window.OpenfundChartWorkspace;
+  if (pin && W && !TFM.PRESETS.includes(tf) && !pinnedTimeframes().includes(tf)) {
+    W.saveDoc('timeframes', { list: [tf, ...pinnedTimeframes().filter(x => x !== tf)].slice(0, 20) });
+    visitTimeframes.delete(tf);
+  } else visitTimeframes.add(tf);
+  chartTimeframes();
+  try { vc && vc.setTimeframe(tf); } catch(e){}
+} });
+
 function initChart(){
   if (!window.OpenfundCharts){ chartOverlay(`<b>${ct('chart.unavailable')}</b><br>${ct('chart.msg')}`); return; }
   try{
     /* full Vela workspace: native topbar (symbol / timeframe / style /
        indicators), drawing toolbar, status line, symbol search, keyboard */
     vc = window.OpenfundCharts.mount('#chart-host', {
-      symbol: S.marketId, timeframe: S.tf, theme: curTheme, locale: CHART_LOCALE
+      symbol: S.marketId, timeframe: S.tf, theme: curTheme, locale: CHART_LOCALE,
+      timeframes: chartTimeframes()
     });
   } catch(e){
     chartOverlay(`<b>${ct('chart.unavailable')}</b><br>${esc(String(e.message || e))}`);  /* exception text is data, never markup */
@@ -569,6 +704,7 @@ function initChart(){
     chartOverlay(null);
     if (ev && ev.timeframe) S.tf = ev.timeframe;
     liveBar = null;
+    setTimeout(mktTabsSync, 0);
     /* markers and zones re-map to the new timeframe's candle buckets */
     setTimeout(velaPositionsSync, 0);
     if (ev && ev.symbol){
@@ -786,6 +922,7 @@ function selectMarket(id){
     if (p) $('of-price').value = p.toFixed(dp());
   }
   setChartMarket();
+  if (mktTabs.list.length) mktTabsSync();
   renderMarketStats();
   loadStats24();
   renderBook(true);
@@ -2899,6 +3036,7 @@ function boot(){
     board.on(p => { if (p && p.market === S.marketId) { /* nothing extra */ } });
     applyStaticI18n();
     initChart();
+    mktTabsInit();
     /* restore user drawings + settings after the chart is ready */
     vc?.chart?.ready ? vc.chart.ready().then(() => {
       velaRestoreDrawings();

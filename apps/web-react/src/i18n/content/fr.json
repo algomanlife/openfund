@@ -5207,5 +5207,22 @@
   "Open Chart app": "Application Open Chart",
   "Resize panel": "Redimensionner le panneau",
   "by Openfund": "par Openfund",
-  "not signed yet: your system warns before opening it": "pas encore signé : votre système vous avertit avant de l'ouvrir"
+  "not signed yet: your system warns before opening it": "pas encore signé : votre système vous avertit avant de l'ouvrir",
+  "${a} of ${n} done": "${a} sur ${n} terminés",
+  "A cap per wallet": "Une limite par portefeuille",
+  "A sale window": "Une fenêtre de vente",
+  "Choose file": "Choisir un fichier",
+  "Drag a file here, or choose one": "Déposez un fichier ici ou choisissez-en un",
+  "Fixed inventory": "Stock fixe",
+  "Get this drop": "Obtenir ce drop",
+  "Hours": "Heures",
+  "Inventory": "Stock",
+  "Minutes": "Minutes",
+  "Openfund funded stage": "Étape financée d’Openfund",
+  "PDF, PNG, JPEG, WebP up to 10 MB · MP4, WebM up to 40 MB": "PDF, PNG, JPEG, WebP jusqu’à 10 Mo · MP4, WebM jusqu’à 40 Mo",
+  "Prop trading challenges with a funded account at the end": "Des challenges de prop trading avec un compte financé à la clé",
+  "Sale ends in": "La vente se termine dans",
+  "Sale opens in": "La vente ouvre dans",
+  "Seconds": "Secondes",
+  "Your firm": "Ta société actuelle"
 }

@@ -169,6 +169,18 @@ async function metrics(page) {
       /* The viewport loop ends at 1280, where long labels fold the tabs into
          the menu trigger. Secondary routes are part of the desktop More menu,
          so open them at a width where that row fits. */
+      /* "More" never leaves the header row: at every desktop width either the
+         tabs and More sit inside the row's band, or the row is folded into
+         the menu trigger (owner reports 2026-12-07 and 2026-12-08) */
+      for(let width=1104;width<=1920;width+=24) {
+        await page.setViewportSize({width,height:900});
+        await page.waitForTimeout(60);
+        const row=await page.evaluate(()=>{const top=document.querySelector('.of-terminal-top');const nav=document.querySelector('#terminal-navigation');
+          if(!top||!nav||getComputedStyle(nav).display==='none')return {ok:true};const band=top.getBoundingClientRect();
+          const off=[...nav.children].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect()).filter(b=>b.height&&(b.top<band.top-1||b.bottom>band.bottom+1));
+          return {ok:off.length===0&&top.scrollWidth<=top.clientWidth+1};});
+        check(`${product}/${locale}: header tabs and More stay in the row at ${width}px`,row.ok);
+      }
       await page.setViewportSize({width:1920,height:1080});
       await page.locator('.of-terminal-more summary').click();
       check(`${product}/${locale}: secondary routes preserved`,await page.locator(`.of-terminal-more-links a[href$="/${product==='prop'?'certificates':'rewards'}"]`).isVisible());

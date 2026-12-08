@@ -40,25 +40,40 @@ html.of-gateway-locked.has-bitpin-ticker body { padding-bottom: 0; }
 
 .solar-gateway .solar-actions {
   position: absolute; inset-inline: 0; z-index: 2;
-  bottom: max(clamp(20px, 6vh, 56px), calc(env(safe-area-inset-bottom, 0px) + 16px));
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  bottom: max(clamp(16px, 5vh, 48px), calc(env(safe-area-inset-bottom, 0px) + 12px));
+  display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 18px;
   padding-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 }
-.solar-gateway .solar-actions .button {
-  min-height: 48px; flex: 0 0 auto; width: max-content; min-width: max-content; max-width: none;
-  justify-content: center; text-align: center; white-space: nowrap; overflow: visible;
-  padding: 12px 24px; border-radius: 12px; font-size: 15px; font-weight: 600;
+
+/* the Openfund products (owner request 2026-12-08): a row of app tiles, each
+   the product's own mark with its name under it, on one glass dock */
+.solar-gateway .solar-product-row {
+  display: flex; gap: clamp(6px, 1.6vw, 18px); margin: 0; padding: 10px clamp(10px, 1.6vw, 18px);
+  list-style: none; border-radius: 26px;
+  background: color-mix(in srgb, #06110c 52%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 22%, transparent);
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
-/* the shared button sheen is translated outside the box and inflates scrollWidth */
-.solar-gateway .solar-actions .button::before { content: none; display: none; }
-.solar-gateway .solar-actions .solar-rules {
-  background: color-mix(in srgb, #06110c 55%, transparent);
-  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 55%, transparent);
-  color: #d7fff0;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+.solar-gateway .solar-product {
+  /* sized by the longest name ("Openfund Prop"), never narrower than the icon row */
+  display: grid; justify-items: center; gap: 6px; width: auto; min-width: clamp(68px, 8vw, 92px);
+  padding: 6px 8px 4px; border-radius: 18px; text-decoration: none; color: #e6fff3;
+  transition: transform .18s ease, background .18s ease;
 }
-.solar-gateway .solar-actions .solar-rules:hover { background: color-mix(in srgb, var(--mint, #82e7bd) 14%, #06110c); }
-html:is([lang=fa], [lang=ar]) .solar-gateway .solar-actions .button { font-family: var(--ds-font-persian, 'Dastkhat', 'Ubuntu', sans-serif); }
+/* the mark has its own rounded square; a mint halo lifts it on hover */
+.solar-gateway .solar-product img {
+  display: block; width: clamp(48px, 5.4vw, 68px); height: auto; aspect-ratio: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45));
+  transition: filter .18s ease;
+}
+.solar-gateway .solar-product span { font-size: clamp(11px, 1vw, 13px); font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap; }
+.solar-gateway .solar-product:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--mint, #82e7bd) 9%, transparent); }
+.solar-gateway .solar-product:hover img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)) drop-shadow(0 0 14px rgba(130, 231, 189, .35)); }
+.solar-gateway .solar-product:focus-visible { outline: 2px solid var(--mint, #82e7bd); outline-offset: 2px; }
+html[data-theme=light] .solar-gateway .solar-product-row { background: color-mix(in srgb, #fff 78%, transparent); border-color: color-mix(in srgb, #12965d 30%, transparent); box-shadow: 0 18px 40px -26px rgba(12, 61, 39, .45); }
+html[data-theme=light] .solar-gateway .solar-product { color: #0d4a31; }
+@media (prefers-reduced-motion: reduce) { .solar-gateway .solar-product, .solar-gateway .solar-product img { transition: none; } .solar-gateway .solar-product:hover { transform: none; } }
 
 /* hero copy above the scene (owner text, 2026-11-28) */
 .solar-gateway .solar-hero {
@@ -77,34 +92,25 @@ html[data-theme=light] .solar-gateway .solar-hero p { color: #1c5a40; }
 html[data-theme=light] .solar-gateway .solar-hero p span:last-child { color: #12965d; }
 @keyframes solar-hero-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 @media (max-height: 520px) { .solar-gateway .solar-hero p { display: none; } .solar-gateway .solar-hero h1 { font-size: clamp(18px, 3vw, 26px); } }
-/* start trading: the primary path straight into the terminal */
-.solar-gateway .solar-actions .solar-trade {
-  background: linear-gradient(135deg, #82e7bd, #12965d); color: #04140c; border: 0;
-  box-shadow: 0 8px 30px -10px rgba(130, 231, 189, .7);
+/* phones: the four tiles keep one row; the sound toggle sits above it */
+@media (max-width: 480px) {
+  .solar-gateway .solar-actions { flex-direction: column-reverse; gap: 10px; }
+  .solar-gateway .solar-product-row { gap: 2px; padding: 8px 6px; border-radius: 22px; }
+  /* four across even at 320 px: the tile shares what the row leaves */
+  .solar-gateway .solar-product { width: min(76px, calc((100vw - 64px) / 4)); min-width: 0; padding-inline: 0; }
+  .solar-gateway .solar-product img { width: min(52px, calc((100vw - 64px) / 4 - 14px)); }
+  .solar-gateway .solar-product span { white-space: normal; font-size: 11px; }
 }
-.solar-gateway .solar-actions .solar-trade:hover { filter: brightness(1.06); }
-
-/* small phones: the buttons share the rows */
-@media (max-width: 420px) {
-  .solar-gateway .solar-actions { gap: 10px; }
-  .solar-gateway .solar-actions .button { flex: 1 1 auto; width: auto; white-space: normal; overflow-wrap: anywhere; padding-inline: 10px; font-size: 14px; }
-}
-/* short landscape screens: keep the buttons clear of the planets */
+/* short landscape screens: keep the tiles clear of the planets */
 @media (max-height: 460px) and (orientation: landscape) {
-  .solar-gateway .solar-actions { bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
-  .solar-gateway .solar-actions .button { min-height: 42px; padding-block: 8px; }
+  .solar-gateway .solar-actions { bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  .solar-gateway .solar-product img { width: 40px; }
+  .solar-gateway .solar-product-row { padding-block: 6px; }
 }
 
 /* light theme: the canvas paints a pale mint sky; the page canvas stays white */
 html[data-theme=light] .home-gateway.solar-gateway { background: #fff; color: var(--white, #10231a); }
-html[data-theme=light] .solar-gateway .solar-actions .solar-rules {
-  background: color-mix(in srgb, #fff 78%, transparent);
-  border-color: color-mix(in srgb, #12965d 55%, transparent);
-  color: #0d4a31;
-}
-html[data-theme=light] .solar-gateway .solar-actions .solar-rules:hover { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
-  .solar-gateway .solar-actions .button { transition: none; }
   .solar-gateway .solar-hero { animation: none; }
 }
 

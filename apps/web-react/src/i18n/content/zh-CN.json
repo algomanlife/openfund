@@ -4882,5 +4882,22 @@
   "Open Chart app": "Open Chart 应用",
   "Resize panel": "调整面板大小",
   "by Openfund": "Openfund 出品",
-  "not signed yet: your system warns before opening it": "尚未签名：打开前系统会发出警告"
+  "not signed yet: your system warns before opening it": "尚未签名：打开前系统会发出警告",
+  "${a} of ${n} done": "已完成 ${a} / ${n}",
+  "A cap per wallet": "每个钱包限购",
+  "A sale window": "固定销售窗口",
+  "Choose file": "选择文件",
+  "Drag a file here, or choose one": "将文件拖到此处，或选择文件",
+  "Fixed inventory": "固定库存",
+  "Get this drop": "获取此限量发售",
+  "Hours": "小时",
+  "Inventory": "库存",
+  "Minutes": "分钟",
+  "Openfund funded stage": "Openfund 资助阶段",
+  "PDF, PNG, JPEG, WebP up to 10 MB · MP4, WebM up to 40 MB": "PDF、PNG、JPEG、WebP 最大 10 MB · MP4、WebM 最大 40 MB",
+  "Prop trading challenges with a funded account at the end": "自营交易挑战，终点是资助账户",
+  "Sale ends in": "距销售结束",
+  "Sale opens in": "距销售开始",
+  "Seconds": "秒",
+  "Your firm": "你当前的公司"
 }

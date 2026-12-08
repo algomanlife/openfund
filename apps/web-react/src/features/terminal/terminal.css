@@ -879,7 +879,7 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-terminal-compact .of-product-switch select { width: 156px; height: 28px; padding: 2px 8px; font-size: 12px; border-radius: 3px; }
 .of-terminal-compact .of-account-context { display: none; }
 .of-terminal-compact #terminal-navigation {
-  display: flex; flex-direction: row; align-items: stretch; align-self: stretch;
+  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; align-self: stretch;
   padding: 0; gap: 2px; overflow: visible; min-width: 0;
 }
 .of-terminal-compact #terminal-navigation > a,
@@ -889,7 +889,12 @@ html[data-theme="light"] body:has(.of-terminal) {
   flex: 0 0 auto; min-width: 24px; min-height: 24px;
 }
 .of-terminal-compact #terminal-navigation > a.active { border-color: var(--of-mint); }
-.of-terminal-more { position: relative; flex: 0 0 auto; }
+/* "More" fills the row height by flex stretch, not by a percentage of the
+   <details> box: a percentage height against the stretched <details>
+   resolved differently between engines and loads, and the trigger then sat
+   below the row (owner reports 2026-12-07 and 2026-12-08). */
+.of-terminal-more { position: relative; flex: 0 0 auto; display: flex; align-items: stretch; align-self: stretch; }
+.of-terminal-compact .of-terminal-more > summary { height: auto; align-self: stretch; }
 /* When the inline tabs no longer fit (long locales, the gateway link), the
    same menu trigger used below 1100px replaces them. TerminalShell sets the
    class from the measured row. */

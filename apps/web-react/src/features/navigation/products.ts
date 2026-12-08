@@ -1,5 +1,6 @@
-/* The Openfund product family (owner request 2026-12-06): a switcher beside
-   the header logo lists Open Bot, Open Trade and Open Chart, and a stamp
+/* The Openfund product family (owner requests 2026-12-06 and 2026-12-08): a
+   switcher beside the header logo lists Openfund Prop, Open Chart, Open Trade
+   and Open Bot (the home page shows the same four as app tiles), and a stamp
    under the logo and slogan names the commit that is live on this site.
    Each product opens its landing page on this site; the landing page links
    to the product itself (a subdomain or the downloads). */
@@ -7,7 +8,7 @@ import { text } from '../information/content'
 import { intlLocale, pickRecord, type AppLocale } from '../../i18n/locales'
 
 export type OpenfundProduct = {
-  id: 'open-bot' | 'open-trade' | 'open-chart'
+  id: 'openfund-prop' | 'open-chart' | 'open-trade' | 'open-bot'
   name: string
   /** landing page route on this site; null while the product is not built */
   route: string | null
@@ -17,9 +18,10 @@ export type OpenfundProduct = {
 }
 
 export const OPENFUND_PRODUCTS: readonly OpenfundProduct[] = [
-  { id: 'open-bot', name: 'Open Bot', route: 'open-bot', bilingual: true, description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
-  { id: 'open-trade', name: 'Open Trade', route: 'apps', description: text('The Openfund trading app for desktop', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ') },
+  { id: 'openfund-prop', name: 'Openfund Prop', route: 'challenges', description: text('Prop trading challenges with a funded account at the end', 'چلنج‌های پراپ تریدینگ و حساب فاند در پایان مسیر') },
   { id: 'open-chart', name: 'Open Chart', route: 'openchart', description: text('The Openfund chart with symbol tabs, free and without sign-up', 'نمودار اوپن‌فاند با تب نمادها، رایگان و بدون ثبت‌نام') },
+  { id: 'open-trade', name: 'Open Trade', route: 'apps', description: text('The Openfund trading app for desktop', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ') },
+  { id: 'open-bot', name: 'Open Bot', route: 'open-bot', bilingual: true, description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
 ]
 
 export const productCopy = {

@@ -4882,5 +4882,22 @@
   "Open Chart app": "Приложение Open Chart",
   "Resize panel": "Изменить размер панели",
   "by Openfund": "от Openfund",
-  "not signed yet: your system warns before opening it": "пока не подписано: система предупредит перед открытием"
+  "not signed yet: your system warns before opening it": "пока не подписано: система предупредит перед открытием",
+  "${a} of ${n} done": "Выполнено: ${a} из ${n}",
+  "A cap per wallet": "Лимит на кошелёк",
+  "A sale window": "Окно продаж",
+  "Choose file": "Выбрать файл",
+  "Drag a file here, or choose one": "Перетащите файл сюда или выберите его",
+  "Fixed inventory": "Фиксированный запас",
+  "Get this drop": "Получить этот дроп",
+  "Hours": "Часы",
+  "Inventory": "Запас",
+  "Minutes": "Минуты",
+  "Openfund funded stage": "Фондированный этап Openfund",
+  "PDF, PNG, JPEG, WebP up to 10 MB · MP4, WebM up to 40 MB": "PDF, PNG, JPEG, WebP до 10 МБ · MP4, WebM до 40 МБ",
+  "Prop trading challenges with a funded account at the end": "Проп-челленджи с фондированным счётом в конце пути",
+  "Sale ends in": "До конца продаж",
+  "Sale opens in": "До начала продаж",
+  "Seconds": "Секунды",
+  "Your firm": "Ваша компания"
 }

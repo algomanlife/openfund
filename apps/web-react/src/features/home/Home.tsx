@@ -1,17 +1,19 @@
-import { normalizeLocale, pick } from '../../i18n/locales'
+import { normalizeLocale, pick, pickRecord } from '../../i18n/locales'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import InformationShell from '../information/InformationShell'
 import type { Locale } from '../information/content'
 import { fetchCmsHome, type CmsHome } from '../../cms/client'
 import { startSolarScene } from './solarScene'
+import { OPENFUND_PRODUCTS, productCopy, productHref, productMark } from '../navigation/products'
 import './home.css'
 
 /* the single shared checkout route (also used by the wallet card and the campaign page) */
 export const CHECKOUT_HREF = (locale: string) => `/${locale}/checkout`
 
 /** Openfund gateway: one fixed screen under the site header — a miniature
- *  solar system turning on its dusty disc, and two actions. The page never
+ *  solar system turning on its dusty disc, and the Openfund products as a
+ *  row of app tiles (owner request 2026-12-08). The page never
  *  scrolls; the scene fills whatever space the header, the announcement bar
  *  and the Persian price strip leave. SEO title and description stay owned
  *  by Directus; the scene connects to no market, wallet or execution API. */
@@ -107,16 +109,19 @@ function SolarGateway({ locale }: { locale: Locale }) {
       <p><span>{pick(locale, 'همهٔ بازارها در کنار تمام ابزارها', 'Every market alongside every tool')}</span>
         <span>{pick(locale, 'همه و همه در یک پلتفرم', 'All of it on one platform')}</span></p>
     </div>
-    <nav className="solar-actions" aria-label={pick(locale, 'شروع', 'Get started')}>
-      <Link className="button solar-trade" to={`/${locale}/prop/trade`} data-cta="home-start-trading">
-        {pick(locale, 'شروع معاملات', 'Start trading')}
-      </Link>
-      <Link className="button solar-buy" to={CHECKOUT_HREF(locale)} data-cta="home-quick-buy">
-        {pick(locale, 'خرید سریع چلنج', 'Buy a challenge')}
-      </Link>
-      <Link className="button button-secondary solar-rules" to={`/${locale}/rulebook`} data-cta="home-rulebook">
-        {pick(locale, 'قوانین معاملاتی', 'Trading rules')}
-      </Link>
+    <nav className="solar-actions solar-products" aria-label={pickRecord(locale, productCopy.menu)}>
+      <ul className="solar-product-row">
+        {OPENFUND_PRODUCTS.map(product => {
+          const href = productHref(product, locale)
+          if (!href) return null
+          return <li key={product.id}>
+            <Link className="solar-product" to={href} data-cta={`home-product-${product.id}`} title={pickRecord(locale, product.description)}>
+              <img src={productMark(product.id)} width="72" height="72" alt="" />
+              <span dir="ltr">{product.name}</span>
+            </Link>
+          </li>
+        })}
+      </ul>
       <BlackHoleSound locale={locale} />
     </nav>
   </div>
