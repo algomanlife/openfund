@@ -20,7 +20,7 @@ These checks were added for security finding OF-2026-11-11.
   | :--- | :--- | :--- |
   | Response cache off | `CACHE_ENABLED=false` | no cache status header, no positive `max-age` |
   | File import deny list | explicit `IMPORT_IP_DENY_LIST`: `0.0.0.0`, `0.0.0.0/8`, `::`, loopback, link-local, RFC 1918, CGNAT, ULA | imports of `0.0.0.0`, `0.0.0.1`, `[::]`, `127.0.0.1`, `localhost`, `169.254.169.254` and private ranges refused; a public URL still imports |
-  | Upload types | `FILES_MIME_TYPE_ALLOW_LIST`: PNG, JPEG, WebP, GIF, AVIF and PDF | HTML and SVG refused; PNG accepted |
+  | Upload types | `FILES_MIME_TYPE_ALLOW_LIST`: PNG, JPEG, WebP, GIF, AVIF, PDF, MP4, WebM and WebVTT (terminal guide media) | HTML and SVG refused; PNG accepted |
   | Shares | no non-admin policy grants `directus_shares` create or update | permission inventory check |
   | WebSockets off | `WEBSOCKETS_ENABLED=false` | upgrade refused |
   | Database role | Directus has its own least-privilege role ([database roles](../security/DATABASE_ROLES.md)) | `scripts/ops/test/db-roles.test.mjs` |

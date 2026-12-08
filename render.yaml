@@ -89,8 +89,9 @@ services:
                                 # GHSA-j5h6-vqc3-phqh: the default list does not deny the literal 0.0.0.0 / :: (reaches
                                 # localhost); explicit ranges also deny the private network (database, other services)
       - key: FILES_MIME_TYPE_ALLOW_LIST
-        value: "image/png,image/jpeg,image/webp,image/gif,image/avif,application/pdf"
-                                # no HTML or SVG on the CMS origin (stored XSS) and no imported HTML responses
+        value: "image/png,image/jpeg,image/webp,image/gif,image/avif,application/pdf,video/mp4,video/webm,text/vtt"
+                                # no HTML or SVG on the CMS origin (stored XSS) and no imported HTML responses;
+                                # MP4/WebM video and WebVTT subtitles for the terminal guide (site_guide_steps)
       - key: IP_TRUST_PROXY       # Render terminates TLS in front of the service. Explicit so Directus 12
         value: "true"             # (default false) keeps client-IP resolution identical to 11.x.
       - key: CONTENT_SECURITY_POLICY_DIRECTIVES__CHILD_SRC

@@ -43,7 +43,14 @@ changes items.
    Node 26, Python 3, and `npm ci --prefix apps/web-react`.
 3. The admin e-mail and password in environment variables taken from the
    secret manager, never as command-line arguments or in shell history.
-4. A short window agreed for the change. The schema steps add collections,
+4. The production `openfund-cms` environment variable `FILES_MIME_TYPE_ALLOW_LIST`
+   matches `render.yaml` (images, PDF, `video/mp4`, `video/webm`, `text/vtt`).
+   `apply_schema.py` uploads the terminal guide seed (MP4/WebM video, JPEG
+   poster, WebVTT subtitles). With the older image/PDF-only list it stops with
+   `HTTP 400 ... File is of invalid content type` before the guide is created.
+   Nothing is half-applied then: fix the variable (Render → openfund-cms →
+   Environment, save; the service restarts) and run the script again.
+5. A short window agreed for the change. The schema steps add collections,
    fields and permissions only. They do not need the backend paused.
 
 ## Order
