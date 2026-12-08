@@ -173,3 +173,19 @@ test('developer-docs rule: only its own declaration exempts it', () => {
   assert.equal(impact(['apps/backend/purchases.js', 'CHANGELOG.md'], { body: 'Developer-docs: none' }).ok, false)
   assert.equal(impact(['apps/backend/purchases.js'], { author: 'dependabot[bot]' }).ok, true)
 })
+
+test('developer portal sections fit the Directus developer_docs columns', () => {
+  /* seed_developer_docs.mjs copies these values into developer_docs (slug varchar 64,
+     last_verified_commit varchar 40, last_verified_at date). A paragraph pasted into
+     a slug broke the production seed on 2026-12-08. */
+  const { sections } = JSON.parse(fs.readFileSync(path.join(repo, 'docs/developer-portal/sections.json'), 'utf8'))
+  const slugs = new Set()
+  for (const s of sections) {
+    assert.match(s.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `slug ${JSON.stringify(s.slug.slice(0, 40))}`)
+    assert.ok(s.slug.length <= 64, s.slug)
+    assert.ok(!slugs.has(s.slug), `duplicate slug ${s.slug}`); slugs.add(s.slug)
+    assert.match(String(s.last_verified_commit), /^[0-9a-f]{7,40}$/, `${s.slug} last_verified_commit`)
+    assert.match(String(s.last_verified_at), /^\d{4}-\d{2}-\d{2}$/, `${s.slug} last_verified_at`)
+    assert.ok(String(s.source_path).length <= 255 && String(s.section).length <= 255, s.slug)
+  }
+})
