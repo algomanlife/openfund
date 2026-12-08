@@ -94,6 +94,7 @@ const roles = {
   'President-Designate': ['رئیس منتخب','الرئيس المعيّن','Назначенный президент','候任行长','Presidente designado','Président désigné','Designierter Präsident'],
   'President': ['رئیس','رئيس','Президент','行长','Presidente','Président','Präsident'],
   'Member': ['عضو','عضو','Член','委员','Miembro','Membre','Mitglied'],
+  'Treasury Sec': ['وزیر خزانه‌داری','وزير الخزانة','Министр финансов','财政部长','Secretario del Tesoro','Secrétaire au Trésor','Finanzminister'],
   'Speaks': ['سخنرانی','خطاب','Выступление','讲话','Discurso','Discours','Rede'],
 }
 
@@ -109,7 +110,7 @@ export function calendarTitleTranslations(title) {
     parts.push(modifiers[key]); value = value.slice(key.length + 1)
   }
   if (value.endsWith(' Flash Estimate')) { trailing = modifiers['Flash Estimate']; value = value.slice(0, -15) }
-  const speech = value.match(/^(?:(BOJ|BOC|BOE|RBNZ|SNB|ECB|RBA|MPC|FOMC|Buba|Fed) )?(Gov Council Member|Gov Board Member|Deputy Gov|Assist Gov|Gov|President-Designate|President|Chairman|Member) (.+) Speaks$/)
+  const speech = value.match(/^(?:(BOJ|BOC|BOE|RBNZ|SNB|ECB|RBA|MPC|FOMC|Buba|Fed) )?(Gov Council Member|Gov Board Member|Deputy Gov|Assist Gov|Gov|President-Designate|President|Chairman|Member|Treasury Sec) (.+) Speaks$/)
   let prefix = ''
   const maturity = value.match(/^(\d+-y) (Bond Auction|Loan Prime Rate)$/)
   if (maturity) { prefix = maturity[1]; value = maturity[2] }
