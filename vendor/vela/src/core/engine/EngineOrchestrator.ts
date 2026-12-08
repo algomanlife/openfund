@@ -1,13 +1,14 @@
 import type { IChartRenderer, VisibleRange } from '../ports/IChartRenderer';
 import type { MarketDataFeed, BarRange, SymbolFacts, SymbolInfo } from '../ports/MarketDataFeed';
+import { tickDecimals } from '../format/numbers';
 import type { ScriptingEngine, ExecutionMarket, VisibleBarRange, BarsChangeReason, PreparedScript } from '../ports/ScriptingEngine';
 import type { Unsubscribe } from '../util/types';
-import { isSameBar, isNewerBar, type OHLCV } from '../model/ohlcv';
+import { closedBarIndex, isSameBar, isNewerBar, sameBarValues, type OHLCV } from '../model/ohlcv';
 import type { IndicatorModel } from '../model/indicator';
 import type { ValuePatch, SeriesValueDelta } from '../model/patch';
 import { isLineLikeSeries } from '../model/series';
 import type { InputSchema, InputValue } from '../model/inputs';
-import { normalizeSession, type VelaTheme, type MarketConfig, type MarketSwitch, type MarketSnapshot, type AddIndicatorOptions, type PriceStyle, type MoveTarget, type PaneInfo } from '../options';
+import { normalizeSession, effectiveSession, type MarketSession, type VelaTheme, type MarketConfig, type MarketSwitch, type MarketSnapshot, type AddIndicatorOptions, type PriceStyle, type MoveTarget, type PaneInfo } from '../options';
 import type { PaneController } from '../PanesControl';
 import type { PaneAction } from '../ports/IChartRenderer';
 import type { CodeUpdateResult, IndicatorHandle } from '../IndicatorHandle';
@@ -107,6 +108,19 @@ const GAP_FACTOR = 1.5;
  * the cooldown a discontinuous bar is accepted as a real market gap.
  */
 const HEAL_COOLDOWN_MS = 5_000;
+/**
+ * Spacing between attempts to fetch a history that came back EMPTY while live bars arrive
+ * (a first load that failed on a transient error reads as empty). The first live bar
+ * re-requests at once; each attempt that is still empty doubles the wait, up to the cap.
+ */
+const REFILL_MIN_MS = 5_000;
+const REFILL_MAX_MS = 60_000;
+/**
+ * How many times an empty history is asked for again before the chart takes the answer for
+ * what it is: a source that streams live bars and serves no history. About five minutes of
+ * attempts, which outlasts a brief outage without asking such a source once a minute forever.
+ */
+const REFILL_MAX_ATTEMPTS = 8;
 
 /** Floor between two intrabar updates of a replayed bar (~one frame) — at a faster pace,
  *  ticks are folded into one update rather than painted faster than the screen refreshes. */
@@ -170,6 +184,18 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
     private healing = false;
     private healBuffer: OHLCV[] = [];
     private lastHealAt = 0;
+    // ── history refill (a load that came back empty while the source streams bars) ──
+    /** The load ended with no bars from a provider-backed source; live bars re-request it. */
+    private historyMissing = false;
+    /** A refill fetch is in flight; live bars apply as usual and are kept here to re-apply. */
+    private refilling = false;
+    private refillBuffer: OHLCV[] = [];
+    private lastRefillAt = 0;
+    private refillDelayMs = REFILL_MIN_MS;
+    private refillAttempts = 0;
+    /** The layers that start on the chart's first candles have started (see {@link activateBarLayers}).
+     *  A streamed first load that ends with no candle never starts them. */
+    private barLayersActive = false;
     /** The `visibilitychange` catch-up listener (removed on destroy). */
     private onVisible: (() => void) | null = null;
     // ── bar replay: `rawBars` holds the history up to the cursor, the rest waits here ──
@@ -358,6 +384,16 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
         return engine;
     }
 
+    /**
+     * The session the chart's bars actually run on — what every consumer context carries:
+     * `all` on a symbol that declares no `session_all` is `extended` (the feed loaded that
+     * tape). Read from the feed's metadata, which the load that precedes any consumer warmed.
+     */
+    private servedSession(): MarketSession | undefined {
+        const session = this.config.market.session;
+        return session === 'all' ? effectiveSession(session, this.feed.symbolInfo?.(this.config.market)) : session;
+    }
+
     /** Market metadata for an execution (Vela owns the bars). */
     private market(): ExecutionMarket {
         return {
@@ -365,7 +401,7 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
             timeframe: this.config.market.timeframe ?? '60',
             symbolInfo: this.feed.symbolInfo?.(this.config.market),
             chartStyle: this.priceStyle,
-            session: this.config.market.session,
+            session: this.servedSession(),
         };
     }
 
@@ -580,7 +616,16 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
                         if (full == null) return signal(false); // incapable — classic paths take over
                         if (this.generation !== gen) return signal(true);
                         paint(full, true);
-                        this.completeHistory(full.length >= requested ? 'depth' : 'genesis');
+                        if (full.length > 0 && full.length < requested && this.feed.loadRange && !this.replayQueue) {
+                            // A short answer is no proof that nothing older exists: a source can
+                            // answer a few candles short of the depth asked for. Ask for the older
+                            // candles, as a deep load does; genesis is reported only when a
+                            // chunk brings nothing older.
+                            this.historyState = 'backfill';
+                            void this.backfillHistory(gen, requested);
+                        } else {
+                            this.completeHistory(full.length >= requested ? 'depth' : 'genesis');
+                        }
                         signal(true);
                     })
                     .catch((e: unknown) => {
@@ -639,6 +684,9 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
      *  market the source refused (nothing would ever stream). */
     private startLive(): void {
         if (!this.config.live || this.unavailableGen === this.generation) return;
+        // A provider-backed load that painted nothing: either the market has no history or
+        // the fetch failed (a provider error reads as empty). Live bars tell the two apart.
+        this.historyMissing = this.rawBars.length === 0 && !this.config.market.data?.length;
         this.live = new LiveSession(this.feed, this.config.market, (bar) => this.onBar(bar));
         this.live.start();
         // Tab-restore catch-up: browsers throttle hidden tabs (timers → 1/min, sockets can
@@ -665,6 +713,12 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
         this.healing = false;
         this.healBuffer = [];
         this.lastHealAt = 0;
+        this.historyMissing = false;
+        this.refilling = false;
+        this.refillBuffer = [];
+        this.lastRefillAt = 0;
+        this.refillDelayMs = REFILL_MIN_MS;
+        this.refillAttempts = 0;
     }
 
     /** Re-arm per-load history tracking: resolve the PREVIOUS load's promise (awaiters must
@@ -901,12 +955,16 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
         // window from the bars that actually LOADED: same BAR COUNT on screen (the
         // pixel zoom), the newest visible time as the anchor. Skipped when the old
         // view held no bars (whitespace) — the time window is the only truth there.
+        // The frame never ends past the incoming series: a session that closed earlier
+        // than the old one (extended after an overnight tape) has no bars out there, and
+        // every interval of that wall clock would frame as an empty slot.
         if (carried && carriedCount >= 2 && this.rawBars.length > 0) {
             const bars = this.rawBars;
             let idx = bars.length - 1;
             while (idx > 0 && bars[idx]!.time > carried.right) idx -= 1;
             const from = bars[Math.max(0, idx - (carriedCount - 1))]!.time;
-            this.renderer.setVisibleRange({ from, to: Math.max(carried.right, bars[idx]!.time + 1) });
+            const to = Math.min(Math.max(carried.right, bars[idx]!.time + 1), bars[bars.length - 1]!.time + 1);
+            this.renderer.setVisibleRange({ from, to });
         }
 
         // A carried replay whose point is inside the new bars cuts them right here (no history
@@ -990,6 +1048,7 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
      * cycle — waiting for the deep chunk (as the end of init() used to) only delayed them.
      */
     private activateBarLayers(): void {
+        this.barLayersActive = true;
         // Auto-add the built-in volume indicator (default on).
         this.maybeAutoAddVolume();
         // The initial price style may already carry a data requirement (a chart constructed
@@ -1613,7 +1672,7 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
     private applySymbolFacts(facts: SymbolFacts | null): void {
         const prev = this.facts;
         const mintickChanged = prev?.mintick !== facts?.mintick;
-        if (prev === facts || (prev && facts && prev.ohlc === facts.ohlc && prev.volume === facts.volume && !mintickChanged)) return;
+        if (prev === facts || (prev && facts && prev.ohlc === facts.ohlc && prev.volume === facts.volume && prev.pipsize === facts.pipsize && !mintickChanged)) return;
         this.facts = facts;
         if (mintickChanged) this.renderer.setPricePrecision?.(facts?.mintick);
         this.renderer.setSymbolFacts?.(facts);
@@ -1682,7 +1741,7 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
             symbol: this.config.market.symbol ?? 'TEST',
             timeframe: this.config.market.timeframe ?? '60',
             live: (this.config.live ?? false) && this.replayQueue === null,
-            session: this.config.market.session,
+            session: this.servedSession(),
             bars: () => this.bars,
             data: this.dataControl,
             pushData: (data) => {
@@ -1750,6 +1809,14 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
     }
 
     private onBar(bar: OHLCV): void {
+        // A live bar on a chart whose load came back empty means the source does have data:
+        // the load most likely failed on a transient error, so ask for the history again.
+        // The bar itself still applies below — a refill never holds live updates back.
+        if (this.refilling) this.refillBuffer.push(bar);
+        else if (this.historyMissing && Date.now() - this.lastRefillAt >= this.refillDelayMs) {
+            this.refillBuffer = [bar];
+            void this.refillHistory();
+        }
         if (this.healing) {
             this.healBuffer.push(bar); // replayed once the backfill lands (ordering preserved)
             return;
@@ -1819,13 +1886,39 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
                 viewBar = this.barTransform.next(bar, this.bars[this.bars.length - 1]);
                 this.bars.push(viewBar);
             }
-        } else return;
+        } else {
+            this.reviseClosedBar(bar);
+            return;
+        }
 
         this.renderer.updateBar(viewBar);
         this.events.emit('bar', bar);
         // During a backfill a tick is tagged 'backfill' too — policy-A sessions hold their
         // run either way, and the eventual 'complete' run reads the tick from the array.
         if (notify) this.notifySessionsBars(this.historyState === 'backfill' ? 'backfill' : undefined);
+    }
+
+    /**
+     * A bar for a candle that already closed: its final values, which some sources confirm
+     * only after the next candle has opened. It replaces that candle, so the live chart ends
+     * up matching what a reload of the history shows. No `'bar'` event (hosts read the latest
+     * price from it) and no session notification: scripts read the corrected candle from the
+     * canonical array on their next run. A bar that matches no held candle is dropped.
+     */
+    private reviseClosedBar(bar: OHLCV): void {
+        if (isVariableDurationTimeframe(this.config.market.timeframe ?? '')) return;
+        const i = closedBarIndex(this.rawBars, bar);
+        if (i < 0 || sameBarValues(this.rawBars[i]!, bar)) return;
+        this.rawBars[i] = bar;
+        if (!this.barTransform) {
+            this.renderer.updateBar(bar);
+            return;
+        }
+        // A derived bar opens from the one before it: every view bar from the revised one on changes.
+        for (let k = i; k < this.rawBars.length; k += 1) {
+            this.bars[k] = this.barTransform.next(this.rawBars[k]!, this.bars[k - 1]);
+            this.renderer.updateBar(this.bars[k]!);
+        }
     }
 
     /**
@@ -1922,6 +2015,53 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
                 // ONE session notification for the whole heal: bars applied per-bar above (renderer +
                 // 'bar' events keep their per-bar granularity), but the engines re-execute just once.
                 this.notifySessionsBars(this.historyState === 'backfill' ? 'backfill' : undefined);
+            }
+        }
+    }
+
+    /**
+     * Fetch the history again after a load that came back empty while live bars arrive. On
+     * success the history replaces the bars streamed so far (those received meanwhile are
+     * re-applied on top) and every consumer re-runs over it, as after a load. An answer that
+     * is still empty leaves the live bars in place and doubles the wait before the next try;
+     * after {@link REFILL_MAX_ATTEMPTS} of them the source is taken to have no history.
+     */
+    private async refillHistory(): Promise<void> {
+        const gen = this.generation;
+        this.refilling = true;
+        this.lastRefillAt = Date.now();
+        this.refillAttempts += 1;
+        try {
+            let bars: OHLCV[] = [];
+            try {
+                bars = await this.feed.load(this.config.market);
+            } catch (e) {
+                if (isDataUnavailableError(e)) return this.marketUnavailable(gen, e);
+                // Any other failure is one more empty answer.
+            }
+            // A switch, destroy, replay or refusal meanwhile owns the chart now.
+            if (this.generation !== gen || !this.refilling || this.replayQueue) return;
+            if (bars.length === 0) {
+                if (this.refillAttempts >= REFILL_MAX_ATTEMPTS) this.historyMissing = false;
+                else this.refillDelayMs = Math.min(this.refillDelayMs * 2, REFILL_MAX_MS);
+                return;
+            }
+            this.historyMissing = false;
+            const streamed = this.refillBuffer;
+            // The host was told this load ended with no bars and a complete, empty history.
+            // The same market loads again here, so it is told again: a `load:start` /
+            // `load:end` pair around the new series, then a second `history:complete`.
+            this.beginLoad(false);
+            this.setBarSeries(bars);
+            for (const b of streamed) this.applyBar(b, false);
+            // These are the chart's first candles when the load that failed was a streamed one.
+            if (!this.barLayersActive) this.activateBarLayers();
+            this.restartBarConsumers({ blank: false });
+            this.events.emit('history:complete', { reason: 'depth', oldestTime: this.rawBars[0]?.time ?? 0, barsLoaded: this.rawBars.length });
+        } finally {
+            if (this.generation === gen) {
+                this.refilling = false;
+                this.refillBuffer = [];
             }
         }
     }
@@ -2442,6 +2582,11 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
             record.engine = engine;
 
             const prepared = await engine.prepare(source, id);
+            // Removed while preparing (a host re-applying a saved chart takes its scripts off
+            // and puts them back): a placeholder mounted now would be a loading row no one
+            // owns, never run and never removed. A server-side engine's prepare is a network
+            // round trip, so this window is real.
+            if (this.registry.get(id) !== record) return;
             // An updateCode that landed during this prepare owns the record now — the
             // original source must not overwrite the replacement's schema and session.
             if (record.source !== source) return;
@@ -2461,6 +2606,8 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
             this.mountLoadingPlaceholder(id, record);
             this.executeIndicator(id, handle);
         } catch (err) {
+            // A removed indicator's failure is nobody's to report.
+            if (this.handles.get(id) !== handle) return;
             this.fail(id, handle, err);
         }
     }
@@ -2577,18 +2724,18 @@ export class EngineOrchestrator implements IndicatorController, PaneController, 
                 symbol: this.config.market.symbol ?? 'TEST',
                 timeframe: this.config.market.timeframe ?? '60',
                 live: this.config.live && this.replayQueue === null,
-                session: this.config.market.session,
+                session: this.servedSession(),
                 bars: () => this.bars,
                 data: this.dataControl,
                 fetchSeries: (symbol, timeframe, range) =>
-                    this.fetchSeries(symbol, timeframe, { ...(this.config.market.session ? { session: this.config.market.session } : {}), ...range }),
+                    this.fetchSeries(symbol, timeframe, { ...(this.servedSession() ? { session: this.servedSession() } : {}), ...range }),
                 subscribeSeries: (symbol, timeframe, onBar) => {
                     if (!alive || !this.config.live || this.replayQueue !== null) return () => {};
                     const parsed = parseExtendedTicker(symbol);
                     const cfg: MarketConfig = {
                         symbol: parsed.symbol,
                         timeframe,
-                        ...(this.config.market.session ? { session: this.config.market.session } : {}),
+                        ...(this.servedSession() ? { session: this.servedSession() } : {}),
                     };
                     const rawOff = this.feed.subscribe(cfg, (bar) => {
                         if (alive) onBar(bar);
@@ -3444,5 +3591,12 @@ function symbolFactsOf(info: SymbolInfo | undefined): SymbolFacts | null {
     if (typeof mintick === 'number' && Number.isFinite(mintick) && mintick > 0) facts.mintick = mintick;
     if (typeof info.ohlc === 'boolean') facts.ohlc = info.ohlc;
     if (typeof info.volume === 'boolean') facts.volume = info.volume;
+    const { pipsize } = info;
+    if (typeof pipsize === 'number' && Number.isFinite(pipsize) && pipsize > 0) facts.pipsize = pipsize;
+    else if (typeof info.type === 'string' && info.type.toLowerCase() === 'forex' && facts.mintick) {
+        // a pair quoted to whole units or one decimal has no standard pip: its moves count in ticks
+        const d = tickDecimals(facts.mintick);
+        if (d >= 2) facts.pipsize = d >= 4 ? 0.0001 : 0.01;
+    }
     return facts;
 }
