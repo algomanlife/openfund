@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Backstage plans: **Publish plan** did nothing after the preview. Any typing in the form, including the decision note and the password, disabled the button without a message, and a missing decision note showed "Enter your password to save". Now only a change to the slug, names or configuration needs a new preview. A missing note has its own message ("Write a decision note to save"). Found while publishing Labs drop 1 on production (2026-12-08).
+
 - Migration evidence storage works with Cloudflare R2. R2 rejects the `x-amz-server-side-encryption` header and encrypts every object at rest itself, so `migration-storage.js` leaves the header out for `*.r2.cloudflarestorage.com` endpoints. Other providers still get `AES256`. A test covers R2 (region `auto`, path style, no SSE header), AWS (header kept) and a look-alike host. docs/deployment/ENVIRONMENT.md has the R2 values. Storage is not configured in production yet (owner action).
 
 - Developer portal: the `releases` section slug carried a pasted paragraph (since 2026-12-03), which broke the section anchor and stopped `seed_developer_docs.mjs` on the production CMS (`VALUE_TOO_LONG`, issue #347). The slug is `releases` again and the paragraph (sign-in hardening, OPS C6) is back in the Testing and CI body. A docs gate test now checks every section's slug, commit and date against the `developer_docs` columns.

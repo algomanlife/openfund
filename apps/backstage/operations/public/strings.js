@@ -562,6 +562,7 @@ export const labels = {
   chooseLocale: ['Choose at least one language.', 'دست‌کم یک زبان انتخاب کنید.'],
   saveDraft: ['Save draft', 'ذخیرهٔ پیش‌نویس'],
   passwordRequired: ['Enter your password to save.', 'برای ذخیره گذرواژه را وارد کنید.'],
+  reasonRequired: ['Write a decision note to save.', 'برای ذخیره یادداشت تصمیم را بنویسید.'],
   campaignSaved: ['Saved as draft.', 'به‌صورت پیش‌نویس ذخیره شد.'],
   campaignPublished: ['Published. The site shows it within a minute, without a deploy.', 'منتشر شد. سایت بدون استقرار مجدد، ظرف یک دقیقه آن را نشان می‌دهد.'],
   publish_blocked: ['Not published', 'منتشر نشد'],
