@@ -24,7 +24,11 @@ import path from 'node:path'
 const HASHED_ASSET = /(^|\/)assets\/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$/i
 
 export const IMMUTABLE = 'public, max-age=31536000, immutable'
-export const REVALIDATE = 'no-cache'
+/* `must-revalidate` as well: Cloudflare's Browser Cache TTL (4 hours) rewrote
+   a bare `no-cache` to `max-age=14400` on the way out (seen 2026-12-09 on
+   legacy/timeframe-menu.js), while `no-cache, must-revalidate` (the HTML
+   policy) passed through unchanged. */
+export const REVALIDATE = 'no-cache, must-revalidate'
 export const NO_STORE = 'no-store'
 
 export function isHashedAsset(file) {

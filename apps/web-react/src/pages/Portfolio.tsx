@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { createPortal } from 'react-dom'
+import { legacyAsset } from '../config/legacyAssets'
 import portfolioTemplate from './portfolio-body.html?raw'
 import { withBrandWordmark } from '../brand/wordmark'
 import { useSession, backendUrl } from '../session/useOpenfundSession'
@@ -266,10 +267,10 @@ export default function Portfolio() {
         const cms = await fetchCmsTranslations()
         if (cms) { w().ofCmsLanding = cms.landing; w().ofCmsLandingFa = cms.landingFa }
         const link = document.createElement('link')
-        link.rel = 'stylesheet'; link.href = 'legacy/terminal.css'; link.dataset.page = 'portfolio'
+        link.rel = 'stylesheet'; link.href = legacyAsset('legacy/terminal.css'); link.dataset.page = 'portfolio'
         document.head.appendChild(link)
         const sc = document.createElement('script')
-        sc.src = 'legacy/locale.js'; sc.async = false; sc.dataset.page = 'portfolio'
+        sc.src = legacyAsset('legacy/locale.js'); sc.async = false; sc.dataset.page = 'portfolio'
         document.body.appendChild(sc)
         const kick = () => {
           if (w().__ofPortfolioKicked) return

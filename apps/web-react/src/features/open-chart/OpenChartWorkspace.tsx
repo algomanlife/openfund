@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useSession, backendUrl } from '../../session/useOpenfundSession'
+import { versioned } from '../../config/legacyAssets'
 import { dirOf, type AppLocale } from '../../i18n/locales'
 import { tx } from '../information/content'
 import SymbolIcon from './SymbolIcon'
@@ -32,14 +33,14 @@ const SCRIPTS = ['legacy/open-chart-boot.js', 'legacy/gains-adapter.js', 'legacy
 export function openChartDocument({ base, locale, theme }: { base: string; locale: string; theme: string }) {
   const safe = (x: unknown) => JSON.stringify(x).replaceAll('<', '\\u003c')
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-  return `<!doctype html><html lang="en" dir="ltr" data-locale="${esc(locale)}" data-theme="${theme === 'light' ? 'light' : 'dark'}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><base href="${esc(base)}"><link rel="stylesheet" href="legacy/open-chart.css"><link rel="stylesheet" href="legacy/chart-shared.css"></head><body>`
+  return `<!doctype html><html lang="en" dir="ltr" data-locale="${esc(locale)}" data-theme="${theme === 'light' ? 'light' : 'dark'}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><base href="${esc(base)}"><link rel="stylesheet" href="${versioned('legacy/open-chart.css')}"><link rel="stylesheet" href="${versioned('legacy/chart-shared.css')}"></head><body>`
     /* the market logos (symbol-logos.json) feed the chart legend's symbol avatar */
     + `<script type="application/json" id="oc-boot-data">${safe({ locale, logos })}</script>`
     + `<div id="oc-chart" class="oc-chart" dir="ltr"></div>`
     /* the terminal's Openfund chart mark (terminal-body.html); vela-bridge.js
        moves it into the plot's bottom-left corner */
     + `<div class="chart-brand" id="chart-brand" dir="ltr" lang="en"><span class="brand-o">O</span><span class="brand-rest">penfund</span><small>Chart by Openfund Data</small></div>`
-    + SCRIPTS.map(src => `<script src="${src}"></script>`).join('')
+    + SCRIPTS.map(src => `<script src="${versioned(src)}"></script>`).join('')
     + `</body></html>`
 }
 
