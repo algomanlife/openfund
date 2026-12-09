@@ -47,7 +47,7 @@ export function ChainRecords({ challengeId }: { challengeId: string }) {
         : ({ open: t("باز کردن پوزیشن", "Position opened"), modify: t("تغییر حد ضرر / حد سود", "Stop loss / take profit changed"),
           partial_close: t("بستن بخشی از پوزیشن", "Partial close"), close: t("بستن پوزیشن", "Position closed") } as Record<string, string>)[r.action ?? ""] ?? "—";
   const state = (r: ChainRecord) => r.status === "confirmed" ? t("ثبت‌شده", "Recorded") : r.status === "failed" ? t("ناموفق", "Failed") : t("در صف ثبت", "Queued");
-  return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel of-chain-records" aria-labelledby={`chain-${challengeId}`}>
+  return <section className="uk-card uk-card-default uk-card-body of-panel of-chain-records" aria-labelledby={`chain-${challengeId}`}>
     <div className="of-dashboard-section-title"><h2 id={`chain-${challengeId}`}>{t("ثبت روی بلاکچین", "On-chain records")}</h2>{data && <span>{data.network}</span>}</div>
     <p className="of-muted">{t("گواهی‌ها و همهٔ رویدادهای معاملاتی این ارزیابی به‌صورت عمومی روی بلاکچین ثبت می‌شوند. هزینهٔ ثبت با اوپن‌فاند است و نیازی به امضای شما نیست.", "The certificates and every trading event of this evaluation are recorded publicly on the blockchain. Openfund pays for every record; no signature from you is needed.")}</p>
     {error && <p role="alert" className="uk-alert uk-alert-danger of-error">{t("دریافت سوابق بلاکچین ناموفق بود.", "On-chain records could not be loaded.")}</p>}

@@ -697,6 +697,11 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-account-card:hover {
   transform: translateY(-2px);
 }
+/* Terminal panels follow the theme instantly, as before UIkit: the UIkit
+   card fades its background, which left panels mid-colour right after a
+   theme switch. Border and shadow still animate on hover. */
+.of-terminal .uk-card { transition-property: border-color, box-shadow; }
+.of-account-card.uk-card { transition-property: border-color, box-shadow, transform; }
 .of-account-card-heading {
   display: flex;
   align-items: center;
