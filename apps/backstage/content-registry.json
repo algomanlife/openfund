@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5314,
-    "mappedCalls": 2420,
+    "uniqueRecords": 5325,
+    "mappedCalls": 2431,
     "exceptions": 71,
     "validationFindings": 0,
     "reviewedExclusions": 50
@@ -1746,7 +1746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 364,
+          "line": 365,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2482,6 +2482,26 @@
       ]
     },
     {
+      "key": "react.0253bb28cb3cb932",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اطلاعات یادداشت معتبر نیست.",
+      "en": "The entry is not valid.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 74,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.0256cbc5f385b941",
       "namespace": "react",
       "area": "Website",
@@ -2734,7 +2754,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 461,
+          "line": 462,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4163,7 +4183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 551,
+          "line": 552,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5263,6 +5283,26 @@
       ]
     },
     {
+      "key": "react.088364e2bd8d4968",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این حساب برای همیشه غیرفعال شده است و فقط قابل مشاهده است.",
+      "en": "This account is permanently disabled and is read-only.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 68,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.088b830b7f6ea039",
       "namespace": "react",
       "area": "Global Content",
@@ -6149,7 +6189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 564,
+          "line": 565,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6497,7 +6537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 383,
+          "line": 384,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7570,7 +7610,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 459,
+          "line": 460,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -8165,7 +8205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 391,
+          "line": 395,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -8205,7 +8245,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 507,
+          "line": 508,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9067,7 +9107,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 542,
+          "line": 543,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9918,7 +9958,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 495,
+          "line": 496,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12305,7 +12345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 383,
+          "line": 387,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -12940,7 +12980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 379,
+          "line": 380,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -13260,7 +13300,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 405,
+          "line": 409,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -13922,7 +13962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 400,
+          "line": 404,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -19964,7 +20004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 453,
+          "line": 454,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20512,7 +20552,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 566,
+          "line": 567,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21008,7 +21048,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 500,
+          "line": 501,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21155,7 +21195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 390,
+          "line": 391,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22703,7 +22743,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 454,
+          "line": 455,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22943,7 +22983,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 450,
+          "line": 451,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23231,7 +23271,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 322,
+          "line": 323,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24871,21 +24911,21 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 441,
+          "line": 442,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 468,
+          "line": 469,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 523,
+          "line": 524,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24905,7 +24945,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 171,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25293,7 +25333,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 485,
+          "line": 486,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25833,7 +25873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 412,
+          "line": 413,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25933,7 +25973,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 378,
+          "line": 379,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26492,7 +26532,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 548,
+          "line": 549,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27492,7 +27532,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 452,
+          "line": 453,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27512,7 +27552,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 385,
+          "line": 386,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29821,7 +29861,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 448,
+          "line": 449,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29904,6 +29944,26 @@
           "line": 48,
           "page": "partners",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.400c4157bb69c899",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تاریخ معتبر نیست.",
+      "en": "The date is not valid.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 75,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -33755,7 +33815,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 399,
+          "line": 400,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34609,14 +34669,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 526,
+          "line": 527,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 562,
+          "line": 563,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36340,21 +36400,21 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 442,
+          "line": 443,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 468,
+          "line": 469,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 523,
+          "line": 524,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37906,21 +37966,21 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 177,
+          "line": 178,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 363,
+          "line": 364,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 437,
+          "line": 438,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39015,7 +39075,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 385,
+          "line": 386,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -40200,6 +40260,26 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.57c59b271ffbc01f",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برچسب‌ها معتبر نیستند.",
+      "en": "The tags are not valid.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 76,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -42455,7 +42535,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 381,
+          "line": 382,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42542,7 +42622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 380,
+          "line": 381,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43343,7 +43423,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 402,
+          "line": 406,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -43724,7 +43804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 430,
+          "line": 431,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44258,7 +44338,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/SiteNavDrawer.tsx",
-          "line": 132,
+          "line": 136,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44329,6 +44409,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.604d2abded39c5cf",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برای این بخش از سوابق Gains استفاده کنید.",
+      "en": "Use the Gains records for this product.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 77,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -44583,6 +44683,26 @@
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.60cbb8da016ef110",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این یادداشت در جای دیگری تغییر کرده است. صفحه را به‌روز کنید.",
+      "en": "This entry changed elsewhere. Refresh and try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 72,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -45053,7 +45173,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 321,
+          "line": 322,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48908,7 +49028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 499,
+          "line": 500,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49585,7 +49705,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 395,
+          "line": 399,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -50203,6 +50323,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6e0eda5f88ddb01f",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این معامله برای یادداشت در دسترس نیست.",
+      "en": "This trade is not available for a journal entry.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 70,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -53007,7 +53147,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 462,
+          "line": 463,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56316,7 +56456,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 422,
+          "line": 426,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57333,6 +57473,26 @@
           "line": 29,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7f8cc8594780f643",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این یادداشت پیدا نشد.",
+      "en": "This entry was not found.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 71,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -58763,7 +58923,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 497,
+          "line": 498,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61039,7 +61199,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 207,
+          "line": 211,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61601,7 +61761,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 553,
+          "line": 554,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61731,7 +61891,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 459,
+          "line": 460,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62225,7 +62385,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 382,
+          "line": 386,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -62889,21 +63049,21 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 447,
+          "line": 448,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 460,
+          "line": 461,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 545,
+          "line": 546,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64332,14 +64492,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 461,
+          "line": 462,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 547,
+          "line": 548,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66168,14 +66328,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 462,
+          "line": 463,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 554,
+          "line": 555,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68271,7 +68431,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 384,
+          "line": 388,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -68599,7 +68759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 361,
+          "line": 362,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69861,7 +70021,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 152,
+          "line": 156,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70443,7 +70603,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 380,
+          "line": 384,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -71679,14 +71839,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 460,
+          "line": 461,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 550,
+          "line": 551,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72222,7 +72382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 397,
+          "line": 398,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72302,7 +72462,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 509,
+          "line": 510,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72393,6 +72553,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a1925c140201791e",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "حساب معاملاتی برای این بخش پیدا نشد. یک حساب انتخاب کنید یا دورهٔ آزمایشی رایگان را فعال کنید.",
+      "en": "No trading account was found here. Choose an account, or activate the Free Trial.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 67,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -75015,7 +75195,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 408,
+          "line": 409,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75263,7 +75443,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 517,
+          "line": 518,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76247,7 +76427,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 478,
+          "line": 479,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76622,7 +76802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 399,
+          "line": 400,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76670,7 +76850,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 487,
+          "line": 488,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76970,7 +77150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 556,
+          "line": 557,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78711,7 +78891,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 381,
+          "line": 385,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -78819,7 +78999,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 365,
+          "line": 366,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79523,6 +79703,26 @@
       ]
     },
     {
+      "key": "react.b0dfcd00648fddbe",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این معامله پیدا نشد.",
+      "en": "This trade was not found.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 69,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.b0e53c3eadee4f22",
       "namespace": "react",
       "area": "Global Content",
@@ -79702,7 +79902,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 502,
+          "line": 503,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84303,7 +84503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 408,
+          "line": 412,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -85039,7 +85239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 546,
+          "line": 547,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86848,7 +87048,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 290,
+          "line": 294,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87138,21 +87338,21 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 353,
+          "line": 354,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 440,
+          "line": 441,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 445,
+          "line": 446,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89269,7 +89469,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 508,
+          "line": 509,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89840,14 +90040,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 459,
+          "line": 460,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 544,
+          "line": 545,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90811,7 +91011,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 460,
+          "line": 461,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91152,14 +91352,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 421,
+          "line": 422,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 481,
+          "line": 482,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92087,7 +92287,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 404,
+          "line": 408,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -92141,7 +92341,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 446,
+          "line": 447,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93505,7 +93705,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 549,
+          "line": 550,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94199,7 +94399,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 501,
+          "line": 502,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95888,7 +96088,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 498,
+          "line": 499,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95908,7 +96108,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 178,
+          "line": 179,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96035,7 +96235,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 362,
+          "line": 363,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96402,7 +96602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 406,
+          "line": 410,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -96465,6 +96665,26 @@
           "line": 87,
           "page": "economy",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d8a1d5a5c436a31b",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این یادداشت تغییر کرده یا حذف شده است. صفحه را به‌روز کنید.",
+      "en": "This entry changed or was removed. Refresh and try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 73,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -100368,7 +100588,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 529,
+          "line": 530,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100508,7 +100728,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 403,
+          "line": 407,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -100748,7 +100968,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 552,
+          "line": 553,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103465,7 +103685,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 543,
+          "line": 544,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105857,7 +106077,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 176,
+          "line": 177,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106075,7 +106295,7 @@
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 462,
+          "line": 463,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106816,7 +107036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 151,
+          "line": 155,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -107964,7 +108184,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 407,
+          "line": 411,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -109601,7 +109821,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 389,
+          "line": 393,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -112681,7 +112901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
-          "line": 518,
+          "line": 519,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -113314,6 +113534,13 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/model.ts",
+          "line": 78,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },

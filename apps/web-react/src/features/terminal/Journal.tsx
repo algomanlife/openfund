@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
-import { api, download, money, useResource } from "./model";
+import { api, apiErrorText, download, money, useResource } from "./model";
 import { GainsAnalytics } from "./GainsPortfolio";
 import { PnlCalendar } from "./Analytics";
 import { AccountCards, AccountPicker } from "./Accounts";
@@ -229,7 +229,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       </div>
       {(error || journal.error) && (
         <p role="alert" className="uk-alert uk-alert-danger of-error">
-          {error || journal.error}
+          {apiErrorText(error || journal.error, t)}
         </p>
       )}
       {status && <p role="status">{status}</p>}

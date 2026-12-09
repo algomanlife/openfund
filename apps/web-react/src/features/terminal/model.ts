@@ -59,6 +59,25 @@ export async function api(
   if (!r.ok) throw new Error(data?.error || `HTTP ${r.status}`);
   return data;
 }
+/* API error codes are for logs and tests; traders see a sentence. Unknown
+   codes fall back to a generic line that still names the code for support. */
+export function apiErrorText(code: string | null | undefined, t: (fa: string, en: string) => string) {
+  if (!code) return "";
+  switch (code) {
+    case "account_not_found": return t("حساب معاملاتی برای این بخش پیدا نشد. یک حساب انتخاب کنید یا دورهٔ آزمایشی رایگان را فعال کنید.", "No trading account was found here. Choose an account, or activate the Free Trial.");
+    case "account_permanently_disabled": return t("این حساب برای همیشه غیرفعال شده است و فقط قابل مشاهده است.", "This account is permanently disabled and is read-only.");
+    case "trade_not_found": return t("این معامله پیدا نشد.", "This trade was not found.");
+    case "trade_not_available": return t("این معامله برای یادداشت در دسترس نیست.", "This trade is not available for a journal entry.");
+    case "entry_not_found": return t("این یادداشت پیدا نشد.", "This entry was not found.");
+    case "entry_changed_reload": return t("این یادداشت در جای دیگری تغییر کرده است. صفحه را به‌روز کنید.", "This entry changed elsewhere. Refresh and try again.");
+    case "entry_changed_or_missing": return t("این یادداشت تغییر کرده یا حذف شده است. صفحه را به‌روز کنید.", "This entry changed or was removed. Refresh and try again.");
+    case "invalid_entry": return t("اطلاعات یادداشت معتبر نیست.", "The entry is not valid.");
+    case "invalid_date": return t("تاریخ معتبر نیست.", "The date is not valid.");
+    case "invalid_tags": return t("برچسب‌ها معتبر نیستند.", "The tags are not valid.");
+    case "use_native_gains_records": return t("برای این بخش از سوابق Gains استفاده کنید.", "Use the Gains records for this product.");
+    default: return `${t("درخواست انجام نشد.", "The request could not be completed.")} (${code})`;
+  }
+}
 export function useResource<T = any>(
   product: Product,
   path: string | null,
