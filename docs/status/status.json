@@ -4,18 +4,18 @@
   "updatedAt": "2026-12-09",
   "release": {
     "latestOfficial": {
-      "version": "0.11.0",
-      "tag": "v0.11.0",
-      "commit": "bb25f91006ca5a935a2958d2bdec51f10955af66",
-      "publishedAt": "2026-12-08",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.11.0"
+      "version": "0.12.0",
+      "tag": "v0.12.0",
+      "commit": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
+      "publishedAt": "2026-12-09",
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.12.0"
     },
     "next": {
-      "version": "0.11.1",
+      "version": "0.12.1",
       "candidateCommit": null,
       "state": "in_development",
-      "note": "No work after v0.11.0 is released. v0.11.0 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.11.0 at bb25f91, official, matched (read 2026-12-09). The owner had asked for 0.10.3; the dispatch did not pass release_version with keep_minor_line, so the feat commits allocated 0.11.0.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.11.0...main"
+      "note": "No work after v0.12.0 is released. v0.12.0 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.12.0 at 0bbfe4b, official, matched (read 2026-12-09). The owner asked to hold the next release until the reported front-end issues are fixed.",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.12.0...main"
     }
   },
   "environments": {
@@ -27,23 +27,23 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.11.0",
-          "commit": "bb25f91006ca5a935a2958d2bdec51f10955af66",
+          "version": "0.12.0",
+          "commit": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
           "official": true,
-          "verifiedAt": "2026-12-09T05:40:00Z",
+          "verifiedAt": "2026-12-09T14:54:00Z",
           "evidence": "https://openfi.cloud/version",
-          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/48118622790 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.11.0 at bb25f91 (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, database ok)."
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/48294868339 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.12.0 at 0bbfe4b (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, database ok)."
         },
         {
           "id": "openfund-backstage",
           "role": "Backstage",
           "provider": "render",
           "resource": "srv-dbsum1u7bikc73chqlfg",
-          "version": "0.11.0",
-          "commit": "bb25f91006ca5a935a2958d2bdec51f10955af66",
+          "version": "0.12.0",
+          "commit": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
           "official": true,
-          "note": "https://backstage.openfi.cloud/health reports commit bb25f91, the v0.11.0 release commit (no skew with the web/API service).",
-          "verifiedAt": "2026-12-09T05:40:00Z",
+          "note": "https://backstage.openfi.cloud/health reports commit 0bbfe4b, the v0.12.0 release commit (no skew with the web/API service).",
+          "verifiedAt": "2026-12-09T14:54:00Z",
           "evidence": "https://backstage.openfi.cloud/health"
         },
         {
@@ -54,8 +54,8 @@
           "version": "directus/directus:11.17.4",
           "commit": null,
           "official": null,
-          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong and the public read check reports 29/29 live (2026-12-09).",
-          "verifiedAt": "2026-12-09T05:40:00Z",
+          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong and the public read check reports 29/29 live (2026-12-09); /server/ping answers pong after the v0.12.0 deploy.",
+          "verifiedAt": "2026-12-09T14:54:00Z",
           "evidence": "https://cms.openfi.cloud/server/health"
         }
       ]
