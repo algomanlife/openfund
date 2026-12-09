@@ -9,8 +9,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { root, read } from './repo.mjs'
 import { ICONS } from './readme-icons.mjs'
+import { EMBLEM_FILL, EMBLEM_PATH } from './readme-emblem.mjs'
 
 export const ASSET_DIR = 'docs/assets/readme'
+/** Banner and section graphics, generated too so no README image is hand-drawn. */
+export const GRAPHICS = { hero: 'docs/assets/graphics/hero.svg', ecosystem: 'docs/assets/graphics/ecosystem.svg', technology: 'docs/assets/graphics/technology.svg' }
 const json = f => JSON.parse(read(f))
 export function loadData() {
   return {
@@ -184,6 +187,67 @@ function roadmapSvg(phases) {
   return svg(W, H, 'Roadmap: ' + phases.map(p => `${p.n} ${p.title} (${p.state})`).join(', '), body)
 }
 
+/* Title banner: approved emblem, tagline, current release and the products
+   that run today (products.json), so the banner never names a retired product. */
+function heroSvg(d) {
+  const W = 1280, H = 460
+  const running = d.products.filter(p => p.state === 'running').map(p => p.name.toUpperCase())
+  const others = d.products.filter(p => p.state !== 'running')
+  let body = `<defs><radialGradient id="glow"><stop stop-color="${C.mint}" stop-opacity=".16"/><stop offset="1" stop-color="${C.mint}" stop-opacity="0"/></radialGradient></defs>`
+    + `<rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/><ellipse cx="1080" cy="120" rx="430" ry="380" fill="url(#glow)"/>`
+    + `<g transform="translate(62,48) scale(.11)"><path fill="${EMBLEM_FILL}" fill-rule="evenodd" d="${EMBLEM_PATH}"/></g>`
+    + text(146, 94, 'openfund', { size: 40, weight: 600 })
+    + text(64, 157, `A CLEARER WAY FORWARD · ${d.status.release.latestOfficial.tag}`, { size: 13, fill: C.mint })
+    + text(64, 227, 'One ecosystem.', { size: 58, weight: 600 }) + text(64, 294, 'Clear product boundaries.', { size: 58, weight: 600, fill: C.mint })
+    + text(64, 346, 'Trading technology for market insight, disciplined practice and account intelligence.', { size: 20, fill: '#afc5b8' })
+    + `<path d="M64 386H1216" stroke="#294438"/>`
+  wrap(running.join('  ·  '), 13, 1152).slice(0, 2).forEach((l, i) => { body += text(64, 416 + i * 20, l, { size: 13 }) })
+  const byState = {}; for (const p of others) (byState[STATE[p.state].label] ||= []).push(p.name.toUpperCase())
+  const tail = Object.entries(byState).map(([label, names]) => `${label}: ${names.join(', ')}`).join('   ·   ')
+  body += text(1216, 156, tail, { size: 12, fill: C.lime, anchor: 'end' })
+  return svg(W, H, `Openfund — A clearer way forward. ${d.status.release.latestOfficial.tag}. Running: ${running.join(', ')}`, body)
+}
+
+/* Ecosystem: every product from products.json, grouped by its state. */
+function ecosystemSvg(d) {
+  const W = 1280, pad = 32, gap = 20
+  const cols = [['running', 'Running'], ['candidate', 'Candidates'], ['dormant', 'Dormant'], ['planned', 'Planned']]
+    .map(([st, label]) => ({ st, label, items: d.products.filter(p => p.state === st) })).filter(c => c.items.length)
+  const cw = (W - pad * 2 - gap * (cols.length - 1)) / cols.length
+  const rows = Math.max(...cols.map(c => c.items.length)), rh = 66, top = 128
+  const H = top + rows * rh + 36
+  let body = `<rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/>` + text(pad, 52, 'A connected trading ecosystem', { size: 28, weight: 700 })
+    + text(pad, 82, `${d.products.length} products and surfaces · shared presentation, separate financial authority`, { size: 15, fill: C.muted })
+  cols.forEach((c, i) => {
+    const x = pad + i * (cw + gap), st = STATE[c.st]
+    body += pill(x, 98, `${c.label.toUpperCase()} · ${c.items.length}`, st, 'start')
+    c.items.forEach((p, j) => {
+      const y = top + 8 + j * rh
+      body += `<rect x="${x}" y="${y}" width="${cw}" height="${rh - 10}" rx="12" fill="${C.panel}" stroke="${C.border}"/>` + tile(p.icon, x + 12, y + 10, 36)
+      body += text(x + 60, y + 25, p.name, { size: 16, weight: 700, fill: st.fg }) + text(x + 60, y + 44, wrap(p.stateNote + ' · ' + p.where, 12, cw - 72)[0], { size: 12, fill: C.muted })
+    })
+  })
+  return svg(W, H, 'Openfund ecosystem: ' + cols.map(c => `${c.label}: ${c.items.map(p => p.name).join(', ')}`).join('; '), body)
+}
+
+/* Technology layers: every layer of stack.json with the versions the README
+   badges show (read from the manifests, lockfiles and render.yaml). */
+function technologySvg(d) {
+  const W = 1280, pad = 32, top = 84, line = 19
+  const rows = d.stack.map(l => ({ layer: l.layer, lines: wrap(l.items.map(it => `${it.name} ${it.from ? versionOf(it.from) : it.version}`).join('  ·  '), 13, W - pad * 2 - 310) }))
+  const H = top + rows.reduce((h, r) => h + 27 + r.lines.length * line, 0) + 20
+  let body = `<rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/>` + text(pad, 52, 'Engineering with explicit authority', { size: 28, weight: 700 })
+  let y = top
+  for (const r of rows) {
+    const rh = 19 + r.lines.length * line
+    body += `<rect x="${pad}" y="${y}" width="${W - pad * 2}" height="${rh}" rx="10" fill="${C.panel}" stroke="${C.border}"/>`
+    body += text(pad + 18, y + 24, r.layer, { size: 15, weight: 700, fill: C.mint })
+    r.lines.forEach((l, i) => { body += text(pad + 270, y + 24 + i * line, l, { size: 13, fill: C.text }) })
+    y += rh + 8
+  }
+  return svg(W, H, 'Openfund technology layers: ' + d.stack.map(l => l.layer).join(', '), body)
+}
+
 /** Every generated SVG, keyed by repository path. */
 export function renderAssets(d = loadData()) {
   const out = new Map()
@@ -195,6 +259,9 @@ export function renderAssets(d = loadData()) {
   out.set(`${ASSET_DIR}/regions.svg`, regionsSvg(d.regions))
   out.set(`${ASSET_DIR}/structure.svg`, structureSvg(d.structure))
   out.set(`${ASSET_DIR}/roadmap.svg`, roadmapSvg(d.roadmap))
+  out.set(GRAPHICS.hero, heroSvg(d))
+  out.set(GRAPHICS.ecosystem, ecosystemSvg(d))
+  out.set(GRAPHICS.technology, technologySvg(d))
   return out
 }
 
@@ -204,8 +271,16 @@ export const headingLine = s => `## ${icon(s.icon, 30)} ${s.title}`
 export const anchorLine = s => `<a name="${s.id}"></a>`
 const block = (name, lines) => [`<!-- ${name} -->`, '', ...lines, '', `<!-- /${name} -->`].join('\n')
 
+/* `render.yaml:<key>` reads a runtime version from the Blueprint, so the
+   database and CMS versions follow what production actually runs. */
+const BLUEPRINT = { postgres: /postgresMajorVersion:\s*"?(\d+)"?/, directus: /directus\/directus:([\w.\-]+)/ }
 function versionOf(spec) {
   const [file, key] = spec.split(':')
+  if (file === 'render.yaml') {
+    const m = BLUEPRINT[key] && read('render.yaml').match(BLUEPRINT[key])
+    if (!m) throw new Error(`stack.json: ${spec} is not found in render.yaml`)
+    return m[1]
+  }
   const pkg = JSON.parse(read(file))
   const v = key.startsWith('engines.') ? pkg.engines?.[key.slice(8)] : (pkg.dependencies?.[key] ?? pkg.devDependencies?.[key])
   if (!v) throw new Error(`stack.json: ${spec} is not declared`)
@@ -246,7 +321,7 @@ export function renderBlocks(d = loadData()) {
   b.stats = block('stats', [`<img src="${ASSET_DIR}/stats.svg" width="100%" alt="Openfund at a glance: latest release, products, capability groups, languages, regions, apps and packages" />`])
 
   const cards = d.products.map(p => `<a href="${p.href}"><img src="${ASSET_DIR}/products/${p.id}.svg" width="49%" alt="${esc(p.name)} — ${esc(p.tagline)}" /></a>`)
-  b.products = block('products', ['<p align="center">', `<img src="docs/assets/graphics/ecosystem.svg" width="100%" alt="Openfund ecosystem: discovery and identity, Prop and Perpetual products, shared terminal and planned Protocol" />`, '</p>', '', '<p align="center">', ...cards, '</p>'])
+  b.products = block('products', ['<p align="center">', `<img src="docs/assets/graphics/ecosystem.svg" width="100%" alt="Openfund ecosystem: ${d.products.length} products grouped by state" />`, '</p>', '', '<p align="center">', ...cards, '</p>'])
 
   const cell = g => `<td width="50%" valign="top">${icon(g.icon, 26)}&nbsp;<b><a href="${g.href}">${g.title}</a></b><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></td>`
   const frows = []; for (let i = 0; i < d.features.length; i += 2) frows.push('<tr>' + d.features.slice(i, i + 2).map(cell).join('') + '</tr>')
@@ -265,7 +340,7 @@ export function renderBlocks(d = loadData()) {
     const v = it.from ? versionOf(it.from) : it.version
     return `<img src="https://img.shields.io/badge/${shield(it.name)}-${shield(v)}-${it.color}?style=for-the-badge&logo=${it.logo}&logoColor=white&labelColor=0c1412" alt="${esc(it.name)} ${esc(v)}" />`
   }).join(' ')} |`)
-  b.stack = block('stack', ['<p align="center">', `<img src="docs/assets/graphics/technology.svg" width="100%" alt="Openfund technology layers" />`, '</p>', '', '| Layer | Technology |', '| --- | --- |', ...srows, '', 'Versions are read from the package manifests when the README is generated.'])
+  b.stack = block('stack', ['<p align="center">', `<img src="docs/assets/graphics/technology.svg" width="100%" alt="Openfund technology layers: ${d.stack.map(l => l.layer).join(', ')}" />`, '</p>', '', '| Layer | Technology |', '| --- | --- |', ...srows, '', 'Versions are read from the package manifests when the README is generated.'])
 
   b.roadmap = block('roadmap', [`<img src="${ASSET_DIR}/roadmap.svg" width="100%" alt="Roadmap phases and their states" />`, '',
     '| Phase | State | Scope |', '| --- | --- | --- |', ...d.roadmap.map(p => `| ${p.n} ${p.title} | ${STATE[p.state].label.toLowerCase()} | ${p.note} |`)])

@@ -2,7 +2,7 @@
 
 Openfund develops a shared trading environment in seven phases. The order expresses dependencies, not a delivery-date commitment. No entire phase is claimed complete: foundation and product capabilities coexist with unfinished commercial, operational and execution gates.
 
-![Seven-phase roadmap with verified foundations and future execution gates](docs/assets/graphics/roadmap.svg)
+![Seven-phase roadmap with verified foundations and future execution gates](docs/assets/readme/roadmap.svg)
 
 | Phase | Direction | Current assessment | Milestones |
 | --- | --- | --- | --- |
