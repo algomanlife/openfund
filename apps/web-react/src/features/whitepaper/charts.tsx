@@ -29,7 +29,7 @@ export function waterfallRows(points: WpDatasetPoint[], overrides: Record<string
 function DataTable({ caption, head, rows }: { caption: string; head: [string, string]; rows: Array<[string, string]> }) {
   return <details className="wp-chart-data">
     <summary>{caption}</summary>
-    <table><thead><tr><th scope="col">{head[0]}</th><th scope="col">{head[1]}</th></tr></thead>
+    <table className="uk-table uk-table-divider uk-table-small"><thead><tr><th scope="col">{head[0]}</th><th scope="col">{head[1]}</th></tr></thead>
       <tbody>{rows.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td><bdi>{b}</bdi></td></tr>)}</tbody></table>
   </details>
 }
@@ -67,7 +67,7 @@ function Waterfall({ dataset, locale, interactive }: { dataset: WpDataset; local
           <output><bdi>{fmt(dataset.unit, value, locale)}</bdi></output>
         </label>
       })}
-      <button type="button" className="wp-reset" onClick={() => setOverrides({})} disabled={!Object.keys(overrides).length}>{t('Reset to the published scenario', 'بازگشت به سناریوی منتشرشده')[locale]}</button>
+      <button type="button" className="uk-button uk-button-default uk-button-small wp-reset" onClick={() => setOverrides({})} disabled={!Object.keys(overrides).length}>{t('Reset to the published scenario', 'بازگشت به سناریوی منتشرشده')[locale]}</button>
       <p className="wp-live" aria-live="polite">{rows.at(-1)?.label}: <bdi>{fmt(dataset.unit, rows.at(-1)?.value ?? 0, locale)}</bdi></p>
     </div>}
     <span id={`${id}-cap`} hidden>{dataset.title[locale]}</span>

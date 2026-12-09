@@ -114,16 +114,16 @@ export default function RadarPage() {
 
     <div className="of-radar-filters">
       <label><span>{t('نماد', 'Symbol')}</span>
-        <select value={coin} onChange={e => setCoin(e.target.value)}><option value="">{t('همه', 'All')}</option>{coins.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
+        <select className="uk-select" value={coin} onChange={e => setCoin(e.target.value)}><option value="">{t('همه', 'All')}</option>{coins.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
       {tab === 'tape' && <label><span>{t('حداقل ارزش', 'Minimum value')}</span>
-        <select value={min} onChange={e => setMin(Number(e.target.value))}>{THRESHOLDS.map(v => <option key={v} value={v}>{usd(v)}</option>)}</select></label>}
+        <select className="uk-select" value={min} onChange={e => setMin(Number(e.target.value))}>{THRESHOLDS.map(v => <option key={v} value={v}>{usd(v)}</option>)}</select></label>}
       {tab !== 'leaderboard' && tab !== 'positioning' && <label><span>{t('جهت', 'Side')}</span>
-        <select value={side} onChange={e => setSide(e.target.value as typeof side)}>
+        <select className="uk-select" value={side} onChange={e => setSide(e.target.value as typeof side)}>
           <option value="">{t('همه', 'All')}</option><option value="long">{t('خرید', 'Long')}</option><option value="short">{t('فروش', 'Short')}</option></select></label>}
       {tab !== 'tape' && <label><span>{t('بازه', 'Window')}</span>
-        <select value={window} onChange={e => setWindow(e.target.value as Window)}>{WINDOWS.map(w => <option key={w} value={w}>{windowLabel(w, t)}</option>)}</select></label>}
+        <select className="uk-select" value={window} onChange={e => setWindow(e.target.value as Window)}>{WINDOWS.map(w => <option key={w} value={w}>{windowLabel(w, t)}</option>)}</select></label>}
       <label className="of-radar-wallet"><span>{t('کیف پول', 'Wallet')}</span>
-        <input dir="ltr" value={walletQuery} onChange={e => setWalletQuery(e.target.value)} placeholder="0x…" spellCheck={false} autoComplete="off" /></label>
+        <input className="uk-input" dir="ltr" value={walletQuery} onChange={e => setWalletQuery(e.target.value)} placeholder="0x…" spellCheck={false} autoComplete="off" /></label>
     </div>
 
     <section id={`radar-panel-${tab}`} role="tabpanel" aria-labelledby={`radar-tab-${tab}`} className="of-radar-panel">
@@ -155,8 +155,8 @@ function WalletButton({ wallet, name, onWallet }: { wallet: string; name?: strin
     try { await navigator.clipboard.writeText(wallet); setCopied(true); window.setTimeout(() => setCopied(false), 1500) } catch { /* clipboard unavailable */ }
   }
   return <span className="of-radar-wallet-cell">
-    <button type="button" className="of-radar-walletbtn" onClick={() => onWallet(wallet)} title={wallet}><bdi dir="ltr">{name || shortWallet(wallet)}</bdi></button>
-    <button type="button" className="of-radar-copy" onClick={() => void copy()} aria-label={copied ? t('کپی شد', 'Copied') : t('کپی نشانی', 'Copy address')} title={wallet}>{copied ? '✓' : '⧉'}</button>
+    <button type="button" className="uk-button uk-button-text of-radar-walletbtn" onClick={() => onWallet(wallet)} title={wallet}><bdi dir="ltr">{name || shortWallet(wallet)}</bdi></button>
+    <button type="button" className="uk-icon-button of-radar-copy" onClick={() => void copy()} aria-label={copied ? t('کپی شد', 'Copied') : t('کپی نشانی', 'Copy address')} title={wallet}>{copied ? '✓' : '⧉'}</button>
   </span>
 }
 
@@ -197,11 +197,11 @@ function Tape({ coin, min, side, wallet, onWallet, sideLabel }: { coin: string; 
     <div className="of-radar-bar">
       <Freshness state={tape.data?.state} fetchedAt={tape.fetchedAt} updated={tape.data?.lastMessageAt} error={tape.error} />
       <span className="of-radar-note">{t('حداقل ارزش معامله', 'Minimum trade value')}: <bdi dir="ltr">{usd(min)}</bdi> · {t('بازارهای پرحجم Hyperliquid', 'Busiest Hyperliquid perps')}: <bdi dir="ltr">{markets}</bdi></span>
-      {notificationsSupported && <button type="button" className="of-radar-toggle" aria-pressed={notify} onClick={() => void toggle()} disabled={Notification.permission === 'denied'}>
+      {notificationsSupported && <button type="button" className="uk-button uk-button-default uk-button-small of-radar-toggle" aria-pressed={notify} onClick={() => void toggle()} disabled={Notification.permission === 'denied'}>
         {Notification.permission === 'denied' ? t('اعلان مرورگر مسدود است', 'Browser notifications blocked') : notify ? t('اعلان‌ها روشن', 'Alerts on') : t('اعلان مرورگر', 'Browser alerts')}</button>}
     </div>
     {!rows.length ? <Empty loading={tape.loading} error={tape.error}>{tape.data?.state === 'live' ? t('هنوز معامله‌ای با این فیلترها ثبت نشده. معاملات جدید خودکار اضافه می‌شوند.', 'No trades match yet. New trades appear automatically.') : undefined}</Empty> :
-      <div className="of-radar-table" ref={scroller} tabIndex={0} role="region" aria-label={t('معاملات زنده', 'Live tape')}><table className="is-cards">
+      <div className="of-radar-table" ref={scroller} tabIndex={0} role="region" aria-label={t('معاملات زنده', 'Live tape')}><table className="uk-table uk-table-divider uk-table-small is-cards">
         <thead><tr><th>{t('زمان', 'Time')}</th><th>{t('نماد', 'Symbol')}</th><th>{t('جهت', 'Side')}</th><th className="r">{t('ارزش', 'Value')}</th><th className="r">{t('قیمت', 'Price')}</th><th>{t('کیف پول', 'Wallet')}</th></tr></thead>
         <tbody>{rows.slice(0, MAX_ROWS).map(tr => { const taker = tr.side === 'buy' ? tr.buyer : tr.seller
           return <tr key={tr.id} data-id={tr.id} className={`${tr.usd >= LARGE ? 'is-large' : ''}${fresh.has(tr.id) ? ' is-new' : ''}`}>
@@ -233,7 +233,7 @@ function Positioning({ window, coin, wallet, marketMap, onChart, onWallet }: { w
       <Card label={t('ارزش کل فروش', 'Total short value')} value={usd(data.data.totals.short)} tone="is-down" />
     </div>}
     {!rows.length ? <Empty loading={data.loading} error={data.error} /> :
-      <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('موقعیت تجمیعی', 'Aggregated positioning')}><table>
+      <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('موقعیت تجمیعی', 'Aggregated positioning')}><table className="uk-table uk-table-divider uk-table-small">
         <thead><tr><th>{t('نماد', 'Symbol')}</th><th className="r">{t('خرید / فروش', 'Long / short')}</th><th>{t('توزیع', 'Distribution')}</th><th className="r">{t('ارزش خرید', 'Long value')}</th><th className="r">{t('ارزش فروش', 'Short value')}</th><th className="r">{t('میانگین ورود خرید', 'Avg long entry')}</th><th className="r">{t('میانگین ورود فروش', 'Avg short entry')}</th><th className="r">{t('تمرکز', 'Concentration')}</th><th /></tr></thead>
         <tbody>{rows.slice(0, 60).map(r => { const of = marketMap.get(r.coin)?.openfund
           return <tr key={r.coin}>
@@ -245,14 +245,14 @@ function Positioning({ window, coin, wallet, marketMap, onChart, onWallet }: { w
             <td className="r" dir="ltr">{pct(r.concentration, 1).replace('+', '')}</td>
             <td className="of-radar-actions">
               {r.holders[0] && <WalletButton wallet={r.holders[0].wallet} name={r.holders[0].name} onWallet={onWallet} />}
-              {of && <button type="button" className="of-radar-link" onClick={() => onChart(of.symbol)}>{t('چارت', 'Chart')}</button>}
+              {of && <button type="button" className="uk-button uk-button-default uk-button-small of-radar-link" onClick={() => onChart(of.symbol)}>{t('چارت', 'Chart')}</button>}
             </td></tr> })}</tbody>
       </table></div>}
   </>
 }
 
 function Card({ label, value, tone: cls = '' }: { label: string; value: string; tone?: string }) {
-  return <div className="of-radar-card"><span>{label}</span><b className={cls} dir="ltr">{value}</b></div>
+  return <div className="uk-card uk-card-default uk-card-small uk-card-body of-radar-card"><span>{label}</span><b className={cls} dir="ltr">{value}</b></div>
 }
 
 function Positions({ window, coin, side, wallet, onWallet, sideLabel }: { window: Window; coin: string; side: string; wallet: string; onWallet: (w: string) => void; sideLabel: (s: string) => string }) {
@@ -268,7 +268,7 @@ function Positions({ window, coin, side, wallet, onWallet, sideLabel }: { window
 
 function PositionTable({ rows, onWallet, sideLabel, showWallet }: { rows: Position[]; onWallet?: (w: string) => void; sideLabel: (s: string) => string; showWallet?: boolean }) {
   const { t } = useTerminal()
-  return <table className="is-cards">
+  return <table className="uk-table uk-table-divider uk-table-small is-cards">
     <thead><tr>{showWallet && <th>{t('کیف پول', 'Wallet')}</th>}<th>{t('نماد', 'Symbol')}</th><th>{t('جهت', 'Side')}</th><th className="r">{t('ارزش', 'Value')}</th><th className="r">{t('نقطه ورود', 'Entry')}</th><th className="r">{t('اهرم', 'Leverage')}</th><th className="r">{t('قیمت لیکوییدیشن', 'Liq. price')}</th><th className="r">{t('سود باز', 'Unrealized PnL')}</th></tr></thead>
     <tbody>{rows.map(p => <tr key={`${p.wallet}:${p.coin}`}>
       {showWallet && <td data-label={t('کیف پول', 'Wallet')}>{onWallet ? <WalletButton wallet={p.wallet} name={p.name} onWallet={onWallet} /> : shortWallet(p.wallet)}</td>}
@@ -286,7 +286,7 @@ function Leaderboard({ window, wallet, onWallet }: { window: Window; wallet: str
     <div className="of-radar-bar"><Freshness fetchedAt={data.fetchedAt} updated={data.data?.updated} stale={data.data?.stale} error={data.error} />
       <span className="of-radar-note">{t('حساب‌هایی با حجم معاملات ماهانهٔ حداقل ۱۰۰ هزار دلار', 'Accounts with at least $100K monthly volume')}</span></div>
     {!rows.length ? <Empty loading={data.loading} error={data.error} /> :
-      <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('لیدربورد', 'Leaderboard')}><table className="is-cards">
+      <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('لیدربورد', 'Leaderboard')}><table className="uk-table uk-table-divider uk-table-small is-cards">
         <thead><tr><th className="r">#</th><th>{t('معامله‌گر', 'Trader')}</th><th className="r">{t('سود و زیان', 'PnL')}</th><th className="r">{t('بازده', 'ROI')}</th><th className="r">{t('حجم', 'Volume')}</th><th className="r">{t('ارزش حساب', 'Account value')}</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.wallet}>
           <td className="r" dir="ltr" data-label="#">{r.rank}</td><td data-label={t('معامله‌گر', 'Trader')}><WalletButton wallet={r.wallet} name={r.name} onWallet={onWallet} /></td>
@@ -313,7 +313,7 @@ function WalletDialog({ wallet, onClose, sideLabel }: { wallet: string | null; o
   return <dialog ref={ref} className="of-radar-dialog" onClose={onClose} onClick={e => { if (e.target === e.currentTarget) onClose() }} aria-labelledby="radar-wallet-title">
     <div className="of-radar-dialog-body">
       <header><h2 id="radar-wallet-title">{data?.name || t('پروفایل کیف پول', 'Wallet profile')}</h2><bdi dir="ltr" className="of-radar-mono">{wallet}</bdi>
-        <button type="button" className="of-radar-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button></header>
+        <button type="button" className="uk-close of-radar-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button></header>
       {error ? <p className="of-radar-empty is-error" role="alert">{t('دادهٔ این کیف پول اکنون در دسترس نیست.', 'This wallet’s data is unavailable right now.')}</p> : !data ? <p className="of-radar-empty" role="status">{t('در حال دریافت…', 'Loading…')}</p> : <>
         <div className="of-radar-cards">
           <Card label={t('ارزش حساب', 'Account value')} value={usd(data.account.accountValue)} />
@@ -327,7 +327,7 @@ function WalletDialog({ wallet, onClose, sideLabel }: { wallet: string | null; o
         <h3>{t('پوزیشن‌های باز', 'Open positions')}</h3>
         {data.positions.length ? <div className="of-radar-table"><PositionTable rows={data.positions} sideLabel={sideLabel} /></div> : <p className="of-radar-empty">{t('پوزیشن بازی وجود ندارد.', 'No open positions.')}</p>}
         <h3>{t('فعالیت اخیر', 'Recent activity')}</h3>
-        {data.fills.length ? <div className="of-radar-table"><table>
+        {data.fills.length ? <div className="of-radar-table"><table className="uk-table uk-table-divider uk-table-small">
           <thead><tr><th>{t('زمان', 'Time')}</th><th>{t('نماد', 'Symbol')}</th><th>{t('اقدام', 'Action')}</th><th className="r">{t('ارزش', 'Value')}</th><th className="r">{t('قیمت', 'Price')}</th><th className="r">{t('نتیجهٔ تحقق‌یافته', 'Realized')}</th></tr></thead>
           <tbody>{data.fills.slice(0, 25).map(f => <tr key={f.id}><td dir="ltr">{new Date(f.time).toLocaleString('en-GB', { hour12: false, month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
             <td><b>{f.coin}</b></td><td dir="ltr">{f.direction}</td><td className="r" dir="ltr">{usd(f.usd)}</td><td className="r" dir="ltr">{price(f.price)}</td>

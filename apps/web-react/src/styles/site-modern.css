@@ -63,3 +63,7 @@ html[data-theme=light] .information-page .econ-panel bdi[style*="color"] { filte
 html[data-theme=light] .information-page .econ-kpi.warn :is(strong, bdi) { color: #7a4f0e; }
 /* visually hidden boxes sit at their container's start, never past its edge */
 .information-page .sr-only { inset-inline-start: 0; inset-block-start: 0; }
+
+/* UIkit tables inside a scroll wrapper: the wrapper owns the spacing, so the
+   table keeps the page's rhythm (no extra 20 px from .uk-table) */
+:where(.info-table-wrap, .bb-table-wrap, .of-apps-table, .of-radar-table) > .uk-table { margin-block: 0; }

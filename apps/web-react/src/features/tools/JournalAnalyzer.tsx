@@ -54,7 +54,7 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
         <input className="uk-input" id="journal-capital" type="text" inputMode="decimal" value={startingCapital} onChange={e => setStartingCapital(e.target.value)} />
         <p className="tool-field-help">{text('Used only to express drawdown as a percentage.', 'فقط برای نمایش افت به‌صورت درصدی استفاده می‌شود.')[locale]}</p>
       </div>
-      {(fileName || csv) && <button type="button" className="text-link tool-reset" onClick={() => { setCsv(''); setFileName(''); if (fileRef.current) fileRef.current.value = '' }}>
+      {(fileName || csv) && <button type="button" className="uk-button uk-button-text text-link tool-reset" onClick={() => { setCsv(''); setFileName(''); if (fileRef.current) fileRef.current.value = '' }}>
         {text('Clear', 'پاک کردن')[locale]}
       </button>}
       {parseError && <p className="tool-field-error" role="alert">{parseError}</p>}
@@ -100,7 +100,7 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
 
     {!('errors' in report) && report.days.length > 1 && <div className="journal-days">
       <h3>{text('Per day', 'روز به روز')[locale]}</h3>
-      <div className="info-table-wrap"><table>
+      <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small">
         <thead><tr>
           <th scope="col">{text('Day', 'روز')[locale]}</th>
           <th scope="col">{text('Trades', 'معاملات')[locale]}</th>

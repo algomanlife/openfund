@@ -45,7 +45,7 @@ function CatalogTable({ locale, plans, ordinal }: { locale: Locale; plans: Chall
     <p>{text('The configurations below are the published product structure — the same catalog that renders the landing builder and the comparison table. Terms are conditions of the challenge; fee values are the published nominal prices.',
       'ترکیب‌های زیر ساختار منتشرشدهٔ محصول‌اند — همان فهرستی که حساب‌ساز و جدول مقایسهٔ صفحهٔ چلنج‌ها را می‌سازد. شرایط، شرایطِ همان چلنج‌اند و مبالغ، قیمت‌های اسمی منتشرشده.')[locale]}</p>
     <div className="info-table-wrap" role="region" aria-label={text('Published challenge catalog', 'فهرست منتشرشدهٔ چلنج‌ها')[locale]} tabIndex={0}>
-      <table>
+      <table className="uk-table uk-table-divider uk-table-small">
         <caption>{text('Published challenge catalog', 'فهرست منتشرشدهٔ چلنج‌ها')[locale]}</caption>
         <thead><tr>
           <th scope="col">{text('Challenge', 'چلنج')[locale]}</th>
@@ -158,7 +158,7 @@ export default function Rulebook() {
           {paragraphsOf(section).map((p, index) => <p key={index}>{(p as Record<Locale, string>)[locale]}</p>)}
           {section.formula && <div className="formula-block"><span>{text('Condition formula · terms of record', 'فرمول شرایط · شرایط مرجع')[locale]}</span><pre dir="ltr">{section.formula}</pre></div>}
           {section.explanation && <details className="info-explanation"><summary>{section.explanation.title[locale]}</summary><p>{section.explanation.body[locale]}</p></details>}
-          {tableOf(section) && <div className="info-table-wrap" role="region" aria-label={tableOf(section)!.caption[locale]} tabIndex={0}><table>
+          {tableOf(section) && <div className="info-table-wrap" role="region" aria-label={tableOf(section)!.caption[locale]} tabIndex={0}><table className="uk-table uk-table-divider uk-table-small">
             <caption>{tableOf(section)!.caption[locale]}</caption>
             <thead><tr>{tableOf(section)!.columns.map((c, col) => <th scope="col" key={col}>{c[locale]}</th>)}</tr></thead>
             <tbody>{tableOf(section)!.rows.map((row, index) => <tr key={index}>{row.map((cell, col) => col === 0 ? <th scope="row" key={col}>{cell[locale]}</th> : <td key={col}>{cell[locale]}</td>)}</tr>)}</tbody>

@@ -38,7 +38,7 @@ export default function AnnouncementBar({ locale }: { locale: AppLocale }) {
             {campaign.ctaLabel}
           </a>
         )}
-        {campaign.dismissible && <button type="button" className="of-announcement-close" onClick={close} aria-label={pick(locale, 'بستن', 'Close')}>
+        {campaign.dismissible && <button type="button" className="uk-close of-announcement-close" onClick={close} aria-label={pick(locale, 'بستن', 'Close')}>
           <span aria-hidden="true">×</span>
         </button>}
       </div>

@@ -200,24 +200,24 @@ export default function HeatmapPage() {
         <summary>{t('فیلترها', 'Filters')}</summary>
         <div className="of-radar-filters">
           <label><span>{t('گروه‌بندی', 'Grouping')}</span>
-            <select aria-label={t('گروه‌بندی', 'Grouping')} value={grouping} onChange={e => { setGrouping(e.target.value as Grouping); setPath([]) }}>
+            <select className="uk-select" aria-label={t('گروه‌بندی', 'Grouping')} value={grouping} onChange={e => { setGrouping(e.target.value as Grouping); setPath([]) }}>
               <option value="leverage">{t('سقف اهرم', 'Maximum leverage')}</option><option value="asset">{t('نوع دارایی', 'Asset class')}</option>
               <option value="none">{t('همهٔ بازارها', 'All markets')}</option></select></label>
           <label><span>{t('اندازهٔ کاشی', 'Tile size')}</span>
-            <select aria-label={t('اندازهٔ کاشی', 'Tile size')} value={metric} onChange={e => { setMetric(e.target.value as Metric); setPath([]) }}>
+            <select className="uk-select" aria-label={t('اندازهٔ کاشی', 'Tile size')} value={metric} onChange={e => { setMetric(e.target.value as Metric); setPath([]) }}>
               <option value="dayVolume">{t('حجم معاملات ۲۴ ساعته', '24h notional volume')}</option><option value="openInterest">{t('موقعیت‌های باز (USD)', 'Open interest (USD)')}</option></select></label>
           <label><span>{t('مقیاس اندازه', 'Size scale')}</span>
-            <select aria-label={t('مقیاس اندازه', 'Size scale')} value={scale} onChange={e => { setScale(e.target.value as Scale); setPath([]) }}>
+            <select className="uk-select" aria-label={t('مقیاس اندازه', 'Size scale')} value={scale} onChange={e => { setScale(e.target.value as Scale); setPath([]) }}>
               <option value="sqrt">{t('فشرده (جذر)', 'Compressed (√)')}</option><option value="linear">{t('خطی', 'Linear')}</option></select></label>
           <label><span>{t('رنگ', 'Colour')}</span>
-            <select aria-label={t('رنگ', 'Colour')} value={colourBy} onChange={e => { const c = e.target.value as ColourBy; setColourBy(c); setRange(DEFAULT_RANGE[c]) }}>
+            <select className="uk-select" aria-label={t('رنگ', 'Colour')} value={colourBy} onChange={e => { const c = e.target.value as ColourBy; setColourBy(c); setRange(DEFAULT_RANGE[c]) }}>
               <option value="change">{t('تغییر ۲۴ ساعته', '24h change')}</option><option value="funding">{t('فاندینگ ساعتی', 'Hourly funding')}</option></select></label>
           <label><span>{t('بازهٔ رنگ', 'Colour range')}</span>
-            <select aria-label={t('بازهٔ رنگ', 'Colour range')} value={range} onChange={e => setRange(Number(e.target.value))}>
+            <select className="uk-select" aria-label={t('بازهٔ رنگ', 'Colour range')} value={range} onChange={e => setRange(Number(e.target.value))}>
               {RANGES[colourBy].map(r => <option key={r} value={r}>±{colourBy === 'change' ? `${r * 100}%` : `${(r * 100).toFixed(3)}%`}</option>)}</select></label>
           <form className="of-hm-search" role="search" onSubmit={e => { e.preventDefault(); find(query) }}>
             <label><span>{t('جست‌وجوی نماد', 'Search symbol')}</span>
-              <input dir="ltr" list="of-hm-coins" value={query} placeholder="BTC" autoComplete="off" spellCheck={false}
+              <input className="uk-input" dir="ltr" list="of-hm-coins" value={query} placeholder="BTC" autoComplete="off" spellCheck={false}
                 onChange={e => { setQuery(e.target.value); setNotFound(false); if (markets.some(m => m.coin.toUpperCase() === e.target.value.trim().toUpperCase())) find(e.target.value) }} /></label>
             <datalist id="of-hm-coins">{markets.map(m => <option key={m.coin} value={m.coin} />)}</datalist>
             {notFound && <span className="of-hm-notfound" role="status">{t('موردی پیدا نشد', 'No match')}</span>}
@@ -234,9 +234,9 @@ export default function HeatmapPage() {
     </div>
 
     {path.length > 0 && <nav className="of-hm-crumbs" aria-label={t('مسیر', 'Path')}>
-      <button type="button" onClick={() => setPath([])}>{t('همهٔ گروه‌ها', 'All groups')}</button>
+      <button className="uk-button uk-button-text" type="button" onClick={() => setPath([])}>{t('همهٔ گروه‌ها', 'All groups')}</button>
       {crumbs.map(c => <span key={c.depth}><DirArrow kind="forward" />{c.depth < path.length
-        ? <button type="button" onClick={() => setPath(p => p.slice(0, c.depth))}>{c.label}</button> : <b aria-current="page">{c.label}</b>}</span>)}
+        ? <button className="uk-button uk-button-text" type="button" onClick={() => setPath(p => p.slice(0, c.depth))}>{c.label}</button> : <b aria-current="page">{c.label}</b>}</span>)}
       <kbd>{ESCAPE_KEY}</kbd>
     </nav>}
 
@@ -286,7 +286,7 @@ export default function HeatmapPage() {
         <aside className={`of-hm-detail${narrow ? ' is-sheet' : ''}`} aria-live="polite" aria-label={sel.coin} role={narrow ? 'dialog' : undefined} aria-modal={narrow ? true : undefined}>
           <div className="of-hm-detail-head">
             <h2>{sel.coin} <span className={`of-radar-chg ${tone(sel.change)}`} dir="ltr">{pct(sel.change)}</span></h2>
-            <button type="button" className="of-radar-close" onClick={() => setSelected(null)} aria-label={t('بستن', 'Close')}>×</button>
+            <button type="button" className="uk-close of-radar-close" onClick={() => setSelected(null)} aria-label={t('بستن', 'Close')}>×</button>
           </div>
           <dl>
             <div><dt>{t('قیمت Open Oracle', 'Open Oracle price')}</dt><dd dir="ltr">{price(sel.mark)}</dd></div>
@@ -295,7 +295,7 @@ export default function HeatmapPage() {
             <div><dt>{t('فاندینگ ساعتی', 'Hourly funding')}</dt><dd dir="ltr">{pct(sel.funding, 4)}</dd></div>
             <div><dt>{t('سقف اهرم', 'Maximum leverage')}</dt><dd dir="ltr">{lev(sel.maxLeverage)}</dd></div>
           </dl>
-          {sel.openfund ? <button type="button" className="button of-hm-chart" onClick={() => openChart(sel.openfund!.symbol)}>{t('باز کردن چارت در اوپن‌فاند', 'Open chart in Openfund')} · <bdi dir="ltr">{sel.openfund.symbol}</bdi></button>
+          {sel.openfund ? <button type="button" className="uk-button uk-button-primary button of-hm-chart" onClick={() => openChart(sel.openfund!.symbol)}>{t('باز کردن چارت در اوپن‌فاند', 'Open chart in Openfund')} · <bdi dir="ltr">{sel.openfund.symbol}</bdi></button>
             : <p className="of-radar-note">{t('این بازار در اوپن‌فاند قابل معامله نیست.', 'This market is not tradable on Openfund.')}</p>}
         </aside>
       </>}

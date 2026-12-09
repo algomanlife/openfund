@@ -53,7 +53,7 @@ export default function PayoutThread({ id, locale, close }: { id: string; locale
     {failed && <p role="alert">{t('بارگذاری یا ارسال پیام ناموفق بود.', 'Could not load or send messages.')}</p>}
     {thread?.rejectionReason && <p><strong>{t('دلیل رد', 'Rejection reason')}</strong> {thread.rejectionReason}</p>}
     {thread?.appealPending && <p role="status">{t('درخواست بازبینی در حال بررسی است.', 'Reconsideration is pending.')}</p>}
-    {thread?.nextBefore != null && <button disabled={busy} type="button" onClick={() => void load(thread.nextBefore!)}>
+    {thread?.nextBefore != null && <button className="uk-button uk-button-default uk-button-small" disabled={busy} type="button" onClick={() => void load(thread.nextBefore!)}>
       {t('پیام‌های قدیمی‌تر', 'Older messages')}
     </button>}
     <ol>{thread?.messages.map(item => <li key={item.sequence}>

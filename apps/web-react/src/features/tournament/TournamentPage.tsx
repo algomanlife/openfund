@@ -260,7 +260,7 @@ function Gauge({ value, label, title, body }: { value: number; label: string; ti
 }
 
 function Board({ rows, t, num }: { rows: { position: number | null; name: string; equity: string; outOfRanking: boolean }[]; t: (v: { en: string; fa: string }) => string; num: (n: number, o?: Intl.NumberFormatOptions) => string }) {
-  return <div className="info-table-wrap"><table className="tl-board"><thead><tr><th scope="col">{t(c.colPosition)}</th><th scope="col">{t(c.colTrader)}</th><th scope="col">{t(c.colEquity)}</th></tr></thead>
+  return <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small tl-board"><thead><tr><th scope="col">{t(c.colPosition)}</th><th scope="col">{t(c.colTrader)}</th><th scope="col">{t(c.colEquity)}</th></tr></thead>
     <tbody>{rows.map((r, i) => <tr key={i} className={r.outOfRanking ? 'is-out' : undefined}><td>{r.position ? num(r.position) : '—'}</td><td dir="auto">{r.name}{r.outOfRanking && <span className="tl-out"> · {t(c.outOfRanking)}</span>}</td>
       <td dir="ltr">{num(Number(r.equity), { style: 'currency', currency: 'USD' })}</td></tr>)}</tbody></table></div>
 }

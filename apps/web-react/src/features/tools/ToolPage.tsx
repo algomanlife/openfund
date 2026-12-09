@@ -84,7 +84,7 @@ function ToolForm({ tool, locale }: { tool: ToolSpec; locale: Locale }) {
     <form className="tool-inputs" onSubmit={e => e.preventDefault()} aria-label={tool.name[locale]}>
       {tool.inputs.map(field => <Field key={field.key} field={field} state={state} error={fieldErrors[field.key]} locale={locale}
         onChange={(key, value) => setState(prev => ({ ...prev, [key]: value }))} />)}
-      <button type="button" className="text-link tool-reset" onClick={() => setState(initial)}>
+      <button type="button" className="uk-button uk-button-text text-link tool-reset" onClick={() => setState(initial)}>
         {text('Reset inputs', 'بازنشانی ورودی‌ها')[locale]}
       </button>
       {formError && <p className="tool-field-error" role="alert">{formError}</p>}

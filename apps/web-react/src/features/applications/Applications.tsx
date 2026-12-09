@@ -47,7 +47,7 @@ function useDetectedSystem(): Detected {
 
 function CopyHash({ value, label, done }: { value: string; label: string; done: string }) {
   const [copied, setCopied] = useState(false)
-  return <button type="button" className="of-app-copy" onClick={async () => {
+  return <button type="button" className="uk-button uk-button-default uk-button-small of-app-copy" onClick={async () => {
     try { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* the hash stays selectable */ }
   }}>{copied ? done : label}<span className="sr-only" aria-live="polite">{copied ? done : ''}</span></button>
 }
@@ -299,7 +299,7 @@ export default function Applications() {
 
       <section ref={r3} className="of-apps-compare of-reveal" aria-labelledby="compare-title">
         <h2 id="compare-title">{c('compare')}</h2><p>{c('compareIntro')}</p>
-        <div className="of-apps-table" role="region" tabIndex={0} aria-labelledby="compare-title"><table>
+        <div className="of-apps-table" role="region" tabIndex={0} aria-labelledby="compare-title"><table className="uk-table uk-table-divider uk-table-small">
           <thead><tr><th scope="col"><span className="sr-only">{c('rowBest')}</span></th><th scope="col">{c('web')}</th><th scope="col">{c('desktopName')}</th></tr></thead>
           <tbody>{rows.map(([row, web, desk]) => <tr key={row}><th scope="row">{c(row)}</th><td>{c(web)}</td><td>{c(desk)}</td></tr>)}</tbody>
         </table></div>

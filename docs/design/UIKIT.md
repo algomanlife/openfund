@@ -51,6 +51,8 @@ card, badge, button or input style in feature CSS.
 | Default | `uk-button uk-button-default` | Outline buttons: cancel, back, secondary actions |
 | Danger | `uk-button uk-button-danger` | Remove, withdraw, revoke |
 | Text | `uk-button uk-button-text` | Inline actions inside text |
+| Close | `uk-close` | Close and clear buttons (×) on dialogs, drawers, notices and search fields |
+| Icon | `uk-icon-button` | Icon-only actions: copy, refresh, previous/next month |
 
 Add `uk-button-small` for dense rows and `uk-width-1-1` for full width.
 Every button is at least 44 px tall; small buttons are 34 px, and 44 px again on
@@ -142,6 +144,14 @@ listed in `BRAND_COMPONENTS` in `apps/web-react/test/uikit.test.mjs`:
 `community-button`, `co-dept-select`, `glossary-letter-badge`, `mk-card`,
 `mega-badge`, `of-search-field`, `of-language-select`, `rk-chip`, `of-dn-pill`.
 Adding one needs a reason in the pull request.
+
+`npm run test:uikit` checks every button, field, select and table on the site
+(not only the terminal). Besides the components above, these controls are
+Openfund's own and are named in that test: the wallet chips and wallet list,
+heatmap and market tiles, the guide play button and step dots, the home sound
+toggle, the search trigger, the drawer theme and accordion controls,
+disclosure toggles (`aria-expanded` with `aria-controls`), screen-reader-only
+tables and the Directus editor chrome in `src/cms/`.
 
 ## Backstage
 

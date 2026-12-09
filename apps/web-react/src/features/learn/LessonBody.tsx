@@ -25,7 +25,7 @@ export default function LessonBody({ blocks, locale }: { blocks: LessonBlock[]; 
         case 'terms': return <dl key={index} className="lesson-terms">
           {block.items.map((item, i) => <div key={i}><dt>{item.term[locale]}</dt><dd>{item.text[locale]}</dd></div>)}
         </dl>
-        case 'table': return <div key={index} className="info-table-wrap"><table>
+        case 'table': return <div key={index} className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small">
           <caption>{block.caption[locale]}</caption>
           <thead><tr>{block.head.map((cell, i) => <th key={i} scope="col">{cell[locale]}</th>)}</tr></thead>
           <tbody>{block.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell[locale]}</td>)}</tr>)}</tbody>

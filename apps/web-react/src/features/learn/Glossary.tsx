@@ -84,7 +84,7 @@ export default function Glossary() {
           <input className="uk-input" id="glossary-search-input" type="search" value={query}
             placeholder={searchLabel[locale]} aria-label={searchLabel[locale]}
             onChange={e => setQuery(e.target.value)} />
-          {query && <button type="button" className="faq-search-clear" onClick={() => setQuery('')} aria-label={text('Clear search', 'پاک‌کردن جست‌وجو')[locale]}>×</button>}
+          {query && <button type="button" className="uk-close faq-search-clear" onClick={() => setQuery('')} aria-label={text('Clear search', 'پاک‌کردن جست‌وجو')[locale]}>×</button>}
         </label>
         <div className="glossary-alphabet" aria-label={text('Jump to letter', 'پرش به حرف')[locale]}>
           {letters.map(letter => <a key={letter} href={`#glossary-letter-${normalizeText(letter)}`}>{letter}</a>)}

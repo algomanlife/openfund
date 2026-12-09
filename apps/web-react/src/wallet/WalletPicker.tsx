@@ -102,7 +102,7 @@ export function WalletPicker({ locale, walletConnect, onWalletConnect, onClose, 
       <div ref={dialog} tabIndex={-1} className="of-wallet-picker" role="dialog" aria-modal="true" aria-labelledby="of-wallet-picker-title" dir={dirOf(locale)} lang={locale} data-wallet-picker>
         <header>
           <h2 id="of-wallet-picker-title">{t('انتخاب کیف پول', 'Choose a wallet')}</h2>
-          <button type="button" className="of-wallet-picker-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
+          <button type="button" className="uk-close of-wallet-picker-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
         </header>
         <p className="uk-text-meta of-wallet-picker-note">{t('فقط اتصال و امضای ورود؛ هیچ تراکنش یا مجوز توکنی درخواست نمی‌شود.', 'Connection and sign-in signature only; no transaction or token approval is requested.')}</p>
         {availableChoices === null ? (
@@ -123,7 +123,7 @@ export function WalletPicker({ locale, walletConnect, onWalletConnect, onClose, 
           <p className="of-wallet-empty" data-wallet-empty>{t('هیچ کیف پول مرورگری پیدا نشد. یک افزونهٔ کیف پول را نصب یا فعال کنید، یا این سایت را در مرورگر داخلی اپ کیف پول باز کنید.', 'No browser wallet was detected. Install or enable a wallet extension, or open this site in your wallet app’s built-in browser.')}</p>
         )}
         {walletConnect ? (
-          <button type="button" className="of-wallet-walletconnect" disabled={pending !== null} onClick={onWalletConnect}>{t('کیف پول موبایل (WalletConnect)', 'Mobile wallet (WalletConnect)')}</button>
+          <button type="button" className="uk-button uk-button-default of-wallet-walletconnect" disabled={pending !== null} onClick={onWalletConnect}>{t('کیف پول موبایل (WalletConnect)', 'Mobile wallet (WalletConnect)')}</button>
         ) : (
           <p className="uk-text-meta of-wallet-picker-note" data-walletconnect-unavailable>{t('اتصال کیف پول موبایل با کد QR در این نسخه پیکربندی نشده است.', 'Mobile wallet connection by QR code is not configured on this deployment.')}</p>
         )}

@@ -36,7 +36,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: unknown 
       return (
         <div className="of-route-error" role="alert" dir={dirOf(locale)} lang={locale}>
           <p>{pick(locale, 'صفحه بارگذاری نشد.', 'This page could not be loaded.')}</p>
-          <button type="button" onClick={() => window.location.reload()}>
+          <button className="uk-button uk-button-primary" type="button" onClick={() => window.location.reload()}>
             {pick(locale, 'تلاش دوباره', 'Try again')}
           </button>
         </div>
@@ -165,7 +165,7 @@ export default function AppFrame() {
       {readyLocale === locale && interfaceReady ? <Outlet /> : dictionaryError ? (
         <div className="of-route-error" role="alert" dir={dirOf(locale)} lang={locale}>
           <p>{pick(locale, 'بارگذاری زبان انجام نشد.', 'The language could not be loaded.')}</p>
-          <button type="button" onClick={() => window.location.reload()}>{pick(locale, 'تلاش دوباره', 'Try again')}</button>
+          <button className="uk-button uk-button-primary" type="button" onClick={() => window.location.reload()}>{pick(locale, 'تلاش دوباره', 'Try again')}</button>
         </div>
       ) : null}
       <BrandedLoading />

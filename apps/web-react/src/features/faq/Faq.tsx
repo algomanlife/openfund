@@ -117,7 +117,7 @@ export default function Faq() {
         <aside className="faq-sidebar">
           <label className="faq-search" htmlFor="faq-search-input">
             <span className="faq-search-icon" aria-hidden="true">⌕</span>
-            <input
+            <input className="uk-input"
               id="faq-search-input"
               ref={searchRef}
               type="search"
@@ -125,17 +125,17 @@ export default function Faq() {
               placeholder={searchLabel[locale]}
               aria-label={searchLabel[locale]}
               onChange={e => setQuery(e.target.value)} />
-            {query && <button type="button" className="faq-search-clear" aria-label={clearLabel[locale]} onClick={() => { setQuery(''); searchRef.current?.focus() }}>×</button>}
+            {query && <button type="button" className="uk-close faq-search-clear" aria-label={clearLabel[locale]} onClick={() => { setQuery(''); searchRef.current?.focus() }}>×</button>}
           </label>
           <nav aria-label={text('FAQ topics', 'موضوع‌های پرسش‌ها')[locale]} className="faq-cats">
-            <button type="button" className={category === 'all' ? 'active' : ''} aria-current={category === 'all' ? 'true' : undefined}
+            <button type="button" className={'uk-button uk-button-default uk-button-small ' + (category === 'all' ? 'active' : '')} aria-current={category === 'all' ? 'true' : undefined}
               onClick={() => setCategory('all')}>
               <i aria-hidden="true">≡</i>
               <span>{text('All questions', 'همهٔ پرسش‌ها')[locale]}</span>
               <b>{number(library.faqItems.length, locale)}</b>
             </button>
             {categories.map(cat => <button key={cat.key} type="button"
-              className={category === cat.key ? 'active' : ''}
+              className={'uk-button uk-button-default uk-button-small ' + (category === cat.key ? 'active' : '')}
               aria-current={category === cat.key ? 'true' : undefined}
               onClick={() => setCategory(cat.key)}>
               <i aria-hidden="true">{CATEGORY_GLYPHS[cat.icon]}</i>
@@ -158,7 +158,7 @@ export default function Faq() {
             <span className="faq-count">{grouped.reduce((sum, g) => sum + g.items.length, 0)} {text('shown', 'نمایش‌داده‌شده')[locale]}</span>
             {library.source.faq === 'bundled' && !loading && <span className="pill">{text('Bundled copy', 'نسخهٔ همراه')[locale]}</span>}
             <div className="faq-toggle-all">
-              <button type="button" className="text-link" onClick={() => setOpenKeys(allOpen ? new Set() : new Set(visible.map(i => i.key)))}>
+              <button type="button" className="uk-button uk-button-text text-link" onClick={() => setOpenKeys(allOpen ? new Set() : new Set(visible.map(i => i.key)))}>
                 {allOpen ? text('Collapse all', 'بستن همه')[locale] : text('Expand all', 'باز کردن همه')[locale]}
               </button>
             </div>
@@ -186,7 +186,7 @@ export default function Faq() {
             <i aria-hidden="true">⌕</i>
             <h2>{emptyTitle[locale]}</h2>
             <p>{emptyBody[locale]}</p>
-            <button type="button" className="text-link" onClick={() => { setQuery(''); setCategory('all') }}>{clearLabel[locale]}</button>
+            <button type="button" className="uk-button uk-button-text text-link" onClick={() => { setQuery(''); setCategory('all') }}>{clearLabel[locale]}</button>
           </div>}
 
           <div className="info-end">

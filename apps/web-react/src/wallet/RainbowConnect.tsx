@@ -298,7 +298,7 @@ export function RainbowConnect() {
       {[walletNotice, session.error].filter(Boolean).slice(0, 1).map(notice => (
         <span key="notice" role={isNeutral(notice!.kind) ? 'status' : 'alert'} data-wallet-notice={notice!.kind} className={isNeutral(notice!.kind) ? 'of-session-error of-session-neutral' : 'of-session-error'}>
           {walletErrorMessage(locale, notice!.stage, notice!)}
-          <button type="button" className="of-session-dismiss" aria-label={t('بستن', 'Close')} onClick={() => { setWalletNotice(null); session.clearError() }}>×</button>
+          <button type="button" className="uk-close of-session-dismiss" aria-label={t('بستن', 'Close')} onClick={() => { setWalletNotice(null); session.clearError() }}>×</button>
         </span>
       ))}
       {pickerOpen && <WalletPicker

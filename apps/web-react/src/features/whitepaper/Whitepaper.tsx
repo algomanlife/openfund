@@ -40,7 +40,7 @@ function CopyLink({ slug, locale, title }: { slug: string; locale: Locale; title
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800) }
     catch { window.prompt(t('Copy this link', 'این پیوند را کپی کنید')[locale], url) }
   }
-  return <button type="button" className="wp-copy" onClick={copy} aria-label={`${t('Copy link to', 'کپی پیوند')[locale]} ${title}`}>
+  return <button type="button" className="uk-button uk-button-default uk-button-small wp-copy" onClick={copy} aria-label={`${t('Copy link to', 'کپی پیوند')[locale]} ${title}`}>
     <span aria-hidden="true">{copied ? '✓' : '#'}</span><span className="wp-copy-text" aria-live="polite">{copied ? t('Link copied', 'پیوند کپی شد')[locale] : t('Copy link', 'کپی پیوند')[locale]}</span>
   </button>
 }
@@ -137,7 +137,7 @@ export default function Whitepaper() {
           </dl>
           <div className="wp-actions">
             <a className="uk-button uk-button-primary button" href={`#${chapters[0]?.slug}`} onClick={e => { e.preventDefault(); jump(chapters[0].slug) }}>{t('Start reading', 'شروع مطالعه')[locale]} <DirArrow kind="down" /></a>
-            <button type="button" className="text-link wp-print" onClick={() => window.print()}>{t('Print or save as PDF', 'چاپ یا ذخیره به PDF')[locale]}</button>
+            <button type="button" className="uk-button uk-button-text text-link wp-print" onClick={() => window.print()}>{t('Print or save as PDF', 'چاپ یا ذخیره به PDF')[locale]}</button>
           </div>
         </div>
         <HeroArt />

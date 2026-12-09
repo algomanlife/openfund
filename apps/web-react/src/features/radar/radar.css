@@ -28,7 +28,6 @@
 .of-radar-filters label { display: grid; gap: 4px; font-size: .75rem; color: var(--of-muted); min-inline-size: 0; }
 .of-radar-filters :is(select, input) { min-block-size: 36px; min-inline-size: 120px; max-inline-size: 100%; padding: 6px 10px; border: 1px solid var(--of-line); border-radius: 8px; background: var(--of-panel); color: var(--of-text); font: inherit; font-size: .85rem; }
 .of-radar-wallet input { min-inline-size: 200px; font-family: ui-monospace, Menlo, monospace; }
-.of-radar-chip { align-self: center; padding: 4px 10px; border: 1px solid var(--of-line); border-radius: 99px; font-size: .78rem; color: var(--of-muted); }
 
 .of-radar-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block-end: 10px; }
 .of-radar-note { color: var(--of-muted); font-size: .82rem; line-height: 1.7; }
@@ -37,7 +36,8 @@
 .of-radar-toggle:disabled { opacity: .6; cursor: not-allowed; }
 
 .of-radar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-block-end: 12px; }
-.of-radar-card { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--of-line); border-radius: 10px; background: var(--of-panel); }
+/* metric tiles are uk-card uk-card-default uk-card-small uk-card-body */
+.of-radar-card { display: grid; gap: 4px; }
 .of-radar-card span { font-size: .76rem; color: var(--of-muted); }
 .of-radar-card b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 
@@ -59,7 +59,8 @@
 .of-radar-chg { font-size: .76rem; margin-inline-start: 4px; }
 .of-radar-bias { display: block; inline-size: 90px; block-size: 6px; border-radius: 3px; background: color-mix(in srgb, var(--r-down) 70%, transparent); overflow: hidden; }
 .of-radar-bias i { display: block; block-size: 100%; background: var(--r-up); }
-.of-radar-walletbtn, .of-radar-link { padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: var(--of-mint); font: inherit; font-size: .8rem; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--of-mint) 40%, transparent); text-underline-offset: 3px; }
+/* uk-button-text (wallet) and uk-button-small (chart link) */
+.of-radar-walletbtn, .of-radar-link { font-size: .8rem; }
 .of-radar-walletbtn bdi { font-family: ui-monospace, Menlo, monospace; }
 .of-radar-actions { display: flex; gap: 6px; justify-content: flex-end; }
 .of-radar-empty { padding: 28px 12px; text-align: center; color: var(--of-muted); border: 1px dashed var(--of-line); border-radius: 10px; }

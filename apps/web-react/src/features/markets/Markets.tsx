@@ -93,11 +93,11 @@ export default function Markets() {
     <div className="container mk-body">
       <div className="market-toolbar mk-toolbar" role="group" aria-label={text('Market category', 'دسته بازار')[locale]}>
         <div className="market-tabs">
-          <button className={category === 'all' ? 'active' : ''} aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setLimit(PAGE_STEP) }}>
+          <button className={'uk-button uk-button-default uk-button-small ' + (category === 'all' ? 'active' : '')} aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setLimit(PAGE_STEP) }}>
             {text('All', 'همه')[locale]}
           </button>
           {CATEGORY_ORDER.filter(c => (counts[c] || 0) > 0).map(c => (
-            <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => { setCategory(c); setLimit(PAGE_STEP) }}>
+            <button key={c} className={'uk-button uk-button-default uk-button-small ' + (category === c ? 'active' : '')} aria-pressed={category === c} onClick={() => { setCategory(c); setLimit(PAGE_STEP) }}>
               {CATEGORY_LABELS[c][locale]}
               <small dir="ltr">{number(counts[c] || 0, locale)}</small>
             </button>
@@ -110,14 +110,14 @@ export default function Markets() {
             aria-label={text('Search markets', 'جست‌وجوی بازارها')[locale]}
             value={query}
             onChange={e => { setQuery(e.target.value); setLimit(PAGE_STEP) }} />
-          {query && <button className="mk-clear" aria-label={text('Clear search', 'پاک کردن جست‌وجو')[locale]} onClick={() => { setQuery(''); setLimit(PAGE_STEP) }}>×</button>}
+          {query && <button className="uk-close mk-clear" aria-label={text('Clear search', 'پاک کردن جست‌وجو')[locale]} onClick={() => { setQuery(''); setLimit(PAGE_STEP) }}>×</button>}
         </label>
       </div>
 
       {!loaded && !failed && <div className="mk-empty mk-loading" role="status">{text('Loading market data…', 'در حال دریافت اطلاعات بازار…')[locale]}</div>}
       {failed && !total && <div className="mk-empty" role="alert">
         <p>{text('Could not load market data. Check your connection and retry.', 'دریافت دادهٔ بازار ممکن نشد. اتصال خود را بررسی کن و دوباره تلاش کن.')[locale]}</p>
-        <button className="refresh" onClick={() => location.reload()} aria-label={text('Retry', 'تلاش دوباره')[locale]}>↻</button>
+        <button className="uk-icon-button refresh" onClick={() => location.reload()} aria-label={text('Retry', 'تلاش دوباره')[locale]}>↻</button>
       </div>}
       {loaded && visible.length === 0 && <div className="mk-empty">{text('No market matches this search.', 'نمادی با این عبارت پیدا نشد.')[locale]}</div>}
 
