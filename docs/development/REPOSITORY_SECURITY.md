@@ -14,7 +14,7 @@ The application's own security model (SIWE, sessions, authorization) is in
 | Protection | Before 2026-11-11 | Now | Where |
 | --- | --- | --- | --- |
 | `main`: no force push, no deletion | On | On | Branch protection (classic) |
-| `main`: required status checks, branch up to date | On (6 checks, strict) | On | Branch protection |
+| `main`: required status checks, branch up to date | On (6 checks, strict) | On: 9 checks, strict (2026-12-09 added `CodeQL`, `Semgrep (first-party source)` and `Trivy (shipping dependencies and infrastructure configuration)`) | Branch protection |
 | `main`: rules apply to administrators | On | On | Branch protection |
 | `main`: pull request required | **Off** (a push of an already-checked commit was possible) | Pending owner approval | Branch protection |
 | `main`: required approving reviews | Off | Off, **by design while there is one maintainer** ([why](REPOSITORY_GOVERNANCE.md#review-authority)) | Branch protection |
@@ -31,7 +31,7 @@ The application's own security model (SIWE, sessions, authorization) is in
 | Dependabot alerts | Off | **On** | Settings → Code security |
 | Dependabot security updates | Off (although the dependency policy assumed them) | **On** | Settings → Code security |
 | Dependabot version updates | On (weekly, grouped, no majors) | On | `.github/dependabot.yml` |
-| Dependency review on pull requests | Off | **On** (not required yet) | `dependency-review.yml` |
+| Dependency review on pull requests | Off | **On** for every pull request; to be listed as required once this change is on `main` | `dependency-review.yml` |
 | CodeQL code scanning | Off | **On** (default setup: Actions, JavaScript/TypeScript, Python) | Settings → Code security |
 | Default `GITHUB_TOKEN` permission | Read | Read | Settings → Actions |
 | Actions may approve pull requests | No | No | Settings → Actions |
