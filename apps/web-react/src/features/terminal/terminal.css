@@ -10,6 +10,13 @@
   --of-negative: #dd8979;
   --of-chart-negative: #e16f7a;
   --of-chart-fill: #82e7bd33;
+  /* UIkit reads --ds-*; :root resolves them before --of-* exists, so map
+     them again here, where both terminal themes set --of-* (ADR 0082) */
+  --ds-bg: var(--of-bg);
+  --ds-surface: var(--of-panel);
+  --ds-text: var(--of-text);
+  --ds-text-muted: var(--of-muted);
+  --ds-line: var(--of-line);
   color-scheme: dark;
   min-height: 100dvh;
   background: var(--of-bg);
