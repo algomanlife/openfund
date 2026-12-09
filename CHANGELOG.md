@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Database: PostgreSQL 18. CI, the release workflow, the scheduled jobs and the local compose files run `postgres:18-alpine`, and the backup-restore job uses 18 client tools. The PostgreSQL 18 image keeps data under `/var/lib/postgresql`, so local compose mounts `database-18`. `render.yaml` declares `postgresMajorVersion: "18"`. Production moves with Render's in-place upgrade (owner action with downtime). docs/operations/POSTGRES_18_UPGRADE.md has the rehearsal on a clone, the backup, the upgrade, the verification and the rollback. The owner upgraded production `openfund-db` in place to PostgreSQL 18 on 2026-12-08 from the Render dashboard; after the upgrade `/ready` reported the database ok.
 - Fresh terminal and chart files after every release. Cloudflare's 4-hour Browser Cache TTL rewrote the origin's `no-cache` on unhashed files (`legacy/*.js`, `legacy/*.css`, the Vela bundle) to `max-age=14400`, so after v0.11.0 browsers kept the previous timeframe menu and terminal header for up to four hours (owner report 2026-12-09). Unhashed files now go out as `no-cache, must-revalidate`, which the edge keeps, and the terminal, the trading frame, Open Chart, the portfolio and the landing load them with the build version in the URL (`?v=<commit>`). A test guards both.
 
 - Repository refresh for v0.11.0 (docs only): status, CHANGELOG, README release paragraph, Directus 12.7.0 in the stack and the gallery re-captured from production at `bb25f91`.

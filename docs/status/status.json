@@ -93,7 +93,7 @@
     "local": {
       "label": "Local / Test",
       "services": [],
-      "note": "Disposable PostgreSQL 17 databases and test servers on non-8080 ports; never authoritative for production state."
+      "note": "Disposable PostgreSQL 18 databases and test servers on non-8080 ports; never authoritative for production state."
     }
   },
   "features": [

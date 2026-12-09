@@ -70,7 +70,7 @@ jobs:
     timeout-minutes: 110
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_release_ci
           POSTGRES_USER: openfund_ci
@@ -218,7 +218,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_cms_ci
           POSTGRES_USER: openfund_ci

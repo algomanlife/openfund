@@ -30,12 +30,12 @@ The root package orchestrates commands; applications install from their own lock
 | Purchases and payments | `purchases.js`, `payment-verification.js`, `coupons.js`, `payments-admin.js` |
 | Economy and partners | `economy.js`, `partners.js`, `treasury.js`, `live-funding.js` |
 | Governance | `governance.js`, `governance-routes.js`, `governance-rules.js` |
-| Database `openfund-db` | PostgreSQL 17 |
+| Database `openfund-db` | PostgreSQL 18 |
 | CMS `openfund-cms` | Directus 11.9.1 |
 
 ## Development environment
 
-Prerequisites: Node.js 26, npm, PostgreSQL 17 (Python 3 only for optional
+Prerequisites: Node.js 26, npm, PostgreSQL 18 (Python 3 only for optional
 Directus utilities). Check port ownership first, and keep 8080 for an official
 local runtime. See [Local development](../development/LOCAL_DEVELOPMENT.md).
 
@@ -68,7 +68,7 @@ and never committed.
 
 ## Database setup
 
-PostgreSQL 17. Use an isolated database per environment. Test databases must
+PostgreSQL 18. Use an isolated database per environment. Test databases must
 contain `test`, `audit` or `ci` in the name (the test seams refuse anything
 else). See [Database](../deployment/DATABASE.md).
 
