@@ -222,7 +222,7 @@ export function RainbowConnect() {
             style={{ display: 'flex', flexWrap: 'nowrap', maxWidth: '100%', gap: 8, alignItems: 'center', direction: 'ltr' }}
           >
             {!connected ? (
-              <button aria-label={connectLabel} onClick={() => void connectWallet()} disabled={isConnecting} type='button' className='rk-chip rk-chip-connect'>
+              <button aria-label={connectLabel} onClick={() => void connectWallet()} disabled={isConnecting} type='button' className='uk-button uk-button-default uk-button-small rk-chip rk-chip-connect'>
                 <svg viewBox='0 0 16 16' width='13' height='13' fill='none' aria-hidden='true'>
                   <path d='M2 4.5A2.5 2.5 0 0 1 4.5 2H12a1 1 0 0 1 1 1v1.5M2 4.5V12a2 2 0 0 0 2 2h9.5a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5H4.5A2.5 2.5 0 0 1 2 4.5Z' stroke='currentColor' strokeWidth='1.3' />
                   <circle cx='11.5' cy='10' r='1' fill='currentColor' />
@@ -249,7 +249,7 @@ export function RainbowConnect() {
                   {/* Wallet information: address (opens the account modal), balance, network */}
                   <div className="rk-menu-section" role="group" aria-label={t('اطلاعات کیف پول', 'Wallet information')}>
                     <span className="rk-menu-heading">{t('اطلاعات کیف پول', 'Wallet information')}</span>
-                    <button onClick={openAccountModal} type='button' className='rk-chip rk-menu-address' title={t('کیف پول و شبکه', 'Wallet & network')}>
+                    <button onClick={openAccountModal} type='button' className='uk-button uk-button-default uk-button-small rk-chip rk-menu-address' title={t('کیف پول و شبکه', 'Wallet & network')}>
                       <i className={correctNetwork ? 'rk-dot rk-dot-live' : 'rk-dot rk-dot-info'} aria-hidden="true" />
                       <bdi dir='ltr' className='rk-menu-addr'>{fmtAddr(address)}</bdi>
                     </button>
@@ -261,7 +261,7 @@ export function RainbowConnect() {
                       <span>{t('شبکه', 'Network')}</span>
                       <bdi dir='ltr' className="rk-network-status">{chain?.name || (t('شبکه ناشناخته', 'Unknown network'))}</bdi>
                     </div>
-                    {!correctNetwork && <button type="button" className="rk-chip" data-switch-network disabled={switching} onClick={() => void switchNetwork()}>
+                    {!correctNetwork && <button type="button" className="uk-button uk-button-default uk-button-small rk-chip" data-switch-network disabled={switching} onClick={() => void switchNetwork()}>
                       {switching ? t('در انتظار تأیید شبکه…', 'Confirm the network in your wallet…') : <>{t('تغییر شبکه به ', 'Switch network to ')}<bdi dir="ltr">{targetChain.name}</bdi></>}
                     </button>}
                   </div>
@@ -269,12 +269,12 @@ export function RainbowConnect() {
                   <div className="rk-menu-section" role="group" aria-label={t('عملیات', 'Actions')}>
                     <span className="rk-menu-heading">{t('عملیات', 'Actions')}</span>
                     {session.status === 'authenticated' ? (
-                      <button onClick={() => setProfileOpen(true)} type='button' className='rk-chip rk-chip-action' title={t('حساب اوپن‌فاند', 'Openfund account')}>
+                      <button onClick={() => setProfileOpen(true)} type='button' className='uk-button uk-button-default uk-button-small rk-chip rk-chip-action' title={t('حساب اوپن‌فاند', 'Openfund account')}>
                         <i className='rk-dot rk-dot-live' aria-hidden="true" />
                         {t('حساب من', 'Account')}
                       </button>
                     ) : session.status === 'signing' ? (
-                      <button type='button' className='rk-chip rk-chip-action' disabled>
+                      <button type='button' className='uk-button uk-button-default uk-button-small rk-chip rk-chip-action' disabled>
                         {t('در حال امضا…', 'Signing…')}
                       </button>
                     ) : session.status === 'suspended' ? (
@@ -282,11 +282,11 @@ export function RainbowConnect() {
                         {t('حساب معلق', 'Suspended')}
                       </span>
                     ) : (
-                      <button onClick={() => void session.signIn()} type='button' className='rk-chip rk-chip-action'>
+                      <button onClick={() => void session.signIn()} type='button' className='uk-button uk-button-default uk-button-small rk-chip rk-chip-action'>
                         {t('ورود به اوپن‌فاند', 'Sign in')}
                       </button>
                     )}
-                    <button type="button" className="rk-chip rk-chip-disconnect" data-wallet-disconnect onClick={() => { setWalletNotice(null); session.clearError(); disconnect() }}>{t('قطع اتصال کیف پول', 'Disconnect wallet')}</button>
+                    <button type="button" className="uk-button uk-button-default uk-button-small rk-chip rk-chip-disconnect" data-wallet-disconnect onClick={() => { setWalletNotice(null); session.clearError(); disconnect() }}>{t('قطع اتصال کیف پول', 'Disconnect wallet')}</button>
                   </div>
                 </div>
               </details>

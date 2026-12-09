@@ -65,19 +65,22 @@
 .information-page .glossary-page{margin-bottom:90px}
 .information-page .glossary-toolbar{display:grid;gap:16px;margin-bottom:26px}
 .information-page .glossary-search{max-width:460px}
+/* the compact jump row in the toolbar is for narrow screens; wide screens show the anchor row below */
+.information-page .glossary-alphabet{display:none;flex-wrap:wrap;gap:6px}
 .information-page .glossary-letters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.information-page .glossary-letters a{display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff12;border-radius:7px;color:var(--body);font-size:12px;text-decoration:none;transition:border-color .2s,color .2s}
-.information-page .glossary-letters a:hover{border-color:#82e7bd50;color:var(--mint)}
+.information-page :is(.glossary-letters,.glossary-alphabet) a{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:7px;color:var(--body);font-size:12px;text-decoration:none;transition:border-color .2s,color .2s}
+.information-page :is(.glossary-letters,.glossary-alphabet) a:hover{border-color:color-mix(in srgb,var(--mint) 50%,transparent);color:var(--mint)}
 .information-page .glossary-entry{border-top:1px solid var(--line);padding-block:8px;scroll-margin-top:120px}
 .information-page .glossary-entry:last-of-type{border-bottom:1px solid var(--line)}
 .information-page .glossary-entry h2{margin:0}
-.information-page .glossary-entry h2 button{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:16px 6px;color:var(--white);font:inherit;font-size:19px;font-weight:500;text-align:start;cursor:pointer}
-.information-page .glossary-entry h2 button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+/* terms are UIkit accordion items (.uk-accordion-title, .uk-accordion-content) */
+.information-page .glossary-entry .uk-accordion-title{display:flex;align-items:center;gap:16px;padding:16px 6px;color:var(--ds-text);font-size:19px;font-weight:500}
+.information-page .glossary-entry .uk-accordion-title:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 .information-page .glossary-letter-badge{display:grid;place-items:center;width:34px;height:34px;border:1px solid #82e7bd33;border-radius:8px;color:var(--mint);font-size:15px;flex-shrink:0}
-.information-page .glossary-entry h2 button i{font-style:normal;color:var(--muted);font-size:17px;margin-inline-start:auto;transition:transform .3s var(--ease-expo),color .2s}
-.information-page .glossary-entry.open h2 button i{transform:rotate(45deg);color:var(--mint)}
+.information-page .glossary-entry .uk-accordion-icon{font-style:normal;color:var(--muted);font-size:17px;margin-inline-start:auto;transition:transform .3s var(--ease-expo),color .2s}
+.information-page .glossary-entry.uk-open .uk-accordion-icon{color:var(--mint)}
 .information-page .glossary-short{font-size:13px;color:var(--body);line-height:2;margin:0 56px 16px}
-.information-page .glossary-body{padding:0 56px 22px}
+.information-page .glossary-body{margin:0;padding:0 56px 22px}
 .information-page .glossary-body p{font-size:13px;color:var(--body);line-height:2.15}
 
 @media(max-width:1150px){
@@ -89,6 +92,7 @@
   .information-page .lesson-toc{display:none}
   .information-page .lesson-body h2{scroll-margin-top:90px}
   .information-page .glossary-letters{display:none}
+  .information-page .glossary-alphabet{display:flex}
   .information-page .glossary-short,.information-page .glossary-body{margin-inline:0;padding-inline:6px}
 }
 @media(max-width:700px){
@@ -98,9 +102,9 @@
   .information-page .lesson-pager{grid-template-columns:1fr}
   .information-page .lesson-pager-next{text-align:start}
   .information-page .lesson-related{gap:26px}
-  .information-page .glossary-entry h2 button{font-size:16px;gap:12px}
+  .information-page .glossary-entry .uk-accordion-title{font-size:16px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .information-page .learn-path-card,.information-page .path-lesson-list a,.information-page .glossary-entry h2 button i{transition:none}
+  .information-page .learn-path-card,.information-page .path-lesson-list a,.information-page .glossary-entry .uk-accordion-icon{transition:none}
   .information-page .lesson-progress i{transition:none}
 }

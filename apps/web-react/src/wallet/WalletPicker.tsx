@@ -111,7 +111,7 @@ export function WalletPicker({ locale, walletConnect, onWalletConnect, onClose, 
           <ul className="of-wallet-list">
             {availableChoices.map(choice => (
               <li key={choice.id}>
-                <button type="button" data-wallet-id={choice.id} disabled={pending !== null} aria-busy={pending === choice.id} onClick={() => void choose(choice)}>
+                <button type="button" className="uk-button uk-button-default" data-wallet-id={choice.id} disabled={pending !== null} aria-busy={pending === choice.id} onClick={() => void choose(choice)}>
                   {choice.icon ? <img src={choice.icon} alt="" width={28} height={28} /> : <span className="of-wallet-icon" aria-hidden="true">◎</span>}
                   <span className="of-wallet-name"><bdi>{label(choice)}</bdi></span>
                   <small>{pending === choice.id ? t('در انتظار تأیید در کیف پول…', 'Waiting for approval in your wallet…') : choice.generic ? t('کیف پول فعال در مرورگر', 'Active browser extension') : t('نصب‌شده', 'Installed')}</small>

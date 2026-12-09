@@ -130,7 +130,7 @@ export function JournalAnalytics({
     <>
       <div className="of-account-bar of-journal-toolbar">
         <AccountPicker />
-        <div className="of-segmented" role="group" aria-label={t("بازهٔ زمانی", "Date range")}>
+        <div className="of-tabs of-tabs-segmented of-tabs-small of-segmented" role="group" aria-label={t("بازهٔ زمانی", "Date range")}>
           {["7D", "30D", "90D", "YTD", "All"].map((v) => (
             <button
               key={v}

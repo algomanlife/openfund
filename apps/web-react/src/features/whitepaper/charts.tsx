@@ -61,7 +61,7 @@ function Waterfall({ dataset, locale, interactive }: { dataset: WpDataset; local
         const value = overrides[p.key] ?? Math.abs(p.value ?? 0)
         return <label key={p.key} className="wp-range">
           <span>{p.label[locale]}</span>
-          <input type="range" min={0} max={start} step={Math.max(1, Math.round(start / 200))} value={value}
+          <input className="uk-range" type="range" min={0} max={start} step={Math.max(1, Math.round(start / 200))} value={value}
             aria-valuetext={fmt(dataset.unit, value, locale)}
             onChange={e => setOverrides(o => ({ ...o, [p.key]: Number(e.target.value) }))} />
           <output><bdi>{fmt(dataset.unit, value, locale)}</bdi></output>

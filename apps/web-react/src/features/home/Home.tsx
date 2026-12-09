@@ -206,7 +206,7 @@ function BlackHoleSound({ locale }: { locale: Locale }) {
   const label = on
     ? pick(locale, 'قطع صدای سیاه‌چاله', 'Mute the black hole')
     : pick(locale, 'پخش صدای سیاه‌چاله', 'Play the sound of the black hole')
-  return <button type="button" className={`solar-sound${on ? ' is-on' : ''}${failed ? ' is-failed' : ''}`}
+  return <button type="button" className={`uk-icon-button solar-sound${on ? ' is-on' : ''}${failed ? ' is-failed' : ''}`}
       aria-pressed={on} aria-busy={busy} aria-label={label} title={`${label} — ${BLACK_HOLE_CREDIT}`} onClick={() => void toggle()} data-cta="home-black-hole-sound">
     <span className="solar-sound-bars" aria-hidden="true"><i /><i /><i /><i /></span>
   </button>

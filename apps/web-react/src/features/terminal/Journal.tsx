@@ -492,7 +492,7 @@ export default function ProductJournal() {
     <div className="of-journal-workspace">
       <aside className="of-journal-nav">
         <b>{t("ژورنال معاملات", "Trade Journal")}</b>
-        <nav aria-label="Journal sections">
+        <nav className="of-tabs of-tabs-vertical" aria-label="Journal sections">
           {sections.map(([id, fa, en]) => (
             <button
               key={id}
@@ -615,7 +615,7 @@ function JournalSettings() {
       >
         <fieldset disabled={disabled}>
           <legend>{t("بازهٔ زمانی پیش‌فرض", "Default date range")}</legend>
-          <div className="of-segmented" role="radiogroup" aria-label={t("بازهٔ زمانی پیش‌فرض", "Default date range")}>
+          <div className="of-tabs of-tabs-segmented of-tabs-small of-segmented" role="radiogroup" aria-label={t("بازهٔ زمانی پیش‌فرض", "Default date range")}>
             {RANGES.map((v) => (
               <button type="button" role="radio" key={v} aria-checked={current?.range === v} aria-pressed={current?.range === v} onClick={() => edit({ range: v })}>{v}</button>
             ))}

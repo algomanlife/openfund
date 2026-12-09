@@ -95,12 +95,8 @@ html[data-theme=light] .of-apps-hero-reflection { opacity: .1; }
 @keyframes of-seq-side { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 /* four panes: the new layout grows from the centre point */
 @keyframes of-seq-quad { from { clip-path: inset(50% 50% 50% 50% round 6px); } to { clip-path: inset(0 0 0 0 round 0); } }
-.of-seq-steps { display: flex; flex-wrap: wrap; gap: 6px; }
-.of-seq-steps button { position: relative; overflow: hidden; min-block-size: 32px; font: inherit; font-size: 12px; padding: 5px 12px 7px; border-radius: 99px; cursor: pointer;
-  border: 1px solid var(--line); color: var(--body); background: transparent; transition: color .3s, border-color .3s, background-color .3s; }
-.of-seq-steps button:hover { border-color: color-mix(in srgb, var(--mint) 45%, transparent); }
-.of-seq-steps button[aria-selected=true] { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 55%, transparent); background: color-mix(in srgb, var(--mint) 7%, transparent); }
-.of-seq-steps button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+/* the step buttons are UIkit tabs (.of-tabs .of-tabs-small); the progress line is placed here */
+.of-seq-steps > button { position: relative; overflow: hidden; font-size: 12px; }
 .of-seq-progress { position: absolute; inset-inline: 10px; inset-block-end: 3px; block-size: 2px; border-radius: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left; }
 [dir=rtl] .of-seq-progress { transform-origin: right; }
 .of-seq-steps button[aria-selected=true] .of-seq-progress { transform: scaleX(1); opacity: .5; }

@@ -115,7 +115,7 @@ export default function SearchPalette({ locale, initialQuery = '', onClose }: { 
       <h2 id={titleId} className="sr-only">{t(c.dialog)}</h2>
       <div className="of-search-field">
         <svg className="of-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d={SEARCH_ICON} /></svg>
-        <input ref={input} type="search" role="combobox" enterKeyHint="search" autoComplete="off" spellCheck={false}
+        <input ref={input} className="uk-input uk-form-blank of-search-input" type="search" role="combobox" enterKeyHint="search" autoComplete="off" spellCheck={false}
           aria-expanded={options.length > 0} aria-controls={listId} aria-autocomplete="list" aria-describedby={hintId}
           aria-activedescendant={options.length ? optionId(Math.min(active, options.length - 1)) : undefined}
           aria-label={t(c.placeholder)} placeholder={t(c.placeholder)} value={query} maxLength={120}

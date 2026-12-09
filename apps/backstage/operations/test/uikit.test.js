@@ -52,3 +52,12 @@ test('feedback and error lines are UIkit alerts, hidden while empty', () => {
   assert.match(app, /getAttribute\('role'\) === 'alert' \|\| has\('result'\)\) add\('uk-alert'/)
   assert.match(readFileSync(new URL('../public/style.css', import.meta.url), 'utf8'), /\.uk-alert:empty\{display:none\}/)
 })
+
+test('the content registry page uses the same UIkit theme and controls', () => {
+  const html = readFileSync(new URL('../../content-registry.html', import.meta.url), 'utf8')
+  assert.match(html, /href="\.\/operations\/public\/vendor\/uikit\.css"/)
+  for (const token of ['--ds-bg', '--ds-surface', '--ds-text', '--ds-line', '--ds-brand', '--ds-on-brand'])
+    assert.match(html, new RegExp(`${token}:`), `the registry defines ${token}`)
+  assert.doesNotMatch(html, /input,select,button\{/, 'no hand-styled controls')
+  for (const tag of html.match(/<(input|select|button)\b[^>]*>/g)) assert.match(tag, /class="uk-(input|select|button)/, tag)
+})

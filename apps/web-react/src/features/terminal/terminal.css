@@ -348,15 +348,9 @@
 .of-terminal .of-error code {
   font-size: 11px;
 }
-.of-terminal .of-tabs {
-  display: flex;
-  gap: 10px;
+/* record tabs (Portfolio, Gains) are UIkit tabs; only their spacing is set here */
+.of-terminal .of-tabs[role=tablist], .of-terminal .of-panel-back {
   margin: 28px 0;
-  flex-wrap: wrap;
-}
-.of-terminal .of-tabs [aria-selected="true"] {
-  color: var(--of-mint);
-  border-color: var(--of-mint);
 }
 .of-terminal .of-filters {
   display: flex;
@@ -756,21 +750,9 @@ html[data-theme="light"] body:has(.of-terminal) {
   border-inline-end: 1px solid var(--of-line);
   padding-inline-end: 15px;
 }
+/* the section list is a UIkit side navigation (.of-tabs .of-tabs-vertical) */
 .of-journal-nav nav {
-  display: grid;
-  gap: 5px;
   margin-top: 18px;
-}
-.of-journal-nav button {
-  text-align: start;
-  border-color: transparent;
-  background: transparent;
-  font-size: 13px;
-}
-.of-journal-nav button[aria-current="page"] {
-  background: var(--of-panel);
-  border-color: var(--of-line);
-  color: var(--of-mint);
 }
 .of-journal-content {
   min-width: 0;
@@ -826,10 +808,10 @@ html[data-theme="light"] body:has(.of-terminal) {
     border: 0;
   }
   .of-journal-nav nav {
-    display: flex;
+    flex-direction: row;
     overflow: auto;
   }
-  .of-journal-nav button {
+  .of-journal-nav nav > button {
     white-space: nowrap;
   }
   .of-analytics-grid {
@@ -988,7 +970,7 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-terminal-compact .of-metric span{font-size:11px}
 .of-terminal-compact .of-account-bar{margin:0 0 12px;font-size:12px;gap:10px}
 .of-terminal-compact .of-account-bar h2{margin:0}
-.of-terminal-compact .of-tabs{gap:8px;margin:10px 0;font-size:12px;flex-wrap:wrap}
+.of-terminal-compact :is(.of-tabs[role=tablist], .of-panel-back){margin:10px 0}
 .of-terminal-compact .of-tabs a{padding:5px 0}
 .of-terminal-compact .of-empty{padding:28px 16px;border-radius:2px}
 .of-terminal-compact .of-session-error{position:absolute;top:40px;inset-inline-end:12px;max-width:min(480px,90vw);padding:8px;background:var(--of-panel);border:1px solid var(--of-line);z-index:100;white-space:normal;pointer-events:none}
@@ -1216,9 +1198,8 @@ a.of-activity-row:focus-visible { outline: 2px solid var(--of-mint); outline-off
 }
 .of-terminal .of-account-bar select { width: auto; min-width: 0; max-width: min(420px, 100%); padding-inline: 10px 28px; overflow: hidden; text-overflow: ellipsis; color: var(--of-text); }
 .of-terminal .of-account-bar bdi { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.of-segmented { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 2px; border: 1px solid var(--of-line); border-radius: 9px; background: var(--of-panel); max-width: 100%; overflow-x: auto; }
-.of-segmented > button { height: 30px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--of-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.of-segmented > button[aria-pressed="true"], .of-segmented > button[aria-checked="true"] { background: color-mix(in srgb, var(--of-mint) 16%, transparent); color: var(--of-mint); font-weight: 600; }
+/* date-range switches are UIkit segmented tabs (.of-tabs .of-tabs-segmented .of-tabs-small) */
+.of-segmented { display: inline-flex; background: var(--of-panel); }
 .of-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
 .of-toolbar-actions > button[aria-expanded="true"] { color: var(--of-mint); border-color: var(--of-mint); }
 
@@ -1226,10 +1207,8 @@ a.of-activity-row:focus-visible { outline: 2px solid var(--of-mint); outline-off
 .of-journal-workspace { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }
 .of-journal-nav { position: sticky; top: 12px; padding-inline-end: 14px; }
 .of-journal-nav > b { display: block; font-size: 14px; }
-.of-journal-nav nav { gap: 2px; margin-top: 12px; }
-.of-journal-nav button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent; border-inline-start: 3px solid transparent; color: var(--of-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.of-journal-nav button:hover { color: var(--of-text); background: color-mix(in srgb, var(--of-text) 5%, transparent); }
-.of-journal-nav button[aria-current="page"] { color: var(--of-text); font-weight: 600; background: var(--of-panel); border-color: var(--of-line); border-inline-start-color: var(--of-mint); }
+.of-journal-nav nav { margin-top: 12px; }
+.of-journal-nav nav > button { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .of-journal-content > h2:first-child { margin-top: 0; }
 
 /* Journal settings form */
@@ -1258,15 +1237,14 @@ a.of-activity-row:focus-visible { outline: 2px solid var(--of-mint); outline-off
   .of-terminal-compact:not(.of-terminal-trading) .of-terminal-main { overflow-x: clip; }
   .of-journal-workspace { grid-template-columns: minmax(0, 1fr); }
   .of-journal-nav { position: static; border: 0; padding: 0; }
-  .of-journal-nav nav { display: flex; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
-  .of-journal-nav button { flex: 0 0 auto; border-inline-start-width: 1px; }
-  .of-journal-nav button[aria-current="page"] { border-color: var(--of-mint); }
+  .of-journal-nav nav { flex-direction: row; overflow-x: auto; gap: 4px; scrollbar-width: thin; }
+  .of-journal-nav nav > button { flex: 0 0 auto; }
   .of-terminal .of-account-bar { align-items: stretch; }
   .of-terminal .of-account-bar > label { flex: 1 1 100%; flex-wrap: wrap; white-space: normal; }
   .of-terminal .of-account-bar select { flex: 1 1 auto; width: 100%; max-width: 100%; }
   .of-terminal .of-account-bar > button, .of-terminal .of-account-bar > a { flex: 1 1 auto; }
   .of-segmented { width: 100%; }
-  .of-segmented > button { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+  .of-segmented > button { flex: 1 1 0; min-width: 0; padding-inline: 4px; }
   .of-toolbar-actions { width: 100%; }
   .of-toolbar-actions > * { flex: 1 1 auto; }
   .of-terminal .of-panel { padding: 14px; }
@@ -1283,22 +1261,18 @@ a.of-activity-row:focus-visible { outline: 2px solid var(--of-mint); outline-off
 /* Journal sidebar: icons, an animated active indicator and a content fade */
 .of-journal-nav > b { display: flex; align-items: center; gap: 8px; }
 .of-journal-nav > b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--of-mint); box-shadow: 0 0 10px var(--of-mint); }
-.of-journal-nav button { position: relative; display: flex; align-items: center; gap: 10px; text-align: start;
-  transition: color .2s, background .25s, border-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.of-journal-nav nav > button { position: relative; gap: 10px; transition: color .2s, background-color .25s, border-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
 .of-journal-nav button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .of-journal-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .75;
   transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .2s, filter .3s; }
 .of-journal-nav button:hover { transform: translateX(2px); }
 [dir="rtl"] .of-journal-nav button:hover { transform: translateX(-2px); }
 .of-journal-nav button:hover .of-journal-icon { opacity: 1; transform: scale(1.12); }
-.of-journal-nav button[aria-current="page"] { background: linear-gradient(90deg, color-mix(in srgb, var(--of-mint) 14%, var(--of-panel)), var(--of-panel)); animation: of-journal-active .45s cubic-bezier(.16,1,.3,1); }
-[dir="rtl"] .of-journal-nav button[aria-current="page"] { background: linear-gradient(270deg, color-mix(in srgb, var(--of-mint) 14%, var(--of-panel)), var(--of-panel)); }
 .of-journal-nav button[aria-current="page"] .of-journal-icon { opacity: 1; stroke: var(--of-mint); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--of-mint) 60%, transparent)); }
 .of-journal-content { animation: of-journal-in .45s cubic-bezier(.16,1,.3,1); }
-@keyframes of-journal-active { from { border-inline-start-color: transparent; background-color: transparent; } }
 @keyframes of-journal-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
-  .of-journal-nav button, .of-journal-icon, .of-journal-content, .of-journal-nav button[aria-current="page"] { animation: none; transition: none; }
+  .of-journal-nav button, .of-journal-icon, .of-journal-content { animation: none; transition: none; }
   .of-journal-nav button:hover { transform: none; }
 }
 

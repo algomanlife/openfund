@@ -225,7 +225,7 @@ export default function TerminalShell({ product }: { product: Product }) {
           <Link className="of-compact-destination" to={route(locale, product, "journal")}>{t("ژورنال", "Journal")}</Link>
           <Link className="of-compact-destination" to={accountsHref}>{t("حساب‌ها", "Accounts")}</Link>
           {/* reopens the terminal guide at any time (features/guide) */}
-          <button type="button" className="of-guide-entry" onClick={event => {
+          <button type="button" className="uk-button uk-button-text of-guide-entry" onClick={event => {
             const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; openGuide();
           }}>{t("راهنما", "Guide")}</button>
         </div>

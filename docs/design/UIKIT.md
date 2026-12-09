@@ -76,15 +76,39 @@ for page-specific spacing only.
 
 - `uk-input`, `uk-select`, `uk-textarea`, `uk-checkbox`, `uk-radio`, `uk-range`.
 - Layout with `uk-form-stacked` and `uk-form-label`, or the page's own grid.
-- Do **not** put `uk-input` on an input that sits inside a styled wrapper
-  (search fields, drop zones, card pickers with hidden radios). The wrapper owns
-  the border there.
+- An input inside a wrapper that draws the frame (the search palette, the
+  challenges market search) is `uk-input uk-form-blank`: UIkit's borderless
+  field, so the wrapper owns the border and the focus line.
+- File inputs stay the browser's own picker.
 
 ### Tabs
 
-`.of-tabs` is an ARIA tablist: a container with `role="tablist"` and direct
-`button[role=tab]` children with `aria-selected`. Add `.of-tabs-segmented` for
-the segmented look (checkout). Tabs are React state, not UIkit JS.
+`.of-tabs` is the one tab and switch group, defined in the theme
+(`openfund.scss`). Its direct `button` children (any of `role=tab`,
+`role=radio` or a plain button) take the look; the selected item is the one
+with `aria-selected`, `aria-checked` or `aria-pressed` set to `true`,
+`aria-current="page"` or `.uk-active`. Tabs are React state (or legacy script
+state), not UIkit JS.
+
+| Modifier | Look | Used by |
+|---|---|---|
+| (none) | Pills | Objectives |
+| `.of-tabs-small` | Dense pills | Plan sizes (trial activation, challenges builder), application steps |
+| `.of-tabs-segmented` | Segmented control | Checkout payment method, date ranges, list/chart and plans/compare switches |
+| `.of-tabs-line` | Underlined tabs (UIkit `uk-tab`) | Trade Radar, challenges market categories |
+| `.of-tabs-vertical` | Side navigation (UIkit `uk-nav`) | Journal sections (a row on phones) |
+
+Feature CSS may lay a group out (gap, flex, margins) but never sets the colour,
+border or background of its items; `npm run test:uikit` checks this.
+
+### Accordions and step dots
+
+FAQ, glossary and the phone drawer use UIkit's accordion classes with React
+state: `uk-accordion` on the list, `uk-open` on the open item,
+`uk-accordion-title` on the toggle button (reset to a plain full-width button
+by the theme), `uk-accordion-content` on the body. The guide steps are
+`uk-dotnav` with one `button` per step and `aria-current="step"` on the current
+one (44 px hit area, 10 px dot).
 
 ### Header
 
@@ -139,19 +163,39 @@ It does not restyle UIkit components.
 
 ## Brand components
 
-A few components are Openfund's own design and stay as they are. They are
-listed in `BRAND_COMPONENTS` in `apps/web-react/test/uikit.test.mjs`:
-`community-button`, `co-dept-select`, `glossary-letter-badge`, `mk-card`,
-`mega-badge`, `of-search-field`, `of-language-select`, `rk-chip`, `of-dn-pill`.
-Adding one needs a reason in the pull request.
+A few components are Openfund's own design and stay as they are.
 
-`npm run test:uikit` checks every button, field, select and table on the site
-(not only the terminal). Besides the components above, these controls are
-Openfund's own and are named in that test: the wallet chips and wallet list,
-heatmap and market tiles, the guide play button and step dots, the home sound
-toggle, the search trigger, the drawer theme and accordion controls,
-disclosure toggles (`aria-expanded` with `aria-controls`), screen-reader-only
-tables and the Directus editor chrome in `src/cms/`.
+**Stylesheet components** are listed in `BRAND_COMPONENTS` in
+`apps/web-react/test/uikit.test.mjs`: `community-button`, `co-dept-select`,
+`glossary-letter-badge`, `mk-card`, `mega-badge`, `of-search-field`,
+`of-language-select`, `rk-chip`, `of-dn-pill`, `of-product-badge`,
+`of-flow-badge`.
+
+**Brand controls** (`BRAND_CONTROLS` in the same test) are the only buttons
+that carry no UIkit class, because UIkit has no tile equivalent:
+
+| Class | What it is |
+|---|---|
+| `account-preset` | Plan model cards on the challenges page |
+| `co-dept-select` | Contact department cards |
+| `mk-card` | Live market tiles |
+| `of-hm-ghead` | Heatmap group heading |
+| `of-hm-tile` | Heatmap tiles |
+| `of-calendar-day` | Analytics calendar day cells |
+| `mega-tile` | Product menu tiles |
+| `of-daynight` | Day/night artwork switch |
+
+The community buttons (provider brand colours) take their class from the
+provider record. Adding a brand control needs a reason in the pull request and
+an entry here.
+
+`npm run test:uikit` checks every button, field, select and table on the
+website, the terminal pages, the challenges page (`landing-body.html` and the
+legacy `app.js`/`features.js` it runs) and the trading frame. A control passes
+only with a UIkit class, inside an `.of-tabs` or `uk-dotnav` group, as a brand
+control above, or as a hidden or file input. There is no exemption by ARIA
+role. The Directus editor chrome in `src/cms/` and the Vela chart (ADR 0082)
+are out of scope.
 
 ## Backstage
 
@@ -168,7 +212,10 @@ when `el()` builds a node, so every Backstage screen gets them in one place:
 | `.badge` | `uk-label` |
 
 Backstage `style.css` defines the same `--ds-*` tokens as the website for dark
-and light, so the admin console uses the site palette. Backstage is CSS-only on
+and light, so the admin console uses the site palette. The content registry
+page (`apps/backstage/content-registry.html`) links the same
+`vendor/uikit.css`, defines the tokens with `light-dark()` and uses
+`uk-input`, `uk-select`, `uk-button` and `uk-card`. Backstage is CSS-only on
 purpose: the admin console keeps its script surface small.
 
 ## Changing the theme
@@ -188,10 +235,9 @@ so a control with a UIkit class takes the UIkit look. Panels are
 `uk-card uk-card-default uk-card-body` (plus `uk-card-hover` on account cards),
 errors are `uk-alert uk-alert-danger`, status tags are `uk-label`, tables are
 `uk-table uk-table-divider uk-table-small uk-table-hover`. Tab-like controls
-(segmented ranges, journal navigation, calendar day cells, plan size pickers,
-`role=tab`/`role=radio`) keep their own rules. `npm run test:uikit` checks
-that every other button, field, select and table in `src/features/terminal`
-carries a UIkit class.
+(date ranges, journal sections, plan sizes, Radar tabs) are `.of-tabs` groups;
+calendar day cells are a brand control. `npm run test:uikit` checks that every
+other button, field, select and table carries a UIkit class.
 
 The trading workspace frame links the same built `uikit.css` (layer order
 `openfund-reset, base, uikit, vela`) and `workspace.css` maps the terminal

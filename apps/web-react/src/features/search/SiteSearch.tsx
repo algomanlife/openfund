@@ -88,7 +88,7 @@ export default function SiteSearch({ locale }: { locale: AppLocale }) {
 
 /** the terminal header's trigger (React header) */
 export function SearchTrigger({ locale, className = '' }: { locale: AppLocale; className?: string }) {
-  return <button type="button" className={`of-search-trigger ${className}`.trim()} data-site-search=""
+  return <button type="button" className={`uk-button uk-button-default uk-button-small of-search-trigger ${className}`.trim()} data-site-search=""
     aria-label={tx(locale, c.open)} title={tx(locale, c.openHint)} aria-haspopup="dialog" aria-expanded={paletteOpen}
     dangerouslySetInnerHTML={{ __html: SEARCH_TRIGGER_MARKUP }} />
 }

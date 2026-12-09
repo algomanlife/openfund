@@ -4,6 +4,8 @@ import InformationShell, { Hero, useInformationLocale } from '../information/Inf
 import { number, text } from '../information/content'
 import { useSiteLibrary } from '../../cms/siteContent'
 import { matchesQuery, normalizeText } from '../faq/search'
+/* the search field and related links share the FAQ styles */
+import '../faq/faq.css'
 import './learn.css'
 import DirArrow from '../../ui/DirArrow'
 
@@ -95,16 +97,16 @@ export default function Glossary() {
         {letters.map(letter => <a key={letter} id={`glossary-letter-${normalizeText(letter)}`} href={`#glossary-letter-${normalizeText(letter)}`}>{letter}</a>)}
       </nav>}
 
-      {visible.map(term => <article key={term.slug} id={`term-${term.slug}`} className={`glossary-entry${open.has(term.slug) ? ' open' : ''}`}>
+      {visible.map(term => <article key={term.slug} id={`term-${term.slug}`} className={`glossary-entry${open.has(term.slug) ? ' uk-open' : ''}`}>
         <h2>
-          <button type="button" aria-expanded={open.has(term.slug)} aria-controls={`term-body-${term.slug}`} onClick={() => toggle(term.slug)}>
+          <button type="button" className="uk-accordion-title" aria-expanded={open.has(term.slug)} aria-controls={`term-body-${term.slug}`} onClick={() => toggle(term.slug)}>
             <span className="glossary-letter-badge" aria-hidden="true">{letterOf(term.term[locale], locale)}</span>
             <span dir="auto">{term.term[locale]}</span>
-            <i aria-hidden="true">{open.has(term.slug) ? '−' : '+'}</i>
+            <i className="uk-accordion-icon" aria-hidden="true">{open.has(term.slug) ? '−' : '+'}</i>
           </button>
         </h2>
         <p className="glossary-short">{term.short[locale]}</p>
-        <div className="glossary-body" id={`term-body-${term.slug}`} hidden={!open.has(term.slug)}>
+        <div className="uk-accordion-content glossary-body" id={`term-body-${term.slug}`} hidden={!open.has(term.slug)}>
           <p>{term.definition[locale]}</p>
           {(termLessons(term.lessons).length > 0 || term.tool) && <div className="faq-related">
             <span>{text('Read more', 'بیشتر بخوان')[locale]}</span>
