@@ -96,24 +96,24 @@ export function TrialActivation() {
   const trialStep = done ? 3 : pending ? 2 : 1;
 
   return <div className="of-activation">
-    <section className="of-activation-hero of-panel" aria-labelledby="trial-activation-title">
+    <section className="uk-card uk-card-default uk-card-body of-activation-hero of-panel" aria-labelledby="trial-activation-title">
       <div className="of-activation-orbit" aria-hidden="true"><span /><span /><span /></div>
       <span className="of-eyebrow">Openfund Prop</span>
       <h2 id="trial-activation-title">{t("چالش خود را انتخاب کنید", "Choose your challenge")}</h2>
       <p>{t("مدل ارزیابی و اندازهٔ حساب را انتخاب کنید؛ با تست رایگان ۱۴ روزه شروع کنید یا چالش را بخرید. حساب‌ها شبیه‌سازی‌شده‌اند و پول واقعی در کار نیست.", "Pick an evaluation and an account size, then start with the 14-day Free Trial or buy the challenge. Accounts are simulated; no real money is involved.")}</p>
-      {loadError && <p role="alert" className="of-error">{t("دریافت اطلاعات تست رایگان ناموفق بود.", "The Free Trial offer could not be loaded.")} <button className="of-link-button" onClick={load}>{t("تلاش دوباره", "Try again")}</button></p>}
-      {data && !eligible && <p role="status" className="of-activation-note">{reasonText(data.eligibility.reason, data.eligibility.availableAt)}</p>}
+      {loadError && <p role="alert" className="uk-alert uk-alert-danger of-error">{t("دریافت اطلاعات تست رایگان ناموفق بود.", "The Free Trial offer could not be loaded.")} <button className="uk-button uk-button-default of-link-button" onClick={load}>{t("تلاش دوباره", "Try again")}</button></p>}
+      {data && !eligible && <p role="status" className="uk-alert uk-alert-primary of-activation-note">{reasonText(data.eligibility.reason, data.eligibility.availableAt)}</p>}
     </section>
 
-    {catalog === undefined && <div className="of-plan-grid" aria-busy="true">{[0, 1].map(i => <div key={i} className="of-plan-card is-skeleton" />)}</div>}
-    {catalog === null && <p role="alert" className="of-error">{t("دریافت چلنج‌ها ناموفق بود.", "Could not load the challenges.")}</p>}
+    {catalog === undefined && <div className="of-plan-grid" aria-busy="true">{[0, 1].map(i => <div key={i} className="uk-card uk-card-default uk-card-body of-plan-card is-skeleton" />)}</div>}
+    {catalog === null && <p role="alert" className="uk-alert uk-alert-danger of-error">{t("دریافت چلنج‌ها ناموفق بود.", "Could not load the challenges.")}</p>}
     {plans.length > 0 && <div className="of-plan-grid" role="list" aria-label={t("چالش‌ها", "Challenges")}>
       {plans.map((plan, index) => {
         const size = sizeOf(plan), price = plan.priceUsd[String(size)], rules = plan.rules ?? {};
         const model = trialModelOf(plan), trialOffered = !!model && offers.some(o => o.model === model);
         const state = planAvailability(catalog, plan.slug);
         const targets = (rules.phaseTargetsPct ?? []).map(v => `${v}%`).join(" + ") || "—";
-        return <article key={plan.slug} role="listitem" className="of-plan-card" data-selected={params.get("plan") === plan.slug} style={{ ["--i" as string]: index }}>
+        return <article key={plan.slug} role="listitem" className="uk-card uk-card-default uk-card-body uk-card-hover of-plan-card" data-selected={params.get("plan") === plan.slug} style={{ ["--i" as string]: index }}>
           <div className="of-plan-glow" aria-hidden="true" />
           <header>
             <span className="of-plan-model"><i aria-hidden="true" />{rules.model === "instant" ? t("حساب مستقیم", "Instant funding") : modelLabel(rules.phases)}</span>
@@ -135,10 +135,10 @@ export function TrialActivation() {
             <div><dt>{t("سهم سود", "Profit split")}</dt><dd dir="ltr">{pct(rules.profitSplitPct)}</dd></div>
           </dl>
           <div className="of-plan-actions">
-            <button type="button" className="of-site-button" onClick={() => buy(plan)}>
+            <button type="button" className="uk-button uk-button-primary" onClick={() => buy(plan)}>
               {state === "available" ? t("خرید چالش", "Buy challenge") : pickRecord(locale, reviewLabel)}
             </button>
-            {trialOffered && <button type="button" className="of-site-chip" disabled={!eligible} onClick={() => startTrial(plan, model!)}>
+            {trialOffered && <button type="button" className="uk-button uk-button-default" disabled={!eligible} onClick={() => startTrial(plan, model!)}>
               <i aria-hidden="true" className="of-plan-gift" />{t("تست رایگان ۱۴ روزه", "14-day Free Trial")}
             </button>}
           </div>
@@ -147,7 +147,7 @@ export function TrialActivation() {
       })}
     </div>}
 
-    {trial && <section ref={trialRef} className="of-flow of-panel" data-step={trialStep} aria-labelledby="trial-flow-title" aria-busy={pending}>
+    {trial && <section ref={trialRef} className="uk-card uk-card-default uk-card-body of-flow of-panel" data-step={trialStep} aria-labelledby="trial-flow-title" aria-busy={pending}>
       <ol className="of-flow-steps" aria-hidden="true">
         <li data-on={trialStep >= 1}><span>1</span>{t("اندازهٔ حساب", "Account size")}</li>
         <li data-on={trialStep >= 2}><span>2</span>{t("در حال فعال‌سازی…", "Activating…")}</li>
@@ -166,18 +166,18 @@ export function TrialActivation() {
           onClick={() => setTrial({ ...trial, size: v })}><bdi dir="ltr">{usd(v)}</bdi></button>)}
       </div>}
       <div className="of-flow-progress" aria-hidden="true"><i /></div>
-      {error && <p role="alert" className="of-error">{error}</p>}
+      {error && <p role="alert" className="uk-alert uk-alert-danger of-error">{error}</p>}
       {done ? <p role="status" className="of-flow-done">{t("فعال شد", "Activated")}</p>
         : <div className="of-plan-actions">
-          <button type="button" className="of-site-button" disabled={!eligible || pending} onClick={() => void activate()}>
+          <button type="button" className="uk-button uk-button-primary" disabled={!eligible || pending} onClick={() => void activate()}>
             {pending ? t("در حال فعال‌سازی…", "Activating…") : t("فعال‌سازی تست رایگان", "Activate Free Trial")}
           </button>
-          <button type="button" className="of-site-chip" disabled={pending} onClick={() => setTrial(null)}>{t("انصراف", "Cancel")}</button>
+          <button type="button" className="uk-button uk-button-default" disabled={pending} onClick={() => setTrial(null)}>{t("انصراف", "Cancel")}</button>
         </div>}
       <p className="of-muted">{t("با فعال‌سازی، گواهی شروع تست رایگان صادر می‌شود و همهٔ معاملات حساب با قوانین چالش ارزیابی می‌شوند. حساب‌ها شبیه‌سازی‌شده‌اند و پول واقعی در کار نیست.", "Activation issues a Free Trial start certificate, and every trade on the account is evaluated under the challenge rules. Accounts are simulated; no real money is involved.")}</p>
     </section>}
 
-    {buying && <section ref={checkoutRef} className="of-activation-checkout of-flow of-panel" aria-label={t("خرید چالش", "Buy a challenge")}>
+    {buying && <section ref={checkoutRef} className="uk-card uk-card-default uk-card-body of-activation-checkout of-flow of-panel" aria-label={t("خرید چالش", "Buy a challenge")}>
       <Suspense fallback={<p role="status">{t("در حال دریافت…", "Loading…")}</p>}><Checkout embedded /></Suspense>
     </section>}
   </div>;

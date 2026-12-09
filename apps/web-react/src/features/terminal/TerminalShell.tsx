@@ -280,7 +280,7 @@ export default function TerminalShell({ product }: { product: Product }) {
               accountsSection={accountsSection} pathname={pathname} search={search} />
             <label className="of-header-account">
               <span className="sr-only">{t("حساب فعال", "Active account")}</span>
-              <select aria-label={t("حساب فعال", "Active account")} value={context.data?.accountRef || ""}
+              <select className="uk-select" aria-label={t("حساب فعال", "Active account")} value={context.data?.accountRef || ""}
                 disabled={session.status !== "authenticated" || !directory.accounts.length}
                 onChange={event => {
                   const query = new URLSearchParams(search); query.set("account", event.target.value);
@@ -328,9 +328,9 @@ export default function TerminalShell({ product }: { product: Product }) {
           )}
           {page !== "trade" && page !== "openchart" && page !== "purchases" && page !== "certificates" && <Editorial page={page} />}
           {page !== "trade" && page !== "openchart" && context.error && (
-            <div role="alert" className="of-error">
+            <div role="alert" className="uk-alert uk-alert-danger of-error">
               {t("دریافت حساب ناموفق بود.", "Account could not be loaded.")}{" "}
-              <button onClick={() => setRevision((x) => x + 1)}>
+              <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
                 {t("تلاش دوباره", "Retry")}
               </button>
             </div>

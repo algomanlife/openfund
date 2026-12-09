@@ -36,7 +36,7 @@ export function GainsSourceBar({ resource }: { resource: GainsResourceView }) {
     <div className="of-source-bar" data-feed={state} data-severity={severity}>
       <span>{t("منبع", "Source")}: <bdi dir="ltr">Gains Network</bdi></span>
       <span>{t("شبکه", "Network")}: <bdi dir="ltr">Arbitrum One · 42161</bdi></span>
-      <span className="of-readonly-badge">{t("فقط خواندنی", "Read-only")}</span>
+      <span className="uk-label of-readonly-badge">{t("فقط خواندنی", "Read-only")}</span>
       <span role={severity === "error" || state === "outdated" ? "alert" : "status"}>
         {label}
         {at && (
@@ -170,7 +170,7 @@ export default function GainsPortfolio() {
       <div className="of-account-bar">
         <bdi dir="ltr">{context?.wallet}</bdi>
         <span dir="ltr">Arbitrum One</span>
-        <button onClick={() => setRevision((x) => x + 1)}>
+        <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
           {t("به‌روزرسانی", "Refresh")}
         </button>
         <Link to={route(locale, "perpetual", "journal")}>
@@ -201,7 +201,7 @@ export default function GainsPortfolio() {
       <div className="of-filters">
         <label>
           {t("جست‌وجوی نماد", "Search symbol")}
-          <input
+          <input className="uk-input"
             value={query.market}
             onChange={(e) => change("market", e.target.value)}
           />
@@ -210,7 +210,7 @@ export default function GainsPortfolio() {
           <>
             <label>
               {t("از تاریخ · UTC", "From · UTC")}
-              <input
+              <input className="uk-input"
                 type="date"
                 value={query.from}
                 onChange={(e) => change("from", e.target.value)}
@@ -218,7 +218,7 @@ export default function GainsPortfolio() {
             </label>
             <label>
               {t("تا تاریخ · UTC", "To · UTC")}
-              <input
+              <input className="uk-input"
                 type="date"
                 value={query.to}
                 onChange={(e) => change("to", e.target.value)}
@@ -226,7 +226,7 @@ export default function GainsPortfolio() {
             </label>
           </>
         )}
-        <button disabled={!rows?.length} onClick={exportRows}>
+        <button className="uk-button uk-button-default" disabled={!rows?.length} onClick={exportRows}>
           {t("خروجی CSV", "Export CSV")}
         </button>
       </div>
@@ -236,7 +236,7 @@ export default function GainsPortfolio() {
         </p>
       )}
       {data.error && (
-        <p className="of-error" role="alert">
+        <p className="uk-alert uk-alert-danger of-error" role="alert">
           {t(
             "دریافت اطلاعات ناموفق بود. دوباره تلاش کنید.",
             "Account records could not be retrieved. Please retry.",
@@ -244,7 +244,7 @@ export default function GainsPortfolio() {
         </p>
       )}
       <div className="of-table-scroll" id="gains-records" role="tabpanel" aria-labelledby={`gains-tab-${tab}`}>
-        <table>
+        <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
           <thead>
             <tr>
               {(tab === "history"
@@ -353,7 +353,7 @@ export default function GainsPortfolio() {
       </div>
       {tab === "history" && (
         <div className="of-pagination">
-          <button
+          <button className="uk-button uk-button-default"
             disabled={!cursors.length}
             onClick={() => {
               setCursor(cursors.at(-1) || "");
@@ -363,7 +363,7 @@ export default function GainsPortfolio() {
             {t("قبلی", "Previous")}
           </button>
           <span>{cursors.length + 1}</span>
-          <button
+          <button className="uk-button uk-button-default"
             disabled={!s?.pagination.hasMore}
             onClick={() => {
               setCursors((x) => [...x, cursor]);
@@ -404,14 +404,14 @@ export function GainsAnalytics() {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, pnl]) => ({ t: date, cumNetPnl: (cumulative += pnl) }));
   return (
-    <section className="of-panel">
+    <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
       <h2>
         {t("عملکرد رویدادهای خروج اخیر", "Recent closing-event performance")}
       </h2>
       <div className="of-filters">
         <label>
           {t("ارز وثیقه", "Collateral currency")}
-          <select
+          <select className="uk-select"
             aria-label={t("ارز وثیقه", "Collateral currency")}
             value={selected || ""}
             onChange={(e) => setCurrency(e.target.value)}
@@ -421,7 +421,7 @@ export function GainsAnalytics() {
             ))}
           </select>
         </label>
-        <button onClick={() => setRevision((x) => x + 1)}>
+        <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
           {t("به‌روزرسانی", "Refresh")}
         </button>
       </div>
@@ -441,7 +441,7 @@ export function GainsAnalytics() {
         format={nativeAmount}
       />
       {selectedDate && (
-        <button onClick={() => setSelectedDate("")}>
+        <button className="uk-button uk-button-default" onClick={() => setSelectedDate("")}>
           {t("همهٔ تاریخ‌ها", "All dates")} · {selectedDate}
         </button>
       )}

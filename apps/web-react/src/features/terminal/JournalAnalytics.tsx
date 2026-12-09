@@ -146,12 +146,12 @@ export function JournalAnalytics({
           ))}
         </div>
         <div className="of-toolbar-actions">
-          <button aria-expanded={showFilters} onClick={() => setShowFilters((x) => !x)}>
+          <button className="uk-button uk-button-default" aria-expanded={showFilters} onClick={() => setShowFilters((x) => !x)}>
             {t("فیلترها", "Filters")}
           </button>
           <label>
             {t("چیدمان", "Layouts")}{" "}
-            <select
+            <select className="uk-select"
               disabled={readOnly || !preferences.data}
               aria-label="Journal layout"
               value={layout}
@@ -164,11 +164,11 @@ export function JournalAnalytics({
               <option value="compact">{t("فشرده", "Compact")}</option>
             </select>
           </label>
-          <button aria-expanded={customize} onClick={() => setCustomize((x) => !x)}>
+          <button className="uk-button uk-button-default" aria-expanded={customize} onClick={() => setCustomize((x) => !x)}>
             {t("شخصی‌سازی", "Customize")}
           </button>
           {reports && (
-            <button disabled={!d} onClick={exportReport}>
+            <button className="uk-button uk-button-default" disabled={!d} onClick={exportReport}>
               {t("خروجی گزارش CSV", "Export report CSV")}
             </button>
           )}
@@ -178,7 +178,7 @@ export function JournalAnalytics({
         <div className="of-filters">
           <label>
             {t("نماد", "Instrument")}
-            <input
+            <input className="uk-input"
               aria-label={t("نماد تحلیل", "Analytics instrument")}
               value={market}
               onChange={(e) => setMarket(e.target.value)}
@@ -186,7 +186,7 @@ export function JournalAnalytics({
           </label>
           <label>
             {t("جهت", "Direction")}
-            <select value={side} onChange={(e) => setSide(e.target.value)}>
+            <select className="uk-select" value={side} onChange={(e) => setSide(e.target.value)}>
               <option value="">{t("همه", "All")}</option>
               <option value="long">{t("خرید", "Long")}</option>
               <option value="short">{t("فروش", "Short")}</option>
@@ -203,7 +203,7 @@ export function JournalAnalytics({
         <div className="of-filters">
           {labels.map(([en, fa]) => (
             <label key={en}>
-              <input
+              <input className="uk-checkbox"
                 type="checkbox"
                 disabled={readOnly || !preferences.data}
                 checked={!hidden.includes(en)}
@@ -246,7 +246,7 @@ export function JournalAnalytics({
                   ))}
               </div>
               <div className="of-analytics-grid">
-                <section className="of-panel">
+                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("امتیاز عملکرد", "Edge Score")} · v
                     {d?.edgeScore?.version || 2}
@@ -262,7 +262,7 @@ export function JournalAnalytics({
                     <EdgeRadar components={d.edgeScore.components} />
                   )}
                 </section>
-                <section className="of-panel">
+                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("سود خالص انباشته", "Daily Net Cumulative P&L")} · {unit}
                   </h2>
@@ -276,7 +276,7 @@ export function JournalAnalytics({
                       : money(d.drawdown.maxDrawdownPct * 100) + "%"}
                   </p>
                 </section>
-                <section className="of-panel">
+                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("سود خالص روزانه", "Net Daily P&L")} · {unit}
                   </h2>
@@ -286,7 +286,7 @@ export function JournalAnalytics({
             </>
           )}
           <div className="of-journal-lower">
-            <section className="of-panel">
+            <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
               <h2>{t("تقویم معاملات", "Trading Calendar")}</h2>
               <PnlCalendar
                 days={d?.daily || []}
@@ -296,7 +296,7 @@ export function JournalAnalytics({
               />
             </section>
             {!calendarOnly && (
-              <section className="of-panel">
+              <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                 <h2>{t("فعالیت", "Activity")}</h2>
                 <Link to={route(locale, product, "portfolio")}>
                   {t(
@@ -326,7 +326,7 @@ export function JournalAnalytics({
                           to={`${route(locale, product, "journal")}${route(locale, product, "journal").includes("?") ? "&" : "?"}trade=${r.ofPositionId}&section=notebook`}
                         >
                           <bdi role="cell" className="of-activity-symbol">{r.symbol}</bdi>
-                          <span role="cell" className={`of-side-badge ${String(r.direction).toLowerCase() === "short" ? "short" : "long"}`}>
+                          <span role="cell" className={`uk-label of-side-badge ${String(r.direction).toLowerCase() === "short" ? "short" : "long"}`}>
                             {String(r.direction).toLowerCase() === "short" ? t("شورت", "Short") : t("لانگ", "Long")}
                           </span>
                           <bdi role="cell" dir="ltr" className={`of-activity-pnl ${r.netPnl > 0 ? "positive" : r.netPnl < 0 ? "negative" : ""}`}>
@@ -343,13 +343,13 @@ export function JournalAnalytics({
           {reports && (
             <>
               <div className="of-analytics-grid">
-                <section className="of-panel">
+                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("منحنی موجودی", "Balance curve")} · {unit}
                   </h2>
                   <Curve points={d?.balanceCurve || []} unit={unit} />
                 </section>
-                <section className="of-panel">
+                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("ارزش حساب ثبت‌شده", "Observed equity curve")} · {unit}
                   </h2>
@@ -362,7 +362,7 @@ export function JournalAnalytics({
                   </p>
                 </section>
               </div>
-              <section className="of-panel">
+              <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
                 <h2>{t("عملکرد بر اساس نماد", "Performance by instrument")}</h2>
                 {(buckets.data?.symbol || buckets.data?.bySymbol || []).map(
                   (b: any, i: number) => (

@@ -35,7 +35,7 @@ export function ProductDashboard() {
     return <div className="of-dashboard-workspace">
       {propAccounts.length > 0 && <aside className="of-dashboard-accounts"><AccountCards compact /></aside>}
       <div className="of-dashboard-content">{running
-        ? <p role="status" className="of-panel">{t("در حال دریافت حساب…", "Loading account…")}</p>
+        ? <p role="status" className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">{t("در حال دریافت حساب…", "Loading account…")}</p>
         : <TrialActivation />}</div>
     </div>;
   }
@@ -45,7 +45,7 @@ export function ProductDashboard() {
   return <div className="of-dashboard-workspace">
     <aside className="of-dashboard-accounts"><AccountCards compact selectedId={selected?.id} /></aside>
     <div className="of-dashboard-content">
-      <section className="of-dashboard-heading of-panel">
+      <section className="uk-card uk-card-default uk-card-body of-dashboard-heading of-panel">
         <div><span className="of-eyebrow">{t("حساب فعال", "Active account")}</span>
           <h2>{selected?.name || (product === "prop" ? t("حساب تمرینی", "Practice account") : "Gains Network")}</h2>
           <bdi>{context?.accountRef || "—"}</bdi></div>
@@ -58,13 +58,13 @@ export function ProductDashboard() {
           <Metric label={t('ارزش حساب', 'Equity') + " · " + unit} value={context?.state?.account?.equity} />
           <Metric label={t('سود باز', 'Unrealized PnL') + " · " + unit} value={context?.state?.account?.unrealized_pnl} />
         </div>}
-        {context?.state?.positions?.length ? <div className="of-table-wrap"><table><thead><tr><th>{t("بازار", "Market")}</th><th>{t("جهت", "Side")}</th><th>{t("سود باز", "Unrealized PnL")}</th></tr></thead>
+        {context?.state?.positions?.length ? <div className="of-table-wrap"><table className="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr><th>{t("بازار", "Market")}</th><th>{t("جهت", "Side")}</th><th>{t("سود باز", "Unrealized PnL")}</th></tr></thead>
           <tbody>{context.state.positions.slice(0, 5).map((position: any) => <tr key={position.id}><td>{position.market}</td><td>{position.side === "long" ? t("خرید", "Long") : t("فروش", "Short")}</td><td dir="ltr">{money(position.unrealized_pnl)} {unit}</td></tr>)}</tbody></table></div> : null}
         <ChallengePanel challengeId={selected.id} />
         <ChainRecords challengeId={selected.id} />
       </> : product === "prop" ? <>
-        {context?.state?.account?.status === "permanently_disabled" && <p role="status" className="of-error">{t("این حساب برای همیشه غیرفعال شده است. تاریخچه قابل مشاهده است.", "Permanently disabled. Historical records remain available in read-only mode.")}</p>}
-        {overview.error && <p role="alert" className="of-error">{t("دریافت خلاصه ناموفق بود.", "Summary unavailable.")}</p>}
+        {context?.state?.account?.status === "permanently_disabled" && <p role="status" className="uk-alert uk-alert-danger of-error">{t("این حساب برای همیشه غیرفعال شده است. تاریخچه قابل مشاهده است.", "Permanently disabled. Historical records remain available in read-only mode.")}</p>}
+        {overview.error && <p role="alert" className="uk-alert uk-alert-danger of-error">{t("دریافت خلاصه ناموفق بود.", "Summary unavailable.")}</p>}
         <div className="of-metrics of-dashboard-summary">
           <Metric label={t('موجودی', 'Balance') + " · " + unit} value={a?.balance} />
           <Metric label={t('ارزش حساب', 'Equity') + " · " + unit} value={a?.equity} />
@@ -72,7 +72,7 @@ export function ProductDashboard() {
           <Metric label={t('سود باز', 'Unrealized PnL') + " · " + unit} value={a?.unrealizedPnl} />
         </div>
         <div className="of-dashboard-grid">
-          <section className="of-panel">
+          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
             <h2>{t("وضعیت حساب و ریسک", "Account status & risk")}</h2>
             <dl className="of-dashboard-values">
               <div><dt>{t("وضعیت", "Status")}</dt><dd>{a?.status || selected?.status || "—"}</dd></div>
@@ -84,9 +84,9 @@ export function ProductDashboard() {
               <div><dt>{t("چالش‌های ثبت‌شده", "Registered challenges")}</dt><dd>{session.challenges.length}</dd></div>
             </dl><p>{message("evaluation")}</p>
           </section>
-          <section className="of-panel">
+          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
             <div className="of-dashboard-section-title"><h2>{t("پوزیشن‌های باز", "Open positions")}</h2><span>{a?.openPositions ?? "—"}</span></div>
-            {positions.length ? <div className="of-table-wrap"><table><thead><tr><th>{t("بازار", "Market")}</th><th>{t("جهت", "Side")}</th><th>{t("سود باز", "Unrealized PnL")}</th></tr></thead>
+            {positions.length ? <div className="of-table-wrap"><table className="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr><th>{t("بازار", "Market")}</th><th>{t("جهت", "Side")}</th><th>{t("سود باز", "Unrealized PnL")}</th></tr></thead>
               <tbody>{positions.slice(0, 5).map((position: any) => <tr key={position.id}><td>{position.market}</td><td>{position.side === "long" ? t("خرید", "Long") : t("فروش", "Short")}</td><td dir="ltr">{money(position.unrealized_pnl)} {unit}</td></tr>)}</tbody></table></div>
               : <p>{context?.state ? t("پوزیشن بازی وجود ندارد.", "No open positions.") : t("در حال دریافت حساب…", "Loading account…")}</p>}
             <Link to={route(locale, product, "portfolio")}>{t("مشاهدهٔ پورتفولیو", "View portfolio")} <DirArrow kind="external" /></Link>
@@ -96,8 +96,8 @@ export function ProductDashboard() {
       </> : <>
         <GainsSummary source />
         <div className="of-dashboard-grid">
-          <section className="of-panel"><h2>{t("کیف پول", "Wallet")}</h2><p dir="ltr">{context?.wallet || session.user?.walletAddress}</p><p>Gains Network · Arbitrum One</p></section>
-          <section className="of-panel" role="status"><h2>{t("وضعیت معاملات", "Trading status")}</h2><p>{t("اطلاعات حساب از Gains دریافت می‌شود؛ اجرای سفارش در اوپن‌فاند فعال نیست.", "Account records come from Gains; order execution in Openfund is not enabled.")}</p><p>{t("موجودی و سود خالص تأییدنشده نمایش داده نمی‌شوند.", "Unsupported balances and net PnL remain unavailable.")}</p></section>
+          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel"><h2>{t("کیف پول", "Wallet")}</h2><p dir="ltr">{context?.wallet || session.user?.walletAddress}</p><p>Gains Network · Arbitrum One</p></section>
+          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel" role="status"><h2>{t("وضعیت معاملات", "Trading status")}</h2><p>{t("اطلاعات حساب از Gains دریافت می‌شود؛ اجرای سفارش در اوپن‌فاند فعال نیست.", "Account records come from Gains; order execution in Openfund is not enabled.")}</p><p>{t("موجودی و سود خالص تأییدنشده نمایش داده نمی‌شوند.", "Unsupported balances and net PnL remain unavailable.")}</p></section>
         </div>
         <JournalAnalytics />
       </>}

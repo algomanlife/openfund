@@ -45,11 +45,11 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
     } catch { /* the polling effect will retry */ }
   };
 
-  if (error) return <section className="of-panel" role="alert">
+  if (error) return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel" role="alert">
     <h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
     <p>{t("دریافت وضعیت ارزیابی ناموفق بود.", "Evaluation status could not be loaded.")}</p>
   </section>;
-  if (!view) return <section className="of-panel"><h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
+  if (!view) return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel"><h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
     <p>{t("در حال دریافت وضعیت ارزیابی…", "Loading evaluation status…")}</p></section>;
 
   const m = view.metrics || {}, rules = view.rules || {},
@@ -59,14 +59,14 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
   const stage = view.stage > 1 ? ` · ${t("مرحله", "Stage")} ${view.stage}` : rules.phases === 0 ? ` · ${t("فاندشده", "Funded")}` : "";
   const unit = "USD";
 
-  return <section className="of-panel of-challenge-panel" data-status={view.status}>
+  return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel of-challenge-panel" data-status={view.status}>
     <div className="of-dashboard-heading">
       <div>
         <span className="of-eyebrow">{t("ارزیابی چالش", "Challenge evaluation")}</span>
         <h2>{planDisplayName(locale, view.planName)}</h2>
         <bdi>{status}{stage}</bdi>
       </div>
-      {view.status === "created" && <button className="of-challenge-start" onClick={start} disabled={starting}>
+      {view.status === "created" && <button className="uk-button uk-button-primary" onClick={start} disabled={starting}>
         {starting ? t("در حال شروع…", "Starting…") : t("شروع چالش", "Start challenge")}
       </button>}
       {view.status === "started" && <Link to={route(locale, product, "trade") + `?account=${encodeURIComponent(view.id)}`}>{t("ورود به ترمینال", "Open terminal")} <DirArrow kind="external" /></Link>}
@@ -93,7 +93,7 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
           : t("فاصله تا هدف:", "Remaining to target:") + " " + unit + " " + money(Math.max(0, Number(m.target.amount) - Number(m.realizedProfit || 0)))}
         {rules.minTradingDays > 0 && ` · ${t("حداقل روز معاملاتی", "min trading days")}: ${m.tradingDays ?? 0}/${rules.minTradingDays}`}
       </p>}
-      {view.violations?.length ? <div role="alert" className="of-error">
+      {view.violations?.length ? <div role="alert" className="uk-alert uk-alert-danger of-error">
         <b>{t("نقض قوانین", "Rule violations")}</b>
         <ul>{view.violations.map((v: any, i: number) => <li key={i} dir="ltr">{v.rule}{v.detail?.threshold ? ` · ${JSON.stringify(v.detail).slice(0, 120)}` : ""}</li>)}</ul>
       </div> : null}

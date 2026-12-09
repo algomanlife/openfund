@@ -5,7 +5,8 @@
  *    UIkit's own classes (bare elements stay with the Openfund base),
  *  - the website loads it before any site stylesheet and the theme reads the
  *    design tokens, so dark/light and every locale keep working,
- *  - the terminal and Open Chart stay outside it,
+ *  - the terminal follows it too (ADR 0082); only the Vela chart and
+ *    Open Chart stay outside it,
  *  - no page grows a new hand-made card, button, label or field: the short
  *    list below is the reviewed set of brand components that UIkit does not
  *    cover, and adding to it needs a reason in the pull request. */
@@ -79,13 +80,34 @@ test('the website loads UIkit first and its runtime lazily', () => {
   assert.match(pkg.dependencies.uikit, /^\d+\.\d+\.\d+$/, 'UIkit is pinned to an exact version')
 })
 
-test('the terminal and Open Chart stay outside UIkit', () => {
-  const scoped = [...walk(path.join(app, 'src/features/terminal')), ...walk(path.join(app, 'src/features/open-chart')),
-    ...['terminal.js', 'terminal.css', 'open-chart.js', 'open-chart.css'].map(f => path.join(app, 'public/legacy', f)), path.join(app, 'src/pages/terminal-body.html'),
-    // shared with the terminal workspace frame, which loads no UIkit CSS
-    ...walk(path.join(app, 'src/features/news')), ...walk(path.join(app, 'src/features/guide'))]
+test('the Vela chart and Open Chart stay outside UIkit (ADR 0082)', () => {
+  /* The terminal, its pages and the trading workspace follow the UIkit
+     standard. The chart itself (Vela, its toolbar, timeframe menu and
+     drawing tools) and the Open Chart product keep their own chart UI. */
+  const scoped = [...walk(path.join(app, 'src/features/open-chart')),
+    ...['vela-bridge.js', 'chart-workspace.js', 'chart-shared.css', 'timeframe-menu.js', 'open-chart.js', 'open-chart.css', 'open-chart-boot.js'].map(f => path.join(app, 'public/legacy', f))]
   const users = scoped.filter(f => /\.(tsx?|js|css|html)$/.test(f) && /\buk-[a-z]/.test(fs.readFileSync(f, 'utf8')))
   assert.deepEqual(users.map(f => path.relative(app, f)), [])
+})
+
+test('the terminal pages use UIkit controls', () => {
+  /* every button, field, select and table in the React terminal pages
+     carries a UIkit class, except tab-like controls (role=tab/radio, or
+     inside a segmented, tab or calendar group) and the brand controls named
+     here (docs/design/UIKIT.md, Terminal). */
+  const BRAND = /\b(of-tag|mega-tile|of-terminal-menu-trigger|of-guide-entry|of-daynight|of-calendar-day)\b/
+  const missing = []
+  for (const file of walk(path.join(app, 'src/features/terminal')).filter(f => f.endsWith('.tsx') && !f.endsWith('TradingPages.tsx'))) {
+    const src = fs.readFileSync(file, 'utf8')
+    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:[^>]|=>)*?)(\/?)>/g)) {
+      const attrs = m[2]
+      if (/\buk-[a-z]/.test(attrs) || /\brole=/.test(attrs) || BRAND.test(attrs) || /type="hidden"|\bhidden\b/.test(attrs)) continue
+      const before = src.slice(Math.max(0, m.index - 400), m.index)
+      if (/of-(segmented|journal-nav|calendar-grid|tabs|plan-sizes|settings-options)\b[^<]*>\s*(\{[^}]*\}\s*)?$/.test(before) || /(of-segmented|of-journal-nav|of-calendar-grid|of-tabs)\b/.test(before.slice(before.lastIndexOf('className')))) continue
+      missing.push(`${path.relative(app, file)}:${src.slice(0, m.index).split('\n').length} <${m[1]}>`)
+    }
+  }
+  assert.deepEqual(missing, [], 'add uk-button / uk-input / uk-select / uk-textarea / uk-table (docs/design/UIKIT.md)')
 })
 
 /* Brand components UIkit has no equivalent for (reviewed 2026-12-08). Every
@@ -101,8 +123,10 @@ const BRAND_COMPONENTS = new Set([
   'i18n/language.css of-language-select',                     // language panel
   'session/session.css rk-chip',                              // header wallet chip
   'theme-toggle.css of-dn-pill',                              // day/night switch artwork
+  'features/terminal/terminal.css of-product-badge',          // terminal header product pill with live pulse (ADR 0082)
+  'features/terminal/trial-activation.css of-flow-badge',     // animated activation progress/check artwork (ADR 0082)
 ])
-const OUTSIDE = [/\/features\/terminal\//, /\/features\/(news|guide)\//, /\/features\/open-chart\//, /\/features\/radar\//, /\/pages\/portfolio/, /\/features\/purchase\/purchase\.css/, /\/styles\/uikit\//, /\/features\/campaign\//, /\/features\/ticker\//]
+const OUTSIDE = [/\/features\/terminal\/workspace\.css$/, /\/features\/(news|guide)\//, /\/features\/open-chart\//, /\/features\/radar\//, /\/pages\/portfolio/, /\/features\/purchase\/purchase\.css/, /\/styles\/uikit\//, /\/features\/campaign\//, /\/features\/ticker\//]
 test('no page defines its own card, button, label or field', () => {
   const found = new Set()
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !OUTSIDE.some(r => r.test(f)))) {

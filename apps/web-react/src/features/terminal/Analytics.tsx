@@ -85,7 +85,7 @@ export function PnlCalendar({
   return (
     <div className="of-calendar">
       <div className="of-calendar-nav">
-        <button
+        <button className="uk-button uk-button-default"
           aria-label={t("ماه قبل", "Previous month")}
           onClick={() => change(-1)}
         >
@@ -98,13 +98,13 @@ export function PnlCalendar({
           )}{" "}
           · UTC
         </b>
-        <button
+        <button className="uk-button uk-button-default"
           aria-label={t("ماه بعد", "Next month")}
           onClick={() => change(1)}
         >
           <DirArrow kind="forward" />
         </button>
-        <input
+        <input className="uk-input"
           aria-label={t("انتخاب ماه", "Choose month")}
           type="month"
           value={month}
@@ -138,6 +138,7 @@ export function PnlCalendar({
           return (
             <button
               key={date}
+              className="of-calendar-day"
               onClick={() => onDate(date)}
               aria-label={`${date}: ${d?.trades || 0} ${t(...countLabel)}`}
             >

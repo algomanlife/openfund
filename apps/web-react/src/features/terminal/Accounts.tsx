@@ -59,7 +59,7 @@ export function AccountPicker() {
   return (
     <label>
       {t("حساب", "Account")}{" "}
-      <select
+      <select className="uk-select"
         aria-label="Journal account"
         value={
           new URLSearchParams(location.search).get("view") === "all"
@@ -126,7 +126,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
         {accounts.map((a) => (
           <Link
             data-account-id={a.id}
-            className={`of-panel of-account-card ${(selectedId || params.get("account")) === a.id ? "selected" : ""}`}
+            className={`uk-card uk-card-default uk-card-body uk-card-hover of-panel of-account-card ${(selectedId || params.get("account")) === a.id ? "selected" : ""}`}
             key={a.id}
             to={`/${locale}/${a.product}/dashboard?account=${encodeURIComponent(a.id)}`}
           >
@@ -137,7 +137,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                   : "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5"} /></svg>
               </span>
               <h3>{a.name}</h3>
-              <span className="of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
+              <span className="uk-label of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
             </div>
             <bdi className="of-account-id" title={a.id}>{a.id.length > 14 ? `${a.id.slice(0, 8)}…${a.id.slice(-4)}` : a.id}</bdi>
             <div className="of-account-hero">
