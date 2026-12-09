@@ -12,7 +12,7 @@
     { "code": "de", "name": "German", "dir": "LTR", "default": "Germany, Austria, Switzerland, Liechtenstein" }
   ],
   "regions": [
-    { "id": "global", "name": "GLOBAL", "provider": "Render", "domain": "openfi.cloud", "aliases": ["openfund.cloud"], "note": "Single Render runtime (ADR 0071); retired-domain DNS/TLS acceptance pending" }
+    { "id": "global", "name": "GLOBAL", "provider": "Render", "domain": "openfi.cloud", "aliases": ["openfund.cloud"], "note": "Single Render runtime (ADR 0071); the retired iran.* hosts were removed from DNS on 2026-12-09" }
   ],
   "rules": [
     "A locale in the URL always wins.",

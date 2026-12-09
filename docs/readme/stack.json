@@ -1,5 +1,5 @@
 {
-  "$comment": "Technology badges for README › Technology stack. A `from` of `<package.json path>:<dependency>` reads the pinned version from that manifest at generation time, so versions never go stale; `version` is used only where no manifest pins it. `logo` is a Simple Icons slug for shields.io.",
+  "$comment": "Technology badges for README › Technology stack. A `from` of `<package.json path>:<dependency>` reads the pinned version from that manifest at generation time, so versions never go stale; `render.yaml:postgres` and `render.yaml:directus` read the runtime versions from the Blueprint. `version` is used only where nothing pins it. `logo` is a Simple Icons slug for shields.io.",
   "schemaVersion": 1,
   "layers": [
     { "layer": "Web", "items": [
@@ -25,6 +25,8 @@
       { "name": "Gains Network", "version": "Open Oracle source · metadata", "logo": "ethereum", "color": "82E7BD" },
       { "name": "Hyperliquid", "version": "public API", "logo": "liquibase", "color": "82E7BD" },
       { "name": "GMX", "version": "public API", "logo": "ethereum", "color": "82E7BD" },
+      { "name": "dYdX", "version": "public API", "logo": "ethereum", "color": "82E7BD" },
+      { "name": "Lighter", "version": "public API", "logo": "ethereum", "color": "82E7BD" },
       { "name": "Bitpin", "version": "Persian site ticker (Toman)", "logo": "bitcoin", "color": "00D890" }
     ] },
     { "layer": "Backend", "items": [
@@ -35,8 +37,8 @@
       { "name": "ws", "from": "apps/backend/package.json:ws", "logo": "socketdotio", "color": "FFFFFF" }
     ] },
     { "layer": "Data", "items": [
-      { "name": "PostgreSQL", "version": "18", "logo": "postgresql", "color": "4169E1" },
-      { "name": "Directus", "version": "12.7.0", "logo": "directus", "color": "6644FF" }
+      { "name": "PostgreSQL", "from": "render.yaml:postgres", "logo": "postgresql", "color": "4169E1" },
+      { "name": "Directus", "from": "render.yaml:directus", "logo": "directus", "color": "6644FF" }
     ] },
     { "layer": "On-chain records", "items": [
       { "name": "Arbitrum Sepolia", "version": "certificates and trade ledger", "logo": "arbitrum", "color": "28A0F0" },
