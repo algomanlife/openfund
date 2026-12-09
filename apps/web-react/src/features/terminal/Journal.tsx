@@ -238,7 +238,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       )}
       {calendar && product === "perpetual" && <GainsAnalytics />}
       {calendar && product === "prop" && (
-        <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+        <section className="uk-card uk-card-default uk-card-body of-panel">
           <h2>
             {t("آمار روزانهٔ معاملات · DAI", "Daily trade statistics · DAI")}
           </h2>
@@ -256,7 +256,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       {editing && (
         <form
           aria-disabled={readOnly}
-          className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel of-journal-editor"
+          className="uk-card uk-card-default uk-card-body of-panel of-journal-editor"
           onSubmit={(e) => {
             e.preventDefault();
             void save();
@@ -359,7 +359,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       )}
       <div className="of-journal-list">
         {journal.data?.entries.map((entry: any) => (
-          <article className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel" key={entry.id}>
+          <article className="uk-card uk-card-default uk-card-body of-panel" key={entry.id}>
             <time>{entry.date}</time>
             <h2>{entry.title}</h2>
             <p className="of-note-body">{entry.body}</p>
@@ -601,7 +601,7 @@ function JournalSettings() {
   };
   const disabled = readOnly || busy || !current;
   return (
-    <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel of-journal-settings">
+    <section className="uk-card uk-card-default uk-card-body of-panel of-journal-settings">
       <AccountPicker />
       <dl className="of-settings-facts">
         <div><dt>{t("مرز روز معاملاتی", "Trading day boundary")}</dt><dd>UTC</dd></div>
