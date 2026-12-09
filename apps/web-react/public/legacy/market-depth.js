@@ -33,6 +33,7 @@
   }
   const denomination = document.createElement("select");
   denomination.id = "book-denomination";
+  denomination.className = "uk-select uk-form-small";
   denomination.setAttribute("aria-label", ({fa:'واحد عمق بازار',ar:'وحدة عمق السوق',ru:'Единица глубины рынка','zh-CN':'市场深度单位',es:'Unidad de profundidad del mercado',fr:'Unité de profondeur du marché',de:'Einheit der Markttiefe'})[document.documentElement.lang] || 'Depth denomination');
   for (const value of ["USD", "Base"]) {
     const o = document.createElement("option");

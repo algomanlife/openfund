@@ -23,6 +23,19 @@
 html[data-theme="light"] { --ds-on-brand: #fff; }
 html[lang="fa"], html[lang="ar"] { --ds-font-sans: 'Dastkhat', 'Ubuntu', Tahoma, system-ui, sans-serif; }
 .bt-table .uk-table { margin: 0; }
+/* Trading frame density (ADR 0082): the frame's tabs, segmented order
+   controls, chips and quick-trade buttons carry UIkit classes, and keep the
+   frame's compact 24-34px metrics. :where() keeps this at zero specificity,
+   so each control's own rules in terminal.css (borders, padding, active
+   weight) still win; it only takes back what .uk-button adds on top. */
+:where(.uk-button:is([role=tab], .side, .ot, [data-lev], [data-pct], [data-size-mode], [data-cat],
+  [data-workspace-view], .fund-chip, .qt-btn, .market-select-btn, .mkt-tab-go, .sltp-id)) {
+  min-height: 0; padding: 0; border: 0; border-radius: 0; display: inline-block;
+  font-size: inherit; font-weight: inherit; line-height: inherit;
+}
+:where(.uk-icon-button:is(.mkt-tab-add, .mkt-tab-x)) { background: transparent; }
+/* the tab strips already draw their own selected underline */
+:where(.uk-button-text[role=tab], .uk-button-text.mkt-tab-go, .uk-button-text.sltp-id)::before { content: none; }
 html, body { height: 100%; min-width: 0; min-height: 0; }
 html[data-theme="light"] :is(body,.workspace,.chart-panel,.book-panel,.trade-panel,.bottom-panel,.market-bar,.status-bar) {
   background: var(--bg);

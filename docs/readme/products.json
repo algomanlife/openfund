@@ -97,8 +97,8 @@
       "id": "open-chart",
       "name": "Open Chart",
       "icon": "candles",
-      "state": "in-progress",
-      "stateNote": "phase 2 on a branch",
+      "state": "running",
+      "stateNote": "GLOBAL, since v0.10.0",
       "tagline": "The Openfund chart as its own product: symbol tabs, no sign-up, saved to your wallet.",
       "highlights": [
         "The terminal's Vela chart with up to 12 symbol tabs",

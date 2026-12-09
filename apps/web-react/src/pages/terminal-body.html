@@ -34,7 +34,7 @@
 <!-- ============ B. MARKET SELECTOR + STATISTICS ============ -->
 <section class="market-bar" id="market-bar" aria-label="Market selector and statistics">
   <div class="market-select">
-    <button class="market-select-btn" id="market-select-btn" aria-haspopup="listbox" aria-expanded="false">
+    <button type="button" class="uk-button uk-button-default market-select-btn" id="market-select-btn" aria-haspopup="listbox" aria-expanded="false">
       <img id="cur-icon" src="" alt="" width="20" height="20">
       <b id="cur-pair">—</b>
       <span class="chev" aria-hidden="true">▾</span>
@@ -42,7 +42,7 @@
     <button class="uk-icon-button icon-btn star" id="cur-star" title="Add to watchlist" aria-label="Toggle watchlist">☆</button>
     <div class="market-dropdown" id="market-dropdown" role="listbox" hidden>
       <div class="dd-search">
-        <input id="market-search" type="search" placeholder="Search market…" autocomplete="off" aria-label="Search market" data-i18n-p="dd.searchPh">
+        <input class="uk-input uk-form-small" id="market-search" type="search" placeholder="Search market…" autocomplete="off" aria-label="Search market" data-i18n-p="dd.searchPh">
       </div>
       <div class="dd-cats" id="dd-cats" role="group" aria-label="Market categories"></div>
       <div class="dd-head"><span data-i18n="dd.market">Market</span><span data-i18n="dd.price">Price</span><span data-i18n="dd.24h">24h</span><span data-i18n="dd.oil">OI (L)</span><span data-i18n="dd.ois">OI (S)</span><span data-i18n="dd.hol">Holding (L)</span><span data-i18n="dd.hos">Holding (S)</span></div>
@@ -71,10 +71,10 @@
   <section class="chart-panel" aria-label="Trading chart">
     <div class="chart-bar">
     <div class="chart-tabs" role="tablist" aria-label="Chart views">
-      <button type="button" role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-host" data-chart-tab="chart" data-i18n="ctab.chart">Chart</button>
-      <button type="button" role="tab" id="tab-funding" aria-selected="false" aria-controls="funding-panel" data-chart-tab="funding" tabindex="-1" data-i18n="ctab.funding">Funding</button>
-      <button type="button" role="tab" id="tab-details" aria-selected="false" aria-controls="details-panel" data-chart-tab="details" tabindex="-1" data-i18n="ctab.details">Details</button>
-      <button type="button" role="tab" id="tab-news" aria-selected="false" aria-controls="news-panel" data-chart-tab="news" tabindex="-1" data-i18n="ctab.news">News &amp; info</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-host" data-chart-tab="chart" data-i18n="ctab.chart">Chart</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" id="tab-funding" aria-selected="false" aria-controls="funding-panel" data-chart-tab="funding" tabindex="-1" data-i18n="ctab.funding">Funding</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" id="tab-details" aria-selected="false" aria-controls="details-panel" data-chart-tab="details" tabindex="-1" data-i18n="ctab.details">Details</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" id="tab-news" aria-selected="false" aria-controls="news-panel" data-chart-tab="news" tabindex="-1" data-i18n="ctab.news">News &amp; info</button>
     </div>
     <!-- market tabs (legacy/terminal.js mktTabsRender) -->
     <div class="mkt-tabs" id="mkt-tabs" role="toolbar" aria-label="Chart tabs"></div>
@@ -92,7 +92,7 @@
       <div class="news-host" id="news-host"></div>
     </section>
     <div class="chart-host" id="chart-host" role="tabpanel" aria-labelledby="tab-chart" dir="ltr" lang="en">
-      <button class="chart-float" id="chart-full" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      <button type="button" class="uk-icon-button chart-float" id="chart-full" title="Fullscreen" aria-label="Fullscreen">⛶</button>
       <div class="chart-brand" id="chart-brand" aria-hidden="false">
         <span class="brand-o">O</span><span class="brand-rest">penfund</span>
         <small>Chart by Openfund Data</small>
@@ -104,13 +104,13 @@
   <!-- D. ORDER BOOK / MARKET DATA -->
   <aside class="book-panel" aria-label="Market data">
     <div class="panel-tabs" role="tablist" aria-label="Market data views">
-      <button role="tab" data-book-tab="book" class="active" aria-selected="true" data-i18n="book.tab">Order Book</button>
-      <button role="tab" data-book-tab="trades" aria-selected="false" data-i18n="book.tradesTab">Trades</button>
+      <button type="button" role="tab" data-book-tab="book" class="uk-button uk-button-text active" aria-selected="true" data-i18n="book.tab">Order Book</button>
+      <button type="button" role="tab" data-book-tab="trades" class="uk-button uk-button-text" aria-selected="false" data-i18n="book.tradesTab">Trades</button>
     </div>
     <div class="book-view" id="book-view" data-view="book">
       <div class="book-controls">
         <label class="grp"><span data-i18n="book.grouping">Grouping</span>
-          <select id="book-group" aria-label="Order book price grouping">
+          <select class="uk-select uk-form-small" id="book-group" aria-label="Order book price grouping">
             <option value="1">1×</option><option value="10">10×</option><option value="100">100×</option>
           </select>
         </label>
@@ -149,14 +149,14 @@
     </section>
 
     <div class="side-group" role="group" aria-label="Direction">
-      <button id="side-long" class="side long active" aria-pressed="true" data-i18n="side.long">Long</button>
-      <button id="side-short" class="side short" aria-pressed="false" data-i18n="side.short">Short</button>
+      <button type="button" id="side-long" class="uk-button uk-button-default side long active" aria-pressed="true" data-i18n="side.long">Long</button>
+      <button type="button" id="side-short" class="uk-button uk-button-default side short" aria-pressed="false" data-i18n="side.short">Short</button>
     </div>
 
     <div class="otype-group" role="group" aria-label="Order type">
-      <button data-otype="market" class="ot active" aria-pressed="true" data-i18n="ot.market">Market</button>
-      <button data-otype="limit" class="ot" aria-pressed="false" data-i18n="ot.limit">Limit</button>
-      <button data-otype="stop" class="ot" aria-pressed="false" data-i18n="ot.stop">Stop</button>
+      <button type="button" data-otype="market" class="uk-button uk-button-default uk-button-small ot active" aria-pressed="true" data-i18n="ot.market">Market</button>
+      <button type="button" data-otype="limit" class="uk-button uk-button-default uk-button-small ot" aria-pressed="false" data-i18n="ot.limit">Limit</button>
+      <button type="button" data-otype="stop" class="uk-button uk-button-default uk-button-small ot" aria-pressed="false" data-i18n="ot.stop">Stop</button>
     </div>
 
     <div class="lev-box">
@@ -170,11 +170,11 @@
       <div class="lev-ruler" id="lev-ruler" dir="ltr" data-zone="low">
         <div class="lev-track" id="lev-track" aria-hidden="true"></div>
         <i class="lev-marker" aria-hidden="true"></i>
-        <input type="range" id="lev-range" min="1" max="100" value="5" step="1" aria-label="Leverage">
+        <input class="uk-range" type="range" id="lev-range" min="1" max="100" value="5" step="1" aria-label="Leverage">
         <div class="lev-scale" id="lev-scale" aria-hidden="true"></div>
       </div>
       <div class="lev-presets" id="lev-presets">
-        <button data-lev="1">1×</button><button data-lev="2">2×</button><button data-lev="5" class="active">5×</button><button data-lev="10">10×</button><button data-lev="25">25×</button><button data-lev="50">50×</button><button data-lev="100">100×</button>
+        <button type="button" class="uk-button uk-button-default uk-button-small" data-lev="1">1×</button><button type="button" class="uk-button uk-button-default uk-button-small" data-lev="2">2×</button><button type="button" class="uk-button uk-button-default uk-button-small active" data-lev="5">5×</button><button type="button" class="uk-button uk-button-default uk-button-small" data-lev="10">10×</button><button type="button" class="uk-button uk-button-default uk-button-small" data-lev="25">25×</button><button type="button" class="uk-button uk-button-default uk-button-small" data-lev="50">50×</button><button type="button" class="uk-button uk-button-default uk-button-small" data-lev="100">100×</button>
       </div>
       <p class="field-err" id="lev-err" hidden></p>
     </div>
@@ -185,9 +185,9 @@
         <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-price" step="any" min="0" placeholder="—" autocomplete="off" disabled>
       </label>
       <div class="size-mode" id="size-mode" role="radiogroup" aria-label="Position sizing" hidden>
-        <button type="button" role="radio" data-size-mode="collateral" aria-checked="true" data-i18n="sz.collateral">Collateral</button>
-        <button type="button" role="radio" data-size-mode="quantity" aria-checked="false" data-i18n="sz.quantity">Quantity</button>
-        <button type="button" role="radio" data-size-mode="lots" aria-checked="false" data-i18n="sz.lots">Lotage</button>
+        <button type="button" class="uk-button uk-button-default uk-button-small" role="radio" data-size-mode="collateral" aria-checked="true" data-i18n="sz.collateral">Collateral</button>
+        <button type="button" class="uk-button uk-button-default uk-button-small" role="radio" data-size-mode="quantity" aria-checked="false" data-i18n="sz.quantity">Quantity</button>
+        <button type="button" class="uk-button uk-button-default uk-button-small" role="radio" data-size-mode="lots" aria-checked="false" data-i18n="sz.lots">Lotage</button>
       </div>
       <label class="field" id="qty-field" hidden>
         <span><span data-i18n="sz.qtyLabel">Quantity</span> <em id="qty-unit">—</em></span>
@@ -205,7 +205,7 @@
       <div class="field">
         <span class="lbl-row"><span><em data-i18n="of.size">Size</em> <em id="of-units">—</em></span>
           <span class="pct-btns">
-            <button data-pct="25">25%</button><button data-pct="50">50%</button><button data-pct="75">75%</button><button data-pct="100">MAX</button>
+            <button type="button" class="uk-button uk-button-default uk-button-small" data-pct="25">25%</button><button type="button" class="uk-button uk-button-default uk-button-small" data-pct="50">50%</button><button type="button" class="uk-button uk-button-default uk-button-small" data-pct="75">75%</button><button type="button" class="uk-button uk-button-default uk-button-small" data-pct="100">MAX</button>
           </span>
         </span>
         <output id="of-size" class="out">0.000000</output>
@@ -244,11 +244,11 @@
   <section class="bottom-panel" aria-label="Positions and orders">
     <div class="resize-handle" id="bottom-resize" role="separator" aria-orientation="horizontal" aria-label="Resize workspace" tabindex="0" title="Drag to resize"></div>
     <div class="panel-tabs bt" role="tablist" aria-label="Account workspace">
-      <button role="tab" data-bt="positions" class="active" aria-selected="true"><span data-i18n="bt.positions">Positions</span> <i id="cnt-positions" class="cnt">0</i></button>
-      <button role="tab" data-bt="orders" aria-selected="false"><span data-i18n="bt.orders">Open Orders</span> <i id="cnt-orders" class="cnt">0</i></button>
-      <button role="tab" data-bt="history" aria-selected="false" data-i18n="bt.history">Order History</button>
-      <button role="tab" data-bt="fills" aria-selected="false" data-i18n="bt.fills">Fills</button>
-      <button role="tab" data-bt="funding" aria-selected="false" data-i18n="bt.funding">Funding</button>
+      <button type="button" role="tab" data-bt="positions" class="uk-button uk-button-text active" aria-selected="true"><span data-i18n="bt.positions">Positions</span> <i id="cnt-positions" class="cnt">0</i></button>
+      <button type="button" class="uk-button uk-button-text" role="tab" data-bt="orders" aria-selected="false"><span data-i18n="bt.orders">Open Orders</span> <i id="cnt-orders" class="cnt">0</i></button>
+      <button type="button" class="uk-button uk-button-text" role="tab" data-bt="history" aria-selected="false" data-i18n="bt.history">Order History</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" data-bt="fills" aria-selected="false" data-i18n="bt.fills">Fills</button>
+      <button type="button" class="uk-button uk-button-text" role="tab" data-bt="funding" aria-selected="false" data-i18n="bt.funding">Funding</button>
     </div>
     <div class="bt-body">
       <div class="empty-state" id="bt-empty">
@@ -322,9 +322,9 @@
   <div class="sltp-meta" id="sltp-meta"></div>
   <div class="sltp-fields">
     <label class="field sltp-field" for="sltp-sl"><span data-i18n="rv.sl">Stop Loss</span>
-      <span class="sltp-input"><input type="text" inputmode="decimal" id="sltp-sl" dir="ltr" autocomplete="off" spellcheck="false" placeholder="—" aria-describedby="sltp-err"><em>USD</em></span></label>
+      <span class="sltp-input"><input class="uk-input uk-form-small" type="text" inputmode="decimal" id="sltp-sl" dir="ltr" autocomplete="off" spellcheck="false" placeholder="—" aria-describedby="sltp-err"><em>USD</em></span></label>
     <label class="field sltp-field" for="sltp-tp"><span data-i18n="rv.tp">Take Profit</span>
-      <span class="sltp-input"><input type="text" inputmode="decimal" id="sltp-tp" dir="ltr" autocomplete="off" spellcheck="false" placeholder="—" aria-describedby="sltp-err"><em>USD</em></span></label>
+      <span class="sltp-input"><input class="uk-input uk-form-small" type="text" inputmode="decimal" id="sltp-tp" dir="ltr" autocomplete="off" spellcheck="false" placeholder="—" aria-describedby="sltp-err"><em>USD</em></span></label>
   </div>
   <p class="sltp-hint" id="sltp-hint"></p>
   <p class="field-err" id="sltp-err" role="alert" hidden></p>

@@ -8,6 +8,6 @@
     { "n": "04", "title": "Production infrastructure", "state": "in-progress", "note": "Config and CI delivered; deployed acceptance open" },
     { "n": "05", "title": "Advanced trading", "state": "planned", "note": "Execution and authentic depth have gates" },
     { "n": "06", "title": "Openfund Protocol", "state": "planned", "note": "Venue adapters, aggregation and routing" },
-    { "n": "07", "title": "Ecosystem expansion", "state": "in-progress", "note": "Open Trade and Open Bot candidates; Open Chart phase 2 in progress" }
+    { "n": "07", "title": "Ecosystem expansion", "state": "in-progress", "note": "Open Chart live; Open Trade and Open Bot candidates" }
   ]
 }

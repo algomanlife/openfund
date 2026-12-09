@@ -40,8 +40,8 @@ can be checked. Start with the [documentation index](docs/README.md).
   charts with Openfund Pine indicators, order panel with risk preview,
   positions, portfolio and a trade journal. Perpetual is inactive: hidden
   from users and read-only in the code.
-- **Our own prices: Open Oracle.** Openfund aggregates Gains, Hyperliquid and
-  GMX into one composite price per market and executes the demo only on
+- **Our own prices: Open Oracle.** Openfund aggregates Gains, Hyperliquid,
+  GMX, dYdX and Lighter into one composite price per market and executes the demo only on
   fresh prices whose sources agree; the website and terminal read prices,
   the market catalog, candles and the virtual order book from their own
   origin ([ADR 0059](docs/decisions/0059-open-oracle-pricing-service.md)).
@@ -127,13 +127,13 @@ per-capability evidence is in the feature register below.
 <!-- features -->
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/candles.svg" width="26" height="26" alt="candles icon" />&nbsp;<b><a href="docs/trading/TERMINAL.md">Trading workspace</a></b><ul><li>Dashboard, accounts, balances and challenge progress</li><li>Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates</li><li>Market, limit and stop orders with risk preview</li><li>Chart protection: SL/TP handles and P/L zones</li><li>Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market</li><li>Funding and Details tabs with our own hourly funding history</li><li>Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events</li><li>Terminal guide with recorded walkthroughs</li><li>FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/notebook.svg" width="26" height="26" alt="notebook icon" />&nbsp;<b><a href="docs/trading/JOURNAL_METRICS.md">Journal and analytics</a></b><ul><li>Daily journal, notebook, playbooks and missed trades</li><li>Net PnL, win rate, profit factor, drawdown</li><li>Edge Score v2 and calendar performance</li><li>Account-scoped notes with safe import</li></ul></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/candles.svg" width="26" height="26" alt="candles icon" />&nbsp;<b><a href="docs/trading/TERMINAL.md">Trading workspace</a></b><ul><li>Dashboard, accounts, balances and challenge progress</li><li>Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates</li><li>Market, limit and stop orders with risk preview</li><li>Chart protection: SL/TP handles and P/L zones</li><li>Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market</li><li>Funding and Details tabs with our own hourly funding history</li><li>Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events</li><li>Terminal guide with recorded walkthroughs</li><li>FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/notebook.svg" width="26" height="26" alt="notebook icon" />&nbsp;<b><a href="docs/trading/JOURNAL_METRICS.md">Journal and analytics</a></b><ul><li>Daily journal, notebook, playbooks and missed trades</li><li>Net PnL, win rate, profit factor, drawdown</li><li>Edge Score v2 and calendar performance</li><li>Account-scoped notes with safe import</li><li>Errors in plain Persian or English sentences, never raw API codes</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/layers.svg" width="26" height="26" alt="layers icon" />&nbsp;<b><a href="docs/trading/INDICATORS.md">Charts and Pine indicators</a></b><ul><li>Vela charts with the official Pine addon</li><li>Open Algo V5, Price Action Concepts, Smart Money Concepts</li><li>Original Pine sources run in a worker</li><li>Settings scoped by product and wallet</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/footprint.svg" width="26" height="26" alt="footprint icon" />&nbsp;<b><a href="docs/integrations/FOOTPRINT.md">Hybrid Footprint</a></b><ul><li>Bid/ask ladder and profiles</li><li>Volume and delta profiles, absolute delta</li><li>POC, value area and imbalances</li><li>Open Oracle candles stay unchanged</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/radar.svg" width="26" height="26" alt="radar icon" />&nbsp;<b><a href="docs/integrations/HYPERLIQUID_RADAR.md">Trade Radar</a></b><ul><li>Live large-trade tape from $10K to $1M</li><li>Leaderboards and long/short positioning</li><li>Whale positions and wallet profiles</li><li>Stale data is marked, never hidden</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/heatmap.svg" width="26" height="26" alt="heatmap icon" />&nbsp;<b><a href="docs/integrations/OPEN_ORACLE.md">Market Heatmap</a></b><ul><li>Every Openfund market priced by Open Oracle</li><li>Area by 24h volume or open interest</li><li>Color by 24h change or hourly funding</li><li>Drill-down, search and proportional +N tiles</li><li>Jump from a tile into the chart</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/calculator.svg" width="26" height="26" alt="calculator icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Tools Center</a></b><ul><li>Position size, leverage/margin, liquidation</li><li>Perp PnL, funding rate, risk/reward</li><li>Risk of ruin, prop drawdown, consistency rule</li><li>Journal analyzer in the browser</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/school.svg" width="26" height="26" alt="school icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Learning center</a></b><ul><li>Learning paths and lessons</li><li>Searchable glossary</li><li>FAQ hub, rulebook and whitepaper</li><li>Tools link to the matching lessons</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/wallet.svg" width="26" height="26" alt="wallet icon" />&nbsp;<b><a href="docs/wallet/IDENTITY.md">Wallet identity</a></b><ul><li>Sign-In with Ethereum on Arbitrum One</li><li>Explicit wallet picker over every page, keyboard and phone friendly</li><li>Mobile wallets by QR code through WalletConnect (Reown)</li><li>Server-side HttpOnly sessions, every record scoped to its owner</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/link.svg" width="26" height="26" alt="link icon" />&nbsp;<b><a href="docs/decisions/0063-on-chain-certificates-and-trade-ledger.md">On-chain records</a></b><ul><li>Soulbound certificate NFTs: purchase, Free Trial start, phase pass, final pass, payout</li><li>Every position open, SL/TP change, partial close and close recorded publicly</li><li>Arbitrum Sepolia; Openfund pays, traders never sign</li><li>Transactional outbox with idempotent, retried sends</li><li>Public Smart contracts page: addresses, Arbiscan links, source and audit status</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/bolt.svg" width="26" height="26" alt="bolt icon" />&nbsp;<b><a href="docs/payments/ORDER_LIFECYCLE.md">Payments</a></b><ul><li>Pay with Wallet and manual transfer</li><li>On-chain verification of token, amount and finality</li><li>Ledger with partial payments and refunds</li><li>Exactly-once challenge activation; stranded payments reconciled automatically</li><li>Selected-plan availability from the current backend catalog; checkout review remains separate from order eligibility</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/browser.svg" width="26" height="26" alt="browser icon" />&nbsp;<b><a href="docs/product/FEATURE_STATUS.md">Public website</a></b><ul><li>One-screen Openfund gateway: a fast animated miniature solar system with a black hole, spacecraft and colliding rocks under the hero line, an opt-in NASA black hole sound and the four Openfund products (Prop, Open Chart, Open Trade, Open Bot) as app tiles</li><li>One navigation model for the header mega menus, the site drawer and the terminal menu, led by Openfund</li><li>Airdrop for challenge buyers: five achievements with badges, $1,000 to $5,000 cash, claims reviewed in Backstage, never a token</li><li>Animated Airdrop and Smart contracts pages in the Challenges and Resources menus</li><li>Terms of Use and Privacy Policy in every locale; no KYC: the wallet owner is the account owner</li><li>Eight locales (Persian and Arabic right-to-left), light and dark themes</li><li>Server-written titles, descriptions, schema and link-preview banners for every page; real 404 pages in the solar-system theme</li><li>Support reference lookup: read the submission and replies without a wallet; authenticated wallet inbox keeps replies</li><li>One catalog-derived Rulebook configurations block with unique contents and keyboard-focus targets</li></ul></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/brush.svg" width="26" height="26" alt="brush icon" />&nbsp;<b><a href="docs/design/UIKIT.md">One UI framework</a></b><ul><li>Website and Backstage built on UIkit 3.25.32, themed with Openfund's own tokens: same colours, fonts and layout</li><li>One set of buttons, cards, labels, notices, forms, tables and tabs on every page, with documented roles</li><li>Light and dark themes and right-to-left Persian from a single stylesheet</li><li>A page standard for new work, enforced by tests in CI on every button, field and table of every page; the terminal and trading workspace follow it too, only the Vela chart and Open Chart keep their own UI</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/compass.svg" width="26" height="26" alt="compass icon" />&nbsp;<b><a href="docs/decisions/0052-site-search.md">Site search</a></b><ul><li>Command palette with Ctrl/⌘+K and /, in eight locales</li><li>Persian and Arabic normalization, typo tolerance and synonyms</li><li>Published content only, one index per region</li><li>Anonymous search analytics in Backstage</li></ul></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/brush.svg" width="26" height="26" alt="brush icon" />&nbsp;<b><a href="docs/design/UIKIT.md">One UI framework</a></b><ul><li>Website, Backstage and the terminal built on UIkit 3.25.32, themed with Openfund's own tokens: same colours, fonts and layout</li><li>One set of buttons, cards, labels, notices, forms, tables and tabs on every page, with documented roles</li><li>Light and dark themes and right-to-left Persian from a single stylesheet</li><li>A page standard for new work, enforced by tests in CI on every button, field and table of every page and of the trading workspace; only the Vela chart and Open Chart keep their own UI</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/compass.svg" width="26" height="26" alt="compass icon" />&nbsp;<b><a href="docs/decisions/0052-site-search.md">Site search</a></b><ul><li>Command palette with Ctrl/⌘+K and /, in eight locales</li><li>Persian and Arabic normalization, typo tolerance and synonyms</li><li>Published content only, one index per region</li><li>Anonymous search analytics in Backstage</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/route.svg" width="26" height="26" alt="route icon" />&nbsp;<b><a href="docs/decisions/0051-migration-to-openfund.md">Migration to Openfund</a></b><ul><li>Proof of funded account and payouts reviewed, with no identity step (no KYC)</li><li>Single-use pass: normal price, funded-stage start</li><li>Private, encrypted evidence storage with retention</li><li>Editable firm list and rules</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/award.svg" width="26" height="26" alt="award icon" />&nbsp;<b><a href="docs/decisions/0050-openfund-premium-league.md">Openfund Premium League</a></b><ul><li>30-day demo competition with daily, maximum-loss and consistency rules</li><li>Email-verified registration, one entry per wallet</li><li>Frozen standings, owner-gated awards and review signals</li><li>Original prize artwork and rank badges</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/scale.svg" width="26" height="26" alt="scale icon" />&nbsp;<b><a href="docs/decisions/0054-funded-trader-agreement.md">Trading objectives</a></b><ul><li>Every objective with the real numbers of each plan and size</li><li>Cards link to their rulebook section</li><li>Wallet-signed funded-trader agreement</li><li>Worked pass and fail scenarios</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/flask.svg" width="26" height="26" alt="flask icon" />&nbsp;<b><a href="docs/decisions/0055-labs-limited-drops.md">Labs drops</a></b><ul><li>Numbered drops with limited inventory</li><li>Never oversold: reservations under a row lock</li><li>Rules shown are the rules enforced</li><li>Archive with the real number sold</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/sliders.svg" width="26" height="26" alt="sliders icon" />&nbsp;<b><a href="docs/backstage/OPERATIONS_GUIDE.md">Backstage operations</a></b><ul><li>Final-pass review and suspension decisions</li><li>Payment investigation, coupons, payouts</li><li>Partners, finance, risk board and audit</li><li>Owner re-authentication for privileged actions</li><li>Bug bounty rewards and a consent-only hall of fame</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/edit.svg" width="26" height="26" alt="edit icon" />&nbsp;<b><a href="docs/backstage/UNIVERSAL_VISUAL_EDITING.md">Editorial CMS</a></b><ul><li>Directus owns public editorial copy</li><li>Global CMS with a published snapshot fallback; retired regional notices excluded</li><li>Visual editing mapped to collection and field</li><li>Draft previews stay inside the editor</li><li>Financial collections are never editable</li></ul></td></tr>
@@ -182,8 +182,8 @@ evidence. A merge is not production until `/version` reports it.
 
 **Current status** (updated 2026-12-09; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
-- Latest official release: **v0.11.0** (`bb25f91`, 2026-12-08).
-- GLOBAL (Render) Web/API: last verified 2026-12-09, v0.11.0 `bb25f91`. Retired-region observations are historical in [docs/status](docs/status/README.md).
+- Latest official release: **v0.12.0** (`0bbfe4b`, 2026-12-09).
+- GLOBAL (Render) Web/API: last verified 2026-12-09, v0.12.0 `0bbfe4b`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
 - Desktop: Open Trade 0.0.4 published as the GitHub pre-release open-trade-v0.0.4 (unsigned experimental beta): macOS arm64 and x64 .dmg, Windows x64 .exe, Linux x64 AppImage and .deb from Open Trade desktop run 44895436607 on main 935d06f. All five files downloaded on 2026-11-21; each SHA-256 recomputed and matched GitHub's asset digest, sizes match. The attached SHA256SUMS.txt lists only the Windows installer. Not signed or notarized; not executed on a clean machine in this verification.
@@ -203,15 +203,15 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Website — gateway — Persian desktop | Website — gateway — English phone |
 | --- | --- |
-| ![Persian Openfund gateway with the solar-system hero and three actions (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.11.0/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.11.0 bb25f91)" width="260" /> |
+| ![Persian Openfund gateway with the solar-system hero and three actions (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.12.0/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.12.0 0bbfe4b)" width="260" /> |
 
 | Website — Arabic (Dastkhat Arabic) | Website — Persian (Dastkhat), light |
 | --- | --- |
-| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/challenges/fa-light-1440.png) |
+| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/challenges/fa-light-1440.png) |
 
 | Web Terminal — English | Web Terminal — Persian, light |
 | --- | --- |
-| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/prop-terminal/fa-light-1440.png) |
+| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/prop-terminal/fa-light-1440.png) |
 
 | Prop plans — Persian plan cards | Prop plans — English phone |
 | --- | --- |
@@ -219,11 +219,11 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Market intelligence — Market Heatmap | Market intelligence — Trade Radar |
 | --- | --- |
-| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/radar/fa-dark-1440.png) |
+| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/radar/fa-dark-1440.png) |
 
 | Trust and news — Smart contracts | Trust and news — Economic news (RTL) |
 | --- | --- |
-| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.11.0 bb25f91)](docs/assets/screenshots/v0.11.0/news-calendar/fa-dark-1440.png) |
+| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.12.0 0bbfe4b)](docs/assets/screenshots/v0.12.0/news-calendar/fa-dark-1440.png) |
 
 | Backstage — English overview | Backstage — Persian sign-in |
 | --- | --- |
@@ -235,7 +235,7 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Mobile — Persian terminal | Mobile — English Heatmap, light |
 | --- | --- |
-| <img src="docs/assets/screenshots/v0.11.0/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.11.0 bb25f91)" width="260" /> | <img src="docs/assets/screenshots/v0.11.0/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.11.0 bb25f91)" width="260" /> |
+| <img src="docs/assets/screenshots/v0.12.0/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.12.0 0bbfe4b)" width="260" /> | <img src="docs/assets/screenshots/v0.12.0/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.12.0 0bbfe4b)" width="260" /> |
 
 Curated from [docs/assets/gallery/gallery.json](docs/assets/gallery/gallery.json); provenance per image in the
 [screenshot manifest](docs/assets/screenshots/manifest.json); older capture sets are [archived](docs/reviews/_archive/readme-galleries/README.md).
@@ -304,6 +304,8 @@ flowchart TB
     Gains["Gains Network · catalog, candles, prices"]
     HL["Hyperliquid · prices and analytics"]
     GMX["GMX · oracle prices"]
+    DYDX["dYdX · indexer prices"]
+    LIGHTER["Lighter · order book prices"]
   end
   Oracle["Open Oracle · composite price per market"]
   Web -->|"REST, SSE (/api/oracle/*)"| API
@@ -314,6 +316,8 @@ flowchart TB
   Gains --> Oracle
   HL --> Oracle
   GMX --> Oracle
+  DYDX --> Oracle
+  LIGHTER --> Oracle
   Oracle -->|"usable composites only"| API
   API --> HL
 ```
@@ -392,11 +396,12 @@ Typography uses exactly two faces: **Ubuntu** (general/Latin) and
 [tech stack](docs/architecture/TECH_STACK.md); the typography policy and
 tokens are in the [design system](docs/design/DESIGN_SYSTEM.md#typography-and-font-tokens).
 
-The website and Backstage are built on **[UIkit](https://getuikit.com)**
+The website, Backstage and the terminal are built on **[UIkit](https://getuikit.com)**
 (MIT, pinned), themed with the same `--ds-*` tokens, so every page shares one
 set of buttons, cards, labels, forms, tables and tabs in both themes and in
 right-to-left Persian. New pages follow the [UIkit page standard](docs/design/UIKIT.md)
-([ADR 0081](docs/decisions/0081-uikit-component-framework.md)). The terminal
+([ADR 0081](docs/decisions/0081-uikit-component-framework.md),
+[ADR 0082](docs/decisions/0082-uikit-for-the-terminal.md)). Only the Vela chart
 and Open Chart keep their own trading UI.
 
 <!-- stack -->
@@ -454,10 +459,10 @@ Backend suites need a disposable database. Guides:
 
 ## <img src="docs/assets/readme/icons/tag.svg" width="30" height="30" alt="tag icon" /> Versioning and releases
 
-The current official platform release is **v0.11.0** (2026-12-08): Directus
-12.7 with the Open Innovation Grant licence, terminal market tabs and the new
-timeframe menu, the four-product home page, the Labs launch page, the migration
-request panel and Vela 0.11.2.
+The current official platform release is **v0.12.0** (2026-12-09): the
+website, Backstage and the terminal on UIkit, the terminal "More" menu fixed
+under its button, Journal errors in plain words, PostgreSQL 18, and CodeQL,
+Semgrep, Trivy and Dependency review as required checks on `main`.
 Tags are `vMAJOR.MINOR.PATCH`, allocated from Conventional Commits; Open Trade
 has its own `open-trade-vX.Y.Z` line. `/version` returns the deployed version,
 commit and whether the build is official; merging deploys nothing.
@@ -488,7 +493,7 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | 04 Production infrastructure | in progress | Config and CI delivered; deployed acceptance open |
 | 05 Advanced trading | planned | Execution and authentic depth have gates |
 | 06 Openfund Protocol | planned | Venue adapters, aggregation and routing |
-| 07 Ecosystem expansion | in progress | Open Trade and Open Bot candidates; Open Chart phase 2 in progress |
+| 07 Ecosystem expansion | in progress | Open Chart live; Open Trade and Open Bot candidates |
 
 <!-- /roadmap -->
 
@@ -503,7 +508,7 @@ summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
 | Authorization | Every record scoped to its owner on the server |
 | Payments | The chain verifier decides; the browser never does |
 | Browser | Strict Content Security Policy |
-| Scanning | Semgrep, Trivy, OSV-Scanner, OWASP ZAP baseline, gitleaks and dependency review in CI |
+| Scanning | CodeQL, Semgrep, Trivy, OSV-Scanner, OWASP ZAP baseline, gitleaks and dependency review in CI; CodeQL, Semgrep, Trivy, dependency review and the secret scans are required checks on `main` |
 | Operators | Named operator credentials with batched monitoring ([ADR 0076](docs/decisions/0076-operator-credentials-and-batched-monitoring.md)); owner step-up for money-moving admin actions ([ADR 0077](docs/decisions/0077-step-up-for-money-moving-admin-actions.md)) |
 | Operations reviews | The OPS series of the latest release ([reviews index](docs/reviews/README.md)), including price-outage halts (OPS N2); load figures there are local measurements, never production capacity |
 | On-chain records | Testnet only (Arbitrum Sepolia): certificate `0x848C…DE8C` and trade ledger `0x9A4f…B227` deployed; image and account contracts prepared, not deployed; no mainnet deployment and no audit ([ADR 0063](docs/decisions/0063-on-chain-certificates-and-trade-ledger.md), [ADR 0073](docs/decisions/0073-account-state-and-certificate-images.md)) |

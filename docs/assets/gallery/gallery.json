@@ -7,15 +7,15 @@
       "items": [
         {
           "label": "Persian desktop",
-          "path": "docs/assets/screenshots/v0.11.0/gateway/fa-dark-1440.png",
-          "alt": "Persian Openfund gateway with the solar-system hero and three actions (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/gateway/fa-dark-1440.png",
+          "alt": "Persian Openfund gateway with the solar-system hero and three actions (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         },
         {
           "label": "English phone",
-          "path": "docs/assets/screenshots/v0.11.0/gateway/en-dark-390.png",
-          "alt": "English Openfund gateway on a 390 px phone (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66",
+          "path": "docs/assets/screenshots/v0.12.0/gateway/en-dark-390.png",
+          "alt": "English Openfund gateway on a 390 px phone (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
           "width": 260
         }
       ]
@@ -25,15 +25,15 @@
       "items": [
         {
           "label": "Arabic (Dastkhat Arabic)",
-          "path": "docs/assets/screenshots/v0.11.0/challenges/ar-dark-1440.png",
-          "alt": "Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/challenges/ar-dark-1440.png",
+          "alt": "Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         },
         {
           "label": "Persian (Dastkhat), light",
-          "path": "docs/assets/screenshots/v0.11.0/challenges/fa-light-1440.png",
-          "alt": "Persian challenges page in Dastkhat, light theme (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/challenges/fa-light-1440.png",
+          "alt": "Persian challenges page in Dastkhat, light theme (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         }
       ]
     },
@@ -42,15 +42,15 @@
       "items": [
         {
           "label": "English",
-          "path": "docs/assets/screenshots/v0.11.0/prop-terminal/en-dark-1440.png",
-          "alt": "English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/prop-terminal/en-dark-1440.png",
+          "alt": "English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         },
         {
           "label": "Persian, light",
-          "path": "docs/assets/screenshots/v0.11.0/prop-terminal/fa-light-1440.png",
-          "alt": "Persian Prop trade workspace in Dastkhat, light theme (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/prop-terminal/fa-light-1440.png",
+          "alt": "Persian Prop trade workspace in Dastkhat, light theme (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         }
       ]
     },
@@ -79,15 +79,15 @@
       "items": [
         {
           "label": "Market Heatmap",
-          "path": "docs/assets/screenshots/v0.11.0/heatmap/en-dark-1440.png",
-          "alt": "Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/heatmap/en-dark-1440.png",
+          "alt": "Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         },
         {
           "label": "Trade Radar",
-          "path": "docs/assets/screenshots/v0.11.0/radar/fa-dark-1440.png",
-          "alt": "Persian Trade Radar with live Hyperliquid trades (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/radar/fa-dark-1440.png",
+          "alt": "Persian Trade Radar with live Hyperliquid trades (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         }
       ]
     },
@@ -96,15 +96,15 @@
       "items": [
         {
           "label": "Smart contracts",
-          "path": "docs/assets/screenshots/v0.11.0/smart-contracts/en-dark-1440.png",
-          "alt": "Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/smart-contracts/en-dark-1440.png",
+          "alt": "Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         },
         {
           "label": "Economic news (RTL)",
-          "path": "docs/assets/screenshots/v0.11.0/news-calendar/fa-dark-1440.png",
-          "alt": "Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66"
+          "path": "docs/assets/screenshots/v0.12.0/news-calendar/fa-dark-1440.png",
+          "alt": "Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5"
         }
       ]
     },
@@ -147,16 +147,16 @@
       "items": [
         {
           "label": "Persian terminal",
-          "path": "docs/assets/screenshots/v0.11.0/prop-terminal/fa-dark-390.png",
-          "alt": "Persian mobile Prop terminal at 390 px (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66",
+          "path": "docs/assets/screenshots/v0.12.0/prop-terminal/fa-dark-390.png",
+          "alt": "Persian mobile Prop terminal at 390 px (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
           "width": 260
         },
         {
           "label": "English Heatmap, light",
-          "path": "docs/assets/screenshots/v0.11.0/heatmap/en-light-390.png",
-          "alt": "English Market Heatmap on a 390 px phone, light theme (v0.11.0 bb25f91)",
-          "sourceSha": "bb25f91006ca5a935a2958d2bdec51f10955af66",
+          "path": "docs/assets/screenshots/v0.12.0/heatmap/en-light-390.png",
+          "alt": "English Market Heatmap on a 390 px phone, light theme (v0.12.0 0bbfe4b)",
+          "sourceSha": "0bbfe4bfd410d6586ac8c6434e66f093895b83c5",
           "width": 260
         }
       ]

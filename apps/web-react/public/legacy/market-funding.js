@@ -82,7 +82,7 @@
     const ranges = ['1d', '1w', '1m', '3m'], intervals = ['1h', '4h', '1d'];
     const msOf = { '1d': 864e5, '1w': 6048e5, '1m': 2592e6, '3m': 7776e6, '1h': 36e5, '4h': 144e5 };
     const avail = (h && h.available) || {};
-    const chip = (group, value, label, disabled, title) => `<button type="button" class="fund-chip" data-fund-${group}="${value}" aria-pressed="${ST[group] === value}"${disabled ? ' disabled aria-disabled="true"' : ''}${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</button>`;
+    const chip = (group, value, label, disabled, title) => `<button type="button" class="uk-button uk-button-default uk-button-small fund-chip" data-fund-${group}="${value}" aria-pressed="${ST[group] === value}"${disabled ? ' disabled aria-disabled="true"' : ''}${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</button>`;
     const fromNote = h && h.availableFrom ? `${T('fund.availableFrom')} ${day(h.availableFrom)}` : T('fund.noSamples');
     host.innerHTML = `
       <div class="fund-cards">
