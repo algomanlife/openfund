@@ -31,7 +31,7 @@ The application's own security model (SIWE, sessions, authorization) is in
 | Dependabot alerts | Off | **On** | Settings → Code security |
 | Dependabot security updates | Off (although the dependency policy assumed them) | **On** | Settings → Code security |
 | Dependabot version updates | On (weekly, grouped, no majors) | On | `.github/dependabot.yml` |
-| Dependency review on pull requests | Off | **On** for every pull request; to be listed as required once this change is on `main` | `dependency-review.yml` |
+| Dependency review on pull requests | Off | **On** for every pull request; required check on `main` since 2026-12-09 | `dependency-review.yml` |
 | CodeQL code scanning | Off | **On** (default setup: Actions, JavaScript/TypeScript, Python) | Settings → Code security |
 | Default `GITHUB_TOKEN` permission | Read | Read | Settings → Actions |
 | Actions may approve pull requests | No | No | Settings → Actions |

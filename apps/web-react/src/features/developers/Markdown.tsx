@@ -28,7 +28,7 @@ function CodeBlock({ code, copyLabel, copiedLabel }: { code: string; copyLabel: 
   const [done, setDone] = useState(false)
   return <div className="dd-code">
     <pre dir="ltr"><code>{code}</code></pre>
-    <button type="button" className="dd-copy" onClick={async () => {
+    <button type="button" className="uk-button uk-button-default uk-button-small dd-copy" onClick={async () => {
       try { await navigator.clipboard.writeText(code); setDone(true); setTimeout(() => setDone(false), 1600) } catch { /* the code stays selectable */ }
     }}>{done ? copiedLabel : copyLabel}<span className="sr-only" aria-live="polite">{done ? copiedLabel : ''}</span></button>
   </div>

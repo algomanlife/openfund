@@ -120,7 +120,7 @@ export default function SearchPalette({ locale, initialQuery = '', onClose }: { 
           aria-activedescendant={options.length ? optionId(Math.min(active, options.length - 1)) : undefined}
           aria-label={t(c.placeholder)} placeholder={t(c.placeholder)} value={query} maxLength={120}
           onChange={e => setQuery(e.target.value)} />
-        <button type="button" className="of-search-close" onClick={onClose} aria-label={t(c.close)}>
+        <button type="button" className="uk-close of-search-close" onClick={onClose} aria-label={t(c.close)}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </div>
@@ -130,7 +130,7 @@ export default function SearchPalette({ locale, initialQuery = '', onClose }: { 
         <ul id={listId} role="listbox" aria-label={t(c.dialog)} className="of-search-list">
           {recentMode && recent.length > 0 && <li role="presentation" className="of-search-group">
             <div className="of-search-group-head"><span id={`${listId}-recent`}>{t(c.recent)}</span>
-              <button type="button" className="of-search-clear" onClick={() => { clearRecentSearches(); setRecent([]); input.current?.focus() }}>{t(c.clearRecent)}</button></div>
+              <button type="button" className="uk-close of-search-clear" onClick={() => { clearRecentSearches(); setRecent([]); input.current?.focus() }}>{t(c.clearRecent)}</button></div>
             <ul role="group" aria-labelledby={`${listId}-recent`}>
               {recent.map(r => option(`r:${r}`, <><svg className="of-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0-9-9M3 4v5h5M12 7v5l3 2" /></svg><span className="of-search-title">{r}</span></>, () => setQuery(r)))}
             </ul>

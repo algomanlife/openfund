@@ -99,7 +99,7 @@ test('the terminal pages use UIkit controls', () => {
   const missing = []
   for (const file of walk(path.join(app, 'src/features/terminal')).filter(f => f.endsWith('.tsx') && !f.endsWith('TradingPages.tsx'))) {
     const src = fs.readFileSync(file, 'utf8')
-    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:[^>]|=>)*?)(\/?)>/g)) {
+    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:=>|[^>])*?)(\/?)>/g)) {
       const attrs = m[2]
       if (/\buk-[a-z]/.test(attrs) || /\brole=/.test(attrs) || BRAND.test(attrs) || /type="hidden"|\bhidden\b/.test(attrs)) continue
       const before = src.slice(Math.max(0, m.index - 400), m.index)
@@ -108,6 +108,32 @@ test('the terminal pages use UIkit controls', () => {
     }
   }
   assert.deepEqual(missing, [], 'add uk-button / uk-input / uk-select / uk-textarea / uk-table (docs/design/UIKIT.md)')
+})
+
+test('every website page uses UIkit controls', () => {
+  /* the same rule as the terminal pages, for the whole site: every button,
+     field, select and table carries a UIkit class. Exceptions, each an
+     Openfund brand control (docs/design/UIKIT.md): the wallet chips and
+     wallet list, heatmap and market tiles, the contact department cards,
+     the guide play button and step dots, the home sound toggle, the search
+     trigger, the language panel, the drawer theme and accordion controls,
+     the community buttons, disclosure toggles (aria-expanded + aria-controls),
+     screen-reader-only tables, and the Directus editor chrome in cms/. */
+  const BRAND = /\b(rk-chip|of-hm-tile|of-hm-ghead|mk-card|co-dept-select|of-guide-play|solar-sound|of-search-trigger|of-language-select|of-drawer-theme|of-drawer-accordion|of-tag|mega-tile|of-terminal-menu-trigger|of-guide-entry|of-daynight|of-calendar-day)\b|data-wallet-id=|aria-current=|className=\{className\}/
+  const missing = []
+  for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.tsx') && !/\/(open-chart|cms)\//.test(f) && !f.endsWith('TradingPages.tsx'))) {
+    const src = fs.readFileSync(file, 'utf8')
+    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:=>|[^>])*?)(\/?)>/g)) {
+      const attrs = m[2]
+      if (/\buk-[a-z]/.test(attrs) || /\brole=/.test(attrs) || BRAND.test(attrs) || /type="(hidden|range|file)"|\bhidden\b/.test(attrs)) continue
+      if (/aria-expanded=/.test(attrs) && /aria-controls=/.test(attrs)) continue
+      const before = src.slice(Math.max(0, m.index - 400), m.index)
+      if (/className="sr-only"[^<]*>\s*$/.test(before)) continue
+      if (/of-(segmented|journal-nav|calendar-grid|tabs|plan-sizes|settings-options)\b[^<]*>\s*(\{[^}]*\}\s*)?$/.test(before) || /(of-segmented|of-journal-nav|of-calendar-grid|of-tabs)\b/.test(before.slice(before.lastIndexOf('className')))) continue
+      missing.push(`${path.relative(app, file)}:${src.slice(0, m.index).split('\n').length} <${m[1]}>`)
+    }
+  }
+  assert.deepEqual(missing, [], 'add uk-button / uk-close / uk-icon-button / uk-input / uk-select / uk-table (docs/design/UIKIT.md)')
 })
 
 /* Brand components UIkit has no equivalent for (reviewed 2026-12-08). Every
@@ -126,7 +152,21 @@ const BRAND_COMPONENTS = new Set([
   'features/terminal/terminal.css of-product-badge',          // terminal header product pill with live pulse (ADR 0082)
   'features/terminal/trial-activation.css of-flow-badge',     // animated activation progress/check artwork (ADR 0082)
 ])
-const OUTSIDE = [/\/features\/terminal\/workspace\.css$/, /\/features\/(news|guide)\//, /\/features\/open-chart\//, /\/features\/radar\//, /\/pages\/portfolio/, /\/features\/purchase\/purchase\.css/, /\/styles\/uikit\//, /\/features\/campaign\//, /\/features\/ticker\//]
+/* only the Vela-facing trading frame layout, Open Chart and the generated theme */
+const OUTSIDE = [/\/features\/terminal\/workspace\.css$/, /\/features\/open-chart\//, /\/styles\/uikit\//]
+test('the trading workspace frame loads UIkit and uses its controls (ADR 0082)', () => {
+  const pages = read('src/features/terminal/TradingPages.tsx')
+  assert.match(pages, /import uikitHref from "\.\.\/\.\.\/styles\/uikit\/uikit\.css\?url"/)
+  assert.match(pages, /@layer openfund-reset, base, uikit, vela;/, 'UIkit sits above the frame reset and below Vela')
+  assert.match(read('public/legacy/terminal.css'), /@layer openfund-reset, base, uikit, vela;/)
+  const body = read('src/pages/terminal-body.html')
+  for (const id of ['submit-order', 'review-confirm', 'review-cancel', 'confirm-ok', 'confirm-cancel', 'sltp-save', 'sltp-cancel', 'of-collateral', 'of-qty', 'of-sl', 'of-tp'])
+    assert.match(body, new RegExp(`class="uk-(button|input)[^"]*"[^>]*id="${id}"`), `#${id} uses a UIkit class`)
+  assert.equal((body.match(/<table class="uk-table/g) || []).length, (body.match(/<table\b/g) || []).length, 'every account table is a uk-table')
+  const js = read('public/legacy/terminal.js')
+  assert.doesNotMatch(js, /<button class="act-btn/, 'row actions are UIkit buttons')
+})
+
 test('no page defines its own card, button, label or field', () => {
   const found = new Set()
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !OUTSIDE.some(r => r.test(f)))) {

@@ -149,7 +149,7 @@ export default function InboxPage() {
         <button className="uk-button uk-button-text of-profile-plainbtn" type="button" onClick={() => { setOpen(null); setThread(null) }}>{t('بستن', 'Close')}</button>
       </div>
       <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{thread.body}</p>
-      {thread.nextBefore != null && <button disabled={busy} type="button" onClick={() => void openThread(open, thread.nextBefore!)}>
+      {thread.nextBefore != null && <button className="uk-button uk-button-default uk-button-small" disabled={busy} type="button" onClick={() => void openThread(open, thread.nextBefore!)}>
         {t('پیام‌های قدیمی‌تر', 'Older messages')}
       </button>}
       <ol>{thread.messages.map(item => <li key={item.sequence}>

@@ -2550,10 +2550,10 @@ function renderBottom(){
       <td class="r num down" title="Simplified estimate">${fmt.price(p.liq, d)}</td>
       <td class="r num">${p.sl ? fmt.price(p.sl, d) : '—'} / ${p.tp ? fmt.price(p.tp, d) : '—'}</td>
       <td>
-        <button class="act-btn" ${tp.canTrade===false?'disabled':''} data-close="${p.id}">${t('act.close')}</button>
-        <button class="act-btn" ${tp.canTrade===false?'disabled':''} data-sltp="${p.id}">${t('act.sltp')}</button>
-        <button class="act-btn" data-detail="${p.id}">${t('act.details')}</button>
-        <button class="act-btn act-share" data-share="${p.id}">${t('act.share')}</button>
+        <button class="uk-button uk-button-default uk-button-small act-btn" ${tp.canTrade===false?'disabled':''} data-close="${p.id}">${t('act.close')}</button>
+        <button class="uk-button uk-button-default uk-button-small act-btn" ${tp.canTrade===false?'disabled':''} data-sltp="${p.id}">${t('act.sltp')}</button>
+        <button class="uk-button uk-button-default uk-button-small act-btn" data-detail="${p.id}">${t('act.details')}</button>
+        <button class="uk-button uk-button-default uk-button-small act-btn act-share" data-share="${p.id}">${t('act.share')}</button>
       </td></tr>`;
   }).join('') || emptyRow(12, t('empty.positions')));
   patchBody($('tb-orders'), st.orders.map(o => {
@@ -2567,7 +2567,7 @@ function renderBottom(){
       <td class="r num">${fmt.price(o.trigger, d)}</td>
       <td><span class="tag lime">${t('tag.pending')}</span></td>
       <td class="num">${fmt.dt(o.createdAt / 1000)}</td>
-      <td><button class="act-btn danger" ${tp.canTrade===false?'disabled':''} data-cancel="${o.id}">${t('act.cancel')}</button></td>
+      <td><button class="uk-button uk-button-danger uk-button-small act-btn danger" ${tp.canTrade===false?'disabled':''} data-cancel="${o.id}">${t('act.cancel')}</button></td>
     </tr>`;
   }).join('') || emptyRow(8, t('empty.orders')));
   patchBody($('tb-history'), st.history.map(h => {
@@ -2582,7 +2582,7 @@ function renderBottom(){
       <td class="r num">${fmt.price(h.price, d)}</td>
       <td><span class="tag ${cls}">${tp.readOnly ? h.result : t('res.' + h.result)}</span></td>
       <td class="num">${fmt.dt(h.time / 1000)}</td>
-      <td>${h.realized != null && Number.isFinite(h.realized) ? `<button class="act-btn act-share" data-share-history="${h.id}">${t('act.share')}</button>` : ''}</td>
+      <td>${h.realized != null && Number.isFinite(h.realized) ? `<button class="uk-button uk-button-default uk-button-small act-btn act-share" data-share-history="${h.id}">${t('act.share')}</button>` : ''}</td>
     </tr>`;
   }).join('') || emptyRow(8, t('empty.history')));
   patchBody($('tb-fills'), st.fills.map(f => {
@@ -2735,7 +2735,7 @@ function wireRowActions(){
     confirmDialog(t('cf.close'), t('cf.closeTxt'), () => {
       const fraction = partial ? Number($('close-fraction').value) : 1;
       (async () => { try { await tp.closePosition(b.dataset.close, fraction); } catch(e){ toast(String(e.message || e), 'error'); } renderBottom(); renderAccount(); })();
-    }, null, partial ? `<label>${L('مقدار بستن پوزیشن', 'Position to close')} <select id="close-fraction"><option value="1">100%</option><option value="0.5">50%</option><option value="0.25">25%</option></select></label>` : null);
+    }, null, partial ? `<label>${L('مقدار بستن پوزیشن', 'Position to close')} <select class="uk-select uk-form-small" id="close-fraction"><option value="1">100%</option><option value="0.5">50%</option><option value="0.25">25%</option></select></label>` : null);
       return;
     }
     if (b.matches('[data-cancel]')) {
@@ -3067,7 +3067,7 @@ function boot(){
     /* refresh 24h stats periodically */
     setInterval(() => { if (S.marketId) loadStats24(); }, 60000);
   }).catch(err => {
-    chartOverlay(`<b>${t('boot.failed')}</b><br>${esc(String(err && err.message || err))}<br><button class="ghost-btn" onclick="location.reload()">${t('boot.retry')}</button>`);
+    chartOverlay(`<b>${t('boot.failed')}</b><br>${esc(String(err && err.message || err))}<br><button class="uk-button uk-button-default ghost-btn" onclick="location.reload()">${t('boot.retry')}</button>`);
     $('sb-tick').innerHTML = `<i class="dot dot-info"></i> ${t('sb.reconnecting')}`;
     setTimeout(() => boot(), 8000);
   });

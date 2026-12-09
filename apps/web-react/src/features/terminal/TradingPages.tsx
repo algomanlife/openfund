@@ -5,6 +5,9 @@ import { useSession } from "../../session/useOpenfundSession";
 import { useAccount } from "wagmi";
 import terminalTemplate from "../../pages/terminal-body.html?raw";
 import { BRAND_WORDMARK, withBrandWordmark } from "../../brand/wordmark";
+/* UIkit in the trading frame too (ADR 0082): the built, hashed stylesheet,
+   linked rather than inlined because it is ~250 KB */
+import uikitHref from "../../styles/uikit/uikit.css?url";
 import workspaceStyles from "./workspace.css?raw";
 import calendarStyles from "../news/calendar.css?raw";
 import arrowStyles from "../../ui/dir-arrow.css?raw";
@@ -180,10 +183,10 @@ const QUICK_TRADE_MARKUP = `
 <div class="qt-panel" id="qt-panel" role="group" aria-labelledby="qt-title" hidden>
   <div class="qt-head">
     <b id="qt-title" class="qt-title"></b>
-    <button type="button" class="qt-close" id="qt-close" aria-label="Close">×</button>
+    <button type="button" class="uk-icon-button qt-close" id="qt-close" aria-label="Close">×</button>
   </div>
   <label class="qt-field"><span data-i18n="qt.amount">Amount (USD)</span>
-    <input id="qt-amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr"></label>
+    <input class="uk-input uk-form-small" id="qt-amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr"></label>
   <div class="qt-chips" id="qt-chips" role="group">
     <button type="button" data-pct="25">25%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="100">100%</button>
   </div>
@@ -198,7 +201,7 @@ const QUICK_TRADE_MARKUP = `
   </dl>
   <p class="qt-note" id="qt-note" data-i18n="qt.note"></p>
   <p class="qt-err" id="qt-err" role="alert" hidden></p>
-  <button type="button" class="submit long" id="qt-submit"></button>
+  <button type="button" class="uk-button uk-button-primary submit long" id="qt-submit"></button>
 </div>`;
 function workspaceMarkup(locale: AppLocale) {
   const template = document.createElement("template");
@@ -286,7 +289,7 @@ function workspaceMarkup(locale: AppLocale) {
   const retry = document.createElement("button");
   retry.type = "button";
   retry.id = "account-retry";
-  retry.className = "ghost-btn";
+  retry.className = "uk-button uk-button-default uk-button-small ghost-btn";
   retry.textContent = "↻";
   retry.setAttribute("aria-label", pick(locale, 'تازه‌سازی حساب', 'Refresh account'));
   retry.onclick = null;
@@ -297,7 +300,7 @@ function workspaceMarkup(locale: AppLocale) {
   walletEmpty.id = "bt-wallet-empty";
   walletEmpty.className = "wallet-empty";
   walletEmpty.hidden = true;
-  walletEmpty.innerHTML = '<img src="assets/wallet-empty.svg" width="240" height="160" alt="" decoding="async"><p id="bt-wallet-empty-text"></p><button type="button" id="bt-wallet-connect" class="wallet-empty-btn"></button>';
+  walletEmpty.innerHTML = '<img src="assets/wallet-empty.svg" width="240" height="160" alt="" decoding="async"><p id="bt-wallet-empty-text"></p><button type="button" id="bt-wallet-connect" class="uk-button uk-button-primary wallet-empty-btn"></button>';
   template.content.querySelector("#bt-empty")?.after(walletEmpty);
   return template.innerHTML;
 }
@@ -412,7 +415,7 @@ export function SharedTradingTerminal() {
        logic itself is the external legacy/react-boot.js so the strict
        script-src 'self' CSP holds for the whole terminal */
     const bootData = safe({ locale, product, translations, logos: symbolLogos });
-    return `<!doctype html><html lang="${locale}" dir="${dirOf(locale)}" data-brand-wordmark="${BRAND_WORDMARK}" data-theme="${document.documentElement.dataset.theme || "dark"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><style>html{color-scheme:only dark}html[data-theme="light"]{color-scheme:only light}</style><base href="${base}"><link rel="stylesheet" href="${versioned("legacy/terminal.css")}"><link rel="stylesheet" href="${versioned("legacy/chart-shared.css")}"><style>${workspaceStyles}\n${calendarStyles}\n${arrowStyles}</style></head><body data-layout="${bootLayout.current}"><script type="application/json" id="of-boot-data">${bootData}</script>${workspaceMarkup(locale)}<script src="${versioned("legacy/react-boot.js")}"></script>${["legacy/gains-adapter.js", "legacy/chart-workspace.js", "assets/vela-workspace.global.min.js", "legacy/vela-bridge.js", "legacy/timeframe-menu.js", "legacy/terminal-data.js", "legacy/market-depth.js", "legacy/share-card.js", "legacy/terminal-locales.js", "legacy/numeric-input.js", "legacy/position-overlay.js", "legacy/prop-leverage.js", "legacy/position-sizing.js", "legacy/economic-calendar.js", "legacy/terminal.js", "legacy/market-funding.js", "legacy/visual-editing.js"].map((src) => `<script src="${versioned(src)}"></script>`).join("")}</body></html>`;
+    return `<!doctype html><html lang="${locale}" dir="${dirOf(locale)}" data-brand-wordmark="${BRAND_WORDMARK}" data-theme="${document.documentElement.dataset.theme || "dark"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><style>@layer openfund-reset, base, uikit, vela;html{color-scheme:only dark}html[data-theme="light"]{color-scheme:only light}</style><base href="${base}"><link rel="stylesheet" href="${uikitHref}"><link rel="stylesheet" href="${versioned("legacy/terminal.css")}"><link rel="stylesheet" href="${versioned("legacy/chart-shared.css")}"><style>${workspaceStyles}\n${calendarStyles}\n${arrowStyles}</style></head><body data-layout="${bootLayout.current}"><script type="application/json" id="of-boot-data">${bootData}</script>${workspaceMarkup(locale)}<script src="${versioned("legacy/react-boot.js")}"></script>${["legacy/gains-adapter.js", "legacy/chart-workspace.js", "assets/vela-workspace.global.min.js", "legacy/vela-bridge.js", "legacy/timeframe-menu.js", "legacy/terminal-data.js", "legacy/market-depth.js", "legacy/share-card.js", "legacy/terminal-locales.js", "legacy/numeric-input.js", "legacy/position-overlay.js", "legacy/prop-leverage.js", "legacy/position-sizing.js", "legacy/economic-calendar.js", "legacy/terminal.js", "legacy/market-funding.js", "legacy/visual-editing.js"].map((src) => `<script src="${versioned(src)}"></script>`).join("")}</body></html>`;
   }, [cms, product, locale]);
   return (
     <>

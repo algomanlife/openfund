@@ -157,9 +157,9 @@ function Calendar({ days, fa }: { days: { date: string; netPnl: number; trades: 
   return (
     <div className="pf-cal-full">
       <div className="pf-cal-nav">
-        <button onClick={() => setMonth(new Date(Date.UTC(y, mo - 2, 1)).toISOString().slice(0, 7))}>◀</button>
+        <button className="uk-icon-button" onClick={() => setMonth(new Date(Date.UTC(y, mo - 2, 1)).toISOString().slice(0, 7))}>◀</button>
         <h3>{monthLabel}</h3>
-        <button onClick={() => setMonth(new Date(Date.UTC(y, mo, 1)).toISOString().slice(0, 7))}>▶</button>
+        <button className="uk-icon-button" onClick={() => setMonth(new Date(Date.UTC(y, mo, 1)).toISOString().slice(0, 7))}>▶</button>
       </div>
       <div className="pf-cal-dow">
         {(fa ? ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']).map(d => <span key={d}>{d}</span>)}
@@ -365,7 +365,7 @@ export default function Portfolio() {
               ['reports', t('گزارش‌ها', 'Reports'), '◔'],
               ['journal', t('ژورنال', 'Journal'), '✎'],
             ] as const).map(([id, label, icon]) => (
-              <button key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id as typeof tab)}>
+              <button key={id} className={'uk-button uk-button-default uk-button-small ' + (tab === id ? 'active' : '')} onClick={() => setTab(id as typeof tab)}>
                 <span className="ic">{icon}</span>
                 <span className="lb">{label}</span>
               </button>
@@ -537,7 +537,7 @@ export default function Portfolio() {
       {detail && (
         <div className="pf-overlay" onClick={e => e.target === e.currentTarget && setDetail(null)}>
           <dialog open className="pf-detail" dir={fa ? 'rtl' : 'ltr'}>
-            <button className="dialog-close" onClick={() => setDetail(null)}>×</button>
+            <button className="uk-close dialog-close" onClick={() => setDetail(null)}>×</button>
             <h2>{detail.trade.symbol} · {fmtUsd(detail.trade.netPnl)}</h2>
             <div className="pf-detail-grid">
               <Row k={t('شناسه', 'ID')} v={detail.trade.ofPositionId.slice(0, 8) + '…'} />
@@ -590,7 +590,7 @@ function BucketTable({ title, rows, fa }: { title: string; rows: any[]; fa: bool
   return (
     <div className="pf-bucket">
       <h3>{title}</h3>
-      <table><tbody>
+      <table className="uk-table uk-table-divider uk-table-small"><tbody>
         {rows.map((b: any) => (
           <tr key={b.key}><td>{b.key}</td><td className="num">{b.trades}</td>
             <td className={`num ${tone(b.netPnl)}`}>{fmtUsd(b.netPnl)}</td><td className="num">{fmtPct(b.winRate)}</td></tr>

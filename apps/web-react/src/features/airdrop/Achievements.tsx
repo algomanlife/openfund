@@ -139,7 +139,7 @@ export default function Achievements({ locale }: { locale: Locale }) {
             <label>{t(c.links)}<textarea className="uk-textarea" dir="ltr" rows={3} required value={draft} onChange={e => setDraft(e.target.value)} /></label>
             {error && <p className="ad-error" role="alert">{error}</p>}
             <div className="ad-actions"><button className="uk-button uk-button-primary button" disabled={busy}>{t(c.send)}</button>
-              <button type="button" className="text-link" onClick={() => setOpen(null)}>{t(c.cancel)}</button></div>
+              <button type="button" className="uk-button uk-button-text text-link" onClick={() => setOpen(null)}>{t(c.cancel)}</button></div>
           </form>}
         </div>
       </li>

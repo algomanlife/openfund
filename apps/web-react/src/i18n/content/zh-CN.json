@@ -4899,5 +4899,16 @@
   "Sale ends in": "距销售结束",
   "Sale opens in": "距销售开始",
   "Seconds": "秒",
-  "Your firm": "你当前的公司"
+  "Your firm": "你当前的公司",
+  "No trading account was found here. Choose an account, or activate the Free Trial.": "此处未找到交易账户。请选择一个账户，或激活免费试用。",
+  "This account is permanently disabled and is read-only.": "此账户已被永久停用，仅可查看。",
+  "This trade was not found.": "未找到此交易。",
+  "This trade is not available for a journal entry.": "此交易无法用于日志条目。",
+  "This entry was not found.": "未找到此条目。",
+  "This entry changed elsewhere. Refresh and try again.": "此条目已在其他地方被修改。请刷新后重试。",
+  "This entry changed or was removed. Refresh and try again.": "此条目已被修改或删除。请刷新后重试。",
+  "The entry is not valid.": "该条目无效。",
+  "The date is not valid.": "日期无效。",
+  "The tags are not valid.": "标签无效。",
+  "Use the Gains records for this product.": "此产品请使用 Gains 记录。"
 }

@@ -46,6 +46,8 @@ export function kit(node) {
   if (node.localName === 'a' && has('button')) add('uk-button', 'uk-button-default')
   if (has('panel')) add('uk-card', 'uk-card-default')
   if (has('badge')) add('uk-label')
+  /* feedback and error lines are UIkit alerts; an empty one stays hidden (style.css) */
+  if (node.getAttribute('role') === 'alert' || has('result')) add('uk-alert', ...(has('problems') ? ['uk-alert-danger'] : []))
   return node
 }
 

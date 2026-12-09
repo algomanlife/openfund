@@ -7,8 +7,8 @@ motion value through the existing `--ds-*` tokens, so the site keeps its look.
 Decision record: [ADR 0081](../decisions/0081-uikit-component-framework.md).
 
 **Scope:** the website, Backstage and the terminal (ADR 0082): the terminal
-pages (dashboard, accounts, journal, analytics, portfolio) and, in phase 2,
-the trading workspace around the chart. **Out of scope:** the Vela chart itself
+pages (dashboard, accounts, journal, analytics, portfolio) and the trading
+workspace frame around the chart. **Out of scope:** the Vela chart itself
 (canvas, chart toolbar, timeframe menu, drawing tools) and the Open Chart
 product. A test fails if a `uk-` class appears in those files.
 
@@ -51,6 +51,8 @@ card, badge, button or input style in feature CSS.
 | Default | `uk-button uk-button-default` | Outline buttons: cancel, back, secondary actions |
 | Danger | `uk-button uk-button-danger` | Remove, withdraw, revoke |
 | Text | `uk-button uk-button-text` | Inline actions inside text |
+| Close | `uk-close` | Close and clear buttons (×) on dialogs, drawers, notices and search fields |
+| Icon | `uk-icon-button` | Icon-only actions: copy, refresh, previous/next month |
 
 Add `uk-button-small` for dense rows and `uk-width-1-1` for full width.
 Every button is at least 44 px tall; small buttons are 34 px, and 44 px again on
@@ -143,6 +145,14 @@ listed in `BRAND_COMPONENTS` in `apps/web-react/test/uikit.test.mjs`:
 `mega-badge`, `of-search-field`, `of-language-select`, `rk-chip`, `of-dn-pill`.
 Adding one needs a reason in the pull request.
 
+`npm run test:uikit` checks every button, field, select and table on the site
+(not only the terminal). Besides the components above, these controls are
+Openfund's own and are named in that test: the wallet chips and wallet list,
+heatmap and market tiles, the guide play button and step dots, the home sound
+toggle, the search trigger, the drawer theme and accordion controls,
+disclosure toggles (`aria-expanded` with `aria-controls`), screen-reader-only
+tables and the Directus editor chrome in `src/cms/`.
+
 ## Backstage
 
 `kit(node)` in `apps/backstage/operations/public/app.js` adds UIkit classes
@@ -182,3 +192,10 @@ errors are `uk-alert uk-alert-danger`, status tags are `uk-label`, tables are
 `role=tab`/`role=radio`) keep their own rules. `npm run test:uikit` checks
 that every other button, field, select and table in `src/features/terminal`
 carries a UIkit class.
+
+The trading workspace frame links the same built `uikit.css` (layer order
+`openfund-reset, base, uikit, vela`) and `workspace.css` maps the terminal
+palette onto the `--ds-*` tokens. Order fields are `uk-input uk-form-small`,
+account tables are `uk-table`, dialog and row actions are `uk-button`
+(`uk-button-small` in table rows, `uk-button-danger` for cancel). Segmented
+order controls and panel tabs keep their own rules.

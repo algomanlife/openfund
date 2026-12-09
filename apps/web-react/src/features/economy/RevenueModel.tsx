@@ -145,11 +145,11 @@ export default function RevenueModel() {
         <p className="econ-source">{t('Marketing programs are acquisition costs, not revenue:', 'برنامه‌های بازاریابی هزینهٔ جذب‌اند، نه درآمد:')[locale]} {PROGRAMS.map(([name, route], i) => <span key={route + i}>{i ? ' · ' : ''}<Link className="text-link" to={`/${locale}/${route}`}>{name[locale]}</Link></span>)}</p>
       </section>
       <section className="econ-section" id="execution"><div className="section-top"><div><span className="eyebrow">03 / {t('EXECUTION GUARANTEE', 'تضمین اجرا')[locale]}</span><h2>{t('Nothing lost to friction.', 'هیچ چیز به خاطر اصطکاک از دست نمی‌رود.')[locale]}</h2></div></div>
-        <div className="info-table-wrap"><table><tbody>{GUARANTEE.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
+        <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small"><tbody>{GUARANTEE.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
         <p className="econ-source">{t('Spread is zero on every market, and stop-loss and take-profit orders fill at their exact levels; the published commission is the only trading charge.', 'اسپرد در همهٔ بازارها صفر است و حد ضرر و حد سود دقیقاً روی سطح خود اجرا می‌شوند؛ کمیسیون منتشرشده تنها هزینهٔ معامله است.')[locale]}</p>
       </section>
       <section className="econ-section" id="terms"><div className="section-top"><div><span className="eyebrow">04 / {t('DEFINITIONS', 'تعاریف')[locale]}</span><h2>{t('Simulated is not real.', 'شبیه‌سازی، واقعی نیست.')[locale]}</h2></div></div>
-        <div className="info-table-wrap"><table><tbody>{TERMS.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
+        <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small"><tbody>{TERMS.map(([term, body]) => <tr key={term.en}><th scope="row">{term[locale]}</th><td>{body[locale]}</td></tr>)}</tbody></table></div>
       </section>
       <section className="econ-section" id="flows"><div className="section-top"><div><span className="eyebrow">05 / {t('REVENUE, COSTS & RESERVES', 'درآمد، هزینه و ذخایر')[locale]}</span><h2>{t('Where each dollar goes.', 'هر دلار کجا می‌رود.')[locale]}</h2></div></div>
         <div className="econ-grid three">

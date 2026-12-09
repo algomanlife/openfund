@@ -60,7 +60,7 @@ export default function CouncilWorkspace() {
 
               <section className="gv-section"><h2>{t('Previous decisions', 'تصمیم‌های قبلی')}</h2>
                 {w.history.length === 0 ? <p>{t('No finalised decisions yet.', 'هنوز تصمیم نهایی‌ای نیست.')}</p>
-                  : <div className="info-table-wrap gv-table-wrap"><table><thead><tr><th scope="col">OFP</th><th scope="col">{t('Title', 'عنوان')}</th><th scope="col">{t('Outcome', 'نتیجه')}</th><th scope="col">{t('Your vote', 'رأی تو')}</th></tr></thead>
+                  : <div className="info-table-wrap gv-table-wrap"><table className="uk-table uk-table-divider uk-table-small"><thead><tr><th scope="col">OFP</th><th scope="col">{t('Title', 'عنوان')}</th><th scope="col">{t('Outcome', 'نتیجه')}</th><th scope="col">{t('Your vote', 'رأی تو')}</th></tr></thead>
                     <tbody>{w.history.map(h => <tr key={h.ofpId + h.decidedAt}><th scope="row">{h.ofpId}</th><td>{h.title}</td><td>{h.outcome}</td><td>{h.myChoice ? VOTE_LABEL[h.myChoice]?.[locale] : '—'}</td></tr>)}</tbody></table></div>}
               </section>
 

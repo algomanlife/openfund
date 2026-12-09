@@ -55,9 +55,9 @@ export default function SearchPage() {
         <label className="of-search-field">
           <svg className="of-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d={SEARCH_ICON} /></svg>
           <span className="sr-only">{t(c.placeholder)}</span>
-          <input type="search" value={draft} maxLength={120} placeholder={t(c.placeholder)} onChange={e => setDraft(e.target.value)} enterKeyHint="search" />
+          <input className="uk-input" type="search" value={draft} maxLength={120} placeholder={t(c.placeholder)} onChange={e => setDraft(e.target.value)} enterKeyHint="search" />
         </label>
-        <button type="submit" className="of-search-submit">{t(c.submit)}</button>
+        <button type="submit" className="uk-button uk-button-primary of-search-submit">{t(c.submit)}</button>
       </form>
       {!index && q && <p className="uk-text-meta of-search-note" role="status">{t(c.loading)}</p>}
       {index?.fallback && <p className="uk-text-meta of-search-note" role="status">{t(c.offline)}</p>}
@@ -89,9 +89,9 @@ export default function SearchPage() {
               <ul className="of-search-suggestions">{index.suggestions.map(s => <li key={s.url}><Link to={s.url}>{s.label}<DirArrow kind="forward" /></Link></li>)}</ul></>}
           </div>}
           {pages > 1 && <nav className="of-search-pager" aria-label={`${t(c.page)} ${number(current, locale)} ${t(c.of)} ${number(pages, locale)}`}>
-            <button type="button" disabled={current <= 1} onClick={() => go({ page: current - 1 })}><DirArrow kind="back" /> {t(c.previous)}</button>
+            <button className="uk-button uk-button-default" type="button" disabled={current <= 1} onClick={() => go({ page: current - 1 })}><DirArrow kind="back" /> {t(c.previous)}</button>
             <span aria-current="page">{t(c.page)} {number(current, locale)} {t(c.of)} {number(pages, locale)}</span>
-            <button type="button" disabled={current >= pages} onClick={() => go({ page: current + 1 })}>{t(c.next)} <DirArrow kind="forward" /></button>
+            <button className="uk-button uk-button-default" type="button" disabled={current >= pages} onClick={() => go({ page: current + 1 })}>{t(c.next)} <DirArrow kind="forward" /></button>
           </nav>}
         </div>
       </>}

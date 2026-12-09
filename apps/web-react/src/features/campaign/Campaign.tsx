@@ -99,7 +99,7 @@ function CampaignPage({ lang }: { lang: Lang }) {
             [t('مدیریت پوزیشن روی چارت', 'Position tools on the chart'), t('نقطهٔ ورود، محدودهٔ سود و زیان و جابه‌جایی حد ضرر و حد سود مستقیم روی نمودار؛ هر تغییر را سرور تأیید می‌کند.', 'Entry, profit and loss zones, and dragging stop loss and take profit directly on the chart — every change is confirmed by the server.')],
             [t('پرداخت قابل راستی‌آزمایی', 'Verifiable payment'), t('پرداخت با DePay یا انتقال دستی؛ در هر دو حالت سرور تراکنش را روی بلاک‌چین بررسی می‌کند و بعد حساب را فعال می‌کند.', 'Pay with DePay or by manual transfer; either way the server checks the transaction on-chain before activating the account.')],
             [t('ورود بدون رمز', 'Password-free sign-in'), t('ورود با امضای کیف پول وب۳؛ بدون ایمیل و رمز عبور.', 'Sign in by signing with your Web3 wallet — no email or password.')],
-          ].map(([h, p]) => <article key={h} className="cmp-card"><h3>{h}</h3><p>{p}</p></article>)}
+          ].map(([h, p]) => <article key={h} className="uk-card uk-card-default uk-card-body cmp-card"><h3>{h}</h3><p>{p}</p></article>)}
         </div>
       </section>
 

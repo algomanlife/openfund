@@ -76,7 +76,7 @@ export function AuthorityTable({ locale }: { locale: Locale }) {
     [T(locale, 'Can move funds or change prices', 'امکان جابه‌جایی وجوه یا تغییر قیمت'), T(locale, 'No — technically and by policy', 'خیر — فنی و سیاستی'), T(locale, 'Yes, under company controls', 'بله، تحت کنترل‌های شرکت')],
     [T(locale, 'Enforced by', 'اِعمال توسط'), T(locale, 'Backend authorisation and database constraints', 'مجوزدهی بک‌اند و قیدهای پایگاه داده'), T(locale, 'Company financial controls', 'کنترل‌های مالی شرکت')],
   ]
-  return <div className="info-table-wrap gv-table-wrap"><table>
+  return <div className="info-table-wrap gv-table-wrap"><table className="uk-table uk-table-divider uk-table-small">
     <caption>{T(locale, 'Authority comparison', 'مقایسهٔ اختیارات')}</caption>
     <thead><tr><th scope="col">{T(locale, 'Question', 'پرسش')}</th><th scope="col">{T(locale, 'Community Council', 'شورای جامعه')}</th><th scope="col">{T(locale, 'Company Management', 'مدیریت شرکت')}</th></tr></thead>
     <tbody>{rows.map(([q, a, b]) => <tr key={q}><th scope="row">{q}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
@@ -147,7 +147,7 @@ export function CouncilGrid({ data, locale }: { data: CouncilData; locale: Local
 
 /* ------------------------------------------------------------ proposals -- */
 export function ProposalTable({ data, locale, href }: { data: ProposalList; locale: Locale; href: (ofp: string) => string }) {
-  return <div className="info-table-wrap gv-table-wrap"><table>
+  return <div className="info-table-wrap gv-table-wrap"><table className="uk-table uk-table-divider uk-table-small">
     <caption>{T(locale, 'Proposals', 'پیشنهادها')} · {number(data.total, locale)}</caption>
     <thead><tr>
       <th scope="col">OFP</th><th scope="col">{T(locale, 'Title', 'عنوان')}</th><th scope="col">{T(locale, 'Category', 'دسته')}</th>

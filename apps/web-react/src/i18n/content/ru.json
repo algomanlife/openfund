@@ -4899,5 +4899,16 @@
   "Sale ends in": "До конца продаж",
   "Sale opens in": "До начала продаж",
   "Seconds": "Секунды",
-  "Your firm": "Ваша компания"
+  "Your firm": "Ваша компания",
+  "No trading account was found here. Choose an account, or activate the Free Trial.": "Торговый счёт здесь не найден. Выберите счёт или активируйте бесплатную пробную версию.",
+  "This account is permanently disabled and is read-only.": "Этот счёт отключён навсегда и доступен только для чтения.",
+  "This trade was not found.": "Эта сделка не найдена.",
+  "This trade is not available for a journal entry.": "Эта сделка недоступна для записи в журнале.",
+  "This entry was not found.": "Эта запись не найдена.",
+  "This entry changed elsewhere. Refresh and try again.": "Эта запись была изменена в другом месте. Обновите страницу и повторите попытку.",
+  "This entry changed or was removed. Refresh and try again.": "Эта запись изменена или удалена. Обновите страницу и повторите попытку.",
+  "The entry is not valid.": "Запись недействительна.",
+  "The date is not valid.": "Дата недействительна.",
+  "The tags are not valid.": "Теги недействительны.",
+  "Use the Gains records for this product.": "Для этого продукта используйте записи Gains."
 }

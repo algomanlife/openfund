@@ -9,7 +9,20 @@
   --terminal-figure: 14px;
   --terminal-divider: var(--line);
   --radius: 3px;
+  /* UIkit tokens (ADR 0082): the frame has no site design-system.css, so the
+     terminal palette feeds UIkit here, light theme included */
+  --ds-text: var(--white); --ds-text-muted: var(--muted); --ds-brand: var(--mint);
+  --ds-brand-strong: var(--mint); --ds-on-brand: var(--obsidian); --ds-line: var(--line-strong);
+  --ds-surface: var(--surface-2); --ds-bg: var(--obsidian); --ds-positive: var(--pos);
+  --ds-negative: var(--neg); --ds-warning: #d9a441; --ds-radius-sm: 6px; --ds-radius-md: 8px;
+  --ds-radius-lg: 12px; --ds-radius-pill: 999px; --ds-dur-fast: .15s; --ds-dur: .3s;
+  --ds-ease-out: cubic-bezier(.16, 1, .3, 1); --ds-shadow-1: none; --ds-shadow-2: 0 24px 48px -32px #000e;
+  --ds-glow: none; --ds-glass: var(--surface-2);
+  --ds-font-sans: 'Ubuntu', system-ui, sans-serif; --ds-font-numeric: 'Ubuntu', system-ui, sans-serif;
 }
+html[data-theme="light"] { --ds-on-brand: #fff; }
+html[lang="fa"], html[lang="ar"] { --ds-font-sans: 'Dastkhat', 'Ubuntu', Tahoma, system-ui, sans-serif; }
+.bt-table .uk-table { margin: 0; }
 html, body { height: 100%; min-width: 0; min-height: 0; }
 html[data-theme="light"] :is(body,.workspace,.chart-panel,.book-panel,.trade-panel,.bottom-panel,.market-bar,.status-bar) {
   background: var(--bg);
@@ -156,7 +169,8 @@ input[type="range"] { display: block; height: 18px; margin: 2px 0; }
 .field { min-width: 0; gap: 3px; }
 .field > span, .field .lbl-row { min-height: 16px; line-height: 16px; font-size: var(--terminal-label); white-space: nowrap; }
 .field em { font-size: 11.5px; }
-.field input, .out { width: 100%; min-width: 0; height: var(--terminal-control); padding: 4px 10px; font-size: var(--terminal-figure); line-height: 24px; font-variant-numeric: tabular-nums; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); }
+.field input, .out { width: 100%; min-width: 0; height: var(--terminal-control); padding: 4px 10px; font-size: var(--terminal-figure); line-height: 24px; font-variant-numeric: tabular-nums; }
+.out { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); }
 .field input:focus-visible { outline: 1px solid var(--mint); outline-offset: 1px; }
 #price-field { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
 #price-field:has(input:disabled) { display: none; }
@@ -185,8 +199,7 @@ input[type="range"] { display: block; height: 18px; margin: 2px 0; }
   border: 1px solid var(--line-strong); border-radius: 3px;
 }
 .order-details-content .kv { font-size: 13px; padding: 4px 0; }
-.trade-panel > .submit { position: relative; margin: auto var(--terminal-space) 0; min-height: 40px; padding: 6px 12px; font-size: 15px; font-weight: 700; border-radius: 3px; flex-shrink: 0; }
-.submit, .submit:hover, .ghost-btn:hover { transform: none; box-shadow: none; }
+.trade-panel > .submit { position: relative; margin: auto var(--terminal-space) 0; min-height: 40px; padding: 6px 12px; line-height: 1.4; font-size: 15px; font-weight: 700; flex-shrink: 0; }
 .submit.long { background: var(--mint); border-color: var(--mint); }
 .submit.short { background: var(--neg); border-color: var(--neg); }
 html[data-theme="light"] .submit:is(.long,.short) { color: #fff; }
@@ -431,7 +444,7 @@ html[dir="rtl"] .pos-detail-grid dd { font-family: var(--ds-font-latin); }
 #bt-positions th:last-child { z-index: 3; }
 html[dir="rtl"] #bt-positions th:last-child, html[dir="rtl"] .bt-table #tb-positions td:last-child { box-shadow: 8px 0 8px -8px #0008; }
 .bt-table #tb-positions td:last-child { white-space: nowrap; }
-.bt-table #tb-positions td:last-child .act-btn { padding: 4px 7px; margin-inline-start: 4px; }
+.bt-table #tb-positions td:last-child .act-btn { margin-inline-start: 4px; }
 @media (max-width: 540px) {
   .dlg.share-dlg { padding: 14px 12px; }
   .share-actions > button { flex: 1 1 auto; min-height: 40px; }
@@ -496,13 +509,10 @@ html[dir="rtl"] .qt-panel { direction: rtl; text-align: right; }
 .qt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .qt-title { font-size: 13px; }
 .qt-title.long { color: var(--pos); } .qt-title.short { color: var(--neg); }
-.qt-close { width: 28px; height: 28px; border-radius: 4px; color: var(--muted); font-size: 18px; line-height: 1; }
+.qt-close { font-size: 18px; line-height: 1; }
 .qt-close:hover { color: var(--mint); }
 .qt-field { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
-.qt-field input[type="text"] {
-  height: 32px; padding: 0 8px; border-radius: 4px; background: var(--bg); color: var(--white);
-  border: 1px solid var(--line-strong); font-size: 13px; font-variant-numeric: tabular-nums;
-}
+.qt-field input[type="text"] { font-variant-numeric: tabular-nums; }
 .qt-field input[type="range"] { width: 100%; accent-color: var(--mint); min-height: 24px; }
 .qt-field b { color: var(--white); }
 .qt-chips { display: flex; gap: 4px; }
@@ -516,7 +526,7 @@ html[dir="rtl"] .qt-panel { direction: rtl; text-align: right; }
 .qt-note { margin: 0; font-size: 10px; color: var(--muted); }
 .qt-err { margin: 0; font-size: 11px; color: var(--neg); }
 .qt-err.ok { color: var(--pos); }
-#qt-submit { width: 100%; margin: 0; box-sizing: border-box; height: 34px; border-radius: 4px; font-weight: 700; }
+#qt-submit { width: 100%; margin: 0; box-sizing: border-box; font-weight: 700; }
 .qt-panel, .qt-panel * { box-sizing: border-box; }
 #qt-submit[aria-busy="true"] { opacity: .7; cursor: progress; }
 @media (max-width: 760px) {
@@ -535,9 +545,7 @@ html[dir="rtl"] .qt-panel { direction: rtl; text-align: right; }
 .wallet-empty[hidden] { display: none; }
 .wallet-empty img { display: block; flex: 0 1 auto; height: clamp(56px, calc(100% - 104px), 150px); width: auto; max-width: 100%; min-height: 0; object-fit: contain; user-select: none; pointer-events: none; }
 .wallet-empty p { margin: 0; max-width: 420px; font-size: 13px; line-height: 1.6; color: var(--body); text-wrap: balance; }
-.wallet-empty-btn { flex: 0 0 auto; min-height: 36px; padding: 0 18px; border: 1px solid var(--mint); border-radius: var(--radius); background: var(--mint); color: #08130d; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: filter .15s; }
-.wallet-empty-btn:hover { filter: brightness(1.08); }
-.wallet-empty-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.wallet-empty-btn { flex: 0 0 auto; }
 html[data-theme="light"] .wallet-empty-btn { color: #fff; }
 @media (max-width: 700px) {
   .wallet-empty { gap: 8px; padding: 10px 12px; }

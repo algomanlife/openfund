@@ -117,7 +117,7 @@ export default function OffCanvas({ open, onClose, dir, label, closeLabel, heade
         <div className="of-offcanvas-head">
           <div className="of-offcanvas-brand">{header}</div>
           <span id={titleId} className="sr-only">{label}</span>
-          <button ref={closeButton} type="button" className="of-offcanvas-close" aria-label={closeLabel} onClick={() => onCloseRef.current()}>
+          <button ref={closeButton} type="button" className="uk-close of-offcanvas-close" aria-label={closeLabel} onClick={() => onCloseRef.current()}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           </button>
         </div>

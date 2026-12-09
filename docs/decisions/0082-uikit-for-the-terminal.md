@@ -62,7 +62,17 @@ one exception. The front end must not break.
    and the terminal header controls. **Implemented.**
 2. Trading workspace (the terminal frame): load the UIkit stylesheet into the
    frame and convert the order panel, positions and orders tables, dialogs
-   and menus, outside the chart. **Planned.**
+   and menus, outside the chart. **Implemented:** the frame links the built
+   `uikit.css` (`?url`, hashed) before `legacy/terminal.css`; the frame's
+   layer order is `openfund-reset, base, uikit, vela`, so UIkit beats the
+   element reset and Vela's chrome layer still beats UIkit. `workspace.css`
+   maps the terminal palette onto the `--ds-*` tokens (both themes). Order
+   inputs are `uk-input uk-form-small` at the terminal's 34 px control height;
+   the order panel's main action keeps its 40 px placement so the panel still
+   fits every tested viewport; dialog, share, wallet and row actions are
+   `uk-button` (44 px; row actions `uk-button-small`). Segmented controls
+   (side, order type, size mode, leverage presets, percentage chips, panel
+   tabs) stay brand controls.
 
 ## Consequences
 

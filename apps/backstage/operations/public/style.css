@@ -57,7 +57,7 @@ header :is(.uk-select,.uk-input),.tools :is(.uk-select,.uk-input),.filters :is(.
 .entry{min-block-size:calc(100vh - 66px);display:grid;place-items:center;padding:20px}
 .login{display:grid;gap:16px;padding:28px;inline-size:min(100%,410px)}
 .login h1{margin:0}
-.login p:empty,dialog p:empty{display:none}
+.login p:empty,dialog p:empty,.uk-alert:empty{display:none}
 [role=alert]{color:var(--danger)}
 #announcement:not(:empty){position:fixed;inset-block-end:15px;inset-inline-end:15px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 @media(min-width:801px){.shell.nav-collapsed{grid-template-columns:minmax(0,1fr)}.nav-collapsed .sidebar{display:none}}

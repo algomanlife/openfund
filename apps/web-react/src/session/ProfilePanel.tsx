@@ -84,7 +84,7 @@ export function ProfilePanel(props: {
         const rect = e.currentTarget.getBoundingClientRect()
         if (e.target === e.currentTarget && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) onClose()
       }} className="of-profile" dir={dirOf(locale)}>
-        <button className="dialog-close of-profile-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
+        <button className="uk-close dialog-close of-profile-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
 
         <h2>{t('حساب اوپن‌فاند', 'Openfund Account')}</h2>
 
@@ -94,7 +94,7 @@ export function ProfilePanel(props: {
             <div className="of-profile-headinfo">
               <b>{user.displayName || t('— بدون نام —', '— unnamed —')}</b>
               <span dir="ltr" className="of-addr">{user.walletAddress.slice(0, 10)}…{user.walletAddress.slice(-8)}</span>
-              <button className="of-profile-editbtn" onClick={() => { setEditing(true); setName(user.displayName || ''); setAvatar(user.avatarUrl) }}>
+              <button className="uk-button uk-button-text of-profile-editbtn" onClick={() => { setEditing(true); setName(user.displayName || ''); setAvatar(user.avatarUrl) }}>
                 {t('ویرایش نام و تصویر', 'Edit name & avatar')}
               </button>
             </div>

@@ -518,7 +518,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   <legend>{t('مدل چلنج', 'Challenge model')}</legend>
                   {plans.map(p => (
                     <label key={p.slug} className={p.slug === planSlug ? 'selected' : ''}>
-                      <input type="radio" name="of-co-model" value={p.slug} checked={p.slug === planSlug} onChange={() => setSelection(p.slug)} />
+                      <input className="uk-radio" type="radio" name="of-co-model" value={p.slug} checked={p.slug === planSlug} onChange={() => setSelection(p.slug)} />
                       <ModelBanner rules={p.rules} />
                       <b>{planName(p)}</b>
                       {p.available === false && <small className="of-co-unavailable">{t('فعلاً در دسترس نیست', 'Not available yet')}</small>}
@@ -534,7 +534,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                     <legend>{t('اندازهٔ حساب', 'Account size')}</legend>
                     {plan.accountSizesUsd.map(s => (
                       <label key={s} className={s === size ? 'selected' : ''}>
-                        <input type="radio" name="of-co-size" value={s} checked={s === size} onChange={() => setSelection(plan.slug, s)} />
+                        <input className="uk-radio" type="radio" name="of-co-size" value={s} checked={s === size} onChange={() => setSelection(plan.slug, s)} />
                         <b dir="ltr">{money(s)}</b>
                         <small dir="ltr">{money(plan.priceUsd[String(s)])}</small>
                       </label>
@@ -613,7 +613,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
                   </button>
                 )}
                 {manualAvailable && (
-                  <button className={useWallet ? 'button button-secondary' : 'button'} disabled={busy || !ready} onClick={() => { void startManual() }}>
+                  <button className={useWallet ? 'uk-button uk-button-default button button-secondary' : 'uk-button uk-button-primary button'} disabled={busy || !ready} onClick={() => { void startManual() }}>
                     {busy && method === 'manual' ? '…' : t('انتقال دستی', 'Manual Transfer')}
                   </button>
                 )}

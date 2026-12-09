@@ -117,7 +117,7 @@ function DepartmentIconPath({ name }: { name: string }) {
 
 function CopyButton({ value, locale }: { value: string; locale: Locale }) {
   const [done, setDone] = useState(false)
-  return <button type="button" className="co-copy" aria-label={`${tx(locale, contactUi.copyLabel)}: ${value}`} onClick={async () => {
+  return <button type="button" className="uk-button uk-button-default uk-button-small co-copy" aria-label={`${tx(locale, contactUi.copyLabel)}: ${value}`} onClick={async () => {
     try { await navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 1800) } catch { /* clipboard unavailable: the address stays selectable */ }
   }}>{done ? tx(locale, contactUi.copied) : tx(locale, contactUi.copy)}<span className="sr-only" aria-live="polite">{done ? tx(locale, contactUi.copied) : ''}</span></button>
 }
@@ -174,7 +174,7 @@ function ContactForm({ locale, initialDepartment, onDepartment }: { locale: Loca
     <h3>{tx(locale, F.successTitle)}</h3>
     <p>{tx(locale, F.successBody)}</p>
     <p className="co-ref"><span>{tx(locale, F.reference)}</span><TypedReference value={done.reference} /><CopyButton value={done.reference} locale={locale} /></p>
-    <button type="button" className="text-link" onClick={() => { setDone(null); setV(blank); started.current = Date.now() }}>{tx(locale, F.another)}</button>
+    <button type="button" className="uk-button uk-button-text text-link" onClick={() => { setDone(null); setV(blank); started.current = Date.now() }}>{tx(locale, F.another)}</button>
   </div>
 
   const err = (k: Field) => errors[k] ? <span className="co-error" id={`cf-${k}-err`} role="alert">{tx(locale, E[errors[k]!])}</span> : null

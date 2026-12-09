@@ -83,7 +83,7 @@ export default function PromoModal({ locale }: { locale: AppLocale }) {
     <div className="of-promo-dock">
       <div ref={dialog} className={`of-promo of-promo-${campaign.template}${image ? '' : ' of-promo-noimage'}`} role="dialog" aria-modal="false"
         aria-labelledby={titleId} dir={dirOf(locale)} lang={locale} data-campaign={campaign.id}>
-        <button type="button" className="of-promo-close" onClick={() => close('close')} aria-label={pick(locale, 'بستن', 'Close')}>
+        <button type="button" className="uk-close of-promo-close" onClick={() => close('close')} aria-label={pick(locale, 'بستن', 'Close')}>
           <span aria-hidden="true">×</span>
         </button>
         {image}

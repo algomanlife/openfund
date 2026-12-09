@@ -139,9 +139,9 @@ export default function BugBountyPage() {
       <h2 id="bb-scope">{t(c.scope)}</h2>
       <div className="bb-filters" role="group" aria-label={t(c.scope)}>
         {([['all', c.all], ['in', c.inScope], ['out', c.outScope]] as const).map(([key, label]) =>
-          <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{t(label)}</button>)}
+          <button className="uk-button uk-button-default uk-button-small" key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{t(label)}</button>)}
       </div>
-      <div className="bb-table-wrap"><table className="bb-scope">
+      <div className="bb-table-wrap"><table className="uk-table uk-table-divider uk-table-small bb-scope">
         <thead><tr><th scope="col">{t(c.target)}</th><th scope="col">{t(c.status)}</th></tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className={r.inScope ? 'is-in' : 'is-out'}><td>{t(r.text)}</td>
           <td><span className={`uk-label bb-pill ${r.inScope ? 'is-in' : 'is-out'}`}>{t(r.inScope ? c.inScope : c.outScope)}</span></td></tr>)}</tbody>

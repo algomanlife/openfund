@@ -36,7 +36,7 @@ function CopyButton({ value, locale }: { value: string; locale: Locale }) {
       area.remove()
     }
   }, [value])
-  return <button type="button" className="referral-copy" onClick={copy}>
+  return <button type="button" className="uk-button uk-button-default uk-button-small referral-copy" onClick={copy}>
     {copied ? text('Copied ✓', 'کپی شد ✓')[locale] : text('Copy', 'کپی')[locale]}
   </button>
 }
@@ -105,7 +105,7 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
       </div>
 
       {data.attributed.count > 0 && <div className="referral-table">
-        <div className="info-table-wrap"><table>
+        <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small">
           <thead><tr>
             <th scope="col">{text('Joined', 'زمان عضویت')[locale]}</th>
             <th scope="col">{text('Account', 'حساب')[locale]}</th>

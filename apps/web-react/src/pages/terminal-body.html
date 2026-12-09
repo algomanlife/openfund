@@ -39,7 +39,7 @@
       <b id="cur-pair">—</b>
       <span class="chev" aria-hidden="true">▾</span>
     </button>
-    <button class="icon-btn star" id="cur-star" title="Add to watchlist" aria-label="Toggle watchlist">☆</button>
+    <button class="uk-icon-button icon-btn star" id="cur-star" title="Add to watchlist" aria-label="Toggle watchlist">☆</button>
     <div class="market-dropdown" id="market-dropdown" role="listbox" hidden>
       <div class="dd-search">
         <input id="market-search" type="search" placeholder="Search market…" autocomplete="off" aria-label="Search market" data-i18n-p="dd.searchPh">
@@ -114,7 +114,7 @@
             <option value="1">1×</option><option value="10">10×</option><option value="100">100×</option>
           </select>
         </label>
-        <label class="dense"><input type="checkbox" id="book-dense"> <span data-i18n="book.compact">Compact</span></label>
+        <label class="dense"><input class="uk-checkbox" type="checkbox" id="book-dense"> <span data-i18n="book.compact">Compact</span></label>
         <span class="book-src" title="This is a deterministic simulated book — not real market liquidity" data-i18n="book.simulated">simulated</span>
       </div>
       <div class="book-cols"><span data-i18n="book.price">Price</span><span class="r" data-i18n="book.size">Size</span><span class="r" data-i18n="book.total">Total</span></div>
@@ -136,7 +136,7 @@
       <header class="acct-head">
         <h2 id="acct-title" data-i18n="ac.title">Account summary</h2>
         <span class="acct-mode"><em data-i18n="ac.mode">Mode</em> <b data-i18n="ac.modeVal">Cross · Simulated</b></span>
-        <button type="button" class="acct-toggle" id="acct-toggle" aria-expanded="false" aria-controls="acct-grid" aria-label="Show full account summary">▾</button>
+        <button type="button" class="uk-icon-button acct-toggle" id="acct-toggle" aria-expanded="false" aria-controls="acct-grid" aria-label="Show full account summary">▾</button>
       </header>
       <dl class="acct-grid" id="acct-grid">
         <div class="acct-cell primary key"><dt data-i18n="ac.equity">Equity</dt><dd><b id="ac-equity" class="pos-acc" title="Balance + unrealized PnL">$25,000.00</b></dd></div>
@@ -182,7 +182,7 @@
     <div class="form-grid">
       <label class="field" id="price-field">
         <span data-i18n="of.price">Trigger / Limit price <em>USD</em></span>
-        <input type="text" inputmode="decimal" id="of-price" step="any" min="0" placeholder="—" autocomplete="off" disabled>
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-price" step="any" min="0" placeholder="—" autocomplete="off" disabled>
       </label>
       <div class="size-mode" id="size-mode" role="radiogroup" aria-label="Position sizing" hidden>
         <button type="button" role="radio" data-size-mode="collateral" aria-checked="true" data-i18n="sz.collateral">Collateral</button>
@@ -191,16 +191,16 @@
       </div>
       <label class="field" id="qty-field" hidden>
         <span><span data-i18n="sz.qtyLabel">Quantity</span> <em id="qty-unit">—</em></span>
-        <input type="text" inputmode="decimal" id="of-qty" placeholder="0" autocomplete="off" dir="ltr">
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-qty" placeholder="0" autocomplete="off" dir="ltr">
       </label>
       <label class="field" id="lots-field" hidden>
         <span data-i18n="sz.lotsLabel">Lotage</span>
-        <input type="text" inputmode="decimal" id="of-lots" placeholder="—" autocomplete="off" dir="ltr" disabled>
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-lots" placeholder="—" autocomplete="off" dir="ltr" disabled>
       </label>
       <p class="size-note" id="size-note" hidden></p>
       <label class="field" id="collateral-field">
         <span data-i18n="of.collateral">Collateral <em>USD</em></span>
-        <input type="text" inputmode="decimal" id="of-collateral" step="any" min="0" placeholder="0.00" autocomplete="off" value="100">
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-collateral" step="any" min="0" placeholder="0.00" autocomplete="off" value="100">
       </label>
       <div class="field">
         <span class="lbl-row"><span><em data-i18n="of.size">Size</em> <em id="of-units">—</em></span>
@@ -217,11 +217,11 @@
       </dl>
       <label class="field sl">
         <span data-i18n="of.sl">Stop Loss <em>USD · optional</em></span>
-        <input type="text" inputmode="decimal" id="of-sl" step="any" min="0" placeholder="—" autocomplete="off">
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-sl" step="any" min="0" placeholder="—" autocomplete="off">
       </label>
       <label class="field tp">
         <span data-i18n="of.tp">Take Profit <em>USD · optional</em></span>
-        <input type="text" inputmode="decimal" id="of-tp" step="any" min="0" placeholder="—" autocomplete="off">
+        <input class="uk-input uk-form-small" type="text" inputmode="decimal" id="of-tp" step="any" min="0" placeholder="—" autocomplete="off">
       </label>
       <p class="field-err" id="of-err" hidden></p>
     </div>
@@ -236,7 +236,7 @@
       <div class="kv"><span data-i18n="rk.maxloss">Max loss at SL</span><b id="rk-maxloss">—</b></div>
     </div>
 
-    <button class="submit long" id="submit-order" data-i18n="submit.long">Review order — Long</button>
+    <button class="uk-button uk-button-primary submit long" id="submit-order" data-i18n="submit.long">Review order — Long</button>
     <p class="demo-banner" title="All orders in this build are simulated locally" data-i18n="demoBanner">Demo Mode — No Real Orders Are Submitted</p>
   </aside>
 
@@ -253,31 +253,31 @@
     <div class="bt-body">
       <div class="empty-state" id="bt-empty">
         <p data-i18n="bt.empty">No activity in this simulated account.</p>
-        <button class="ghost-btn" id="load-demo" data-i18n="bt.loadDemo">Load demo scenario</button>
+        <button class="uk-button uk-button-default ghost-btn" id="load-demo" data-i18n="bt.loadDemo">Load demo scenario</button>
         <span class="hint" data-i18n="bt.hint">Seeds two positions, one pending limit order and history so you can explore the terminal.</span>
       </div>
       <div class="bt-table" id="bt-positions" data-t="positions" hidden>
-        <table><thead><tr>
+        <table class="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr>
           <th data-i18n="th.market">Market</th><th data-i18n="th.side">Side</th><th class="r" data-i18n="th.size">Size</th><th class="r" data-i18n="th.entry">Entry Price</th><th class="r" data-i18n="th.mark">Mark</th><th data-i18n="th.lev">Lev</th><th class="r" data-i18n="th.collateral">Collateral</th><th class="r" data-i18n="th.unrealized">Unrealized PnL</th><th class="r">ROE</th><th class="r" data-i18n="th.liq">Liq. price</th><th class="r" data-i18n="th.sltp">SL / TP</th><th data-i18n="th.actions">Actions</th>
         </tr></thead><tbody id="tb-positions"></tbody></table>
       </div>
       <div class="bt-table" id="bt-orders" data-t="orders" hidden>
-        <table><thead><tr>
+        <table class="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr>
           <th data-i18n="th.market">Market</th><th data-i18n="th.type">Type</th><th data-i18n="th.side">Side</th><th class="r" data-i18n="th.size">Size</th><th class="r" data-i18n="of.priceTh">Trigger / Limit</th><th data-i18n="th.status">Status</th><th data-i18n="th.created">Created</th><th data-i18n="th.actions">Actions</th>
         </tr></thead><tbody id="tb-orders"></tbody></table>
       </div>
       <div class="bt-table" id="bt-history" data-t="history" hidden>
-        <table><thead><tr>
+        <table class="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr>
           <th data-i18n="th.market">Market</th><th data-i18n="th.type">Type</th><th data-i18n="th.side">Side</th><th class="r" data-i18n="th.size">Size</th><th class="r" data-i18n="th.price">Price</th><th data-i18n="th.result">Result</th><th data-i18n="th.time">Time</th><th data-i18n="th.actions">Actions</th>
         </tr></thead><tbody id="tb-history"></tbody></table>
       </div>
       <div class="bt-table" id="bt-fills" data-t="fills" hidden>
-        <table><thead><tr>
+        <table class="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr>
           <th data-i18n="th.market">Market</th><th data-i18n="th.side">Side</th><th class="r" data-i18n="th.size">Size</th><th class="r" data-i18n="th.price">Price</th><th class="r" data-i18n="th.fee">Fee</th><th data-i18n="th.role">Role</th><th data-i18n="th.time">Time</th>
         </tr></thead><tbody id="tb-fills"></tbody></table>
       </div>
       <div class="bt-table" id="bt-funding" data-t="funding" hidden>
-        <table><thead><tr>
+        <table class="uk-table uk-table-divider uk-table-small uk-table-hover"><thead><tr>
           <th data-i18n="th.market">Market</th><th class="r" data-i18n="th.rate">Rate (1h)</th><th class="r" data-i18n="th.payment">Payment</th><th data-i18n="th.time">Time</th>
         </tr></thead><tbody id="tb-funding"></tbody></table>
       </div>
@@ -291,7 +291,7 @@
   <span class="sb-item sb-ver" data-i18n="sb.version">Openfund Terminal v1.0</span>
   <span class="sb-item"><span id="sb-tick">…</span><span class="sb-src sb-brands" dir="ltr"><span class="of-oracle-badge" title="Open Oracle" aria-label="Open Oracle">O</span></span></span>
   <span class="sb-item sb-right">
-    <button class="linklike" id="assumptions-btn" data-i18n="sb.assumptions">Demo assumptions</button>
+    <button class="uk-button uk-button-text linklike" id="assumptions-btn" data-i18n="sb.assumptions">Demo assumptions</button>
     <span class="sb-sep">·</span>
     <a class="linklike" href="/contact" id="sb-support" data-i18n="sb.support">پشتیبانی</a>
   </span>
@@ -303,8 +303,8 @@
   <div id="review-body"></div>
   <p class="dlg-warn" data-i18n="demoBanner">Demo Mode — No Real Orders Are Submitted</p>
   <div class="dlg-actions">
-    <button class="ghost-btn" id="review-cancel" data-i18n="dlg.cancel">Cancel</button>
-    <button class="submit long" id="review-confirm" data-i18n="dlg.confirmOrder">Confirm simulated order</button>
+    <button class="uk-button uk-button-default ghost-btn" id="review-cancel" data-i18n="dlg.cancel">Cancel</button>
+    <button class="uk-button uk-button-primary submit long" id="review-confirm" data-i18n="dlg.confirmOrder">Confirm simulated order</button>
   </div>
 </dialog>
 
@@ -312,8 +312,8 @@
   <h2 id="confirm-title">Confirm</h2>
   <p id="confirm-text"></p>
   <div class="dlg-actions">
-    <button class="ghost-btn" id="confirm-cancel" data-i18n="dlg.cancel">Cancel</button>
-    <button class="submit long" id="confirm-ok" data-i18n="dlg.confirm">Confirm</button>
+    <button class="uk-button uk-button-default ghost-btn" id="confirm-cancel" data-i18n="dlg.cancel">Cancel</button>
+    <button class="uk-button uk-button-primary submit long" id="confirm-ok" data-i18n="dlg.confirm">Confirm</button>
   </div>
 </dialog>
 
@@ -329,8 +329,8 @@
   <p class="sltp-hint" id="sltp-hint"></p>
   <p class="field-err" id="sltp-err" role="alert" hidden></p>
   <div class="dlg-actions">
-    <button class="ghost-btn" id="sltp-cancel" data-i18n="dlg.cancel">Cancel</button>
-    <button class="submit long" id="sltp-save" data-i18n="dlg.save">Save</button>
+    <button class="uk-button uk-button-default ghost-btn" id="sltp-cancel" data-i18n="dlg.cancel">Cancel</button>
+    <button class="uk-button uk-button-primary submit long" id="sltp-save" data-i18n="dlg.save">Save</button>
   </div>
 </dialog>
 
@@ -346,22 +346,22 @@
     <li data-i18n="asm.funding"><b>Funding:</b> synthetic 1h rate applied to open positions every simulated hour in the demo scenario.</li>
   </ul>
   <p class="dlg-note" data-i18n="asm.note">These rules do not reproduce dYdX, Gains Network or any production execution model.</p>
-  <div class="dlg-actions"><button class="ghost-btn dlg-close">Close</button></div>
+  <div class="dlg-actions"><button class="uk-button uk-button-default ghost-btn dlg-close">Close</button></div>
 </dialog>
 
 <dialog id="settings-dialog" class="dlg">
   <h2 data-i18n="set.title">Settings</h2>
   <p class="dlg-note" data-i18n="set.note">Settings persistence is planned for a later phase. Display preferences currently reset on reload.</p>
-  <label class="check-row"><input type="checkbox" id="set-tick" checked> <span data-i18n="set.tick">Live price simulation</span></label>
-  <label class="check-row"><input type="checkbox" id="set-flash" checked> <span data-i18n="set.flash">Row price flash</span></label>
-  <label class="check-row"><input type="checkbox" id="set-sound" disabled> <span data-i18n="set.sound">Execution sound (unavailable)</span></label>
-  <div class="dlg-actions"><button class="ghost-btn dlg-close">Close</button></div>
+  <label class="check-row"><input class="uk-checkbox" type="checkbox" id="set-tick" checked> <span data-i18n="set.tick">Live price simulation</span></label>
+  <label class="check-row"><input class="uk-checkbox" type="checkbox" id="set-flash" checked> <span data-i18n="set.flash">Row price flash</span></label>
+  <label class="check-row"><input class="uk-checkbox" type="checkbox" id="set-sound" disabled> <span data-i18n="set.sound">Execution sound (unavailable)</span></label>
+  <div class="dlg-actions"><button class="uk-button uk-button-default ghost-btn dlg-close">Close</button></div>
 </dialog>
 
 <dialog id="notifications-dialog" class="dlg">
   <h2 data-i18n="notif.title">Notifications</h2>
   <ul class="notif-list" id="notif-list"><li class="notif-empty">No notifications yet. Simulated executions will appear here.</li></ul>
-  <div class="dlg-actions"><button class="ghost-btn dlg-close">Close</button></div>
+  <div class="dlg-actions"><button class="uk-button uk-button-default ghost-btn dlg-close">Close</button></div>
 </dialog>
 
 </script>

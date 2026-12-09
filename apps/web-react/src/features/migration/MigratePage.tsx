@@ -119,7 +119,7 @@ export default function MigratePage() {
 
     <section className="container mg-section" aria-labelledby="mg-compare">
       <h2 id="mg-compare">{t(c.compareTitle)}</h2>
-      <div className="info-table-wrap"><table className="mg-compare">
+      <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small mg-compare">
         <thead><tr><th scope="col"><span className="sr-only">{t(c.rowStart)}</span></th><th scope="col">{t(c.normal)}</th><th scope="col" className="is-migration">{t(c.migration)}</th></tr></thead>
         <tbody>
           <tr><th scope="row">{t(c.rowStart)}</th><td>{t(c.rowStartN)}</td><td className="is-migration">{t(c.rowStartM)}</td></tr>
@@ -227,7 +227,7 @@ function FirmPicker({ firms, value, onChange, label }: { firms: Firm[]; value: s
   return <fieldset className="mg-picker">
     <legend>{label}</legend>
     <div className="mg-picker-grid">{firms.map(f => <label key={f.id} className={`mg-pick${value === f.id ? ' is-on' : ''}`}>
-      <input type="radio" name="mg-firm" required value={f.id} checked={value === f.id} onChange={() => onChange(f.id)} />
+      <input className="uk-radio" type="radio" name="mg-firm" required value={f.id} checked={value === f.id} onChange={() => onChange(f.id)} />
       {f.logoUrl ? <img className="mg-firm-logo" src={`${backendUrl()}${f.logoUrl}`} alt="" width="40" height="40" loading="lazy" /> : <Monogram name={f.name} />}
       <span dir="ltr">{f.name}</span>
     </label>)}</div>

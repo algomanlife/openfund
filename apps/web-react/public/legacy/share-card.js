@@ -38,9 +38,9 @@
       '<div class="share-preview"><canvas id="share-canvas" role="img"></canvas></div>' +
       '<p id="share-status" class="share-status" role="status" aria-live="polite"></p>' +
       '<div class="dlg-actions share-actions">' +
-      '<button type="button" class="ghost-btn" id="share-close"></button>' +
-      '<button type="button" class="ghost-btn" id="share-native" hidden></button>' +
-      '<button type="button" class="submit long" id="share-download"></button>' +
+      '<button type="button" class="uk-button uk-button-default ghost-btn" id="share-close"></button>' +
+      '<button type="button" class="uk-button uk-button-default ghost-btn" id="share-native" hidden></button>' +
+      '<button type="button" class="uk-button uk-button-primary submit long" id="share-download"></button>' +
       '</div>';
     document.body.appendChild(dialog);
     canvas = $('share-canvas');

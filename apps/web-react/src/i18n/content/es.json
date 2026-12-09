@@ -5224,5 +5224,16 @@
   "Sale ends in": "La venta termina en",
   "Sale opens in": "La venta abre en",
   "Seconds": "Segundos",
-  "Your firm": "Tu empresa"
+  "Your firm": "Tu empresa",
+  "No trading account was found here. Choose an account, or activate the Free Trial.": "No se encontró ninguna cuenta de trading aquí. Elige una cuenta o activa la prueba gratuita.",
+  "This account is permanently disabled and is read-only.": "Esta cuenta está desactivada de forma permanente y es de solo lectura.",
+  "This trade was not found.": "No se encontró esta operación.",
+  "This trade is not available for a journal entry.": "Esta operación no está disponible para una entrada del diario.",
+  "This entry was not found.": "No se encontró esta entrada.",
+  "This entry changed elsewhere. Refresh and try again.": "Esta entrada cambió en otro lugar. Actualiza e inténtalo de nuevo.",
+  "This entry changed or was removed. Refresh and try again.": "Esta entrada cambió o se eliminó. Actualiza e inténtalo de nuevo.",
+  "The entry is not valid.": "La entrada no es válida.",
+  "The date is not valid.": "La fecha no es válida.",
+  "The tags are not valid.": "Las etiquetas no son válidas.",
+  "Use the Gains records for this product.": "Usa los registros de Gains para este producto."
 }

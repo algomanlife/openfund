@@ -46,3 +46,9 @@ test('no screen styles a button, input or table by hand any more', () => {
   assert.doesNotMatch(css, /^\.panel\{/m)
   assert.doesNotMatch(css, /^th,td\{/m)
 })
+
+test('feedback and error lines are UIkit alerts, hidden while empty', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8')
+  assert.match(app, /getAttribute\('role'\) === 'alert' \|\| has\('result'\)\) add\('uk-alert'/)
+  assert.match(readFileSync(new URL('../public/style.css', import.meta.url), 'utf8'), /\.uk-alert:empty\{display:none\}/)
+})
