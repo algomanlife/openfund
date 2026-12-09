@@ -17,14 +17,10 @@ html[data-theme="light"] .of-co { --co-accent: #127a52; --co-card: #FFFFFF }
 .of-co h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px }
 .of-co h3 { font-size: 13px; font-weight: 600; margin: 18px 0 8px; color: var(--muted, #9fb3a8) }
 .of-co-muted { color: var(--muted, #9fb3a8); font-size: 12px; line-height: 1.8; margin: 8px 0 }
-.of-co-note { border: 1px solid var(--line, #ffffff1f); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 8px 0 }
+.of-co-note { margin: 8px 0 }
 .of-co-ok { color: var(--co-accent); font-variant-numeric: tabular-nums; margin: 0 }
 .of-co-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere }
 .of-co-card {
-  border: 1px solid var(--line, #ffffff1f);
-  border-radius: 12px;
-  background: var(--co-card);
-  padding: 20px;
   min-width: 0;
 }
 
@@ -56,11 +52,7 @@ html[data-theme="light"] .of-co-steps li.current span { color: #FFFFFF }
 .of-co-coupon label, .of-co-customer label { display: grid; gap: 6px; font-size: 12px; color: var(--muted, #9fb3a8); margin-bottom: 10px }
 .of-co-customer input, .of-co-coupon input {
   width: 100%; min-width: 0; box-sizing: border-box;
-  background: transparent; color: inherit; font: inherit; font-size: 14px;
-  border: 1px solid var(--line, #ffffff2a); border-radius: 8px; padding: 10px 12px;
 }
-.of-co-customer input:focus, .of-co-coupon input:focus { outline: none; border-color: var(--co-accent) }
-.of-co-customer input[aria-invalid="true"] { border-color: #ef6f6c }
 
 .of-co-summary { margin: 14px 0 }
 .of-co-summary .of-co-total b { font-size: 16px; color: var(--co-accent) }
@@ -84,7 +76,6 @@ html[data-theme="light"] .of-co-steps li.current span { color: #FFFFFF }
 
 @media (max-width: 560px) {
   .of-co { padding-top: 24px }
-  .of-co-card { padding: 16px }
   .of-co-receipt dl > div { grid-template-columns: 1fr; gap: 2px }
   .of-co-steps li { font-size: 11px }
 }
@@ -100,9 +91,7 @@ html[data-theme="light"] .of-co-steps li.current span { color: #FFFFFF }
 .of-co-methods .button { width: 100%; justify-content: center }
 .of-co .button-secondary { background: transparent; color: var(--body, #f1f3ef); border: 1px solid var(--co-accent) }
 .of-co .button-secondary:hover:not(:disabled) { background: color-mix(in srgb, var(--co-accent) 12%, transparent) }
-.of-co-tabs { display: flex; gap: 4px; border: 1px solid var(--line, #ffffff1f); border-radius: 10px; padding: 4px; margin: 12px 0 }
-.of-co-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 7px; background: transparent; color: var(--muted, #9fb3a8); font: inherit; font-size: 13px; cursor: pointer }
-.of-co-tabs button.active { background: color-mix(in srgb, var(--co-accent) 16%, transparent); color: var(--body, #f1f3ef); font-weight: 600 }
+.of-co-tabs { margin: 12px 0 }
 .of-co-tabs button:focus-visible { outline: 2px solid var(--co-accent); outline-offset: 1px }
 .of-co-state { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; font-size: 13px }
 .of-co-state b { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line, #ffffff2a) }
@@ -114,11 +103,9 @@ html[data-theme="light"] .of-co-state-payment_failed b, html[data-theme="light"]
 .of-co-manual { display: grid; gap: 10px; margin-top: 8px }
 .of-co-field { display: grid; gap: 6px; font-size: 12px; color: var(--muted, #9fb3a8) }
 .of-co-field select, .of-co-field input {
-  width: 100%; min-width: 0; box-sizing: border-box; background: transparent; color: var(--body, #f1f3ef); font: inherit; font-size: 14px;
-  border: 1px solid var(--line, #ffffff2a); border-radius: 8px; padding: 10px 12px; min-height: 44px;
+  width: 100%; min-width: 0; box-sizing: border-box;
 }
 .of-co-field select option { color: #0c1710 }
-.of-co-field select:focus, .of-co-field input:focus { outline: 2px solid var(--co-accent); outline-offset: 1px }
 .of-co-manual .of-checkout-addr { flex-wrap: wrap }
 .of-co-manual .of-checkout-addr code { overflow-wrap: anywhere; min-width: 0; flex: 1 1 220px }
 .of-co-manual a.of-profile-plainbtn { text-decoration: none }
@@ -140,9 +127,9 @@ html[data-theme="light"] .of-co { --of-pay-danger: #b0392f; --of-pay-danger-bg: 
 .of-pay-warning p { margin: 4px 0; font-weight: 600 }
 .of-pay-warning code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; color: var(--of-pay-danger) }
 .of-pay-ack { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-weight: 600; cursor: pointer }
-.of-pay-ack input { margin-top: 5px; inline-size: 18px; block-size: 18px; accent-color: var(--of-pay-danger) }
+.of-pay-ack input { margin-top: 5px; inline-size: 18px; accent-color: var(--of-pay-danger) }
 /* status panel */
-.of-pay-status { border: 1px solid var(--line, #ffffff1f); border-radius: 10px; padding: 12px 14px; margin: 12px 0 }
+.of-pay-status { margin: 12px 0 }
 .of-pay-tone-ok { border-color: var(--co-accent) }
 .of-pay-tone-attention { border-color: var(--of-pay-warn) }
 .of-pay-tone-error { border-color: var(--of-pay-danger) }
@@ -206,7 +193,7 @@ html[data-theme=light] .of-co-models label.selected::after { background: #fff }
 .of-co-more dl > div { flex-direction: column; align-items: flex-start; gap: 4px }
 .of-co-more dt { font-weight: 600 }
 .of-co-more dd { margin: 0; line-height: 1.7; opacity: .9 }
-.of-co-chip { display: inline-block; margin-inline-end: 6px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--co-line, #ffffff1a); font-size: 12px }
+.of-co-chip { margin-inline-end: 6px }
 .of-co-rulebook { display: inline-block; margin-top: 10px; color: var(--co-accent, #82e7bd) }
 
 /* order summary as an account ticket with a perforated edge */

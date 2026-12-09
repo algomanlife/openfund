@@ -24,7 +24,7 @@ export const MILESTONE_LABEL: Record<WpMilestoneStatus, { fa: string; en: string
 }
 
 export function StatusChip({ status, locale }: { status: WpStatus; locale: Locale }) {
-  return <span className={`wp-status ${status}`}>{STATUS_LABEL[status][locale]}</span>
+  return <span className={`uk-label wp-status ${status}`}>{STATUS_LABEL[status][locale]}</span>
 }
 
 const ICON: Record<'info' | 'principle' | 'warning' | 'risk', string> = { info: 'ⓘ', principle: '◇', warning: '△', risk: '!' }
@@ -49,7 +49,7 @@ function Pricing({ caption, locale }: { caption: string; locale: Locale }) {
         {plans.map(p => <td key={p.slug} className="num">{p.accountSizesUsd.includes(size) ? <bdi>{p.free ? t('Free', 'رایگان')[locale] : money(p.priceUsd[size])}</bdi> : '—'}</td>)}
       </tr>)}</tbody>
     </table>
-    <p className="wp-table-note">{source === 'cms' ? t('Source: live challenge catalog (Directus).', 'منبع: کاتالوگ فعلی چلنج (Directus).')[locale] : t('Source: repository challenge catalog.', 'منبع: کاتالوگ چلنج در مخزن.')[locale]} {t('Purchase activation depends on production payment configuration.', 'فعال بودن خرید به پیکربندی پرداخت در محیط اصلی بستگی دارد.')[locale]}</p>
+    <p className="uk-text-meta wp-table-note">{source === 'cms' ? t('Source: live challenge catalog (Directus).', 'منبع: کاتالوگ فعلی چلنج (Directus).')[locale] : t('Source: repository challenge catalog.', 'منبع: کاتالوگ چلنج در مخزن.')[locale]} {t('Purchase activation depends on production payment configuration.', 'فعال بودن خرید به پیکربندی پرداخت در محیط اصلی بستگی دارد.')[locale]}</p>
   </TableScroll>
 }
 
@@ -62,7 +62,7 @@ function References({ keys, refs, locale, full }: { keys: string[]; refs: Map<st
       <a href={r.url} target="_blank" rel="noopener noreferrer" dir="ltr">{r.title}</a>
       {full && <>
         <span className="wp-ref-meta"><bdi>{r.publisher}</bdi>{r.published && <> · <bdi>{r.published}</bdi></>} · {t('Accessed', 'دسترسی')[locale]} <bdi>{r.accessed}</bdi></span>
-        <span className="wp-ref-note">{r.note[locale]}</span>
+        <span className="uk-text-meta wp-ref-note">{r.note[locale]}</span>
       </>}
       {!full && <a className="wp-ref-jump" href={`#ref-${r.key}`} aria-label={t('Open in references', 'نمایش در منابع')[locale]}><DirArrow kind="down" /></a>}
     </li>)}</ol>

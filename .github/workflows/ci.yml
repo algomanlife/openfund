@@ -139,6 +139,7 @@ jobs:
           npm run test:depth
           npm run test:website
           npm run test:typography
+          npm run test:uikit
           npm run test:components
           npm run test:whitepaper
           npm run test:terminal

@@ -76,8 +76,8 @@ function CampaignPage({ lang }: { lang: Lang }) {
           <p className="cmp-lead cmp-reveal">{t('اوپن‌فاند یک پلتفرم چالش پراپ است: ارزیابی در محیط معاملاتی شبیه‌سازی‌شده روی دادهٔ زندهٔ بازار، با ترمینال اختصاصی، قوانین منتشرشده و پرداختی که سرور روی بلاک‌چین تأیید می‌کند.',
             'Openfund is a prop-challenge platform: an evaluation in a simulated trading environment on live market data, with a dedicated terminal, published rules and a payment the server verifies on-chain.')}</p>
           <div className="cmp-actions cmp-reveal">
-            <Link className="button" to={checkout()} onClick={cta('hero_checkout')} data-cta="campaign-hero-checkout">{t('مشاهده و خرید چالش', 'View & buy a challenge')}</Link>
-            <a className="button button-secondary" href="#terminal" onClick={cta('hero_terminal')}>{t('آشنایی با ترمینال', 'Explore the terminal')}</a>
+            <Link className="uk-button uk-button-primary button" to={checkout()} onClick={cta('hero_checkout')} data-cta="campaign-hero-checkout">{t('مشاهده و خرید چالش', 'View & buy a challenge')}</Link>
+            <a className="uk-button uk-button-default button button-secondary" href="#terminal" onClick={cta('hero_terminal')}>{t('آشنایی با ترمینال', 'Explore the terminal')}</a>
           </div>
           <p className="cmp-fine cmp-reveal">{t('حساب‌های چالش شبیه‌سازی‌شده‌اند. سود تضمین نمی‌شود و هزینهٔ ارزیابی بازگشت‌پذیر نیست.', 'Challenge accounts are simulated. Profits are not guaranteed and the evaluation fee is non-refundable.')}</p>
         </div>
@@ -114,7 +114,7 @@ function CampaignPage({ lang }: { lang: Lang }) {
           <figure><img src={IMG(`ticket-${lang}.jpg`)} width="1440" height="823" loading="lazy" alt={t('فرم سفارش و جدول پوزیشن‌ها', 'Order ticket and positions table')} />
             <figcaption>{t('رابط معاملاتی و مدیریت پوزیشن: اندازهٔ پوزیشن بر حسب وثیقه، اندازهٔ نماد یا لاتیج، اهرم، حد ضرر و حد سود.', 'Trading and position management: size by collateral, symbol size or lotage, leverage, stop loss and take profit.')}</figcaption></figure>
         </div>
-        <div className="cmp-actions"><Link className="button button-secondary" to={`/${lang}/prop/trade`} onClick={cta('terminal_open')}>{t('باز کردن ترمینال', 'Open the terminal')}</Link></div>
+        <div className="cmp-actions"><Link className="uk-button uk-button-default button button-secondary" to={`/${lang}/prop/trade`} onClick={cta('terminal_open')}>{t('باز کردن ترمینال', 'Open the terminal')}</Link></div>
       </section>
 
       {/* Challenges */}
@@ -176,7 +176,7 @@ function CampaignPage({ lang }: { lang: Lang }) {
       <section className="cmp-final container" aria-labelledby="cmp-final">
         <img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" />
         <h2 id="cmp-final">{t('آماده‌ای؟ چالشت را انتخاب کن.', 'Ready? Choose your challenge.')}</h2>
-        <Link className="button" to={checkout()} onClick={cta('final_checkout')} data-cta="campaign-final-checkout">{t('مشاهده و خرید چالش', 'View & buy a challenge')}</Link>
+        <Link className="uk-button uk-button-primary button" to={checkout()} onClick={cta('final_checkout')} data-cta="campaign-final-checkout">{t('مشاهده و خرید چالش', 'View & buy a challenge')}</Link>
       </section>
     </div>
   </InformationShell>
@@ -206,7 +206,7 @@ function PlanCard({ plan: p, lang, catalog, checkout, onCta }: {
     <p className="cmp-plan-price">{from != null ? <>{t('از', 'From')} <b dir="ltr">{money(from)}</b></> : catalog === null ? '…' : t('قیمت در صفحهٔ خرید', 'Price in checkout')}</p>
     <dl>{rules.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><bdi>{v}</bdi></dd></div>)}</dl>
     {purchasable || catalog === null
-      ? <Link className="button" to={checkout(p.slug, server?.accountSizesUsd[0])} onClick={onCta}>{t('خرید این چالش', 'Buy this challenge')}</Link>
-      : <Link className="button button-secondary" to={`/${lang}/rulebook`}>{t('مشاهدهٔ قوانین', 'View the rules')}</Link>}
+      ? <Link className="uk-button uk-button-primary button" to={checkout(p.slug, server?.accountSizesUsd[0])} onClick={onCta}>{t('خرید این چالش', 'Buy this challenge')}</Link>
+      : <Link className="uk-button uk-button-default button button-secondary" to={`/${lang}/rulebook`}>{t('مشاهدهٔ قوانین', 'View the rules')}</Link>}
   </article>
 }

@@ -10,8 +10,8 @@
 .information-page .gv-section h3{font-size:16px;font-weight:500;line-height:1.7}
 .information-page .gv-section p,.information-page .gv-prose{color:var(--body);font-size:14px;line-height:2.05;max-width:760px}
 .information-page .gv-prose{white-space:pre-wrap}
-.information-page .gv-note{font-size:12.5px;color:var(--muted);margin-top:14px}
-.information-page .gv-card{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,var(--mint) 4%);padding:22px;min-width:0}
+.information-page .gv-note{margin-top:14px}
+.information-page .gv-card{min-width:0}
 .information-page .gv-eyebrow{font-size:11px;letter-spacing:.06em;color:var(--mint)}
 
 /* authority */
@@ -47,7 +47,7 @@
 .information-page .gv-vacant{color:var(--muted);font-weight:500}
 
 /* badges */
-.information-page .gv-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:11px;line-height:1.9;white-space:nowrap;color:var(--body)}
+.information-page .gv-badge{color:var(--body)}
 .information-page .gv-binding{color:var(--mint);border-color:color-mix(in srgb,var(--mint) 55%,transparent);background:color-mix(in srgb,var(--mint) 8%,transparent)}
 .information-page .gv-advisory{border-style:dashed;color:var(--body)}
 .information-page .gv-status-voting{color:var(--mint);border-color:var(--mint)}
@@ -61,7 +61,7 @@ html[data-theme=light] .information-page .gv-status-blocked,html[data-theme=ligh
 .information-page .gv-table-wrap :is(table,th,td,caption){font-family:inherit}
 .information-page .gv-table-wrap a{color:var(--mint)}
 .information-page .gv-filter{display:inline-flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:12px}
-.information-page .gv-filter select,.information-page .gv-form select,.information-page .gv-form input,.information-page .gv-form textarea{background:var(--surface);color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;width:100%;max-width:640px}
+.information-page .gv-filter select,.information-page .gv-form select,.information-page .gv-form input,.information-page .gv-form textarea{width:100%;max-width:640px}
 .information-page .gv-filter select{width:auto}
 .information-page .gv-decisions{display:grid;gap:14px}
 .information-page .gv-decision header{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -87,8 +87,7 @@ html[data-theme=light] .information-page .gv-status-blocked,html[data-theme=ligh
 .information-page .gv-vote-form fieldset{border:0;padding:0;margin:16px 0 0}
 .information-page .gv-vote-form legend{font-size:12px;color:var(--muted);margin-bottom:10px}
 .information-page .gv-vote-options{display:flex;flex-wrap:wrap;gap:10px}
-.information-page .gv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:10px 22px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--white);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.information-page .gv-btn:hover:not(:disabled){border-color:var(--mint);color:var(--mint)}
+.information-page .gv-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer}
 .information-page .gv-btn:focus-visible,.information-page .gv-form :focus-visible,.information-page .gv-filter select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .information-page .gv-btn:disabled{opacity:.55;cursor:not-allowed}
 .information-page .gv-vote-approve{border-color:color-mix(in srgb,var(--mint) 60%,transparent)}

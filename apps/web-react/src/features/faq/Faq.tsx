@@ -106,7 +106,7 @@ export default function Faq() {
     </Hero>
 
     <div className="container">
-      <aside className="info-notice">
+      <aside className="uk-alert uk-alert-primary info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{text(
           'Numbers that appear in the answers are the published challenge terms of record. Purchase availability is checked per plan in checkout; funded-account rewards are paid: you request a payout, an operator reviews it and transfers it manually, with a target of 24 hours — where something is not decided yet, the answer says so.',
@@ -166,7 +166,7 @@ export default function Faq() {
 
           <div className="faq-mobile-cats">
             <label className="visually-hidden" htmlFor="faq-mobile-select">{text('FAQ topics', 'موضوع‌های پرسش‌ها')[locale]}</label>
-            <select id="faq-mobile-select" value={category} onChange={e => setCategory(e.target.value)}>
+            <select className="uk-select" id="faq-mobile-select" value={category} onChange={e => setCategory(e.target.value)}>
               <option value="all">{text('All questions', 'همهٔ پرسش‌ها')[locale]} ({number(library.faqItems.length, locale)})</option>
               {categories.map(cat => <option key={cat.key} value={cat.key}>{cat.label[locale]} ({number(counts.get(cat.key) || 0, locale)})</option>)}
             </select>
@@ -192,7 +192,7 @@ export default function Faq() {
           <div className="info-end">
             <p>{text('Pick a challenge, read its terms, and try the terminal yourself.', 'یک چلنج را انتخاب کن، شرایطش را بخوان و خودت ترمینال را امتحان کن.')[locale]}</p>
             <div className="hero-actions">
-              <a className="button" href={`/${locale}/challenges`}>{labels.challenges[locale]} <DirArrow kind="forward-down" /></a>
+              <a className="uk-button uk-button-primary button" href={`/${locale}/challenges`}>{labels.challenges[locale]} <DirArrow kind="forward-down" /></a>
               <a className="text-link" href={`/${locale}/tools`}>{text('Open the tools', 'ابزارها را باز کن')[locale]} <DirArrow kind="external" /></a>
             </div>
           </div>

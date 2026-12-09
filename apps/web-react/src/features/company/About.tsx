@@ -61,10 +61,10 @@ export default function About() {
       <h1>{tx(locale, aboutHero.title)}<br /><em>{tx(locale, aboutHero.accent)}</em></h1>
       <p className="hero-intro">{tx(locale, aboutHero.intro)}</p>
       <div className="hero-actions co-actions">
-        <Link className="button" to={L('challenges')}>{tx(locale, aboutLinks.challenges)}</Link>
+        <Link className="uk-button uk-button-primary button" to={L('challenges')}>{tx(locale, aboutLinks.challenges)}</Link>
         <Link className="text-link" to={L('rulebook')}>{tx(locale, aboutLinks.rulebook)} <DirArrow kind="external" /></Link>
       </div>
-      <p className="co-footnote">{tx(locale, aboutHero.note)}</p>
+      <p className="uk-text-meta co-footnote">{tx(locale, aboutHero.note)}</p>
     </section>
 
     <div className="container co-body">
@@ -73,7 +73,7 @@ export default function About() {
       </Section>
 
       <Section id="problem" index={2} locale={locale} eyebrow={tx(locale, s.problem.eyebrow)} title={tx(locale, s.problem.title)}>
-        <div className="co-cards four">{s.problem.items.map((it, i) => <article className="co-card" key={i}><h3>{tx(locale, it.title)}</h3><p>{tx(locale, it.body)}</p></article>)}</div>
+        <div className="co-cards four">{s.problem.items.map((it, i) => <article className="uk-card uk-card-default uk-card-small uk-card-body co-card" key={i}><h3>{tx(locale, it.title)}</h3><p>{tx(locale, it.body)}</p></article>)}</div>
       </Section>
 
       <Section id="why" index={3} locale={locale} eyebrow={tx(locale, s.why.eyebrow)} title={tx(locale, s.why.title)}>
@@ -86,13 +86,13 @@ export default function About() {
       </div>
 
       <Section id="traders" index={6} locale={locale} eyebrow={tx(locale, s.traders.eyebrow)} title={tx(locale, s.traders.title)}>
-        <div className="co-cards four">{s.traders.items.map((it, i) => <article className="co-card" key={i}><h3>{tx(locale, it.title)}</h3><p>{tx(locale, it.body)}</p></article>)}</div>
+        <div className="co-cards four">{s.traders.items.map((it, i) => <article className="uk-card uk-card-default uk-card-small uk-card-body co-card" key={i}><h3>{tx(locale, it.title)}</h3><p>{tx(locale, it.body)}</p></article>)}</div>
       </Section>
 
       <Section id="technology" index={7} locale={locale} eyebrow={tx(locale, s.technology.eyebrow)} title={tx(locale, s.technology.title)}>
         <p>{tx(locale, s.technology.intro)}</p>
-        <div className="co-cards three">{s.technology.items.map(it => <article className="co-card co-tech" key={it.key}>
-          <div className="co-tech-top"><Icon name={it.key} /><span className={`co-badge ${it.status}`}>{tx(locale, statusLabels[it.status as keyof typeof statusLabels])}</span></div>
+        <div className="co-cards three">{s.technology.items.map(it => <article className="uk-card uk-card-default uk-card-small uk-card-body co-card co-tech" key={it.key}>
+          <div className="co-tech-top"><Icon name={it.key} /><span className={`uk-label co-badge ${it.status}`}>{tx(locale, statusLabels[it.status as keyof typeof statusLabels])}</span></div>
           <h3>{tx(locale, it.title)}</h3><p>{tx(locale, it.body)}</p>
         </article>)}</div>
       </Section>

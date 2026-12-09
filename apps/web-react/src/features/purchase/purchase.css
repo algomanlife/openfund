@@ -81,43 +81,29 @@
 .of-profile-editbtn:hover { text-decoration: underline }
 .of-profile-editform { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px }
 .of-profile-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9fb3a8 }
-.of-profile-field input {
-  background: #0a120d; color: #e6efe9; border: 1px solid #ffffff22;
-  border-radius: 8px; padding: 9px 12px; font-size: 13px; font-family: inherit;
-}
-.of-profile-field input:focus { outline: none; border-color: #82e7bd88 }
 .of-profile-avatarrow { display: flex; align-items: center; gap: 10px }
 .of-profile-filebtn { position: relative; overflow: hidden; cursor: pointer }
-.of-profile-plainbtn {
-  background: none; border: 0; cursor: pointer; padding: 0;
-  color: #9fb3a8; font-size: 12px; font-family: inherit;
-}
-.of-profile-plainbtn:hover { color: #e6efe9 }
-.of-profile-plainbtn:disabled { opacity: .5; cursor: default }
+.of-profile-plainbtn { min-height: 0; font-size: 12px }
 .of-profile-formactions { display: flex; gap: 10px; align-items: center }
 .of-profile-error { color: #f0b3a6; font-size: 12px; margin: 6px 0 }
 
 /* product pages: purchases & withdrawals */
 .of-purchase-page { padding: 6px 2px 30px; max-width: 900px; margin: 0 auto }
 .of-purchase-page h2 { font-size: 18px; font-weight: 600; margin: 6px 0 14px }
-.of-page-note { color: #9fb3a8; font-size: 12.5px; line-height: 1.9; margin: 0 0 18px }
-.of-purchase-table { width: 100%; border-collapse: collapse; font-size: 12.5px }
+.of-page-note { line-height: 1.9; margin: 0 0 18px }
+.of-purchase-table { margin: 0; font-size: 12.5px }
 .of-purchase-table th {
-  text-align: start; padding: 8px 10px; color: #9fb3a8; font-weight: 600;
-  border-bottom: 1px solid #ffffff22; font-size: 11.5px; white-space: nowrap;
+  text-align: start; white-space: nowrap;
 }
-.of-purchase-table td { padding: 10px; border-bottom: 1px solid #ffffff10; vertical-align: middle }
+.of-purchase-table td { vertical-align: middle }
 .of-purchase-table td b { font-weight: 600 }
 .of-payment-cell a, .of-purchase-table a { color: #a9e6c6; text-decoration: none; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px }
 .of-purchase-table a:hover { text-decoration: underline }
 .of-note-cell { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.of-status-pill {
-  display: inline-block; padding: 3px 10px; border-radius: 999px;
-  font-size: 11px; font-weight: 600; white-space: nowrap;
-}
-.of-status-paid, .of-status-approved { background: #82e7bd1f; color: #a9e6c6; border: 1px solid #82e7bd55 }
-.of-status-pending, .of-status-requested { background: #86a8ff14; color: #9db4f5; border: 1px solid #86a8ff44 }
-.of-status-cancelled, .of-status-rejected, .of-status-expired { background: #e8948314; color: #f0b3a6; border: 1px solid #e8948355 }
+.of-status-pill { white-space: nowrap }
+.of-status-paid, .of-status-approved { color: var(--ds-positive, #82e7bd) }
+.of-status-pending, .of-status-requested { color: var(--ds-info, #86a8ff) }
+.of-status-cancelled, .of-status-rejected, .of-status-expired { color: var(--ds-negative, #e89483) }
 .of-withdraw-form {
   display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;
   background: #0a120d99; border: 1px solid #ffffff14; border-radius: 10px;
@@ -139,33 +125,22 @@ html[data-theme='light'] .of-checkout { background: var(--surface,#fff); color: 
 html[data-theme='light'] .of-checkout-close { color: #5c6b62 }
 html[data-theme='light'] .of-checkout-summary div { border-bottom-color: #0A120D14 }
 html[data-theme='light'] .of-checkout-summary span, html[data-theme='light'] .of-checkout-meta,
-html[data-theme='light'] .of-page-note, html[data-theme='light'] .of-purchase-table th { color: #5c6b62 }
 html[data-theme='light'] .of-checkout-meta b, html[data-theme='light'] .of-checkout-note p,
 html[data-theme='light'] .of-checkout-step, html[data-theme='light'] .of-empty p { color: #3f4c44 }
 html[data-theme='light'] .of-checkout-addr, html[data-theme='light'] .of-checkout-tx,
 html[data-theme='light'] .of-withdraw-form, html[data-theme='light'] .of-withdraw-form input,
-html[data-theme='light'] .of-profile-field input { background: var(--surface-2,#f5f6f5); color: var(--white,#16281e); border-color: var(--line,#0a120d24) }
 html[data-theme='light'] .of-checkout-addr code { color: #0d7a4c }
 html[data-theme='light'] .of-checkout-addr { border-color: #12965d33 }
 html[data-theme='light'] .of-checkout-tx:focus, html[data-theme='light'] .of-withdraw-form input:focus,
-html[data-theme='light'] .of-profile-field input:focus { border-color: #12965d }
 html[data-theme='light'] .of-avatar { background: var(--surface-2,#f5f6f5); border-color: var(--line,#0a120d24) }
 html[data-theme='light'] .of-avatar-fallback { color: #0d7a4c }
 html[data-theme='light'] .of-profile-headinfo .of-addr { color: #6b7a70 }
 html[data-theme='light'] .of-profile-editbtn, html[data-theme='light'] .of-checkout-done p { color: #0d7a4c }
 html[data-theme='light'] .of-profile-editbtn:hover { text-decoration: underline }
-html[data-theme='light'] .of-profile-plainbtn { color: #6b7a70 }
-html[data-theme='light'] .of-profile-plainbtn:hover { color: #3f4c44 }
 html[data-theme='light'] .of-profile-error { color: #8a4a38 }
-html[data-theme='light'] .of-purchase-table th { border-bottom-color: #0A120D22 }
-html[data-theme='light'] .of-purchase-table td { border-bottom-color: #0A120D10 }
 html[data-theme='light'] .of-withdraw-form { background: var(--surface-2,#f5f6f5); border-color: var(--line,#0a120d24) }
 html[data-theme='light'] :is(.of-profile-field,.of-withdraw-form label,.of-checkout-status) { color: var(--body,#46584e) }
 html[data-theme='light'] :is(.of-purchase-table a,.of-payment-cell a) { color: var(--mint,#087b4a) }
-html[data-theme='light'] .of-status-requested { background:#4a6db514; color:#34519b; border-color:#4a6db544 }
-html[data-theme='light'] .of-status-paid, html[data-theme='light'] .of-status-approved { background: #12965d1f; color: #0d7a4c; border-color: #12965d55 }
-html[data-theme='light'] .of-status-pending { background: #4a6db514; color: #34519b; border-color: #4a6db544 }
-html[data-theme='light'] .of-status-cancelled, html[data-theme='light'] .of-status-rejected, html[data-theme='light'] .of-status-expired { background: #B3543F14; color: #8a4a38; border-color: #B3543F55 }
 
 /* small screens */
 @media (max-width: 640px) {
@@ -187,7 +162,7 @@ html[data-theme='light'] .of-checkout-coupon label { color: #4a5c52 }
 html[data-theme='light'] .of-checkout-coupon-row input { border-color: #0A120D22 }
 
 /* rewards & withdrawals */
-.of-reward-block { border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.of-reward-block { margin: 14px 0; }
 .of-reward-block h3 { margin: 0 0 10px; font-size: 1rem; }
 .of-reward-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .of-reward-list li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }

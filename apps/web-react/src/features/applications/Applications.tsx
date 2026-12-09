@@ -210,7 +210,7 @@ function WebPreview({ locale }: { locale: string }) {
 
 function SpotCard({ children, detected = false, id }: { children: React.ReactNode; detected?: boolean; id?: string }) {
   const ref = useSpotlight<HTMLElement>()
-  return <article ref={ref} id={id} className={`of-app-card ds-spotlight${detected ? ' is-detected' : ''}`}>{children}</article>
+  return <article ref={ref} id={id} className={`uk-card uk-card-default uk-card-hover uk-card-body of-app-card ds-spotlight${detected ? ' is-detected' : ''}`}>{children}</article>
 }
 
 /** Original line glyphs (no vendor logos): a laptop with a rounded screen,
@@ -260,8 +260,8 @@ export default function Applications() {
         <h1>{c('heroTitle')}</h1>
         <p className="hero-intro">{c('heroIntro')}</p>
         <div className="of-apps-ctas">
-          <Link className="button" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
-          <a className="button ghost" href="#desktop-builds">{c('getDesktop')}</a>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
+          <a className="uk-button uk-button-default button ghost" href="#desktop-builds">{c('getDesktop')}</a>
         </div>
         <HeroWindow />
       </div>
@@ -270,23 +270,23 @@ export default function Applications() {
     <div className="container of-apps-body">
       <section ref={r1} className="of-apps-product of-reveal" aria-labelledby="web-app-title">
         <div className="of-apps-copy">
-          <span className="of-app-tag">{c('webTag')}</span>
+          <span className="uk-label of-app-tag">{c('webTag')}</span>
           <h2 id="web-app-title">{c('web')}</h2>
           <p>{c('webLead')}</p>
           <Link className="text-link" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
         </div>
         <div className="of-apps-webcol">
           <WebPreview locale={locale} />
-          <p className="of-apps-note">{c('webCaptured')}</p>
+          <p className="uk-text-meta of-apps-note">{c('webCaptured')}</p>
         </div>
       </section>
 
       <section ref={r2} className="of-apps-product is-desktop of-reveal" aria-labelledby="desktop-title">
         <div className="of-apps-copy">
-          <span className="of-app-tag">{c('desktopTag')}</span>
+          <span className="uk-label of-app-tag">{c('desktopTag')}</span>
           <h2 id="desktop-title">{c('desktopName')}</h2>
           <p>{c('desktopLead')}</p>
-          <p className="of-apps-note">{c('captured')}</p>
+          <p className="uk-text-meta of-apps-note">{c('captured')}</p>
         </div>
         <div className="of-apps-sequences">
           <div><h3>{c('motion1')}</h3><p>{c('motion1Body')}</p>
@@ -318,9 +318,9 @@ export default function Applications() {
           return <SpotCard key={platform} id={`download-${platform}`} detected={detected}>
             <div className="of-app-card-head"><PlatformIcon platform={platform} /><h3 dir="ltr">{PLATFORM_NAME[platform]}</h3>{detected && <span className="of-app-detected">{c('yourSystem')}</span>}</div>
             {published.length ? <>
-              <span className="of-app-status">{c(published[0].channel === 'beta' ? 'beta' : 'available')}{' · '}<bdi dir="ltr">{published[0].version}</bdi></span>
+              <span className="uk-label of-app-status">{c(published[0].channel === 'beta' ? 'beta' : 'available')}{' · '}<bdi dir="ltr">{published[0].version}</bdi></span>
               {published.map(r => <div key={`${r.version}-${r.architecture}-${r.format}`} className={`of-app-release${detected && system.arch === r.architecture && platform !== 'linux' ? ' is-match' : ''}`}>
-                <a className={`button of-app-download${recommended(r) ? '' : ' ghost'}`} href={r.downloadUrl} download>
+                <a className={`uk-button button of-app-download${recommended(r) ? ' uk-button-primary' : ' uk-button-default ghost'}`} href={r.downloadUrl} download>
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   {c('downloadFor').replace('${platform}', variantName(r))}
                 </a>
@@ -333,10 +333,10 @@ export default function Applications() {
                   <code dir="ltr" className="of-app-file">{r.file}</code>
                 </details>
               </div>)}
-              <p className="of-apps-note of-app-unsigned">{c(platform === 'macos' ? 'macUnsigned' : platform === 'windows' ? 'winUnsigned' : 'linuxUnsigned')}</p>
+              <p className="uk-text-meta of-apps-note of-app-unsigned">{c(platform === 'macos' ? 'macUnsigned' : platform === 'windows' ? 'winUnsigned' : 'linuxUnsigned')}</p>
               <p className="of-app-links"><a href={published[0].guideUrl}>{c('install')}</a> · <a href={published[0].notesUrl}>{c('notes')}</a></p>
             </> : built.length ? <>
-              <span className="of-app-status is-pending">{c('awaiting')}</span>
+              <span className="uk-label of-app-status is-pending">{c('awaiting')}</span>
               <ul className="of-app-files">{built.map(f => <li key={f.file}>
                 <dl>
                   <div><dt>{c('version')}</dt><dd><bdi dir="ltr">{builds.version} {builds.channel}</bdi></dd></div>
@@ -348,9 +348,9 @@ export default function Applications() {
                 <code dir="ltr" className="of-app-sha" title="SHA-256">{`SHA-256 ${f.sha256}`}</code>
                 <code dir="ltr">{f.file}</code>
               </li>)}</ul>
-              <p className="of-apps-note">{c('unsignedNote')}</p>
+              <p className="uk-text-meta of-apps-note">{c('unsignedNote')}</p>
               <a className="text-link" href={builds.ciRun} rel="noopener noreferrer" target="_blank">{c('ciRecord')} <DirArrow kind="external" /></a>
-            </> : <><span className="of-app-status muted">{c('unavailable')}</span><p>{c('noInstaller')}</p></>}
+            </> : <><span className="uk-label of-app-status muted">{c('unavailable')}</span><p>{c('noInstaller')}</p></>}
           </SpotCard>
         })}</div>
       </section>

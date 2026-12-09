@@ -31,11 +31,13 @@ html[data-theme=light] :is(.tl-hero,.tl-section){--tl-neon-a:#a5127f;--tl-neon-b
 
 .tl-section{padding-block:56px;border-top:1px solid var(--line)}
 .tl-section h2{font-size:clamp(24px,3.6vw,36px);margin-bottom:24px}
-.tl-note{font-size:13px;line-height:1.9;color:var(--muted);margin-top:14px}
+.tl-note{margin-top:14px}
 .tl-empty{color:var(--muted)}
 :is(.tl-hero,.tl-section) .text-link{min-block-size:44px}
 .tl-big{font:600 clamp(32px,5vw,48px)/1.2 var(--ds-font-numeric);color:var(--white)}
-.tl-card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);background:var(--surface);min-inline-size:0}
+.tl-card{min-inline-size:0}
+/* the league cards keep their own phone-friendly padding (the neon prize wall needs the width) */
+.tl-card.uk-card-body{padding:clamp(18px,3vw,28px)}
 .tl-card h3{font-size:18px;margin-block:12px 8px}
 .tl-card p{color:var(--body);line-height:1.9}
 
@@ -203,8 +205,8 @@ html[data-theme=light] :is(.tl-hero,.tl-section){--tl-neon-a:#a5127f;--tl-neon-b
 .tl-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--body)}
 .tl-form input:not([type=checkbox]){min-block-size:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--white);font-size:16px}
 .tl-form .tl-check{flex-direction:row;align-items:flex-start;gap:10px}
-.tl-form .tl-check input{inline-size:20px;block-size:20px;margin-block-start:4px;flex:none}
-.tl-form .button{align-self:flex-start;min-block-size:44px}
+.tl-form .tl-check input{inline-size:20px;margin-block-start:4px;flex:none}
+.tl-form .button{align-self:flex-start}
 .tl-error{color:#e89483}
 html[data-theme=light] .tl-error{color:#a8321f}
 .tl-done{position:relative;overflow:hidden}

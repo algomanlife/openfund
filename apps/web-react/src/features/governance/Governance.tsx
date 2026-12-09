@@ -46,7 +46,7 @@ export default function Governance() {
         <span>{text('Not a DAO · no governance token · off-chain records', 'نه DAO · بدون توکن حاکمیتی · سوابق خارج از زنجیره')[locale]}</span>
       </div>
       <div className="hero-actions">
-        <Link className="button" to={`/${ui}/governance/new`}>{text('Submit a proposal', 'ثبت پیشنهاد')[locale]} <DirArrow kind="external" /></Link>
+        <Link className="uk-button uk-button-primary button" to={`/${ui}/governance/new`}>{text('Submit a proposal', 'ثبت پیشنهاد')[locale]} <DirArrow kind="external" /></Link>
         {councilMember && <Link className="text-link" to={`/${ui}/governance/workspace`}>{text('Open council workspace', 'فضای کار شورا')[locale]} <DirArrow kind="external" /></Link>}
       </div>
     </Hero>
@@ -62,14 +62,14 @@ export default function Governance() {
         <AuthorityComparison locale={locale} />
         <AuthorityTable locale={locale} />
         <PolicyFacts locale={locale} />
-        <aside className="info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{text('Approved policy and implementation status are different things. A proposal that the council approved is not “implemented” until verifiable execution evidence is recorded. Community feedback and polls are never council votes.', 'سیاست تصویب‌شده و وضعیت پیاده‌سازی یکی نیستند. پیشنهادِ تصویب‌شده تا ثبت شواهد قابل‌راستی‌آزمایی «اجراشده» نیست. بازخورد و نظرسنجی جامعه رأی شورا نیست.')[locale]}</p></aside>
+        <aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{text('Approved policy and implementation status are different things. A proposal that the council approved is not “implemented” until verifiable execution evidence is recorded. Community feedback and polls are never council votes.', 'سیاست تصویب‌شده و وضعیت پیاده‌سازی یکی نیستند. پیشنهادِ تصویب‌شده تا ثبت شواهد قابل‌راستی‌آزمایی «اجراشده» نیست. بازخورد و نظرسنجی جامعه رأی شورا نیست.')[locale]}</p></aside>
       </section>
 
       <section id="council" className="gv-section" aria-labelledby="gv-h-council">
         <span className="eyebrow">02 / {text('COUNCIL', 'شورا')[locale]}</span>
         <h2 id="gv-h-council">{text('Ten seats, five constituencies.', 'ده کرسی، پنج گروه.')[locale]}</h2>
         <StateBox state={council.state} locale={locale} empty="" onRetry={council.reload}>{c => <CouncilGrid data={c} locale={locale} />}</StateBox>
-        {overview.state.status === 'ready' && <p className="gv-note">{overview.state.data.elections.publicEnabled
+        {overview.state.status === 'ready' && <p className="uk-text-meta gv-note">{overview.state.data.elections.publicEnabled
           ? text('Election status is listed with each constituency election below.', 'وضعیت انتخابات در فهرست انتخابات هر گروه آمده است.')[locale]
           : text('No election is scheduled. Elections open only after company management approves the rules and voter criteria.', 'هیچ انتخاباتی زمان‌بندی نشده است. انتخابات فقط پس از تأیید قواعد و معیار رأی‌دهندگان توسط مدیریت باز می‌شود.')[locale]}</p>}
         {overview.state.status === 'ready' && overview.state.data.elections.elections.length > 0 && <ul className="gv-elections">{overview.state.data.elections.elections.map(e => <li key={e.id}>{e.termLabel} · {e.constituency} · {e.status} · {formatDate(e.votingOpensAt, locale)} <DirArrow kind="forward" /> {formatDate(e.votingClosesAt, locale)}</li>)}</ul>}
@@ -79,7 +79,7 @@ export default function Governance() {
         <span className="eyebrow">03 / {text('PROPOSALS', 'پیشنهادها')[locale]}</span>
         <h2 id="gv-h-proposals">{text('Openfund Proposals (OFP)', 'پیشنهادهای اوپن‌فاند (OFP)')[locale]}</h2>
         <label className="gv-filter">{text('Status', 'وضعیت')[locale]}{' '}
-          <select value={filter} onChange={e => setFilter(e.target.value)}>
+          <select className="uk-select" value={filter} onChange={e => setFilter(e.target.value)}>
             <option value="">{text('All public proposals', 'همهٔ پیشنهادهای عمومی')[locale]}</option>
             {['discussion', 'submitted', 'under_review', 'voting', 'approved', 'rejected', 'implementation_scheduled', 'in_progress', 'implemented', 'blocked'].map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
           </select></label>
@@ -118,7 +118,7 @@ export default function Governance() {
         <span className="eyebrow">07 / {text('DOCUMENTS', 'مستندات')[locale]}</span>
         <h2 id="gv-h-docs">{text('Policies and procedures', 'سیاست‌ها و روندها')[locale]}</h2>
         <DocLinks locale={locale} />
-        {overview.state.status === 'ready' && <p className="gv-note">{overview.state.data.initialCouncilNote} · {number(overview.state.data.council.seatedCount, locale)}/{number(10, locale)}</p>}
+        {overview.state.status === 'ready' && <p className="uk-text-meta gv-note">{overview.state.data.initialCouncilNote} · {number(overview.state.data.council.seatedCount, locale)}/{number(10, locale)}</p>}
       </section>
     </div>
   </InformationShell>

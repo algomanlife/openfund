@@ -26,7 +26,6 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-revision{font-size:11px;color:var(--muted);line-height:1.9;padding-top:12px}
 
 /* ---- status chips ---- */
-.information-page .wp-status{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;line-height:1.5;border:1px solid currentColor;border-radius:99px;padding:2px 9px;white-space:nowrap;font-weight:500}
 .information-page .wp-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .information-page .wp-status.live{color:var(--mint)}
 .information-page .wp-status.implemented{color:var(--white);border-style:dashed}
@@ -96,7 +95,7 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-table{margin:0 0 28px}
 .information-page .wp-table caption{caption-side:top;text-align:start;font-size:12px;color:var(--muted);padding-block:14px 6px}
 .information-page .wp-table td.num{font-variant-numeric:tabular-nums}
-.information-page .wp-table-note{font-size:11px;color:var(--muted);padding-block:10px 14px;line-height:1.8}
+.information-page .wp-table-note{padding-block:10px 14px}
 
 /* ---- flow diagram ---- */
 .information-page .wp-flow{margin:8px 0 30px}
@@ -172,7 +171,6 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-legend li{display:flex;align-items:center;gap:6px}
 .information-page .wp-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .information-page .wp-chart figcaption{display:grid;gap:6px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.information-page .wp-chart-note{font-size:11.5px;line-height:1.85;color:var(--muted)}
 .information-page .wp-chart-sources{font-size:11px;color:var(--body)}
 .information-page .wp-chart-data{margin-top:12px;font-size:12px}
 .information-page .wp-chart-data summary{cursor:pointer;color:var(--mint);font-size:11.5px}
@@ -208,7 +206,6 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-reflist a{color:var(--white);font-weight:500;overflow-wrap:anywhere}
 .information-page .wp-reflist a:hover{color:var(--mint)}
 .information-page .wp-ref-meta,.information-page .wp-ref-note{display:block;font-size:11.5px;color:var(--muted)}
-.information-page .wp-ref-note{color:var(--body)}
 .information-page .wp-image{margin:0 0 28px}
 .information-page .wp-image img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .information-page .wp-image figcaption{font-size:11.5px;color:var(--muted);margin-top:8px}

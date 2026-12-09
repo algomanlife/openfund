@@ -68,8 +68,6 @@ html.tp-motion .tp-flow.is-in .tp-flow-node{opacity:1;transform:none}
 .tp-page .econ-kpi:hover{border-color:color-mix(in srgb,var(--mint,#82e7bd) 45%,var(--line));transform:translateY(-2px);box-shadow:0 16px 36px -24px #000}
 .tp-page .econ-kpi:hover::before{opacity:1}.tp-page .econ-kpi:hover::after{opacity:1}
 .tp-page .econ-kpi strong{font-weight:600}
-.tp-page .econ-panel{transition:border-color .25s}
-.tp-page .econ-panel:hover{border-color:color-mix(in srgb,var(--mint,#82e7bd) 30%,var(--line))}
 
 /* staggered entrance: cards inside a section rise in once it is in view */
 html.tp-motion .tp-reveal :is(.econ-kpi,.econ-panel,.tp-pipeline>li,.model-card,.tp-op){opacity:0;transform:translateY(14px);

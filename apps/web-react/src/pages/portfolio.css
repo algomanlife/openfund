@@ -16,16 +16,16 @@
 /* cards */
 .pf-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
 .pf-cards.sm{grid-template-columns:repeat(6,1fr);margin-top:16px}
-.pf-card{border:1px solid #ffffff14;border-radius:10px;padding:14px 16px;background:#0b1410}
-.pf-card .k{display:block;font-size:11px;color:#84928e;margin-bottom:8px}
-.pf-card .v{font-size:19px;font-weight:600;color:#eafaf0;font-variant-numeric:tabular-nums;direction:ltr;display:block}
-.pf-card .s{display:block;font-size:10.5px;color:#6b7f74;margin-top:6px}
+.pf-card{min-width:0}
+.pf-card .k{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.pf-card .v{font-size:19px;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums;direction:ltr;display:block}
+.pf-card .s{display:block;font-size:10.5px;color:var(--muted);margin-top:6px}
 .pf-card.up .v{color:#82e7bd}
 .pf-card.down .v{color:#e89483}
 
 .pf-section{margin-bottom:36px}
-.pf-section h2{font-size:21px;font-weight:600;margin:0 0 6px;color:#e6f3ec}
-.pf-section h2 small{display:block;font-size:11px;color:#7a8f83;font-weight:400;margin-top:5px}
+.pf-section h2{font-size:21px;font-weight:600;margin:0 0 6px}
+.pf-section h2 small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:5px}
 
 /* buckets */
 .pf-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
@@ -61,27 +61,19 @@ td.up{color:#82e7bd}td.down{color:#e89483}
 
 /* history table */
 .pf-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.pf-filters select,.pf-filters input{background:#0b1410;color:#d4e3d8;border:1px solid #ffffff1e;border-radius:6px;
-  padding:7px 10px;font-size:12px;font-family:inherit;outline:none}
+.pf-filters select,.pf-filters input{width:auto}
 .pf-filters input{width:170px}
-.pf-table{width:100%;border-collapse:collapse}
-.pf-table th{text-align:start;font-size:11px;font-weight:400;color:#84928e;padding:8px 10px 6px;
-  border-bottom:1px solid var(--line,#ffffff18);white-space:nowrap}
-.pf-table td{font-size:12.5px;padding:9px 10px;border-bottom:1px solid #ffffff09;white-space:nowrap;
-  color:#d3dfdc;font-variant-numeric:tabular-nums}
+.pf-table{margin:0}
+.pf-table th{text-align:start;white-space:nowrap}
+.pf-table td{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pf-table td.num{direction:ltr;text-align:start}
-.pf-table .tag{font-size:9.5px;border:1px solid #ffffff20;border-radius:4px;padding:2px 7px;color:#a3b8a9}
-.pf-table .tag.open{border-color:#86A8FF66;color:#a8c1ff}
-.pf-table .tag.liquidated{border-color:#e8948366;color:#f0b3a6}
+.pf-table .tag{color:var(--muted)}
+.pf-table .tag.open{color:var(--ds-info,#86a8ff)}
+.pf-table .tag.liquidated{color:var(--ds-negative,#e89483)}
 .pf-table .empty-tr td{padding:34px;text-align:center;color:var(--muted);white-space:normal}
-.act-btn{background:none;border:1px solid #ffffff20;border-radius:5px;color:#c9d8d0;font-size:11px;
-  padding:4px 10px;cursor:pointer;white-space:nowrap}
-.act-btn:hover{border-color:#82e7bd;color:#82e7bd}
+.act-btn{white-space:nowrap}
 .pf-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
-.pf-pager button{background:none;border:1px solid #ffffff20;border-radius:6px;color:#c9d8d0;padding:6px 16px;
-  cursor:pointer;font-size:12px}
-.pf-pager button:disabled{opacity:.35;cursor:default}
-.pf-pager span{font-size:11.5px;color:#84928e}
+.pf-pager span{font-size:11.5px;color:var(--muted)}
 
 /* details dialog */
 .pf-overlay{position:fixed;inset:0;background:#000000aa;display:grid;place-items:center;z-index:2147483000}
@@ -98,24 +90,16 @@ td.up{color:#82e7bd}td.down{color:#e89483}
 .pf-detail-grid span{color:#84928e}
 .pf-detail-grid b{font-weight:500;color:#d4ddd7;direction:ltr}
 .pf-detail-grid b.up{color:#82e7bd}.pf-detail-grid b.down{color:#e89483}
-.pf-detail textarea{width:100%;min-height:90px;background:#0b1410;color:#d4e3d8;border:1px solid #ffffff1e;
-  border-radius:8px;padding:10px;font:inherit;font-size:12.5px;resize:vertical}
-.pf-tags-input{width:100%;margin-top:8px;background:#0b1410;color:#d4e3d8;border:1px solid #ffffff1e;
-  border-radius:8px;padding:8px 10px;font:inherit;font-size:12px}
+.pf-detail textarea{min-height:90px;resize:vertical}
+.pf-tags-input{margin-top:8px}
 .pf-detail-actions{display:flex;justify-content:flex-end;margin-top:14px}
-.pf-detail-actions .button{background:#F1F3EF;color:#09100c;border:1px solid #F1F3EF;border-radius:6px;
-  padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer}
 .pf-table.sm td{font-size:11.5px;padding:6px 4px}
 
 /* Native neutral light surfaces; no color filters. */
-html[data-theme='light'] .pf-card{background:#fafafa;border-color:#0A120D12}
-html[data-theme='light'] .pf-card .v{color:#263229}
 html[data-theme='light'] .pf-bucket,html[data-theme='light'] .pf-curve,
 html[data-theme='light'] .pf-cal-month{background:#fafafa;border-color:#0A120D14}
 html[data-theme='light'] .pf-bucket td,html[data-theme='light'] .pf-cal-day .v{color:#3F4C44}
 html[data-theme='light'] .pf-cal-day{background:#0A120D08}
-html[data-theme='light'] .pf-filters select,html[data-theme='light'] .pf-filters input,
-html[data-theme='light'] .pf-detail textarea,html[data-theme='light'] .pf-tags-input{background:#fff;color:#3F4C44;border-color:#0A120D22}
 html[data-theme='light'] .pf-table td{color:#3F4C44}
 html[data-theme='light'] .pf-pager button,html[data-theme='light'] .act-btn{color:#3F4C44;border-color:#0A120D22}
 
@@ -132,9 +116,7 @@ html[data-theme='light'] .pf-pager button,html[data-theme='light'] .act-btn{colo
 
 /* ===== Full dashboard layout ===== */
 .pf-timerange{display:flex;gap:6px;margin-bottom:16px}
-.pf-timerange button{background:none;border:1px solid #ffffff20;border-radius:5px;color:#84928e;
-  padding:5px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
-.pf-timerange button.active{border-color:#82e7bd;color:#82e7bd;background:#82e7bd14}
+.pf-timerange .uk-button.active{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,transparent)}
 .pf-layout{display:grid;grid-template-columns:160px 1fr;gap:16px;min-height:60vh}
 .pf-sidebar{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-inline-end:1px solid #ffffff10}
 .pf-sidebar button{display:flex;align-items:center;gap:10px;background:none;border:none;border-radius:6px;
@@ -170,10 +152,10 @@ html[data-theme='light'] .pf-pager button,html[data-theme='light'] .act-btn{colo
 
 /* grid */
 .pf-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
-.pf-section{border:1px solid #ffffff10;border-radius:10px;padding:16px;background:#0a110d}
-.pf-section h2{font-size:15px;font-weight:600;margin:0 0 12px;color:#c9d8d0}
-.pf-section h2 small{color:#6b7f74;font-weight:400;font-size:10px}
-.pf-section h3{font-size:11.5px;font-weight:500;color:#84928e;margin:14px 0 6px}
+.pf-section{min-width:0}
+.pf-section h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.pf-section h2 small{font-weight:400;font-size:10px}
+.pf-section h3{font-size:11.5px;font-weight:500;color:var(--muted);margin:14px 0 6px}
 
 /* activity */
 .pf-activity{display:flex;flex-direction:column;gap:2px}
@@ -220,12 +202,10 @@ html[data-theme='light'] .pf-pager button,html[data-theme='light'] .act-btn{colo
 html[data-theme='light'] .pf-layout .pf-sidebar{border-color:#0A120D12}
 html[data-theme='light'] .pf-sidebar button{color:#3F4C44}
 html[data-theme='light'] .pf-sidebar button.active{color:#12965D;background:#12965D10}
-html[data-theme='light'] .pf-section,html[data-theme='light'] .pf-gauge,
+html[data-theme='light'] .pf-gauge,
 html[data-theme='light'] .pf-cal-full{background:#fafafa;border-color:#0A120D14}
-html[data-theme='light'] .pf-section h2,html[data-theme='light'] .pf-cal-nav h3{color:#263229}
+html[data-theme='light'] .pf-cal-nav h3{color:#263229}
 html[data-theme='light'] .pf-line-chart,html[data-theme='light'] .pf-bar-chart{background:#fafafa;border-color:#0A120D14}
-html[data-theme='light'] .pf-timerange button{color:#3F4C44;border-color:#0A120D22}
-html[data-theme='light'] .pf-timerange button.active{color:#12965D;border-color:#12965D}
 html[data-theme='light'] .act-row{background:transparent}
 html[data-theme='light'] .act-row b{color:#263229}
 html[data-theme='light'] .pf-cal-cell{background:#0A120D06}

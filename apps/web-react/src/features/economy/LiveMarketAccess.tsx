@@ -46,7 +46,7 @@ function TraderPanel({ locale }: { locale: Locale }) {
   const [msg, setMsg] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
   const [order, setOrder] = useState({ market: 'BTC/USD', side: 'long', collateralUsd: '', leverage: '2' })
   const [busy, setBusy] = useState(false)
-  if (status !== 'authenticated') return <div className="econ-panel"><h3>{t('Your eligibility', 'وضعیت احراز شرایط تو')[locale]}</h3><p className="econ-msg">{t('Connect and sign in with your wallet to see your eligibility, computed from your own account records.', 'برای دیدن وضعیت احراز شرایط که از سوابق حساب خودت محاسبه می‌شود، کیف پول را متصل کن و وارد شو.')[locale]}</p></div>
+  if (status !== 'authenticated') return <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Your eligibility', 'وضعیت احراز شرایط تو')[locale]}</h3><p className="econ-msg">{t('Connect and sign in with your wallet to see your eligibility, computed from your own account records.', 'برای دیدن وضعیت احراز شرایط که از سوابق حساب خودت محاسبه می‌شود، کیف پول را متصل کن و وارد شو.')[locale]}</p></div>
   if (me.status !== 'ready') return <StateBlock state={me} locale={locale} />
   const d = me.data
   const act = async (fn: () => Promise<{ ok: boolean; data: { error?: string } | null }>, ok: string) => {
@@ -57,19 +57,19 @@ function TraderPanel({ locale }: { locale: Locale }) {
     reload()
   }
   return <>
-    <div className="econ-panel">
+    <div className="uk-card uk-card-default uk-card-body econ-panel">
       <div className="section-top"><h3>{t('Your eligibility', 'وضعیت احراز شرایط تو')[locale]}</h3>{d.eligibility.eligible ? <Status kind="ok">{t('All conditions met', 'همهٔ شرایط احراز شده')[locale]}</Status> : <Status kind="off">{t('Not yet eligible', 'هنوز واجد شرایط نیستی')[locale]}</Status>}</div>
       <Checks checks={d.eligibility.checks} locale={locale} />
       <p className="econ-source">{t('Computed by the backend from purchases, evaluation results and paid withdrawals. Self-declared information is never used.', 'بک‌اند آن را از خریدها، نتایج ارزیابی و برداشت‌های پرداخت‌شده محاسبه می‌کند؛ اظهار شخصی هرگز ملاک نیست.')[locale]} · {d.eligibility.fundedDefinition}</p>
       <div className="econ-actions">
         {!d.approval || ['rejected', 'revoked'].includes(d.approval.status)
-          ? <button className="button" disabled={!d.eligibility.eligible || busy} onClick={() => act(() => apiFetch('/live/apply', { method: 'POST', body: '{}' }), t('Request submitted for management review.', 'درخواست برای بررسی مدیریت ثبت شد.')[locale])}>{t('Request Live Market Access', 'درخواست اتصال به بازار')[locale]}</button>
+          ? <button className="uk-button uk-button-primary button" disabled={!d.eligibility.eligible || busy} onClick={() => act(() => apiFetch('/live/apply', { method: 'POST', body: '{}' }), t('Request submitted for management review.', 'درخواست برای بررسی مدیریت ثبت شد.')[locale])}>{t('Request Live Market Access', 'درخواست اتصال به بازار')[locale]}</button>
           : <Status kind={d.approval.status === 'approved' ? 'ok' : 'info'}>{d.approval.status}{d.approval.tier ? ` · ${d.approval.tier} ${d.approval.trader_pct}/${d.approval.coach_pct}/${d.approval.openfund_pct}` : ''}</Status>}
         <Link className="text-link" to={`/${locale}/ambassador#verified-coach`}>{t('Link a verified coach', 'اتصال به کوچ تأییدشده')[locale]} <DirArrow kind="external" /></Link>
       </div>
       {msg && <p className={`econ-msg ${msg.kind}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
     </div>
-    {d.allocation && <div className="econ-panel">
+    {d.allocation && <div className="uk-card uk-card-default uk-card-body econ-panel">
       <div className="section-top"><h3>{t('Allocated capital', 'سرمایهٔ تخصیص‌یافته')[locale]}</h3><Status kind={d.allocation.status === 'active' ? 'ok' : 'warn'}>{d.allocation.status}{d.allocation.halt_reason ? ` · ${d.allocation.halt_reason}` : ''}</Status></div>
       {d.allocation.adapter === 'sandbox' && <div className="econ-banner" role="note">{t('SANDBOX — non-monetary execution adapter. Fills use server marks; no funds move and nothing is sent to Gains Network.', 'سندباکس — آداپتر اجرای غیرپولی. اجرا با قیمت مرجع سرور است؛ هیچ وجهی جابه‌جا نمی‌شود و چیزی به Gains Network ارسال نمی‌شود.')[locale]}</div>}
       <div className="econ-grid">
@@ -79,11 +79,11 @@ function TraderPanel({ locale }: { locale: Locale }) {
         <Kpi label={t('Max leverage / exposure', 'حداکثر اهرم / ریسک باز')[locale]} value={`${d.allocation.risk_limits.maxLeverage}× / ${usd(d.allocation.risk_limits.maxExposureUsd, locale, 0)}`} />
       </div>
       {d.allocation.status === 'active' && d.executionAdapter !== 'none' && <form className="econ-form" style={{ marginTop: 16 }} onSubmit={e => { e.preventDefault(); void act(() => apiFetch('/live/orders', { method: 'POST', body: JSON.stringify({ ...order, leverage: Number(order.leverage), idempotencyKey: crypto.randomUUID() }) }), t('Order recorded.', 'سفارش ثبت شد.')[locale]) }}>
-        <Field label={t('Market', 'بازار')[locale]}><input value={order.market} onChange={e => setOrder(o => ({ ...o, market: e.target.value.toUpperCase() }))} dir="ltr" /></Field>
-        <Field label={t('Side', 'جهت')[locale]}><select value={order.side} onChange={e => setOrder(o => ({ ...o, side: e.target.value }))}><option value="long">{t('Long', 'خرید')[locale]}</option><option value="short">{t('Short', 'فروش')[locale]}</option></select></Field>
-        <Field label={t('Collateral (USD)', 'وثیقه (دلار)')[locale]} hint={t('Worst-case loss of an isolated position is its full collateral.', 'بدترین زیان پوزیشن ایزوله، کل وثیقهٔ آن است.')[locale]}><input type="number" min="1" step="0.01" required value={order.collateralUsd} onChange={e => setOrder(o => ({ ...o, collateralUsd: e.target.value }))} /></Field>
-        <Field label={t('Leverage', 'اهرم')[locale]}><input type="number" min="1" step="0.1" required value={order.leverage} onChange={e => setOrder(o => ({ ...o, leverage: e.target.value }))} /></Field>
-        <div className="econ-actions wide"><button className="button" disabled={busy}>{t('Submit order', 'ثبت سفارش')[locale]}</button></div>
+        <Field label={t('Market', 'بازار')[locale]}><input className="uk-input" value={order.market} onChange={e => setOrder(o => ({ ...o, market: e.target.value.toUpperCase() }))} dir="ltr" /></Field>
+        <Field label={t('Side', 'جهت')[locale]}><select className="uk-select" value={order.side} onChange={e => setOrder(o => ({ ...o, side: e.target.value }))}><option value="long">{t('Long', 'خرید')[locale]}</option><option value="short">{t('Short', 'فروش')[locale]}</option></select></Field>
+        <Field label={t('Collateral (USD)', 'وثیقه (دلار)')[locale]} hint={t('Worst-case loss of an isolated position is its full collateral.', 'بدترین زیان پوزیشن ایزوله، کل وثیقهٔ آن است.')[locale]}><input className="uk-input" type="number" min="1" step="0.01" required value={order.collateralUsd} onChange={e => setOrder(o => ({ ...o, collateralUsd: e.target.value }))} /></Field>
+        <Field label={t('Leverage', 'اهرم')[locale]}><input className="uk-input" type="number" min="1" step="0.1" required value={order.leverage} onChange={e => setOrder(o => ({ ...o, leverage: e.target.value }))} /></Field>
+        <div className="econ-actions wide"><button className="uk-button uk-button-primary button" disabled={busy}>{t('Submit order', 'ثبت سفارش')[locale]}</button></div>
       </form>}
       {d.trades.length > 0 && <div className="info-table-wrap"><table><caption>{t('Live trades', 'معاملات واقعی')[locale]}</caption><thead><tr>{[t('Opened', 'زمان'), t('Market', 'بازار'), t('Collateral × leverage', 'وثیقه × اهرم'), t('Status', 'وضعیت'), 'entry-exit', t('Realized PnL', 'سود و زیان'), '']. map((h, i) => <th key={i} scope="col">{h === 'entry-exit' ? <>{t('Entry', 'ورود')[locale]} <DirArrow kind="forward" /> {t('exit', 'خروج')[locale]}</> : typeof h === 'string' ? h : h[locale]}</th>)}</tr></thead>
         <tbody>{d.trades.map(tr => <tr key={tr.id}><td>{when(tr.created_at, locale)}</td><td dir="ltr">{tr.market} {tr.side}</td><td dir="ltr">{usd(tr.collateral_usd, locale)} × {tr.leverage}</td><td>{tr.status}</td><td dir="ltr">{tr.entry_price ?? '—'} <DirArrow kind="forward" /> {tr.exit_price ?? '—'}</td><td>{usd(tr.realized_pnl_usd, locale)}</td>
@@ -111,9 +111,9 @@ export default function LiveMarketAccess() {
       </section>
       <section className="econ-section" id="eligibility"><div className="section-top"><div><span className="eyebrow">02 / {t('ELIGIBILITY', 'شرایط ورود')[locale]}</span><h2>{t('Earned on record, not claimed.', 'اثبات‌شده در سوابق، نه ادعا.')[locale]}</h2></div></div>
         <div className="econ-grid three">
-          <div className="econ-panel"><h3>{t('First account', 'حساب اول')[locale]}</h3><Checks locale={locale} checks={['first_account_purchased', 'first_account_evaluation_passed', 'first_account_funded', 'first_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
-          <div className="econ-panel"><h3>{t('Second account', 'حساب دوم')[locale]}</h3><Checks locale={locale} checks={['second_account_double_size', 'second_account_evaluation_passed', 'second_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
-          <div className="econ-panel"><h3>{t('Coach & final approval', 'کوچ و تأیید نهایی')[locale]}</h3><Checks locale={locale} checks={['coach_link_active', 'coach_verified_trader'].map(key => ({ key, ok: false }))} /><p className="econ-msg">{t('Then the backend re-checks every condition and Openfund management makes the final decision and selects the profit-share tier.', 'سپس بک‌اند همهٔ شرایط را دوباره بررسی می‌کند و مدیریت اوپن‌فاند تصمیم نهایی و ردهٔ تقسیم سود را تعیین می‌کند.')[locale]}</p></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('First account', 'حساب اول')[locale]}</h3><Checks locale={locale} checks={['first_account_purchased', 'first_account_evaluation_passed', 'first_account_funded', 'first_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Second account', 'حساب دوم')[locale]}</h3><Checks locale={locale} checks={['second_account_double_size', 'second_account_evaluation_passed', 'second_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
+          <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Coach & final approval', 'کوچ و تأیید نهایی')[locale]}</h3><Checks locale={locale} checks={['coach_link_active', 'coach_verified_trader'].map(key => ({ key, ok: false }))} /><p className="econ-msg">{t('Then the backend re-checks every condition and Openfund management makes the final decision and selects the profit-share tier.', 'سپس بک‌اند همهٔ شرایط را دوباره بررسی می‌کند و مدیریت اوپن‌فاند تصمیم نهایی و ردهٔ تقسیم سود را تعیین می‌کند.')[locale]}</p></div>
         </div>
         <div style={{ marginTop: 16 }}><TraderPanel locale={locale} /></div>
       </section>
@@ -139,10 +139,10 @@ export default function LiveMarketAccess() {
             [t('Worst-case loss', 'بدترین زیان'), t('An isolated position can lose its whole collateral (gaps, liquidation, slippage). Orders are admitted only if total collateral at risk fits the remaining budget.', 'پوزیشن ایزوله می‌تواند کل وثیقه را از دست بدهد (گپ، لیکوئید، لغزش). سفارش فقط وقتی پذیرفته می‌شود که کل وثیقهٔ در معرض ریسک در بودجهٔ باقی‌مانده جا شود.')],
             [t('Leverage & exposure', 'اهرم و ریسک باز'), t('Per-allocation maximum leverage, total notional exposure and open-position count.', 'حداکثر اهرم، مجموع ارزش اسمی و تعداد پوزیشن باز برای هر تخصیص.')],
             [t('Circuit breaker', 'قطع‌کنندهٔ مدار'), t('A breach halts the allocation; management can halt, resume or close it at any time.', 'نقض حد، تخصیص را متوقف می‌کند؛ مدیریت هر زمان می‌تواند آن را متوقف، از سر گرفته یا بسته کند.')],
-          ].map(([a, b], i) => <div className="econ-panel" key={i}><h3>{a[locale]}</h3><p className="econ-msg">{b[locale]}</p></div>)}
+          ].map(([a, b], i) => <div className="uk-card uk-card-default uk-card-body econ-panel" key={i}><h3>{a[locale]}</h3><p className="econ-msg">{b[locale]}</p></div>)}
         </div>
       </section>
-      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('No real order or transfer happens without explicit management activation.', 'هیچ سفارش یا انتقال واقعی بدون فعال‌سازی صریح مدیریت انجام نمی‌شود.')[locale]}</p><Link className="button" to={`/${locale}/ambassador#verified-coach`}>{labels.coach[locale]} <DirArrow kind="external" /></Link></div>
+      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('No real order or transfer happens without explicit management activation.', 'هیچ سفارش یا انتقال واقعی بدون فعال‌سازی صریح مدیریت انجام نمی‌شود.')[locale]}</p><Link className="uk-button uk-button-primary button" to={`/${locale}/ambassador#verified-coach`}>{labels.coach[locale]} <DirArrow kind="external" /></Link></div>
     </div>
   </InformationShell>
 }

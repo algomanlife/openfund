@@ -51,8 +51,8 @@ export default function OpenBotPage() {
     <Hero locale={locale} page="open-bot" title={t(c.title)} accent={t(c.accent)} intro={t(c.intro)}
       visual={<img className="ob-mark" src={productMark('open-bot')} width="320" height="320" alt="" />}>
       <div className="ob-actions">
-        <a className="button" href={OPEN_BOT_URL} target="_blank" rel="noopener" data-cta="open-bot-launch">{t(c.open)}</a>
-        <a className="button button-secondary" href={REPOSITORY} target="_blank" rel="noopener">{t(c.source)}</a>
+        <a className="uk-button uk-button-primary button" href={OPEN_BOT_URL} target="_blank" rel="noopener" data-cta="open-bot-launch">{t(c.open)}</a>
+        <a className="uk-button uk-button-default button button-secondary" href={REPOSITORY} target="_blank" rel="noopener">{t(c.source)}</a>
       </div>
       <p className="ob-access">{t(c.access)}</p>
     </Hero>

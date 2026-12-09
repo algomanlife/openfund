@@ -886,12 +886,12 @@
     {
       "slug": "typography",
       "title": {
-        "en": "Typography and brand",
-        "fa": "تایپوگرافی و برند"
+        "en": "Typography, brand and UI components",
+        "fa": "تایپوگرافی، برند و اجزای رابط"
       },
       "text": {
-        "en": "Only two typefaces are allowed: Ubuntu for general and Latin text, and Dastkhat , the only Persian and Arabic face, declared only in apps/web react/public/assets/fonts/dastkhat/dastkhat.css. scripts/docs/check fonts.mjs enforces this. Use the existing design tokens ( bg, surface, mint, white, body, muted, line), support both themes, preserve the approved logo geometry, and never invent financial results, user counts or partners. Illustrative financial visuals keep a visible illustrative or demo label.",
-        "fa": "فقط دو قلم مجاز است: Ubuntu برای متن عمومی و لاتین و Dastkhat که تنها قلم فارسی و عربی است و فقط در apps/web react/public/assets/fonts/dastkhat/dastkhat.css تعریف می‌شود. scripts/docs/check fonts.mjs این را اجبار می‌کند. از توکن‌های طراحی موجود ( bg، surface، mint، white، body، muted، line) استفاده کن، هر دو پوستهٔ روشن و تیره را پشتیبانی کن، هندسهٔ تأییدشدهٔ لوگو را حفظ کن و هرگز نتیجهٔ مالی، تعداد کاربر یا شریک تجاری نساز. تصویرهای مالیِ نمونه برچسب «نمونه» یا «نمایشی» را آشکارا نگه می‌دارند."
+        "en": "Only two typefaces are allowed: Ubuntu for general and Latin text, and Dastkhat , the only Persian and Arabic face, declared only in apps/web react/public/assets/fonts/dastkhat/dastkhat.css. scripts/docs/check fonts.mjs enforces this. Use the existing design tokens ( bg, surface, mint, white, body, muted, line), support both themes, preserve the approved logo geometry, and never invent financial results, user counts or partners. Illustrative financial visuals keep a visible illustrative or demo label. UI components come from UIkit 3.25.32 , themed with the ds tokens (ADR 0081, docs/design/UIKI",
+        "fa": "فقط دو قلم مجاز است: Ubuntu برای متن عمومی و لاتین و Dastkhat که تنها قلم فارسی و عربی است و فقط در apps/web react/public/assets/fonts/dastkhat/dastkhat.css تعریف می‌شود. scripts/docs/check fonts.mjs این را اجبار می‌کند. از توکن‌های طراحی موجود ( bg، surface، mint، white، body، muted، line) استفاده کن، هر دو پوستهٔ روشن و تیره را پشتیبانی کن، هندسهٔ تأییدشدهٔ لوگو را حفظ کن و هرگز نتیجهٔ مالی، تعداد کاربر یا شریک تجاری نساز. تصویرهای مالیِ نمونه برچسب «نمونه» یا «نمایشی» را آشکارا نگه می‌دارند. اجزای رابط از UIkit 3.25.32 می‌آیند و با توکن‌های ds پوسته شده‌اند (ADR 0081، docs/design/UIKIT.md)."
       }
     },
     {

@@ -59,11 +59,11 @@ export default function SearchPage() {
         </label>
         <button type="submit" className="of-search-submit">{t(c.submit)}</button>
       </form>
-      {!index && q && <p className="of-search-note" role="status">{t(c.loading)}</p>}
-      {index?.fallback && <p className="of-search-note" role="status">{t(c.offline)}</p>}
-      {!q.trim() && <p className="of-search-note">{t(c.empty)}</p>}
+      {!index && q && <p className="uk-text-meta of-search-note" role="status">{t(c.loading)}</p>}
+      {index?.fallback && <p className="uk-text-meta of-search-note" role="status">{t(c.offline)}</p>}
+      {!q.trim() && <p className="uk-text-meta of-search-note">{t(c.empty)}</p>}
       {index && q.trim() && <>
-        <div className="of-search-tabs" role="tablist" aria-label={t(c.filters)}>
+        <div className="of-tabs of-search-tabs" role="tablist" aria-label={t(c.filters)}>
           {tabs.map(k => <button key={k || 'all'} type="button" role="tab" aria-selected={kind === k} aria-controls="of-search-results"
             className="of-search-tab" onClick={() => go({ type: k, page: 1 })}>
             {k ? t(kindLabels[k]) : t(c.all)} <span className="of-search-count">{number(k ? counts[k] : all.length, locale)}</span>

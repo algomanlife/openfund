@@ -104,9 +104,9 @@ export function WalletPicker({ locale, walletConnect, onWalletConnect, onClose, 
           <h2 id="of-wallet-picker-title">{t('انتخاب کیف پول', 'Choose a wallet')}</h2>
           <button type="button" className="of-wallet-picker-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
         </header>
-        <p className="of-wallet-picker-note">{t('فقط اتصال و امضای ورود؛ هیچ تراکنش یا مجوز توکنی درخواست نمی‌شود.', 'Connection and sign-in signature only; no transaction or token approval is requested.')}</p>
+        <p className="uk-text-meta of-wallet-picker-note">{t('فقط اتصال و امضای ورود؛ هیچ تراکنش یا مجوز توکنی درخواست نمی‌شود.', 'Connection and sign-in signature only; no transaction or token approval is requested.')}</p>
         {availableChoices === null ? (
-          <p className="of-wallet-picker-note" role="status" data-wallet-detecting>{t('در حال شناسایی کیف پول‌های مرورگر…', 'Detecting browser wallets…')}</p>
+          <p className="uk-text-meta of-wallet-picker-note" role="status" data-wallet-detecting>{t('در حال شناسایی کیف پول‌های مرورگر…', 'Detecting browser wallets…')}</p>
         ) : availableChoices.length > 0 ? (
           <ul className="of-wallet-list">
             {availableChoices.map(choice => (
@@ -125,7 +125,7 @@ export function WalletPicker({ locale, walletConnect, onWalletConnect, onClose, 
         {walletConnect ? (
           <button type="button" className="of-wallet-walletconnect" disabled={pending !== null} onClick={onWalletConnect}>{t('کیف پول موبایل (WalletConnect)', 'Mobile wallet (WalletConnect)')}</button>
         ) : (
-          <p className="of-wallet-picker-note" data-walletconnect-unavailable>{t('اتصال کیف پول موبایل با کد QR در این نسخه پیکربندی نشده است.', 'Mobile wallet connection by QR code is not configured on this deployment.')}</p>
+          <p className="uk-text-meta of-wallet-picker-note" data-walletconnect-unavailable>{t('اتصال کیف پول موبایل با کد QR در این نسخه پیکربندی نشده است.', 'Mobile wallet connection by QR code is not configured on this deployment.')}</p>
         )}
         {result && (
           <p className={isNeutral(result.kind) ? 'of-wallet-status' : 'of-wallet-status of-wallet-status-error'} role={isNeutral(result.kind) ? 'status' : 'alert'} data-wallet-result={result.kind}>

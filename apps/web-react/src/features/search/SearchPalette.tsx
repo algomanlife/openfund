@@ -125,8 +125,8 @@ export default function SearchPalette({ locale, initialQuery = '', onClose }: { 
         </button>
       </div>
       <div className="of-search-body">
-        {!index && <p className="of-search-note" role="status">{t(c.loading)}</p>}
-        {index?.fallback && <p className="of-search-note" role="status">{t(c.offline)}</p>}
+        {!index && <p className="uk-text-meta of-search-note" role="status">{t(c.loading)}</p>}
+        {index?.fallback && <p className="uk-text-meta of-search-note" role="status">{t(c.offline)}</p>}
         <ul id={listId} role="listbox" aria-label={t(c.dialog)} className="of-search-list">
           {recentMode && recent.length > 0 && <li role="presentation" className="of-search-group">
             <div className="of-search-group-head"><span id={`${listId}-recent`}>{t(c.recent)}</span>
@@ -146,7 +146,7 @@ export default function SearchPalette({ locale, initialQuery = '', onClose }: { 
           </li>)}
           {!recentMode && flat.length > 0 && option('all', <span className="of-search-title">{t(c.seeAll)} <span className="of-search-count">({results.length} {t(c.count)})</span></span>, openAll, ' of-search-all')}
           {!recentMode && index && !flat.length && <li role="presentation" className="of-search-group">
-            <p className="of-search-note">{t(c.none)}</p>
+            <p className="uk-text-meta of-search-note">{t(c.none)}</p>
             {index.suggestions.length > 0 && <>
               <div className="of-search-group-head"><span id={`${listId}-suggest`}>{t(c.tryThese)}</span></div>
               <ul role="group" aria-labelledby={`${listId}-suggest`}>

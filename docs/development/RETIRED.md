@@ -34,6 +34,7 @@ Registry updated **2026-12-07**. Status meanings:
 | Public operator page `/:locale/operations/payouts` (`PayoutOperations.tsx`) | code | retired | 2026-12-02 | Backstage **Payout requests** — the only operator console | 0 |
 | Operator calendar import `POST /admin/calendar/import` and `GET /admin/calendar/status` (`validateCalendarImport`, `calendarAdminRoutes` in `conduct.js`) | code | retired | 2026-12-03 | The automatic Forex Factory retrieval (`news-coverage.js`), the only rule-calendar source (ADR 0079) | 0 |
 | The terminal Chart tab (`/:locale/{prop,perpetual}/chart`, the trading workspace in chart layout with Quick Trade) | code | retired | 2026-12-07 | Open Chart in the terminal (`/:locale/{prop,perpetual}/openchart`): symbol tabs and symbol search; old Chart links redirect there | 0 |
+| The opt-in `.ds-card` and `.ds-chip` primitives in `apps/web-react/src/styles/design-system.css` | code | retired | 2026-12-08 | UIkit `uk-card` and `uk-label`, themed with the same tokens (ADR 0081, docs/design/UIKIT.md) | 0 |
 
 `Remaining refs` for a `retired` item counts active references and must be 0 (CI fails otherwise);
 for other statuses it counts the files still in the tree.
@@ -60,6 +61,7 @@ for other statuses it counts the files still in the tree.
 - **public-payout-operations-page** — It asked for the Backstage service token in a browser and could not obtain the per-operator credential FIX8 requires, so it stopped working once operators were enabled (OPS NEW3).
 - **operator-calendar-import** — No Backstage UI or script ever called it. The tables stay; earlier operator rows are kept but inert.
 - **terminal-chart-tab** — Owner decision 2026-12-07: with Open Chart in the terminal the Chart tab had no use. The Quick Trade code in public/legacy/terminal.js stays dormant.
+- **ds-card-ds-chip** — Owner decision 2026-12-08: the website and Backstage move onto UIkit. The other design-system primitives stay.
 
 ## Historical paths
 

@@ -49,7 +49,7 @@ export default function Roadmap() {
           <article>
             <header>
               <span className="of-roadmap-phase">{c('phase')} <bdi dir="ltr">{p.phase}</bdi></span>
-              <span className="of-roadmap-status" data-status={p.status}>{c(p.status)}</span>
+              <span className="uk-label of-roadmap-status" data-status={p.status}>{c(p.status)}</span>
             </header>
             <h2>{tx(locale, p.name)}</h2>
             <p className="of-roadmap-direction">{tx(locale, p.direction)}</p>

@@ -23,7 +23,7 @@ export default function ChallengeWalletPanel({ locale }: { locale: AppLocale }) 
   if (state === 'disconnected') return <div className="wallet-panel" data-wallet-state={state} dir={dirOf(locale)} lang={locale}>
     <h3>{t('ورود با کیف پول وب۳.', 'Sign in with a Web3 wallet.')}</h3>
     <p>{t('ورود با MetaMask یا Rabby و امضای یک پیام؛ بدون ایمیل و رمز عبور.', 'Sign in with MetaMask or Rabby by signing a message — no email or password.')}</p>
-    <button type="button" className="button wallet-trigger" onClick={openConnect}>{t('اتصال کیف پول', 'Connect wallet')}</button>
+    <button type="button" className="uk-button uk-button-primary button wallet-trigger" onClick={openConnect}>{t('اتصال کیف پول', 'Connect wallet')}</button>
   </div>
 
   if (state === 'restoring') return <div className="wallet-panel" data-wallet-state={state} dir={dirOf(locale)} lang={locale} aria-busy="true">
@@ -47,21 +47,21 @@ export default function ChallengeWalletPanel({ locale }: { locale: AppLocale }) 
     </p>
     {/* the shared checkout; client-side navigation keeps the connection and the
         signed-in session, so no reconnect or new signature is requested */}
-    {correctNetwork && <Link className="button wallet-buy" to={`/${locale}/checkout`} data-cta="wallet-buy">{t('خرید چالش', 'Buy Challenge')}</Link>}
+    {correctNetwork && <Link className="uk-button uk-button-primary button wallet-buy" to={`/${locale}/checkout`} data-cta="wallet-buy">{t('خرید چالش', 'Buy Challenge')}</Link>}
   </div>
 
   if (state === 'suspended') return <div className="wallet-panel" data-wallet-state={state} dir={dirOf(locale)} lang={locale}>
     <h3><i className="wallet-panel-dot warn" aria-hidden="true" />{t('کیف پول متصل است', 'Wallet connected')}</h3>
     {details}
-    <p role="status" className="wallet-panel-note">{t('این حساب معلق است.', 'This account is suspended.')}</p>
+    <p role="status" className="uk-text-meta wallet-panel-note">{t('این حساب معلق است.', 'This account is suspended.')}</p>
   </div>
 
   /* connected (or signing): wallet linked, Openfund sign-in still required */
   return <div className="wallet-panel" data-wallet-state={state} dir={dirOf(locale)} lang={locale}>
     <h3><i className="wallet-panel-dot info" aria-hidden="true" />{t('کیف پول متصل است', 'Wallet connected')}</h3>
     {details}
-    <p className="wallet-panel-note">{t('ورود به اوپن‌فاند برای ادامه لازم است.', 'Sign in to Openfund to continue.')}</p>
-    <button type="button" className="button wallet-trigger" disabled={state === 'signing'} onClick={() => void session.signIn()}>
+    <p className="uk-text-meta wallet-panel-note">{t('ورود به اوپن‌فاند برای ادامه لازم است.', 'Sign in to Openfund to continue.')}</p>
+    <button type="button" className="uk-button uk-button-primary button wallet-trigger" disabled={state === 'signing'} onClick={() => void session.signIn()}>
       {state === 'signing' ? t('در حال امضا…', 'Signing…') : t('ورود به اوپن‌فاند', 'Sign in to Openfund')}
     </button>
   </div>

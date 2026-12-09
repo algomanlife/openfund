@@ -184,7 +184,9 @@ test('layout uses logical properties and token-based colours so RTL and both the
   assert.doesNotMatch(css, /margin-left|margin-right|padding-left|padding-right|text-align:\s*(left|right)|float:\s*(left|right)/)
   assert.match(css, /padding-inline-start/); assert.match(css, /var\(--mint\)/); assert.match(css, /html\[data-theme=light\]/)
   assert.match(css, /@media \(max-width:640px\)/); assert.match(css, /prefers-reduced-motion/)
-  assert.match(css, /min-height:44px/)                                       /* touch target */
+  /* touch target: governance buttons are UIkit buttons, and the Openfund theme gives every .uk-button a 44px floor */
+  assert.match(read('../src/features/governance/GovernanceViews.tsx'), /className="uk-button uk-button-default gv-btn"/)
+  assert.match(read('../src/styles/uikit/openfund.scss'), /@mixin hook-button\(\) \{ min-height: 44px;/)
   assert.match(css, /:focus-visible/)                                         /* keyboard focus */
   assert.ok((css.match(/#[0-9a-f]{6}\b/gi) || []).length <= 6, 'colours come from the shared tokens; only status accents are literal')
 })

@@ -45,7 +45,7 @@ export default function LessonPage() {
   if (!context) return <InformationShell page="learn" description={text('Lesson', 'درس')[locale]}>
     <Hero locale={locale} page="learn" title={text('Lesson not found', 'درس پیدا نشد')[locale]} accent={''} intro={text('This lesson does not exist.', 'این درس وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
     </div></div>
   </InformationShell>
 

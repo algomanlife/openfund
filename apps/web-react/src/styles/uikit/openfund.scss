@@ -1,0 +1,562 @@
+// ==========================================================================
+// Openfund theme for UIkit (ADR 0081)
+// --------------------------------------------------------------------------
+// The website and Backstage build their components on UIkit 3. This file is
+// the only place that tells UIkit what Openfund looks like. Colours and fonts
+// are CSS custom properties from src/styles/design-system.css (--ds-*), so the
+// dark and light themes, the locale fonts and the brand accents keep working
+// without a second stylesheet: html[data-theme] swaps the tokens and every
+// UIkit component follows.
+//
+// Sizes stay static (UIkit does arithmetic on them). Colour functions in
+// UIkit's own variables are rewritten to color-mix() by
+// scripts/build-uikit.mjs, so a token can be a var() everywhere.
+//
+// Build: `npm run build:uikit` (also part of `npm run generate`). The output,
+// src/styles/uikit/uikit.css, is generated and committed; do not edit it.
+// ==========================================================================
+
+// --- tokens ---------------------------------------------------------------
+$of-bg: var(--ds-bg);
+$of-surface: var(--ds-surface);
+$of-raised: color-mix(in srgb, var(--ds-surface) 82%, var(--ds-text) 4%);
+$of-text: var(--ds-text-muted);
+$of-emphasis: var(--ds-text);
+$of-muted: var(--ds-text-muted);
+$of-line: var(--ds-line);
+$of-brand: var(--ds-brand);
+$of-on-brand: var(--ds-on-brand);
+$of-positive: var(--ds-positive);
+$of-negative: var(--ds-negative);
+$of-warning: var(--ds-warning);
+$of-info: var(--ds-info);
+
+// --- global ---------------------------------------------------------------
+$global-font-family: var(--ds-font-sans);
+$global-font-size: 15px;
+$global-line-height: 1.9;
+$global-2xlarge-font-size: 44px;
+$global-xlarge-font-size: 34px;
+$global-large-font-size: 26px;
+$global-medium-font-size: 20px;
+$global-small-font-size: 13px;
+
+$global-color: $of-text;
+$global-emphasis-color: $of-emphasis;
+$global-muted-color: $of-muted;
+$global-link-color: $of-brand;
+$global-link-hover-color: var(--ds-brand-strong);
+$global-inverse-color: #060808;
+
+$global-background: $of-bg;
+$global-muted-background: $of-surface;
+$global-primary-background: $of-brand;
+$global-secondary-background: $of-raised;
+$global-success-background: $of-positive;
+$global-warning-background: $of-warning;
+$global-danger-background: $of-negative;
+
+$global-border-width: 1px;
+$global-border: $of-line;
+
+$global-margin: 20px;
+$global-small-margin: 10px;
+$global-medium-margin: 40px;
+$global-large-margin: 64px;
+$global-xlarge-margin: 96px;
+$global-gutter: 32px;
+$global-small-gutter: 16px;
+$global-medium-gutter: 40px;
+$global-large-gutter: 64px;
+$global-control-height: 44px;
+$global-control-small-height: 34px;
+$global-control-large-height: 54px;
+$global-z-index: 1000;
+
+$global-medium-box-shadow: var(--ds-shadow-1);
+$global-large-box-shadow: var(--ds-shadow-2);
+$global-xlarge-box-shadow: var(--ds-shadow-2);
+
+// --- base -------------------------------------------------------------------
+$base-body-background: $of-bg;
+$base-heading-font-family: var(--ds-font-sans);
+$base-heading-font-weight: 600;
+$base-heading-color: $of-emphasis;
+$base-link-text-decoration: none;
+$base-link-hover-text-decoration: none;
+$base-code-font-family: var(--ds-font-mono);
+$base-code-color: $of-brand;
+$base-em-color: inherit;
+$base-ins-background: color-mix(in srgb, var(--ds-warning) 25%, transparent);
+$base-ins-color: $of-emphasis;
+$base-mark-background: color-mix(in srgb, var(--ds-brand) 25%, transparent);
+$base-mark-color: $of-emphasis;
+$base-selection-background: $of-brand;
+$base-selection-color: #060808;
+$base-focus-outline: $of-brand;
+$base-focus-outline-offset: 2px;
+$base-blockquote-color: $of-emphasis;
+$base-blockquote-footer-color: $of-muted;
+$base-hr-border: $of-line;
+
+// --- container: the site's 1240px column with a fluid gutter --------------
+$container-max-width: 1240px;
+$container-xsmall-max-width: 760px;
+$container-small-max-width: 960px;
+$container-large-max-width: 1440px;
+$container-xlarge-max-width: 1600px;
+$container-padding-horizontal: 16px;
+$container-padding-horizontal-s: 24px;
+$container-padding-horizontal-m: 40px;
+
+// --- section ----------------------------------------------------------------
+$section-padding-vertical: 56px;
+$section-padding-vertical-m: 96px;
+$section-default-background: $of-bg;
+$section-muted-background: $of-surface;
+$section-primary-background: $of-brand;
+$section-secondary-background: $of-raised;
+
+// --- button: pill-free 8px corners, mint primary, readable sentence case --
+$button-line-height: 42px;
+$button-small-line-height: 32px;
+$button-large-line-height: 52px;
+$button-font-size: 14px;
+$button-small-font-size: 13px;
+$button-large-font-size: 15px;
+$button-padding-horizontal: 22px;
+$button-small-padding-horizontal: 14px;
+$button-large-padding-horizontal: 30px;
+$button-text-transform: none;
+$button-default-background: transparent;
+$button-default-color: $of-emphasis;
+$button-default-hover-background: color-mix(in srgb, var(--ds-text) 7%, transparent);
+$button-default-hover-color: $of-emphasis;
+$button-default-active-background: color-mix(in srgb, var(--ds-text) 12%, transparent);
+$button-default-active-color: $of-emphasis;
+$button-default-border: color-mix(in srgb, var(--ds-text) 22%, transparent);
+$button-default-hover-border: color-mix(in srgb, var(--ds-text) 40%, transparent);
+$button-default-active-border: color-mix(in srgb, var(--ds-text) 50%, transparent);
+// primary = the site's main call to action (light fill on dark, dark fill on
+// light, exactly the long-standing `.button`); secondary = the mint brand
+// action used inside products (checkout, connect, submit)
+$button-primary-background: $of-emphasis;
+$button-primary-color: $of-bg;
+$button-primary-hover-background: color-mix(in srgb, var(--ds-text) 86%, #fff);
+$button-primary-hover-color: $of-bg;
+$button-primary-active-background: color-mix(in srgb, var(--ds-text) 92%, var(--ds-bg));
+$button-primary-active-color: $of-bg;
+$button-secondary-background: $of-brand;
+$button-secondary-color: $of-on-brand;
+$button-secondary-hover-background: var(--ds-brand-strong);
+$button-secondary-hover-color: $of-on-brand;
+$button-secondary-active-background: var(--ds-brand-strong);
+$button-secondary-active-color: $of-on-brand;
+// danger = a tinted destructive action (sign out, remove, withdraw), never a solid red block
+$button-danger-background: color-mix(in srgb, var(--ds-negative) 12%, transparent);
+$button-danger-color: $of-negative;
+$button-danger-hover-background: color-mix(in srgb, var(--ds-negative) 22%, transparent);
+$button-danger-hover-color: $of-negative;
+$button-danger-active-background: color-mix(in srgb, var(--ds-negative) 28%, transparent);
+$button-danger-active-color: $of-negative;
+$button-disabled-background: transparent;
+$button-disabled-color: $of-muted;
+$button-disabled-border: $of-line;
+$button-text-color: $of-emphasis;
+$button-text-hover-color: $of-brand;
+$button-text-border: currentColor;
+$button-link-color: $of-brand;
+$button-link-hover-color: var(--ds-brand-strong);
+
+// --- card: the Openfund panel (surface, hairline, 18px corners) -----------
+$card-body-padding-horizontal: 24px;
+$card-body-padding-vertical: 24px;
+$card-body-padding-horizontal-l: 32px;
+$card-body-padding-vertical-l: 32px;
+$card-title-font-size: 20px;
+$card-badge-background: $of-brand;
+$card-badge-color: $of-on-brand;
+$card-hover-background: $of-surface;
+$card-default-background: $of-surface;
+$card-default-color: inherit;          // a card keeps the text colour of the page around it
+$card-default-title-color: $of-emphasis;
+$card-default-hover-background: $of-raised;
+$card-default-color-mode: none;
+$card-primary-background: $of-brand;
+$card-primary-color: $of-on-brand;
+$card-primary-title-color: $of-on-brand;
+$card-primary-hover-background: var(--ds-brand-strong);
+$card-primary-color-mode: none;
+$card-secondary-background: $of-raised;
+$card-secondary-color: inherit;
+$card-secondary-title-color: $of-emphasis;
+$card-secondary-hover-background: $of-raised;
+$card-secondary-color-mode: none;
+$card-overlay-background: color-mix(in srgb, var(--ds-bg) 90%, transparent);
+$card-overlay-hover-background: color-mix(in srgb, var(--ds-bg) 94%, transparent);
+$card-default-border: $of-line;
+$card-default-hover-border: color-mix(in srgb, var(--ds-brand) 35%, var(--ds-line));
+$card-default-header-border: $of-line;
+$card-default-footer-border: $of-line;
+$card-hover-box-shadow: var(--ds-shadow-2);
+$card-default-box-shadow: none;
+$card-default-hover-box-shadow: var(--ds-shadow-2);
+$card-primary-box-shadow: none;
+$card-primary-hover-box-shadow: var(--ds-glow);
+$card-secondary-box-shadow: none;
+$card-secondary-hover-box-shadow: var(--ds-shadow-2);
+
+// --- forms --------------------------------------------------------------------
+$form-height: 44px;
+$form-padding-horizontal: 14px;
+$form-background: color-mix(in srgb, var(--ds-surface) 70%, var(--ds-bg));
+$form-color: $of-emphasis;
+$form-focus-background: color-mix(in srgb, var(--ds-surface) 70%, var(--ds-bg));
+$form-focus-color: $of-emphasis;
+$form-disabled-background: $of-surface;
+$form-disabled-color: $of-muted;
+$form-placeholder-color: $of-muted;
+$form-danger-color: $of-negative;
+$form-success-color: $of-positive;
+$form-blank-focus-border: $of-brand;
+$form-border: color-mix(in srgb, var(--ds-text) 20%, transparent);   // visible on cards in both themes
+$form-focus-border: $of-brand;
+$form-disabled-border: color-mix(in srgb, var(--ds-text) 12%, transparent);
+$form-danger-border: $of-negative;
+$form-success-border: $of-positive;
+$form-radio-background: transparent;
+$form-radio-focus-background: transparent;
+$form-radio-checked-background: $of-brand;
+$form-radio-checked-focus-background: var(--ds-brand-strong);
+$form-radio-disabled-background: $of-surface;
+$form-radio-border: color-mix(in srgb, var(--ds-text) 30%, transparent);
+$form-radio-focus-border: $of-brand;
+$form-radio-checked-border: transparent;
+$form-label-color: $of-emphasis;
+$form-label-font-size: 13px;
+$form-legend-font-size: 18px;
+$form-range-track-background: $of-line;
+$form-range-track-focus-background: $of-line;
+$form-range-thumb-background: $of-brand;
+$form-range-thumb-border: $of-brand;
+// icons drawn inside data: URIs cannot read CSS variables: fixed colours that
+// stay legible on both themes (checked marks sit on the mint fill)
+$form-select-icon-color: #8c9b94;
+$form-select-disabled-icon-color: #6b7873;
+$form-datalist-icon-color: #8c9b94;
+$form-radio-checked-icon-color: #060808;
+$form-radio-disabled-icon-color: #6b7873;
+$divider-icon-color: #6b7873;
+$list-bullet-icon-color: #82e7bd;
+
+// --- alerts, labels, badges ----------------------------------------------------
+$alert-background: $of-surface;
+$alert-color: $of-text;
+$alert-primary-background: color-mix(in srgb, var(--ds-brand) 7%, var(--ds-surface));   // keeps brand text >= 4.5:1 in light theme
+$alert-primary-color: $of-emphasis;
+$alert-success-background: color-mix(in srgb, var(--ds-positive) 7%, var(--ds-surface));
+$alert-success-color: $of-emphasis;
+$alert-warning-background: color-mix(in srgb, var(--ds-warning) 14%, var(--ds-surface));
+$alert-warning-color: $of-emphasis;
+$alert-danger-background: color-mix(in srgb, var(--ds-negative) 14%, var(--ds-surface));
+$alert-danger-color: $of-emphasis;
+$label-background: color-mix(in srgb, currentColor 8%, transparent);
+$label-color: $of-brand;
+$label-font-size: 12px;
+$label-padding-horizontal: 10px;
+$label-text-transform: none;
+$label-success-background: color-mix(in srgb, currentColor 8%, transparent);
+$label-success-color: $of-positive;
+$label-warning-background: color-mix(in srgb, currentColor 8%, transparent);
+$label-warning-color: $of-warning;
+$label-danger-background: color-mix(in srgb, currentColor 8%, transparent);
+$label-danger-color: $of-negative;
+$badge-background: $of-brand;
+$badge-color: $of-on-brand;
+
+// --- navigation, dropdowns, modal, offcanvas, tooltip -----------------------
+$nav-default-item-color: $of-text;
+$nav-default-item-hover-color: $of-emphasis;
+$nav-default-item-active-color: $of-brand;
+$nav-default-header-color: $of-emphasis;
+$nav-default-divider-border: $of-line;
+$nav-default-sublist-item-color: $of-muted;
+$nav-default-sublist-item-hover-color: $of-emphasis;
+$nav-default-sublist-item-active-color: $of-brand;
+$nav-primary-item-color: $of-text;
+$nav-primary-item-hover-color: $of-emphasis;
+$nav-primary-item-active-color: $of-brand;
+$subnav-item-color: $of-text;
+$subnav-item-hover-color: $of-emphasis;
+$subnav-item-active-color: $of-emphasis;
+$subnav-pill-item-active-background: $of-brand;
+$subnav-pill-item-active-color: $of-on-brand;
+$subnav-pill-item-hover-background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+$subnav-pill-item-hover-color: $of-emphasis;
+$subnav-pill-item-onclick-background: color-mix(in srgb, var(--ds-text) 12%, transparent);
+$subnav-pill-item-onclick-color: $of-emphasis;
+$tab-item-color: $of-text;
+$tab-item-hover-color: $of-emphasis;
+$tab-item-active-color: $of-emphasis;
+$tab-item-active-border: $of-brand;
+$tab-border: $of-line;
+$tab-item-text-transform: none;
+$tab-item-font-size: 14px;
+$breadcrumb-item-color: $of-muted;
+$breadcrumb-item-hover-color: $of-emphasis;
+$breadcrumb-item-active-color: $of-emphasis;
+$pagination-item-color: $of-text;
+$pagination-item-hover-color: $of-emphasis;
+$pagination-item-active-color: $of-brand;
+$dropdown-background: $of-surface;
+$dropdown-color: $of-text;
+$dropdown-padding: 16px;
+$dropdown-box-shadow: var(--ds-shadow-2);
+$dropdown-nav-item-color: $of-text;
+$dropdown-nav-item-hover-color: $of-emphasis;
+$dropdown-nav-header-color: $of-emphasis;
+$dropdown-nav-divider-border: $of-line;
+$dropdown-nav-sublist-item-color: $of-muted;
+$dropdown-nav-sublist-item-hover-color: $of-emphasis;
+$dropdown-z-index: 1020;
+$modal-background: color-mix(in srgb, #000 72%, transparent);
+$modal-dialog-background: $of-surface;
+$modal-header-background: $of-surface;
+$modal-footer-background: $of-surface;
+$modal-header-border: $of-line;
+$modal-footer-border: $of-line;
+$modal-title-font-size: 22px;
+$modal-close-outside-color: #fff;
+$modal-close-full-background: $of-surface;
+$offcanvas-bar-background: $of-bg;
+$offcanvas-bar-color-mode: none;
+$offcanvas-overlay-background: color-mix(in srgb, #000 60%, transparent);
+$tooltip-background: $of-emphasis;
+$tooltip-color: $of-bg;
+$tooltip-font-size: 12px;
+$notification-message-background: $of-surface;
+$notification-message-color: $of-emphasis;
+$notification-message-primary-color: $of-brand;
+$notification-message-success-color: $of-positive;
+$notification-message-warning-color: $of-warning;
+$notification-message-danger-color: $of-negative;
+
+// --- content: tables, lists, accordion, articles ----------------------------
+$table-header-cell-color: $of-muted;
+$table-header-cell-font-size: 12px;
+$table-header-cell-text-transform: none;
+$table-header-cell-font-weight: 600;
+$table-caption-color: $of-muted;
+$table-row-active-background: color-mix(in srgb, var(--ds-brand) 8%, transparent);
+$table-divider-border: $of-line;
+$table-striped-row-background: color-mix(in srgb, var(--ds-text) 3%, transparent);
+$table-hover-row-background: color-mix(in srgb, var(--ds-text) 4%, transparent);
+$table-striped-border: $of-line;
+$table-footer-border: $of-line;
+$table-header-border: $of-line;
+$list-muted-color: $of-muted;
+$list-emphasis-color: $of-emphasis;
+$list-primary-color: $of-brand;
+$list-secondary-color: $of-text;
+$list-divider-border: $of-line;
+$list-striped-background: color-mix(in srgb, var(--ds-text) 3%, transparent);
+$list-striped-border: $of-line;
+$description-list-term-color: $of-emphasis;
+$description-list-term-font-size: 13px;
+$description-list-term-text-transform: none;
+$accordion-default-title-color: $of-emphasis;
+$accordion-default-title-hover-color: $of-brand;
+$accordion-default-title-font-size: 17px;
+$accordion-default-item-border: $of-line;
+$article-meta-color: $of-muted;
+$heading-divider-border: $of-line;
+$heading-bullet-border: $of-brand;
+$heading-line-border: $of-line;
+$divider-icon-line-border: $of-line;
+$divider-small-border: $of-brand;
+$divider-vertical-border: $of-line;
+$text-lead-color: $of-emphasis;
+$text-meta-color: $of-muted;
+$text-meta-font-size: 13px;
+$text-meta-line-height: 1.9;
+$text-meta-link-color: $of-muted;
+$text-meta-link-hover-color: $of-emphasis;
+$text-muted-color: $of-muted;
+$text-emphasis-color: $of-emphasis;
+$text-primary-color: $of-brand;
+$text-secondary-color: $of-text;
+$text-success-color: $of-positive;
+$text-warning-color: $of-warning;
+$text-danger-color: $of-negative;
+$text-background-color: $of-brand;
+$link-muted-color: $of-muted;
+$link-muted-hover-color: $of-emphasis;
+$link-text-hover-color: $of-brand;
+$link-heading-hover-color: $of-brand;
+$link-reset-text-decoration: none;
+$background-default-background: $of-bg;
+$background-muted-background: $of-surface;
+$background-primary-background: $of-brand;
+$background-secondary-background: $of-raised;
+$border-rounded-border-radius: var(--ds-radius-md);
+$tile-default-background: $of-bg;
+$tile-muted-background: $of-surface;
+$tile-primary-background: $of-brand;
+$tile-secondary-background: $of-raised;
+$overlay-default-background: color-mix(in srgb, var(--ds-bg) 90%, transparent);
+$overlay-primary-background: color-mix(in srgb, var(--ds-surface) 90%, transparent);
+$progress-background: $of-line;
+$progress-bar-background: $of-brand;
+$progress-height: 8px;
+$placeholder-background: transparent;
+$placeholder-border: $of-line;
+$placeholder-color: $of-muted;
+$search-default-background: color-mix(in srgb, var(--ds-surface) 70%, var(--ds-bg));
+$search-default-focus-background: color-mix(in srgb, var(--ds-surface) 70%, var(--ds-bg));
+$search-default-border: $of-line;
+$search-default-focus-border: $of-brand;
+$search-color: $of-emphasis;
+$search-placeholder-color: $of-muted;
+$search-icon-color: $of-muted;
+$dotnav-item-background: color-mix(in srgb, var(--ds-text) 20%, transparent);
+$dotnav-item-hover-background: color-mix(in srgb, var(--ds-text) 60%, transparent);
+$dotnav-item-onclick-background: color-mix(in srgb, var(--ds-text) 20%, transparent);
+$dotnav-item-active-background: $of-brand;
+$icon-link-color: $of-muted;
+$icon-link-hover-color: $of-emphasis;
+$icon-link-active-color: $of-brand;
+$icon-button-background: $of-surface;
+$icon-button-color: $of-emphasis;
+$icon-button-hover-background: $of-raised;
+$icon-button-hover-color: $of-emphasis;
+$icon-button-active-background: $of-raised;
+$icon-button-active-color: $of-brand;
+$close-color: $of-muted;
+$close-hover-color: $of-emphasis;
+$totop-color: $of-muted;
+$totop-hover-color: $of-emphasis;
+$totop-active-color: $of-brand;
+$marker-background: $of-brand;
+$marker-color: $of-on-brand;
+$marker-hover-color: $of-on-brand;
+$countdown-number-font-size: 44px;
+$countdown-separator-font-size: 30px;
+$spinner-size: 30px;
+$comment-primary-background: $of-surface;
+$navbar-background: transparent;
+$navbar-color-mode: none;
+$navbar-nav-item-color: $of-text;
+$navbar-nav-item-hover-color: $of-emphasis;
+$navbar-nav-item-onclick-color: $of-emphasis;
+$navbar-nav-item-active-color: $of-emphasis;
+$navbar-nav-item-text-transform: none;
+$navbar-nav-item-font-size: 14px;
+$navbar-nav-item-height: 36px;   // the header control height (styles/header-controls.css)
+$navbar-item-color: $of-text;
+$navbar-toggle-color: $of-text;
+$navbar-toggle-hover-color: $of-emphasis;
+$navbar-subtitle-color: $of-muted;
+$navbar-dropdown-background: $of-surface;
+$navbar-dropdown-color: $of-text;
+$navbar-dropdown-nav-item-color: $of-text;
+$navbar-dropdown-nav-item-hover-color: $of-emphasis;
+$navbar-dropdown-nav-item-active-color: $of-brand;
+$navbar-dropdown-nav-header-color: $of-emphasis;
+$navbar-dropdown-nav-divider-border: $of-line;
+$navbar-dropdown-nav-sublist-item-color: $of-muted;
+$navbar-dropdown-nav-sublist-item-hover-color: $of-emphasis;
+$navbar-dropdown-nav-sublist-item-active-color: $of-brand;
+$navbar-dropdown-box-shadow: var(--ds-shadow-2);
+$navbar-dropdown-z-index: 1020;
+$drop-z-index: 1020;
+$lightbox-background: #000;
+$slidenav-color: $of-muted;
+$slidenav-hover-color: $of-emphasis;
+$slidenav-active-color: $of-brand;
+$thumbnav-item-gradient: none;
+$sticky-z-index: 980;
+$inverse-global-color-mode: none;
+
+// --- UIkit -------------------------------------------------------------------
+@import "uikit/variables-theme";
+@import "uikit/mixins-theme";
+
+// Openfund hooks come after UIkit's theme mixins: a later @mixin with the same
+// name replaces UIkit's, so these are the shapes the components render with.
+@mixin hook-button() { min-height: 44px; border-radius: var(--ds-radius-sm); font-weight: 600; letter-spacing: 0; gap: 10px; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--ds-dur-fast), color var(--ds-dur-fast), border-color var(--ds-dur-fast), transform var(--ds-dur-fast) var(--ds-ease-out), box-shadow var(--ds-dur) var(--ds-ease-out); }
+@mixin hook-button-hover() { transform: translateY(-1px); }
+@mixin hook-button-primary-hover() { box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--ds-brand) 33%, transparent); }
+@mixin hook-button-secondary-hover() { box-shadow: var(--ds-glow); }
+@mixin hook-button-danger() { border: 1px solid color-mix(in srgb, var(--ds-negative) 40%, transparent); }
+@mixin hook-card() { border-radius: var(--ds-radius-lg); transition: border-color var(--ds-dur), box-shadow var(--ds-dur), background-color var(--ds-dur); }
+@mixin hook-card-default() { border: 1px solid $of-line; box-shadow: $card-default-box-shadow; }
+@mixin hook-card-default-hover() { border-color: $card-default-hover-border; box-shadow: $card-default-hover-box-shadow; }
+@mixin hook-card-secondary() { border: 1px solid $of-line; }
+@mixin hook-form() { border: 1px solid $form-border; border-radius: var(--ds-radius-sm); transition: color var(--ds-dur-fast), background-color var(--ds-dur-fast), border-color var(--ds-dur-fast), box-shadow var(--ds-dur-fast); }
+@mixin hook-form-focus() { border-color: $form-focus-border; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-brand) 22%, transparent); }
+@mixin hook-form-radio() { border: 1px solid $form-radio-border; transition: background-color var(--ds-dur-fast), border-color var(--ds-dur-fast); }
+@mixin hook-alert() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; }
+@mixin hook-alert-primary() { border-color: color-mix(in srgb, var(--ds-brand) 35%, transparent); }
+@mixin hook-alert-success() { border-color: color-mix(in srgb, var(--ds-positive) 35%, transparent); }
+@mixin hook-alert-warning() { border-color: color-mix(in srgb, var(--ds-warning) 40%, transparent); }
+@mixin hook-alert-danger() { border-color: color-mix(in srgb, var(--ds-negative) 40%, transparent); }
+@mixin hook-label() { border-radius: var(--ds-radius-pill); font-weight: 600; line-height: 1.9; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+@mixin hook-modal-dialog() { border-radius: var(--ds-radius-lg); border: 1px solid $of-line; box-shadow: var(--ds-shadow-2); }
+@mixin hook-modal-header() { border-bottom: 1px solid $modal-header-border; border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
+@mixin hook-modal-footer() { border-top: 1px solid $modal-footer-border; border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
+@mixin hook-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: $dropdown-box-shadow; }
+@mixin hook-navbar-dropdown() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: $navbar-dropdown-box-shadow; }
+@mixin hook-tooltip() { border-radius: 6px; }
+@mixin hook-notification-message() { border-radius: var(--ds-radius-md); border: 1px solid $of-line; box-shadow: var(--ds-shadow-2); }
+@mixin hook-progress() { border-radius: var(--ds-radius-pill); overflow: hidden; }
+@mixin hook-table-header-cell() { letter-spacing: 0; }
+@mixin hook-accordion-default-item() { border-color: $of-line; }
+@mixin hook-offcanvas-bar() { border-inline-start: 1px solid $of-line; }
+@mixin hook-placeholder() { border: 1px dashed $placeholder-border; border-radius: var(--ds-radius-lg); }
+@mixin hook-tile() { border-radius: var(--ds-radius-lg); }
+
+@import "uikit/uikit-theme";
+
+// --- Openfund refinements of UIkit components ------------------------------------
+// (plain rules after UIkit, so UIkit's own *-misc hooks keep their content)
+.uk-button-small, .uk-button-large { border-radius: var(--ds-radius-sm); }
+.uk-button-small { min-height: 34px; }
+.uk-button-large { min-height: 54px; }
+@media (pointer: coarse) { .uk-button-small { min-height: 44px; } }
+.uk-button-pill { border-radius: var(--ds-radius-pill); }
+.uk-button:disabled, .uk-button[aria-disabled=true] { transform: none; box-shadow: none; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .uk-button { transition: none; } .uk-button:hover { transform: none; } }
+.uk-card-media-top, .uk-card-media-top img { border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
+.uk-card-media-bottom, .uk-card-media-bottom img { border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
+.uk-card-glass { background: var(--ds-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid $of-line; }
+.uk-checkbox { border-radius: 4px; }
+.uk-label-muted { color: var(--ds-text-muted); }
+// labels wrap inside narrow containers instead of widening the page (phones)
+.uk-label { white-space: normal; }
+
+// --- Openfund additions on the UIkit grammar --------------------------------------
+// One vocabulary for the parts every page repeats. New pages compose these
+// instead of inventing a prefix-per-feature copy (docs/design/UIKIT.md).
+.of-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.7; color: $of-muted; }
+.of-eyebrow > .of-mark { color: $of-brand; font-size: 18px; line-height: 1; }
+.of-page-title { font-size: var(--ds-text-hero); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: $of-emphasis; margin: 0; }
+.of-page-title em { font-style: normal; font-weight: 500; color: color-mix(in srgb, var(--ds-brand) 45%, var(--ds-text)); }
+.of-lead { font-size: 17px; line-height: 1.9; color: $of-text; }
+.of-section-title { font-size: var(--ds-text-2xl); line-height: 1.4; font-weight: 600; color: $of-emphasis; margin: 0; }
+.of-num { font-family: var(--ds-font-numeric); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.of-stat { display: grid; gap: 4px; }
+.of-stat > span { font-size: 12px; color: $of-muted; }
+.of-stat > strong { font-size: 24px; font-weight: 600; color: $of-emphasis; }
+
+// Tabs. ARIA tablists keep their buttons as direct children (role="tab",
+// aria-selected), which UIkit's subnav cannot style without extra <li>
+// wrappers, so the pill look of .uk-subnav-pill is restated for them here.
+.of-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.of-tabs > [role=tab] { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: var(--ds-radius-pill); border: 1px solid $form-border; background: transparent; color: $of-text; font: inherit; font-size: 14px; cursor: pointer; transition: color var(--ds-dur-fast), border-color var(--ds-dur-fast), background-color var(--ds-dur-fast); }
+.of-tabs > [role=tab]:hover { color: $of-emphasis; border-color: color-mix(in srgb, var(--ds-text) 40%, transparent); }
+.of-tabs > [role=tab][aria-selected=true] { color: $of-emphasis; border-color: $of-brand; background: color-mix(in srgb, var(--ds-brand) 12%, transparent); }
+.of-tabs > [role=tab]:disabled { opacity: .5; cursor: not-allowed; }
+// segmented: one bordered track, equal tabs (payment method, view switches)
+.of-tabs-segmented { flex-wrap: nowrap; gap: 4px; padding: 4px; border: 1px solid $of-line; border-radius: var(--ds-radius-md); }
+.of-tabs-segmented > [role=tab] { flex: 1; min-height: 40px; border: 0; border-radius: var(--ds-radius-sm); }
+.of-tabs-segmented > [role=tab][aria-selected=true] { font-weight: 600; }

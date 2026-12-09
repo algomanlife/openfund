@@ -20,6 +20,7 @@ The process for changing any of these is in [Dependency governance](../developme
 | Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
 | Openfund Protocol (MUX protocol source, dormant) | revision 0f70a70b9b3410c2ae7209900e5d2521635249d1 (2025-07-14) | GPL-2.0 | no | packages/openfund-protocol |
 | Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
+| UIkit (website and Backstage component framework) | 3.25.32 | MIT | yes | apps/web-react/src/styles/uikit/ |
 | Backend runtime dependencies (express, pg, ws, decimal.js) | see apps/backend/package.json and package-lock.json | MIT/ISC family | yes | apps/backend |
 | Repository tooling (Playwright, markdownlint, mermaid, jsdom, js-yaml) | see package.json (playwright is range-pinned; CI caches browsers per lockfile) | MIT/Apache-2.0 family | no | package.json |
 | Open Trade desktop runtime and packager | Electron 45.3.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.0 | Electron MIT | yes | apps/open-trade/ |
@@ -163,6 +164,19 @@ The process for changing any of these is in [Dependency governance](../developme
 - **Tests:** npm run typecheck; npm run test:web; npm run build:web
 - **Update procedure:** Scheduled grouped minor/patch review; majors one at a time.
 - **Risks:** Major jumps (React, Vite) affect the whole frontend.
+
+### UIkit (website and Backstage component framework)
+
+- **Upstream:** https://github.com/uikit/uikit
+- **License:** MIT (YOOtheme GmbH)
+- **Pinned version:** 3.25.32
+- **Where:** apps/web-react/src/styles/uikit/ (openfund.scss theme; uikit.css generated); apps/web-react/scripts/build-uikit.mjs; apps/web-react/src/ui/uikit.ts; apps/backstage/operations/public/vendor/uikit.css (generated, CSS only)
+- **Vendoring method:** npm dependency pinned to an exact version. Its Sass source is compiled with the Openfund theme by apps/web-react/scripts/build-uikit.mjs into one `@layer uikit` stylesheet (committed, checked by `npm run generate -- --check`); the website lazy-loads the core JavaScript build, Backstage loads the CSS only.
+- **Local Openfund modifications:** None to UIkit files. The build rewrites colour functions in UIkit's two variable files to CSS color-mix() at compile time so tokens can be CSS variables, and drops UIkit's bare-element base rules (the Openfund base owns plain elements). ADR 0081.
+- **Used by the running application:** yes
+- **Tests:** npm --prefix apps/web-react run test:uikit; npm --prefix apps/web-react run check:uikit; npm --prefix apps/backstage test
+- **Update procedure:** Bump the exact version, run `npm --prefix apps/web-react run build:uikit`, review the generated diff of src/styles/uikit/uikit.css, run the web e2e responsive and theme suites, and record the version here and in THIRD_PARTY_NOTICES.md.
+- **Risks:** A UIkit minor can rename a Sass variable or hook: the theme then silently falls back to UIkit's default for it, so review the generated CSS diff on every bump. UIkit's JavaScript toggles classes on elements React also renders; components use uk-* attributes on elements whose class list React does not re-render (src/ui/uikit.ts).
 
 ### Backend runtime dependencies (express, pg, ws, decimal.js)
 

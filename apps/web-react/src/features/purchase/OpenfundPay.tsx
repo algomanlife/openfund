@@ -132,11 +132,11 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     } finally { setBusy(false) }
   }
 
-  if (!chains.length) return <p className="of-co-note">{t('پرداخت با کیف پول برای هیچ شبکه‌ای پیکربندی نشده است.', 'Wallet payment is not configured for any network.')}</p>
+  if (!chains.length) return <p className="uk-alert of-co-note">{t('پرداخت با کیف پول برای هیچ شبکه‌ای پیکربندی نشده است.', 'Wallet payment is not configured for any network.')}</p>
   return (
     <div className="of-pay-wallet">
       <label className="of-co-field">{t('شبکهٔ پرداخت', 'Payment network')}
-        <select value={chain?.chainId} disabled={!!intent || !!sent} onChange={e => { setChainId(Number(e.target.value)); setIntent(null) }}>
+        <select className="uk-select" value={chain?.chainId} disabled={!!intent || !!sent} onChange={e => { setChainId(Number(e.target.value)); setIntent(null) }}>
           {chains.map(c => <option key={c.chainId} value={c.chainId}>{chainLabel(c.blockchain || c.chainId)}{c.tokenSymbol ? ` · ${c.tokenSymbol}` : ''}</option>)}
         </select>
       </label>
@@ -148,7 +148,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> <DirArrow kind="forward" /> <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
         {t('پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.', 'Confirm the network switch in your wallet before paying.')}</p>}
       {!intent && !sent && (
-        <button className="button full of-co-pay" disabled={disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
+        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
           {busy ? '…' : <>{t('آماده‌سازی پرداخت', 'Prepare payment')} <bdi dir="ltr">{'$' + remainingUsd}</bdi></>}
         </button>
       )}
@@ -159,7 +159,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
           <div><span>{t('توکن', 'Token')}</span><b dir="ltr">{intent.tokenSymbol || '—'}</b></div>
           <div><span>{t('قرارداد توکن', 'Token contract')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.token}</b></div>
           <div><span>{t('خزانهٔ اوپن‌فاند', 'Openfund treasury')}</span><b dir="ltr" className="of-co-mono" data-full-address>{intent.receiver}{' '}
-            <button type="button" className="of-profile-plainbtn" onClick={() => copyText(intent.receiver)}>{t('کپی', 'Copy')}</button></b></div>
+            <button type="button" className="uk-button uk-button-text of-profile-plainbtn" onClick={() => copyText(intent.receiver)}>{t('کپی', 'Copy')}</button></b></div>
           <div><span>{t('موجودی کیف پول', 'Wallet balance')}</span><b dir="ltr">{typeof balance === 'bigint' ? `${formatUnits(balance, intent.tokenDecimals)} ${intent.tokenSymbol || ''}` : '—'}</b></div>
           <div><span>{t('کارمزد تقریبی شبکه', 'Estimated network fee')}</span><b dir="ltr">{fee ? `≈ ${fee}` : '—'}</b></div>
           <div><span>{t('اعتبار درخواست تا', 'Request valid until')}</span><b dir="ltr">{new Date(intent.expiresAt).toLocaleTimeString()}</b></div>
@@ -167,7 +167,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       )}
       {insufficient && <p className="of-profile-error" role="alert">{t('موجودی این توکن در کیف پول کافی نیست. می‌توانی بخشی را بپردازی؛ مانده در سفارش باقی می‌ماند.', 'Your token balance is below the amount. You may pay part of it; the remaining balance stays on the order.')}</p>}
       {intent && !sent && (
-        <button className="button full of-co-pay" disabled={disabled || busy || signing || switching || wrongAccount || !isConnected} onClick={() => { void pay() }}>
+        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={disabled || busy || signing || switching || wrongAccount || !isConnected} onClick={() => { void pay() }}>
           {switching ? t('تغییر شبکه را در کیف پول تأیید کن…', 'Confirm the network switch in your wallet…')
             : busy || signing ? t('در انتظار امضای کیف پول…', 'Awaiting wallet signature…')
             : walletChain !== intent.chainId ? <>{t('تغییر شبکه و پرداخت', 'Switch network and pay')} · <bdi dir="ltr">{chainLabel(intent.chainId)}</bdi></>
@@ -194,7 +194,7 @@ export function ManualWarning({ t, wallet, accepted, onAccept }: { t: T, wallet:
         'A payment from another wallet or from an exchange is not automatically matched to your order or confirmed, and will need a support review.')}</p>
       <p>{t('کیف پول واردشده:', 'Signed-in wallet:')} <code dir="ltr">{wallet || '—'}</code></p>
       <label className="of-pay-ack">
-        <input type="checkbox" checked={accepted} onChange={e => onAccept(e.target.checked)} />
+        <input className="uk-checkbox" type="checkbox" checked={accepted} onChange={e => onAccept(e.target.checked)} />
         <span>{t('متوجه شدم و از همین کیف پول پرداخت می‌کنم.', 'I understand and will pay from this wallet.')}</span>
       </label>
     </div>
@@ -248,10 +248,10 @@ export function PaymentStatus({ t, view, money, dateTime, onCompleteRemaining }:
   if (!s) return null
   const tone = statusTone(s.code)
   return (
-    <section className={`of-pay-status of-pay-tone-${tone}`} aria-live="polite">
+    <section className={`uk-alert of-pay-status of-pay-tone-${tone}`} aria-live="polite">
       <p className="of-co-state" role="status" data-status={s.code}><span>{t('وضعیت پرداخت', 'Payment status')}:</span> <b>{t(...PAYMENT_STATUS_TEXT[s.code])}</b></p>
-      {s.escalation === 'delayed' && <p className="of-co-note">{t('بررسی بیش از ۱۵ دقیقه طول کشیده است.', 'Verification has taken more than 15 minutes.')} {DELAY[s.reason || ''] ? t(...DELAY[s.reason!]) : ''}</p>}
-      {s.escalation === 'review' && <p className="of-co-note">{t('این پرداخت برای بررسی پشتیبانی ارجاع شد. بررسی خودکار روی بلاک‌چین ادامه دارد و به‌محض نتیجه، این صفحه به‌روز می‌شود. پرداخت ناموفق اعلام نشده است.',
+      {s.escalation === 'delayed' && <p className="uk-alert of-co-note">{t('بررسی بیش از ۱۵ دقیقه طول کشیده است.', 'Verification has taken more than 15 minutes.')} {DELAY[s.reason || ''] ? t(...DELAY[s.reason!]) : ''}</p>}
+      {s.escalation === 'review' && <p className="uk-alert of-co-note">{t('این پرداخت برای بررسی پشتیبانی ارجاع شد. بررسی خودکار روی بلاک‌چین ادامه دارد و به‌محض نتیجه، این صفحه به‌روز می‌شود. پرداخت ناموفق اعلام نشده است.',
         'This payment was escalated to support review. Automatic on-chain verification continues and this page updates as soon as there is a result. The payment has not been declared failed.')}</p>}
       {l && (
         <div className="of-co-summary of-checkout-summary">
@@ -263,7 +263,7 @@ export function PaymentStatus({ t, view, money, dateTime, onCompleteRemaining }:
         </div>
       )}
       {s.code === 'partially_received' && onCompleteRemaining && (
-        <button className="button full" onClick={onCompleteRemaining}>{t('پرداخت مبلغ باقی‌مانده', 'Complete Remaining Payment')}</button>
+        <button className="uk-button uk-button-primary uk-width-1-1 button full" onClick={onCompleteRemaining}>{t('پرداخت مبلغ باقی‌مانده', 'Complete Remaining Payment')}</button>
       )}
       {l && l.transactions.length > 0 && (
         <div className="of-pay-table" role="table" aria-label={t('تراکنش‌ها', 'Transactions')}>

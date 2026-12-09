@@ -47,10 +47,10 @@ export default function AirdropPage() {
   return <InformationShell page="airdrop" description={t(c.description)}>
     <Hero locale={locale} page="airdrop" title={t(c.title)} accent={t(c.accent)} intro={t(c.intro)} visual={<BalloonDrop label={t(c.scene)} />}>
       <div className="ad-actions">
-        <Link className="button" to={`/${locale}/checkout`} data-cta="airdrop-buy">{t(c.buy)}</Link>
-        <Link className="button button-secondary" to={`/${locale}/certificate-verification`}>{t(c.verify)}</Link>
+        <Link className="uk-button uk-button-primary button" to={`/${locale}/checkout`} data-cta="airdrop-buy">{t(c.buy)}</Link>
+        <Link className="uk-button uk-button-default button button-secondary" to={`/${locale}/certificate-verification`}>{t(c.verify)}</Link>
       </div>
-      <a className="ad-badge" href="#achievements">{t(c.progressLink)}</a>
+      <a className="uk-label ad-badge" href="#achievements">{t(c.progressLink)}</a>
     </Hero>
     <Achievements locale={locale} />
     <section className="container ad-section" id="how" aria-labelledby="ad-steps-title">

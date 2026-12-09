@@ -120,7 +120,7 @@ export default function Chart({ dataset, locale, interactive, sourceLabel }: { d
     {dataset.kind === 'bars' && <Bars dataset={dataset} locale={locale} />}
     {dataset.kind === 'stacked' && <Stacked dataset={dataset} locale={locale} />}
     <figcaption>
-      <span className="wp-chart-note">{dataset.note[locale]}</span>
+      <span className="uk-text-meta wp-chart-note">{dataset.note[locale]}</span>
       {sources.length > 0 && <span className="wp-chart-sources">{t('Sources', 'منابع')[locale]}: {sources.join(' · ')}</span>}
     </figcaption>
   </figure>

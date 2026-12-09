@@ -118,15 +118,15 @@ export default function Rulebook() {
         <span>{number(sections.length + (hasCatalog ? 1 : 0), locale)} {text('sections', 'بخش')[locale]}</span>
       </div>
       <div className="hero-actions">
-        <a className="button" href={`#${firstId || 'top'}`} onClick={e => { e.preventDefault(); if (firstId) jumpTo(firstId) }}>{text('Read the guide', 'راهنما را بخوان')[locale]} <DirArrow kind="down" /></a>
+        <a className="uk-button uk-button-primary button" href={`#${firstId || 'top'}`} onClick={e => { e.preventDefault(); if (firstId) jumpTo(firstId) }}>{text('Read the guide', 'راهنما را بخوان')[locale]} <DirArrow kind="down" /></a>
         <Link className="text-link" to={`/${locale}/transparency`}>{labels.transparency[locale]} <DirArrow kind="external" /></Link>
       </div>
     </Hero>
 
-    <div className="container"><aside className="info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{notice}</p></aside></div>
+    <div className="container"><aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{notice}</p></aside></div>
 
     {!rules && (
-      <div className="container"><aside className="info-notice">
+      <div className="container"><aside className="uk-alert uk-alert-primary info-notice">
         <span className="tiny-mark" aria-hidden="true">⚠</span>
         <p>{pick(locale, 'بارگیری بخش‌های رول‌بوک از سامانهٔ مدیریت محتوا ممکن نشد. چند لحظه بعد صفحه را تازه‌سازی کن.', 'The rulebook sections could not be loaded from the content service. Please refresh in a moment.')}
         </p>
@@ -147,7 +147,7 @@ export default function Rulebook() {
         <a className="text-link" href="#top">{labels.top[locale]}</a>
       </nav></aside>
       <div className="rulebook-content">
-        <label className="mobile-contents">{labels.contents[locale]}<select value={active} onChange={e => jumpTo(e.target.value)}>
+        <label className="mobile-contents">{labels.contents[locale]}<select className="uk-select" value={active} onChange={e => jumpTo(e.target.value)}>
           {sections.map((s, i) => <option key={s.id} value={s.id}>{number(i + 1, locale)} / {s.title[locale]}</option>)}
           {hasCatalog && <option value="configurations">{number(sections.length + 1, locale)} / {text('Challenge configurations', 'ترکیب‌های چلنج')[locale]}</option>}
         </select></label>
