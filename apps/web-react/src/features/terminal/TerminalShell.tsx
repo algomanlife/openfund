@@ -184,7 +184,9 @@ export default function TerminalShell({ product }: { product: Product }) {
       if (!details.open || !list || !trigger) return;
       anchorMenu(trigger, list, getComputedStyle(details).direction === "rtl", 1);
     };
-    const onToggle = () => place();
+    /* place now and again after the open layout settles (the list's width
+       is only final once the opened <details> has been laid out) */
+    const onToggle = () => { place(); requestAnimationFrame(place); };
     details.addEventListener("toggle", onToggle);
     window.addEventListener("resize", place);
     const release = registerPopover(detailsPopover(details));

@@ -98,12 +98,19 @@ export function anchorMenu(trigger: Element, list: HTMLElement, rtl: boolean, ga
   const left = Math.min(Math.max(margin, ideal), Math.max(margin, window.innerWidth - width - margin))
   const below = box.bottom + gap, room = window.innerHeight - below - margin
   const top = room < Math.min(height, 240) && box.top - gap - height > margin ? box.top - gap - height : below
-  list.style.setProperty('--menu-left', `${Math.round(left)}px`)
-  list.style.setProperty('--menu-top', `${Math.round(top)}px`)
-  const actual = list.getBoundingClientRect()
-  const dx = left - actual.left, dy = top - actual.top
-  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
-    list.style.setProperty('--menu-left', `${Math.round(left + dx)}px`)
-    list.style.setProperty('--menu-top', `${Math.round(top + dy)}px`)
-  }
+  /* `position: fixed` is relative to the viewport unless an ancestor
+     (transform, filter, contain) makes itself the containing block. Measure
+     that origin with a zero-size fixed probe inside the trigger, which is
+     always rendered. Never measure the list itself: inside a <details> that
+     is still laid out as closed, or mid-animation, its box is stale, and the
+     old "move by the difference" correction pushed the menu off-screen
+     (left -138px on a 1889px window, owner report 2026-12-09). */
+  const probe = document.createElement('span')
+  probe.setAttribute('aria-hidden', 'true')
+  probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none'
+  trigger.appendChild(probe)
+  const origin = probe.getBoundingClientRect()
+  probe.remove()
+  list.style.setProperty('--menu-left', `${Math.round(left - origin.left)}px`)
+  list.style.setProperty('--menu-top', `${Math.round(top - origin.top)}px`)
 }

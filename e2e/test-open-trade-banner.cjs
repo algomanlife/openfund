@@ -128,8 +128,13 @@ const apart = (a, b) => a.r <= b.x || b.r <= a.x || a.b <= b.y || b.b <= a.y
       const t = await page.evaluate(() => ['macos', 'windows', 'linux'].map(p => !!document.getElementById(`download-${p}`)))
       ok(`${loc}: /apps has a card for every desktop badge`, t.every(Boolean), JSON.stringify(t))
       for (const platform of ['macos', 'linux']) {
-        await page.locator('.openfund-header .resources-toggle[aria-controls="website-resources"]').click()
-        await page.locator(`#website-resources a.mega-platform[href="/${loc}/apps#download-${platform}"]`).click()
+        /* open the menu only when it is closed: after the previous badge
+           click it can still be open, and a second toggle click closes it */
+        const toggle = page.locator('.openfund-header .resources-toggle[aria-controls="website-resources"]')
+        if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
+        const badge = page.locator(`#website-resources a.mega-platform[href="/${loc}/apps#download-${platform}"]`)
+        await badge.waitFor({ state: 'visible' })
+        await badge.click()
         await page.waitForURL(`**/${loc}/apps#download-${platform}`)
         await positioned(`download-${platform}`, `${loc}: same-page ${platform} badge positions its card below the header`)
       }
