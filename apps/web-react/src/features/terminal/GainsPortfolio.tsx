@@ -404,7 +404,7 @@ export function GainsAnalytics() {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, pnl]) => ({ t: date, cumNetPnl: (cumulative += pnl) }));
   return (
-    <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+    <section className="uk-card uk-card-default uk-card-body of-panel">
       <h2>
         {t("عملکرد رویدادهای خروج اخیر", "Recent closing-event performance")}
       </h2>

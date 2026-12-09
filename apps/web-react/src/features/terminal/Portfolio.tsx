@@ -429,7 +429,7 @@ export default function ProductPortfolio() {
               value={data?.drawdown?.maxDrawdown}
             />
           </div>
-          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+          <section className="uk-card uk-card-default uk-card-body of-panel">
             <h2>{t("امتیاز مزیت معاملاتی", "Edge Score")} <bdi>v{data?.edgeScore?.version || 2}</bdi></h2>
             <b dir="ltr">{money(data?.edgeScore?.score)} / 100</b>
             <div className="of-score-components">
@@ -449,7 +449,7 @@ export default function ProductPortfolio() {
               )}
             </div>
           </section>
-          <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+          <section className="uk-card uk-card-default uk-card-body of-panel">
             <h2>
               {t('منحنی سود تحقق\u200cیافته', 'Realized PnL curve') + " · " + unit}
             </h2>
@@ -466,7 +466,7 @@ export default function ProductPortfolio() {
               "byDuration",
               "byTag",
             ].map((k) => (
-              <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel" key={k}>
+              <section className="uk-card uk-card-default uk-card-body of-panel" key={k}>
                 <h3>
                   {k === "bySymbol"
                     ? t("نماد", "Symbol")
