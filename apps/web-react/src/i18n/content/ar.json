@@ -4899,5 +4899,16 @@
   "Sale ends in": "ينتهي البيع خلال",
   "Sale opens in": "يبدأ البيع خلال",
   "Seconds": "ثوانٍ",
-  "Your firm": "شركتك الحالية"
+  "Your firm": "شركتك الحالية",
+  "No trading account was found here. Choose an account, or activate the Free Trial.": "لم يُعثر على حساب تداول هنا. اختر حسابًا، أو فعّل التجربة المجانية.",
+  "This account is permanently disabled and is read-only.": "هذا الحساب معطّل نهائيًا وللقراءة فقط.",
+  "This trade was not found.": "لم يُعثر على هذه الصفقة.",
+  "This trade is not available for a journal entry.": "هذه الصفقة غير متاحة لإدخال في اليومية.",
+  "This entry was not found.": "لم يُعثر على هذا الإدخال.",
+  "This entry changed elsewhere. Refresh and try again.": "تغيّر هذا الإدخال في مكان آخر. حدّث الصفحة وحاول مرة أخرى.",
+  "This entry changed or was removed. Refresh and try again.": "تغيّر هذا الإدخال أو حُذف. حدّث الصفحة وحاول مرة أخرى.",
+  "The entry is not valid.": "الإدخال غير صالح.",
+  "The date is not valid.": "التاريخ غير صالح.",
+  "The tags are not valid.": "الوسوم غير صالحة.",
+  "Use the Gains records for this product.": "استخدم سجلات Gains لهذا المنتج."
 }
