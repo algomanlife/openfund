@@ -132,8 +132,8 @@ const has = (predicate, label) => {
   if (services.some(predicate) || databases.some(predicate)) ok(`graph: ${label}`)
   else fail(`graph: expected ${label}`)
 }
-if (databases.some(d => d.name === 'openfund-db' && String(d.postgresMajorVersion) === '17')) ok('graph: PostgreSQL 17 openfund-db')
-else fail('graph: expected PostgreSQL 17 openfund-db')
+if (databases.some(d => d.name === 'openfund-db' && String(d.postgresMajorVersion) === '18')) ok('graph: PostgreSQL 18 openfund-db')
+else fail('graph: expected PostgreSQL 18 openfund-db')
 has(s => s.runtime === 'image' && /directus/.test(s.image?.url || ''), 'Directus service (official image)')
 has(s => s.runtime === 'node', 'Node API/web service')
 has(s => (s.envVars || []).some(v => v.key === 'DATABASE_URL' && v.fromDatabase), 'API consumes managed DATABASE_URL')

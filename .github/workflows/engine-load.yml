@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_engine_load_test
           POSTGRES_USER: openfund_ci

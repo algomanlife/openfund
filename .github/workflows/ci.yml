@@ -206,7 +206,7 @@ jobs:
         working-directory: apps/backend
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_ci
           POSTGRES_USER: openfund_ci
@@ -770,7 +770,7 @@ jobs:
     timeout-minutes: 30
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_campaigns_ci
           POSTGRES_USER: openfund_ci
@@ -865,7 +865,7 @@ jobs:
     timeout-minutes: 30
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: postgres
           POSTGRES_USER: postgres
@@ -1161,7 +1161,7 @@ jobs:
       contents: read
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_DB: openfund_recovery_ci
           POSTGRES_USER: openfund_ci
@@ -1180,18 +1180,18 @@ jobs:
         with:
           node-version: 26
       - run: npm ci --prefix apps/backend
-      - name: Select PostgreSQL 17 client tools
+      - name: Select PostgreSQL 18 client tools
         run: |
-          mkdir -p "$RUNNER_TEMP/pg17-bin"
+          mkdir -p "$RUNNER_TEMP/pg18-bin"
           for tool in psql pg_dump pg_restore; do
-            cat > "$RUNNER_TEMP/pg17-bin/$tool" <<'SH'
+            cat > "$RUNNER_TEMP/pg18-bin/$tool" <<'SH'
           #!/bin/sh
           exec docker run --rm --network host --user "$(id -u):$(id -g)" \
-            --volume "$PWD:$PWD" --workdir "$PWD" postgres:17-alpine "$(basename "$0")" "$@"
+            --volume "$PWD:$PWD" --workdir "$PWD" postgres:18-alpine "$(basename "$0")" "$@"
           SH
-            chmod +x "$RUNNER_TEMP/pg17-bin/$tool"
+            chmod +x "$RUNNER_TEMP/pg18-bin/$tool"
           done
-          echo "$RUNNER_TEMP/pg17-bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/pg18-bin" >> "$GITHUB_PATH"
       - name: Apply additive schema twice and seed disposable catalog
         run: |
           npm --prefix apps/backend run migrate

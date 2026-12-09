@@ -2,7 +2,7 @@
 #
 # Full platform graph, deployable from this one repository:
 #
-#   openfund-db    Render Postgres 17  — the single persistent store (app tables
+#   openfund-db    Render Postgres 18  — the single persistent store (app tables
 #                                     + Directus CMS tables; one database on
 #                                     purpose: Directus is the editing surface
 #                                     for catalog tables such as challenge_plans).
@@ -31,7 +31,7 @@ databases:
   - name: openfund-db
     databaseName: openfund
     user: openfund_app
-    postgresMajorVersion: "17"
+    postgresMajorVersion: "18"
     plan: 0.5c-1g             # matches production (owner upgrade; a Blueprint sync must never downgrade it)
     region: frankfurt          # closest to the primary audience
 
