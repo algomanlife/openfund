@@ -66,7 +66,7 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
         <h2>{planDisplayName(locale, view.planName)}</h2>
         <bdi>{status}{stage}</bdi>
       </div>
-      {view.status === "created" && <button className="uk-button uk-button-primary" onClick={start} disabled={starting}>
+      {view.status === "created" && <button className="uk-button uk-button-primary of-challenge-start" onClick={start} disabled={starting}>
         {starting ? t("در حال شروع…", "Starting…") : t("شروع چالش", "Start challenge")}
       </button>}
       {view.status === "started" && <Link to={route(locale, product, "trade") + `?account=${encodeURIComponent(view.id)}`}>{t("ورود به ترمینال", "Open terminal")} <DirArrow kind="external" /></Link>}
