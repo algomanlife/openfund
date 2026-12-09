@@ -5224,5 +5224,16 @@
   "Sale ends in": "Verkauf endet in",
   "Sale opens in": "Verkauf startet in",
   "Seconds": "Sekunden",
-  "Your firm": "Deine aktuelle Firma"
+  "Your firm": "Deine aktuelle Firma",
+  "No trading account was found here. Choose an account, or activate the Free Trial.": "Hier wurde kein Handelskonto gefunden. Wählen Sie ein Konto oder aktivieren Sie die kostenlose Testphase.",
+  "This account is permanently disabled and is read-only.": "Dieses Konto ist dauerhaft deaktiviert und nur lesbar.",
+  "This trade was not found.": "Dieser Trade wurde nicht gefunden.",
+  "This trade is not available for a journal entry.": "Dieser Trade ist für einen Journaleintrag nicht verfügbar.",
+  "This entry was not found.": "Dieser Eintrag wurde nicht gefunden.",
+  "This entry changed elsewhere. Refresh and try again.": "Dieser Eintrag wurde anderswo geändert. Aktualisieren Sie und versuchen Sie es erneut.",
+  "This entry changed or was removed. Refresh and try again.": "Dieser Eintrag wurde geändert oder entfernt. Aktualisieren Sie und versuchen Sie es erneut.",
+  "The entry is not valid.": "Der Eintrag ist ungültig.",
+  "The date is not valid.": "Das Datum ist ungültig.",
+  "The tags are not valid.": "Die Tags sind ungültig.",
+  "Use the Gains records for this product.": "Verwenden Sie für dieses Produkt die Gains-Aufzeichnungen."
 }
