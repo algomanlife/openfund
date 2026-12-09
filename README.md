@@ -89,8 +89,8 @@ switcher lists [Open Bot](https://openfi.cloud/en/open-bot) (alert routing to
 your own DEX accounts, live as a candidate at bot.openfi.cloud),
 [Open Trade](https://openfi.cloud/en/apps) (the desktop app) and
 [Open Chart](https://openfi.cloud/en/openchart) (the Openfund chart with symbol
-tabs, free and without sign-up; phase 1 is on a branch). Open Bot and Open Trade
-open their landing pages on openfi.cloud, which link to the product itself (the Open Bot page is live after the next deploy). Under the logo and slogan, the header names the
+tabs, free and without sign-up). Open Bot and Open Trade
+open their landing pages on openfi.cloud, which link to the product itself. Under the logo and slogan, the header names the
 version and commit that are deployed (read from `/version`), since a deploy
 can be later than the latest release.
 
