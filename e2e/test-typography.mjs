@@ -180,9 +180,11 @@ try {
 
   /* --- Backstage --------------------------------------------------------- */
   const backstageUrl = `http://127.0.0.1:${BACKSTAGE_PORT}`
-  await page.goto(backstageUrl)
-  await page.evaluate(() => localStorage.setItem('backstage-language', 'fa'))
-  await page.reload({ waitUntil: 'load' })
+  /* the language is set before the first load: a reload after a first
+     English load aborted that load's in-flight Dastkhat request
+     (net::ERR_ABORTED), which is a navigation artefact, not a font failure */
+  await page.addInitScript(() => { try { localStorage.setItem('backstage-language', 'fa') } catch { /* storage optional */ } })
+  await page.goto(backstageUrl, { waitUntil: 'load' })
   /* fonts.ready can settle before the app has rendered Persian text and
      requested Dastkhat; ask for the face explicitly and wait until it is usable */
   await page.evaluate(() => document.fonts.load('16px Dastkhat', 'سلام').then(() => document.fonts.ready))
