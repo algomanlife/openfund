@@ -184,7 +184,21 @@ async function metrics(page) {
       await page.setViewportSize({width:1920,height:1080});
       await page.locator('.of-terminal-more summary').click();
       check(`${product}/${locale}: secondary routes preserved`,await page.locator(`.of-terminal-more-links a[href$="/${product==='prop'?'certificates':'rewards'}"]`).isVisible());
-      await page.locator('.of-terminal-more summary').press('Escape');
+      /* the More list opens on screen, under its trigger, on every reopen
+         and at every desktop width (owner report 2026-12-09: it opened at
+         the far window edge, left -138px) */
+      for(const width of [1920,1889,1440]) {
+        await page.setViewportSize({width,height:1080});
+        for(let round=0;round<2;round++) {
+          if(!await page.locator('.of-terminal-more[open]').count()) await page.locator('.of-terminal-more summary').click();
+          await page.waitForTimeout(250);
+          const at=await page.evaluate(()=>{const s=document.querySelector('.of-terminal-more > summary').getBoundingClientRect(),l=document.querySelector('.of-terminal-more-links').getBoundingClientRect();
+            return {onScreen:l.left>=0&&l.right<=innerWidth,under:l.left<=s.right&&l.right>=s.left&&Math.abs(l.top-s.bottom)<=8};});
+          check(`${product}/${locale}: More list opens under its trigger at ${width}px (open ${round+1})`,at.onScreen&&at.under);
+          await page.locator('.of-terminal-more summary').click();
+        }
+      }
+      await page.setViewportSize({width:1920,height:1080});
       // Deliberate alternative for short desktops and narrow/touch screens.
       for(const [width,height] of [[1280,600],[1024,768],[390,844]]) {
         await page.setViewportSize({width,height});

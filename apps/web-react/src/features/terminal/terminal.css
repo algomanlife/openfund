@@ -905,7 +905,7 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-terminal-more > summary { list-style: none; cursor: pointer; gap: 6px; }
 .of-terminal-more > summary::-webkit-details-marker { display: none; }
 .of-terminal-more > summary:focus-visible { outline: 2px solid var(--of-mint); outline-offset: -3px; }
-.of-terminal-more[open] > summary { color: var(--of-mint); background: var(--of-panel); }
+.of-terminal-more[open] > summary { color: var(--of-mint); }
 .of-terminal-compact .of-terminal-more > summary.active { border-color: var(--of-mint); }
 /* a drawn chevron: the "▾" text glyph sat on the Persian baseline, lower than the label */
 .of-more-chevron { flex: none; display: block; opacity: .75; transition: transform .15s ease; }
@@ -1058,7 +1058,6 @@ html[data-theme="light"] body:has(.of-terminal) {
 /* Collapsed navigation leaves room for the account selector on tablets. */
 @media(max-width:1100px) {
   .of-terminal-compact .of-header-account { display:flex; }
-  .of-terminal-compact .of-terminal-more-links { inset-inline-start:0; inset-inline-end:auto; }
 }
 /* Two-row phone header: logo + wallet/theme/language, then product, account
    and the menu that holds every destination. Grid columns follow dir. */
