@@ -45,11 +45,11 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
     } catch { /* the polling effect will retry */ }
   };
 
-  if (error) return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel" role="alert">
+  if (error) return <section className="uk-card uk-card-default uk-card-body of-panel" role="alert">
     <h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
     <p>{t("دریافت وضعیت ارزیابی ناموفق بود.", "Evaluation status could not be loaded.")}</p>
   </section>;
-  if (!view) return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel"><h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
+  if (!view) return <section className="uk-card uk-card-default uk-card-body of-panel"><h2>{t("ارزیابی چالش", "Challenge evaluation")}</h2>
     <p>{t("در حال دریافت وضعیت ارزیابی…", "Loading evaluation status…")}</p></section>;
 
   const m = view.metrics || {}, rules = view.rules || {},
@@ -59,7 +59,7 @@ export function ChallengePanel({ challengeId }: { challengeId: string }) {
   const stage = view.stage > 1 ? ` · ${t("مرحله", "Stage")} ${view.stage}` : rules.phases === 0 ? ` · ${t("فاندشده", "Funded")}` : "";
   const unit = "USD";
 
-  return <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel of-challenge-panel" data-status={view.status}>
+  return <section className="uk-card uk-card-default uk-card-body of-panel of-challenge-panel" data-status={view.status}>
     <div className="of-dashboard-heading">
       <div>
         <span className="of-eyebrow">{t("ارزیابی چالش", "Challenge evaluation")}</span>

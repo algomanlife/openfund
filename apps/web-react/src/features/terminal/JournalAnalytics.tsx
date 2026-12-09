@@ -246,7 +246,7 @@ export function JournalAnalytics({
                   ))}
               </div>
               <div className="of-analytics-grid">
-                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+                <section className="uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("امتیاز عملکرد", "Edge Score")} · v
                     {d?.edgeScore?.version || 2}
@@ -262,7 +262,7 @@ export function JournalAnalytics({
                     <EdgeRadar components={d.edgeScore.components} />
                   )}
                 </section>
-                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+                <section className="uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("سود خالص انباشته", "Daily Net Cumulative P&L")} · {unit}
                   </h2>
@@ -276,7 +276,7 @@ export function JournalAnalytics({
                       : money(d.drawdown.maxDrawdownPct * 100) + "%"}
                   </p>
                 </section>
-                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+                <section className="uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("سود خالص روزانه", "Net Daily P&L")} · {unit}
                   </h2>
@@ -286,7 +286,7 @@ export function JournalAnalytics({
             </>
           )}
           <div className="of-journal-lower">
-            <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+            <section className="uk-card uk-card-default uk-card-body of-panel">
               <h2>{t("تقویم معاملات", "Trading Calendar")}</h2>
               <PnlCalendar
                 days={d?.daily || []}
@@ -296,7 +296,7 @@ export function JournalAnalytics({
               />
             </section>
             {!calendarOnly && (
-              <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+              <section className="uk-card uk-card-default uk-card-body of-panel">
                 <h2>{t("فعالیت", "Activity")}</h2>
                 <Link to={route(locale, product, "portfolio")}>
                   {t(
@@ -343,13 +343,13 @@ export function JournalAnalytics({
           {reports && (
             <>
               <div className="of-analytics-grid">
-                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+                <section className="uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("منحنی موجودی", "Balance curve")} · {unit}
                   </h2>
                   <Curve points={d?.balanceCurve || []} unit={unit} />
                 </section>
-                <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+                <section className="uk-card uk-card-default uk-card-body of-panel">
                   <h2>
                     {t("ارزش حساب ثبت‌شده", "Observed equity curve")} · {unit}
                   </h2>
@@ -362,7 +362,7 @@ export function JournalAnalytics({
                   </p>
                 </section>
               </div>
-              <section className="uk-card uk-card-default uk-card-body uk-card uk-card-default uk-card-body of-panel">
+              <section className="uk-card uk-card-default uk-card-body of-panel">
                 <h2>{t("عملکرد بر اساس نماد", "Performance by instrument")}</h2>
                 {(buckets.data?.symbol || buckets.data?.bySymbol || []).map(
                   (b: any, i: number) => (
