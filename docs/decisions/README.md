@@ -88,3 +88,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0078 — Accept the Reown / WalletConnect Community License](0078-reown-walletconnect-community-license.md)
 - [0080 — dYdX and Lighter as Open Oracle price sources (GAACP-v2)](0080-dydx-and-lighter-price-sources.md)
 - [0081 — UIkit as the component framework for the website and Backstage](0081-uikit-component-framework.md)
+- [0082 — The terminal follows the UIkit standard; only the Vela chart stays out](0082-uikit-for-the-terminal.md)

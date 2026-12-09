@@ -168,7 +168,7 @@
         "Website and Backstage built on UIkit 3.25.32, themed with Openfund's own tokens: same colours, fonts and layout",
         "One set of buttons, cards, labels, notices, forms, tables and tabs on every page, with documented roles",
         "Light and dark themes and right-to-left Persian from a single stylesheet",
-        "A page standard for new work, enforced by tests in CI; the terminal and Open Chart keep their own UI"
+        "A page standard for new work, enforced by tests in CI; the terminal pages follow it too, only the Vela chart and Open Chart keep their own UI"
       ]
     },
     {

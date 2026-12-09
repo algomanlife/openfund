@@ -130,7 +130,7 @@ export default function ProductPortfolio() {
       <div className="of-account-bar">
         <label>
           {t("حساب", "Account")}{" "}
-          <select
+          <select className="uk-select"
             aria-label={t("انتخاب حساب", "Account selection")}
             value={context?.accountRef || ""}
             onChange={() => {
@@ -148,7 +148,7 @@ export default function ProductPortfolio() {
             ))}
           </select>
         </label>
-        <button onClick={() => setRevision((x) => x + 1)}>
+        <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
           {t("به‌روزرسانی", "Refresh")}
         </button>
         <Link to={route(locale, product, "journal")}>
@@ -156,7 +156,7 @@ export default function ProductPortfolio() {
         </Link>
       </div>
       {error && (
-        <p role="alert" className="of-error">
+        <p role="alert" className="uk-alert uk-alert-danger of-error">
           {t(
             "عملیات ناموفق بود؛ دوباره تلاش کنید.",
             "Request failed; please retry.",
@@ -207,7 +207,7 @@ export default function ProductPortfolio() {
       <div className="of-filters">
         <label>
           {t("از تاریخ · UTC", "From · UTC")}
-          <input
+          <input className="uk-input"
             type="date"
             value={filter.from}
             onChange={(e) => change("from", e.target.value)}
@@ -215,7 +215,7 @@ export default function ProductPortfolio() {
         </label>
         <label>
           {t("تا تاریخ · UTC", "To · UTC")}
-          <input
+          <input className="uk-input"
             type="date"
             value={filter.to}
             onChange={(e) => change("to", e.target.value)}
@@ -224,7 +224,7 @@ export default function ProductPortfolio() {
         {["positions", "orders"].includes(tab) && (
           <label>
             {t("جست‌وجوی نماد", "Search symbol")}
-            <input
+            <input className="uk-input"
               type="search"
               value={filter.market}
               onChange={(e) => change("market", e.target.value)}
@@ -233,7 +233,7 @@ export default function ProductPortfolio() {
         )}
         {tab === "positions" && (
           <>
-            <select
+            <select className="uk-select"
               aria-label={t("جهت", "Direction")}
               value={filter.side}
               onChange={(e) => change("side", e.target.value)}
@@ -242,7 +242,7 @@ export default function ProductPortfolio() {
               <option value="long">{t("لانگ", "Long")}</option>
               <option value="short">{t("شورت", "Short")}</option>
             </select>
-            <select
+            <select className="uk-select"
               aria-label={t("وضعیت", "Status")}
               value={filter.status}
               onChange={(e) => change("status", e.target.value)}
@@ -252,7 +252,7 @@ export default function ProductPortfolio() {
                 <option key={x}>{x}</option>
               ))}
             </select>
-            <select
+            <select className="uk-select"
               aria-label={t("مرتب‌سازی", "Sort")}
               value={filter.sort}
               onChange={(e) => change("sort", e.target.value)}
@@ -268,7 +268,7 @@ export default function ProductPortfolio() {
                 </option>
               ))}
             </select>
-            <button disabled={busy} onClick={exportCsv}>
+            <button className="uk-button uk-button-default" disabled={busy} onClick={exportCsv}>
               {t("خروجی CSV", "Export CSV")}
             </button>
           </>
@@ -276,7 +276,7 @@ export default function ProductPortfolio() {
       </div>
       {tab === "positions" && (
         <div className="of-table-scroll">
-          <table>
+          <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
             <thead>
               <tr>
                 {[
@@ -326,7 +326,7 @@ export default function ProductPortfolio() {
                   <td dir="ltr">{money(r.fees)}</td>
                   <td>{r.ofStatus}</td>
                   <td>
-                    <button onClick={() => open(r.ofPositionId)}>
+                    <button className="uk-button uk-button-default" onClick={() => open(r.ofPositionId)}>
                       {t("جزئیات و یادداشت", "Details & notes")}
                     </button>
                     <Link
@@ -349,7 +349,7 @@ export default function ProductPortfolio() {
       )}
       {tab === "orders" && (
         <div className="of-table-scroll">
-          <table>
+          <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
             <thead>
               <tr>
                 {[
@@ -394,14 +394,14 @@ export default function ProductPortfolio() {
       )}
       {["positions", "orders"].includes(tab) && (
         <div className="of-pagination">
-          <button disabled={page === 0} onClick={() => setPage((x) => x - 1)}>
+          <button className="uk-button uk-button-default" disabled={page === 0} onClick={() => setPage((x) => x - 1)}>
             {t("قبلی", "Previous")}
           </button>
           <span>
             {page + 1} / {Math.max(1, Math.ceil((total || 0) / 20))} ·{" "}
             {total ?? "—"}
           </span>
-          <button
+          <button className="uk-button uk-button-default"
             disabled={(page + 1) * 20 >= (total || 0)}
             onClick={() => setPage((x) => x + 1)}
           >
@@ -429,7 +429,7 @@ export default function ProductPortfolio() {
               value={data?.drawdown?.maxDrawdown}
             />
           </div>
-          <section className="of-panel">
+          <section className="uk-card uk-card-default uk-card-body of-panel">
             <h2>{t("امتیاز مزیت معاملاتی", "Edge Score")} <bdi>v{data?.edgeScore?.version || 2}</bdi></h2>
             <b dir="ltr">{money(data?.edgeScore?.score)} / 100</b>
             <div className="of-score-components">
@@ -449,7 +449,7 @@ export default function ProductPortfolio() {
               )}
             </div>
           </section>
-          <section className="of-panel">
+          <section className="uk-card uk-card-default uk-card-body of-panel">
             <h2>
               {t('منحنی سود تحقق\u200cیافته', 'Realized PnL curve') + " · " + unit}
             </h2>
@@ -466,7 +466,7 @@ export default function ProductPortfolio() {
               "byDuration",
               "byTag",
             ].map((k) => (
-              <section className="of-panel" key={k}>
+              <section className="uk-card uk-card-default uk-card-body of-panel" key={k}>
                 <h3>
                   {k === "bySymbol"
                     ? t("نماد", "Symbol")
@@ -532,7 +532,7 @@ export default function ProductPortfolio() {
             aria-modal="true"
             aria-label={t("جزئیات معامله", "Trade details")}
           >
-            <button
+            <button className="uk-button uk-button-default"
               aria-label={t("بستن", "Close")}
               autoFocus
               onClick={() => setDetail(null)}
@@ -554,7 +554,7 @@ export default function ProductPortfolio() {
               {detail.order?.type}
             </p>
             <div className="of-table-scroll">
-              <table>
+              <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
                 <thead>
                   <tr>
                     <th>{t("رویداد", "Event")}</th>
@@ -575,7 +575,7 @@ export default function ProductPortfolio() {
             </div>
             <label>
               {t("یادداشت خصوصی", "Private note")}
-              <textarea
+              <textarea className="uk-textarea"
                 aria-label={t("یادداشت خصوصی", "Private note")}
                 maxLength={4000}
                 value={draft.notes}
@@ -586,7 +586,7 @@ export default function ProductPortfolio() {
             </label>
             <label>
               {t("تگ‌ها با کاما", "Tags, comma separated")}
-              <input
+              <input className="uk-input"
                 aria-label={t("تگ‌ها با کاما", "Tags, comma separated")}
                 value={draft.tags}
                 onChange={(e) =>
@@ -594,7 +594,7 @@ export default function ProductPortfolio() {
                 }
               />
             </label>
-            <button
+            <button className="uk-button uk-button-default"
               disabled={busy}
               onClick={async () => {
                 setBusy(true);

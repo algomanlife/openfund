@@ -133,7 +133,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
     <>
       <div className="of-account-bar">
         <bdi>{context?.accountRef || "—"}</bdi>
-        <button
+        <button className="uk-button uk-button-default"
           disabled={readOnly}
           onClick={() => {
             setDraft({ ...empty(), classification: kind });
@@ -143,16 +143,16 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         >
           {t("یادداشت جدید", "New entry")}
         </button>
-        <button disabled={busy || !context} onClick={exportAll}>
+        <button className="uk-button uk-button-default" disabled={busy || !context} onClick={exportAll}>
           {t("خروجی JSON", "Export JSON")}
         </button>
-        <button
+        <button className="uk-button uk-button-default"
           disabled={busy || !context || readOnly}
           onClick={() => file.current?.click()}
         >
           {t("ورود JSON", "Import JSON")}
         </button>
-        <button aria-pressed={calendar} onClick={() => setCalendar((x) => !x)}>
+        <button className="uk-button uk-button-default" aria-pressed={calendar} onClick={() => setCalendar((x) => !x)}>
           {t("تقویم و آمار", "Calendar & statistics")}
         </button>
         <input
@@ -201,7 +201,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
             "جست‌وجوی متن، تگ یا طبقه‌بندی",
             "Search text, tags or classification",
           )}
-          <input
+          <input className="uk-input"
             type="search"
             value={filter.search}
             onChange={(e) => changeFilter("search", e.target.value)}
@@ -209,7 +209,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         </label>
         <label>
           {t("از تاریخ", "From")}
-          <input
+          <input className="uk-input"
             type="date"
             value={filter.from}
             onChange={(e) => changeFilter("from", e.target.value)}
@@ -217,18 +217,18 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         </label>
         <label>
           {t("تا تاریخ", "To")}
-          <input
+          <input className="uk-input"
             type="date"
             value={filter.to}
             onChange={(e) => changeFilter("to", e.target.value)}
           />
         </label>
-        <button onClick={() => setRevision((x) => x + 1)}>
+        <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
           {t("به‌روزرسانی", "Refresh")}
         </button>
       </div>
       {(error || journal.error) && (
-        <p role="alert" className="of-error">
+        <p role="alert" className="uk-alert uk-alert-danger of-error">
           {error || journal.error}
         </p>
       )}
@@ -238,7 +238,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       )}
       {calendar && product === "perpetual" && <GainsAnalytics />}
       {calendar && product === "prop" && (
-        <section className="of-panel">
+        <section className="uk-card uk-card-default uk-card-body of-panel">
           <h2>
             {t("آمار روزانهٔ معاملات · DAI", "Daily trade statistics · DAI")}
           </h2>
@@ -256,7 +256,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       {editing && (
         <form
           aria-disabled={readOnly}
-          className="of-panel of-journal-editor"
+          className="uk-card uk-card-default uk-card-body of-panel of-journal-editor"
           onSubmit={(e) => {
             e.preventDefault();
             void save();
@@ -265,7 +265,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           <h2>{t("یادداشت ژورنال", "Journal entry")}</h2>
           <label>
             {t("عنوان", "Title")}
-            <input
+            <input className="uk-input"
               required
               maxLength={160}
               value={draft.title}
@@ -276,7 +276,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           </label>
           <label>
             {t("تاریخ", "Date")}
-            <input
+            <input className="uk-input"
               required
               type="date"
               value={draft.date}
@@ -287,7 +287,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           </label>
           <label>
             {t("یادداشت خصوصی", "Private notes")}
-            <textarea
+            <textarea className="uk-textarea"
               aria-label={t("یادداشت خصوصی", "Private notes")}
               rows={8}
               maxLength={10000}
@@ -299,7 +299,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           </label>
           <label>
             {t("تگ‌ها با کاما", "Tags, comma separated")}
-            <input
+            <input className="uk-input"
               value={draft.tags}
               onChange={(e) =>
                 setDraft((x) => ({ ...x, tags: e.target.value }))
@@ -308,7 +308,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           </label>
           <label>
             {t("طبقه‌بندی یا استراتژی", "Classification or strategy")}
-            <input
+            <input className="uk-input"
               maxLength={80}
               value={draft.classification}
               onChange={(e) =>
@@ -320,7 +320,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
             <>
               <label>
                 {t("شناسهٔ معامله (اختیاری)", "Trade ID (optional)")}
-                <input
+                <input className="uk-input"
                   value={draft.tradeId}
                   onChange={(e) =>
                     setDraft((x) => ({ ...x, tradeId: e.target.value }))
@@ -348,10 +348,10 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
             </>
           )}
           <div className="of-actions">
-            <button type="submit" disabled={busy || readOnly}>
+            <button className="uk-button uk-button-primary" type="submit" disabled={busy || readOnly}>
               {t("ذخیره", "Save")}
             </button>
-            <button type="button" onClick={() => setEditing(false)}>
+            <button className="uk-button uk-button-default" type="button" onClick={() => setEditing(false)}>
               {t("انصراف", "Cancel")}
             </button>
           </div>
@@ -359,7 +359,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       )}
       <div className="of-journal-list">
         {journal.data?.entries.map((entry: any) => (
-          <article className="of-panel" key={entry.id}>
+          <article className="uk-card uk-card-default uk-card-body of-panel" key={entry.id}>
             <time>{entry.date}</time>
             <h2>{entry.title}</h2>
             <p className="of-note-body">{entry.body}</p>
@@ -367,7 +367,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
               {entry.tags.map((tag: string) => (
                 <button
                   key={tag}
-                  className="of-tag"
+                  className="uk-label of-tag"
                   onClick={() => changeFilter("search", tag)}
                 >
                   {tag}
@@ -381,7 +381,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
               </p>
             )}
             <div className="of-actions">
-              <button
+              <button className="uk-button uk-button-default"
                 disabled={readOnly}
                 onClick={() => {
                   setDraft({
@@ -395,7 +395,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
               >
                 {t("ویرایش", "Edit")}
               </button>
-              <button
+              <button className="uk-button uk-button-default"
                 disabled={busy || readOnly}
                 onClick={() =>
                   work(async () => {
@@ -423,13 +423,13 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         </div>
       )}
       <div className="of-pagination">
-        <button disabled={page === 0} onClick={() => setPage((x) => x - 1)}>
+        <button className="uk-button uk-button-default" disabled={page === 0} onClick={() => setPage((x) => x - 1)}>
           {t("قبلی", "Previous")}
         </button>
         <span>
           {page + 1} / {Math.max(1, Math.ceil((journal.data?.total || 0) / 20))}
         </span>
-        <button
+        <button className="uk-button uk-button-default"
           disabled={(page + 1) * 20 >= (journal.data?.total || 0)}
           onClick={() => setPage((x) => x + 1)}
         >
@@ -601,14 +601,14 @@ function JournalSettings() {
   };
   const disabled = readOnly || busy || !current;
   return (
-    <section className="of-panel of-journal-settings">
+    <section className="uk-card uk-card-default uk-card-body of-panel of-journal-settings">
       <AccountPicker />
       <dl className="of-settings-facts">
         <div><dt>{t("مرز روز معاملاتی", "Trading day boundary")}</dt><dd>UTC</dd></div>
         <div><dt>{t("واحد حساب", "Account currency")}</dt><dd>{context?.state?.account?.currency || t("وثیقهٔ بومی پروتکل", "Native protocol collateral")}</dd></div>
         <div><dt>{t("حساب انتخاب‌شده", "Selected account")}</dt><dd><bdi className="of-account-ref">{context?.accountRef || "—"}</bdi></dd></div>
       </dl>
-      {prefs.error && <p role="alert" className="of-error">{t("دریافت تنظیمات ناموفق بود.", "Preferences could not be loaded.")}</p>}
+      {prefs.error && <p role="alert" className="uk-alert uk-alert-danger of-error">{t("دریافت تنظیمات ناموفق بود.", "Preferences could not be loaded.")}</p>}
       <form
         className="of-settings-form"
         onSubmit={(e) => { e.preventDefault(); if (current) void save({ ...current, hidden }, t("تنظیمات ذخیره شد.", "Preferences saved.")); }}
@@ -625,7 +625,7 @@ function JournalSettings() {
           <legend>{t("چیدمان داشبورد", "Dashboard layout")}</legend>
           <div className="of-settings-options">
             {[["comfortable", "راحت", "Comfortable"], ["compact", "فشرده", "Compact"]].map(([v, fa, en]) => (
-              <label key={v}><input type="radio" name="journal-layout" value={v} checked={current?.layout === v} onChange={() => edit({ layout: v })} /> {t(fa, en)}</label>
+              <label key={v}><input className="uk-radio" type="radio" name="journal-layout" value={v} checked={current?.layout === v} onChange={() => edit({ layout: v })} /> {t(fa, en)}</label>
             ))}
           </div>
         </fieldset>
@@ -634,16 +634,16 @@ function JournalSettings() {
           <div className="of-settings-options">
             {JOURNAL_CARD_LABELS.map(([en, fa]) => (
               <label key={en}>
-                <input type="checkbox" checked={!hidden.includes(en)} onChange={(e) => edit({ hidden: e.target.checked ? hidden.filter((v) => v !== en) : [...hidden, en] })} /> {t(fa, en)}
+                <input className="uk-checkbox" type="checkbox" checked={!hidden.includes(en)} onChange={(e) => edit({ hidden: e.target.checked ? hidden.filter((v) => v !== en) : [...hidden, en] })} /> {t(fa, en)}
               </label>
             ))}
           </div>
         </fieldset>
         <div className="of-settings-actions">
-          <button type="submit" className="of-primary of-site-button" disabled={disabled || !draft}>{t("ذخیرهٔ تنظیمات", "Save preferences")}</button>
+          <button type="submit" className="uk-button uk-button-primary" disabled={disabled || !draft}>{t("ذخیرهٔ تنظیمات", "Save preferences")}</button>
           <button
             type="button"
-            className="of-site-chip"
+            className="uk-button uk-button-default"
             disabled={disabled}
             onClick={() => void save({ ...(current || {}), range: "All", layout: "comfortable", hidden: [] }, t("تنظیمات نمایش بازگردانی شد.", "Display preferences restored."))}
           >

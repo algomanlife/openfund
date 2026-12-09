@@ -1,15 +1,16 @@
 # UIkit on Openfund: the page standard
 
-Openfund's website and Backstage are built on [UIkit](https://getuikit.com)
+Openfund's website, Backstage and terminal are built on [UIkit](https://getuikit.com)
 3.25.32 (MIT, pinned in `apps/web-react/package.json`). UIkit supplies the
 component structure. The Openfund theme supplies every colour, radius, font and
 motion value through the existing `--ds-*` tokens, so the site keeps its look.
 Decision record: [ADR 0081](../decisions/0081-uikit-component-framework.md).
 
-**Out of scope:** the terminal (`/terminal`, `src/terminal*`, `public/legacy`
-terminal code) and Open Chart, plus the news calendar and the guide window,
-which the terminal shows inside its own frame without UIkit CSS. They keep their
-own dense trading UI, and a test fails if a `uk-` class appears in them.
+**Scope:** the website, Backstage and the terminal (ADR 0082): the terminal
+pages (dashboard, accounts, journal, analytics, portfolio) and, in phase 2,
+the trading workspace around the chart. **Out of scope:** the Vela chart itself
+(canvas, chart toolbar, timeframe menu, drawing tools) and the Open Chart
+product. A test fails if a `uk-` class appears in those files.
 
 ## How it is built
 
@@ -168,3 +169,16 @@ purpose: the admin console keeps its script surface small.
 3. Run `npm run test:uikit`.
 4. Upgrading UIkit: change the exact pin, rebuild, and update the entry in
    `docs/integrations/upstream-registry.json`.
+
+## Terminal
+
+The terminal uses the same classes and sizes as the website (ADR 0082). Its
+element defaults sit in `@layer base` in `src/features/terminal/terminal.css`,
+so a control with a UIkit class takes the UIkit look. Panels are
+`uk-card uk-card-default uk-card-body` (plus `uk-card-hover` on account cards),
+errors are `uk-alert uk-alert-danger`, status tags are `uk-label`, tables are
+`uk-table uk-table-divider uk-table-small uk-table-hover`. Tab-like controls
+(segmented ranges, journal navigation, calendar day cells, plan size pickers,
+`role=tab`/`role=radio`) keep their own rules. `npm run test:uikit` checks
+that every other button, field, select and table in `src/features/terminal`
+carries a UIkit class.
