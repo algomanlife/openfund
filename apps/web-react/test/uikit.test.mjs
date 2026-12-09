@@ -127,6 +127,19 @@ const BRAND_COMPONENTS = new Set([
   'features/terminal/trial-activation.css of-flow-badge',     // animated activation progress/check artwork (ADR 0082)
 ])
 const OUTSIDE = [/\/features\/terminal\/workspace\.css$/, /\/features\/(news|guide)\//, /\/features\/open-chart\//, /\/features\/radar\//, /\/pages\/portfolio/, /\/features\/purchase\/purchase\.css/, /\/styles\/uikit\//, /\/features\/campaign\//, /\/features\/ticker\//]
+test('the trading workspace frame loads UIkit and uses its controls (ADR 0082)', () => {
+  const pages = read('src/features/terminal/TradingPages.tsx')
+  assert.match(pages, /import uikitHref from "\.\.\/\.\.\/styles\/uikit\/uikit\.css\?url"/)
+  assert.match(pages, /@layer openfund-reset, base, uikit, vela;/, 'UIkit sits above the frame reset and below Vela')
+  assert.match(read('public/legacy/terminal.css'), /@layer openfund-reset, base, uikit, vela;/)
+  const body = read('src/pages/terminal-body.html')
+  for (const id of ['submit-order', 'review-confirm', 'review-cancel', 'confirm-ok', 'confirm-cancel', 'sltp-save', 'sltp-cancel', 'of-collateral', 'of-qty', 'of-sl', 'of-tp'])
+    assert.match(body, new RegExp(`class="uk-(button|input)[^"]*"[^>]*id="${id}"`), `#${id} uses a UIkit class`)
+  assert.equal((body.match(/<table class="uk-table/g) || []).length, (body.match(/<table\b/g) || []).length, 'every account table is a uk-table')
+  const js = read('public/legacy/terminal.js')
+  assert.doesNotMatch(js, /<button class="act-btn/, 'row actions are UIkit buttons')
+})
+
 test('no page defines its own card, button, label or field', () => {
   const found = new Set()
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !OUTSIDE.some(r => r.test(f)))) {

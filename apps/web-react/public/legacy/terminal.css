@@ -34,7 +34,7 @@
    unlayered rules always beat layered ones. The element resets below live in a
    layer ordered BEFORE Vela's, so Vela's class rules win over them exactly as
    they did by specificity on 0.9.x; every other rule here stays unlayered. */
-@layer openfund-reset, vela;
+@layer openfund-reset, base, uikit, vela;
 @layer openfund-reset{
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
@@ -127,32 +127,15 @@ body{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 .notif-dot{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--mint);display:none}
 .notif-dot.on{display:block}
 
-/* ===== 0.2/0.5 buttons — the landing button system ===== */
-.submit{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  margin:10px 14px 8px;padding:12px 21px;border-radius:6px;
-  background:#F1F3EF;color:#09100c;border:1px solid #F1F3EF;
-  font-size:14px;line-height:1.6;font-weight:600;
-  transition:background .18s,transform .18s,box-shadow .3s;
-}
-.submit:hover{background:#fff;transform:translateY(-2px);box-shadow:0 14px 30px -16px #82e7bd55}
-.submit:active{transform:none}
-.submit:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
-.submit.short,.submit.long{background:#F1F3EF;color:#09100c;border-color:#F1F3EF}
+/* ===== buttons: UIkit (uk-button-primary / uk-button-default, ADR 0082);
+   .submit keeps only the placement of the order panel's main action ===== */
+.submit{margin:10px 14px 8px}
 #submit-order{overflow:hidden}
 #submit-order::before{content:'';inline-size:8px;block-size:8px;border-radius:50%;flex:none;background:#1f9d66;box-shadow:0 0 0 3px #1f9d6626}
 #submit-order.short::before{background:#d4453d;box-shadow:0 0 0 3px #d4453d26}
 #submit-order::after{content:'';position:absolute;inset:0;translate:-140% 0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(130,231,189,.55) 50%,transparent 65%);transition:translate .75s cubic-bezier(.16,1,.3,1)}
 #submit-order:hover::after{translate:140% 0}
-.ghost-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid #ffffff22;border-radius:6px;padding:12px 21px;font-size:13px;color:#D4DDD7;
-  background:transparent;transition:border-color .18s,color .18s,transform .18s;
-}
-.ghost-btn:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-2px)}
-.act-btn{border:1px solid #ffffff14;border-radius:4px;padding:3px 9px;font-size:11px;color:#CBD4CE;margin-inline-start:6px;transition:all .12s}
-.act-btn:hover{border-color:#82e7bd66;color:#F1F3EF}
-.act-btn.danger:hover{border-color:#E8948366;color:#E89483}
+.act-btn{margin-inline-start:6px}
 
 
 .market-bar{
@@ -360,15 +343,8 @@ input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--mint);cursor:po
 .field{display:flex;flex-direction:column;gap:4px}
 .field>span,.field .lbl-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#D6DDD6;font-weight:500}
 .field em{font-style:normal;color:var(--muted);font-size:10.5px}
-.field input{
-  background:var(--surface-2);border:1px solid var(--line-strong);border-radius:4px;
-  padding:7px 9px;font-size:13.5px;color:var(--white);font-variant-numeric:tabular-nums;
-  transition:border-color .15s;
-}
-.field input:hover:not(:disabled){border-color:#FFFFFF33}
-.field input:focus:not(:disabled){border-color:var(--mint);outline:none}
+.field input{font-variant-numeric:tabular-nums}
 .field input:disabled{opacity:.4;cursor:default}
-.field input::placeholder{color:var(--muted)}
 .field.invalid input{border-color:var(--neg)}
 .pct-btns{display:flex;gap:3px}
 .pct-btns button{border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:10.5px;color:var(--muted);transition:all .12s}
@@ -450,7 +426,7 @@ input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--mint);cursor:po
 .dlg::backdrop{background:#000C;backdrop-filter:blur(4px)}
 .dlg h2{font-size:15px;font-weight:700;margin:0 0 14px}
 .dlg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
-.dlg-actions .submit{margin:0;padding:8px 16px;font-size:12px}
+.dlg-actions .submit{margin:0}
 .dlg-warn{
   margin:14px 0 0;border:1px dashed #82E7BD55;border-radius:4px;color:var(--mint);
   font-size:11.5px;padding:7px 10px;text-align:center;letter-spacing:.4px;
@@ -463,7 +439,6 @@ input[type=range]{width:100%;margin:8px 0 6px;accent-color:var(--mint);cursor:po
 .review-grid>div span{color:var(--muted)}
 .review-grid>div b{font-weight:400;font-variant-numeric:tabular-nums}
 .check-row{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:12px;color:var(--body)}
-.check-row input{accent-color:var(--mint)}
 .notif-list{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
 .notif-list li{padding:8px 2px;border-bottom:1px solid #FFFFFF09;font-size:12.5px;color:var(--body)}
 .notif-list li time{color:var(--muted);font-size:11px;display:block}
@@ -686,7 +661,7 @@ html[data-theme="light"] .rk-btn.rk-net,html[data-theme="light"] .rk-btn.rk-acct
 .bt-table #tb-positions th:nth-child(12){width:216px}
 .bt-table #tb-positions td:last-child{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .bt-table #tb-positions td:last-child .act-btn{flex:0 0 auto}
-.bt-table .act-btn{white-space:nowrap;font-size:11px;padding:4px 10px}
+.bt-table .act-btn{white-space:nowrap}
 #tb-orders th:nth-child(8){width:110px}
 #tb-history th:nth-child(7){width:120px}
 
@@ -698,10 +673,8 @@ html[data-theme="light"] .rk-btn.rk-net,html[data-theme="light"] .rk-btn.rk-acct
 .chart-host .chart-msg button{pointer-events:auto}
 
 /* Native light surfaces retain readable labels, disclosures and overlays. */
-html[data-theme="light"] :is(.field>span,.field .lbl-row,.stat dt,.ghost-btn,.act-btn,.icon-btn,.chart-brand,.chart-brand .brand-word,.chart-brand .brand-tag,.vela-bb-credit){color:var(--body)}
-html[data-theme="light"] :is(.ghost-btn,.act-btn){border-color:var(--line-strong)}
+html[data-theme="light"] :is(.field>span,.field .lbl-row,.stat dt,.icon-btn,.chart-brand,.chart-brand .brand-word,.chart-brand .brand-tag,.vela-bb-credit){color:var(--body)}
 html[data-theme="light"] :is(.bk-row,.bt-table tbody tr):hover{background:var(--mint-bg)}
-html[data-theme="light"] .field input:hover:not(:disabled){border-color:var(--mint)}
 html[data-theme="light"] .submit{background:var(--mint);color:#fff;border-color:var(--mint)}
 html[data-theme="light"] .submit:hover{background:#096b44}
 

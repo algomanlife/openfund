@@ -46,7 +46,7 @@
     if (!box) return;
     box.dataset.state = kind;
     box.innerHTML = kind === 'loading' ? `<span class="news-spinner" aria-hidden="true"></span><span>${esc(T('fund.loading'))}</span>`
-      : kind === 'failed' ? `<span>${esc(T('fund.unavailable'))}</span> <button type="button" class="ghost-btn" data-fund-retry>${esc(T('fund.retry'))}</button>` : '';
+      : kind === 'failed' ? `<span>${esc(T('fund.unavailable'))}</span> <button type="button" class="uk-button uk-button-default uk-button-small ghost-btn" data-fund-retry>${esc(T('fund.retry'))}</button>` : '';
   };
 
   /* ---------------- Funding ---------------- */
@@ -102,7 +102,7 @@
           <div class="fund-group" role="group" aria-label="${esc(T('fund.range'))}">${ranges.map(r => chip('range', r, T('fund.r' + r), h && avail[r] === false, avail[r] === false ? fromNote : '')).join('')}</div>
           <div class="fund-group" role="group" aria-label="${esc(T('fund.interval'))}">${intervals.map(i => chip('interval', i, i, msOf[i] >= msOf[ST.range])).join('')}</div>
           <div class="fund-group" role="group" aria-label="${esc(T('fund.series'))}">${chip('series', 'long', T('fund.long'))}${chip('series', 'short', T('fund.short'))}</div>
-          <label class="fund-toggle"><input type="checkbox" data-fund-annual${ST.annual ? ' checked' : ''}> ${esc(T('fund.annualized'))}</label>
+          <label class="fund-toggle"><input class="uk-checkbox" type="checkbox" data-fund-annual${ST.annual ? ' checked' : ''}> ${esc(T('fund.annualized'))}</label>
         </div>
         <div class="fund-chart" id="fund-chart">${chartMarkup(h)}</div>
         <div class="fund-tip" id="fund-tip" role="status" aria-live="polite"></div>

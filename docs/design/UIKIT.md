@@ -7,8 +7,8 @@ motion value through the existing `--ds-*` tokens, so the site keeps its look.
 Decision record: [ADR 0081](../decisions/0081-uikit-component-framework.md).
 
 **Scope:** the website, Backstage and the terminal (ADR 0082): the terminal
-pages (dashboard, accounts, journal, analytics, portfolio) and, in phase 2,
-the trading workspace around the chart. **Out of scope:** the Vela chart itself
+pages (dashboard, accounts, journal, analytics, portfolio) and the trading
+workspace frame around the chart. **Out of scope:** the Vela chart itself
 (canvas, chart toolbar, timeframe menu, drawing tools) and the Open Chart
 product. A test fails if a `uk-` class appears in those files.
 
@@ -182,3 +182,10 @@ errors are `uk-alert uk-alert-danger`, status tags are `uk-label`, tables are
 `role=tab`/`role=radio`) keep their own rules. `npm run test:uikit` checks
 that every other button, field, select and table in `src/features/terminal`
 carries a UIkit class.
+
+The trading workspace frame links the same built `uikit.css` (layer order
+`openfund-reset, base, uikit, vela`) and `workspace.css` maps the terminal
+palette onto the `--ds-*` tokens. Order fields are `uk-input uk-form-small`,
+account tables are `uk-table`, dialog and row actions are `uk-button`
+(`uk-button-small` in table rows, `uk-button-danger` for cancel). Segmented
+order controls and panel tabs keep their own rules.
