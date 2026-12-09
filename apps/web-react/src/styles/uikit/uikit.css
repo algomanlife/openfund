@@ -3423,7 +3423,7 @@ select.uk-form-width-xsmall {
  * Primary
  */
 .uk-alert-primary {
-  background: color-mix(in srgb, var(--ds-brand) 12%, var(--ds-surface));
+  background: color-mix(in srgb, var(--ds-brand) 7%, var(--ds-surface));
   color: var(--ds-text);
   border-color: color-mix(in srgb, var(--ds-brand) 35%, transparent);
 }
@@ -3432,7 +3432,7 @@ select.uk-form-width-xsmall {
  * Success
  */
 .uk-alert-success {
-  background: color-mix(in srgb, var(--ds-positive) 12%, var(--ds-surface));
+  background: color-mix(in srgb, var(--ds-positive) 7%, var(--ds-surface));
   color: var(--ds-text);
   border-color: color-mix(in srgb, var(--ds-positive) 35%, transparent);
 }
@@ -3538,7 +3538,7 @@ select.uk-form-width-xsmall {
 .uk-label {
   display: inline-block;
   padding: 0 10px;
-  background: color-mix(in srgb, currentColor 13%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
   line-height: 1.9;
   font-size: 12px;
   color: var(--ds-brand);
@@ -3550,7 +3550,8 @@ select.uk-form-width-xsmall {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
 }
 
@@ -3560,7 +3561,7 @@ select.uk-form-width-xsmall {
  * Success
  */
 .uk-label-success {
-  background-color: color-mix(in srgb, currentColor 13%, transparent);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
   color: var(--ds-positive);
 }
 
@@ -3568,7 +3569,7 @@ select.uk-form-width-xsmall {
  * Warning
  */
 .uk-label-warning {
-  background-color: color-mix(in srgb, currentColor 13%, transparent);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
   color: var(--ds-warning);
 }
 
@@ -3576,7 +3577,7 @@ select.uk-form-width-xsmall {
  * Danger
  */
 .uk-label-danger {
-  background-color: color-mix(in srgb, currentColor 13%, transparent);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
   color: var(--ds-negative);
 }
 
@@ -12824,6 +12825,10 @@ iframe[uk-cover] {
 
 .uk-label-muted {
   color: var(--ds-text-muted);
+}
+
+.uk-label {
+  white-space: normal;
 }
 
 .of-eyebrow {

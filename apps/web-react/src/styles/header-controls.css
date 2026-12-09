@@ -182,9 +182,11 @@ html[data-theme='light'] :is(.openfund-header .nav-actions, .of-terminal-actions
 :root .openfund-header .uk-navbar-nav { align-items: center; }
 :root .openfund-header .uk-navbar-nav > a,
 :root .openfund-header .uk-navbar-nav > .nav-account > .resources-toggle {
-  box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 0;
   min-height: var(--hc-h); line-height: 1;
 }
+/* triggers keep their own chevron spacing (no extra gap), so the English
+   desktop row still fits at 1440 px (fitNavigation) */
 /* gateway menu: the four products, each with its mark */
 :root .openfund-header .uk-navbar-nav > a.nav-product { gap: 8px; font-weight: 500; }
 :root .openfund-header .uk-navbar-nav > a.nav-product > img { width: 20px; height: 20px; flex: none; display: block; border-radius: 5px; }

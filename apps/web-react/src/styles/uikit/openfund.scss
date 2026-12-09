@@ -252,24 +252,24 @@ $list-bullet-icon-color: #82e7bd;
 // --- alerts, labels, badges ----------------------------------------------------
 $alert-background: $of-surface;
 $alert-color: $of-text;
-$alert-primary-background: color-mix(in srgb, var(--ds-brand) 12%, var(--ds-surface));
+$alert-primary-background: color-mix(in srgb, var(--ds-brand) 7%, var(--ds-surface));   // keeps brand text >= 4.5:1 in light theme
 $alert-primary-color: $of-emphasis;
-$alert-success-background: color-mix(in srgb, var(--ds-positive) 12%, var(--ds-surface));
+$alert-success-background: color-mix(in srgb, var(--ds-positive) 7%, var(--ds-surface));
 $alert-success-color: $of-emphasis;
 $alert-warning-background: color-mix(in srgb, var(--ds-warning) 14%, var(--ds-surface));
 $alert-warning-color: $of-emphasis;
 $alert-danger-background: color-mix(in srgb, var(--ds-negative) 14%, var(--ds-surface));
 $alert-danger-color: $of-emphasis;
-$label-background: color-mix(in srgb, currentColor 13%, transparent);
+$label-background: color-mix(in srgb, currentColor 8%, transparent);
 $label-color: $of-brand;
 $label-font-size: 12px;
 $label-padding-horizontal: 10px;
 $label-text-transform: none;
-$label-success-background: color-mix(in srgb, currentColor 13%, transparent);
+$label-success-background: color-mix(in srgb, currentColor 8%, transparent);
 $label-success-color: $of-positive;
-$label-warning-background: color-mix(in srgb, currentColor 13%, transparent);
+$label-warning-background: color-mix(in srgb, currentColor 8%, transparent);
 $label-warning-color: $of-warning;
-$label-danger-background: color-mix(in srgb, currentColor 13%, transparent);
+$label-danger-background: color-mix(in srgb, currentColor 8%, transparent);
 $label-danger-color: $of-negative;
 $badge-background: $of-brand;
 $badge-color: $of-on-brand;
@@ -500,7 +500,7 @@ $inverse-global-color-mode: none;
 @mixin hook-alert-success() { border-color: color-mix(in srgb, var(--ds-positive) 35%, transparent); }
 @mixin hook-alert-warning() { border-color: color-mix(in srgb, var(--ds-warning) 40%, transparent); }
 @mixin hook-alert-danger() { border-color: color-mix(in srgb, var(--ds-negative) 40%, transparent); }
-@mixin hook-label() { border-radius: var(--ds-radius-pill); font-weight: 600; line-height: 1.9; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+@mixin hook-label() { border-radius: var(--ds-radius-pill); font-weight: 600; line-height: 1.9; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
 @mixin hook-modal-dialog() { border-radius: var(--ds-radius-lg); border: 1px solid $of-line; box-shadow: var(--ds-shadow-2); }
 @mixin hook-modal-header() { border-bottom: 1px solid $modal-header-border; border-start-start-radius: var(--ds-radius-lg); border-start-end-radius: var(--ds-radius-lg); }
 @mixin hook-modal-footer() { border-top: 1px solid $modal-footer-border; border-end-start-radius: var(--ds-radius-lg); border-end-end-radius: var(--ds-radius-lg); }
@@ -531,6 +531,8 @@ $inverse-global-color-mode: none;
 .uk-card-glass { background: var(--ds-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid $of-line; }
 .uk-checkbox { border-radius: 4px; }
 .uk-label-muted { color: var(--ds-text-muted); }
+// labels wrap inside narrow containers instead of widening the page (phones)
+.uk-label { white-space: normal; }
 
 // --- Openfund additions on the UIkit grammar --------------------------------------
 // One vocabulary for the parts every page repeats. New pages compose these
