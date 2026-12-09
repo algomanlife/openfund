@@ -16,6 +16,17 @@ const file = process.argv[2]
 if (!file) throw Error('Pass freshly retrieved Forex Factory JSON')
 const raw = fs.readFileSync(file, 'utf8'), data = normalizeCalendarSnapshot(JSON.parse(raw))
 assert.equal(data.source.name, 'Forex Factory')
+/* Forex Factory refuses GitHub-hosted runners on some windows (HTTP 403).
+   When the retrieval itself records that refusal and no actual value came
+   back, the run cannot judge the code: report it as a warning instead of a
+   failure. A run with no refusal and no actual value still fails. */
+const refused = (JSON.parse(raw).retrieval || []).filter(o => /^upstream_(http_\d+|access_restricted)$/.test(String(o.reason || '')))
+if (!data.events.some(e => e.actual !== null) && refused.length) {
+  console.log(`::warning title=Forex Factory refused this runner::${refused.length} retrieval window(s) refused (${[...new Set(refused.map(o => o.reason))].join(', ')}); actual-value acceptance skipped for this run`)
+  /* the browser steps after this one read the same refused data; skip them */
+  if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'LIVE_REFUSED=true\n')
+  process.exit(0)
+}
 assert.ok(data.events.some(e => e.actual !== null), 'Actual observations must be genuinely retrieved for full acceptance')
 const pool = new Pool({ connectionString: url.href })
 const unchanged = async () => (await pool.query(`SELECT
