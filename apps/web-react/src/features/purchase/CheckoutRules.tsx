@@ -103,11 +103,11 @@ export function MoreConditions({ locale, rules }: { locale: AppLocale, rules: Pl
   const versionNewer = rules.catalogVersion != null && rules.catalogVersion !== CLIENT_CATALOG_VERSION
   return <details className="of-co-more">
     <summary>{t('شرایط بیشتر', 'More conditions')}</summary>
-    {versionNewer && <p className="of-co-note" role="note">{t(
+    {versionNewer && <p className="uk-alert of-co-note" role="note">{t(
       'این شرایط همان چیزی است که سرور اوپن‌فاند الان اعمال می‌کند و ممکن است از این صفحه تازه‌تر باشد. قوانین کامل در قوانین معاملاتی آمده است.',
       'These conditions are what Openfund’s server enforces now and may be newer than this page. The Rulebook has the full rules.')}</p>}
     <dl>
-      {rules.rewardCycles.length > 0 && <div><dt>{t('چرخه‌های پاداش', 'Reward cycles')}</dt><dd>{rules.rewardCycles.map(c => <span key={c.key} className="of-co-chip">{cycle(c.key)} <bdi dir="ltr">{c.splitPct != null ? pct(c.splitPct) : ''}</bdi></span>)}</dd></div>}
+      {rules.rewardCycles.length > 0 && <div><dt>{t('چرخه‌های پاداش', 'Reward cycles')}</dt><dd>{rules.rewardCycles.map(c => <span key={c.key} className="uk-label of-co-chip">{cycle(c.key)} <bdi dir="ltr">{c.splitPct != null ? pct(c.splitPct) : ''}</bdi></span>)}</dd></div>}
       {rules.consistencyPct != null && <div><dt>{t('ثبات', 'Consistency')}</dt><dd dir="ltr">{pct(rules.consistencyPct)}</dd></div>}
       {news && news.windowMin != null && <div><dt>{t('اخبار', 'News')}</dt><dd>{news.mode === 'prohibit'
         ? pickFormat(locale, 'اخبار پراثر: باز کردن، بستن یا نگه داشتن پوزیشن در فاصلهٔ ${min} دقیقه از رویداد تخلف است.', 'High-impact news: opening, closing or holding a position within ${min} minutes of the event is a breach.', { min: news.windowMin })

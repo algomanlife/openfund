@@ -105,7 +105,7 @@ export default function Markets() {
         </div>
         <label className="search mk-search">
           <span aria-hidden="true">⌕</span>
-          <input id={searchId} type="search" autoComplete="off"
+          <input className="uk-input" id={searchId} type="search" autoComplete="off"
             placeholder={text('Search symbol (English works)', 'جست‌وجوی نماد (انگلیسی هم کار می‌کند)')[locale]}
             aria-label={text('Search markets', 'جست‌وجوی بازارها')[locale]}
             value={query}
@@ -152,7 +152,7 @@ export default function Markets() {
           })}
         </ul>
         {visible.length > shown.length && (
-          <button className="button mk-more" onClick={() => setLimit(l => l + PAGE_STEP)}>
+          <button className="uk-button uk-button-primary button mk-more" onClick={() => setLimit(l => l + PAGE_STEP)}>
             {pickFormat(locale, 'بیشتر نشان بده (${count} باقی‌مانده)', 'Show more (${count} remaining)', { count: number(visible.length - shown.length, locale) })}
           </button>
         )}

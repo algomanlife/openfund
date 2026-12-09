@@ -56,7 +56,6 @@
 .bb-scope { inline-size: 100%; border-collapse: collapse; font-size: 14px; }
 .bb-scope th, .bb-scope td { padding: 12px 14px; text-align: start; border-block-end: 1px solid var(--line); vertical-align: top; line-height: 1.7; }
 .bb-scope tr:last-child td { border-block-end: 0; }
-.bb-pill { display: inline-block; white-space: nowrap; padding: 2px 10px; border-radius: 999px; font-size: 12px; border: 1px solid; }
 .bb-pill.is-in { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 50%, transparent); }
 .bb-pill.is-out { color: #e89483; border-color: color-mix(in srgb, #e89483 50%, transparent); }
 .bb-rules { margin: 10px 0; padding-inline-start: 20px; display: grid; gap: 8px; color: var(--body); line-height: 1.8; }

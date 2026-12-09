@@ -11,7 +11,7 @@ export default function LessonBody({ blocks, locale }: { blocks: LessonBlock[]; 
         case 'h2': return <h2 key={index} id={blockAnchor(block)}>{block.text[locale]}</h2>
         case 'h3': return <h3 key={index}>{block.text[locale]}</h3>
         case 'p': return <p key={index}>{block.text[locale]}</p>
-        case 'note': return <aside key={index} className="info-notice lesson-note">
+        case 'note': return <aside key={index} className="uk-alert uk-alert-primary info-notice lesson-note">
           <span className="tiny-mark" aria-hidden="true">◇</span>
           <p>{block.text[locale]}</p>
         </aside>

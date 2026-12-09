@@ -26,7 +26,7 @@ function AmbassadorDashboard({ locale }: { locale: Locale }) {
   const x = d.data
   const link = `${window.location.origin}/${locale}${x.linkPath}`
   return <>
-    <div className="econ-panel"><div className="section-top"><h3>{t('Your referral link', 'لینک معرفی تو')[locale]}</h3><Status kind={x.status === 'active' ? 'ok' : 'warn'}>{x.status}</Status></div>
+    <div className="uk-card uk-card-default uk-card-body econ-panel"><div className="section-top"><h3>{t('Your referral link', 'لینک معرفی تو')[locale]}</h3><Status kind={x.status === 'active' ? 'ok' : 'warn'}>{x.status}</Status></div>
       <div className="econ-list"><div><span>{t('Code', 'کد')[locale]}</span><span className="econ-address" dir="ltr">{x.code}</span></div><div><span>{t('Link', 'لینک')[locale]}</span><span className="econ-address" dir="ltr">{link}</span></div><div><span>{t('Campaign tag', 'برچسب کمپین')[locale]}</span><span className="econ-address" dir="ltr">{link}?c=&lt;campaign&gt;</span></div></div>
       {x.status !== 'active' && <p className="econ-msg error">{t('Your ambassador status is suspended: new referrals do not earn commission.', 'وضعیت سفیر تو معلق است: معرفی‌های جدید کمیسیون ایجاد نمی‌کنند.')[locale]}</p>}
     </div>
@@ -38,7 +38,7 @@ function AmbassadorDashboard({ locale }: { locale: Locale }) {
       <Kpi label={t('Paid commissions', 'کمیسیون پرداخت‌شده')[locale]} value={usd(x.paidUsd, locale)} />
       <Kpi label={t('Pending settlement', 'در انتظار تسویه')[locale]} value={usd(x.pendingSettlementUsd, locale)} tone="warn" />
     </div>
-    {x.fundedRewards && <section className="econ-panel">
+    {x.fundedRewards && <section className="uk-card uk-card-default uk-card-body econ-panel">
       <h3>{t('Funded IB rewards', 'پاداش IB حساب فاندد')[locale]}</h3>
       <div className="econ-grid">
         <Kpi label={t('Contingent', 'مشروط')[locale]} value={usd(x.fundedRewards.contingentUsd, locale)} />
@@ -48,10 +48,10 @@ function AmbassadorDashboard({ locale }: { locale: Locale }) {
       </div>
     </section>}
     <div className="econ-grid two" style={{ marginTop: 16 }}>
-      <div className="econ-panel"><h3>{t('Traffic, last 30 days', 'ترافیک ۳۰ روز اخیر')[locale]}</h3><Bars locale={locale} label={t('Unique visitor-days', 'بازدیدکنندهٔ یکتا در روز')[locale]} points={x.traffic.series.map(p => ({ key: String(p.day).slice(0, 10), value: p.visits }))} format={v => int(v, locale)} /></div>
-      <div className="econ-panel"><h3>{t('Campaign performance', 'عملکرد کمپین‌ها')[locale]}</h3>{x.campaigns.length ? <div className="econ-list">{x.campaigns.map(c => <div key={c.campaign}><span dir="ltr">{c.campaign}</span><span>{int(c.visits, locale)} · {int(c.purchases, locale)} · {usd(c.earnedUsd, locale)}</span></div>)}</div> : <p className="econ-empty">{t('No campaign activity yet.', 'هنوز فعالیتی برای کمپین ثبت نشده است.')[locale]}</p>}</div>
+      <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Traffic, last 30 days', 'ترافیک ۳۰ روز اخیر')[locale]}</h3><Bars locale={locale} label={t('Unique visitor-days', 'بازدیدکنندهٔ یکتا در روز')[locale]} points={x.traffic.series.map(p => ({ key: String(p.day).slice(0, 10), value: p.visits }))} format={v => int(v, locale)} /></div>
+      <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Campaign performance', 'عملکرد کمپین‌ها')[locale]}</h3>{x.campaigns.length ? <div className="econ-list">{x.campaigns.map(c => <div key={c.campaign}><span dir="ltr">{c.campaign}</span><span>{int(c.visits, locale)} · {int(c.purchases, locale)} · {usd(c.earnedUsd, locale)}</span></div>)}</div> : <p className="econ-empty">{t('No campaign activity yet.', 'هنوز فعالیتی برای کمپین ثبت نشده است.')[locale]}</p>}</div>
     </div>
-    <div className="econ-panel"><h3>{t('Commission ledger', 'دفتر کمیسیون')[locale]}</h3>
+    <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Commission ledger', 'دفتر کمیسیون')[locale]}</h3>
       {x.history.length ? <div className="info-table-wrap"><table><thead><tr>{[t('Date', 'تاریخ'), t('Entry', 'نوع'), t('Base', 'مبنا'), t('Amount', 'مبلغ'), t('Reference', 'مرجع')].map((h, i) => <th key={i} scope="col">{h[locale]}</th>)}</tr></thead><tbody>{x.history.map(h => <tr key={h.id}><td>{when(h.at, locale)}</td><td>{h.type}</td><td>{usd(h.baseUsd, locale)}</td><td>{usd(h.amountUsd, locale)}</td><td dir="ltr" style={{ overflowWrap: 'anywhere' }}>{h.payoutReference || h.campaign || '—'}</td></tr>)}</tbody></table></div>
         : <p className="econ-empty">{t('No commission has been recognized yet. Entries appear the moment a referred customer’s first payment is confirmed.', 'هنوز کمیسیونی شناسایی نشده است؛ ردیف‌ها همان لحظهٔ تأیید اولین پرداخت مشتری معرفی‌شده ظاهر می‌شوند.')[locale]}</p>}
       <p className="econ-source">{t('Recognition (ledger entry at confirmed payment) is separate from settlement (transfer recorded with a reference).', 'شناسایی (ثبت در دفتر هنگام تأیید پرداخت) از تسویه (انتقال ثبت‌شده با مرجع) جداست.')[locale]}</p>
@@ -71,7 +71,7 @@ export function AmbassadorProgram({ locale }: { locale: Locale }) {
       <p className="econ-msg">{ambassadorIntro[locale]}</p>
 
       <section className="econ-section" id="ambassador-eligibility"><div className="section-top"><div><span className="eyebrow">01 / {t('ELIGIBILITY', 'شرایط')[locale]}</span><h2>{t('Real audience, reviewed by people.', 'مخاطب واقعی، بررسی‌شده توسط انسان.')[locale]}</h2></div><Status kind="info">{t('Applying is not approval', 'ثبت درخواست به معنای پذیرش نیست')[locale]}</Status></div>
-        <ul className="econ-check-list econ-panel">{[
+        <ul className="econ-check-list uk-card uk-card-default uk-card-body econ-panel">{[
           t('At least 50,000 followers on Instagram OR YouTube (one platform is enough)', 'حداقل ۵۰٬۰۰۰ دنبال‌کننده در اینستاگرام یا یوتیوب (یک پلتفرم کافی است)'),
           t('Genuine activity on a second platform', 'فعالیت واقعی در پلتفرم دوم'),
           t('Content about financial markets, of acceptable quality', 'محتوای مرتبط با بازارهای مالی با کیفیت قابل قبول'),
@@ -97,15 +97,15 @@ export function AmbassadorProgram({ locale }: { locale: Locale }) {
             instagramFollowers: f.get('instagramFollowers') ? Number(f.get('instagramFollowers')) : null, youtubeSubscribers: f.get('youtubeSubscribers') ? Number(f.get('youtubeSubscribers')) : null,
             audienceLocation: f.get('audienceLocation'), contentCategory: f.get('contentCategory'), marketingExperience: f.get('marketingExperience'), promotionStrategy: f.get('promotionStrategy'), notes: f.get('notes') || null,
           })}>
-            <Field label="Instagram URL"><input name="instagramUrl" type="url" placeholder="https://instagram.com/…" dir="ltr" /></Field>
-            <Field label={t('Instagram followers (claimed)', 'دنبال‌کنندگان اینستاگرام (اظهاری)')[locale]}><input name="instagramFollowers" type="number" min="0" step="1" /></Field>
-            <Field label="YouTube URL"><input name="youtubeUrl" type="url" placeholder="https://youtube.com/@…" dir="ltr" /></Field>
-            <Field label={t('YouTube subscribers (claimed)', 'مشترکان یوتیوب (اظهاری)')[locale]}><input name="youtubeSubscribers" type="number" min="0" step="1" /></Field>
-            <Field label={`${t('Primary audience location', 'موقعیت اصلی مخاطبان')[locale]} *`}><input name="audienceLocation" required maxLength={120} /></Field>
-            <Field label={`${t('Content category', 'دستهٔ محتوا')[locale]} *`}><input name="contentCategory" required maxLength={120} /></Field>
-            <div className="wide"><Field label={`${t('Marketing experience', 'تجربهٔ بازاریابی')[locale]} *`}><textarea name="marketingExperience" required maxLength={2000} /></Field></div>
-            <div className="wide"><Field label={`${t('Proposed promotion strategy', 'راهبرد پیشنهادی تبلیغ')[locale]} *`}><textarea name="promotionStrategy" required maxLength={3000} /></Field></div>
-            <div className="wide"><Field label={t('Additional notes', 'توضیحات بیشتر')[locale]}><textarea name="notes" maxLength={2000} /></Field></div>
+            <Field label="Instagram URL"><input className="uk-input" name="instagramUrl" type="url" placeholder="https://instagram.com/…" dir="ltr" /></Field>
+            <Field label={t('Instagram followers (claimed)', 'دنبال‌کنندگان اینستاگرام (اظهاری)')[locale]}><input className="uk-input" name="instagramFollowers" type="number" min="0" step="1" /></Field>
+            <Field label="YouTube URL"><input className="uk-input" name="youtubeUrl" type="url" placeholder="https://youtube.com/@…" dir="ltr" /></Field>
+            <Field label={t('YouTube subscribers (claimed)', 'مشترکان یوتیوب (اظهاری)')[locale]}><input className="uk-input" name="youtubeSubscribers" type="number" min="0" step="1" /></Field>
+            <Field label={`${t('Primary audience location', 'موقعیت اصلی مخاطبان')[locale]} *`}><input className="uk-input" name="audienceLocation" required maxLength={120} /></Field>
+            <Field label={`${t('Content category', 'دستهٔ محتوا')[locale]} *`}><input className="uk-input" name="contentCategory" required maxLength={120} /></Field>
+            <div className="wide"><Field label={`${t('Marketing experience', 'تجربهٔ بازاریابی')[locale]} *`}><textarea className="uk-textarea" name="marketingExperience" required maxLength={2000} /></Field></div>
+            <div className="wide"><Field label={`${t('Proposed promotion strategy', 'راهبرد پیشنهادی تبلیغ')[locale]} *`}><textarea className="uk-textarea" name="promotionStrategy" required maxLength={3000} /></Field></div>
+            <div className="wide"><Field label={t('Additional notes', 'توضیحات بیشتر')[locale]}><textarea className="uk-textarea" name="notes" maxLength={2000} /></Field></div>
           </ApplicationForm>}
         </>}
       </section>
@@ -120,7 +120,7 @@ export default function Ambassador() {
   const locale = useInformationLocale()
   return <InformationShell page="ambassador" description={ibIntro[locale]}>
     <Hero locale={locale} page="ambassador" title="Openfund" accent={labels.ambassador[locale]} intro={ibIntro[locale]}>
-      <div className="hero-actions"><a className="button" href="#brand-ambassador">{labels.brandAmbassador[locale]} <DirArrow kind="down" /></a><a className="button" href="#verified-coach">{labels.coach[locale]} <DirArrow kind="down" /></a></div>
+      <div className="hero-actions"><a className="uk-button uk-button-primary button" href="#brand-ambassador">{labels.brandAmbassador[locale]} <DirArrow kind="down" /></a><a className="uk-button uk-button-primary button" href="#verified-coach">{labels.coach[locale]} <DirArrow kind="down" /></a></div>
     </Hero>
     <div className="container">
       <EconomyNav locale={locale} current="ambassador" />
@@ -133,7 +133,7 @@ export default function Ambassador() {
       </section>
       <div id="brand-ambassador" className="econ-program"><h2 className="econ-program-title">{labels.brandAmbassador[locale]}</h2><AmbassadorProgram locale={locale} /></div>
       <div id="verified-coach" className="econ-program"><h2 className="econ-program-title">{labels.coach[locale]}</h2><CoachProgram locale={locale} /></div>
-      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Live capital follows verified skill.', 'سرمایهٔ واقعی به‌دنبال مهارت تأییدشده است.')[locale]}</p><Link className="button" to={`/${locale}/live-market-access`}>{labels['live-market-access'][locale]} <DirArrow kind="external" /></Link></div>
+      <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Live capital follows verified skill.', 'سرمایهٔ واقعی به‌دنبال مهارت تأییدشده است.')[locale]}</p><Link className="uk-button uk-button-primary button" to={`/${locale}/live-market-access`}>{labels['live-market-access'][locale]} <DirArrow kind="external" /></Link></div>
     </div>
   </InformationShell>
 }

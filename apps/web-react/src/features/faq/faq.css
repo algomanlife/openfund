@@ -66,7 +66,7 @@
   .information-page .faq-sidebar{position:static;max-height:none;overflow:visible}
   .information-page .faq-cats,.information-page .faq-help{display:none}
   .information-page .faq-mobile-cats{display:block;position:sticky;top:84px;z-index:20;background:var(--bg);padding-block:14px;border-block:1px solid var(--line);margin-bottom:16px}
-  .information-page .faq-mobile-cats select{width:100%;background:var(--surface);color:var(--white);border:1px solid #82e7bd40;border-radius:7px;padding:11px 13px;font:inherit;font-size:13px}
+  .information-page .faq-mobile-cats select{width:100%}
   .information-page .faq-item{scroll-margin-top:170px}
 }
 @media(max-width:700px){

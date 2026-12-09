@@ -25,6 +25,7 @@ const staticFiles = {
   '/bounty.js': ['public/bounty.js', 'application/javascript; charset=utf-8'],
   '/guides.js': ['public/guides.js', 'application/javascript; charset=utf-8'],
   '/style.css': ['public/style.css', 'text/css; charset=utf-8'],
+  '/vendor/uikit.css': ['public/vendor/uikit.css', 'text/css; charset=utf-8'],
   '/dir-arrow.css': ['public/dir-arrow.css', 'text/css; charset=utf-8'],
   '/dir-arrow.js': ['public/dir-arrow.js', 'application/javascript; charset=utf-8'],
   '/mark.svg': ['../../../brand/logos/mark-mint.svg', 'image/svg+xml'],

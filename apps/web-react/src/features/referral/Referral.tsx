@@ -59,7 +59,7 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
   if (status !== 'authenticated') return <div className="referral-dashboard gated">
     <h3>{text('Your referral dashboard', 'داشبورد معرفی تو')[locale]}</h3>
     <p>{text('Sign in with your wallet to see your invite code, your link and the accounts attributed to you.', 'با کیف پول وارد شو تا کد دعوت، لینکت و حساب‌های منسوب‌شده به تو را ببینی.')[locale]}</p>
-    <p className="referral-dashboard-note">{text('Signing in does not purchase anything and does not join any program.', 'ورود به حساب هیچ خریدی انجام نمی‌دهد و عضویت هیچ برنامه‌ای هم نیست.')[locale]}</p>
+    <p className="uk-text-meta referral-dashboard-note">{text('Signing in does not purchase anything and does not join any program.', 'ورود به حساب هیچ خریدی انجام نمی‌دهد و عضویت هیچ برنامه‌ای هم نیست.')[locale]}</p>
   </div>
 
   const link = data ? `${window.location.origin}${import.meta.env.BASE_URL}${locale}/ref/${data.code}` : ''
@@ -75,12 +75,12 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
 
     {data && <>
       <div className="referral-code-panel">
-        <div className="referral-code-field">
+        <div className="uk-card uk-card-default uk-card-small uk-card-body referral-code-field">
           <span>{text('Your invite code', 'کد دعوت تو')[locale]}</span>
           <strong dir="ltr">{data.code}</strong>
           <CopyButton value={data.code} locale={locale} />
         </div>
-        <div className="referral-code-field">
+        <div className="uk-card uk-card-default uk-card-small uk-card-body referral-code-field">
           <span>{text('Your shareable link', 'لینک قابل اشتراک تو')[locale]}</span>
           <strong dir="ltr" className="referral-link">{link}</strong>
           <CopyButton value={link} locale={locale} />
@@ -121,7 +121,7 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
         </table></div>
       </div>}
 
-      {data.attributed.count === 0 && <p className="referral-dashboard-note">
+      {data.attributed.count === 0 && <p className="uk-text-meta referral-dashboard-note">
         {text('No accounts yet. Share the link where you would naturally mention the product — not as spam.', 'هنوز حسابی نیست. لینک را همان‌جا به اشتراک بگذار که طبیعی است نام محصول را ببری — نه به‌شکل هرزنامه.')[locale]}
       </p>}
 
@@ -150,13 +150,13 @@ export default function Referral() {
         <span>{text('Attribution live · rewards pending', 'انتساب فعال · پاداش در انتظار')[locale]}</span>
       </div>
       <div className="hero-actions">
-        <a className="button" href="#referral-dashboard-anchor"><span>{content.cta.primary[locale]}</span> <DirArrow kind="down" /></a>
+        <a className="uk-button uk-button-primary button" href="#referral-dashboard-anchor"><span>{content.cta.primary[locale]}</span> <DirArrow kind="down" /></a>
         <Link className="text-link" to={`/${locale}/learn`}>{content.cta.secondary[locale]} <DirArrow kind="external" /></Link>
       </div>
     </Hero>
 
     <div className="container referral-page">
-      <aside className="info-notice">
+      <aside className="uk-alert uk-alert-primary info-notice">
         <span className="tiny-mark" aria-hidden="true">◇</span>
         <p>{content.statusNotice[locale]}</p>
       </aside>
@@ -189,7 +189,7 @@ export default function Referral() {
         {section.items && <ul className="lesson-list">
           {section.items.map((item, i) => <li key={i}>{item[locale]}</li>)}
         </ul>}
-        {section.note && <div className="info-notice">
+        {section.note && <div className="uk-alert uk-alert-primary info-notice">
           <span className="tiny-mark" aria-hidden="true">◇</span>
           <p>{section.note[locale]}</p>
         </div>}
@@ -234,7 +234,7 @@ export default function Referral() {
         <p>{content.cta.title[locale]}</p>
         <p className="referral-cta-text">{content.cta.text[locale]}</p>
         <div className="hero-actions">
-          <a className="button" href="#referral-dashboard-anchor">{content.cta.primary[locale]} <DirArrow kind="down" /></a>
+          <a className="uk-button uk-button-primary button" href="#referral-dashboard-anchor">{content.cta.primary[locale]} <DirArrow kind="down" /></a>
           <a className="text-link" href={targetHref({ kind: 'page', slug: 'learn' }, locale)}>{content.cta.secondary[locale]} <DirArrow kind="external" /></a>
         </div>
       </div>

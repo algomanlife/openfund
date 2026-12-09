@@ -6,7 +6,8 @@
       { "name": "React", "from": "apps/web-react/package.json:react", "logo": "react", "color": "61DAFB" },
       { "name": "TypeScript", "from": "apps/web-react/package.json:typescript", "logo": "typescript", "color": "3178C6" },
       { "name": "Vite", "from": "apps/web-react/package.json:vite", "logo": "vite", "color": "646CFF" },
-      { "name": "React Router", "from": "apps/web-react/package.json:react-router-dom", "logo": "reactrouter", "color": "CA4245" }
+      { "name": "React Router", "from": "apps/web-react/package.json:react-router-dom", "logo": "reactrouter", "color": "CA4245" },
+      { "name": "UIkit", "from": "apps/web-react/package.json:uikit", "logo": "uikit", "color": "2396F3" }
     ] },
     { "layer": "Wallet", "items": [
       { "name": "RainbowKit", "from": "apps/web-react/package.json:@rainbow-me/rainbowkit", "logo": "rainbow", "color": "7B3FE4" },

@@ -44,8 +44,8 @@ export default function ProposalPage() {
             <h1>{p.title}</h1>
             <p className="hero-intro">{p.summary}</p>
             <div className="gv-badges"><StatusBadge status={p.status} locale={locale} /><ClassBadge binding={p.binding} locale={locale} />
-              <span className="gv-badge">{categoryLabel(p.category, locale)}</span></div>
-            {isReservedCategory(p.category) && <aside className="info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{t('This topic belongs to company management. The council and community can only recommend; this proposal can never execute or bind anything.', 'این موضوع در اختیار مدیریت شرکت است. شورا و جامعه فقط می‌توانند توصیه کنند؛ این پیشنهاد هرگز چیزی را اجرا یا ملزم نمی‌کند.')}</p></aside>}
+              <span className="uk-label gv-badge">{categoryLabel(p.category, locale)}</span></div>
+            {isReservedCategory(p.category) && <aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{t('This topic belongs to company management. The council and community can only recommend; this proposal can never execute or bind anything.', 'این موضوع در اختیار مدیریت شرکت است. شورا و جامعه فقط می‌توانند توصیه کنند؛ این پیشنهاد هرگز چیزی را اجرا یا ملزم نمی‌کند.')}</p></aside>}
           </header>
 
           <section className="gv-section"><h2>{t('Proposal', 'پیشنهاد')}</h2>
@@ -63,7 +63,7 @@ export default function ProposalPage() {
           {(p.status === 'voting' || p.sessions.length > 0) && <section className="gv-section"><h2>{t('Council vote', 'رأی شورا')}</h2><ProposalVote ofp={p.ofpId} locale={locale} onChanged={() => setTick(n => n + 1)} /></section>}
 
           {p.decisions.length > 0 && <section className="gv-section"><h2>{t('Decision', 'تصمیم')}</h2>
-            {p.decisions.map(d => <article key={d.id} className="gv-card gv-decision" data-outcome={d.outcome}><header><strong>{d.outcome === 'approved' ? t('Approved', 'تصویب‌شده') : d.outcome === 'rejected' ? t('Rejected', 'ردشده') : t('Unresolved', 'نامشخص')}</strong> <ClassBadge binding={d.binding} locale={locale} /></header>
+            {p.decisions.map(d => <article key={d.id} className="uk-card uk-card-default uk-card-body gv-card gv-decision" data-outcome={d.outcome}><header><strong>{d.outcome === 'approved' ? t('Approved', 'تصویب‌شده') : d.outcome === 'rejected' ? t('Rejected', 'ردشده') : t('Unresolved', 'نامشخص')}</strong> <ClassBadge binding={d.binding} locale={locale} /></header>
               <p>{d.rationale}</p><p className="gv-fineprint">{formatDate(d.decided_at, locale)}{d.amendments?.length ? ` · ${number(d.amendments.length, locale)} ${t('recorded amendment(s)', 'اصلاحیهٔ ثبت‌شده')}` : ''}</p></article>)}
           </section>}
 
@@ -79,16 +79,16 @@ export default function ProposalPage() {
             <ol className="gv-timeline">{p.history.map((h, n) => <li key={n}>{statusLabel(h.to_status, locale)} · {formatDate(h.created_at, locale)} · <small>{h.actor_role}</small>{h.note ? <> — {h.note}</> : null}</li>)}</ol></section>
 
           <section className="gv-section" id="feedback"><h2>{t('Community feedback', 'بازخورد جامعه')}</h2>
-            <p className="gv-note">{t('Feedback is the community’s opinion. It is not a council vote and has no binding effect.', 'بازخورد نظر جامعه است. رأی شورا نیست و اثر الزام‌آور ندارد.')}</p>
+            <p className="uk-text-meta gv-note">{t('Feedback is the community’s opinion. It is not a council vote and has no binding effect.', 'بازخورد نظر جامعه است. رأی شورا نیست و اثر الزام‌آور ندارد.')}</p>
             <StateBox state={comments.state} locale={locale} empty={t('No feedback yet.', 'هنوز بازخوردی نیست.')} isEmpty={c => c.comments.length === 0} onRetry={comments.reload}>
-              {c => <ul className="gv-comments">{c.comments.map(m => <li key={m.id}><header><span dir="ltr">{m.author}</span>{m.stance && <span className="gv-badge">{m.stance === 'support' ? t('supports', 'موافق') : m.stance === 'oppose' ? t('opposes', 'مخالف') : t('neutral', 'بی‌طرف')}</span>} <small>{formatDate(m.createdAt, locale)}</small></header><p>{m.body}</p></li>)}</ul>}
+              {c => <ul className="gv-comments">{c.comments.map(m => <li key={m.id}><header><span dir="ltr">{m.author}</span>{m.stance && <span className="uk-label gv-badge">{m.stance === 'support' ? t('supports', 'موافق') : m.stance === 'oppose' ? t('opposes', 'مخالف') : t('neutral', 'بی‌طرف')}</span>} <small>{formatDate(m.createdAt, locale)}</small></header><p>{m.body}</p></li>)}</ul>}
             </StateBox>
             {status === 'authenticated'
               ? <form className="gv-form" onSubmit={e => { e.preventDefault(); void post() }}>
-                  <label>{t('Your feedback', 'بازخورد تو')}<textarea value={body} onChange={e => setBody(e.target.value)} maxLength={2000} required rows={4} /></label>
-                  <label>{t('Position (optional)', 'موضع (اختیاری)')}<select value={stance} onChange={e => setStance(e.target.value)}><option value="">—</option><option value="support">{t('Support', 'موافق')}</option><option value="oppose">{t('Oppose', 'مخالف')}</option><option value="neutral">{t('Neutral', 'بی‌طرف')}</option></select></label>
+                  <label>{t('Your feedback', 'بازخورد تو')}<textarea className="uk-textarea" value={body} onChange={e => setBody(e.target.value)} maxLength={2000} required rows={4} /></label>
+                  <label>{t('Position (optional)', 'موضع (اختیاری)')}<select className="uk-select" value={stance} onChange={e => setStance(e.target.value)}><option value="">—</option><option value="support">{t('Support', 'موافق')}</option><option value="oppose">{t('Oppose', 'مخالف')}</option><option value="neutral">{t('Neutral', 'بی‌طرف')}</option></select></label>
                   {err && <p className="gv-error" role="alert">{errorMessage(err, locale)}</p>}
-                  <button className="gv-btn" disabled={busy || !body.trim()} type="submit">{t('Post feedback', 'ارسال بازخورد')}</button>
+                  <button className="uk-button uk-button-default gv-btn" disabled={busy || !body.trim()} type="submit">{t('Post feedback', 'ارسال بازخورد')}</button>
                 </form>
               : <p className="gv-readonly">{t('Sign in with your wallet to leave feedback.', 'برای ثبت بازخورد با کیف پول وارد شو.')}</p>}
           </section>

@@ -56,7 +56,7 @@ html[data-theme=light] .bd-scene .bd-body { stroke: #0002; }
 .information-page .ad-steps span { color: var(--body, #a5b9ae); font-size: 14px; line-height: 1.8; }
 .information-page .ad-rules { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 8px; color: var(--body, #a5b9ae); line-height: 1.85; max-width: 80ch; }
 .information-page .ad-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.information-page .ad-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--body, #a5b9ae); }
+.information-page .ad-badge { margin-top: 14px; color: var(--body, #a5b9ae); }
 
 /* hero extras: confetti and a glow pulsing under the prize pile */
 .bd-scene .bd-confetti rect { animation: bd-confetti 6s linear infinite; transform-box: fill-box; transform-origin: center; opacity: .85; }
@@ -88,7 +88,7 @@ html[data-theme=light] .bd-scene .bd-body { stroke: #0002; }
 .information-page .ad-claim { justify-self: start; }
 .information-page .ad-claim-form { display: grid; gap: 10px; }
 .information-page .ad-claim-form label { display: grid; gap: 6px; font-size: 13px; color: var(--body, #a5b9ae); }
-.information-page .ad-claim-form textarea { font: inherit; font-size: 13px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface, #0d1511); color: inherit; resize: vertical; }
+.information-page .ad-claim-form textarea { resize: vertical; }
 .information-page .ad-error, .information-page .ad-reason { color: #f08a6c !important; }
 /* badge artwork */
 .ad-badge-art { width: 96px; height: 96px; overflow: visible; }

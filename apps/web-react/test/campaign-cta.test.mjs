@@ -63,6 +63,6 @@ test('landing CTA 2: the connected-wallet card adds "Buy Challenge" under "Ready
   const buy = wallet.indexOf("t('خرید چالش', 'Buy Challenge')")
   assert.ok(ready > 0 && buy > ready)
   /* client-side navigation: the wallet connection and the signed-in session are kept */
-  assert.match(wallet, /<Link className="button wallet-buy" to=\{`\/\$\{locale\}\/checkout`\}/)
+  assert.match(wallet, /<Link className="uk-button uk-button-primary button wallet-buy" to=\{`\/\$\{locale\}\/checkout`\}/)
   assert.doesNotMatch(wallet.slice(buy - 300, buy), /signIn|openConnect/)
 })

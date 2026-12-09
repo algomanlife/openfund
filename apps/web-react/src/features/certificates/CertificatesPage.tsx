@@ -34,21 +34,21 @@ export default function CertificatesPage() {
       <p>{t('intro')}</p>
     </header>
 
-    {!signedIn ? <div className="of-cert-panel of-cert-signin">
+    {!signedIn ? <div className="uk-card uk-card-default uk-card-body of-cert-panel of-cert-signin">
       <p>{t('signIn')}</p>
-      <button className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t('connect')}</button>
+      <button className="uk-button uk-button-primary button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t('connect')}</button>
     </div> : <>
       {error && <p className="of-cert-notice" role="alert">{error}</p>}
       {!data && !error && <p className="of-cert-notice" role="status">{t('loading')}</p>}
-      {data && !data.identity && <form className="of-certificate-setup of-cert-panel" onSubmit={e => void setup(e)}>
+      {data && !data.identity && <form className="of-certificate-setup uk-card uk-card-default uk-card-body of-cert-panel" onSubmit={e => void setup(e)}>
         <h2>{t('setupTitle')}</h2>
         <div className="of-cert-field">
           <label htmlFor="certificate-name">{t('name')}</label>
-          <input id="certificate-name" value={name} maxLength={80} onChange={e => setName(e.target.value)} autoComplete="name" aria-describedby="certificate-name-warning" />
+          <input className="uk-input" id="certificate-name" value={name} maxLength={80} onChange={e => setName(e.target.value)} autoComplete="name" aria-describedby="certificate-name-warning" />
         </div>
         <p id="certificate-name-warning" className="of-cert-warning">{t('nameWarning')}</p>
-        <label className="of-certificate-consent"><input type="checkbox" required checked={confirmed} onChange={e => setConfirmed(e.target.checked)} aria-describedby="certificate-name-warning" /><span>{t('confirm')}</span></label>
-        <button className="button" disabled={pending || !confirmed}>{t('confirm')}</button>
+        <label className="of-certificate-consent"><input className="uk-checkbox" type="checkbox" required checked={confirmed} onChange={e => setConfirmed(e.target.checked)} aria-describedby="certificate-name-warning" /><span>{t('confirm')}</span></label>
+        <button className="uk-button uk-button-primary button" disabled={pending || !confirmed}>{t('confirm')}</button>
       </form>}
       {data?.identity && !data.certificates.length && <p className="of-cert-notice">{t('empty')}</p>}
       {!!data?.certificates.length && <section className="of-cert-issued" aria-labelledby="certificate-issued">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import OffCanvas from './OffCanvas'
-import { navigationModel } from '../information/navigation'
+import { isGatewayPath, navigationModel, productNavItems } from '../information/navigation'
 import { onLabsStatus, openLabDrop } from '../labs/labsStatus'
 import type { CmsNavItem } from '../../cms/client'
 import LanguageSelect from '../../i18n/LanguageSelect'
@@ -89,7 +89,11 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
       }}><span aria-hidden="true">◐</span>{pick(locale, 'حالت روشن / تیره', 'Light / dark mode')}</button>
     </>}>
     <nav id={SITE_DRAWER_ID} className="of-drawer-nav" aria-label={pick(locale, 'ناوبری اصلی', 'Main navigation')}>
-      {/* the Openfund gateway leads the menu, as in the desktop header */}
+      {/* the gateway's menu is the four products, as in its desktop header */}
+      {isGatewayPath(pathname) ? <ul className="of-drawer-products">{productNavItems(locale).map(item => <li key={item.id}>
+        <a className="of-drawer-link of-drawer-product" href={item.href} onClick={close} title={item.description}>
+          <img src={item.mark} width="24" height="24" alt="" /><span dir={item.ltr ? 'ltr' : undefined}>{item.label}</span></a></li>)}</ul>
+      : <>{/* the Openfund gateway leads the menu, as in the desktop header */}
       <ul className="of-drawer-home"><li>{link(model.home)}</li></ul>
       {model.groups.map((group, index) => {
         const expanded = openGroups.has(group.id)
@@ -127,7 +131,7 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
               </a>)}</div>}
           </div>
         </section></div>
-      })}
+      })}</>}
       <a className="of-drawer-cta" href={`/${locale}/prop/trade`} onClick={close}>
         {pick(locale, 'ورود به ترمینال', 'Enter Terminal')}
       </a>

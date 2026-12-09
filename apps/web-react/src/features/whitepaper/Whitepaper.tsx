@@ -136,7 +136,7 @@ export default function Whitepaper() {
             <div><dt>{t('Edition', 'ویرایش')[locale]}</dt><dd>{paper.source.document === 'cms' ? t('Openfund CMS', 'سیستم محتوای اوپن‌فاند')[locale] : t('Repository edition', 'ویرایش مخزن')[locale]}</dd></div>
           </dl>
           <div className="wp-actions">
-            <a className="button" href={`#${chapters[0]?.slug}`} onClick={e => { e.preventDefault(); jump(chapters[0].slug) }}>{t('Start reading', 'شروع مطالعه')[locale]} <DirArrow kind="down" /></a>
+            <a className="uk-button uk-button-primary button" href={`#${chapters[0]?.slug}`} onClick={e => { e.preventDefault(); jump(chapters[0].slug) }}>{t('Start reading', 'شروع مطالعه')[locale]} <DirArrow kind="down" /></a>
             <button type="button" className="text-link wp-print" onClick={() => window.print()}>{t('Print or save as PDF', 'چاپ یا ذخیره به PDF')[locale]}</button>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function Whitepaper() {
 
       <div className="container wp-legend-bar" role="note" aria-label={t('Status legend', 'راهنمای وضعیت')[locale]}>
         <span>{t('Status labels', 'برچسب‌های وضعیت')[locale]}:</span>
-        {statusKeys.map(s => <span key={s} className={`wp-status ${s}`}>{STATUS_LABEL[s][locale]}</span>)}
+        {statusKeys.map(s => <span key={s} className={`uk-label wp-status ${s}`}>{STATUS_LABEL[s][locale]}</span>)}
       </div>
       {doc.revisionNote[locale] && <p className="container wp-revision">{doc.revisionNote[locale]}</p>}
 

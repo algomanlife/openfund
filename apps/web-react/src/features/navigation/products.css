@@ -13,12 +13,13 @@
 @media (max-width: 600px) { :root .openfund-header .nav > .product-switcher { margin-inline-end: auto; } }
 
 :root .openfund-header .product-switcher .product-switcher-toggle {
-  /* a round launcher beside the wordmark, 28 px like the other header
-     controls; the drawn grid centres exactly. Kept narrow: the English
-     desktop row must still fit at 1440 px (fitNavigation) */
-  display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; margin: 0;
-  border: 1px solid color-mix(in srgb, var(--mint, #82e7bd) 28%, transparent); border-radius: 50%;
-  background: color-mix(in srgb, var(--mint, #82e7bd) 6%, transparent); color: var(--muted, #8fa39a); cursor: pointer;
+  /* the launcher beside the wordmark is a UIkit icon button with the same
+     square box as the search trigger: header control height, radius and
+     border (styles/header-controls.css); the drawn grid centres exactly */
+  box-sizing: border-box; display: inline-grid; place-items: center;
+  width: var(--hc-h, 36px); height: var(--hc-h, 36px); min-width: var(--hc-h, 36px); padding: 0; margin: 0;
+  border: 1px solid var(--hc-line, var(--line, #ffffff25)); border-radius: var(--hc-r, 6px);
+  background: transparent; color: var(--muted, #8fa39a); cursor: pointer;
   line-height: 0; transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 :root .openfund-header .product-switcher-toggle svg { display: block; flex: none; }

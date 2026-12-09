@@ -15,7 +15,7 @@ html[lang="fa"] .cmp h1 { line-height: 1.45; letter-spacing: 0 }
 .cmp-sub { color: var(--muted, #9fb3a8); max-width: 70ch; margin: 0 0 22px }
 .cmp-fine { font-size: 12px; color: var(--muted, #9fb3a8); margin: 14px 0 0 }
 .cmp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px }
-.cmp-actions .button, .cmp-plan .button, .cmp-final .button { min-height: 46px; justify-content: center; text-decoration: none }
+.cmp-actions .button, .cmp-plan .button, .cmp-final .button { justify-content: center; text-decoration: none }
 .cmp .button-secondary { background: transparent; color: var(--body, #f1f3ef); border: 1px solid var(--cmp-accent) }
 html[data-theme="light"] .cmp .button-secondary { color: #0c1710 }
 .cmp .button-secondary:hover { background: color-mix(in srgb, var(--cmp-accent) 12%, transparent) }

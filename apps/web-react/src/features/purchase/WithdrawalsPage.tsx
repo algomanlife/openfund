@@ -138,7 +138,7 @@ export default function WithdrawalsPage() {
         <h2>{t('پاداش و برداشت', 'Rewards & Withdrawals')}</h2>
         <div className="of-empty">
           <p>{t('برای مدیریت پاداش‌ها، کیف پول را وصل و وارد شو.', 'Connect and sign in with your wallet to manage rewards.')}</p>
-          <button className="button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
+          <button type="button" className="uk-button uk-button-primary button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
         </div>
       </div>
     )
@@ -147,45 +147,45 @@ export default function WithdrawalsPage() {
   return (
     <div className="of-purchase-page" dir={dirOf(locale)}>
       <h2>{t('پاداش و برداشت', 'Rewards & Withdrawals')}</h2>
-      <p className="of-page-note">{t(
+      <p className="uk-text-meta of-page-note">{t(
         'حساب‌ها شبیه‌سازی‌شده‌اند. پاداش از سود خالص تحقق‌یافتهٔ حساب فاندشده و طبق قوانین ثبت‌شدهٔ همان حساب محاسبه می‌شود؛ هر درخواست به‌صورت دستی بررسی و پرداخت می‌شود.',
         'Accounts are simulated. Rewards are calculated from the funded account’s realized net profit under the rules recorded for that account; every request is reviewed and paid manually.')}
         {' '}<Link to={`/${locale}/rulebook`}>{t('قوانین', 'Rulebook')}</Link> · <Link to={`/${locale}/contact`}>{t('پشتیبانی', 'Support')}</Link>
       </p>
       {error && <p className="of-profile-error" role="alert">{error}</p>}
-      {notice && <p className="of-page-note" role="status">{notice}</p>}
+      {notice && <p className="uk-text-meta of-page-note" role="status">{notice}</p>}
 
-      {status && status.reviews.length > 0 && <section className="of-reward-block">
+      {status && status.reviews.length > 0 && <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block">
         <h3>{t('بررسی ارزیابی‌های قبول‌شده', 'Passed evaluation review')}</h3>
         <ul className="of-reward-list">
           {status.reviews.map(r => <li key={r.id}>
             <span>{planDisplayName(locale, r.planName)}{r.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(r.accountSizeUsd)}</bdi></span>
-            <span className={`of-status-pill of-status-${r.review === 'approved' ? 'approved' : r.review === 'rejected' ? 'cancelled' : 'pending'}`}>
+            <span className={`uk-label of-status-pill of-status-${r.review === 'approved' ? 'approved' : r.review === 'rejected' ? 'cancelled' : 'pending'}`}>
               {r.review === 'approved' ? t('تأییدشده — حساب فاندشدهٔ شبیه‌سازی‌شده فعال است', 'Approved — funded simulated account active')
                 : r.review === 'rejected' ? t('ردشده', 'Rejected') : t('در انتظار بررسی دستی', 'Awaiting manual review')}
             </span>
             {r.review === 'rejected' && r.note && <small>{r.note}</small>}
           </li>)}
         </ul>
-        <p className="of-page-note">{t('هر ارزیابی قبول‌شده پیش از فعال‌شدن حساب فاندشدهٔ شبیه‌سازی‌شدهٔ به‌صورت دستی بررسی می‌شود. این حساب با موجودی مجازی اولیه شروع می‌شود و سرمایهٔ واقعی تخصیص نمی‌یابد.',
+        <p className="uk-text-meta of-page-note">{t('هر ارزیابی قبول‌شده پیش از فعال‌شدن حساب فاندشدهٔ شبیه‌سازی‌شدهٔ به‌صورت دستی بررسی می‌شود. این حساب با موجودی مجازی اولیه شروع می‌شود و سرمایهٔ واقعی تخصیص نمی‌یابد.',
           'Every passed evaluation is reviewed manually before a funded simulated account is activated. That account restarts at the starting virtual balance; no real trading capital is allocated.')}</p>
       </section>}
 
-      {status && (status.awaitingCycle || []).map(a => <section className="of-reward-block" key={a.id}>
+      {status && (status.awaitingCycle || []).map(a => <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" key={a.id}>
         <h3>{planDisplayName(locale, a.planName)}{a.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(a.accountSizeUsd)}</bdi> — {t('انتخاب چرخهٔ پاداش', 'Choose your reward cycle')}</h3>
-        <p className="of-page-note">{t('حساب فاندشدهٔ شبیه‌سازی‌شدهٔ تو آماده است. یک چرخهٔ پاداش را یک بار انتخاب کن؛ حساب پس از انتخاب فعال می‌شود و چرخه دیگر تغییر نمی‌کند.',
+        <p className="uk-text-meta of-page-note">{t('حساب فاندشدهٔ شبیه‌سازی‌شدهٔ تو آماده است. یک چرخهٔ پاداش را یک بار انتخاب کن؛ حساب پس از انتخاب فعال می‌شود و چرخه دیگر تغییر نمی‌کند.',
           'Your funded simulated account is ready. Choose one reward cycle, once: the account starts after the choice and the cycle can never be changed.')}</p>
         <fieldset className="of-reward-cycles">
           <legend className="sr-only">{t('چرخهٔ پاداش', 'Reward cycle')}</legend>
           {a.cycles.map(c => <label key={c.key} data-selected={choice[a.id] === c.key}>
-            <input type="radio" name={`cycle-${a.id}`} value={c.key} checked={choice[a.id] === c.key} onChange={() => setChoice(x => ({ ...x, [a.id]: c.key }))} />
+            <input className="uk-radio" type="radio" name={`cycle-${a.id}`} value={c.key} checked={choice[a.id] === c.key} onChange={() => setChoice(x => ({ ...x, [a.id]: c.key }))} />
             <strong>{cycleLabel(c.key)} · {c.splitPct}%</strong> <small>{cycleTerms(a.testMode ? { ...c, intervalDays: null, firstAfterDays: null, everyDays: null } : c)}</small>
           </label>)}
         </fieldset>
-        <button className="button" disabled={busy || !choice[a.id]} onClick={() => selectCycle(a.id)}>{t('ثبت قطعی چرخه و فعال‌سازی', 'Confirm cycle and activate')}</button>
+        <button type="button" className="uk-button uk-button-primary button" disabled={busy || !choice[a.id]} onClick={() => selectCycle(a.id)}>{t('ثبت قطعی چرخه و فعال‌سازی', 'Confirm cycle and activate')}</button>
       </section>)}
 
-      {status && status.funded.map(f => <section className="of-reward-block" key={f.id}>
+      {status && status.funded.map(f => <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" key={f.id}>
         <h3>{planDisplayName(locale, f.planName)}{f.testMode && ` · ${testLabel}`} · <bdi dir="ltr">{fmtMoney(f.accountSizeUsd)}</bdi> — {t('موجودی', 'Balance')} <bdi dir="ltr">{fmtMoney(f.balance)}</bdi></h3>
         <dl className="of-reward-checks">
           <div><dt>{t('موجودی خالص', 'Equity')}</dt><dd>{f.equity == null ? '—' : fmtMoney(f.equity)}</dd></div>
@@ -200,7 +200,7 @@ export default function WithdrawalsPage() {
           <div className="of-reward-head">
             <strong>{cycleLabel(e.cycle)} · {e.splitPct}%</strong>
             <span dir="ltr">{fmtMoney(e.reward)}{Number(e.deducted || 0) > 0 ? ` (−${fmtMoney(e.deducted!)} ${t('کسر', 'deducted')})` : ''}</span>
-            <button className="button" disabled={busy || !e.eligible} onClick={() => request(f.id, e.cycle)}>
+            <button type="button" className="uk-button uk-button-primary button" disabled={busy || !e.eligible} onClick={() => request(f.id, e.cycle)}>
               {e.eligible ? (f.testMode ? t('درخواست پرداخت آزمایشی', 'Request simulated payout') : t('درخواست پاداش', 'Request reward')) : t('هنوز واجد شرایط نیست', 'Not eligible yet')}
             </button>
           </div>
@@ -213,7 +213,7 @@ export default function WithdrawalsPage() {
         </div>)}
       </section>)}
 
-      {status && status.funded.some(f => f.feeRefund) && <p className="of-page-note">{t('بازپرداخت هزینهٔ چلنج با پرداخت چهارمین پاداش ثبت شده است و به‌صورت دستی پرداخت می‌شود.', 'The challenge fee refund was recorded with the fourth paid reward and is paid manually.')}</p>}
+      {status && status.funded.some(f => f.feeRefund) && <p className="uk-text-meta of-page-note">{t('بازپرداخت هزینهٔ چلنج با پرداخت چهارمین پاداش ثبت شده است و به‌صورت دستی پرداخت می‌شود.', 'The challenge fee refund was recorded with the fourth paid reward and is paid manually.')}</p>}
 
       {status && status.funded.length === 0 && status.reviews.length === 0 && !(status.awaitingCycle || []).length && <p className="of-empty">{t(
         'هنوز حساب فاندشده‌ای نداری. پاداش پس از قبولی در ارزیابی و تأیید دستی، یا روی حساب آنی، قابل درخواست است.',
@@ -223,7 +223,7 @@ export default function WithdrawalsPage() {
       {rows && rows.length === 0 && <p className="of-empty">{t('هنوز درخواستی نداری.', 'No withdrawal requests yet.')}</p>}
       {rows && rows.length > 0 && (
         <div className="of-table-scroll" role="region" tabIndex={0} aria-label={t('تاریخچهٔ درخواست‌ها', 'Request history')}>
-          <table className="of-purchase-table">
+          <table className="uk-table uk-table-divider uk-table-small of-purchase-table">
             <thead>
               <tr>
                 <th>{t('مبلغ', 'Amount')}</th>
@@ -239,14 +239,14 @@ export default function WithdrawalsPage() {
               {rows.map(w => (
                 <tr key={w.id}>
                   <td dir="ltr">{fmtMoney(w.amount_usd)}</td>
-                  <td><span className={`of-status-pill of-status-${STATUS_CLASS[w.status] || 'pending'}`}>{statusLabel[w.status] || w.status}</span></td>
+                  <td><span className={`uk-label of-status-pill of-status-${STATUS_CLASS[w.status] || 'pending'}`}>{statusLabel[w.status] || w.status}</span></td>
                   <td>{w.plan_name ? planDisplayName(locale, w.plan_name) : '—'}{w.test_mode && ` · ${testLabel}`}</td>
                   <td>{fmtDate(w.requested_at)}</td>
                   <td>{fmtDate(w.reviewed_at)}</td>
                   <td dir="ltr">{w.status === 'paid' ? (w.payout_ref || '—') : '—'}</td>
                   <td>{w.status === 'requested' && (
-                    <button className="of-profile-plainbtn" disabled={busy} onClick={() => cancel(w.id)}>{t('لغو', 'Cancel')}</button>
-                  )}{w.kind === 'reward' && <button className="of-profile-plainbtn" onClick={() => setThread(w.id)}>
+                    <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy} onClick={() => cancel(w.id)}>{t('لغو', 'Cancel')}</button>
+                  )}{w.kind === 'reward' && <button className="uk-button uk-button-text of-profile-plainbtn" onClick={() => setThread(w.id)}>
                     {t('پیام‌ها', 'Messages')}{w.unread_messages ? ` (${w.unread_messages})` : ''}
                   </button>}</td>
                 </tr>

@@ -109,10 +109,10 @@ export default function Achievements({ locale }: { locale: Locale }) {
     {!authenticated && <div className="ad-signin">
       <span>{t(c.connect)}</span>
       {session.status === 'unauthenticated'
-        ? <button type="button" className="button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
-        : <button type="button" className="button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connectButton)}</button>}
+        ? <button type="button" className="uk-button uk-button-primary button" onClick={() => void session.signIn()}>{t(c.signIn)}</button>
+        : <button type="button" className="uk-button uk-button-primary button" onClick={() => (window as Window & { __ofOpenConnect?: () => void }).__ofOpenConnect?.()}>{t(c.connectButton)}</button>}
     </div>}
-    {me && !me.eligible && <div className="ad-signin"><span>{t(c.notEligible)}</span><Link className="button" to={`/${locale}/checkout`}>{t(c.buy)}</Link></div>}
+    {me && !me.eligible && <div className="ad-signin"><span>{t(c.notEligible)}</span><Link className="uk-button uk-button-primary button" to={`/${locale}/checkout`}>{t(c.buy)}</Link></div>}
     <ul className="ad-achievements">{MISSIONS.map((m, i) => {
       const live = me?.missions.find(x => x.id === m.id)
       const steps: Step[] = live?.steps ?? Object.entries(m.needs).map(([kind, need]) => ({ kind: kind as Step['kind'], need: need!, have: 0 }))
@@ -134,11 +134,11 @@ export default function Achievements({ locale }: { locale: Locale }) {
           </li>)}</ul>
           {claim?.status === 'rejected' && claim.reason && <p className="ad-reason">{t(c.reason)}: {claim.reason}</p>}
           {claim?.status === 'rejected' && <p className="ad-reason">{t(c.rejected)}</p>}
-          {state === 'ready' && open !== m.id && <button type="button" className="button ad-claim" onClick={() => { setOpen(m.id); setError('') }}>{t(c.claim)}</button>}
+          {state === 'ready' && open !== m.id && <button type="button" className="uk-button uk-button-primary button ad-claim" onClick={() => { setOpen(m.id); setError('') }}>{t(c.claim)}</button>}
           {open === m.id && <form className="ad-claim-form" onSubmit={e => { e.preventDefault(); void send(m.id) }}>
-            <label>{t(c.links)}<textarea dir="ltr" rows={3} required value={draft} onChange={e => setDraft(e.target.value)} /></label>
+            <label>{t(c.links)}<textarea className="uk-textarea" dir="ltr" rows={3} required value={draft} onChange={e => setDraft(e.target.value)} /></label>
             {error && <p className="ad-error" role="alert">{error}</p>}
-            <div className="ad-actions"><button className="button" disabled={busy}>{t(c.send)}</button>
+            <div className="ad-actions"><button className="uk-button uk-button-primary button" disabled={busy}>{t(c.send)}</button>
               <button type="button" className="text-link" onClick={() => setOpen(null)}>{t(c.cancel)}</button></div>
           </form>}
         </div>

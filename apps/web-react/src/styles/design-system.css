@@ -16,6 +16,7 @@
   --ds-brand: #82e7bd;            /* Openfund mint */
   --flamingo: #f4a3b8;            /* migration scenes only (10.3:1 on --bg) */
   --ds-brand-strong: #4fe3a0;
+  --ds-on-brand: #060808;         /* text on a mint fill (UIkit primary/label) */
   --ds-lime: #c6ff52;             /* seasonal / payout accent */
   --ds-positive: #2fbf86;
   --ds-negative: #e0596a;
@@ -80,7 +81,7 @@
 }
 html[data-theme=light] {
   --flamingo: #b23a63;            /* 5.7:1 on #fff */
-  --ds-brand: #087b4a; --ds-brand-strong: #066b40; --ds-positive: #0f9d63; --ds-negative: #c23a4a; --ds-warning: #8a6510; --ds-info: #2f5fc4;
+  --ds-brand: #087b4a; --ds-brand-strong: #066b40; --ds-on-brand: #ffffff; --ds-positive: #0f9d63; --ds-negative: #c23a4a; --ds-warning: #8a6510; --ds-info: #2f5fc4;
   --ds-shadow-1: 0 1px 2px #0a120d14; --ds-shadow-2: 0 24px 48px -32px #0a120d40;
 }
 
@@ -101,10 +102,11 @@ html :is(span.eyebrow, div.eyebrow, .eyebrow) { font-size: max(var(--ds-text-min
 /* the landing statement's caption was 6-8px in a 3.5:1 grey */
 html .intro-band > span { font-size: max(var(--ds-text-min), 1em) !important; color: var(--ds-text-muted); }
 
-/* --- shared primitives (opt-in classes for new components) ----------------- */
-.ds-card { border: 1px solid var(--ds-line); border-radius: var(--ds-radius-lg); background: var(--ds-surface); box-shadow: var(--ds-shadow-1); }
+/* --- shared utilities ---------------------------------------------------------
+   Cards, labels, buttons, alerts, tables and form controls are UIkit components
+   (src/styles/uikit/openfund.scss, ADR 0081); .ds-card and .ds-chip were
+   retired in their favour (uk-card, uk-label). */
 .ds-glass { background: var(--ds-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: var(--ds-radius-pill); border: 1px solid var(--ds-line); font-size: var(--ds-text-xs); color: var(--ds-text-muted); }
 .ds-num { font-family: var(--ds-font-numeric); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 .ds-sr-only { position: fixed !important; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ds-sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

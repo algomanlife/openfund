@@ -24,17 +24,17 @@ export function StateBox<D>({ state, locale, empty, isEmpty, onRetry, children }
   if (state.status === 'loading') return <div className="gv-state" role="status" aria-live="polite" data-state="loading"><span className="gv-spinner" aria-hidden="true" />{T(locale, 'Loading governance records…', 'در حال بارگذاری سوابق حاکمیت…')}</div>
   if (state.status === 'error') return <div className="gv-state gv-state-error" role="alert" data-state="error">
     <p>{T(locale, 'Governance records could not be loaded. Nothing is shown rather than guessed.', 'سوابق حاکمیت بارگذاری نشد. به‌جای حدس‌زدن، چیزی نمایش داده نمی‌شود.')} {state.code ? <code>{state.code}</code> : null}</p>
-    {onRetry && <button type="button" className="gv-btn" onClick={onRetry}>{T(locale, 'Try again', 'تلاش دوباره')}</button>}
+    {onRetry && <button type="button" className="uk-button uk-button-default gv-btn" onClick={onRetry}>{T(locale, 'Try again', 'تلاش دوباره')}</button>}
   </div>
   if (isEmpty?.(state.data)) return <div className="gv-state" data-state="empty"><p>{empty}</p></div>
   return <>{children(state.data)}</>
 }
 
 export function ClassBadge({ binding, locale }: { binding: boolean; locale: Locale }) {
-  return <span className={`gv-badge ${binding ? 'gv-binding' : 'gv-advisory'}`} data-class={binding ? 'binding' : 'advisory'}>{classificationLabel(binding, locale)}</span>
+  return <span className={`uk-label gv-badge ${binding ? 'gv-binding' : 'gv-advisory'}`} data-class={binding ? 'binding' : 'advisory'}>{classificationLabel(binding, locale)}</span>
 }
 export function StatusBadge({ status, locale }: { status: string; locale: Locale }) {
-  return <span className={`gv-badge gv-status gv-status-${status}`}>{statusLabel(status, locale)}</span>
+  return <span className={`uk-label gv-badge gv-status gv-status-${status}`}>{statusLabel(status, locale)}</span>
 }
 
 /* ---------------------------------------------------- authority comparison -- */
@@ -54,13 +54,13 @@ export function AuthorityComparison({ locale }: { locale: Locale }) {
     T(locale, 'Commercial contracts, legal and security duties', 'قراردادهای تجاری، تعهدات حقوقی و امنیتی'),
   ]
   return <div className="gv-authority">
-    <article className="gv-card gv-card-council" aria-labelledby="gv-council-h">
+    <article className="uk-card uk-card-default uk-card-body gv-card gv-card-council" aria-labelledby="gv-council-h">
       <span className="gv-eyebrow">{T(locale, 'COMMUNITY COUNCIL', 'شورای جامعه')}</span>
       <h3 id="gv-council-h">{T(locale, 'Binding decisions, delegated domains', 'تصمیم‌های الزام‌آور در حوزه‌های تفویض‌شده')}</h3>
       <p>{T(locale, 'Ten representatives from five constituencies. Approved decisions are binding inside these domains, subject to safety, legal and capacity limits.', 'ده نماینده از پنج گروه. تصمیم‌های تصویب‌شده در این حوزه‌ها الزام‌آور است، مشروط به محدودیت‌های ایمنی، حقوقی و ظرفیت.')}</p>
       <ul>{delegated.map(d => <li key={d}>{d}</li>)}</ul>
     </article>
-    <article className="gv-card gv-card-company" aria-labelledby="gv-company-h">
+    <article className="uk-card uk-card-default uk-card-body gv-card gv-card-company" aria-labelledby="gv-company-h">
       <span className="gv-eyebrow">{T(locale, 'COMPANY MANAGEMENT', 'مدیریت شرکت')}</span>
       <h3 id="gv-company-h">{T(locale, 'Exclusive financial authority', 'اختیار انحصاری مالی')}</h3>
       <p>{T(locale, 'Community members may submit recommendations here. They are always labelled “Advisory — Non-Binding” and can never execute anything.', 'اعضا می‌توانند در این حوزه‌ها توصیه ثبت کنند. این توصیه‌ها همیشه «مشورتی — غیرالزام‌آور» هستند و هیچ اجرایی ندارند.')}</p>
@@ -122,7 +122,7 @@ export function CouncilGrid({ data, locale }: { data: CouncilData; locale: Local
       : <p className="gv-term gv-term-none" data-term-method="none">{T(locale, 'No council term is active. No council has been seated, so no seat is shown as filled.', 'هیچ دورهٔ شورا فعال نیست. شورایی تشکیل نشده و هیچ کرسی پر نمایش داده نمی‌شود.')}</p>}
     <p className="gv-count" aria-live="polite">{number(data.seatedCount, locale)} / {number(COUNCIL_SIZE, locale)} {T(locale, 'seats filled', 'کرسی پر')} · {number(data.vacantCount, locale)} {T(locale, 'vacant', 'خالی')}</p>
     <div className="gv-constituencies">
-      {CONSTITUENCIES.map(k => <section key={k} className="gv-card gv-constituency" aria-labelledby={`gv-c-${k}`}>
+      {CONSTITUENCIES.map(k => <section key={k} className="uk-card uk-card-default uk-card-body gv-card gv-constituency" aria-labelledby={`gv-c-${k}`}>
         <h3 id={`gv-c-${k}`}>{CONSTITUENCY_LABEL[k][locale]}</h3>
         <ul className="gv-seats">
           {[1, 2].map(n => {
@@ -170,9 +170,9 @@ export function ProposalTable({ data, locale, href }: { data: ProposalList; loca
 /* ------------------------------------------------------------ decisions -- */
 export function DecisionList({ data, locale, href }: { data: DecisionsData; locale: Locale; href: (ofp: string) => string }) {
   return <div className="gv-decisions">
-    {data.decisions.map(d => <article key={d.ofpId + d.decidedAt} className="gv-card gv-decision" data-outcome={d.outcome}>
+    {data.decisions.map(d => <article key={d.ofpId + d.decidedAt} className="uk-card uk-card-default uk-card-body gv-card gv-decision" data-outcome={d.outcome}>
       <header><a href={href(d.ofpId)}><strong>{d.ofpId}</strong> · {d.title}</a>
-        <span className={`gv-badge gv-outcome-${d.outcome}`}>{d.outcome === 'approved' ? T(locale, 'Approved', 'تصویب‌شده') : d.outcome === 'rejected' ? T(locale, 'Rejected', 'ردشده') : T(locale, 'Unresolved', 'نامشخص')}</span>
+        <span className={`uk-label gv-badge gv-outcome-${d.outcome}`}>{d.outcome === 'approved' ? T(locale, 'Approved', 'تصویب‌شده') : d.outcome === 'rejected' ? T(locale, 'Rejected', 'ردشده') : T(locale, 'Unresolved', 'نامشخص')}</span>
         <ClassBadge binding={d.binding} locale={locale} /></header>
       <p>{d.rationale}</p>
       <dl>
@@ -181,8 +181,8 @@ export function DecisionList({ data, locale, href }: { data: DecisionsData; loca
         <div><dt>{T(locale, 'Implementation', 'وضعیت اجرا')}</dt><dd>{d.implementationStatus === 'not_started' ? T(locale, 'Not started — approval is not implementation', 'آغاز نشده — تصویب به معنای اجرا نیست') : statusLabel(d.proposalStatus, locale)}</dd></div>
       </dl>
     </article>)}
-    {data.blocked.map(b => <article key={b.ofp_id} className="gv-card gv-decision gv-blocked" data-outcome="blocked">
-      <header><strong>{b.ofp_id}</strong> · {b.title} <span className="gv-badge gv-status gv-status-blocked">{statusLabel('blocked', locale)}</span></header>
+    {data.blocked.map(b => <article key={b.ofp_id} className="uk-card uk-card-default uk-card-body gv-card gv-decision gv-blocked" data-outcome="blocked">
+      <header><strong>{b.ofp_id}</strong> · {b.title} <span className="uk-label gv-badge gv-status gv-status-blocked">{statusLabel('blocked', locale)}</span></header>
       {b.blocker && <dl>
         <div><dt>{T(locale, 'Documented reason', 'دلیل مستند')}</dt><dd>{b.blocker.blocked_reason}</dd></div>
         <div><dt>{T(locale, 'Evidence', 'شواهد')}</dt><dd>{b.blocker.blocked_evidence}</dd></div>
@@ -201,7 +201,7 @@ export interface VotePanelProps {
 }
 export function VotePanel({ proposal, locale, signedIn, busy, submitted, errorCode, sign, onSignChange, onVote, now }: VotePanelProps) {
   const session: VotingSession | undefined = proposal.sessions.find(s => s.status === 'active') ?? proposal.sessions[proposal.sessions.length - 1]
-  if (!session) return <section className="gv-card gv-vote" data-vote-mode="none"><h3>{T(locale, 'Council vote', 'رأی شورا')}</h3><p>{T(locale, 'No council vote has been scheduled for this proposal.', 'برای این پیشنهاد رأی‌گیری شورا زمان‌بندی نشده است.')}</p></section>
+  if (!session) return <section className="uk-card uk-card-default uk-card-body gv-card gv-vote" data-vote-mode="none"><h3>{T(locale, 'Council vote', 'رأی شورا')}</h3><p>{T(locale, 'No council vote has been scheduled for this proposal.', 'برای این پیشنهاد رأی‌گیری شورا زمان‌بندی نشده است.')}</p></section>
   const v = proposal.viewer
   const canVote = signedIn && v?.councilMember && v.canVote && session.phase === 'open' && !submitted
   const left = session.phase === 'open' ? timeLeft(session.closesAt, now) : null
@@ -209,7 +209,7 @@ export function VotePanel({ proposal, locale, signedIn, busy, submitted, errorCo
   const reasonText = !signedIn ? T(locale, 'Sign in with your wallet to see whether you may vote. This view is read-only.', 'برای دیدن امکان رأی‌دادن با کیف پول وارد شو. این نما فقط‌خواندنی است.')
     : !v?.councilMember ? T(locale, 'Only seated council members can vote. You can still follow the result and leave non-binding feedback.', 'فقط اعضای شورا رأی می‌دهند. می‌توانی نتیجه را دنبال کنی و بازخورد غیرالزام‌آور بگذاری.')
     : v.reason ? errorMessage(v.reason, locale) : ''
-  return <section className="gv-card gv-vote" data-vote-mode={canVote ? 'vote' : 'readonly'} aria-labelledby="gv-vote-h">
+  return <section className="uk-card uk-card-default uk-card-body gv-card gv-vote" data-vote-mode={canVote ? 'vote' : 'readonly'} aria-labelledby="gv-vote-h">
     <h3 id="gv-vote-h">{T(locale, 'Council vote', 'رأی شورا')} · <ClassBadge binding={proposal.binding} locale={locale} /></h3>
     <dl className="gv-vote-facts">
       <div><dt>{T(locale, 'Phase', 'مرحله')}</dt><dd>{session.phase === 'open' ? T(locale, 'Open', 'باز') : session.phase === 'scheduled' ? T(locale, 'Scheduled', 'زمان‌بندی‌شده') : session.phase === 'closed' ? T(locale, 'Closed — awaiting finalisation', 'بسته — در انتظار نهایی‌سازی') : session.phase === 'finalized' ? T(locale, 'Finalised', 'نهایی‌شده') : T(locale, 'Void', 'باطل')}</dd></div>
@@ -228,8 +228,8 @@ export function VotePanel({ proposal, locale, signedIn, busy, submitted, errorCo
           <fieldset disabled={busy}>
             <legend>{T(locale, 'Cast your vote — it cannot be changed', 'رأی خود را ثبت کن — قابل تغییر نیست')}</legend>
             <div className="gv-vote-options">{(['approve', 'reject', 'abstain'] as const).map(c =>
-              <button key={c} type="button" className={`gv-btn gv-vote-${c}`} onClick={() => onVote?.(c)}>{VOTE_LABEL[c][locale]}</button>)}</div>
-            <label className="gv-check"><input type="checkbox" checked={sign} onChange={e => onSignChange?.(e.target.checked)} /> {T(locale, 'Also sign with my wallet (free, no transaction, no network fee)', 'همچنین با کیف پول امضا کن (رایگان، بدون تراکنش و کارمزد)')}</label>
+              <button key={c} type="button" className={`uk-button uk-button-default gv-btn gv-vote-${c}`} onClick={() => onVote?.(c)}>{VOTE_LABEL[c][locale]}</button>)}</div>
+            <label className="gv-check"><input className="uk-checkbox" type="checkbox" checked={sign} onChange={e => onSignChange?.(e.target.checked)} /> {T(locale, 'Also sign with my wallet (free, no transaction, no network fee)', 'همچنین با کیف پول امضا کن (رایگان، بدون تراکنش و کارمزد)')}</label>
           </fieldset>
         </form>
       : !submitted && <p className="gv-readonly" data-readonly>{reasonText}</p>}
@@ -248,7 +248,7 @@ export const BUNDLED_MILESTONES: Milestone[] = [
 ]
 const MILESTONE_STATUS = { planned: text('Planned', 'برنامه‌ریزی‌شده'), in_progress: text('In progress', 'در حال انجام'), implemented: text('Built · not yet in production use', 'ساخته‌شده · هنوز در استفادهٔ تولیدی نیست'), not_planned: text('Not planned', 'برنامه‌ریزی نشده') }
 export function Roadmap({ items, locale }: { items: Milestone[]; locale: Locale }) {
-  return <ol className="gv-roadmap">{items.map((m, i) => <li key={m.key} className="gv-card" data-milestone-status={m.status}>
+  return <ol className="gv-roadmap">{items.map((m, i) => <li key={m.key} className="uk-card uk-card-default uk-card-body gv-card" data-milestone-status={m.status}>
     <span className="section-number">{number(i + 1, locale, { minimumIntegerDigits: 2 })}</span>
     <h3>{m.title[locale]}</h3><span className="pill">{MILESTONE_STATUS[m.status][locale]}</span><p>{m.body[locale]}</p>
   </li>)}</ol>

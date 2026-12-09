@@ -107,7 +107,7 @@ export default function InboxPage() {
     <h2>{t('صندوق پیام', 'Inbox')}</h2>
     <div className="of-empty">
       <p>{t('برای دیدن اعلان‌ها و پیام‌های پشتیبانی وارد شوید.', 'Sign in to see your notifications and support messages.')}</p>
-      <button className="button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
+      <button className="uk-button uk-button-primary button" onClick={() => (window as any).__ofOpenConnect?.()}>{t('اتصال کیف پول', 'Connect wallet')}</button>
     </div>
   </div>
 
@@ -115,10 +115,10 @@ export default function InboxPage() {
     <h2>{t('پیام‌ها و اعلان‌ها', 'Messages and notifications')}</h2>
     {failed && <p role="alert">{t('بارگذاری یا ارسال پیام ناموفق بود.', 'Could not load or send messages.')}</p>}
 
-    <section className="of-reward-block" aria-label={t('اعلان‌ها', 'Notifications')}>
+    <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('اعلان‌ها', 'Notifications')}>
       <div className="of-reward-head">
         <h3>{t('اعلان‌ها', 'Notifications')}</h3>
-        {unread > 0 && <button className="of-profile-plainbtn" type="button" disabled={busy} onClick={() => void markAllRead()}>
+        {unread > 0 && <button className="uk-button uk-button-text of-profile-plainbtn" type="button" disabled={busy} onClick={() => void markAllRead()}>
           {t('علامت‌گذاری همه به‌عنوان خوانده‌شده', 'Mark all as read')}
         </button>}
       </div>
@@ -126,27 +126,27 @@ export default function InboxPage() {
       <ol>{notifications?.map(item => <li key={item.id} data-unread={item.read_at ? undefined : 'true'}>
         <strong>{kindLabel[item.kind] ?? item.kind}</strong>{' '}
         <time dateTime={item.created_at}>{when(item.created_at)}</time>
-        {typeof item.payload.reference === 'string' && <> <button className="of-profile-plainbtn" type="button"
+        {typeof item.payload.reference === 'string' && <> <button className="uk-button uk-button-text of-profile-plainbtn" type="button"
           onClick={() => void openThread(item.payload.reference as string)}><bdi dir="ltr">{item.payload.reference}</bdi></button></>}
         {!item.read_at && <>{' '}<span className="of-status pending">{t('جدید', 'New')}</span></>}
       </li>)}</ol>
     </section>
 
-    <section className="of-reward-block" aria-label={t('پیام‌های پشتیبانی', 'Support messages')}>
+    <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('پیام‌های پشتیبانی', 'Support messages')}>
       <h3>{t('پیام‌های پشتیبانی', 'Support messages')}</h3>
       {conversations && !conversations.length && <p>{t('هنوز پیامی به پشتیبانی نفرستاده‌اید.', 'You have not contacted support yet.')}</p>}
       <ul>{conversations?.map(item => <li key={item.reference}>
-        <button className="of-profile-plainbtn" type="button" onClick={() => void openThread(item.reference)}>{item.subject}</button>{' '}
+        <button className="uk-button uk-button-text of-profile-plainbtn" type="button" onClick={() => void openThread(item.reference)}>{item.subject}</button>{' '}
         <bdi dir="ltr">{item.reference}</bdi>{' '}
         <span className="of-status">{statusLabel[item.status] ?? item.status}</span>
         {item.unread > 0 && <>{' · '}<span className="of-status pending">{t('پاسخ تازه', 'New reply')}</span></>}
       </li>)}</ul>
     </section>
 
-    {thread && open && <section className="of-reward-block" aria-label={t('گفت‌وگوی پشتیبانی', 'Support conversation')}>
+    {thread && open && <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('گفت‌وگوی پشتیبانی', 'Support conversation')}>
       <div className="of-reward-head">
         <h3>{thread.subject}</h3>
-        <button className="of-profile-plainbtn" type="button" onClick={() => { setOpen(null); setThread(null) }}>{t('بستن', 'Close')}</button>
+        <button className="uk-button uk-button-text of-profile-plainbtn" type="button" onClick={() => { setOpen(null); setThread(null) }}>{t('بستن', 'Close')}</button>
       </div>
       <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{thread.body}</p>
       {thread.nextBefore != null && <button disabled={busy} type="button" onClick={() => void openThread(open, thread.nextBefore!)}>
@@ -159,8 +159,8 @@ export default function InboxPage() {
       </li>)}</ol>
       {thread.status !== 'closed'
         ? <form onSubmit={event => { event.preventDefault(); void reply() }}>
-          <label>{t('پیام', 'Message')} <textarea value={message} maxLength={2000} onChange={event => setMessage(event.target.value)} required /></label>
-          <button className="button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
+          <label>{t('پیام', 'Message')} <textarea className="uk-textarea" value={message} maxLength={2000} onChange={event => setMessage(event.target.value)} required /></label>
+          <button className="uk-button uk-button-primary button" disabled={busy || !message.trim()} type="submit">{t('ارسال پیام', 'Send message')}</button>
         </form>
         : <p>{t('این گفت‌وگو بسته شده است.', 'This conversation is closed.')}</p>}
     </section>}

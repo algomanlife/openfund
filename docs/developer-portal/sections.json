@@ -84,11 +84,11 @@
       "section": "contributing",
       "sort": 80,
       "status": "published",
-      "source_path": "AGENTS.md",
+      "source_path": "docs/design/UIKIT.md",
       "last_verified_commit": "dc0899a",
-      "last_verified_at": "2026-11-21",
-      "title": "Typography and brand",
-      "body": "Only two typefaces are allowed: **Ubuntu** for general and Latin text, and **Dastkhat**, the only Persian and Arabic face, declared only in `apps/web-react/public/assets/fonts/dastkhat/dastkhat.css`. `scripts/docs/check-fonts.mjs` enforces this.\n\nUse the existing design tokens (`--bg`, `--surface`, `--mint`, `--white`, `--body`, `--muted`, `--line`), support both themes, preserve the approved logo geometry, and never invent financial results, user counts or partners. Illustrative financial visuals keep a visible illustrative or demo label."
+      "last_verified_at": "2026-12-08",
+      "title": "Typography, brand and UI components",
+      "body": "Only two typefaces are allowed: **Ubuntu** for general and Latin text, and **Dastkhat**, the only Persian and Arabic face, declared only in `apps/web-react/public/assets/fonts/dastkhat/dastkhat.css`. `scripts/docs/check-fonts.mjs` enforces this.\n\nUse the existing design tokens (`--bg`, `--surface`, `--mint`, `--white`, `--body`, `--muted`, `--line`), support both themes, preserve the approved logo geometry, and never invent financial results, user counts or partners. Illustrative financial visuals keep a visible illustrative or demo label.\n\nUI components come from **UIkit 3.25.32**, themed with the `--ds-*` tokens (ADR 0081, `docs/design/UIKIT.md`). On the website and in Backstage use `uk-button` (primary for the page action, secondary for the mint brand action, default for outline, danger for removal), `uk-card`, `uk-label`, `uk-alert`, `uk-input`/`uk-select`/`uk-textarea`, `uk-table` and the `.of-tabs` tablist; do not restyle them in feature CSS. The theme source is `apps/web-react/src/styles/uikit/openfund.scss`; after changing it run `npm run build:uikit` in `apps/web-react` and commit the generated CSS (`npm run generate` does this too). `npm run test:uikit` checks the build, the theme and the scope. The terminal and Open Chart do not use UIkit."
     },
     {
       "slug": "agent-rules",

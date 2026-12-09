@@ -314,3 +314,7 @@ html[data-theme=light] .mega-badge.is-new{color:#04140c}
 .openfund-header .nav-mega .mega-tile{min-block-size:86px}
 .openfund-header .nav-mega .mega-tile .mega-text small:not(.mega-countdown){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .openfund-header .nav-mega .mega-section h3{min-block-size:23px;margin-block:4px 6px}
+/* gateway drawer: the four products, each with its mark */
+.of-drawer-products { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.of-drawer-product { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.of-drawer-product > img { width: 24px; height: 24px; flex: none; border-radius: 6px; }

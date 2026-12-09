@@ -36,7 +36,7 @@ export default function ContactThreadLookup({ locale }: { locale: Locale }) {
      action (owner report 2026-12-07: the button, note and wallet link were
      stacked loosely with no hierarchy). */
   return <section className="co-section co-thread-lookup" aria-labelledby="thread-lookup-title">
-    <div className="co-lookup-card">
+    <div className="uk-card uk-card-default uk-card-body co-lookup-card">
       <div className="co-lookup-head">
         <span className="co-lookup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2.5 2.5 0 0 1 4 13.5z" /><path d="M8.5 9h7M8.5 12h4.5" /></svg></span>
         <div>
@@ -46,11 +46,11 @@ export default function ContactThreadLookup({ locale }: { locale: Locale }) {
       </div>
       <form className="co-form co-lookup-form" onSubmit={lookup} aria-describedby="thread-lookup-hint">
         <label className="co-field"><span>{tx(locale, F.reference)}</span>
-          <input name="supportReference" dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={16} required value={reference}
+          <input className="uk-input" name="supportReference" dir="ltr" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={16} required value={reference}
             placeholder="OF-000000-XXXXXX"
             onChange={event => { request.current++; setReference(event.target.value); setThread(null); setError(null); setBusy(false) }} />
         </label>
-        <button className="button co-lookup-submit" type="submit" disabled={busy || !reference.trim()} aria-busy={busy}>
+        <button className="uk-button uk-button-primary button co-lookup-submit" type="submit" disabled={busy || !reference.trim()} aria-busy={busy}>
           {tx(locale, busy ? T.loading : T.lookup)}
         </button>
       </form>

@@ -81,7 +81,7 @@ export default function Glossary() {
       <div className="glossary-toolbar">
         <label className="faq-search glossary-search" htmlFor="glossary-search-input">
           <span className="faq-search-icon" aria-hidden="true">⌕</span>
-          <input id="glossary-search-input" type="search" value={query}
+          <input className="uk-input" id="glossary-search-input" type="search" value={query}
             placeholder={searchLabel[locale]} aria-label={searchLabel[locale]}
             onChange={e => setQuery(e.target.value)} />
           {query && <button type="button" className="faq-search-clear" onClick={() => setQuery('')} aria-label={text('Clear search', 'پاک‌کردن جست‌وجو')[locale]}>×</button>}
@@ -123,7 +123,7 @@ export default function Glossary() {
       <div className="info-end">
         <p>{text('Definitions end where the lessons begin.', 'تعریف‌ها همان‌جا تمام می‌شوند که درس‌ها شروع می‌شوند.')[locale]}</p>
         <div className="hero-actions">
-          <Link className="button" to={`/${locale}/learn`}>{text('All learning paths', 'همهٔ مسیرهای یادگیری')[locale]} <DirArrow kind="forward-down" /></Link>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('All learning paths', 'همهٔ مسیرهای یادگیری')[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/faq`}>{text('FAQ', 'پرسش‌های متداول')[locale]} <DirArrow kind="external" /></Link>
         </div>
       </div>

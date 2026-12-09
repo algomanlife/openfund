@@ -15,7 +15,7 @@
 
 .mg-section{padding-block:56px;border-top:1px solid var(--line)}
 .mg-section h2{font-size:clamp(24px,3.6vw,36px);margin-bottom:24px}
-.mg-note{font-size:13px;line-height:1.9;color:var(--muted);margin-top:14px}
+.mg-note{margin-top:14px}
 .mg-error{color:#e89483;margin-top:12px}
 html[data-theme=light] .mg-error{color:#a8321f}
 
@@ -35,18 +35,18 @@ html[data-theme=light] .mg-error{color:#a8321f}
 .mg-evidence{margin:0;padding-inline-start:20px;display:grid;gap:10px;color:var(--body);line-height:1.8}
 .mg-evidence li::marker{color:var(--flamingo)}
 
-.mg-card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,26px);background:var(--surface);margin-block-end:16px;min-inline-size:0}
+.mg-card{margin-block-end:16px;min-inline-size:0}
 .mg-card h3{font-size:17px;margin-bottom:12px}
 .mg-card p{color:var(--body);line-height:1.9}
 .mg-firm{color:var(--muted);margin-inline-start:6px}
 .mg-status.is-approved{border-color:color-mix(in srgb,var(--mint) 60%,transparent)}
 .mg-status.is-rejected{border-color:color-mix(in srgb,#e89483 50%,transparent)}
-.mg-status .button{margin-top:12px;min-block-size:44px}
+.mg-status .button{margin-top:12px}
 .mg-form{display:flex;flex-direction:column;gap:14px;max-inline-size:560px}
 .mg-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--body)}
 .mg-form :is(input,select){min-block-size:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--white);font-size:16px;min-inline-size:0;max-inline-size:100%}
 .mg-form input[type=file]{padding:8px 0;border:0;background:transparent}
-.mg-form .button{align-self:flex-start;min-block-size:44px}
+.mg-form .button{align-self:flex-start}
 .mg-checklist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
 .mg-checklist li{display:flex;align-items:center;gap:10px;color:var(--body)}
 .mg-checklist li::before{content:'';flex:none;inline-size:18px;block-size:18px;border-radius:50%;border:2px solid var(--line)}
@@ -56,7 +56,6 @@ html[data-theme=light] .mg-error{color:#a8321f}
 .mg-items li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border-block-end:1px solid var(--line);padding-block:6px;font-size:14px;color:var(--body)}
 .mg-items small{color:var(--muted)}
 .mg-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.mg-actions .button{min-block-size:44px}
 .mg-faq{border-block-end:1px solid var(--line);padding-block:14px}
 .mg-faq summary{cursor:pointer;color:var(--white);min-block-size:44px;display:flex;align-items:center}
 .mg-faq p{color:var(--body);line-height:1.9;margin-top:8px}
@@ -123,17 +122,12 @@ html[data-theme=light] .mg-error{color:#a8321f}
 .mg-drop.has-file{border-style:solid;border-color:var(--mint)}
 .mg-drop:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
 .mg-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;inline-size:100%;block-size:100%;min-block-size:0!important;padding:0!important;border:0!important}
-.mg-drop-button{margin-top:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;color:#04140c;background:var(--mint)}
+.mg-drop-button{margin-top:6px}
 .mg-items li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 
 .mg-status-firm{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--white);background:color-mix(in srgb,var(--flamingo) 14%,transparent);border:1px solid color-mix(in srgb,var(--flamingo) 40%,transparent)}
 .mg-evidence-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
 .mg-evidence-forms .mg-form{max-inline-size:none;margin:0}
-.mg-btn-remove,.mg-btn-ghost{min-block-size:36px;padding:6px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;background:transparent}
-.mg-btn-remove{color:#e89483;border:1px solid color-mix(in srgb,#e89483 45%,transparent)}
-.mg-btn-remove:hover{background:color-mix(in srgb,#e89483 12%,transparent)}
-.mg-btn-ghost{min-block-size:44px;padding-inline:18px;color:var(--body);border:1px solid var(--line)}
-.mg-btn-ghost:hover{color:var(--white);border-color:var(--body)}
-html[data-theme=light] .mg-btn-remove{color:#a8321f;border-color:#a8321f55}
+.mg-btn-remove,.mg-btn-ghost{cursor:pointer}
 :is(.mg-btn-remove,.mg-btn-ghost):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 :is(.mg-btn-remove,.mg-btn-ghost):disabled{opacity:.5;cursor:default}

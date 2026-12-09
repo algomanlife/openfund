@@ -452,6 +452,23 @@
         ],
         "scope": "active"
       }
+    },
+    {
+      "id": "ds-card-ds-chip",
+      "item": "The opt-in `.ds-card` and `.ds-chip` primitives in `apps/web-react/src/styles/design-system.css`",
+      "kind": "code",
+      "status": "retired",
+      "retiredSince": "2026-12-08",
+      "replacement": "UIkit `uk-card` and `uk-label`, themed with the same tokens (ADR 0081, docs/design/UIKIT.md)",
+      "note": "Owner decision 2026-12-08: the website and Backstage move onto UIkit. The other design-system primitives stay.",
+      "gate": {
+        "files": [],
+        "text": [
+          "\\.ds-(card|chip)\\s*[{,:]",
+          "className=[^>\\n]*\\bds-(card|chip)\\b"
+        ],
+        "scope": "active"
+      }
     }
   ]
 }

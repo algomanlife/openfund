@@ -36,11 +36,11 @@ export default function CertificateVerificationPage() {
         <h1>{t('verification')}</h1>
         <p>{t('verificationIntro')}</p>
       </header>
-      <form className="of-certificate-lookup of-cert-panel" onSubmit={submit} role="search">
+      <form className="of-certificate-lookup uk-card uk-card-default uk-card-body of-cert-panel" onSubmit={submit} role="search">
         <label htmlFor="certificate-serial">{t('serial')}</label>
         <div className="of-cert-lookup-row">
-          <input id="certificate-serial" dir="ltr" required pattern="[a-fA-F0-9]{32}" maxLength={32} value={serial} onChange={e => setSerial(e.target.value)} autoComplete="off" spellCheck={false} aria-describedby="certificate-serial-hint" placeholder="0123456789abcdef0123456789abcdef" />
-          <button className="button" disabled={pending}>{t('verify')}</button>
+          <input className="uk-input" id="certificate-serial" dir="ltr" required pattern="[a-fA-F0-9]{32}" maxLength={32} value={serial} onChange={e => setSerial(e.target.value)} autoComplete="off" spellCheck={false} aria-describedby="certificate-serial-hint" placeholder="0123456789abcdef0123456789abcdef" />
+          <button className="uk-button uk-button-primary button" disabled={pending}>{t('verify')}</button>
         </div>
         <small id="certificate-serial-hint">{t('serialHint')}</small>
       </form>
@@ -52,7 +52,7 @@ export default function CertificateVerificationPage() {
             <h2>{heading}</h2>
             <p>{body}</p>
             {result.status === 'revoked' && <dl className="of-certificate-details"><div><dt>{t('serial')}</dt><dd><bdi dir="ltr">{result.serial}</bdi></dd></div><div><dt>{t('revokedOn')}</dt><dd>{date(result.revokedAt)}</dd></div></dl>}
-            {result.status === 'unavailable' && <button type="button" className="button of-cert-retry" onClick={() => setAttempt(n => n + 1)}>{t('retry')}</button>}
+            {result.status === 'unavailable' && <button type="button" className="uk-button uk-button-primary button of-cert-retry" onClick={() => setAttempt(n => n + 1)}>{t('retry')}</button>}
           </div>
         </div>}
         {result?.status === 'valid' && result.certificate && <CertificatePreview certificate={result.certificate} locale={locale} />}
