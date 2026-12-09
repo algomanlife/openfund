@@ -8,15 +8,12 @@ name: Dependency review
 #
 # It complements, not replaces, the report-only `npm audit` job in ci.yml
 # (which reports advisories already present on the branch) and Dependabot
-# alerts. Not a required check yet: promote it in the main-branch ruleset once
-# it has run cleanly for a while. See docs/development/REPOSITORY_SECURITY.md.
+# alerts. It runs on every pull request (a diff without dependency changes
+# passes in seconds), so `main` can list it as a required status check. See
+# docs/development/REPOSITORY_SECURITY.md.
 
 on:
   pull_request:
-    paths:
-      - '**/package.json'
-      - '**/package-lock.json'
-      - '.github/workflows/**'
 
 permissions:
   contents: read
