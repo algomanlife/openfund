@@ -36,6 +36,8 @@ html[data-theme=light] :is(.tl-hero,.tl-section){--tl-neon-a:#a5127f;--tl-neon-b
 :is(.tl-hero,.tl-section) .text-link{min-block-size:44px}
 .tl-big{font:600 clamp(32px,5vw,48px)/1.2 var(--ds-font-numeric);color:var(--white)}
 .tl-card{min-inline-size:0}
+/* the league cards keep their own phone-friendly padding (the neon prize wall needs the width) */
+.tl-card.uk-card-body{padding:clamp(18px,3vw,28px)}
 .tl-card h3{font-size:18px;margin-block:12px 8px}
 .tl-card p{color:var(--body);line-height:1.9}
 
