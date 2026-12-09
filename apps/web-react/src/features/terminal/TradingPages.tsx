@@ -177,8 +177,8 @@ function useAccountAdapter(product: Product, context: any) {
 const QUICK_TRADE_MARKUP = `
 <div class="qt-bar" dir="ltr">
   <span class="qt-meta"><span class="qt-mode" id="qt-mode"></span><span class="qt-px" id="qt-px" aria-live="off"></span></span>
-  <button type="button" class="qt-btn short" id="qt-sell" aria-expanded="false" aria-controls="qt-panel" data-i18n="qt.sell">Sell</button>
-  <button type="button" class="qt-btn long" id="qt-buy" aria-expanded="false" aria-controls="qt-panel" data-i18n="qt.buy">Buy</button>
+  <button type="button" class="uk-button uk-button-default qt-btn short" id="qt-sell" aria-expanded="false" aria-controls="qt-panel" data-i18n="qt.sell">Sell</button>
+  <button type="button" class="uk-button uk-button-default qt-btn long" id="qt-buy" aria-expanded="false" aria-controls="qt-panel" data-i18n="qt.buy">Buy</button>
 </div>
 <div class="qt-panel" id="qt-panel" role="group" aria-labelledby="qt-title" hidden>
   <div class="qt-head">
@@ -188,10 +188,10 @@ const QUICK_TRADE_MARKUP = `
   <label class="qt-field"><span data-i18n="qt.amount">Amount (USD)</span>
     <input class="uk-input uk-form-small" id="qt-amount" type="text" inputmode="decimal" autocomplete="off" dir="ltr"></label>
   <div class="qt-chips" id="qt-chips" role="group">
-    <button type="button" data-pct="25">25%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="100">100%</button>
+    <button type="button" class="uk-button uk-button-default uk-button-small" data-pct="25">25%</button><button type="button" class="uk-button uk-button-default uk-button-small" data-pct="50">50%</button><button type="button" class="uk-button uk-button-default uk-button-small" data-pct="100">100%</button>
   </div>
   <label class="qt-field"><span><span data-i18n="lev">Leverage</span> <b id="qt-lev-val" dir="ltr"></b></span>
-    <input id="qt-lev" type="range" min="1" max="100" step="1" value="1"></label>
+    <input class="uk-range" id="qt-lev" type="range" min="1" max="100" step="1" value="1"></label>
   <dl class="qt-stats">
     <div><dt data-i18n="ac.available">Available</dt><dd id="qt-avail" class="num">—</dd></div>
     <div><dt data-i18n="of.size">Size</dt><dd id="qt-size" class="num">—</dd></div>
@@ -211,7 +211,7 @@ function workspaceMarkup(locale: AppLocale) {
   compact.setAttribute("aria-label", pick(locale, 'نمایش‌های محیط کار', 'Workspace views'));
   /* two groups on one line: the chart's views, then the trading views
      (book, order, account activity); short labels so nothing wraps */
-  const view = ([id, fa, en]: string[]) => `<button type="button" data-workspace-view="${id}" aria-pressed="${id === "chart"}" data-fa="${fa}" data-en="${en}">${en}</button>`;
+  const view = ([id, fa, en]: string[]) => `<button type="button" class="uk-button uk-button-default uk-button-small" data-workspace-view="${id}" aria-pressed="${id === "chart"}" data-fa="${fa}" data-en="${en}">${en}</button>`;
   compact.innerHTML = [
     ["chart", "نمودار", "Chart"], ["funding", "فاندینگ", "Funding"], ["details", "جزئیات", "Details"], ["news", "اخبار", "News"],
   ].map(view).join("") + '<span class="workspace-views-sep" aria-hidden="true"></span>' + [

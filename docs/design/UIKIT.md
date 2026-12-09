@@ -197,5 +197,15 @@ The trading workspace frame links the same built `uikit.css` (layer order
 `openfund-reset, base, uikit, vela`) and `workspace.css` maps the terminal
 palette onto the `--ds-*` tokens. Order fields are `uk-input uk-form-small`,
 account tables are `uk-table`, dialog and row actions are `uk-button`
-(`uk-button-small` in table rows, `uk-button-danger` for cancel). Segmented
-order controls and panel tabs keep their own rules.
+(`uk-button-small` in table rows, `uk-button-danger` for cancel). Every other
+frame control is UIkit as well: tab strips are `uk-button-text`, Long/Short and
+quick-trade Buy/Sell are `uk-button-default`, segmented order controls and
+chips (order type, leverage presets, size mode, percentages, market
+categories, funding ranges, phone view switcher) are
+`uk-button uk-button-default uk-button-small`, sliders are `uk-range`, selects
+are `uk-select uk-form-small`. A zero-specificity `:where()` rule in
+`workspace.css` keeps the frame's compact metrics, so the control rules in
+`terminal.css` still decide borders, padding and the selected state. Legacy
+code that rewrites `className` must keep the UIkit classes. `npm run
+test:uikit` fails on any frame control without one; only the hidden legacy top
+bar and the position overlay handles drawn on the Vela chart stay outside.

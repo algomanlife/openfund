@@ -167,6 +167,34 @@ test('the trading workspace frame loads UIkit and uses its controls (ADR 0082)',
   assert.doesNotMatch(js, /<button class="act-btn/, 'row actions are UIkit buttons')
 })
 
+/* Every control of the trading frame carries a UIkit class: the static
+   markup, the quick-trade panel and mobile view switcher built in
+   TradingPages.tsx, and the controls the legacy scripts create. Excluded:
+   the hidden legacy top bar (the React shell owns navigation) and the
+   position overlay handles drawn on the Vela chart (ADR 0082). */
+test('every trading frame control is a UIkit control', () => {
+  const CONTROL = /<(button|input|select|textarea|table)\b((?:[^>]|=>)*?)>/g
+  const bare = (label, src) => [...src.matchAll(CONTROL)]
+    .filter(m => !/type=["']hidden["']/.test(m[2]) && !/\buk-[a-z]/.test(m[2]))
+    .map(m => `${label}:${src.slice(0, m.index).split('\n').length} <${m[1]}${m[2].slice(0, 60)}`)
+  const body = read('src/pages/terminal-body.html').replace(/<header class="topnav">[\s\S]*?<\/header>/, '')
+  const pages = read('src/features/terminal/TradingPages.tsx')
+  const quick = pages.slice(pages.indexOf('const QUICK_TRADE_MARKUP'), pages.indexOf('function workspaceMarkup'))
+  const views = pages.slice(pages.indexOf('function workspaceMarkup'), pages.indexOf('compact.innerHTML'))
+  const terminal = read('public/legacy/terminal.js').split('\n').filter(l => !/pos-(rr|risk)-/.test(l)).join('\n')
+  const missing = [
+    ...bare('terminal-body.html', body), ...bare('quick trade', quick), ...bare('workspace views', views),
+    ...bare('terminal.js', terminal), ...bare('market-funding.js', read('public/legacy/market-funding.js')),
+  ]
+  assert.deepEqual(missing, [], 'trading frame controls without a UIkit class')
+  /* legacy code that resets className must keep the UIkit classes */
+  for (const [file, src] of [['terminal.js', terminal], ['market-depth.js', read('public/legacy/market-depth.js')]])
+    for (const m of src.matchAll(/(\w+|\$\('[\w-]+'\))\.className = '((?:submit|mkt-tab-go|mkt-tab-x|mkt-tab-add)\b[^']*)'/g))
+      assert.fail(`${file}: ${m[1]}.className = '${m[2]}' drops the UIkit classes`)
+  for (const [file, kind] of [['terminal.js', /go\.className = 'uk-button/], ['market-depth.js', /denomination\.className = "uk-select/]])
+    assert.match(read('public/legacy/' + file), kind)
+})
+
 test('no page defines its own card, button, label or field', () => {
   const found = new Set()
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !OUTSIDE.some(r => r.test(f)))) {

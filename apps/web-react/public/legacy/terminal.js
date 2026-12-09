@@ -524,14 +524,14 @@ function mktTabsRender(){
     const item = document.createElement('div');
     item.className = 'mkt-tab' + (i === mktTabs.active ? ' on' : '');
     const go = document.createElement('button');
-    go.type = 'button'; go.className = 'mkt-tab-go';
+    go.type = 'button'; go.className = 'uk-button uk-button-text mkt-tab-go';
     go.setAttribute('aria-pressed', String(i === mktTabs.active));
     go.innerHTML = `<span class="cur-ic">${iconHTML(tab.symbol)}</span><b dir="ltr">${esc(tab.symbol.replace('/', ''))}</b><small dir="ltr">${esc(tfShort(tab.tf))}</small>`;
     go.addEventListener('click', () => mktTabsActivate(i));
     item.append(go);
     if (mktTabs.list.length > 1) {
       const x = document.createElement('button');
-      x.type = 'button'; x.className = 'mkt-tab-x';
+      x.type = 'button'; x.className = 'uk-icon-button mkt-tab-x';
       x.setAttribute('aria-label', t('mtab.close') + ' ' + tab.symbol);
       x.innerHTML = '<svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
       x.addEventListener('click', e => { e.stopPropagation(); mktTabsClose(i); });
@@ -541,7 +541,7 @@ function mktTabsRender(){
   });
   if (mktTabs.list.length < MKT_TABS_MAX) {
     const add = document.createElement('button');
-    add.type = 'button'; add.className = 'mkt-tab-add';
+    add.type = 'button'; add.className = 'uk-icon-button mkt-tab-add';
     add.setAttribute('aria-label', t('mtab.new'));
     add.title = add.getAttribute('aria-label');
     add.innerHTML = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -890,7 +890,7 @@ function renderCats(){
   for (const m of board.meta.values()) counts[m.group] = (counts[m.group] || 0) + 1;
   const cats = [['all','cat.all'],['crypto','cat.crypto'],['forex','cat.forex'],['stocks','cat.stocks'],['indices','cat.indices'],['commodities','cat.commodity']];
   $('dd-cats').innerHTML = cats.map(([id, key]) =>
-    `<button data-cat="${id}" class="${S.ddCategory === id ? 'active' : ''}">${t(key)}${counts[id] != null ? ' <i>' + counts[id] + '</i>' : ''}</button>`).join('');
+    `<button type="button" data-cat="${id}" class="uk-button uk-button-default uk-button-small${S.ddCategory === id ? ' active' : ''}">${t(key)}${counts[id] != null ? ' <i>' + counts[id] + '</i>' : ''}</button>`).join('');
 }
 $('dd-cats').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
@@ -1137,7 +1137,7 @@ function setSide(side){
   $('side-short').classList.toggle('active', side === 'short');
   $('side-long').setAttribute('aria-pressed', String(side === 'long'));
   $('side-short').setAttribute('aria-pressed', String(side === 'short'));
-  $('submit-order').className = 'submit ' + side;
+  $('submit-order').className = 'uk-button uk-button-primary submit ' + side;
   $('submit-order').textContent = t(side === 'long' ? 'submit.long' : 'submit.short');
   computeForm();
 }
@@ -1594,7 +1594,7 @@ $('submit-order').addEventListener('click', async () => {
   $('review-body').innerHTML = `<dl class="review-list">` +
     rows.map(([k, v, tech, cls]) => `<div><dt>${esc(k)}</dt><dd class="${tech ? 'num' : ''}${cls ? ' ' + cls : ''}">${tech ? `<bdi dir="ltr">${esc(v)}</bdi>` : esc(v)}</dd></div>`).join('') +
     `</dl>${SZ.mode === 'quantity' && preview && exactInput('of-qty') && Number(preview.quantity) !== Number(exactInput('of-qty')) ? `<p class="review-note size-diff">${esc(L('اندازهٔ نهایی را موتور از کولترال، اهرم و قیمت ورود و دقت نماد محاسبه می‌کند؛ مقدار پیش‌نمایش سرور همان چیزی است که ارسال می‌شود.', 'The engine derives the final quantity from collateral, leverage, entry price and symbol precision; the server-preview quantity is what will be submitted.'))}</p>` : ''}<p class="review-note"><b>${esc(t('rv.exec'))}:</b> ${esc(L('برآورد شبیه‌سازی؛ نتیجهٔ اجرا قطعی نیست','Simulation estimate; execution may differ'))}</p>`;
-  $('review-confirm').className = 'submit ' + req.side;
+  $('review-confirm').className = 'uk-button uk-button-primary submit ' + req.side;
   $('review-dialog').showModal();
   pendingOrder = { req, provider: tp };
 });
@@ -1743,7 +1743,7 @@ function qtRender(){
   else if (QT.status){ err.textContent = QT.status.text; err.className = 'qt-err' + (QT.status.ok ? ' ok' : ''); err.hidden = false; }
   else err.hidden = true;
   const submit = $('qt-submit');
-  submit.className = 'submit ' + QT.side;
+  submit.className = 'uk-button uk-button-primary submit ' + QT.side;
   submit.textContent = QT.busy ? t('qt.sending') : t(QT.side === 'long' ? 'qt.submitLong' : 'qt.submitShort');
   submit.disabled = QT.busy || !!blocker || !(collateral > 0);
   submit.setAttribute('aria-busy', String(QT.busy));
@@ -2486,7 +2486,7 @@ const __rowTpl = document.createElement('template');
 function patchBody(tb, html){
   if (!tb || tb.__ofHtml === html) return;
   tb.__ofHtml = html;
-  __rowTpl.innerHTML = '<table><tbody>' + html + '</tbody></table>';
+  __rowTpl.innerHTML = '<table class="uk-table"><tbody>' + html + '</tbody></table>';
   const next = __rowTpl.content.querySelector('tbody').rows, cur = tb.rows;
   const same = cur.length === next.length && Array.prototype.every.call(next, (r, i) =>
     r.dataset.key && cur[i].dataset.key === r.dataset.key && cur[i].cells.length === r.cells.length);
@@ -2802,7 +2802,7 @@ function openSltpDialog(p){
   $('sltp-meta').innerHTML =
     `<bdi dir="ltr" class="sltp-sym">${esc(m.symbol || p.market)}</bdi>` +
     `<span class="sltp-side ${side === 'long' ? 'up' : 'down'}">${esc(t(side === 'long' ? 'rv.side.long' : 'rv.side.short'))}</span>` +
-    `<button type="button" class="sltp-id" id="sltp-copy-id" title="${esc(String(p.id))}" aria-label="${esc(L('کپی شناسهٔ موقعیت', 'Copy position ID') + ' ' + p.id)}"><bdi dir="ltr">#${esc(shortId(p.id))}</bdi></button>`;
+    `<button type="button" class="uk-button uk-button-text sltp-id" id="sltp-copy-id" title="${esc(String(p.id))}" aria-label="${esc(L('کپی شناسهٔ موقعیت', 'Copy position ID') + ' ' + p.id)}"><bdi dir="ltr">#${esc(shortId(p.id))}</bdi></button>`;
   $('sltp-hint').innerHTML = `${esc(t('rk.entry'))}: <bdi dir="ltr" class="num">${esc(fmt.price(p.entry, d))}</bdi>`;
   /* show stored levels exactly as stored (no reformatting / rounding) */
   $('sltp-sl').value = p.sl != null && p.sl !== '' ? String(p.sl) : '';
