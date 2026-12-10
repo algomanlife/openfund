@@ -92,3 +92,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0083 — Open Oracle: quorum outlier exclusion (GAACP-v3) and the load-test review](0083-open-oracle-quorum-outliers-and-load-review.md)
 - [0084 — Soft launch before the commercial launch](0084-soft-launch-before-commercial-launch.md)
 - [0085 — Public service status page](0085-public-service-status-page.md)
+- [0086 — Outside status check from a second region (Ohio)](0086-status-probe-in-a-second-region.md)

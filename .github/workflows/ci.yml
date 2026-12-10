@@ -122,6 +122,9 @@ jobs:
           npm --prefix apps/backstage ci
           npm --prefix apps/backstage run build
           npm --prefix apps/backstage test
+      - name: Status probe service (ADR 0086)
+        working-directory: .
+        run: npm run test:status-probe
       - name: Vendored DePay widget matches its generated SRI manifest
         working-directory: .
         run: node scripts/upstream/vendor-depay-widgets.mjs

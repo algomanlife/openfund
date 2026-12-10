@@ -3,7 +3,9 @@
 - Status: Requested by the owner (2026-12-10). Implemented on
   `agent/claude/service-status-page`. Not merged, released or deployed.
 - Related: [ADR 0084](0084-soft-launch-before-commercial-launch.md) (soft
-  launch), [operations: alerts](../operations/README.md#alerts-gap).
+  launch), [operations: alerts](../operations/README.md#alerts-gap),
+  [ADR 0086](0086-status-probe-in-a-second-region.md) (a second outside
+  check, from Ohio).
 
 ## Context
 

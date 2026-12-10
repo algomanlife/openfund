@@ -8,6 +8,7 @@
       { "path": "apps/open-trade/", "role": "Open Trade Electron desktop app, packaging and acceptance" },
       { "path": "apps/open-chart-app/", "role": "Open Chart Electron desktop app (the site's Open Chart page in a sandboxed window)" },
       { "path": "apps/backstage/", "role": "Owner operations console plus Directus schema utilities" },
+      { "path": "apps/status-probe/", "role": "Outside status check from Ohio for the service status page (separate Render region)" },
       { "path": "apps/terminal/", "role": "Ownership boundary for the terminal (no separate service)" },
       { "path": "apps/web/", "role": "Ownership boundary for the public web (not deployed alone)" }
     ] },
@@ -21,6 +22,7 @@
       { "path": "packages/openfund-commission/", "role": "Trading-commission schedule shared by the engine and the Rulebook" },
       { "path": "packages/openfund-certificates/", "role": "Certificate drawing shared by the browser and the server image recorded on chain" },
       { "path": "packages/site-search/", "role": "Search normalization, matching and query masking shared by the site and the backend" },
+      { "path": "packages/status-probe/", "role": "Per-minute outside website check shared by Backstage and the Ohio status probe" },
       { "path": "packages/openfund-protocol/", "role": "Dormant protocol source and provenance" },
       { "path": "packages/open-oracle/", "role": "Open Oracle: multi-source pricing service (Gains, Hyperliquid, GMX, dYdX, Lighter), research protocol and live acceptance" },
       { "path": "packages/openfund-chain-records/", "role": "Soulbound certificate NFTs and the public trade ledger on Arbitrum Sepolia (Solidity, Foundry)" }

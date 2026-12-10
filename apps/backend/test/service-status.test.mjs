@@ -11,7 +11,7 @@ import { createServer } from 'node:http'
 import express from 'express'
 import pg from 'pg'
 import { recordSample, readStatus, createStatusMonitor, deriveProduct, normalizeSample, httpProbe, serviceStatusRoutes,
-  backstageResults, statusOrigin, closeSilentIncidents, pruneStatus, STATUS_COMPONENTS, minuteOf } from '../service-status.js'
+  backstageResults, ohioProbeResults, statusOrigin, closeSilentIncidents, pruneStatus, STATUS_COMPONENTS, minuteOf } from '../service-status.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 })
@@ -93,14 +93,23 @@ test('the monitor checks components, derives products and imports Backstage resu
     database: async () => ({ state: 'up', latencyMs: 1 }), 'market-data': async () => ({ state: 'down', reason: 'no_fresh_prices' }),
     'open-oracle': async () => { throw new Error('boom 10.1.2.3') },
   }
-  /* Backstage saw the public site down for the two minutes before this pass */
-  const external = async () => [
+  /* Backstage saw the public site down for the two minutes before this pass;
+     each outside checker may only report its own component */
+  const backstage = async () => [
     { component: 'public-access', minute: new Date(BASE - 2 * MIN).toISOString(), state: 'down', reason: 'http_502' },
     { component: 'public-access', minute: new Date(BASE - MIN).toISOString(), state: 'down', reason: 'http_502' },
     { component: 'public-access', minute: new Date(BASE).toISOString(), state: 'up', latencyMs: 80 },
     { component: 'website', minute: new Date(BASE).toISOString(), state: 'down' }, /* not an external component: ignored */
     { component: 'public-access', minute: 'yesterday', state: 'down' },
+    { component: 'public-access-us', minute: new Date(BASE).toISOString(), state: 'down' }, /* Ohio's component: ignored from Backstage */
   ]
+  /* the Ohio probe saw the whole outage too, and a failing checker does not stop the others */
+  const ohio = async () => [
+    { component: 'public-access-us', minute: new Date(BASE - MIN).toISOString(), state: 'down', reason: 'timeout' },
+    { component: 'public-access-us', minute: new Date(BASE).toISOString(), state: 'up', latencyMs: 140 },
+    { component: 'public-access', minute: new Date(BASE - 3 * MIN).toISOString(), state: 'down' }, /* Backstage's component: ignored from Ohio */
+  ]
+  const external = { broken: async () => { throw new Error('nope') }, backstage, ohio }
   const monitor = createStatusMonitor({ pool, probes, external, now: () => clock, log: { warn() {}, error() {} } })
   const samples = await monitor.pass()
   assert.equal(samples['open-oracle'].state, 'down')
@@ -114,6 +123,8 @@ test('the monitor checks components, derives products and imports Backstage resu
   const rows = (await pool.query(`SELECT component, state, source FROM service_status_samples ORDER BY component, minute`)).rows
   assert.deepEqual(rows.filter(r => r.component === 'public-access').map(r => r.state), ['down', 'down', 'up'])
   assert.ok(rows.filter(r => r.component === 'public-access').every(r => r.source === 'external'))
+  assert.deepEqual(rows.filter(r => r.component === 'public-access-us').map(r => r.state), ['down', 'up'])
+  assert.ok(rows.filter(r => r.component === 'public-access-us').every(r => r.source === 'external'))
   assert.equal(rows.find(r => r.component === 'website').source, 'internal')
   const incident = (await pool.query(`SELECT started_at, ended_at FROM service_status_incidents WHERE component='public-access'`)).rows[0]
   assert.equal(incident.started_at.getTime(), BASE - 2 * MIN)
@@ -251,4 +262,27 @@ test('Backstage results are read with the service token; origins must be bare ht
   assert.equal(statusOrigin('', 'X'), null)
   for (const bad of ['http://backstage.example.com', 'https://u:p@b.example.com', 'https://b.example.com/path'])
     assert.throws(() => statusOrigin(bad, 'X'))
+})
+
+test('the Ohio probe is read over https from its Render host name with its own token', async () => {
+  const seen = []
+  const fetchImpl = async (url, init) => { seen.push([String(url), init.headers.Authorization, init.redirect]); return new Response(JSON.stringify({ probes: [{ component: 'public-access-us' }] })) }
+  const read = ohioProbeResults({ host: 'openfund-status-probe.onrender.com', token: 'p'.repeat(48), fetchImpl })
+  assert.deepEqual(await read(), [{ component: 'public-access-us' }])
+  assert.deepEqual(seen, [['https://openfund-status-probe.onrender.com/probes', `Bearer ${'p'.repeat(48)}`, 'error']])
+  const failing = ohioProbeResults({ host: 'probe.example.com', token: 'p'.repeat(48), fetchImpl: async () => new Response('', { status: 503 }) })
+  await assert.rejects(failing(), /ohio_probe_503/)
+  assert.equal(ohioProbeResults({ host: null, token: 'x' }), null)
+  assert.equal(ohioProbeResults({ host: 'probe.example.com', token: null }), null)
+  for (const bad of ['https://probe.example.com', 'probe.example.com/path', 'user@probe.example.com', 'localhost'])
+    assert.throws(() => ohioProbeResults({ host: bad, token: 'x' }), /host name/, bad)
+})
+
+test('the public view names where each outside check runs', async () => {
+  await clean()
+  const view = await readStatus(pool, { now: BASE })
+  const all = view.groups.flatMap(g => g.components)
+  assert.equal(all.find(c => c.id === 'public-access').checkedFrom, 'backstage')
+  assert.equal(all.find(c => c.id === 'public-access-us').checkedFrom, 'ohio')
+  assert.equal(all.find(c => c.id === 'website').checkedFrom, 'openfund')
 })

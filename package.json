@@ -34,6 +34,7 @@
     "docs:gates:test": "node --test scripts/docs/test/gates.test.mjs",
     "ops:news-coverage": "node scripts/ops/news-coverage-check.mjs",
     "docs:check": "npm run docs:status && npm run docs:readme && npm run docs:retired && npm run docs:fonts && npm run docs:gates:test && npm run docs:language && npm run docs:links && npm run docs:markdown && npm run docs:mermaid && npm run docs:required && npm run legal:licenses && npm run deps:check",
+    "test:status-probe": "npm --prefix apps/status-probe run build && npm --prefix apps/status-probe test",
     "test:charts": "node --test packages/openfund-charts/test/pine.test.mjs packages/openfund-charts/test/indicators.test.mjs",
     "bench:charts": "node --expose-gc packages/openfund-charts/bench/pine-bench.mjs",
     "test:footprint": "node --test packages/openfund-footprint/test/*.test.mjs",

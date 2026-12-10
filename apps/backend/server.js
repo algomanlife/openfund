@@ -82,7 +82,7 @@ import { adminAuth, adminActor } from './admin.js'
 import { requireStepUp } from './admin-auth.js'
 import { limiter, routeLimit, configureRateLimitStore, sweepRateLimits } from './rate-limit-store.js'
 import { configureAdminOperators, operatorAdminRoutes } from './admin-operators.js'
-import { createStatusMonitor, serviceStatusRoutes, httpProbe, backstageResults, statusOrigin, STATUS_COMPONENTS } from './service-status.js'
+import { createStatusMonitor, serviceStatusRoutes, httpProbe, backstageResults, ohioProbeResults, statusOrigin, STATUS_COMPONENTS } from './service-status.js'
 import { paymentWatcherHealth, notificationRelayHealth, chainRecordsHealth } from './worker-health.js'
 import { internalTokenGuard, sweepExpiredAuth } from './auth-hygiene.js'
 
@@ -1268,8 +1268,13 @@ const statusProbes = {}
     return h.state === 'running' ? { state: 'up' } : h.state === 'unknown' ? null : { state: 'down', reason: h.failing ? 'failing' : 'stale' }
   }
 }
-const statusExternal = backstageResults({ origin: statusOrigin(process.env.STATUS_BACKSTAGE_ORIGIN, 'STATUS_BACKSTAGE_ORIGIN'), token: process.env.ADMIN_API_TOKEN || null })
-const statusMonitored = new Set([...Object.keys(statusProbes), ...(statusExternal ? ['public-access'] : []),
+/* outside checks: Backstage (Frankfurt) and the status probe service (Ohio, ADR 0086) */
+const statusExternal = {
+  backstage: backstageResults({ origin: statusOrigin(process.env.STATUS_BACKSTAGE_ORIGIN, 'STATUS_BACKSTAGE_ORIGIN'), token: process.env.ADMIN_API_TOKEN || null }),
+  ohio: ohioProbeResults({ host: process.env.STATUS_PROBE_HOST || null, token: process.env.STATUS_PROBE_TOKEN || null }),
+}
+const statusMonitored = new Set([...Object.keys(statusProbes),
+  ...STATUS_COMPONENTS.filter(c => c.source === 'external' && statusExternal[c.from]).map(c => c.id),
   ...STATUS_COMPONENTS.filter(c => c.deps?.every(d => d in statusProbes)).map(c => c.id)])
 const statusMonitor = hasRole(region, 'http') && process.env.STATUS_MONITOR !== 'off'
   ? createStatusMonitor({ pool, probes: statusProbes, external: statusExternal }) : null

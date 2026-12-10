@@ -17,7 +17,7 @@ type Window = { uptimePct: number | null; coveragePct: number | null; downMinute
 type Day = { date: string; up: number; degraded: number; down: number }
 type Hour = { hour: string; up: number; degraded: number; down: number }
 interface Component {
-  id: string; dependsOn?: string[]; checkedFrom: 'openfund' | 'backstage'; monitored: boolean; state: State; reason: string | null
+  id: string; dependsOn?: string[]; checkedFrom: 'openfund' | 'backstage' | 'ohio'; monitored: boolean; state: State; reason: string | null
   latencyMs: number | null; checkedAt: string | null
   uptime: Record<RangeKey, Window>; days: Day[]; hours?: Hour[]
   recent?: { from: string; states: string; latencyMs: (number | null)[] }
@@ -193,7 +193,7 @@ export default function StatusPage() {
   const detail = (x: Row) => {
     const stats = latencyStats(x)
     const mine = status?.incidents.filter(i => i.component === x.id) ?? []
-    const from = x.dependsOn ? c.fromProducts : x.checkedFrom === 'backstage' ? c.fromBackstage : c.fromOpenfund
+    const from = x.dependsOn ? c.fromProducts : x.checkedFrom === 'backstage' ? c.fromBackstage : x.checkedFrom === 'ohio' ? c.fromOhio : c.fromOpenfund
     const st = x.monitored ? x.state : 'unmonitored'
     return <div className="of-status-detail">
       <p className="of-status-lead">{components[x.id] ? t(components[x.id].body) : null}</p>

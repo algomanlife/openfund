@@ -30,7 +30,8 @@ const RANK = { up: 0, degraded: 1, down: 2 }
 const REASON = /^[a-z0-9_]{1,40}$/
 
 /** Groups and components, in display order. `deps` marks a product derived
- *  from other components; `source: 'external'` is checked by Backstage. */
+ *  from other components; `source: 'external'` is checked from outside, by
+ *  `from`: Backstage (Frankfurt) or the status probe service (Ohio, ADR 0086). */
 export const STATUS_GROUPS = Object.freeze([
   { id: 'products', components: [
     { id: 'prop-terminal', deps: ['website', 'api', 'database', 'market-data', 'trading-engine'] },
@@ -41,7 +42,8 @@ export const STATUS_GROUPS = Object.freeze([
   ] },
   { id: 'platform', components: [
     { id: 'website' }, { id: 'api' }, { id: 'database' }, { id: 'cms' }, { id: 'backstage' },
-    { id: 'public-access', source: 'external' },
+    { id: 'public-access', source: 'external', from: 'backstage' },
+    { id: 'public-access-us', source: 'external', from: 'ohio' },
   ] },
   { id: 'data', components: [
     { id: 'market-data' }, { id: 'open-oracle' }, { id: 'trading-engine' }, { id: 'economic-calendar' },
@@ -143,7 +145,9 @@ export async function pruneStatus(pool, { now = Date.now() } = {}) {
 
 /** The monitor: `probes` maps a component id to an async function returning a
  *  sample, or null when the component is not monitored by this process.
- *  `external` returns imported results [{ component, minute, state, latencyMs, reason }]. */
+ *  `external` maps an outside checker (`backstage`, `ohio`) to a function that
+ *  returns its results [{ component, minute, state, latencyMs, reason }]; a
+ *  checker may only report the components it owns. */
 export function createStatusMonitor({ pool, probes, external = null, now = Date.now, intervalMs = MINUTE, log = console }) {
   let timer = null, running = null, lastPassAt = null, lastPruneAt = 0
   async function pass() {
@@ -157,15 +161,17 @@ export function createStatusMonitor({ pool, probes, external = null, now = Date.
     }))
     for (const c of STATUS_COMPONENTS.filter(c => c.deps)) samples[c.id] = deriveProduct(c.deps, samples)
     for (const [id, s] of Object.entries(samples)) if (s) await recordSample(pool, id, minute, s)
-    if (external) {
+    for (const [from, read] of Object.entries(external ?? {})) {
+      if (typeof read !== 'function') continue
       try {
-        for (const r of (await external()) ?? []) {
+        for (const r of (await read()) ?? []) {
           const at = Date.parse(r?.minute)
-          if (!KNOWN.has(r?.component) || STATUS_COMPONENTS.find(c => c.id === r.component).source !== 'external') continue
+          const def = KNOWN.has(r?.component) ? STATUS_COMPONENTS.find(c => c.id === r.component) : null
+          if (def?.source !== 'external' || def.from !== from) continue
           if (!Number.isFinite(at) || at > t + MINUTE || at < t - SAMPLE_RETENTION_HOURS * 3600_000) continue
           await recordSample(pool, r.component, minuteOf(at), r, { source: 'external' })
         }
-      } catch (e) { log.warn?.('[status] external results not imported', e?.message) }
+      } catch (e) { log.warn?.(`[status] ${from} results not imported`, e?.message) }
     }
     if (t - lastPruneAt > 3600_000) { lastPruneAt = t; await pruneStatus(pool, { now: t }) }
     lastPassAt = t
@@ -249,7 +255,7 @@ export async function readStatus(pool, { now = Date.now(), monitored = null } = 
     }
     const isMonitored = monitored ? monitored.has(def.id) : true
     return {
-      id: def.id, ...(def.deps ? { dependsOn: def.deps } : {}), checkedFrom: def.source === 'external' ? 'backstage' : 'openfund',
+      id: def.id, ...(def.deps ? { dependsOn: def.deps } : {}), checkedFrom: def.source === 'external' ? def.from : 'openfund',
       monitored: isMonitored,
       state: last ? last.state : 'unknown', reason: last?.reason ?? null, latencyMs: last?.latency_ms ?? null,
       checkedAt: last ? last.minute.toISOString() : null,
@@ -306,16 +312,26 @@ export function serviceStatusRoutes({ Router, pool, limit, monitored = () => nul
   return router
 }
 
-/** Backstage's own results, read with the service token both sides already share. */
-export function backstageResults({ origin, token, fetchImpl = fetch }) {
+/** An outside checker's results, read with its service token. */
+export function probeResults({ origin, path, token, name, fetchImpl = fetch }) {
   if (!origin || !token) return null
   return async () => {
-    const res = await fetchImpl(new URL('/status/probes', origin), { redirect: 'error', signal: AbortSignal.timeout(8000),
+    const res = await fetchImpl(new URL(path, origin), { redirect: 'error', signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${token}` } })
-    if (!res.ok) { await res.body?.cancel?.(); throw new Error(`backstage_${res.status}`) }
+    if (!res.ok) { await res.body?.cancel?.(); throw new Error(`${name}_${res.status}`) }
     const body = await res.json()
     return Array.isArray(body?.probes) ? body.probes.slice(0, 3000) : []
   }
+}
+
+/** Backstage's own results, read with the service token both sides already share. */
+export const backstageResults = ({ origin, token, fetchImpl }) => probeResults({ origin, path: '/status/probes', token, name: 'backstage', fetchImpl })
+
+/** The status probe service in Ohio (ADR 0086). Render gives its public host name. */
+export function ohioProbeResults({ host, token, fetchImpl }) {
+  if (!host || !token) return null
+  if (!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(host)) throw new Error('STATUS_PROBE_HOST must be a host name')
+  return probeResults({ origin: `https://${host}`, path: '/probes', token, name: 'ohio_probe', fetchImpl })
 }
 
 /** A credential-free https origin (http only for a local host), or null when unset. */

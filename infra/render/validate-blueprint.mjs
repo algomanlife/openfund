@@ -192,6 +192,18 @@ if (!api?.envVars?.some(v => v.key === 'VITE_DIRECTUS_HOST' && v.fromService?.en
 }
 const databaseRegion = databases.find(d => d.name === 'openfund-db')?.region
 for (const service of [api,cms]) if (!databaseRegion || service?.region !== databaseRegion) fail(`graph: ${service?.name} must share the database region for private connections`)
+/* ADR 0086: the outside status check runs in another region than the API, and the API imports it */
+const statusProbe = services.find(s => s.name === 'openfund-status-probe')
+if (statusProbe) {
+  if (!statusProbe.region || statusProbe.region === api?.region) fail('graph: openfund-status-probe must run in a different region from the API')
+  else ok(`graph: status probe in ${statusProbe.region}, API in ${api?.region}`)
+  const ref = key => api?.envVars?.find(v => v.key === key)?.fromService
+  if (ref('STATUS_PROBE_HOST')?.envVarKey !== 'RENDER_EXTERNAL_HOSTNAME' || ref('STATUS_PROBE_TOKEN')?.envVarKey !== 'STATUS_PROBE_TOKEN' ||
+      ref('STATUS_PROBE_HOST')?.name !== statusProbe.name || ref('STATUS_PROBE_TOKEN')?.name !== statusProbe.name)
+    fail('graph: the API must read STATUS_PROBE_HOST and STATUS_PROBE_TOKEN from openfund-status-probe')
+  if (!statusProbe.envVars?.some(v => v.key === 'STATUS_PROBE_TOKEN' && v.generateValue === true))
+    fail('graph: STATUS_PROBE_TOKEN must be generated on openfund-status-probe')
+}
 
 console.log('')
 if (problems.length) {

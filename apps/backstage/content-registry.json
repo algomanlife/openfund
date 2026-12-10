@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5542,
+    "uniqueRecords": 5545,
     "mappedCalls": 2446,
     "exceptions": 72,
     "validationFindings": 0,
@@ -1973,7 +1973,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3314,7 +3314,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 156,
+          "line": 157,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3716,14 +3716,14 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 102,
+          "line": 103,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5309,7 +5309,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7366,7 +7366,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9461,7 +9461,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 143,
+          "line": 144,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10659,7 +10659,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 81,
+          "line": 82,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10967,7 +10967,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 89,
+          "line": 90,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12239,7 +12239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 85,
+          "line": 86,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15165,7 +15165,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 107,
+          "line": 108,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15345,7 +15345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15806,7 +15806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 128,
+          "line": 129,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16260,7 +16260,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 144,
+          "line": 145,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16480,7 +16480,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 96,
+          "line": 97,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16927,7 +16927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 157,
+          "line": 158,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19243,7 +19243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20765,7 +20765,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21245,7 +21245,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22023,7 +22023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 149,
+          "line": 150,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29211,7 +29211,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 125,
+          "line": 126,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29298,7 +29298,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 138,
+          "line": 139,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29400,7 +29400,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 121,
+          "line": 122,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29809,6 +29809,26 @@
       ]
     },
     {
+      "key": "react.3dbab3f209b0d6da",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوهایو، آمریکا، از بیرون",
+      "en": "Ohio, US, from outside",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 75,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3dbd19646df8b91c",
       "namespace": "react",
       "area": "Website",
@@ -29941,7 +29961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30716,7 +30736,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 124,
+          "line": 125,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31063,7 +31083,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 146,
+          "line": 147,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32745,7 +32765,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 82,
+          "line": 83,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33239,7 +33259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34617,7 +34637,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 114,
+          "line": 115,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37711,7 +37731,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 105,
+          "line": 106,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38325,7 +38345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 112,
+          "line": 113,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40184,7 +40204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 142,
+          "line": 143,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44318,7 +44338,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46929,7 +46949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 157,
+          "line": 158,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47269,7 +47289,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 158,
+          "line": 159,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47785,7 +47805,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 100,
+          "line": 101,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49268,7 +49288,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 78,
+          "line": 79,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50844,7 +50864,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51642,7 +51662,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52564,7 +52584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 129,
+          "line": 130,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52985,7 +53005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 150,
+          "line": 151,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54248,7 +54268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 79,
+          "line": 80,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54696,7 +54716,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58387,6 +58407,26 @@
       ]
     },
     {
+      "key": "react.7c88310d8789dfa7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دسترسی عمومی از آمریکا",
+      "en": "Public access from the US",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 168,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7c8942f7216e9667",
       "namespace": "react",
       "area": "Website",
@@ -58666,7 +58706,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 145,
+          "line": 146,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58746,7 +58786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59213,7 +59253,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 148,
+          "line": 149,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61554,7 +61594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62054,7 +62094,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 132,
+          "line": 133,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62388,7 +62428,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62528,7 +62568,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 119,
+          "line": 120,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63075,7 +63115,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 116,
+          "line": 117,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63315,7 +63355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 92,
+          "line": 93,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65239,7 +65279,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 86,
+          "line": 87,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69380,7 +69420,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 84,
+          "line": 85,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69727,7 +69767,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70381,7 +70421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70902,7 +70942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 158,
+          "line": 159,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71477,7 +71517,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 83,
+          "line": 84,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71617,7 +71657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 80,
+          "line": 81,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72799,7 +72839,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 127,
+          "line": 128,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73281,7 +73321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 108,
+          "line": 109,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73950,7 +73990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74130,7 +74170,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 76,
+          "line": 77,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74724,7 +74764,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 113,
+          "line": 114,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77129,7 +77169,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77419,7 +77459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 137,
+          "line": 138,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77639,7 +77679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 131,
+          "line": 132,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78200,7 +78240,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 75,
+          "line": 76,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78247,7 +78287,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 87,
+          "line": 88,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80631,14 +80671,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 110,
+          "line": 111,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 123,
+          "line": 124,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83363,6 +83403,26 @@
       ]
     },
     {
+      "key": "react.b283ff9126e41e87",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وب‌سایت از دید یک سرویس جدا در منطقه‌ای دیگر (اوهایو، آمریکا).",
+      "en": "The website as seen from a separate service in another region (Ohio, US).",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 168,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b28968dc18df643c",
       "namespace": "react",
       "area": "Website",
@@ -83482,7 +83542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 165,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83543,7 +83603,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 156,
+          "line": 157,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85408,7 +85468,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 147,
+          "line": 148,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85810,7 +85870,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 115,
+          "line": 116,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88352,7 +88412,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89774,7 +89834,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90375,7 +90435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 118,
+          "line": 119,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90622,7 +90682,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 130,
+          "line": 131,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96825,7 +96885,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97359,7 +97419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 99,
+          "line": 100,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99432,7 +99492,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 165,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99466,7 +99526,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 120,
+          "line": 121,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100862,7 +100922,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 88,
+          "line": 89,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101537,7 +101597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 90,
+          "line": 91,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102412,7 +102472,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 97,
+          "line": 98,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102667,7 +102727,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 111,
+          "line": 112,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103822,7 +103882,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 139,
+          "line": 140,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103922,7 +103982,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 77,
+          "line": 78,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104683,7 +104743,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105604,7 +105664,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106491,7 +106551,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 122,
+          "line": 123,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107018,7 +107078,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 106,
+          "line": 107,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107185,7 +107245,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 104,
+          "line": 105,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107419,7 +107479,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110032,7 +110092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 109,
+          "line": 110,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110279,7 +110339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 98,
+          "line": 99,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110818,7 +110878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 103,
+          "line": 104,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110838,7 +110898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 117,
+          "line": 118,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111178,7 +111238,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 95,
+          "line": 96,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111318,7 +111378,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 94,
+          "line": 95,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111738,7 +111798,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 91,
+          "line": 92,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112232,7 +112292,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 133,
+          "line": 134,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112312,7 +112372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 93,
+          "line": 94,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116274,7 +116334,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 151,
+          "line": 152,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117651,7 +117711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
