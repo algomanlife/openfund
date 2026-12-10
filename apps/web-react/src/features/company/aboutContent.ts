@@ -197,7 +197,7 @@ export const aboutGraphics = {
   stats: {
     plans: text('published challenge plans', 'پلن چلنج منتشرشده'),
     languages: text('languages, right-to-left included', 'زبان، همراه با راست‌به‌چپ'),
-    documents: text('identity documents requested', 'مدرک هویتی درخواستی'),
+    documents: text('identity documents, never requested', 'مدرک هویتی؛ هرگز درخواست نمی‌شود'),
     passwords: text('account passwords stored', 'رمز عبور ذخیره‌شده'),
   },
   flow: {
