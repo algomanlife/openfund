@@ -13,6 +13,13 @@ html[data-theme=light] .of-globe-icon{stroke:#13664a}
   position:fixed;z-index:1000;width:320px;font-family:'Ubuntu',system-ui,sans-serif}
 html[data-theme=light] .of-language-panel{--lp-bg:#ffffff;--lp-fg:#0f1714;--lp-muted:#4f5f58;--lp-line:#0b2a1d1f;--lp-mint:#13664a;--lp-hover:#13664a10}
 .of-language-panel[dir=rtl]{font-family:'Dastkhat','Ubuntu',system-ui,sans-serif}
+/* the Persian and Arabic names and glyphs are always set in Dastkhat, the
+   site's only Persian/Arabic face, whatever the page language: in an LTR
+   panel the Ubuntu stack would draw them with Ubuntu's Arabic-script glyphs
+   (owner fix 2026-12-10) */
+.of-language-panel :is([lang=fa],[lang=ar]){font-family:'Dastkhat','Ubuntu',system-ui,sans-serif}
+/* a name in the other direction keeps its own direction but sits at the row's start, above its subtitle */
+.of-language-panel .of-language-names b{justify-self:start;max-inline-size:100%}
 .of-language-sheet{border:1px solid var(--lp-line);border-radius:14px;background:var(--lp-bg);color:var(--lp-fg);padding:12px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px #ffffff06 inset;
   transform-origin:top;animation:of-lp-in .22s cubic-bezier(.2,.8,.2,1) both}
 @keyframes of-lp-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
