@@ -118,8 +118,13 @@ export function createProviders({ seed = 11, stepMs = 250, volatility = 0.0002, 
         last_trade_price: fixed(p), daily_quote_token_volume: 1000, open_interest: 1, description: filler };
     }) })),
   };
-  const handlers = new Map(Object.entries(routes));
-  const call = (key, body) => handlers.get(key)?.(body);
+  // Compare the request key with the known routes instead of indexing by it,
+  // so a request can only reach a handler listed above.
+  const handlers = Object.entries(routes);
+  const call = (key, body) => {
+    for (const [name, handler] of handlers) if (name === key) return handler(body);
+    return undefined;
+  };
   const route = (source, path, body) => {
     if (source === 'hyperliquid') return call(`hyperliquid:${body?.type}`, body);
     if (source === 'dydx' && path.startsWith('/v4/candles/')) return routes['dydx:candles']();
