@@ -253,7 +253,9 @@ async function metrics(page) {
       await page.setViewportSize({width:1440,height:900});
       const standalone=(await tabGeometry(`${BASE}/fa/openchart`)).tabs;
       const {doc,tabs:inTerminal}=await tabGeometry(`${BASE}/fa/prop/openchart`);
-      const sameStyle=inTerminal.length===standalone.length&&inTerminal.every((t,i)=>JSON.stringify(t)===JSON.stringify(standalone[i]));
+      /* saved tabs carry over between the two pages (same origin), so compare
+         every tab with the standalone page's tab style, not the tab count */
+      const sameStyle=standalone.length>=3&&inTerminal.length>=3&&[...standalone,...inTerminal].every(t=>JSON.stringify(t)===JSON.stringify(standalone[0]));
       if(!sameStyle)console.error('Open Chart tabs differ',JSON.stringify({inTerminal,standalone}));
       check('Open Chart in the terminal: tab and close-button styles match the Open Chart page',sameStyle);
       check('Open Chart in the terminal: every close button sits inside its tab',inTerminal.every(t=>t.inside&&t.closeSize&&t.closeSize[0]===22));
