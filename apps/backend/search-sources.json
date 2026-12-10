@@ -573,6 +573,31 @@
       }
     },
     {
+      "path": "status",
+      "view": "status",
+      "icon": "status",
+      "title": {
+        "fa": "وضعیت سرویس‌ها",
+        "en": "Service status",
+        "ar": "حالة الخدمات",
+        "ru": "Статус сервисов",
+        "zh-CN": "服务状态",
+        "es": "Estado de los servicios",
+        "fr": "État des services",
+        "de": "Dienststatus"
+      },
+      "description": {
+        "fa": "وضعیت زنده و آپ‌تایم همهٔ سرویس‌ها.",
+        "en": "Live state and uptime of every service.",
+        "ar": "الحالة المباشرة ومدة التشغيل لكل خدمة.",
+        "ru": "Текущее состояние и аптайм каждого сервиса.",
+        "zh-CN": "每项服务的实时状态和可用率。",
+        "es": "Estado en vivo y disponibilidad de cada servicio.",
+        "fr": "État en direct et disponibilité de chaque service.",
+        "de": "Live-Zustand und Verfügbarkeit jedes Dienstes."
+      }
+    },
+    {
       "path": "terms",
       "view": "terms",
       "icon": null,

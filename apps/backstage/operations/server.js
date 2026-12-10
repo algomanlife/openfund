@@ -8,6 +8,7 @@ import { createContentApi } from './content.js'
 import { createCampaignsApi } from './campaigns.js'
 import { createBountyApi } from './bounty.js'
 import { createGuidesApi } from './guides.js'
+import { createSiteProbe, authorized } from './status-probes.js'
 
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
 const payoutHash = /^0x[a-f0-9]{64}$/i
@@ -438,7 +439,7 @@ async function json(req, limit = 8192) {
   throw fail(400, 'invalid_request')
 }
 
-export function createBackstage(config, { now = Date.now, audit = event => console.log(JSON.stringify(event)), contentFetch } = {}) {
+export function createBackstage(config, { now = Date.now, audit = event => console.log(JSON.stringify(event)), contentFetch, siteProbe = null } = {}) {
   const content = createContentApi({ cms: config.cms, token: config.contentToken, ...(contentFetch ? { fetchImpl: contentFetch } : {}) })
   /* `backend` is a hoisted function declaration below */
   const bounty = createBountyApi({ cms: config.cms, token: config.contentToken, ...(contentFetch ? { fetchImpl: contentFetch } : {}) })
@@ -567,6 +568,12 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
       /* release identity (public, like the site's /version): the release
          deployment refuses to finish until Backstage runs the released commit */
       if (req.method === 'GET' && path === '/health') return send(res, 200, { ok: true, commit: config.releaseCommit })
+      /* the outside check of the public website (ADR 0085), read by the backend
+         with the shared service token; nothing else is served on this path */
+      if (req.method === 'GET' && path === '/status/probes') {
+        if (!siteProbe || !authorized(req.headers.authorization, config.credential)) throw fail(404, 'not_found')
+        return send(res, 200, { probes: siteProbe.results() })
+      }
       if (req.headers.host !== new URL(config.origin).host || url.origin !== config.origin) throw fail(404, 'not_found')
       if (req.method === 'GET' && Object.hasOwn(staticFiles, path)) {
         const [file, contentType] = staticFiles[path]
@@ -947,7 +954,10 @@ export function createBackstage(config, { now = Date.now, audit = event => conso
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    createBackstage(loadConfig()).listen(Number(process.env.PORT || 8400), '0.0.0.0', () => console.log('Backstage is listening'))
+    const config = loadConfig()
+    const siteProbe = createSiteProbe({ backend: config.backend })
+    siteProbe.start()
+    createBackstage(config, { siteProbe }).listen(Number(process.env.PORT || 8400), '0.0.0.0', () => console.log('Backstage is listening'))
   } catch {
     console.error('Backstage configuration is incomplete or invalid')
     process.exitCode = 1

@@ -40,6 +40,7 @@ export const MEGA_ICONS: Record<string, string> = {
   /* a parachute dropping a parcel */
   airdrop: 'M4 10a8 6 0 0 1 16 0M4 10c1.5-1 3-1 4 0 1-1 2.6-1 4 0 1.4-1 3-1 4 0 1-1 2.5-1 4 0M4 10l7 8M20 10l-7 8M12 10v8M9.5 18h5v3h-5z',
   /* a contract page with a chain link */
+  status: 'M3 12h4l2-5 4 10 2-5h6M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18',
   'smart-contracts': 'M6 3h9l4 4v6M15 3v4h4M6 3v18h6M9 8h4M9 11h6M15.5 16.5l-1 1a2 2 0 0 0 2.8 2.8l1-1M18.5 18.5l1-1a2 2 0 0 0-2.8-2.8l-1 1M16 19l3-3',
   home: 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',
   /* terminal destinations */
@@ -91,13 +92,14 @@ export const MEGA_DESCRIPTIONS: Record<string, { en: string; fa: string }> = {
   airdrop: text('Gamified activity challenges for account holders, with cash rewards.', 'گیمیفیکیشن و چالش‌های فعالیت برای دارندگان حساب، همراه با جوایز نقدی.'),
   'open-bot': text('Automated trading: TradingView and Openfund chart alerts routed to your own DEX accounts.', 'معامله‌گری خودکار: هشدارهای TradingView و نمودار اوپن‌فاند به حساب‌های خودت در صرافی‌های غیرمتمرکز.'),
   'smart-contracts': text('Our contracts on Arbitrum Sepolia, open to verify.', 'قراردادهای ما روی Arbitrum Sepolia، قابل بررسی برای همه.'),
+  status: text('Live state and uptime of every service.', 'وضعیت زنده و آپ‌تایم همهٔ سرویس‌ها.'),
 }
 
 /** Resources sub-groups (routes must also be in the Resources list) */
 export const RESOURCE_SECTIONS: { id: string; label: { en: string; fa: string }; routes: string[] }[] = [
   { id: 'learn', label: text('Learn', 'یادگیری'), routes: ['learn', 'glossary', 'faq'] },
   { id: 'product', label: text('Product', 'محصول'), routes: ['apps', 'open-bot', 'tools', 'roadmap', 'developers'] },
-  { id: 'company', label: text('Company', 'شرکت'), routes: ['about', 'contact', 'certificate-verification'] },
+  { id: 'company', label: text('Company', 'شرکت'), routes: ['about', 'contact', 'certificate-verification', 'status'] },
   { id: 'security', label: text('Security', 'امنیت'), routes: ['bug-bounty', 'smart-contracts'] },
 ]
 

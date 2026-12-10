@@ -157,7 +157,8 @@
         "Eight locales (Persian and Arabic right-to-left), light and dark themes",
         "Server-written titles, descriptions, schema and link-preview banners for every page; real 404 pages in the solar-system theme",
         "Support reference lookup: read the submission and replies without a wallet; authenticated wallet inbox keeps replies",
-        "One catalog-derived Rulebook configurations block with unique contents and keyboard-focus targets"
+        "One catalog-derived Rulebook configurations block with unique contents and keyboard-focus targets",
+        "Public service status page: live state, uptime and incidents of every product and service, checked every minute"
       ]
     },
     {

@@ -2,9 +2,9 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5392,
+    "uniqueRecords": 5471,
     "mappedCalls": 2446,
-    "exceptions": 71,
+    "exceptions": 72,
     "validationFindings": 0,
     "reviewedExclusions": 51
   },
@@ -664,6 +664,19 @@
         ],
         "areas": [
           "contracts"
+        ]
+      },
+      {
+        "path": "/:locale/status",
+        "view": "status",
+        "collections": [
+          "ui_messages",
+          "pages",
+          "navigation_items",
+          "footer_links"
+        ],
+        "areas": [
+          "status"
         ]
       },
       {
@@ -1942,6 +1955,26 @@
           "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
           "line": 20,
           "page": "contracts",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.016a00b301f6c7a7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت‌های روی زنجیره را تأیید می‌کند.",
+      "en": "Confirms on-chain payments.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 80,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -3269,6 +3302,26 @@
       ]
     },
     {
+      "key": "react.03dc83a7615f7c8f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ترمینال معاملاتی پراپ",
+      "en": "Prop trading terminal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 65,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.03ef3a7bfb7cf3cf",
       "namespace": "react",
       "area": "Website",
@@ -3382,7 +3435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -3537,6 +3590,26 @@
       ]
     },
     {
+      "key": "react.04ccd55d49499747",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "${date}: ${up} دقیقه فعال، ${degraded} دقیقه با اختلال، ${down} دقیقه قطع",
+      "en": "${date}: ${up} min operational, ${degraded} min degraded, ${down} min down",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 33,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.04d0ec0850a0a900",
       "namespace": "react",
       "area": "Global Content",
@@ -3638,6 +3711,13 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 32,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 77,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -4052,6 +4132,26 @@
           "component": "apps/web-react/src/features/company/contactContent.ts",
           "line": 60,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.05f133df1cdd54cd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رفع شد",
+      "en": "Resolved",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 38,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -4617,7 +4717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 69,
+          "line": 70,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4657,7 +4757,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 65,
+          "line": 66,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5186,6 +5286,26 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.0824127cb0f346ce",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قیمت‌های زنده که مبنای اجرای سفارش‌اند.",
+      "en": "Live prices that drive order execution.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 76,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -7207,6 +7327,26 @@
       ]
     },
     {
+      "key": "react.0d182ef3e568ebe1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برنامهٔ وب که سرور اوپن‌فاند آن را ارائه می‌کند.",
+      "en": "The web application, served by the Openfund server.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 70,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0d1b0cca644d55e8",
       "namespace": "react",
       "area": "Website",
@@ -8260,6 +8400,26 @@
       ]
     },
     {
+      "key": "react.0fa1cbba25672f7a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شروع ${t}",
+      "en": "Started ${t}",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 39,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0facaac6a77bb25a",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -8486,7 +8646,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -8633,7 +8793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 138,
+          "line": 140,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9262,6 +9422,26 @@
       ]
     },
     {
+      "key": "react.1229ea4b7f133d4f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اتصال برقرار نشد",
+      "en": "Could not connect",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 52,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.124491d4aa9a774e",
       "namespace": "react",
       "area": "Global Content",
@@ -9689,7 +9869,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 111,
+          "line": 113,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9949,6 +10129,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.1377ffb1618e5e8b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۷ روز",
+      "en": "7 days",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 25,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -10782,6 +10982,26 @@
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 173,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.155e58d216e96d06",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برخی سرویس‌ها با اختلال کار می‌کنند",
+      "en": "Some services are degraded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 12,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -12074,6 +12294,26 @@
           "component": "apps/web-react/src/data/toolCatalog.ts",
           "line": 44,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.185a066a0a9ea246",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پایش نمی‌شود",
+      "en": "Not monitored",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 22,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -13975,7 +14215,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 64,
+          "line": 65,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14196,7 +14436,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 77,
+          "line": 78,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14946,6 +15186,26 @@
       ]
     },
     {
+      "key": "react.1ee090db327583ab",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موتور معاملات",
+      "en": "Trading engine",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 78,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.1f062a0ae73d1aa8",
       "namespace": "react",
       "area": "Global Content",
@@ -15379,7 +15639,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 113,
+          "line": 115,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15815,6 +16075,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathA.ts",
           "line": 224,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.20efcd7273ffeb2e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخ خطا",
+      "en": "Error response",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 53,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -16424,6 +16704,46 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.21f73890f1a6b29e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ترمینال پرپچوال",
+      "en": "Perpetual terminal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 66,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.21fe94b763e084dd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ادامه دارد",
+      "en": "Ongoing",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 37,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -17191,6 +17511,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.23c579e0b7540c80",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بررسی در هر دقیقه",
+      "en": "Checked every minute",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 7,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -18664,6 +19004,26 @@
       ]
     },
     {
+      "key": "react.275ddc71b953ce29",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب‌ها، معاملات و سوابق.",
+      "en": "Accounts, trades and records.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 72,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.27663c4b64a19a71",
       "namespace": "react",
       "area": "Website",
@@ -20064,7 +20424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 115,
+          "line": 117,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20160,6 +20520,26 @@
           "component": "apps/web-react/src/cms/seed/referralContent.ts",
           "line": 155,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2a8c0720bce55804",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "API اوپن‌فاند که همهٔ محصولات از آن استفاده می‌کنند.",
+      "en": "The Openfund API used by every product.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 71,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -20634,8 +21014,15 @@
       "en": "Market data",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 76,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/transparency/content.ts",
           "line": 5,
@@ -21391,6 +21778,26 @@
           "component": "apps/web-react/src/cms/seed/referralContent.ts",
           "line": 37,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2d6e81b573773d47",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "به‌روز نیست",
+      "en": "Out of date",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 58,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -22881,6 +23288,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.3014323d85f4a4bb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۲۴ ساعت",
+      "en": "24 hours",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 24,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -24991,7 +25418,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 139,
+          "line": 141,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25711,6 +26138,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.357f3949f9300955",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت زنده و آپ‌تایم همهٔ سرویس‌ها.",
+      "en": "Live state and uptime of every service.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 95,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -27706,7 +28153,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 93,
+          "line": 94,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28585,6 +29032,26 @@
       ]
     },
     {
+      "key": "react.3c6df8fc4dd70264",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وب‌سایت، API و سرورها",
+      "en": "Website, API and servers",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 47,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3c7534b1481cec67",
       "namespace": "react",
       "area": "Global Content",
@@ -29175,6 +29642,26 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 49,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.3de6af1d2690ee0f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "API",
+      "en": "API",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 71,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -30237,6 +30724,26 @@
           "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
           "line": 107,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.403c081b1000d457",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قیمت تازه‌ای نیست",
+      "en": "No fresh prices",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 55,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -32373,6 +32880,26 @@
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
           "line": 59,
           "page": "tournament",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.454c3269776b8e07",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رویدادهای خبری برای قانون معامله در زمان اخبار.",
+      "en": "News events for the news trading rule.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 79,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -34843,7 +35370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 92,
+          "line": 93,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35030,7 +35557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -35264,7 +35791,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 167,
+          "line": 169,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37992,7 +38519,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 119,
+          "line": 121,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39231,6 +39758,26 @@
           "component": "apps/web-react/src/features/bounty/BugBountyPage.tsx",
           "line": 51,
           "page": "bounty",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.543da1260e2153a0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخی در زمان مقرر نیامد",
+      "en": "No answer in time",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 51,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -40650,7 +41197,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 121,
+          "line": 123,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43311,6 +43858,26 @@
       ]
     },
     {
+      "key": "react.5cdbda63f7799327",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرویس قیمت‌گذاری اوپن‌فاند.",
+      "en": "The Openfund pricing service.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 77,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5ce0aa3df0f1d1d7",
       "namespace": "react",
       "area": "Website",
@@ -44293,6 +44860,26 @@
       ]
     },
     {
+      "key": "react.5eddf9575de61607",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هنوز داده‌ای از وضعیت ثبت نشده است",
+      "en": "No status data yet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 14,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5ee6ec3038927d2e",
       "namespace": "react",
       "area": "Global Content",
@@ -45220,7 +45807,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 165,
+          "line": 167,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45247,7 +45834,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -45882,6 +46469,26 @@
       ]
     },
     {
+      "key": "react.62802ffd55fb75e7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ترمینال مبتنی بر کیف پول برای بازارهای پرپچوال.",
+      "en": "The wallet-based terminal for perpetual markets.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 66,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.62813b97e1cba741",
       "namespace": "react",
       "area": "Website",
@@ -46202,6 +46809,26 @@
       ]
     },
     {
+      "key": "react.6369b785df8ba10f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Chart",
+      "en": "Open Chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 67,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.636b8580fb99ed6c",
       "namespace": "react",
       "area": "Global Content",
@@ -46424,6 +47051,26 @@
           "line": 59,
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.64196a6d24878ed5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وابسته به: ${list}",
+      "en": "Depends on: ${list}",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 32,
+          "page": "status",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -47827,6 +48474,26 @@
       ]
     },
     {
+      "key": "react.674b92b8f74bf44c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فعال",
+      "en": "Operational",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 18,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6755a032b9e9be50",
       "namespace": "react",
       "area": "Website",
@@ -48097,6 +48764,26 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.682bade9eddce44b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۹۰ روز",
+      "en": "90 days",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 27,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -49657,6 +50344,26 @@
       ]
     },
     {
+      "key": "react.6b1fc627263e3a37",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پرداخت و تأیید پرداخت.",
+      "en": "Checkout and payment confirmation.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 68,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6b2a1ce312b9c727",
       "namespace": "react",
       "area": "Global Content",
@@ -49771,6 +50478,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 340,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6b89e91e88e48952",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در ۳۰ روز اخیر حادثه‌ای ثبت نشده است.",
+      "en": "No incidents in the last 30 days.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 36,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -50424,6 +51151,13 @@
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 81,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -51076,6 +51810,26 @@
       ]
     },
     {
+      "key": "react.6e91dec6c2341f7a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت زندهٔ همهٔ محصولات، وب‌سایت، API، سرورها و سرویس‌های دادهٔ اوپن‌فاند، همراه با آپ‌تایم و حادثه‌ها. اوپن‌فاند هر کدام را هر دقیقه بررسی می‌کند و سرویس Backstage وب‌سایت را از بیرون بررسی می‌کند.",
+      "en": "The live state of every Openfund product, website, API, server and data service, with uptime and incidents. Openfund checks each one every minute and the Backstage service checks the website from outside.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 8,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6ea13eb33ae5e84b",
       "namespace": "react",
       "area": "Global Content",
@@ -51711,6 +52465,26 @@
       ]
     },
     {
+      "key": "react.700244bdded87e45",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "متأثر از ${name}",
+      "en": "Affected by ${name}",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 59,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7004b627c1049aa9",
       "namespace": "react",
       "area": "Global Content",
@@ -52325,7 +53099,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 72,
+          "line": 73,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53382,6 +54156,26 @@
       ]
     },
     {
+      "key": "react.751e9ba19f64324f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Backstage",
+      "en": "Backstage",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 74,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.75267aafd196ecdf",
       "namespace": "react",
       "area": "Global Content",
@@ -53554,7 +54348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 89,
+          "line": 90,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54439,6 +55233,33 @@
       ]
     },
     {
+      "key": "react.777fb3065184d7be",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت سرویس‌ها",
+      "en": "Service status",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/information/content.ts",
+          "line": 54,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 6,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7781af1994448a7d",
       "namespace": "react",
       "area": "Global Content",
@@ -54678,7 +55499,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -57305,6 +58126,26 @@
       ]
     },
     {
+      "key": "react.7d0c1f3cbbbaf8fc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخ‌های کند",
+      "en": "Slow responses",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 54,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7d22721fcaa2433b",
       "namespace": "react",
       "area": "Global Content",
@@ -57361,6 +58202,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7d429b6f4dcdd64f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دسترسی عمومی",
+      "en": "Public access",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 75,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -57812,6 +58673,26 @@
       ]
     },
     {
+      "key": "react.7e28b2a6f40d4254",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پیش نمی‌رود",
+      "en": "Not progressing",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 57,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7e2bcbb5876825e7",
       "namespace": "react",
       "area": "Website",
@@ -57844,7 +58725,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 124,
+          "line": 126,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60113,6 +60994,26 @@
       ]
     },
     {
+      "key": "react.843604cede4977fc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حد ضرر، حد سود، لیکوییدیشن و بررسی قوانین.",
+      "en": "Stop-loss, take-profit, liquidation and rule checks.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 78,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8446cfc899c80198",
       "namespace": "react",
       "area": "Website",
@@ -60767,6 +61668,26 @@
       ]
     },
     {
+      "key": "react.86411bdc90bdea2c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "آپ‌تایم سهم دقیقه‌های اندازه‌گیری‌شده‌ای است که سرویس فعال یا با اختلال بوده است. دقیقه‌های بدون اندازه‌گیری خاکستری نشان داده می‌شوند و هرگز آپ‌تایم حساب نمی‌شوند؛ «اندازه‌گیری‌شده» نشان می‌دهد چه مقدار از بازه داده دارد.",
+      "en": "Uptime is the share of measured minutes in which a service was operational or degraded. Minutes without a measurement are shown in grey and never counted as uptime; \"measured\" shows how much of the period has data.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 43,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.864318fd69f5c89b",
       "namespace": "react",
       "area": "Global Content",
@@ -60861,6 +61782,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 418,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.869af35496ffc254",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گواهی‌ها و سوابق معامله روی زنجیرهٔ عمومی.",
+      "en": "Certificates and trade records on the public chain.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 82,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -60999,7 +61940,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 87,
+          "line": 88,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61368,6 +62309,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 39,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.87a35217b35239dd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "به‌روزرسانی ${t}",
+      "en": "Updated ${t}",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 15,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -61840,7 +62801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 125,
+          "line": 127,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61980,7 +62941,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 90,
+          "line": 91,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62014,7 +62975,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -62183,6 +63144,26 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 39,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.898a9f791ba4e50d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اندازه‌گیری‌شده ${p}",
+      "en": "Measured ${p}",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 28,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -62873,7 +63854,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 75,
+          "line": 76,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63041,6 +64022,26 @@
       ]
     },
     {
+      "key": "react.8af1a7118be60697",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بدون داده",
+      "en": "No data",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 21,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8b1625d50af3044f",
       "namespace": "react",
       "area": "Global Content",
@@ -63165,6 +64166,13 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 16,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
@@ -63342,7 +64350,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 86,
+          "line": 87,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63551,6 +64559,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathA.ts",
           "line": 154,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8c11ec3e826032b4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با اختلال",
+      "en": "Degraded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 19,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -64031,7 +65059,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 78,
+          "line": 79,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64786,7 +65814,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 81,
+          "line": 82,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65202,6 +66230,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 77,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8f774c45c43d4c6b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "آپ‌تایم",
+      "en": "Uptime",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 23,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -65681,7 +66729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 68,
+          "line": 69,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66369,7 +67417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 99,
+          "line": 101,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67945,6 +68993,26 @@
       ]
     },
     {
+      "key": "react.95ca1b4ee3837362",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ثبت روی زنجیره",
+      "en": "Chain records",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 82,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.95d517af641e9441",
       "namespace": "react",
       "area": "Website",
@@ -67997,7 +69065,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 66,
+          "line": 67,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68559,6 +69627,26 @@
       ]
     },
     {
+      "key": "react.9729fea13d19ebd3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خرید چلنج",
+      "en": "Challenge purchase",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 68,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.973299b1c3e786f9",
       "namespace": "react",
       "area": "Global Content",
@@ -69056,6 +70144,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.98451af1c479887d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمودار و قیمت از Open Oracle.",
+      "en": "Charts and prices from Open Oracle.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 67,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -70729,7 +71837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 70,
+          "line": 71,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72008,6 +73116,26 @@
       ]
     },
     {
+      "key": "react.9f2a1ef4d1a44ad6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ماشین‌حساب‌ها، آموزش، اخبار و همهٔ صفحه‌های عمومی.",
+      "en": "Calculators, learning, news and every public page.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 69,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9f31d051b5ae90e1",
       "namespace": "react",
       "area": "Global Content",
@@ -72427,7 +73555,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 132,
+          "line": 134,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75136,6 +76264,33 @@
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 79,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a52dd19a931ec4ba",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخ ${ms} میلی‌ثانیه",
+      "en": "Response ${ms} ms",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 31,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -75404,6 +76559,26 @@
           "component": "apps/web-react/src/cms/seed/referralContent.ts",
           "line": 166,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a59613fd0983e96b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "محصولات",
+      "en": "Products",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 46,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -75942,7 +77117,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -76167,6 +77342,26 @@
           "page": "loading",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a74ac18bb8a7f571",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قطع",
+      "en": "Down",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 20,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -78419,7 +79614,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 101,
+          "line": 103,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78595,7 +79790,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -80623,7 +81818,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 120,
+          "line": 122,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81365,6 +82560,26 @@
       ]
     },
     {
+      "key": "react.b2df8cdfb5507cc3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرویس محتوا",
+      "en": "Content service",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 73,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b2fb2357a271f155",
       "namespace": "react",
       "area": "Global Content",
@@ -81400,6 +82615,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 340,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b300a24610bf8734",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "معامله در چلنج و تست رایگان: سفارش، پوزیشن و قوانین.",
+      "en": "Challenge and Free Trial trading: orders, positions and rules.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 65,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -81658,7 +82893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 100,
+          "line": 102,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83009,7 +84244,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 85,
+          "line": 86,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83245,6 +84480,26 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 108,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b7ae09c2f220095e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "متوقف شده",
+      "en": "Stopped",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 56,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -83753,6 +85008,26 @@
       ]
     },
     {
+      "key": "react.b8c204b9dd7ba3f9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این صفحه چطور کار می‌کند",
+      "en": "How this page works",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 41,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b8da5549bbe50573",
       "namespace": "react",
       "area": "Website",
@@ -84209,6 +85484,13 @@
           "component": "apps/web-react/src/features/contracts/SmartContractsPage.tsx",
           "line": 30,
           "page": "contracts",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 17,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -86108,6 +87390,26 @@
       ]
     },
     {
+      "key": "react.be4b4a9fea107c3b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پایش پرداخت",
+      "en": "Payment monitor",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 80,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.be6298a9cefdc8e3",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -86516,6 +87818,26 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 311,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.bf6603df687f7071",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برخی سرویس‌ها از دسترس خارج هستند",
+      "en": "Some services are down",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 13,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -86934,7 +88256,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 88,
+          "line": 89,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87497,6 +88819,13 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 205,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 70,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -89015,6 +90344,26 @@
       ]
     },
     {
+      "key": "react.c5682bec46a98bd8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نوار سبز یعنی بدون مشکل، کهربایی یعنی دقیقه‌های با اختلال و قرمز یعنی دقیقه‌های قطعی. روزها بر اساس UTC هستند.",
+      "en": "A bar is green without problems, amber with degraded minutes and red with minutes down. Times are in UTC days.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 44,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c574fcdb29b12139",
       "namespace": "react",
       "area": "Website",
@@ -89402,7 +90751,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 73,
+          "line": 74,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89442,7 +90791,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 71,
+          "line": 72,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89569,7 +90918,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 126,
+          "line": 128,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90765,7 +92114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 84,
+          "line": 85,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91580,6 +92929,26 @@
           "line": 32,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.cbe19dfce590a78a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همهٔ سرویس‌ها فعال هستند",
+      "en": "All services are operational",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 11,
+          "page": "status",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -94071,7 +95440,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 67,
+          "line": 68,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94401,6 +95770,26 @@
           "component": "apps/web-react/src/features/company/contactContent.ts",
           "line": 120,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d162222fa2b400db",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ابزارها و صفحه‌های سایت",
+      "en": "Website tools and pages",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 69,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -94853,7 +96242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 79,
+          "line": 80,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94877,6 +96266,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d26cc4c9b3b9376f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت زنده، آپ‌تایم و حادثه‌های همهٔ سرویس‌های اوپن‌فاند، با بررسی در هر دقیقه.",
+      "en": "Live status, uptime and incidents of every Openfund service, checked every minute.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 10,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -96398,7 +97807,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 76,
+          "line": 77,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96914,6 +98323,26 @@
       ]
     },
     {
+      "key": "react.d6dd08702aed1ba8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سیستم مدیریت محتوا که متن‌های سایت را ارائه می‌کند.",
+      "en": "The CMS that serves the website copy.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 73,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d6e6a55e350e7920",
       "namespace": "react",
       "area": "Website",
@@ -97121,7 +98550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 83,
+          "line": 84,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97583,7 +99012,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 80,
+          "line": 81,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97892,6 +99321,13 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 83,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 30,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -98297,6 +99733,26 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 100,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d9571ed538baf2a1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "${n} دقیقه",
+      "en": "${n} min",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 40,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -98756,7 +100212,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 98,
+          "line": 100,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100587,7 +102043,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 137,
+          "line": 139,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100636,6 +102092,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 382,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.df2d1ec8d18d695a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر سرویس هر دقیقه یک بار بررسی می‌شود و نتیجهٔ هر بررسی ذخیره می‌شود. وضعیت محصولات از سرویس‌هایی که به آن‌ها وابسته‌اند به دست می‌آید.",
+      "en": "Each service is checked once a minute and every result is stored. Products are derived from the services they depend on.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 42,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -101150,6 +102626,26 @@
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
           "line": 56,
           "page": "tournament",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e09d8fc82ca63172",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرویس‌های داده و پس‌زمینه",
+      "en": "Data and background services",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 48,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -101977,6 +103473,26 @@
       ]
     },
     {
+      "key": "react.e26f7b20e0b992d6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وب‌سایت از دید بیرون از سرور اوپن‌فاند.",
+      "en": "The website as seen from outside the Openfund server.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 75,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e277e8f08d21f71c",
       "namespace": "react",
       "area": "Website",
@@ -102691,6 +104207,26 @@
       ]
     },
     {
+      "key": "react.e3da059e9b477984",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۹۰ روز پیش",
+      "en": "90 days ago",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 29,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e3dac12f85c4bac3",
       "namespace": "react",
       "area": "Website",
@@ -102832,6 +104368,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 83,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e3fd68c51f7f9361",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرویس عملیات.",
+      "en": "The operations service.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 74,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -104104,7 +105660,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 74,
+          "line": 75,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104582,6 +106138,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 72,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
@@ -105133,7 +106696,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 112,
+          "line": 114,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106645,6 +108208,26 @@
       ]
     },
     {
+      "key": "react.ecc0de1b04595157",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "${date}: بدون داده",
+      "en": "${date}: no data",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 34,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.eccb2d3be2366697",
       "namespace": "react",
       "area": "Website",
@@ -106886,6 +108469,26 @@
           "component": "apps/web-react/src/features/governance/governanceModel.ts",
           "line": 142,
           "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ed6104619439108b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۳۰ روز",
+      "en": "30 days",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 26,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -108125,6 +109728,26 @@
       ]
     },
     {
+      "key": "react.efdc19994e3bcca7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حادثه‌های ۳۰ روز اخیر",
+      "en": "Incidents in the last 30 days",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 35,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.efe9858b0bd70fb7",
       "namespace": "react",
       "area": "Website",
@@ -108517,7 +110140,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 91,
+          "line": 92,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108831,7 +110454,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 134,
+          "line": 136,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109632,7 +111255,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 166,
+          "line": 168,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112798,7 +114421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 82,
+          "line": 83,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113148,6 +114771,26 @@
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
           "line": 128,
           "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.fb1d099ce207b424",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مشکل شناسایی شد",
+      "en": "Problem detected",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 60,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -113949,7 +115592,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 133,
+          "line": 135,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114485,6 +116128,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 396,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.fdbed4f276b597d2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعلان‌های حساب و چلنج.",
+      "en": "Account and challenge notifications.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 81,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -115981,6 +117644,14 @@
       "route": "/:locale/rulebook",
       "reason": "dynamic-pair",
       "expression": "t(`The Free Trial applies the rules of a real challenge with no fee. Request it from the Prop dashboard and choose the Standard (two-phase) or One-phase rules and any published account size; the targe"
+    },
+    {
+      "component": "apps/web-react/src/features/status/StatusPage.tsx",
+      "line": 30,
+      "page": "status",
+      "route": "/:locale/*",
+      "reason": "dynamic-pair",
+      "expression": "pickFormat(locale, v.fa, v.en, values)"
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",

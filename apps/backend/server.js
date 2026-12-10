@@ -82,6 +82,8 @@ import { adminAuth, adminActor } from './admin.js'
 import { requireStepUp } from './admin-auth.js'
 import { limiter, routeLimit, configureRateLimitStore, sweepRateLimits } from './rate-limit-store.js'
 import { configureAdminOperators, operatorAdminRoutes } from './admin-operators.js'
+import { createStatusMonitor, serviceStatusRoutes, httpProbe, backstageResults, statusOrigin, STATUS_COMPONENTS } from './service-status.js'
+import { paymentWatcherHealth, notificationRelayHealth, chainRecordsHealth } from './worker-health.js'
 import { internalTokenGuard, sweepExpiredAuth } from './auth-hygiene.js'
 
 const cfg = {
@@ -962,6 +964,9 @@ app.use(marketFundingRoutes({ pool, marketData, limit }))
 app.use('/admin/backstage', backstageReads({ pool }))
 app.use('/admin', adminRoutes({ pool, audit, claimPayout: createPayoutClaimClient(), md: marketData }))
 
+/* Public, read-only service status (ADR 0085); the monitor is set up after listen */
+app.use(serviceStatusRoutes({ Router: express.Router, pool, limit, monitored: () => statusMonitored }))
+
 /* Public, read-only: region, fixed mode and this process's roles. */
 app.get('/runtime/status', (req, res) => { res.set('Cache-Control', 'no-store').json(statusBody(region)) })
 
@@ -1205,12 +1210,76 @@ const nonceSweep = setInterval(() => {
   sweepExpiredAuth(pool).catch(e => console.error('[auth-sweep]', e.message))
 }, 3_600_000)
 nonceSweep.unref()
+/* public service status (ADR 0085): this process checks every component it
+   can see once a minute; the public website as seen from outside comes from
+   Backstage. STATUS_MONITOR=off disables the monitor (the page then shows no data). */
+const statusProbes = {}
+{
+  const self = `http://127.0.0.1:${cfg.port}`
+  /* background workers report on their own interval: right after a start or
+     deploy their last report is older than the gap, so they are not judged
+     during the first two minutes (no data, never a false outage) */
+  const warm = () => process.uptime() > 120
+  const timed = async fn => { const t = Date.now(); const s = await fn(); return { ...s, latencyMs: s.latencyMs ?? Date.now() - t } }
+  statusProbes.website = () => httpProbe(`${self}/en/home`)
+  statusProbes.api = () => httpProbe(`${self}/live`)
+  statusProbes.database = () => timed(async () => { const d = await checkDatabase(pool); return d.ok ? { state: 'up' } : { state: 'down', reason: d.reason } })
+  const cmsOrigin = (() => { try { return cmsSnapshotOrigin(process.env) } catch { return null } })()
+  if (cmsOrigin) statusProbes.cms = () => httpProbe(new URL('/server/ping', cmsOrigin))
+  const backstageOrigin = statusOrigin(process.env.STATUS_BACKSTAGE_ORIGIN, 'STATUS_BACKSTAGE_ORIGIN')
+  if (backstageOrigin) statusProbes.backstage = () => httpProbe(new URL('/health', backstageOrigin))
+  if (hasRole(region, 'market-data')) statusProbes['market-data'] = async () => {
+    const t = Date.now(); let fresh = 0
+    for (const [, m] of marketData.marks) if (t - m.at < 5000) fresh++
+    return !marketData.markets.size ? { state: 'down', reason: 'no_markets' } : fresh ? { state: 'up' } : { state: 'down', reason: 'no_fresh_prices' }
+  }
+  if (oracle) statusProbes['open-oracle'] = async () => {
+    const s = oracle.status()
+    if (!s.running) return { state: 'down', reason: 'stopped' }
+    if (s.mirror && !s.mirror.connected) return { state: 'down', reason: 'upstream_disconnected' }
+    return s.markets > 0 ? { state: 'up' } : { state: 'degraded', reason: 'no_markets' }
+  }
+  if (hasRole(region, 'engine')) {
+    statusProbes['trading-engine'] = async () => {
+      const age = engine.lastPassAt ? Date.now() - engine.lastPassAt : null
+      return !engine.running ? { state: 'down', reason: 'stopped' } : age === null || age > 60_000 ? { state: 'down', reason: 'stalled' }
+        : age > 10_000 ? { state: 'degraded', reason: 'slow' } : { state: 'up' }
+    }
+    statusProbes.notifications = async () => {
+      if (!warm()) return null
+      const h = await notificationRelayHealth(pool)
+      return h.state === 'running' ? { state: 'up' } : h.state === 'unknown' ? null : { state: 'down', reason: h.state }
+    }
+    /* only while chain recording is configured: with it off, due records wait by design */
+    if (chainRecorder.enabled) statusProbes['chain-records'] = async () => {
+      if (!warm()) return null
+      const h = await chainRecordsHealth(pool)
+      return h.state === 'stalled' ? { state: 'down', reason: 'stalled' } : { state: 'up' }
+    }
+  }
+  if (hasRole(region, 'market-data') && process.env.SIM_TEST_MODE !== '1') statusProbes['economic-calendar'] = async () => {
+    if (!warm()) return null
+    const h = informationalCalendar.health()
+    return h.state === 'ready' ? { state: 'up' } : h.state === 'stale' ? { state: 'degraded', reason: 'stale' } : { state: 'down', reason: 'unavailable' }
+  }
+  if (paymentWatcher) statusProbes['payment-monitor'] = async () => {
+    if (!warm()) return null
+    const h = await paymentWatcherHealth(pool)
+    return h.state === 'running' ? { state: 'up' } : h.state === 'unknown' ? null : { state: 'down', reason: h.failing ? 'failing' : 'stale' }
+  }
+}
+const statusExternal = backstageResults({ origin: statusOrigin(process.env.STATUS_BACKSTAGE_ORIGIN, 'STATUS_BACKSTAGE_ORIGIN'), token: process.env.ADMIN_API_TOKEN || null })
+const statusMonitored = new Set([...Object.keys(statusProbes), ...(statusExternal ? ['public-access'] : []),
+  ...STATUS_COMPONENTS.filter(c => c.deps?.every(d => d in statusProbes)).map(c => c.id)])
+const statusMonitor = hasRole(region, 'http') && process.env.STATUS_MONITOR !== 'off'
+  ? createStatusMonitor({ pool, probes: statusProbes, external: statusExternal }) : null
+statusMonitor?.start()
 let shuttingDown=false
 /* bounded graceful shutdown: idle keep-alive sockets close at once; if anything still holds the
    process after 10 s (a long-lived peer or proxy connection), every socket is closed and it exits */
 /* site search analytics: twelve-month retention, checked daily */
 const searchPruneTimer = setInterval(() => { pruneSearchStats(pool).catch(e => console.error('[search] prune', e.message)) }, 86_400_000)
 searchPruneTimer.unref()
-const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();stopCalendarRefresh();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
+const shutdown = () => { if(shuttingDown)return;shuttingDown=true;server.closeIdleConnections?.();setTimeout(()=>{console.warn('[shutdown] forced after 10 s');server.closeAllConnections?.();process.exit(0)},10_000).unref();stopCalendarRefresh();const enginePass=engine.stop();tradingStreams.close();oracleApi.close();oracle?.stop();marketData.stop();radar.close();treasury.stop();clearInterval(settlementTimer);clearInterval(searchPruneTimer);clearInterval(migrationPurgeTimer);clearInterval(tournamentTimer);clearInterval(fundingSampleTimer);clearInterval(paymentRecoveryTimer);clearInterval(paymentWatcherTimer);clearInterval(purchaseExpiryTimer);clearInterval(nonceSweep);Promise.all([enginePass.catch(()=>{}),statusMonitor?.stop(),footprint.stop().catch(()=>{})]).finally(()=>server.close(()=>Promise.all([pool.end(),loopPool.end()]))) }
 process.on('SIGTERM', shutdown)
 process.on('SIGINT', shutdown)
