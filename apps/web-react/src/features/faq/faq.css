@@ -36,16 +36,18 @@
 .information-page .faq-group h2 b{font-weight:400;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .information-page .faq-cat-desc{font-size:12.5px;color:var(--muted);line-height:2;margin-block:8px 6px}
 .information-page .faq-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.information-page .faq-item{border:1px solid #ffffff10;border-radius:11px;background:#0b100d80;scroll-margin-top:130px;transition:border-color .3s,background .3s}
-.information-page .faq-item:hover{border-color:#82e7bd30}
-.information-page .faq-item.open{border-color:#82e7bd40;background:#0d1512}
+/* questions are UIkit accordion items in UIkit cards (.uk-accordion, .uk-card-default, .uk-accordion-title) */
+.information-page .faq-item{scroll-margin-top:130px;transition:border-color .3s}
+.information-page .faq-item:hover{border-color:color-mix(in srgb,var(--ds-brand) 30%,transparent)}
+.information-page .faq-item.uk-open{border-color:color-mix(in srgb,var(--ds-brand) 40%,transparent)}
 .information-page .faq-item:target{border-color:var(--mint)}
 .information-page .faq-item h3{margin:0}
-.information-page .faq-item h3 button{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;background:none;border:0;padding:17px 20px;color:var(--white);font:inherit;font-size:14px;font-weight:500;line-height:1.9;text-align:start;cursor:pointer}
-.information-page .faq-item h3 button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px;border-radius:11px}
-.information-page .faq-item h3 button i{font-style:normal;color:var(--muted);font-size:17px;font-weight:400;transition:transform .3s var(--ease-expo),color .2s;flex-shrink:0}
-.information-page .faq-item.open h3 button i{transform:rotate(45deg);color:var(--mint)}
-.information-page .faq-answer{padding:0 20px 20px}
+.information-page .faq-item .uk-accordion-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:17px 20px;color:var(--ds-text);font-size:14px;font-weight:500;line-height:1.9}
+.information-page .faq-item .uk-accordion-title:focus-visible{outline:2px solid var(--mint);outline-offset:-2px;border-radius:11px}
+.information-page .faq-item .uk-accordion-icon{font-style:normal;color:var(--muted);font-size:17px;font-weight:400;transition:transform .3s var(--ease-expo),color .2s;flex-shrink:0}
+/* the glyph itself switches between + and − (no rotation, which turned − into a slash) */
+.information-page .faq-item.uk-open .uk-accordion-icon{color:var(--mint)}
+.information-page .faq-answer{margin:0;padding:0 20px 20px}
 .information-page .faq-answer p{color:var(--body);font-size:13px;line-height:2.15}
 .information-page .faq-related{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .information-page .faq-related>span{font-size:10px;color:var(--muted)}
@@ -72,10 +74,10 @@
 @media(max-width:700px){
   .information-page .faq-group{padding-block:20px 24px}
   .information-page .faq-group h2{font-size:20px}
-  .information-page .faq-item h3 button{padding:15px 15px;font-size:13px}
+  .information-page .faq-item .uk-accordion-title{padding:15px 15px;font-size:13px}
   .information-page .faq-answer{padding:0 15px 17px}
   .information-page .faq-toolbar{flex-wrap:wrap;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .information-page .faq-item,.information-page .faq-item h3 button i{transition:none}
+  .information-page .faq-item,.information-page .faq-item .uk-accordion-icon{transition:none}
 }

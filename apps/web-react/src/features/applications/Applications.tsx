@@ -159,7 +159,7 @@ function Sequence({ id, frames, label }: { id: string; frames: Frame[]; label: s
       </div>
     </div>
     <figcaption>
-      <div className="of-seq-steps" role="tablist" aria-label={label}>
+      <div className="of-tabs of-tabs-small of-seq-steps" role="tablist" aria-label={label}>
         {frames.map((f, i) => <button key={f.caption} ref={el => { tabs.current[i] = el }} type="button" role="tab" id={`${id}-tab-${i}`}
           aria-selected={i === active} aria-controls={`${id}-panel`} tabIndex={i === active ? 0 : -1}
           onClick={() => choose(i)} onKeyDown={e => keys(e, i)}>

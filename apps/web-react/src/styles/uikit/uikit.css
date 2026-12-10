@@ -12911,7 +12911,7 @@ iframe[uk-cover] {
   gap: 8px;
 }
 
-.of-tabs > [role=tab] {
+.of-tabs > :is([role=tab], [role=radio], button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -12924,24 +12924,41 @@ iframe[uk-cover] {
   color: var(--ds-text-muted);
   font: inherit;
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
   transition: color var(--ds-dur-fast), border-color var(--ds-dur-fast), background-color var(--ds-dur-fast);
 }
 
-.of-tabs > [role=tab]:hover {
+.of-tabs > :is([role=tab], [role=radio], button):hover {
   color: var(--ds-text);
   border-color: color-mix(in srgb, var(--ds-text) 40%, transparent);
 }
 
-.of-tabs > [role=tab][aria-selected=true] {
+.of-tabs > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
   color: var(--ds-text);
   border-color: var(--ds-brand);
   background: color-mix(in srgb, var(--ds-brand) 12%, transparent);
 }
 
-.of-tabs > [role=tab]:disabled {
+.of-tabs > :is([role=tab], [role=radio], button):disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.of-tabs > :is([role=tab], [role=radio], button):focus-visible {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 2px;
+}
+
+.of-tabs-small {
+  gap: 6px;
+}
+
+.of-tabs-small > :is([role=tab], [role=radio], button) {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .of-tabs-segmented {
@@ -12950,16 +12967,138 @@ iframe[uk-cover] {
   padding: 4px;
   border: 1px solid var(--ds-line);
   border-radius: var(--ds-radius-md);
+  max-width: 100%;
+  overflow-x: auto;
 }
 
-.of-tabs-segmented > [role=tab] {
+.of-tabs-segmented > :is([role=tab], [role=radio], button) {
   flex: 1;
   min-height: 40px;
   border: 0;
   border-radius: var(--ds-radius-sm);
 }
 
-.of-tabs-segmented > [role=tab][aria-selected=true] {
+.of-tabs-segmented > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
   font-weight: 600;
+}
+
+.of-tabs-segmented.of-tabs-small {
+  gap: 2px;
+  padding: 2px;
+}
+
+.of-tabs-segmented.of-tabs-small > :is([role=tab], [role=radio], button) {
+  min-height: 30px;
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.of-tabs-line {
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--ds-line);
+}
+
+.of-tabs-line > :is([role=tab], [role=radio], button) {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  border-block-end: 2px solid transparent;
+  color: var(--ds-text-muted);
+}
+
+.of-tabs-line > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  color: var(--ds-text);
+  background: transparent;
+  border-block-end-color: var(--ds-brand);
+}
+
+.of-tabs-vertical {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.of-tabs-vertical > :is([role=tab], [role=radio], button) {
+  justify-content: flex-start;
+  text-align: start;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--ds-radius-sm);
+  border-color: transparent;
+  color: var(--ds-text-muted);
+}
+
+.of-tabs-vertical > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  color: var(--ds-text);
+  font-weight: 600;
+  border-color: var(--ds-line);
+  background: color-mix(in srgb, var(--ds-brand) 10%, var(--ds-surface));
+}
+
+[dir="ltr"] .of-tabs-vertical > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  box-shadow: inset 3px 0 0 var(--ds-brand);
+}
+
+[dir="rtl"] .of-tabs-vertical > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  box-shadow: inset -3px 0 0 var(--ds-brand);
+}
+
+[dir="ltr"] [dir=rtl] .of-tabs-vertical > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  box-shadow: inset -3px 0 0 var(--ds-brand);
+}
+
+[dir="rtl"] [dir=rtl] .of-tabs-vertical > :is([role=tab], [role=radio], button):is([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current=page], .uk-active) {
+  box-shadow: inset 3px 0 0 var(--ds-brand);
+}
+
+.uk-dotnav > * > button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.uk-dotnav > * > button::before {
+  content: "";
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-text) 25%, transparent);
+  transition: transform var(--ds-dur-fast), background-color var(--ds-dur-fast);
+}
+
+.uk-dotnav > * > button:hover::before {
+  background: color-mix(in srgb, var(--ds-text) 45%, transparent);
+}
+
+.uk-dotnav > .uk-active > button::before, .uk-dotnav > * > button[aria-current=step]::before {
+  background: var(--ds-brand);
+  transform: scale(1.3);
+}
+
+.uk-dotnav > * > button:focus-visible {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: -6px;
+  border-radius: 50%;
+}
+
+button.uk-accordion-title {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
 }

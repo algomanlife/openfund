@@ -159,9 +159,8 @@ html[data-theme='light'] .of-wallet-picker { background: #fff; color: #16281e; b
 .of-wallet-picker-close { background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; line-height: 1 }
 .of-wallet-picker-note { margin: 10px 0 }
 .of-wallet-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px }
-.of-wallet-list button, .of-wallet-walletconnect { width: 100%; display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; align-items: center; text-align: start; padding: 10px 12px; border-radius: 8px; border: 1px solid #ffffff22; background: #ffffff08; color: inherit; cursor: pointer; font: inherit }
-html[data-theme='light'] .of-wallet-list button, html[data-theme='light'] .of-wallet-walletconnect { border-color: #0a120d22; background: #0a120d05 }
-.of-wallet-list button:hover:not(:disabled), .of-wallet-list button:focus-visible { border-color: #82e7bd }
+/* wallet choices are UIkit default buttons; only the icon/name/status grid is set here */
+.of-wallet-list button, .of-wallet-walletconnect { width: 100%; display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; align-items: center; text-align: start; padding: 10px 12px; line-height: 1.4 }
 .of-wallet-list button:disabled { cursor: progress; opacity: .7 }
 .of-wallet-list img, .of-wallet-icon { grid-row: span 2; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center }
 .of-wallet-list small { opacity: .7; font-size: 12px }

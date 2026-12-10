@@ -38,7 +38,7 @@ function TerminalMenu({ locale, product, page, accountsHref, accountsSection, pa
     <li key={key}><Link className="mega-tile" to={to} onClick={close} aria-current={active ? 'page' : undefined}><span className="mega-icon"><MegaIcon name={key} /></span><span className="mega-text"><b>{label}</b></span></Link></li>
 
   return <>
-    <button ref={trigger} type="button" className="of-terminal-menu-trigger" aria-haspopup="dialog"
+    <button ref={trigger} type="button" className="uk-button uk-button-default uk-button-small of-terminal-menu-trigger" aria-haspopup="dialog"
       aria-expanded={open} aria-controls="terminal-navigation-drawer" onClick={() => setOpen(value => !value)}>
       <span className="of-terminal-menu-icon" aria-hidden="true"><i /><i /><i /></span>
       <span className="of-terminal-menu-label">{t('منو', 'Menu')}</span>

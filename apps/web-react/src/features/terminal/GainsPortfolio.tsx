@@ -122,8 +122,8 @@ export default function GainsPortfolio() {
   if (tab === "performance")
     return (
       <>
-        <div className="of-tabs">
-          <button onClick={() => setTab("history")}>
+        <div className="of-panel-back">
+          <button type="button" className="uk-button uk-button-default uk-button-small" onClick={() => setTab("history")}>
             {t("بازگشت به پورتفولیو", "Back to portfolio")}
           </button>
         </div>

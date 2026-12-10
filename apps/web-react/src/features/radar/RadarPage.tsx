@@ -100,7 +100,7 @@ export default function RadarPage() {
       <Freshness fetchedAt={markets.fetchedAt} updated={markets.data?.updated} stale={markets.data?.stale} error={markets.error} />
     </header>
 
-    <div className="of-radar-tabs" role="tablist" aria-label={t('بخش‌های رادار', 'Radar sections')}>
+    <div className="of-tabs of-tabs-line of-radar-tabs" role="tablist" aria-label={t('بخش‌های رادار', 'Radar sections')}>
       {tabs.map(([id, label]) => <button key={id} role="tab" id={`radar-tab-${id}`} aria-controls={`radar-panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
         onClick={() => setTab(id)} onKeyDown={e => {
           const i = tabs.findIndex(([x]) => x === tab)

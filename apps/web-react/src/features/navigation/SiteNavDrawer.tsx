@@ -83,7 +83,7 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
     </a>}
     footer={<>
       <LanguageSelect locale={locale} onChange={next => { setOpen(false); onLocaleChange(next) }} />
-      <button type="button" className="of-drawer-theme" aria-pressed={theme === 'dark'} onClick={() => {
+      <button type="button" className="uk-button uk-button-default uk-button-small of-drawer-theme" aria-pressed={theme === 'dark'} onClick={() => {
         const next = currentTheme() === 'light' ? 'dark' : 'light'
         chooseTheme(next); setTheme(next)
       }}><span aria-hidden="true">◐</span>{pick(locale, 'حالت روشن / تیره', 'Light / dark mode')}</button>
@@ -98,7 +98,7 @@ export default function SiteNavDrawer({ locale, pathname, navItems, onLocaleChan
       {model.groups.map((group, index) => {
         const expanded = openGroups.has(group.id)
         return <div key={group.id} className="of-drawer-group">{index === 1 && <ul>{model.primary.map(item => <li key={item.route}>{link(item)}</li>)}</ul>}<section className="of-drawer-section of-drawer-mega">
-          <h3><button type="button" className="of-drawer-accordion" aria-expanded={expanded} aria-controls={`${group.id}-drawer`} onClick={() => toggleGroup(group.id)}>
+          <h3><button type="button" className="uk-accordion-title of-drawer-accordion" aria-expanded={expanded} aria-controls={`${group.id}-drawer`} onClick={() => toggleGroup(group.id)}>
             <span>{group.label}</span><svg className="of-drawer-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button></h3>
           <div id={`${group.id}-drawer`} hidden={!expanded}>
             {group.sections.map(section => <div key={section.id} className="of-drawer-subgroup">

@@ -28,14 +28,14 @@ function RelatedLinks({ locale, links }: { locale: Locale; links: LinkRef[] | un
 function FaqItem({ locale, item, open, onToggle }: { locale: Locale; item: FaqItemContent; open: boolean; onToggle: () => void }) {
   const headingId = `faq-q-${item.key}`
   const panelId = `faq-a-${item.key}`
-  return <li className={`faq-item${open ? ' open' : ''}`} id={headingId}>
+  return <li className={`uk-card uk-card-default faq-item${open ? ' uk-open' : ''}`} id={headingId}>
     <h3>
-      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+      <button type="button" className="uk-accordion-title" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
         <span>{item.question[locale]}</span>
-        <i aria-hidden="true">{open ? '−' : '+'}</i>
+        <i className="uk-accordion-icon" aria-hidden="true">{open ? '−' : '+'}</i>
       </button>
     </h3>
-    <div className="faq-answer" id={panelId} role="region" aria-labelledby={headingId} hidden={!open}>
+    <div className="uk-accordion-content faq-answer" id={panelId} role="region" aria-labelledby={headingId} hidden={!open}>
       <p>{item.answer[locale]}</p>
       <RelatedLinks locale={locale} links={item.links} />
     </div>
@@ -175,7 +175,7 @@ export default function Faq() {
           {grouped.map(({ cat, items }) => <section key={cat.key} className="faq-group" aria-labelledby={`faq-cat-${cat.key}`}>
             <h2 id={`faq-cat-${cat.key}`}><i aria-hidden="true">{CATEGORY_GLYPHS[cat.icon]}</i> {cat.label[locale]} <b>{number(items.length, locale)}</b></h2>
             {cat.description[locale] && <p className="faq-cat-desc">{cat.description[locale]}</p>}
-            <ul className="faq-list">
+            <ul className="uk-accordion faq-list">
               {items.map(item => <FaqItem key={item.key} locale={locale} item={item}
                 open={openKeys.has(item.key) || !!query.trim()}
                 onToggle={() => toggle(item.key)} />)}

@@ -90,50 +90,75 @@ test('the Vela chart and Open Chart stay outside UIkit (ADR 0082)', () => {
   assert.deepEqual(users.map(f => path.relative(app, f)), [])
 })
 
-test('the terminal pages use UIkit controls', () => {
-  /* every button, field, select and table in the React terminal pages
-     carries a UIkit class, except tab-like controls (role=tab/radio, or
-     inside a segmented, tab or calendar group) and the brand controls named
-     here (docs/design/UIKIT.md, Terminal). */
-  const BRAND = /\b(of-tag|mega-tile|of-terminal-menu-trigger|of-guide-entry|of-daynight|of-calendar-day)\b/
-  const missing = []
-  for (const file of walk(path.join(app, 'src/features/terminal')).filter(f => f.endsWith('.tsx') && !f.endsWith('TradingPages.tsx'))) {
-    const src = fs.readFileSync(file, 'utf8')
-    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:=>|[^>])*?)(\/?)>/g)) {
-      const attrs = m[2]
-      if (/\buk-[a-z]/.test(attrs) || /\brole=/.test(attrs) || BRAND.test(attrs) || /type="hidden"|\bhidden\b/.test(attrs)) continue
-      const before = src.slice(Math.max(0, m.index - 400), m.index)
-      if (/of-(segmented|journal-nav|calendar-grid|tabs|plan-sizes|settings-options)\b[^<]*>\s*(\{[^}]*\}\s*)?$/.test(before) || /(of-segmented|of-journal-nav|of-calendar-grid|of-tabs)\b/.test(before.slice(before.lastIndexOf('className')))) continue
-      missing.push(`${path.relative(app, file)}:${src.slice(0, m.index).split('\n').length} <${m[1]}>`)
-    }
+/* The reviewed Openfund brand controls that UIkit has no component for
+   (docs/design/UIKIT.md, "Brand exceptions"). Nothing else may skip UIkit. */
+const BRAND_CONTROLS = ['account-preset', 'co-dept-select', 'mk-card', 'of-hm-ghead', 'of-hm-tile', 'of-calendar-day', 'mega-tile', 'of-daynight']
+const BRAND = new RegExp(`className=(?:"|\\{\`)(?:[^"\`]*\\s)?(${BRAND_CONTROLS.join('|')})\\b`)
+
+/* a control that sits directly in an open .of-tabs or .uk-dotnav group takes
+   its look from that UIkit-theme group */
+const inGroup = (src, at) => {
+  const before = src.slice(Math.max(0, at - 3000), at)
+  const opens = [...before.matchAll(/<([a-z]+)\b[^>]*class(?:Name)?="[^"]*\b(of-tabs|uk-dotnav)\b[^"]*"[^>]*>/g)]
+  if (!opens.length) return false
+  const last = opens[opens.length - 1]
+  return !before.slice(last.index).includes(`</${last[1]}>`)
+}
+
+/* every <button>, <input>, <select>, <textarea> and <table> that is not a UIkit control */
+const nonUikit = (src, extra = () => false) => {
+  const found = []
+  for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:=>|[^>])*?)(\/?)>/g)) {
+    const attrs = m[2]
+    if (/\buk-[a-z]/.test(attrs) || BRAND.test(attrs) || /type="hidden"|\bhidden\b/.test(attrs)) continue
+    /* the browser's own file picker */
+    if (/type="file"/.test(attrs)) continue
+    if (inGroup(src, m.index) || extra(attrs)) continue
+    found.push(`${src.slice(0, m.index).split('\n').length} <${m[1]}>`)
   }
-  assert.deepEqual(missing, [], 'add uk-button / uk-input / uk-select / uk-textarea / uk-table (docs/design/UIKIT.md)')
+  return found
+}
+
+test('the brand exceptions are the documented list and nothing else', () => {
+  const doc = fs.readFileSync(path.join(app, '../../docs/design/UIKIT.md'), 'utf8')
+  for (const name of BRAND_CONTROLS) assert.match(doc, new RegExp('`' + name + '`'), `${name} is documented in UIKIT.md`)
 })
 
-test('every website page uses UIkit controls', () => {
-  /* the same rule as the terminal pages, for the whole site: every button,
-     field, select and table carries a UIkit class. Exceptions, each an
-     Openfund brand control (docs/design/UIKIT.md): the wallet chips and
-     wallet list, heatmap and market tiles, the contact department cards,
-     the guide play button and step dots, the home sound toggle, the search
-     trigger, the language panel, the drawer theme and accordion controls,
-     the community buttons, disclosure toggles (aria-expanded + aria-controls),
-     screen-reader-only tables, and the Directus editor chrome in cms/. */
-  const BRAND = /\b(rk-chip|of-hm-tile|of-hm-ghead|mk-card|co-dept-select|of-guide-play|solar-sound|of-search-trigger|of-language-select|of-drawer-theme|of-drawer-accordion|of-tag|mega-tile|of-terminal-menu-trigger|of-guide-entry|of-daynight|of-calendar-day)\b|data-wallet-id=|aria-current=|className=\{className\}/
+test('every website and terminal page uses UIkit controls', () => {
+  /* tab-like controls are .of-tabs groups (no role/aria exemption); the
+     community brand buttons take their class from the provider record */
   const missing = []
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.tsx') && !/\/(open-chart|cms)\//.test(f) && !f.endsWith('TradingPages.tsx'))) {
     const src = fs.readFileSync(file, 'utf8')
-    for (const m of src.matchAll(/<(button|input|select|textarea|table)\b((?:=>|[^>])*?)(\/?)>/g)) {
-      const attrs = m[2]
-      if (/\buk-[a-z]/.test(attrs) || /\brole=/.test(attrs) || BRAND.test(attrs) || /type="(hidden|range|file)"|\bhidden\b/.test(attrs)) continue
-      if (/aria-expanded=/.test(attrs) && /aria-controls=/.test(attrs)) continue
-      const before = src.slice(Math.max(0, m.index - 400), m.index)
-      if (/className="sr-only"[^<]*>\s*$/.test(before)) continue
-      if (/of-(segmented|journal-nav|calendar-grid|tabs|plan-sizes|settings-options)\b[^<]*>\s*(\{[^}]*\}\s*)?$/.test(before) || /(of-segmented|of-journal-nav|of-calendar-grid|of-tabs)\b/.test(before.slice(before.lastIndexOf('className')))) continue
-      missing.push(`${path.relative(app, file)}:${src.slice(0, m.index).split('\n').length} <${m[1]}>`)
-    }
+    const community = file.endsWith('TelegramCommunity.tsx')
+    for (const where of nonUikit(src, attrs => community && /className=\{className\}/.test(attrs))) missing.push(`${path.relative(app, file)}:${where}`)
   }
-  assert.deepEqual(missing, [], 'add uk-button / uk-close / uk-icon-button / uk-input / uk-select / uk-table (docs/design/UIKIT.md)')
+  assert.deepEqual(missing, [], 'add uk-button / uk-close / uk-icon-button / uk-input / uk-select / uk-table, or put the control in an .of-tabs group (docs/design/UIKIT.md)')
+})
+
+test('the challenges page and its legacy scripts use UIkit controls', () => {
+  const missing = []
+  for (const file of ['src/pages/landing-body.html', 'public/legacy/app.js', 'public/legacy/features.js']) {
+    /* the hidden legacy header toggles are replaced at runtime by the React
+       day/night artwork and the language panel (Landing.tsx) */
+    const src = fs.readFileSync(path.join(app, file), 'utf8').replace(/<button id="(theme|language)-toggle"[^>]*>/g, '').replace(/class=/g, 'className=')
+    /* the builder renders its size buttons into the .of-tabs #builder-sizes group */
+    for (const where of nonUikit(src, attrs => /data-builder-size=/.test(attrs))) missing.push(`${file}:${where}`)
+  }
+  assert.deepEqual(missing, [])
+  const css = read('public/legacy/style.css')
+  for (const sel of ['.market-tabs button{', '.market-views button{', '.challenge-mode button{', '.builder-sizes button{', '.dialog-close{position:absolute;top:10px'])
+    assert.ok(!css.includes(sel), `${sel} restyles a UIkit control`)
+})
+
+test('no feature stylesheet restyles the .of-tabs group items', () => {
+  const offenders = []
+  for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !/styles\/uikit\//.test(f))) {
+    const css = fs.readFileSync(file, 'utf8')
+    for (const m of css.matchAll(/([^{}]*\.of-tabs[^{}]*>\s*(?:button|\[role=tab\])[^{}]*)\{([^}]*)\}/g))
+      if (/\b(background|border(?:-color)?|color)\s*:/.test(m[2])) offenders.push(`${path.relative(app, file)}: ${m[1].trim()}`)
+  }
+  assert.deepEqual(offenders, [], 'the tab look lives in openfund.scss (.of-tabs and its modifiers)')
 })
 
 /* Brand components UIkit has no equivalent for (reviewed 2026-12-08). Every

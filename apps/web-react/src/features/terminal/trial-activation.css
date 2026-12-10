@@ -35,12 +35,7 @@
 .of-plan-price b { font-size: clamp(30px, 4vw, 40px); line-height: 1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
   text-shadow: 0 0 26px color-mix(in srgb, var(--of-mint) 35%, transparent); animation: of-plan-price .5s cubic-bezier(.16,1,.3,1) }
 .of-plan-price span { color: var(--of-muted); font-size: 12.5px }
-.of-plan-sizes { display: flex; flex-wrap: wrap; gap: 6px }
-.of-terminal .of-plan-sizes button { min-height: 32px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--of-line); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer;
-  transition: border-color .2s, background .2s, color .2s, transform .3s cubic-bezier(.34,1.56,.64,1) }
-.of-terminal .of-plan-sizes button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--of-mint) 55%, transparent); transform: translateY(-1px) }
-.of-terminal .of-plan-sizes button[data-selected="true"] { border-color: var(--of-mint); color: var(--of-mint); background: color-mix(in srgb, var(--of-mint) 14%, transparent); font-weight: 700 }
-.of-terminal .of-plan-sizes button:focus-visible { outline: 2px solid var(--of-mint); outline-offset: 2px }
+/* the account sizes are UIkit choices (.of-tabs .of-tabs-small, role=radio) */
 .of-plan-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 0; padding: 14px 0 0; border-top: 1px dashed var(--of-line) }
 .of-plan-rules dt { color: var(--of-muted); font-size: 12px }
 .of-plan-rules dd { margin: 3px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: start }

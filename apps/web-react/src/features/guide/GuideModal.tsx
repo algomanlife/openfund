@@ -56,7 +56,7 @@ function StepMedia({ step, locale, title }: { step: GuideStep; locale: AppLocale
       {subtitleFa && <track kind="subtitles" srcLang="fa" label="فارسی" src={subtitleFa} default={fa} />}
       {subtitleEn && <track kind="subtitles" srcLang="en" label="English" src={subtitleEn} default={!fa} />}
     </video>
-    <button type="button" className={`of-guide-play${playing ? '' : ' is-paused'}`} aria-pressed={playing}
+    <button type="button" className={`uk-icon-button of-guide-play${playing ? '' : ' is-paused'}`} aria-pressed={playing}
       aria-label={playing ? pick(locale, 'توقف ویدیو', 'Pause video') : pick(locale, 'پخش ویدیو', 'Play video')}
       onClick={() => setPlaying(p => !p)}>
       <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">{playing
@@ -155,10 +155,10 @@ export default function GuideModal({ locale }: { locale: AppLocale }) {
           {step.body && <p id={`${titleId}-body`} lang={copyLang}>{step.body}</p>}
         </div>
         <div className="of-guide-foot">
-          <ol className="of-guide-dots" aria-label={pick(locale, 'مراحل راهنما', 'Guide steps')}>
+          <ol className="uk-dotnav of-guide-dots" aria-label={pick(locale, 'مراحل راهنما', 'Guide steps')}>
             {guide.steps.map((s, i) => <li key={s.id}>
               <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => setIndex(i)}
-                aria-label={pickFormat(locale, 'مرحلهٔ ${n}: ${title}', 'Step ${n}: ${title}', { n: i + 1, title: s.title })}><span aria-hidden="true" /></button>
+                aria-label={pickFormat(locale, 'مرحلهٔ ${n}: ${title}', 'Step ${n}: ${title}', { n: i + 1, title: s.title })}></button>
             </li>)}
           </ol>
           <label className="of-guide-optout">

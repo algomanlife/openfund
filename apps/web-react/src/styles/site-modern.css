@@ -35,8 +35,6 @@ html[data-theme=light] .information-page .info-hero h1 em { background-image: li
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--mint) 80%, transparent), transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .information-page :is(.co-card, .gv-card, .tool-card, .model-card, .learn-path-card, .feature-card, .co-plan):hover::after { opacity: 1; }
-.information-page .faq-item { border-radius: var(--ds-radius-md); transition: border-color .3s, background-color .3s; }
-.information-page .faq-item:hover { border-color: color-mix(in srgb, var(--mint) 30%, transparent); }
 
 /* --- buttons and links: consistent touch targets --------------------------- */
 .information-page main :is(.button, button:not(.of-hm-tile)) { min-block-size: 44px; }

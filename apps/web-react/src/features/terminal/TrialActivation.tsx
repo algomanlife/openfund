@@ -124,7 +124,7 @@ export function TrialActivation() {
             <b key={`${plan.slug}-${size}`} dir="ltr">{price != null ? usd(price) : "—"}</b>
             <span>{t("هزینهٔ یک‌باره", "One-time fee")}</span>
           </div>
-          <div className="of-plan-sizes" role="radiogroup" aria-label={t("اندازهٔ حساب", "Account size")}>
+          <div className="of-tabs of-tabs-small of-plan-sizes" role="radiogroup" aria-label={t("اندازهٔ حساب", "Account size")}>
             {plan.accountSizesUsd.map(v => <button key={v} type="button" role="radio" aria-checked={size === v} data-selected={size === v}
               onClick={() => setSizes(s => ({ ...s, [plan.slug]: v }))}><bdi dir="ltr">{v >= 1000 ? `$${v / 1000}K` : usd(v)}</bdi></button>)}
           </div>
@@ -161,7 +161,7 @@ export function TrialActivation() {
           {offer && <p className="of-muted">{offer.phases >= 2 ? <><bdi dir="ltr">{offer.phases} × {offer.daysPerPhase}</bdi> {t("روز (هر مرحله ۱۴ روز)", "days (14 days per phase)")}</> : <><bdi dir="ltr">{offer.daysPerPhase}</bdi> {t("روز", "days")}</>}</p>}
         </div>
       </div>
-      {!done && <div className="of-plan-sizes" role="radiogroup" aria-label={t("اندازهٔ حساب", "Account size")}>
+      {!done && <div className="of-tabs of-tabs-small of-plan-sizes" role="radiogroup" aria-label={t("اندازهٔ حساب", "Account size")}>
         {trialSizes.map(v => <button key={v} type="button" role="radio" aria-checked={trial.size === v} data-selected={trial.size === v} disabled={pending}
           onClick={() => setTrial({ ...trial, size: v })}><bdi dir="ltr">{usd(v)}</bdi></button>)}
       </div>}
