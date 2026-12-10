@@ -198,6 +198,19 @@ async function metrics(page) {
           await page.locator('.of-terminal-more summary').click();
         }
       }
+      /* signed-in header (owner report on 0.13.0): a long account name and a
+         wider wallet chip must leave "More" in the row, full height, apart
+         from the account box, at every desktop width */
+      await page.evaluate(()=>{const s=document.querySelector('.of-header-account select');if(s)s.innerHTML='<option>Free Trial · 32679d96</option>';
+        const w=document.querySelector('.of-terminal-actions');if(w){const pad=document.createElement('span');pad.className='e2e-wallet-pad';pad.style.cssText='display:inline-block;inline-size:60px';w.append(pad)}});
+      for(let width=1150;width<=1920;width+=30) {
+        await page.setViewportSize({width,height:1080});await page.waitForTimeout(140);
+        const m=await page.evaluate(()=>{const R=s=>{const e=document.querySelector(s);return e&&e.getBoundingClientRect()};if(document.querySelector('.of-terminal-compact').classList.contains('of-nav-collapsed'))return {ok:true};
+          const row=R('.of-terminal-top'),sm=R('.of-terminal-more > summary'),ac=R('.of-header-account');if(!sm||!sm.width)return {ok:false,why:'no trigger'};
+          const apart=!ac||!ac.width||sm.right<=ac.left-4||sm.left>=ac.right+4;return {ok:Math.abs(sm.top-row.top)<=1&&Math.abs(sm.height-row.height)<=1&&apart,sm:[sm.top,sm.height,sm.left,sm.right],ac:ac&&[ac.left,ac.right]}});
+        check(`${product}/${locale}: More stays in the signed-in header row at ${width}px ${m.ok?'':JSON.stringify(m)}`,m.ok);
+      }
+      await page.evaluate(()=>document.querySelector('.e2e-wallet-pad')?.remove());
       await page.setViewportSize({width:1920,height:1080});
       // Deliberate alternative for short desktops and narrow/touch screens.
       for(const [width,height] of [[1280,600],[1024,768],[390,844]]) {
@@ -218,6 +231,36 @@ async function metrics(page) {
         }
       }
       await page.setViewportSize({width:1440,height:900});
+    }
+    /* Open Chart inside the terminal (owner report on 0.13.0): the terminal's
+       element defaults must not reach the tab bar, so tabs and their close
+       buttons keep the standalone page's geometry; the timeframe menu closes
+       when another chart control is pressed (Vela left it open over the
+       indicators dialog). */
+    {
+      const tabGeometry = async url => {
+        await page.goto(url,{waitUntil:'load'});await page.waitForSelector('.oc-tab');
+        const doc=page.frames().find(f=>f.url()==='about:srcdoc');await doc.waitForFunction(()=>!!window.__openChart);
+        await doc.evaluate(()=>{window.__openChart.add('XAU/USD');window.__openChart.add('ETH/USD')});
+        await page.waitForFunction(()=>document.querySelectorAll('.oc-tab').length>=3);
+        return {doc,tabs:await page.evaluate(()=>[...document.querySelectorAll('.oc-tab')].map(t=>{const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.width),Math.round(b.height)]};const c=t.querySelector('.oc-tab-close'),m=t.querySelector('.oc-tab-main');
+          const tb=t.getBoundingClientRect(),cb=c&&c.getBoundingClientRect();return {tab:r(t),main:r(m),close:c&&r(c),inside:!cb||(cb.left>=tb.left&&cb.right<=tb.right)}}))};
+      };
+      await page.setViewportSize({width:1440,height:900});
+      const standalone=(await tabGeometry(`${BASE}/fa/openchart`)).tabs;
+      const {doc,tabs:inTerminal}=await tabGeometry(`${BASE}/fa/prop/openchart`);
+      check('Open Chart in the terminal: tab and close-button geometry matches the Open Chart page',JSON.stringify(inTerminal)===JSON.stringify(standalone));
+      check('Open Chart in the terminal: every close button sits inside its tab',inTerminal.every(t=>t.inside&&t.close&&t.close[0]===22));
+      const openMenus=()=>doc.evaluate(()=>[...document.querySelectorAll('ul.vela-menu')].filter(l=>!l.hidden&&l.getBoundingClientRect().height>0).length);
+      await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
+      check('Timeframe menu opens',await openMenus()===1);
+      await doc.locator('button:has-text("Indicators")').first().click();await page.waitForTimeout(500);
+      check('Timeframe menu closes when another chart control is pressed',await openMenus()===0);
+      await page.keyboard.press('Escape');await page.waitForTimeout(300);
+      await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
+      check('Timeframe menu opens again on the next press',await openMenus()===1);
+      await doc.locator('ul.vela-menu .vela-menu-item[data-vei-id="240"]').click();await page.waitForTimeout(800);
+      check('A timeframe pick closes the menu and charts it',await openMenus()===0&&(await doc.locator('#vela-topbar-tf').textContent()).trim()==='4h');
     }
     check('No uncaught browser exceptions',errors.length===0);
     fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify({authenticated:AUTH,passed:results.length,results,captures,screenshots,errors,consoleErrors},null,2));

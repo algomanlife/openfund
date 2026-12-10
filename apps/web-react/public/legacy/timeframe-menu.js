@@ -72,7 +72,44 @@
     setTimeout(step, 0);
   }
 
+  /* Vela closes its menus on Escape and on clicks in the plot, but not when
+     another toolbar control is pressed: with the timeframe (or chart style)
+     menu open, "Indicators" opened its dialog under the still-open menu, the
+     next press on the timeframe button closed instead of opening it, and
+     Escape went to the dialog first (owner report on 0.13.0: "the timeframe
+     menu does not close or does not work"). Any press outside an open menu
+     and its own trigger now closes that menu first. */
+  function closeMenu(list) {
+    list.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    /* Vela closes the menu itself on presses it already handles (the plot):
+       look again after this press has run and use the trigger only if the
+       menu is still open, or the trigger would open it again */
+    setTimeout(() => {
+      if (!menuOpen(list)) return;
+      /* the timeframe grid may fall back to the topbar button; any other
+         menu only to the trigger that names it */
+      const trigger = list.classList.contains('oc-tf-grid') ? menuTrigger(list)
+        : list.id && document.querySelector('[aria-controls="' + CSS.escape(list.id) + '"]');
+      trigger?.click();
+    }, 60);
+  }
+  let dismissInstalled = false;
+  function installDismiss() {
+    if (dismissInstalled) return;
+    dismissInstalled = true;
+    document.addEventListener('pointerdown', e => {
+      const target = e.target instanceof Node ? e.target : null;
+      document.querySelectorAll('ul.vela-menu').forEach(list => {
+        if (!menuOpen(list) || (target && list.contains(target))) return;
+        const trigger = list.id && document.querySelector('[aria-controls="' + CSS.escape(list.id) + '"]');
+        if (trigger && target && trigger.contains(target)) return;
+        closeMenu(list);
+      });
+    }, true);
+  }
+
   function install({ list: tfList, apply }) {
+    installDismiss();
     function decorate(list) {
       const items = [...list.querySelectorAll(':scope > .vela-menu-item')];
       if (!items.length || !items.every(li => tfList.includes(li.dataset.veiId))) return;
