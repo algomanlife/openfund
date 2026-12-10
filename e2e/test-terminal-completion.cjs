@@ -253,7 +253,9 @@ async function functional(browser){
   await page.goto(BASE+'/en/challenges');
   await page.locator('#challenge-order').getByText('The challenge catalog is unavailable. Please try again later.',{exact:true}).waitFor();
   check('Unavailable CMS catalog shows an accurate state and disables challenge activation',await page.locator('#detail-review').isDisabled());
-  await page.locator('.nav-cta').click();await page.waitForURL(/prop\/trade$/);await page.waitForTimeout(700);
+  /* the terminal shell loads lazily: wait for it (a slow runner needed more than a fixed 700 ms), then check that exactly one rendered */
+  await page.locator('.nav-cta').click();await page.waitForURL(/prop\/trade$/);
+  await page.locator('.of-terminal-compact').first().waitFor({timeout:20000}).catch(()=>{});
   check('Challenges-to-terminal navigation does not dispatch into removed legacy content',await page.locator('.of-terminal-compact').count()===1);
   check('Functional scenarios never request a blockchain transaction',await page.evaluate(()=>window.completionWallet.transactions===0));
   check('Functional scenarios have no uncaught JavaScript errors',errors.length===0);
