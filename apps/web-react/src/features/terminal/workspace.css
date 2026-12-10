@@ -710,6 +710,8 @@ html[dir="rtl"] .chart-tabs { direction: rtl; }
 .mkt-tab.on .mkt-tab-go small { color: var(--mint); }
 .mkt-tab-go .cur-ic, .mkt-tab-go .cur-ic svg, .mkt-tab-go .mkt-logo { width: 16px; height: 16px; }
 .mkt-logo { display: block; border-radius: 50%; object-fit: cover; }
+/* in the positions/orders/history tables the logo sits inline before the symbol */
+.bt-table td > :is(.mkt-logo, svg) { display: inline-block; vertical-align: middle; }
 .mkt-tab-x { display: grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 3px; border-radius: 4px; color: var(--muted); opacity: .6; }
 .mkt-tab:hover .mkt-tab-x, .mkt-tab.on .mkt-tab-x, .mkt-tab-x:focus-visible { opacity: 1; }
 .mkt-tab-x:hover { background: color-mix(in srgb, var(--white) 10%, transparent); color: var(--white); }
