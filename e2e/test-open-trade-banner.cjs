@@ -127,12 +127,29 @@ const apart = (a, b) => a.r <= b.x || b.r <= a.x || a.b <= b.y || b.b <= a.y
       await positioned('download-windows', `${loc}: direct /apps anchor positions Windows below the header`)
       const t = await page.evaluate(() => ['macos', 'windows', 'linux'].map(p => !!document.getElementById(`download-${p}`)))
       ok(`${loc}: /apps has a card for every desktop badge`, t.every(Boolean), JSON.stringify(t))
+      /* The menu's open state, read from the panel itself (its computed
+         visibility) and from the toggle. After a badge click the menu can
+         still close a moment later (focus or the pointer leaving it), so
+         wait until this state has held still before acting on it. */
+      const menuSettled = () => page.waitForFunction(() => {
+        const panel = document.getElementById('website-resources')
+        const toggle = document.querySelector('.openfund-header .resources-toggle[aria-controls="website-resources"]')
+        const state = `${toggle?.getAttribute('aria-expanded')}|${panel ? getComputedStyle(panel).visibility : 'none'}`
+        const now = performance.now(), seen = window.__menuState
+        if (!seen || seen.state !== state) { window.__menuState = { state, since: now }; return false }
+        return now - seen.since >= 400
+      }, null, { polling: 50, timeout: 10000 })
       for (const platform of ['macos', 'linux']) {
         /* open the menu only when it is closed: after the previous badge
            click it can still be open, and a second toggle click closes it */
         const toggle = page.locator('.openfund-header .resources-toggle[aria-controls="website-resources"]')
-        if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
         const badge = page.locator(`#website-resources a.mega-platform[href="/${loc}/apps#download-${platform}"]`)
+        for (let attempt = 0; attempt < 3; attempt++) {
+          await menuSettled()
+          if (await badge.isVisible()) break
+          await toggle.click()
+          await badge.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {})
+        }
         await badge.waitFor({ state: 'visible' })
         await badge.click()
         await page.waitForURL(`**/${loc}/apps#download-${platform}`)
