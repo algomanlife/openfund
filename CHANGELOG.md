@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CI: some GitHub-hosted `ubuntu-26.04` runners (image 20261207) start without the Ubuntu archive as an apt source, so `playwright install --with-deps` could not find its font packages and browser jobs failed at random on `main` (Backend part api, pages-2, Campaigns). `scripts/ci/ubuntu-apt-sources.sh` adds the archive and security sources for the runner's own codename only when none is configured, before every browser install in CI, the release and the calendar job; a configured runner is left unchanged. Covered by `scripts/ci/ubuntu-apt-sources.test.mjs`.
 - Third-party notices (docs only): the Directus row named the BSL 1.1 licence of the retired 11.17.4 image. It now names the pinned 12.7.0 image under MSCL-1.0-GPL with the Open Innovation Grant licence key. The CMS row in `docs/status/status.json` also still gave the 11.17.4 image while its own note said 12.7.0; it now says 12.7.0.
 - Open Oracle review and load test (ADR 0083, owner request 2026-12-10; source only, needs owner review before merge).
   - Pricing, GAACP-v3: with three or more sources, one or two sources more than 5 % from the median are excluded as `quorum_outlier` when at least three others, a strict majority, agree within 2 %. Before, one wrong source halted each of its markets as `DIVERGENT`. Sources that split by more than 5 % are now `DIVERGENT` instead of priced at a midpoint no source quotes. One outlier among three sources still halts the market. Base weights, freshness, the two-source rule and the execution gate are unchanged.

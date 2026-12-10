@@ -79,6 +79,7 @@ jobs:
         run: |
           npm ci --prefix apps/web-react
           npm run build:web
+          bash "$GITHUB_WORKSPACE/scripts/ci/ubuntu-apt-sources.sh"
           npx playwright install --with-deps chromium
       - name: Verify rendered website news and existing terminal news tab
         if: env.LIVE_SOURCE == 'true' && env.LIVE_REFUSED != 'true'
