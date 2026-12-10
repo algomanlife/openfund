@@ -89,3 +89,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0080 — dYdX and Lighter as Open Oracle price sources (GAACP-v2)](0080-dydx-and-lighter-price-sources.md)
 - [0081 — UIkit as the component framework for the website and Backstage](0081-uikit-component-framework.md)
 - [0082 — The terminal follows the UIkit standard; only the Vela chart stays out](0082-uikit-for-the-terminal.md)
+- [0083 — Open Oracle: quorum outlier exclusion (GAACP-v3) and the load-test review](0083-open-oracle-quorum-outliers-and-load-review.md)

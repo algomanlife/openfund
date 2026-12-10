@@ -20,9 +20,12 @@ import { setTimeout as delay } from 'node:timers/promises';
  * for execution.
  */
 export const SERVICE_CONFIG = Object.freeze({
-  ...DEFAULT_CONFIG, version: 'openfund-service-2',
+  ...DEFAULT_CONFIG, version: 'openfund-service-3', algorithmVersion: 'GAACP-v3',
   halfLifeMs: 4000, maxAgeMs: 15000, maxAlignmentMs: 12000,
   dualTolerance: '0.02', hardDeviation: '0.05', allowReceiptTimestamps: false,
+  // GAACP-v3 (ADR 0083): three or more agreeing sources (a strict majority) exclude a source more than 5 % away instead
+  // of halting the market, and the published sources may not differ from one another by more than 5 %.
+  outlierQuorum: 3, maxSpread: '0.05',
   sourcePolicies: Object.freeze({
     // Hyperliquid's public context snapshot has no event time; receipt time is accepted only for it, with a short age bound.
     hyperliquid: Object.freeze({ halfLifeMs: 3000, maxAgeMs: 9000, allowReceiptTimestamps: true }),
@@ -48,15 +51,17 @@ const externalState = () => ({ inventory: [], discoveredAt: 0, latest: new Map()
 export function isUsable(record, now = Date.now(), maxAgeMs = 5000) {
   return Boolean(record && record.price !== null && !record.stale && USABLE_MODES.has(record.mode) && now - record.at <= maxAgeMs);
 }
-const NO_CANDLES = Object.freeze({ ingest: () => [], advance: () => [] });
+/* The engine prices from the normalized fields; the provider payload (up to ~3 KB per Lighter market) stays only in the
+   latest snapshot (`external[source].observations`, read by marketStats) instead of in every queued engine input. */
+const lean = ({ raw, ...observation }) => observation;
 const positiveString = value => { if (value === null || value === undefined) return null; const s = String(value); try { return decimal(s) > 0n ? s : null; } catch { return null; } };
 
 export class OpenOracleService {
-  constructor({ adapters = {}, config = SERVICE_CONFIG, now = Date.now, evaluateMs = 1000,
+  constructor({ adapters = {}, config = SERVICE_CONFIG, now = Date.now, evaluateMs = 1000, minEvaluateGapMs = 200,
     pollMs = { gains: 2000, hyperliquid: 3000, gmx: 2000, dydx: 3000, lighter: 6000 }, rediscoverMs = 600000, gmxNetwork = 'arbitrum',
-    maxDeviation = '0.1', logger = console } = {}) {
+    maxDeviation = '0.1', maxEventsPerSource = 8, logger = console } = {}) {
     validateConfig(config);
-    Object.assign(this, { adapters, config, now, evaluateMs, pollMs, rediscoverMs, gmxNetwork, maxDeviation, logger });
+    Object.assign(this, { adapters, config, now, evaluateMs, minEvaluateGapMs, pollMs, rediscoverMs, gmxNetwork, maxDeviation, maxEventsPerSource, logger });
     this.catalog = new Map();        // Gains symbol → adapter-shaped inventory metadata
     this.gainsLatest = new Map();    // Gains symbol → last observation
     this.external = Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, externalState()]));
@@ -64,7 +69,8 @@ export class OpenOracleService {
     this.awaitingPrice = new Set(); // markets the last rebuild could not confirm for lack of an input price
     this.engine = null; this.registry = null; this.idToSymbol = new Map();
     this.rebuildPending = true; this.rebuilds = 0; this.lastRebuildAt = 0; this.lastEvaluation = 0; this.startedAt = 0;
-    this.gainsReceived = 0; this.stopped = true; this.timer = null; this.controller = null;
+    this.gainsReceived = 0; this.stopped = true; this.timer = null; this.timerDue = 0; this.lastTickAt = 0; this.controller = null;
+    this.version = 0; // increments with every evaluation (response caches key on it)
   }
   /* ---------------- Gains input ---------------- */
   /** Accepts raw Gains catalog rows ({symbol, base, quote, group, isOpen}). */
@@ -99,11 +105,32 @@ export class OpenOracleService {
     if (!this.stopped) return this;
     this.stopped = false; this.startedAt = this.now(); this.controller = new AbortController();
     for (const source of ['gains', ...EXTERNAL_SOURCES]) if (this.adapters[source]) this.#loop(source).catch(() => {});
-    this.timer = setInterval(() => { try { this.tick(); } catch (error) { this.logger.error?.('[open-oracle] evaluation', error.message); } }, this.evaluateMs);
-    this.timer.unref?.();
+    this.#arm(this.evaluateMs);
     return this;
   }
-  stop() { this.stopped = true; clearInterval(this.timer); this.timer = null; this.controller?.abort(); }
+  stop() { this.stopped = true; clearTimeout(this.timer); this.timer = null; this.controller?.abort(); }
+  /*
+   * Evaluation schedule: every `evaluateMs` (freshness and staleness advance with time), and also as soon as a
+   * provider snapshot arrives, at most once per `minEvaluateGapMs`, so a new price reaches the engine without
+   * waiting for the next periodic evaluation. Timers use the wall clock; prices use `now`.
+   */
+  #arm(delayMs) {
+    if (this.stopped) return;
+    clearTimeout(this.timer);
+    this.timerDue = Date.now() + delayMs;
+    this.timer = setTimeout(() => {
+      this.timer = null; this.lastTickAt = Date.now();
+      try { this.tick(); } catch (error) { this.logger.error?.('[open-oracle] evaluation', error.message); }
+      this.#arm(this.evaluateMs);
+    }, delayMs);
+    this.timer.unref?.();
+  }
+  #evaluateSoon() {
+    if (this.stopped) return;
+    const due = Math.max(Date.now(), this.lastTickAt + this.minEvaluateGapMs);
+    if (this.timer && this.timerDue <= due) return;
+    this.#arm(due - Date.now());
+  }
   async #loop(source) {
     const adapter = this.adapters[source], signal = this.controller.signal;
     let failures = 0, discoveredAt = 0;
@@ -141,9 +168,10 @@ export class OpenOracleService {
     if (first && observations.length) this.rebuildPending = true; // price confirmation needs a first snapshot
     else if (this.awaitingPrice.size && this.rejected.some(r => r.reason === 'no_candidate_price' && r.source === source && state.latest.has(r.sourceMarketId))) this.rebuildPending = true;
     if (!this.engine) return;
-    for (const o of observations) { if (this.registry.resolve(source, o.sourceMarketId)) try { this.engine.ingest(o); } catch { /* diagnostic only */ } }
+    for (const o of observations) { if (this.registry.resolve(source, o.sourceMarketId)) try { this.engine.ingest(lean(o)); } catch { /* diagnostic only */ } }
     const now = this.now();
     this.engine.observeExpected(source, { time: now, received: true, valid: observations.length > 0, timely: observations.some(o => now - o.timestamp <= 10000) });
+    this.#evaluateSoon();
   }
   /* ---------------- registry ---------------- */
   rebuild() {
@@ -159,7 +187,7 @@ export class OpenOracleService {
       const metadata = inventories[member.source]?.get(member.sourceMarketId);
       if (metadata) registry.register(member.source, metadata);
     }
-    const engine = new OracleEngine({ registry, config: this.config, candles: NO_CANDLES });
+    const engine = new OracleEngine({ registry, config: this.config, candles: null, maxEventsPerSource: this.maxEventsPerSource });
     const idToSymbol = new Map();
     for (const entry of registry.list()) { const g = entry.sourceMappings.find(m => m.source === 'gains'); if (g) idToSymbol.set(entry.id, g.sourceMarketId); }
     // Keep the last composite per market as the stale fallback, and replay the latest inputs into the new engine.
@@ -169,7 +197,7 @@ export class OpenOracleService {
       if (nextId) engine.prices.set(nextId, { ...price, marketId: nextId });
     }
     for (const o of this.gainsLatest.values()) try { engine.ingest(o); } catch { /* skip */ }
-    for (const source of EXTERNAL_SOURCES) for (const o of this.external[source].observations) if (registry.resolve(source, o.sourceMarketId)) try { engine.ingest(o); } catch { /* skip */ }
+    for (const source of EXTERNAL_SOURCES) for (const o of this.external[source].observations) if (registry.resolve(source, o.sourceMarketId)) try { engine.ingest(lean(o)); } catch { /* skip */ }
     // A market rejected only for a missing price is retried as soon as that price arrives (startup ordering).
     const awaitingPrice = new Set(rejected.filter(r => r.reason === 'no_reference_price' || r.reason === 'no_candidate_price').map(r => r.market));
     Object.assign(this, { registry, engine, idToSymbol, rules, rejected, awaitingPrice, rebuildPending: false, lastRebuildAt: at });
@@ -191,7 +219,7 @@ export class OpenOracleService {
       this.records.set(symbol, record);
       if (!previous || previous.price !== record.price || previous.mode !== record.mode || previous.stale !== record.stale) changed.push(record);
     }
-    this.lastEvaluation = time;
+    this.lastEvaluation = time; this.version++;
     for (const fn of this.listeners) try { fn(changed, time); } catch (error) { this.logger.warn?.('[open-oracle] listener', error.message); }
     return changed;
   }

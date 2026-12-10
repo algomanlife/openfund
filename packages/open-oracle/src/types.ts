@@ -14,6 +14,10 @@ export interface OracleConfig {
   maxAlignmentMs: number; sigmaFloor: string; huberK: string;
   dualTolerance: string; hardDeviation: string; allowReceiptTimestamps: boolean;
   reliabilityWindowMs: number; watermarkMs: number;
+  /** GAACP-v3: minimum agreeing sources (a strict majority) that may exclude a hard outlier; 0 or absent disables. */
+  outlierQuorum?: number;
+  /** GAACP-v3: largest log distance allowed between any two published sources (3+ sources); absent disables. */
+  maxSpread?: string;
   sourcePolicies?: Partial<Record<Source, { halfLifeMs: number; maxAgeMs: number; allowReceiptTimestamps?: boolean }>>;
 }
 export interface SourceContribution {

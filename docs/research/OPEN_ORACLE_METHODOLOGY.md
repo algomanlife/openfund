@@ -73,6 +73,27 @@ Without sufficient evidence, the evaluation is divergent and publishes no
 fresh reference. After exclusion, recalculate the eligible set and pricing mode.
 For a remaining dual set the triple-source deviation coefficients reset to one.
 
+GAACP-v3 (the pricing service configuration since
+[ADR 0083](../decisions/0083-open-oracle-quorum-outliers-and-load-review.md)) adds two
+rules and leaves everything else unchanged. Both are configuration
+(`outlierQuorum`, `maxSpread`); the research defaults keep GAACP-v2.
+
+```text
+H = {i : abs(r_i) > hardDeviation}, still eligible after the evidence rule
+Q = eligible sources not in H
+if |Q| >= outlierQuorum and 2*|Q| > |eligible| and max(ln P_Q) - min(ln P_Q) <= dualTolerance:
+    exclude H as quorum_outlier
+else if H is not empty:
+    DIVERGENT
+if |eligible| >= 3 and max(ln P) - min(ln P) > maxSpread:
+    DIVERGENT
+```
+
+With `outlierQuorum = 3` a lone outlier among three sources still halts the
+market, as in v1: two agreeing sources never outvote a third. The spread bound
+stops a split market (two sources against two) from being priced at a midpoint
+that no source quotes.
+
 For two sources, `spread = abs(ln(P_1)-ln(P_2))`. Above tolerance, preserve both
 prices, report `DIVERGENT` and zero confidence, and optionally carry only a
 clearly stale previous reference. Baseline preference never establishes truth.

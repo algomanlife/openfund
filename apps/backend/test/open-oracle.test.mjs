@@ -92,6 +92,7 @@ function fakeRouter() { const routes = new Map(); return Object.assign(() => ({ 
 function response() {
   const res = new EventEmitter(); res.statusCode = 200; res.headers = {}; res.chunks = []
   Object.assign(res, { status(c) { this.statusCode = c; return this }, set(k, v) { this.headers[k] = v; return this }, json(b) { this.body = b; return this },
+    type(t) { this.headers['Content-Type'] = t; return this }, send(text) { this.body = JSON.parse(text); return this },
     writeHead(c, h) { this.statusCode = c; Object.assign(this.headers, h) }, write(c) { this.chunks.push(c); return true }, destroy() { this.emit('close') } })
   return res
 }
@@ -211,4 +212,112 @@ test('Open Oracle overview: joined-source day statistics, venue open interest, a
   assert.equal(eur.price, null, 'a stale composite is not shown as a price')
   assert.equal(eur.change, null); assert.equal(eur.dayVolume, null); assert.equal(eur.openInterest, null)
   assert.ok(!JSON.stringify(data).toLowerCase().includes('hyperliquid'), 'no provider names or payloads')
+})
+
+/* ---------------- load-test findings (ADR 0083) ---------------- */
+function socket({ accept = () => true } = {}) {
+  const res = new EventEmitter(); res.frames = []; res.writableLength = 0; res.destroyed = false
+  res.write = frame => { res.frames.push(frame); const ok = accept(frame); if (!ok) res.writableLength += frame.length; return ok }
+  res.destroy = () => { res.destroyed = true; res.emit('close') }
+  return res
+}
+function fakeOracle(records) {
+  const listeners = new Set()
+  return { version: 0, listeners, records,
+    onUpdate(fn) { listeners.add(fn); return () => listeners.delete(fn) },
+    snapshot() { return [...records.values()] },
+    emit(changed, time) { this.version++; for (const r of changed) records.set(r.market, r); for (const fn of listeners) fn(changed, time) } }
+}
+const rec = (market, price, at = T0) => ({ market, price, mode: 'TRIPLE_SOURCE', confidence: 90, stale: false, at, eligibleSources: 3, configuredSources: 3 })
+
+test('stream hub: one serialization per update, at most one event per interval, latest record per market', async () => {
+  const { streamHub } = await import('../open-oracle.js')
+  let clock = T0
+  const hub = streamHub({ now: () => clock, minIntervalMs: 1000 })
+  const o = fakeOracle(new Map([['BTC/USD', rec('BTC/USD', '100')]]))
+  const a = socket(), b = socket()
+  const leaveA = hub.join(o, a), leaveB = hub.join(o, b)
+  assert.match(a.frames[0], /^event: snapshot\n/); assert.equal(a.frames[0], b.frames[0], 'snapshot serialized once per version')
+  o.emit([rec('BTC/USD', '101')], clock)
+  assert.equal(a.frames.length, 2); assert.equal(a.frames[1], b.frames[1])
+  clock += 200; o.emit([rec('BTC/USD', '102'), rec('ETH/USD', '10')], clock)
+  clock += 200; o.emit([rec('BTC/USD', '103')], clock)
+  assert.equal(a.frames.length, 2, 'coalesced inside the interval')
+  clock += 600; await new Promise(r => setTimeout(r, 850)) /* the flush was scheduled 800 ms after the 200 ms update */
+  assert.equal(a.frames.length, 3)
+  const event = JSON.parse(a.frames[2].split('data: ')[1])
+  assert.deepEqual(event.data.map(r => [r.market, r.price]).sort(), [['BTC/USD', '103'], ['ETH/USD', '10']])
+  leaveA(); leaveB()
+  assert.equal(o.listeners.size, 0, 'the last client unsubscribes the hub')
+  hub.close()
+})
+
+test('stream hub: a slow client is not disconnected; it gets a snapshot after its buffer drains', async () => {
+  const { streamHub } = await import('../open-oracle.js')
+  let clock = T0, full = false
+  const hub = streamHub({ now: () => clock, minIntervalMs: 0, maxBehindMs: 30000 })
+  const o = fakeOracle(new Map([['BTC/USD', rec('BTC/USD', '100')]]))
+  const slow = socket({ accept: () => !full }), fast = socket()
+  hub.join(o, slow); hub.join(o, fast)
+  full = true; o.emit([rec('BTC/USD', '101')], ++clock)
+  assert.equal(slow.destroyed, false, 'a full socket buffer is backpressure, not a dead client')
+  o.emit([rec('BTC/USD', '102')], ++clock); o.emit([rec('BTC/USD', '103')], ++clock)
+  assert.equal(slow.frames.length, 2, 'no events are queued for a client that is behind')
+  assert.equal(fast.frames.length, 4)
+  full = false; slow.writableLength = 0; slow.emit('drain')
+  assert.match(slow.frames.at(-1), /^event: snapshot\n/)
+  assert.match(slow.frames.at(-1), /"price":"103"/, 'the snapshot carries every change it skipped')
+  o.emit([rec('BTC/USD', '104')], ++clock)
+  assert.match(slow.frames.at(-1), /^event: prices\n/)
+  /* a snapshot that fills the buffer again is not followed by another one unless an event was skipped meanwhile */
+  full = true; o.emit([rec('BTC/USD', '105')], ++clock); const n = slow.frames.length
+  full = false; slow.emit('drain'); slow.emit('drain')
+  assert.equal(slow.frames.length, n, 'nothing was skipped, so no snapshot is resent')
+  hub.close()
+})
+
+test('stream hub: a client that stays blocked or buffers too much is closed', async () => {
+  const { streamHub } = await import('../open-oracle.js')
+  let clock = T0
+  const hub = streamHub({ now: () => clock, minIntervalMs: 0, maxBufferBytes: 10, heartbeatMs: 20, maxBehindMs: 1000 })
+  const o = fakeOracle(new Map([['BTC/USD', rec('BTC/USD', '100')]]))
+  const huge = socket({ accept: () => false })
+  hub.join(o, huge)
+  assert.equal(huge.destroyed, true, 'over the buffer cap')
+  const stuck = socket({ accept: frame => frame.startsWith('event: snapshot') })
+  const hub2 = streamHub({ now: () => clock, minIntervalMs: 0, heartbeatMs: 20, maxBehindMs: 1000 })
+  hub2.join(o, stuck); o.emit([rec('BTC/USD', '101')], ++clock)
+  assert.equal(stuck.destroyed, false)
+  clock += 2000; await new Promise(r => setTimeout(r, 60))
+  assert.equal(stuck.destroyed, true, 'behind for longer than maxBehindMs')
+  hub.close(); hub2.close()
+})
+
+test('venue reads: one upstream request per key for concurrent callers, and a failure is cached briefly', async () => {
+  const { oracleMarketData } = await import('../open-oracle.js')
+  let clock = T0, calls = 0, fail = false
+  const fetchImpl = async () => { calls++; await new Promise(r => setTimeout(r, 20)); if (fail) return { ok: false, status: 503, body: null }; return { ok: true, json: async () => ({ bids: [], asks: [] }) } }
+  const markets = new Map([['BTC/USD', { symbol: 'BTC/USD', pairIndex: 0 }]])
+  const api = oracleMarketData({ markets: () => markets, oracle: () => null, fetchImpl, now: () => clock })
+  const results = await Promise.all(Array.from({ length: 50 }, () => api.book('BTC-USD', 10)))
+  assert.equal(calls, 1); assert.ok(results.every(r => r === results[0]))
+  clock += 1001; fail = true
+  const failures = await Promise.allSettled(Array.from({ length: 50 }, () => api.book('BTC-USD', 10)))
+  assert.equal(calls, 2, 'concurrent failing reads share one request')
+  assert.ok(failures.every(f => f.status === 'rejected' && f.reason.status === 502))
+  clock += 1000; await assert.rejects(api.book('BTC-USD', 10)); assert.equal(calls, 2, 'the failure is cached')
+  clock += 1001; fail = false; await api.book('BTC-USD', 10); assert.equal(calls, 3, 'and retried after the failure interval')
+})
+
+test('the price list is serialized once per evaluation', async () => {
+  const R = fakeRouter()
+  const o = fakeOracle(new Map([['BTC/USD', rec('BTC/USD', '100')]]))
+  let snapshots = 0; const snapshot = o.snapshot.bind(o); o.snapshot = () => { snapshots++; return snapshot() }
+  o.get = s => o.records.get(s) ?? null; o.status = () => ({ markets: o.records.size, modes: {} })
+  oracleRoutes({ Router: R, oracle: () => o, limit: () => (q, s, n) => n(), now: () => T0 })
+  const get = () => { const res = response(); R.routes.get('/api/oracle/prices')({ query: {}, params: {} }, res); return res.body }
+  assert.equal(get().data[0].price, '100'); get(); get()
+  assert.equal(snapshots, 1)
+  o.emit([rec('BTC/USD', '101')], T0 + 1)
+  assert.equal(get().data[0].price, '101'); assert.equal(snapshots, 2)
 })
