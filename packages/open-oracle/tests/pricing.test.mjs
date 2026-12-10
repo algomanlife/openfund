@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePrice, DEFAULT_CONFIG } from '../src/pricing.ts';
+import { calculatePrice, DEFAULT_CONFIG, validateConfig } from '../src/pricing.ts';
 import { decimal, format, SCALE, ln, exp, LN2, abs } from '../src/decimal.ts';
 import { TIME, sources, observation as o } from './helpers.mjs';
 for (let mask = 0; mask < 8; mask++) test(`all source availability combinations: ${mask}`, () => {
@@ -97,4 +97,57 @@ test('GAACP-v2: four or more agreeing sources are MULTI_SOURCE with full coverag
 test('GAACP-v2 keeps the v1 result for three sources', () => {
   const three = calculatePrice('BTC/USD', [o('gains', '100'), o('hyperliquid', '100.2'), o('gmx', '99.9')], TIME);
   assert.equal(three.pricingMode, 'TRIPLE_SOURCE'); assert.equal(three.eligibleSourceCount, 3);
+});
+
+/* ---------------- GAACP-v3 (ADR 0083) ---------------- */
+const V3 = Object.freeze({ ...DEFAULT_CONFIG, version: 'gaacp-v3-test', algorithmVersion: 'GAACP-v3', outlierQuorum: 3, maxSpread: '0.05' });
+const price = (config, prices) => calculatePrice('BTC/USD', Object.entries(prices).map(([s, p]) => o(s, p)), TIME, config, null, 'OPEN', Object.keys(prices).length);
+
+test('GAACP-v3: a lone hard outlier is excluded when a quorum of agreeing sources remains', () => {
+  const r = price(V3, { gains: '100', hyperliquid: '100.01', gmx: '99.99', dydx: '100.02', lighter: '108' });
+  assert.equal(r.pricingMode, 'MULTI_SOURCE'); assert.equal(r.eligibleSourceCount, 4);
+  assert.equal(r.sources.find(s => s.source === 'lighter').exclusionReason, 'quorum_outlier');
+  assert.ok(Number(r.price) > 99.99 && Number(r.price) < 100.02);
+  assert.equal(r.sources.reduce((sum, s) => sum + decimal(s.weight), 0n), SCALE);
+  // The same inputs under GAACP-v2 halt the market.
+  assert.equal(price(DEFAULT_CONFIG, { gains: '100', hyperliquid: '100.01', gmx: '99.99', dydx: '100.02', lighter: '108' }).pricingMode, 'DIVERGENT');
+});
+test('GAACP-v3: four sources with one outlier publish TRIPLE_SOURCE; five with two outliers keep a strict majority of three', () => {
+  assert.equal(price(V3, { gains: '100', hyperliquid: '100', gmx: '100', dydx: '93' }).pricingMode, 'TRIPLE_SOURCE');
+  const two = price(V3, { gains: '100', hyperliquid: '100.1', gmx: '99.9', dydx: '107', lighter: '92' });
+  assert.equal(two.pricingMode, 'TRIPLE_SOURCE');
+  assert.deepEqual(two.sources.filter(s => !s.eligible).map(s => s.source).sort(), ['dydx', 'lighter']);
+});
+test('GAACP-v3: three sources keep the v1/v2 result, so one outlier among three still halts the market', () => {
+  const r = price(V3, { gains: '100', hyperliquid: '100', gmx: '110' });
+  assert.equal(r.pricingMode, 'DIVERGENT'); assert.equal(r.price, null);
+  const agree = price(V3, { gains: '95000', hyperliquid: '95100', gmx: '94950' });
+  assert.equal(agree.price, price(DEFAULT_CONFIG, { gains: '95000', hyperliquid: '95100', gmx: '94950' }).price);
+});
+test('GAACP-v3: no quorum, no strict majority or disagreeing inliers keep the market DIVERGENT', () => {
+  // two agreeing sources are fewer than the quorum of three
+  assert.equal(price(V3, { gains: '100', hyperliquid: '100', gmx: '108', dydx: '92' }).pricingMode, 'DIVERGENT');
+  // the inliers themselves disagree by more than the two-source tolerance (2 %)
+  assert.equal(price(V3, { gains: '100', hyperliquid: '101.5', gmx: '103', lighter: '125' }).pricingMode, 'DIVERGENT');
+});
+test('GAACP-v3: a split market is DIVERGENT instead of being priced at a midpoint no source quotes', () => {
+  const split = { gains: '100', hyperliquid: '100', gmx: '109', dydx: '109' };
+  assert.equal(price(DEFAULT_CONFIG, split).pricingMode, 'MULTI_SOURCE', 'GAACP-v2 priced the midpoint');
+  const r = price(V3, split);
+  assert.equal(r.pricingMode, 'DIVERGENT'); assert.equal(r.price, null); assert.ok(Number(r.spread) > 0.05);
+});
+test('GAACP-v3: a soft deviation inside the hard bound is down-weighted, not excluded', () => {
+  const r = price(V3, { gains: '100', hyperliquid: '100.01', gmx: '99.99', dydx: '100', lighter: '104' });
+  assert.equal(r.pricingMode, 'MULTI_SOURCE'); assert.equal(r.eligibleSourceCount, 5);
+  const lighter = r.sources.find(s => s.source === 'lighter');
+  assert.ok(decimal(lighter.deviation) < SCALE / 100n, 'Huber weight far below 1 %');
+  assert.ok(Number(r.price) < 100.05);
+});
+test('GAACP-v3: configuration validation and re-validation of mutable configurations', () => {
+  for (const outlierQuorum of [-1, 1, 2.5]) assert.throws(() => validateConfig({ ...V3, outlierQuorum }), /invalid_outlier_quorum/);
+  assert.throws(() => validateConfig({ ...V3, maxSpread: '0' }), /invalid_threshold/);
+  const mutable = { ...V3 };
+  calculatePrice('BTC/USD', [o()], TIME, mutable);
+  mutable.huberK = '0';
+  assert.throws(() => calculatePrice('BTC/USD', [o()], TIME, mutable), /invalid_threshold/, 'an unfrozen configuration is validated on every call');
 });

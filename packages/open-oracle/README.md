@@ -51,7 +51,8 @@ Public redistribution is disabled pending provider usage-term verification.
 | `src/candles.mjs` | All requested UTC timeframes, gaps, finalization and explicit corrections |
 | `src/history.mjs` | Segmented append-only hash-linked audit history and integrity checks |
 | `src/server.mjs` | Local read-only REST and backpressure-bounded SSE subscriptions |
-| `tests/`, `fixtures/` | Deterministic contract, integration, property, replay and resilience evidence |
+| `src/service.mjs`, `equivalence.mjs` | The Openfund pricing service (GAACP-v3: quorum outlier exclusion and agreement bound, ADR 0083), event-driven evaluation and price-confirmed joins |
+| `tests/`, `fixtures/` | Deterministic contract, integration, property, replay and resilience evidence; `pricing-golden.test.mjs` proves the optimized evaluation reproduces every GAACP-v2 output of `main` |
 | `benchmarks/` | Actual measured local synthetic results and explicit failed live access evidence |
 
 ## Important data boundaries

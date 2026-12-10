@@ -5,21 +5,24 @@ const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 
 export class MarketRegistry {
   constructor({ equivalences = [], maxMarkets = 50000 } = {}) {
     this.entries = new Map(); this.sourceIndex = new Map(); this.maxMarkets = maxMarkets;
-    this.equivalences = equivalences;
+    this.equivalences = equivalences; this.sorted = null;
+    // source:sourceMarketId → its rule and member, so registration is one lookup instead of a scan of every rule.
+    this.members = new Map();
     for (const rule of equivalences) {
       if (!rule.canonicalId || !rule.evidence || !rule.unit || !rule.quoteAsset || !Array.isArray(rule.members)) throw new Error('invalid_equivalence');
       // Unit multipliers are validated once, at configuration time, so one bad rule cannot fail a whole inventory registration.
       for (const member of rule.members) {
         let valid = false; try { valid = decimal(member.priceMultiplier ?? '1') > 0n; } catch { valid = false; }
         if (!valid) throw new Error('invalid_unit_multiplier');
+        const key = `${member.source}:${member.sourceMarketId}`;
+        if (!this.members.has(key)) this.members.set(key, { rule, member });
       }
     }
   }
   register(source, metadata) {
     const sourceId = String(metadata.sourceMarketId ?? 'unidentified:' + hash(JSON.stringify(metadata)));
     const key = `${source}:${sourceId}`;
-    const rule = this.equivalences.find(r => r.members.some(m => m.source === source && m.sourceMarketId === sourceId));
-    const member = rule?.members.find(m => m.source === source && m.sourceMarketId === sourceId);
+    const { rule, member } = this.members.get(key) ?? {};
     const multiplier = member?.priceMultiplier ?? '1';
     const compatible = rule && rule.quoteAsset === metadata.quoteAsset && (member?.sourceUnit ?? rule.unit) === metadata.unit && metadata.semantics === 'UNDERLYING_REFERENCE';
     const id = compatible ? rule.canonicalId : `${source}:${hash(sourceId)}`;
@@ -31,6 +34,7 @@ export class MarketRegistry {
       previous.sourceMappings = previous.sourceMappings.filter(m => !(m.source === source && m.sourceMarketId === sourceId));
       previous.supportedSources = [...new Set(previous.sourceMappings.map(m => m.source))].sort();
       if (!previous.sourceMappings.length) this.entries.delete(previousId);
+      this.sorted = null;
     }
     let entry = this.entries.get(id);
     if (!entry) {
@@ -46,10 +50,11 @@ export class MarketRegistry {
     const previous = entry.sourceMappings.findIndex(m => m.source === source && m.sourceMarketId === sourceId);
     if (previous >= 0) entry.sourceMappings[previous] = mapping; else entry.sourceMappings.push(mapping);
     entry.supportedSources = [...new Set(entry.sourceMappings.map(m => m.source))].sort();
-    this.sourceIndex.set(key, id); return entry;
+    this.sourceIndex.set(key, id); this.sorted = null; return entry;
   }
   resolve(source, sourceId) { return this.entries.get(this.sourceIndex.get(`${source}:${sourceId}`)) ?? null; }
-  list() { return [...this.entries.values()].sort((a, b) => a.id.localeCompare(b.id)); }
+  /** Entries sorted by id; the order is cached until the next registration (the engine lists every evaluation). */
+  list() { return [...(this.sorted ??= [...this.entries.values()].sort((a, b) => a.id.localeCompare(b.id)))]; }
   normalize(observation) {
     const market = this.resolve(observation.source, observation.sourceMarketId);
     if (!market) return { ...observation, marketId: 'UNREGISTERED', mappingVerified: false, quoteValid: false };

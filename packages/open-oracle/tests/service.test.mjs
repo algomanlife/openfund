@@ -160,7 +160,7 @@ test('five agreeing sources publish MULTI_SOURCE; the service polls and reports 
   assert.equal(btc.mode, 'MULTI_SOURCE'); assert.equal(btc.eligibleSources, 5); assert.ok(isUsable(btc, now.t));
   assert.deepEqual(btc.sources.map(x => x.source).sort(), ['dydx', 'gains', 'gmx', 'hyperliquid', 'lighter']);
   assert.deepEqual(s.status().members, { hyperliquid: 1, gmx: 1, dydx: 1, lighter: 1 });
-  assert.equal(SERVICE_CONFIG.algorithmVersion, 'GAACP-v2');
+  assert.equal(SERVICE_CONFIG.algorithmVersion, 'GAACP-v3');
 });
 
 test('candle volume sums the traded USD of joined venues and never estimates', async () => {
