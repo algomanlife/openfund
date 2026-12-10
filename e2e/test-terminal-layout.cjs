@@ -182,6 +182,14 @@ async function metrics(page) {
         check(`${product}/${locale}: header tabs and More stay in the row at ${width}px`,row.ok);
       }
       await page.setViewportSize({width:1920,height:1080});
+      /* diagnostic: when "More" is not visible at 1920 px, print the header row as it is */
+      if(!await page.locator('.of-terminal-more summary').isVisible()) console.log('[layout-diagnostic] '+JSON.stringify(await page.evaluate(()=>{
+        const root=document.querySelector('.of-terminal-compact'),top=document.querySelector('.of-terminal-top'),s=document.querySelector('.of-terminal-more > summary');
+        const chain=[];for(let n=s;n&&n!==document.body;n=n.parentElement){const c=getComputedStyle(n);chain.push([n.tagName,n.id||n.className,c.display,c.visibility,Math.round(n.getBoundingClientRect().width)]);}
+        return {url:location.pathname+location.search,inner:[innerWidth,innerHeight],rootClass:root?.className,topWidth:[top?.clientWidth,top?.scrollWidth],
+          items:[...top.children].map(e=>[e.tagName,e.id||e.className,getComputedStyle(e).display,Math.round(e.getBoundingClientRect().width),e.scrollWidth,(e.textContent||'').trim().slice(0,80)]),
+          nav:[...(document.querySelector('#terminal-navigation')?.children||[])].map(e=>[e.className,Math.round(e.getBoundingClientRect().width),(e.textContent||'').trim().slice(0,60)]),chain};
+      })));
       await page.locator('.of-terminal-more summary').click();
       check(`${product}/${locale}: secondary routes preserved`,await page.locator(`.of-terminal-more-links a[href$="/${product==='prop'?'certificates':'rewards'}"]`).isVisible());
       /* the More list opens on screen, under its trigger, on every reopen
