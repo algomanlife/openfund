@@ -290,6 +290,7 @@ jobs:
         working-directory: .
         run: |
           npm ci
+          bash "$GITHUB_WORKSPACE/scripts/ci/ubuntu-apt-sources.sh"
           bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
       - name: Browser integration (controlled CMS/Gains and generated test wallets)
         if: matrix.part == 'terminal'
@@ -748,7 +749,9 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Chromium
-        run: bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
+        run: |
+          bash "$GITHUB_WORKSPACE/scripts/ci/ubuntu-apt-sources.sh"
+          bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx playwright install --with-deps chromium
       - name: Widths, locales, themes, drawer, console and axe matrix
         env:
           MATRIX_SHARD: ${{ matrix.shard }}/5
@@ -802,6 +805,7 @@ jobs:
           npm --prefix apps/backend run migrate
           npm --prefix apps/backend run seed-plans
           npm run build:web
+          bash "$GITHUB_WORKSPACE/scripts/ci/ubuntu-apt-sources.sh"
           bash "$GITHUB_WORKSPACE/scripts/ci/retry.sh" npx --no-install playwright install --with-deps chromium
       - name: Directus 12.7.0, bootstrap (twice) and the Backstage editor role
         env:
