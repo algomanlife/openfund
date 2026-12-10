@@ -84,7 +84,7 @@ export default function StatusPage() {
                   {item.dependsOn && <span className="of-status-deps">{f(c.dependsOn, { list: item.dependsOn.map(name).join(locale === 'fa' || locale === 'ar' ? '، ' : ', ') })}</span>}</p>
               </div>
               <div className="of-status-state">
-                <span className="of-status-pill" data-state={item.monitored ? item.state : 'unmonitored'}><span className="of-status-dot" aria-hidden="true" />{label}</span>
+                <span className="uk-label of-status-pill" data-state={item.monitored ? item.state : 'unmonitored'}><span className="of-status-dot" aria-hidden="true" />{label}</span>
                 {why && <small>{why}</small>}
                 {item.state === 'up' && item.latencyMs !== null && <small dir="auto">{f(c.latency, { ms: nf(item.latencyMs) })}</small>}
               </div>
@@ -107,7 +107,7 @@ export default function StatusPage() {
         <h2 id="of-status-incidents">{t(c.incidents)}</h2>
         {!status.incidents.length && <p className="of-status-note">{t(c.noIncidents)}</p>}
         {status.incidents.length > 0 && <ol className="of-status-incidents">{status.incidents.map(i => <li key={i.id} data-state={i.state}>
-          <span className="of-status-pill" data-state={i.state}><span className="of-status-dot" aria-hidden="true" />{t(c[i.state])}</span>
+          <span className="uk-label of-status-pill" data-state={i.state}><span className="of-status-dot" aria-hidden="true" />{t(c[i.state])}</span>
           <b>{name(i.component)}</b>
           {reason(i.reason) && <span>{reason(i.reason)}</span>}
           <span>{f(c.started, { t: time(i.startedAt) })}</span>
