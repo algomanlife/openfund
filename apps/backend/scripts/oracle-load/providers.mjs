@@ -118,15 +118,17 @@ export function createProviders({ seed = 11, stepMs = 250, volatility = 0.0002, 
         last_trade_price: fixed(p), daily_quote_token_volume: 1000, open_interest: 1, description: filler };
     }) })),
   };
+  const handlers = new Map(Object.entries(routes));
+  const call = (key, body) => handlers.get(key)?.(body);
   const route = (source, path, body) => {
-    if (source === 'hyperliquid') return routes[`hyperliquid:${body?.type}`]?.(body);
+    if (source === 'hyperliquid') return call(`hyperliquid:${body?.type}`, body);
     if (source === 'dydx' && path.startsWith('/v4/candles/')) return routes['dydx:candles']();
     if (source === 'gains') {
       if (/\/candles\b/.test(path)) return { data: [{ time: Date.now() - 60000, open: 1, high: 1, low: 1, close: 1 }, { time: Date.now(), open: 1, high: 1, low: 1, close: 1 }] };
       if (/\/book\b/.test(path)) return { bids: [], asks: [] };
       if (/\/trades\b/.test(path)) return { data: [] };
     }
-    return routes[`${source}:${path.split('?')[0]}`]?.(body);
+    return call(`${source}:${path.split('?')[0]}`, body);
   };
   const server = createServer(async (req, res) => {
     const [, source, ...rest] = req.url.split('/');
@@ -169,7 +171,7 @@ export function providerFetch(port, fetchImpl = fetch) {
     const url = String(input instanceof Request ? input.url : input);
     for (const [origin, source] of Object.entries(PROVIDER_ORIGINS)) {
       if (url.startsWith(origin)) {
-        const path = url.slice(origin.length).replace(/^\/info$/, '/info');
+        const path = url.slice(origin.length);
         return fetchImpl(`http://127.0.0.1:${port}/${source}${path}`, init);
       }
     }
