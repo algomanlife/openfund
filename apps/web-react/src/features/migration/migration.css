@@ -1,16 +1,17 @@
 /* Migration to Openfund (/:locale/migrate). The hero is the cinematic
    flamingo scene (FlamingoScene, --flamingo); its motion is gated by the
-   scene itself (on screen, visible tab, reduced motion). */
-.mg-hero{position:relative;isolation:isolate;overflow:hidden;min-block-size:clamp(480px,72vh,720px);display:grid;align-items:end}
-.mg-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 88%,transparent) 0,color-mix(in srgb,var(--bg) 55%,transparent) 45%,transparent 75%)}
-[dir=rtl] .mg-hero::before{background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 88%,transparent) 0,color-mix(in srgb,var(--bg) 55%,transparent) 45%,transparent 75%)}
-
-.mg-hero::after{content:'';position:absolute;inset:auto 0 0;block-size:60%;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--bg) 92%)}
-.mg-hero-copy{padding-block:48px 40px}
-.mg-eyebrow{font-size:12px;letter-spacing:.08em;color:var(--flamingo)}
-.mg-hero h1{font-size:clamp(30px,5.4vw,56px);line-height:1.3;font-weight:600;margin-block:12px;max-inline-size:780px;color:var(--white)}
-.mg-intro{max-inline-size:640px;color:var(--body);font-size:clamp(15px,2vw,18px);line-height:1.9}
-.mg-hero .hero-actions{justify-content:flex-start;margin-top:24px}
+   scene itself (on screen, visible tab, reduced motion). Owner fix 3
+   (2026-12-10): the scene is a full-width band at every width with the copy
+   centred below it, so the birds use the whole sky and the headline never
+   sits on the water. */
+.mg-hero{position:relative;isolation:isolate;overflow:hidden;display:block}
+.mg-hero .mh-root{position:relative;inset:auto;z-index:0;block-size:clamp(320px,min(42vw,58vh),680px)}
+.mg-hero .mh-root::after{content:'';position:absolute;inset:auto 0 0;block-size:34%;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.mg-hero-copy{position:relative;padding-block:8px 56px;display:grid;justify-items:center;text-align:center}
+.mg-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;color:var(--flamingo);padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--flamingo) 40%,transparent);background:color-mix(in srgb,var(--flamingo) 8%,transparent)}
+.mg-hero h1{font-size:clamp(30px,5vw,56px);line-height:1.35;font-weight:600;margin-block:18px 12px;max-inline-size:900px;color:var(--white);text-wrap:balance}
+.mg-intro{max-inline-size:680px;color:var(--body);font-size:clamp(15px,2vw,18px);line-height:1.9;margin-inline:auto}
+.mg-hero .hero-actions{justify-content:center;margin-top:28px;flex-wrap:wrap}
 :is(.mg-hero,.mg-section) .text-link{min-block-size:44px}
 
 .mg-section{padding-block:56px;border-top:1px solid var(--line)}
@@ -19,12 +20,18 @@
 .mg-error{color:#e89483;margin-top:12px}
 html[data-theme=light] .mg-error{color:#a8321f}
 
-.mg-compare{inline-size:100%;border-collapse:collapse}
-.mg-compare th,.mg-compare td{padding:14px 12px;text-align:start;border-block-end:1px solid var(--line);vertical-align:top;line-height:1.7}
-.mg-compare thead th{font-size:14px;color:var(--muted)}
-.mg-compare tbody th{font-weight:500;color:var(--body);font-size:14px}
-.mg-compare .is-migration{color:var(--white);background:color-mix(in srgb,var(--flamingo) 8%,transparent)}
-.mg-compare thead .is-migration{color:var(--flamingo)}
+/* the comparison (owner fix 3): the migration column is one continuous
+   highlighted lane from the header to the last row, edge to edge */
+.information-page .mg-compare-wrap{padding-inline:0;border-radius:16px;background:var(--surface);overflow:auto}
+.mg-compare{inline-size:100%;border-collapse:collapse;table-layout:fixed}
+.information-page .mg-compare-wrap .mg-compare :is(th,td){padding:18px 22px;text-align:start;vertical-align:middle;line-height:1.8;font-size:14px;border-block-end:1px solid var(--line)}
+.information-page .mg-compare-wrap .mg-compare tbody tr:last-child :is(th,td){border-block-end:0}
+.mg-compare col.is-label,.mg-compare thead th:first-child{inline-size:24%}
+.information-page .mg-compare-wrap .mg-compare thead th{font-size:15px;font-weight:600;color:var(--white);white-space:normal}
+.information-page .mg-compare-wrap .mg-compare tbody th{font-weight:500;color:var(--muted)}
+.information-page .mg-compare-wrap .mg-compare td{color:var(--body)}
+.information-page .mg-compare-wrap .mg-compare .is-migration{color:var(--white);background:color-mix(in srgb,var(--flamingo) 9%,transparent);border-inline-start:1px solid color-mix(in srgb,var(--flamingo) 35%,transparent)}
+.information-page .mg-compare-wrap .mg-compare thead .is-migration{color:var(--flamingo);background:color-mix(in srgb,var(--flamingo) 16%,transparent);box-shadow:inset 0 3px 0 var(--flamingo)}
 
 .mg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .mg-steps li{border-block-start:2px solid color-mix(in srgb,var(--flamingo) 60%,transparent);padding-block-start:16px;min-inline-size:0}
@@ -38,7 +45,6 @@ html[data-theme=light] .mg-error{color:#a8321f}
 .mg-card{margin-block-end:16px;min-inline-size:0}
 .mg-card h3{font-size:17px;margin-bottom:12px}
 .mg-card p{color:var(--body);line-height:1.9}
-.mg-firm{color:var(--muted);margin-inline-start:6px}
 .mg-status.is-approved{border-color:color-mix(in srgb,var(--mint) 60%,transparent)}
 .mg-status.is-rejected{border-color:color-mix(in srgb,#e89483 50%,transparent)}
 .mg-status .button{margin-top:12px}
@@ -63,28 +69,40 @@ html[data-theme=light] .mg-error{color:#a8321f}
 
 @media (max-width:900px){.mg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.mg-steps{grid-template-columns:minmax(0,1fr)}.mg-section{padding-block:40px}}
-.mg-firms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.mg-firm{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);min-inline-size:0}
-.mg-firm h3{font-size:17px;margin-bottom:4px;color:var(--white)}
-.mg-firm p{font-size:13px;color:var(--body);line-height:1.8;margin-top:6px}
-.mg-firm-logo{inline-size:48px;block-size:48px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
-.mg-monogram{flex:none}
+/* accepted firms (owner fix 3): UIkit cards of one height; the type lists
+   are in the reader's language (typeLabel) */
+.mg-firms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mg-firm{display:flex;flex-direction:column;gap:16px;min-inline-size:0;margin:0}
+.mg-firm-head{display:flex;align-items:center;gap:14px}
+.mg-firm-name{display:grid;gap:2px;min-inline-size:0}
+.mg-firm h3{font-size:18px;margin:0;color:var(--white);font-family:var(--ds-font-latin);text-align:start}
+.mg-firm .text-link{min-block-size:32px;font-size:13px}
+.mg-firm-group{display:grid;gap:8px;padding-block-start:14px;border-block-start:1px solid var(--line)}
+.mg-firm-group b{font-size:12px;font-weight:500;color:var(--muted)}
+.mg-firm-group ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mg-firm-group li{position:relative;padding-inline-start:22px;font-size:14px;line-height:1.7;color:var(--body)}
+.mg-firm-group li::before{content:'';position:absolute;inset-inline-start:0;inset-block-start:.45em;inline-size:14px;block-size:14px;border-radius:50%;background:color-mix(in srgb,var(--mint) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.5l2.2 2.2L11.5 6' fill='none' stroke='%2384e3bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.mg-firm-logo{inline-size:52px;block-size:52px;object-fit:contain;border-radius:12px;background:#fff;padding:6px;flex:none}
+.mg-monogram{flex:none;inline-size:52px;block-size:52px}
 .mg-monogram-shape{fill:color-mix(in srgb,var(--flamingo) 16%,var(--surface));stroke:color-mix(in srgb,var(--flamingo) 60%,transparent);stroke-width:1.5}
 .mg-monogram text{fill:var(--white);font:700 15px var(--ds-font-latin);letter-spacing:.04em}
-/* tablets and phones (≤1180 px): the copy spans most of the width, so the
-   scene sits above it and landing birds never meet the copy or the call to
-   action (owner fix 2; at 768–1180 px the old layout put birds behind the
-   headline) */
-@media (max-width:1180px){
-  .mg-hero{min-block-size:0;display:block}
-  .mg-hero .mh-root{position:relative;inset:auto;block-size:min(46vw,420px);z-index:0}
-  .mg-hero::before,[dir=rtl] .mg-hero::before,.mg-hero::after{display:none}
-  .mg-hero-copy{padding-block:28px 36px}
+/* phones: each comparison row becomes a small card, both paths labelled */
+@media (max-width:640px){
+  .information-page .mg-compare-wrap{overflow:visible;background:none;border:0;border-radius:0}
+  .information-page .mg-compare-wrap>.mg-compare{min-inline-size:0;display:block}
+  .mg-compare thead{display:none}
+  .mg-compare tbody{display:grid;gap:12px}
+  .mg-compare tr{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .information-page .mg-compare-wrap .mg-compare :is(th,td){padding:12px 16px;border-block-end:1px solid var(--line)}
+  .information-page .mg-compare-wrap .mg-compare tbody tr :is(th,td):last-child{border-block-end:0}
+  .information-page .mg-compare-wrap .mg-compare tbody th{color:var(--white);font-weight:600}
+  .mg-compare td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-block-end:2px}
+  .information-page .mg-compare-wrap .mg-compare td.is-migration{border-inline-start:0;box-shadow:inset 3px 0 0 var(--flamingo)}
+  .mg-compare td.is-migration::before{color:var(--flamingo)}
 }
 @media (max-width:760px){
   .mg-hero .mh-root{block-size:min(58vw,300px)}
-  .mg-hero::before,[dir=rtl] .mg-hero::before,.mg-hero::after{display:none}
-  .mg-hero-copy{padding-block:24px 32px}
+  .mg-hero-copy{padding-block:4px 36px}
 }
 /* request panel (owner request 2026-12-08): the path illustration, the firm
    picker with logos, a stepper checklist and a drop zone for evidence */
@@ -126,8 +144,10 @@ html[data-theme=light] .mg-error{color:#a8321f}
 .mg-items li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 
 .mg-status-firm{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--white);background:color-mix(in srgb,var(--flamingo) 14%,transparent);border:1px solid color-mix(in srgb,var(--flamingo) 40%,transparent)}
-.mg-evidence-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
-.mg-evidence-forms .mg-form{max-inline-size:none;margin:0}
+/* the two evidence forms (owner fix 3): one height, the submit button full width at the foot of each */
+.mg-evidence-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch}
+.mg-evidence-forms .mg-form{max-inline-size:none;margin:0;block-size:100%}
+.mg-evidence-forms .mg-form>.button{align-self:stretch;justify-content:center;margin-block-start:auto;min-block-size:46px}
 .mg-btn-remove,.mg-btn-ghost{cursor:pointer}
 :is(.mg-btn-remove,.mg-btn-ghost):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 :is(.mg-btn-remove,.mg-btn-ghost):disabled{opacity:.5;cursor:default}

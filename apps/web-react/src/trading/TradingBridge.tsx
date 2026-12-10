@@ -42,6 +42,52 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
     const changed = () => window.dispatchEvent(new CustomEvent('of-trading-update'))
     const n = (v: unknown) => v == null ? null : Number(v)
     let state = { account: null, positions: [], orders: [], history: [] }
+    /* ADR 0063: every challenge trade event is recorded on Arbitrum Sepolia.
+       The public /chain/challenges/:id/records list gives each position's
+       open and close transaction; the rows link to it on Arbiscan. */
+    type ChainTx = { status: string; txUrl: string | null }
+    let chain = new Map<string, { open?: ChainTx; close?: ChainTx }>()
+    let chainFor = '', chainAt = 0, chainBusy = false
+    const challengeId = () => (state.account as any)?.risk?.challenge_id as string | undefined
+    async function refreshChain() {
+      const id = challengeId()
+      if (!id) { if (chain.size) { chain = new Map(); changed() } chainFor = ''; return }
+      /* a trade the list does not know yet is fetched sooner (its record is queued with the trade) */
+      const recent = (at: unknown) => Date.now() - new Date(at as string).getTime() < 600_000
+      const waiting = (tx?: ChainTx) => !tx || (!tx.txUrl && tx.status !== 'failed')
+      const unknown = (state.positions as any[]).some(p => recent(p.opened_at) && waiting(chain.get(p.id)?.open ?? chain.get(p.parent_position_id)?.open))
+        || (state.history as any[]).some(h => recent(h.closed_at) && waiting(chain.get(h.id)?.close))
+      const wait = unknown ? 4000 : 15000
+      if (chainBusy || (id === chainFor && Date.now() - chainAt < wait)) return
+      chainBusy = true; chainAt = Date.now()
+      const controller = new AbortController()
+      requests.add(controller)
+      try {
+        const res = await fetch(`${BACKEND}/chain/challenges/${encodeURIComponent(id)}/records`, { signal: controller.signal })
+        if (stopped || !res.ok) return
+        const body = await res.json()
+        const next = new Map<string, { open?: ChainTx; close?: ChainTx }>()
+        /* newest first: the first record of each slot is the latest */
+        for (const r of Array.isArray(body?.records) ? body.records : []) {
+          if (r?.kind !== 'trade' || !r.positionId) continue
+          const slot = r.action === 'open' ? 'open' : r.action === 'close' || r.action === 'partial_close' ? 'close' : null
+          if (!slot) continue
+          const entry = next.get(r.positionId) ?? {}
+          if (!entry[slot]) entry[slot] = { status: String(r.status), txUrl: typeof r.txUrl === 'string' && /^https:\/\//.test(r.txUrl) ? r.txUrl : null }
+          next.set(r.positionId, entry)
+        }
+        chain = next; chainFor = id
+        changed()
+      } catch { /* the chain list is optional; rows keep their other actions */ } finally { chainBusy = false; requests.delete(controller) }
+    }
+    const chainOf = (id: string | null | undefined, slot: 'open' | 'close') => {
+      if (!challengeId()) return { chainState: null, chainUrl: null }
+      const tx = id ? chain.get(id)?.[slot] : undefined
+      /* until the list has loaded the row waits; once loaded, a position with
+         no record (an older or untracked trade) shows no chain button */
+      if (!tx) return { chainState: chainFor === challengeId() ? null : 'pending', chainUrl: null }
+      return { chainState: tx.txUrl ? 'confirmed' : tx.status === 'failed' ? 'failed' : 'pending', chainUrl: tx.txUrl }
+    }
     const L = (fa: string, en: string) => pick(currentLocale(), fa, en)
     const scopedPath = (path: string) => path + (accountId ? `${path.includes('?') ? '&' : '?'}account=${encodeURIComponent(accountId)}` : '')
 
@@ -77,7 +123,9 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
             /* server-authoritative live values for the details dialog */
             srvMark: p.mark_price != null ? Number(p.mark_price) : null,
             realized: p.status !== 'open' ? Number(p.realized_pnl) : null,
-            openedAt: new Date(p.opened_at).getTime(), feePaid: Number(p.open_fee)
+            openedAt: new Date(p.opened_at).getTime(), feePaid: Number(p.open_fee),
+            /* a partial-close remainder keeps the original fill's open record */
+            ...(chain.get(p.id)?.open || !p.parent_position_id ? chainOf(p.id, 'open') : chainOf(p.parent_position_id, 'open'))
           })),
           orders: state.orders.map(o => ({
             id: o.id, market: o.market, side: o.side, type: o.order_type,
@@ -99,7 +147,8 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
             entry: n(h.entry_price), leverage: h.leverage ?? null, margin: n(h.margin),
             realized: n(h.realized_pnl), roi: n(h.roi_pct),
             openedAt: h.opened_at ? new Date(h.opened_at).getTime() : null,
-            currency: state.account?.currency || 'USD'
+            currency: state.account?.currency || 'USD',
+            ...chainOf(h.id, 'close')
           })),
           fills: [], funding: [], notifications: []
         }
@@ -201,6 +250,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
         connection = 'ready'
         ;(window as any).__ofServerTP = provider
         window.dispatchEvent(new CustomEvent('of-trading-update'))
+        void refreshChain()
       } catch { if (!stopped) { connection = 'disconnected'; changed() } } finally { requests.delete(controller) }
     }
 
@@ -212,6 +262,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
         es.onmessage = (ev) => {
           if (stopped) return
           try { const next = JSON.parse(ev.data); if (next.as_of < (state as any).as_of) return; state = next; connection = 'ready' } catch { return }
+          void refreshChain()
           ;(window as any).__ofServerTP = provider
           window.dispatchEvent(new CustomEvent('of-trading-update'))
         }
@@ -225,7 +276,10 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
     connect()
     const onRefresh = () => void refresh()
     addEventListener('of-refresh-trading', onRefresh)
+    /* records confirm a few seconds after the trade: poll while a challenge is active */
+    const chainTimer = setInterval(() => { if (!document.hidden) void refreshChain() }, 15000)
     return () => {
+      clearInterval(chainTimer)
       removeEventListener('of-refresh-trading', onRefresh)
       stopped = true
       clearTimeout(reconnect)

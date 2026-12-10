@@ -208,16 +208,98 @@ html[data-theme=light] .of-app-files li { background: #fafcfb; }
 .of-app-detected{margin-inline-start:auto;font-size:11px;padding:2px 9px;border-radius:99px;color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 45%,transparent)}
 .of-app-release{display:grid;gap:8px;padding-top:4px}
 .of-app-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;text-align:center}
-.of-app-download.ghost{background:transparent;border:1px solid var(--line);color:var(--white,inherit)}
 .of-app-release.is-match .of-app-download{box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 45%,transparent)}
 .of-app-details{border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13px}
 .of-app-details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--body)}
 .of-app-details[open]{padding-bottom:12px}
 .of-app-details[open]>*:not(summary){margin-top:8px}
 .of-app-details code{display:block;font-size:11.5px;color:var(--body);overflow-wrap:anywhere}
-.of-app-copy{min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--body);font:inherit;font-size:12px;cursor:pointer}
-.of-app-copy:hover,.of-app-copy:focus-visible{border-color:var(--mint);color:var(--mint)}
 .of-app-unsigned{margin-top:4px!important}
 .of-app-links{font-size:13px}
 .of-app-links a{color:var(--mint)}
 @media (hover:none),(pointer:coarse){.of-app-copy{min-height:44px}.of-app-details summary{min-height:44px}}
+
+/* ---- Open Trade product page (2026-12-10 redesign) ----------------------
+   App icon, one-click download for the detected system, release facts,
+   feature cards with looping line icons and a three-step install guide.
+   Loops run only on revealed blocks and stop under reduced motion. */
+.ot-appicon { inline-size: 96px; block-size: 96px; border-radius: 24px; display: grid; place-items: center; animation: of-apps-rise .8s var(--ease-expo, ease) both, ot-hover 6s 1s ease-in-out infinite;
+  filter: drop-shadow(0 18px 34px color-mix(in srgb, var(--mint) 28%, transparent)); }
+.ot-appicon img { inline-size: 100%; block-size: 100%; }
+.ot-hero h1 { max-inline-size: 22ch; }
+.ot-hero h1 > span { display: block; font-size: 1.18em; letter-spacing: -.01em; }
+.ot-hero h1 em { display: block; font-style: normal; font-size: .56em; font-weight: 500; color: var(--mint); margin-top: 8px; }
+.ot-download-main { display: inline-flex; align-items: center; gap: 12px; min-block-size: 56px; padding-inline: 26px; text-align: start; line-height: 1.3; }
+.ot-download-main span { display: grid; gap: 2px; }
+.ot-download-main small { font-size: 11.5px; font-weight: 400; opacity: .72; }
+.ot-download-main svg { animation: ot-nudge 2.4s ease-in-out infinite; }
+.ot-also { margin: 0; font-size: 13.5px; color: var(--muted); }
+.ot-also a { color: var(--white); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mint) 50%, transparent); text-underline-offset: 3px; }
+.ot-unsigned-short { margin: 0; max-inline-size: 560px; }
+
+.ot-facts { list-style: none; margin: clamp(8px, 2vw, 20px) 0 clamp(28px, 4vw, 44px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ot-facts li { margin: 0; display: grid; gap: 4px; text-align: center; padding: 20px 14px; }
+.ot-facts b { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--mint); font-variant-numeric: tabular-nums; }
+.ot-facts span { font-size: 13px; color: var(--body); }
+
+.ot-head { display: grid; justify-items: center; text-align: center; gap: 10px; margin-block-end: 28px; }
+.ot-head h2 { margin: 0; font-size: clamp(24px, 3.2vw, 38px); text-wrap: balance; }
+.ot-head p { margin: 0; max-inline-size: 680px; color: var(--body); line-height: 1.9; }
+.ot-features, .ot-install { margin-block: 0 clamp(48px, 7vw, 96px); }
+.ot-install { margin-block-start: clamp(48px, 7vw, 96px); }
+.ot-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ot-feature { margin: 0; border-radius: 18px; position: relative; overflow: hidden; }
+.ot-feature h3 { margin: 16px 0 8px; font-size: 17px; }
+.ot-feature p { margin: 0; color: var(--body); line-height: 1.85; font-size: 14px; }
+.ot-ficon { display: grid; place-items: center; inline-size: 64px; block-size: 64px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--mint) 30%, var(--line));
+  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--mint) 16%, transparent), transparent 70%), var(--surface); }
+.ot-ficon svg, .ot-step-icon { fill: none; stroke: var(--mint); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ot-ficon .ot-rowpick { fill: color-mix(in srgb, var(--mint) 18%, transparent); stroke: none; }
+.ot-ficon .ot-key { fill: color-mix(in srgb, var(--mint) 0%, transparent); }
+.ot-keycaps { margin-top: 14px; display: inline-flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; }
+.ot-keycaps kbd { font: 600 11px/1 'Ubuntu', system-ui, sans-serif; padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); border-block-end-width: 2px; background: var(--bg); color: var(--white); }
+.is-visible .ot-split-v { transform-box: fill-box; transform-origin: center; animation: ot-grow-y 4s ease-in-out infinite; }
+.is-visible .ot-split-h { transform-box: fill-box; transform-origin: center; animation: ot-grow-x 4s 1s ease-in-out infinite; }
+.is-visible .ot-rowpick { animation: ot-rows 4.5s steps(1) infinite; }
+.is-visible .ot-float { animation: ot-dock 4s ease-in-out infinite; }
+.is-visible .ot-strip { animation: ot-fold 4s ease-in-out infinite; }
+.is-visible .ot-key.k1 { animation: ot-press 3s infinite; }
+.is-visible .ot-key.k2 { animation: ot-press 3s 1s infinite; }
+.is-visible .ot-key.k3 { animation: ot-press 3s 2s infinite; }
+.is-visible .ot-link { stroke-dasharray: 3 3; animation: ot-dash 1.2s linear infinite; }
+
+.ot-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: none; position: relative; }
+.ot-steps li { margin: 0; border-radius: 18px; position: relative; }
+.ot-steps h3 { margin: 14px 0 6px; font-size: 17px; }
+.ot-steps p { margin: 0; color: var(--body); font-size: 14px; line-height: 1.85; }
+.ot-step-num { position: absolute; inset-block-start: 16px; inset-inline-end: 20px; font-size: 40px; font-weight: 700; line-height: 1; color: color-mix(in srgb, var(--mint) 22%, transparent); }
+.is-visible .ot-drop { animation: ot-drop 2.2s ease-in-out infinite; }
+.is-visible .ot-tick { stroke-dasharray: 20; animation: ot-tick 2.6s ease-out infinite; }
+.is-visible .ot-cursor { fill: var(--mint); animation: ot-click 2.6s ease-in-out infinite; }
+.ot-web { margin-block: clamp(48px, 7vw, 96px) 40px; }
+
+@keyframes ot-hover { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes ot-nudge { 0%, 70%, 100% { transform: none } 80% { transform: translateY(3px) } }
+@keyframes ot-grow-y { 0%, 15% { transform: scaleY(0) } 40%, 85% { transform: scaleY(1) } 100% { transform: scaleY(0) } }
+@keyframes ot-grow-x { 0%, 15% { transform: scaleX(0) } 40%, 85% { transform: scaleX(1) } 100% { transform: scaleX(0) } }
+@keyframes ot-rows { 0% { transform: translateY(0) } 33% { transform: translateY(9px) } 66% { transform: translateY(18px) } }
+@keyframes ot-dock { 0%, 20% { transform: translate(-10px, -8px) } 50%, 80% { transform: translate(0, 0) } 100% { transform: translate(-10px, -8px) } }
+@keyframes ot-fold { 0%, 20% { transform: translateY(0); opacity: 1 } 50%, 70% { transform: translateY(6px); opacity: .25 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes ot-press { 0%, 20%, 100% { fill: transparent; transform: none } 8% { fill: color-mix(in srgb, var(--mint) 45%, transparent); transform: translateY(1px) } }
+@keyframes ot-dash { to { stroke-dashoffset: -12 } }
+@keyframes ot-drop { 0%, 100% { transform: translateY(-2px) } 50% { transform: translateY(3px) } }
+@keyframes ot-tick { 0% { stroke-dashoffset: 20 } 40%, 100% { stroke-dashoffset: 0 } }
+@keyframes ot-click { 0%, 100% { transform: translate(0, 0) } 45% { transform: translate(3px, 2px) } 55% { transform: translate(3px, 3px) scale(.9) } }
+
+@media (max-width: 900px) {
+  .ot-feature-grid, .ot-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ot-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ot-feature-grid, .ot-steps { grid-template-columns: minmax(0, 1fr); }
+  .ot-appicon { inline-size: 76px; block-size: 76px; }
+  .ot-download-main { inline-size: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ot-appicon, .ot-download-main svg, .ot-ficon *, .ot-step-icon * { animation: none !important; }
+}

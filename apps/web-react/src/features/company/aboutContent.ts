@@ -107,6 +107,7 @@ export const aboutSections = {
       { key: 'vela', status: 'live', title: text('Professional charting', 'چارت حرفه‌ای'), body: text('The terminal is built on the Vela charting engine, with indicators, drawings and per-wallet chart workspaces.', 'ترمینال بر پایهٔ موتور چارت Vela ساخته شده است؛ با اندیکاتورها، ابزارهای ترسیم و فضای کاری چارت برای هر کیف پول.') },
       { key: 'hyperliquid', status: 'read-only', title: text('Hyperliquid order-flow analytics', 'تحلیل جریان سفارش Hyperliquid'), body: text('Footprint views use public Hyperliquid trade data for order-flow analysis on the chart. They are analytics, not an execution venue.', 'نمای فوت‌پرینت از دادهٔ عمومی معاملات Hyperliquid برای تحلیل جریان سفارش روی چارت استفاده می‌کند. این بخش تحلیلی است، نه محل اجرای معامله.') },
       { key: 'wallet', status: 'live', title: text('Wallet sign-in on Arbitrum One', 'ورود با کیف پول روی Arbitrum One'), body: text('Authentication uses Sign-In with Ethereum on Arbitrum One, with signed, single-use challenges and server-side sessions.', 'احراز هویت با «ورود با اتریوم» روی Arbitrum One و با چالش‌های امضاشدهٔ یک‌بارمصرف و نشست‌های سمت سرور انجام می‌شود.') },
+      { key: 'chain', status: 'testnet', title: text('On-chain records', 'ثبت روی زنجیره'), body: text('Certificates, account events and challenge trades are written to public contracts on Arbitrum Sepolia, a test network, each with an explorer link.', 'گواهی‌ها، رویدادهای حساب و معاملات چلنج در قراردادهای عمومی روی Arbitrum Sepolia (یک شبکهٔ آزمایشی) ثبت می‌شوند و هر کدام لینک مرورگر بلاکچین دارند.') },
       { key: 'checkout', status: 'live', title: text('Crypto checkout', 'پرداخت رمزارزی'), body: text('Challenge fees are paid through DePay. The backend verifies the payment on-chain before an order is marked paid and a challenge is created.', 'هزینهٔ چلنج از طریق DePay پرداخت می‌شود. بک‌اند پیش از علامت‌گذاری سفارش به‌عنوان پرداخت‌شده و ساخت چلنج، پرداخت را روی زنجیره تأیید می‌کند.') },
     ],
   },
@@ -177,6 +178,38 @@ export const aboutLinks = {
 
 export const statusLabels = {
   live: text('Live', 'فعال'),
+  testnet: text('Test network', 'شبکهٔ آزمایشی'),
   simulated: text('Simulated', 'شبیه‌سازی‌شده'),
   'read-only': text('Read-only', 'فقط‌خواندنی'),
+}
+
+/* the 2026-12-10 redesign: graphics labels. Every figure on the page is
+   computed (plan catalog, locale list) or a stated fact (no KYC, no
+   passwords); nothing here names users, volumes or partners. */
+export const aboutGraphics = {
+  toc: text('On this page', 'در این صفحه'),
+  orbit: {
+    wallet: text('Your wallet', 'کیف پول تو'),
+    rules: text('Published rules', 'قوانین منتشرشده'),
+    chart: text('Professional chart', 'چارت حرفه‌ای'),
+    ledger: text('On-chain record', 'ثبت روی زنجیره'),
+  },
+  stats: {
+    plans: text('published challenge plans', 'پلن چلنج منتشرشده'),
+    languages: text('languages, right-to-left included', 'زبان، همراه با راست‌به‌چپ'),
+    documents: text('identity documents, never requested', 'مدرک هویتی؛ هرگز درخواست نمی‌شود'),
+    passwords: text('account passwords stored', 'رمز عبور ذخیره‌شده'),
+  },
+  flow: {
+    source: text('One approved plan specification', 'یک مشخصات تأییدشدهٔ پلن'),
+    website: text('Website', 'وب‌سایت'),
+    checkout: text('Checkout', 'صفحهٔ پرداخت'),
+    account: text('Your account', 'حساب تو'),
+    engine: text('Evaluation engine', 'موتور ارزیابی'),
+  },
+  milestones: [
+    text('Deeper decentralized market access', 'دسترسی عمیق‌تر به بازار غیرمتمرکز'),
+    text('Community governance', 'حاکمیت جامعه‌محور'),
+    text('Economics published as data', 'انتشار اقتصاد به‌صورت داده'),
+  ],
 }

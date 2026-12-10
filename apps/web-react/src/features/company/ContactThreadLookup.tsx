@@ -58,8 +58,8 @@ export default function ContactThreadLookup({ locale }: { locale: Locale }) {
       <div className="co-lookup-foot">
         <p className="co-muted"><svg className="co-lookup-lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>{tx(locale, T.readOnly)}</p>
         {session.status === 'authenticated'
-          ? <Link className="uk-button uk-button-text text-link co-lookup-connect" to={`/${locale}/inbox`}>{tx(locale, T.inbox)}</Link>
-          : <button className="uk-button uk-button-text text-link co-lookup-connect" type="button" onClick={() => (window as any).__ofOpenConnect?.()}>{tx(locale, T.connect)}</button>}
+          ? <Link className="uk-button uk-button-default co-lookup-connect" to={`/${locale}/inbox`}>{tx(locale, T.inbox)}</Link>
+          : <button className="uk-button uk-button-default co-lookup-connect" type="button" onClick={() => (window as any).__ofOpenConnect?.()}>{tx(locale, T.connect)}</button>}
       </div>
     </div>
     {thread && <article className="co-public-thread" aria-live="polite" aria-label={tx(locale, T.conversation)}>

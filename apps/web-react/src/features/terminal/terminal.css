@@ -884,6 +884,18 @@ html[data-theme="light"] body:has(.of-terminal) {
    below the row (owner reports 2026-12-07 and 2026-12-08). */
 .of-terminal-more { position: relative; flex: 0 0 auto; display: flex; align-items: stretch; align-self: stretch; }
 .of-terminal-compact .of-terminal-more > summary { height: auto; align-self: stretch; }
+/* Root fix (owner report on 0.13.0, signed in with an account selected):
+   the trigger's height no longer depends on how an engine lays out a
+   stretched <details>, and the tab row can no longer be squeezed below its
+   content, which let "More" spill sideways under the account box. Both are
+   fixed sizes on the one-row desktop header; when the row is too narrow the
+   measured collapse (TerminalShell) swaps in the menu trigger instead. */
+@media (min-width: 651px) {
+  .of-terminal-compact #terminal-navigation { flex-shrink: 0; }
+  .of-terminal-compact .of-terminal-more { block-size: 39px; align-self: center; }
+  .of-terminal-compact .of-terminal-more > summary { block-size: 39px; box-sizing: border-box; align-self: center; margin: 0; }
+  .of-terminal-compact .of-header-account { margin-inline-start: 6px; }
+}
 /* When the inline tabs no longer fit (long locales, the gateway link), the
    same menu trigger used below 1100px replaces them. TerminalShell sets the
    class from the measured row. */

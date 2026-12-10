@@ -54,8 +54,7 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-chapter-num{display:block;font-size:56px;line-height:1;font-weight:300;color:color-mix(in srgb,var(--mint) 62%,var(--bg));font-variant-numeric:tabular-nums;margin-bottom:8px}
 .information-page .wp-chapter h2{font-size:36px;line-height:1.55;font-weight:500;letter-spacing:-.5px;margin:10px 0 8px}
 .information-page .wp-summary{font-size:14px;color:var(--muted);line-height:1.9}
-.information-page .wp-copy{position:absolute;inset-block-start:4px;inset-inline-end:0;display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:inherit;font-size:11px;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
-.information-page .wp-copy:hover{color:var(--mint);border-color:var(--mint)}
+.information-page .wp-copy{position:absolute;inset-block-start:4px;inset-inline-end:0;display:inline-flex;align-items:center;gap:6px}
 
 /* ---- prose blocks ---- */
 .information-page .wp-lead{font-size:19px;line-height:2;color:var(--white);margin:0 0 22px}
@@ -181,8 +180,7 @@ html[lang=en] .information-page .wp-hero h1{letter-spacing:-2px}
 .information-page .wp-range{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) 108px;gap:12px;align-items:center;font-size:12px;color:var(--body)}
 .information-page .wp-range input{width:100%;accent-color:var(--mint)}
 .information-page .wp-range output{text-align:end;font-variant-numeric:tabular-nums;color:var(--white)}
-.information-page .wp-reset{justify-self:start;background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font:inherit;font-size:11.5px;color:var(--body);cursor:pointer}
-.information-page .wp-reset:disabled{opacity:.45;cursor:default}
+.information-page .wp-reset{justify-self:start}
 .information-page .wp-live{font-size:12px;color:var(--mint);margin:0}
 
 /* ---- faq ---- */

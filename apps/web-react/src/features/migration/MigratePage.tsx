@@ -38,6 +38,12 @@ const c = {
   e4: text('A screen recording of a live login showing the account and payout history', 'فیلم صفحه از ورود زنده که حساب و سابقهٔ برداشت را نشان دهد'),
   privacy: text('Files are stored privately and encrypted, opened only by reviewers through links that expire in minutes, and deleted ${d} days after the decision.', 'فایل‌ها خصوصی و رمزنگاری‌شده نگهداری می‌شوند، فقط بازبین‌ها با لینک‌هایی که چند دقیقه بعد منقضی می‌شوند آن‌ها را باز می‌کنند و ${d} روز پس از تصمیم حذف می‌شوند.'),
   firmsTitle: text('Accepted firms', 'شرکت‌های پذیرفته‌شده'),
+  /* the program and evidence types the owner enters in Backstage, shown in
+     the reader's language when they match one of these; any other value is
+     shown as entered */
+  ptFunded: text('Funded account after an evaluation', 'حساب فاندشده پس از ارزیابی'),
+  etCertificate: text('Payout certificate with a verification link', 'گواهی برداشت با لینک تأیید'),
+  etHistory: text('Payout history in the trader dashboard', 'سابقهٔ برداشت در داشبورد معامله‌گر'),
   officialSite: text('Official site', 'سایت رسمی'), programs: text('Accepted programs', 'برنامه‌های پذیرفته‌شده'), firmEvidence: text('Evidence the firm provides', 'مدارکی که شرکت ارائه می‌دهد'),
   email: text('Email for updates on your request', 'ایمیل برای اطلاع از وضعیت درخواست'),
   notAffiliated: text('Openfund is not affiliated with any of the firms listed. Their names are used only to identify where your account is.', 'اوپن‌فاند به هیچ‌یک از شرکت‌های فهرست‌شده وابسته نیست. نام آن‌ها فقط برای مشخص کردن محل حساب تو آمده است.'),
@@ -119,14 +125,14 @@ export default function MigratePage() {
 
     <section className="container mg-section" aria-labelledby="mg-compare">
       <h2 id="mg-compare">{t(c.compareTitle)}</h2>
-      <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small mg-compare">
+      <div className="info-table-wrap mg-compare-wrap"><table className="uk-table uk-table-divider uk-table-small mg-compare">
         <thead><tr><th scope="col"><span className="sr-only">{t(c.rowStart)}</span></th><th scope="col">{t(c.normal)}</th><th scope="col" className="is-migration">{t(c.migration)}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{t(c.rowStart)}</th><td>{t(c.rowStartN)}</td><td className="is-migration">{t(c.rowStartM)}</td></tr>
-          <tr><th scope="row">{t(c.rowNeeds)}</th><td>{t(c.rowNeedsN)}</td><td className="is-migration">{pickFormat(locale, c.rowNeedsM.fa, c.rowNeedsM.en, { n: num(rules.minPayouts), m: num(rules.windowMonths) })}</td></tr>
-          <tr><th scope="row">{t(c.rowPrice)}</th><td>{t(c.rowPriceBoth)}</td><td className="is-migration">{t(c.rowPriceBoth)}</td></tr>
-          <tr><th scope="row">{t(c.rowRules)}</th><td>{t(c.rowRulesBoth)}</td><td className="is-migration">{t(c.rowRulesBoth)}</td></tr>
-          <tr><th scope="row">{t(c.rowSize)}</th><td>{t(c.rowSizeN)}</td><td className="is-migration">{t(c.rowSizeM)}</td></tr>
+          <tr><th scope="row">{t(c.rowStart)}</th><td data-label={t(c.normal)}>{t(c.rowStartN)}</td><td className="is-migration" data-label={t(c.migration)}>{t(c.rowStartM)}</td></tr>
+          <tr><th scope="row">{t(c.rowNeeds)}</th><td data-label={t(c.normal)}>{t(c.rowNeedsN)}</td><td className="is-migration" data-label={t(c.migration)}>{pickFormat(locale, c.rowNeedsM.fa, c.rowNeedsM.en, { n: num(rules.minPayouts), m: num(rules.windowMonths) })}</td></tr>
+          <tr><th scope="row">{t(c.rowPrice)}</th><td data-label={t(c.normal)}>{t(c.rowPriceBoth)}</td><td className="is-migration" data-label={t(c.migration)}>{t(c.rowPriceBoth)}</td></tr>
+          <tr><th scope="row">{t(c.rowRules)}</th><td data-label={t(c.normal)}>{t(c.rowRulesBoth)}</td><td className="is-migration" data-label={t(c.migration)}>{t(c.rowRulesBoth)}</td></tr>
+          <tr><th scope="row">{t(c.rowSize)}</th><td data-label={t(c.normal)}>{t(c.rowSizeN)}</td><td className="is-migration" data-label={t(c.migration)}>{t(c.rowSizeM)}</td></tr>
         </tbody></table></div>
     </section>
 
@@ -144,14 +150,16 @@ export default function MigratePage() {
 
     {config?.firms.length ? <section className="container mg-section" aria-labelledby="mg-firms">
       <h2 id="mg-firms">{t(c.firmsTitle)}</h2>
-      <ul className="mg-firms">{config.firms.map(f => <li key={f.id} className="mg-firm">
-        {f.logoUrl ? <img className="mg-firm-logo" src={`${backendUrl()}${f.logoUrl}`} alt="" width="48" height="48" loading="lazy" /> : <Monogram name={f.name} />}
-        <div>
-          <h3>{f.name}</h3>
-          {f.websiteUrl && <a className="text-link" href={f.websiteUrl} target="_blank" rel="noopener noreferrer nofollow" dir="ltr">{t(c.officialSite)} <DirArrow kind="external" /></a>}
-          {f.programTypes.length > 0 && <p><b>{t(c.programs)}:</b> <span dir="auto">{f.programTypes.join(' · ')}</span></p>}
-          {f.evidenceTypes.length > 0 && <p><b>{t(c.firmEvidence)}:</b> <span dir="auto">{f.evidenceTypes.join(' · ')}</span></p>}
+      <ul className="mg-firms">{config.firms.map(f => <li key={f.id} className="uk-card uk-card-default uk-card-body mg-firm">
+        <div className="mg-firm-head">
+          {f.logoUrl ? <img className="mg-firm-logo" src={`${backendUrl()}${f.logoUrl}`} alt="" width="48" height="48" loading="lazy" /> : <Monogram name={f.name} />}
+          <div className="mg-firm-name">
+            <h3><bdi>{f.name}</bdi></h3>
+            {f.websiteUrl && <a className="text-link" href={f.websiteUrl} target="_blank" rel="noopener noreferrer nofollow">{t(c.officialSite)} <DirArrow kind="external" /></a>}
+          </div>
         </div>
+        {f.programTypes.length > 0 && <div className="mg-firm-group"><b>{t(c.programs)}</b><ul>{f.programTypes.map(v => <li key={v} dir="auto">{typeLabel(t, v)}</li>)}</ul></div>}
+        {f.evidenceTypes.length > 0 && <div className="mg-firm-group"><b>{t(c.firmEvidence)}</b><ul>{f.evidenceTypes.map(v => <li key={v} dir="auto">{typeLabel(t, v)}</li>)}</ul></div>}
       </li>)}</ul>
       <p className="uk-text-meta mg-note">{t(c.notAffiliated)}</p>
     </section> : <section className="container mg-section"><p className="uk-text-meta mg-note">{t(c.notAffiliated)}</p></section>}
@@ -248,6 +256,9 @@ function DropZone({ input, t, locale }: { input: RefObject<HTMLInputElement | nu
     <input ref={input} type="file" required onChange={pick} aria-label={t(c.file)} accept=".pdf,.png,.jpg,.jpeg,.webp,.mp4,.webm,application/pdf,image/png,image/jpeg,image/webp,video/mp4,video/webm" />
   </label>
 }
+
+const KNOWN_TYPES = [c.ptFunded, c.etCertificate, c.etHistory]
+const typeLabel = (t: (v: L) => string, value: string) => { const k = KNOWN_TYPES.find(x => x.en.toLowerCase() === value.trim().toLowerCase()); return k ? t(k) : value }
 
 /* an original monogram badge for a firm without an uploaded logo (never a recreation of its logo) */
 function Monogram({ name }: { name: string }) {

@@ -450,6 +450,14 @@ html[dir="rtl"] .pos-detail-grid dd { font-family: var(--ds-font-latin); }
 .share-status { margin: 10px 0 0; min-height: 1.5em; font-size: 12px; color: var(--muted); }
 .share-actions { flex-wrap: wrap; }
 .act-btn.act-share { color: var(--mint); }
+/* the trade's on-chain record on Arbiscan: a square the height of the small row buttons */
+.act-btn.act-chain { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; vertical-align: middle;
+  border: 1px solid color-mix(in srgb, var(--ds-text) 22%, transparent); border-radius: 6px; background: transparent; }
+.act-btn.act-chain:hover { border-color: #12aaff; background: color-mix(in srgb, #12aaff 12%, transparent); }
+.act-btn.act-chain:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.act-btn.act-chain img { display: block; width: 16px; height: 18px; }
+.act-btn.act-chain:disabled { opacity: .45; cursor: default; }
+.bt-table #tb-history td:last-child .act-btn + .act-btn { margin-inline-start: 4px; }
 /* row actions stay pinned to the table's end edge, so Share/Details remain
    in view while wide position rows scroll horizontally */
 #bt-positions th:last-child, .bt-table #tb-positions td:last-child { position: sticky; inset-inline-end: 0; z-index: 1;
@@ -698,7 +706,9 @@ html[dir="rtl"] :is(.sltp-id, .sltp-meta bdi, .sltp-hint bdi, .pos-rr-chip bdi, 
 /* the bar holds the view tabs and, in its free part, the market tabs */
 .chart-bar { display: flex; flex: 0 0 auto; height: 30px; min-width: 0; align-items: stretch; border-bottom: 1px solid var(--line); background: var(--surface); }
 .chart-tabs { display: flex; gap: 2px; flex: 0 0 auto; padding: 0 6px; align-items: stretch; }
-html[dir="rtl"] .chart-tabs { direction: rtl; }
+/* the workspace grid is LTR; in RTL locales the view tabs and market tabs start at the right edge */
+html[dir="rtl"] .chart-bar { direction: rtl; }
+html[dir="rtl"] .mkt-tab { direction: ltr; }
 .mkt-tabs { display: flex; flex: 1 1 auto; min-width: 0; gap: 2px; align-items: center; padding: 0 6px; overflow-x: auto; scrollbar-width: none; border-inline-start: 1px solid var(--line); }
 .mkt-tabs::-webkit-scrollbar { display: none; }
 .mkt-tab { position: relative; display: flex; flex: 0 0 auto; align-items: center; height: 24px; border-radius: 6px; color: var(--muted); }
@@ -710,6 +720,8 @@ html[dir="rtl"] .chart-tabs { direction: rtl; }
 .mkt-tab.on .mkt-tab-go small { color: var(--mint); }
 .mkt-tab-go .cur-ic, .mkt-tab-go .cur-ic svg, .mkt-tab-go .mkt-logo { width: 16px; height: 16px; }
 .mkt-logo { display: block; border-radius: 50%; object-fit: cover; }
+/* in the positions/orders/history tables the logo sits inline before the symbol */
+.bt-table td > :is(.mkt-logo, svg) { display: inline-block; vertical-align: middle; }
 .mkt-tab-x { display: grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 3px; border-radius: 4px; color: var(--muted); opacity: .6; }
 .mkt-tab:hover .mkt-tab-x, .mkt-tab.on .mkt-tab-x, .mkt-tab-x:focus-visible { opacity: 1; }
 .mkt-tab-x:hover { background: color-mix(in srgb, var(--white) 10%, transparent); color: var(--white); }

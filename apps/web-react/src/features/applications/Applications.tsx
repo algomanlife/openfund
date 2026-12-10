@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
-import { tx } from '../information/content'
+import { number, tx } from '../information/content'
 import { useReveal } from '../company/reveal'
 import { applicationCopy as copy } from './content'
 import { applicationReleases, type Platform } from './releases'
@@ -228,12 +228,35 @@ function HashCheck({ label }: { label: string }) {
   return <span className="of-app-hashcheck"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="m4.8 8.2 2.1 2.1 4.3-4.6" /></svg>{label}</span>
 }
 
+type FeatureKey = 'fCharts' | 'fWatch' | 'fTicket' | 'fPositions' | 'fKeys' | 'fAccounts'
+/** Line icons for the feature cards; each has one looping detail (.ot-fx) that
+ *  moves only while the card is on screen and motion is allowed. */
+function FeatureIcon({ name }: { name: FeatureKey }) {
+  return <span className={`ot-ficon is-${name}`} aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48">
+    {name === 'fCharts' ? <><rect x="5" y="8" width="38" height="30" rx="4" /><path className="ot-fx ot-split-v" d="M24 8v30" /><path className="ot-fx ot-split-h" d="M5 23h38" /><path d="m9 19 4-4 3 2 4-5" /><path d="m28 34 4-5 3 2 5-6" /></>
+      : name === 'fWatch' ? <><rect x="8" y="6" width="32" height="36" rx="4" /><path d="M14 15h12M14 24h12M14 33h12" /><rect className="ot-fx ot-rowpick" x="11" y="11" width="26" height="8" rx="2" /><path d="M31 15h3M31 24h3M31 33h3" /></>
+      : name === 'fTicket' ? <><rect x="4" y="10" width="40" height="30" rx="4" /><path d="m9 32 7-8 5 4 8-10" /><g className="ot-fx ot-float"><rect x="25" y="24" width="15" height="11" rx="2" /><path d="M28 29h4M35 29h2" /></g></>
+      : name === 'fPositions' ? <><rect x="4" y="8" width="40" height="32" rx="4" /><path d="m9 24 6-6 5 4 7-8" /><g className="ot-fx ot-strip"><path d="M4 31h40" /><path d="M9 35h10M24 35h6M35 35h4" /></g></>
+      : name === 'fKeys' ? <><rect x="4" y="14" width="40" height="22" rx="4" /><rect className="ot-fx ot-key k1" x="9" y="19" width="8" height="6" rx="1.5" /><rect className="ot-fx ot-key k2" x="20" y="19" width="8" height="6" rx="1.5" /><rect className="ot-fx ot-key k3" x="31" y="19" width="8" height="6" rx="1.5" /><path d="M13 30h22" /></>
+      : <><circle cx="17" cy="20" r="6" /><path d="M7 38c1-6 5-9 10-9s9 3 10 9" /><rect x="28" y="12" width="15" height="12" rx="3" /><path d="M33 18h5" /><path className="ot-fx ot-link" d="M24 24c3 2 4 4 4 7" /></>}
+  </svg></span>
+}
+
+/** The step marks of the install guide: download, verify, open. */
+function StepIcon({ step }: { step: 0 | 1 | 2 }) {
+  return <svg className="ot-step-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+    {step === 0 ? <><path className="ot-fx ot-drop" d="M16 5v14m0 0-5-5m5 5 5-5" /><path d="M6 24h20" /></>
+      : step === 1 ? <><path d="M16 4 6 8v7c0 6 4 11 10 13 6-2 10-7 10-13V8z" /><path className="ot-fx ot-tick" d="m11 16 4 4 6-7" /></>
+      : <><rect x="5" y="7" width="22" height="18" rx="3" /><path d="M5 12h22" /><path className="ot-fx ot-cursor" d="m14 16 6 3-3 1-1 3z" /></>}
+  </svg>
+}
+
 export default function Applications() {
   const locale = useInformationLocale()
   const { hash } = useLocation()
   const c = (key: keyof typeof copy) => tx(locale, copy[key])
   const system = useDetectedSystem()
-  const r1 = useReveal<HTMLElement>(), r2 = useReveal<HTMLElement>(), r3 = useReveal<HTMLElement>(), r4 = useReveal<HTMLElement>()
+  const r1 = useReveal<HTMLElement>(), r2 = useReveal<HTMLElement>(), r3 = useReveal<HTMLElement>(), r4 = useReveal<HTMLElement>(), r5 = useReveal<HTMLElement>(), r6 = useReveal<HTMLElement>()
   /* Hash navigation can arrive before the gated route mounts. Wait until
      the shell's scroll reset and router restoration finish, then jump to
      the rendered card. A same-page platform link must also rerun this effect.
@@ -252,40 +275,54 @@ export default function Applications() {
     ['rowBest', 'webBest', 'deskBest'], ['rowCharts', 'webCharts', 'deskCharts'], ['rowOrders', 'webOrders', 'deskOrders'],
     ['rowAccount', 'webAccount', 'deskAccount'], ['rowAnalytics', 'webAnalytics', 'deskAnalytics'], ['rowInstall', 'webInstall', 'deskInstall'], ['rowStatus', 'webStatus', 'deskStatus'],
   ]
-  return <InformationShell page="apps" description={c('heroIntro')}>
-    <section id="top" className="of-apps-hero">
+  /* the hero's one-click download: the detected system's installer (its
+     architecture when known, Apple Silicon otherwise, the AppImage on Linux) */
+  const forSystem = system.platform ? applicationReleases.filter(r => r.platform === system.platform) : []
+  const heroRelease = forSystem.find(r => system.platform === 'linux' ? r.format === 'AppImage' : r.architecture === (system.arch || 'arm64')) || forSystem[0]
+  const latest = applicationReleases[0]
+  const platforms = (['macos', 'windows', 'linux'] as const).filter(p => applicationReleases.some(r => r.platform === p))
+  const facts: [keyof typeof copy, string][] = latest ? [
+    ['otFactVersion', `${latest.version} ${latest.channel}`], ['otFactPlatforms', number(platforms.length, locale)],
+    ['otFactFiles', number(applicationReleases.length, locale)], ['otFactDate', new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(latest.releasedAt))],
+  ] : []
+  const features: FeatureKey[] = ['fCharts', 'fWatch', 'fTicket', 'fPositions', 'fKeys', 'fAccounts']
+  return <InformationShell page="apps" description={c('otIntro')}>
+    <section id="top" className="of-apps-hero ot-hero">
       <div className="of-apps-glow" aria-hidden="true" />
       <div className="container of-apps-hero-inner">
+        <div className="ot-appicon" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}assets/products/open-trade.svg`} alt="" width="96" height="96" /></div>
         <div className="eyebrow">OPENFUND · {c('eyebrow')}</div>
-        <h1>{c('heroTitle')}</h1>
-        <p className="hero-intro">{c('heroIntro')}</p>
-        <div className="of-apps-ctas">
-          <Link className="uk-button uk-button-primary button" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
-          <a className="uk-button uk-button-default button ghost" href="#desktop-builds">{c('getDesktop')}</a>
+        <h1><span dir="ltr">{builds.product}</span><em>{c('otTagline')}</em></h1>
+        <p className="hero-intro">{c('otIntro')}</p>
+        <div className="of-apps-ctas ot-ctas">
+          {heroRelease
+            ? <a className="uk-button uk-button-primary button ot-download-main" href={heroRelease.downloadUrl} download>
+                <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <span>{c('downloadFor').replace('${platform}', variantName(heroRelease))}<small dir="ltr">{`v${heroRelease.version} · .${heroRelease.format} · ${(heroRelease.bytes / 1048576).toFixed(0)} MB`}</small></span>
+              </a>
+            : <a className="uk-button uk-button-primary button ot-download-main" href="#desktop-builds">{c('otChoose')}</a>}
+          <Link className="uk-button uk-button-default button ghost" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
         </div>
+        {heroRelease && <p className="ot-also">{c('otAlso')}{' '}{platforms.filter(p => p !== system.platform).map((p, i) => <span key={p}>{i ? ' · ' : ''}<a href={`#download-${p}`} dir="ltr">{PLATFORM_NAME[p]}</a></span>)}</p>}
+        <p className="uk-text-meta ot-unsigned-short">{c('otUnsignedShort')}</p>
         <HeroWindow />
       </div>
     </section>
 
     <div className="container of-apps-body">
-      <section ref={r1} className="of-apps-product of-reveal" aria-labelledby="web-app-title">
-        <div className="of-apps-copy">
-          <span className="uk-label of-app-tag">{c('webTag')}</span>
-          <h2 id="web-app-title">{c('web')}</h2>
-          <p>{c('webLead')}</p>
-          <Link className="text-link" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
-        </div>
-        <div className="of-apps-webcol">
-          <WebPreview locale={locale} />
-          <p className="uk-text-meta of-apps-note">{c('webCaptured')}</p>
-        </div>
+      {facts.length > 0 && <ul className="ot-facts" aria-label={builds.product}>{facts.map(([key, value]) => <li key={key} className="uk-card uk-card-default uk-card-body"><b><bdi dir={key === 'otFactVersion' ? 'ltr' : undefined}>{value}</bdi></b><span>{c(key)}</span></li>)}</ul>}
+
+      <section ref={r1} className="ot-features of-reveal" aria-labelledby="features-title">
+        <div className="ot-head"><span className="uk-label of-app-tag">{c('desktopTag')}</span><h2 id="features-title">{c('otFeaturesTitle')}</h2><p>{c('otFeaturesIntro')}</p></div>
+        <div className="ot-feature-grid">{features.map(key => <article key={key} className="uk-card uk-card-default uk-card-hover uk-card-body ot-feature">
+          <FeatureIcon name={key} /><h3>{c(key)}</h3><p>{c(`${key}Body` as keyof typeof copy)}</p>
+          {key === 'fKeys' && <span className="ot-keycaps" dir="ltr" aria-hidden="true"><kbd>Alt</kbd>+<kbd>W</kbd><kbd>T</kbd><kbd>P</kbd></span>}
+        </article>)}</div>
       </section>
 
       <section ref={r2} className="of-apps-product is-desktop of-reveal" aria-labelledby="desktop-title">
         <div className="of-apps-copy">
-          <span className="uk-label of-app-tag">{c('desktopTag')}</span>
-          <h2 id="desktop-title">{c('desktopName')}</h2>
-          <p>{c('desktopLead')}</p>
+          <h2 id="desktop-title">{c('otActionTitle')}</h2>
           <p className="uk-text-meta of-apps-note">{c('captured')}</p>
         </div>
         <div className="of-apps-sequences">
@@ -297,17 +334,8 @@ export default function Applications() {
         <DepthScene />
       </section>
 
-      <section ref={r3} className="of-apps-compare of-reveal" aria-labelledby="compare-title">
-        <h2 id="compare-title">{c('compare')}</h2><p>{c('compareIntro')}</p>
-        <div className="of-apps-table" role="region" tabIndex={0} aria-labelledby="compare-title"><table className="uk-table uk-table-divider uk-table-small">
-          <thead><tr><th scope="col"><span className="sr-only">{c('rowBest')}</span></th><th scope="col">{c('web')}</th><th scope="col">{c('desktopName')}</th></tr></thead>
-          <tbody>{rows.map(([row, web, desk]) => <tr key={row}><th scope="row">{c(row)}</th><td>{c(web)}</td><td>{c(desk)}</td></tr>)}</tbody>
-        </table></div>
-      </section>
-
-      <section ref={r4} id="desktop-builds" className="of-apps-downloads of-reveal" aria-labelledby="builds-title">
-        <h2 id="builds-title">{c('desktop')}</h2>
-        <p>{c('builtBody')}</p>
+      <section ref={r3} id="desktop-builds" className="of-apps-downloads of-reveal" aria-labelledby="builds-title">
+        <div className="ot-head"><h2 id="builds-title">{c('otDownloadTitle')}</h2><p>{c('builtBody')}</p></div>
         <div className="of-app-grid">{(['macos', 'windows', 'linux'] as const).map(platform => {
           const published = applicationReleases.filter(r => r.platform === platform)
           const built = builds.files.filter(f => f.platform === platform)
@@ -355,7 +383,34 @@ export default function Applications() {
         })}</div>
       </section>
 
-      <section className="of-app-guide"><h2>{c('guide')}</h2><ol>{(['step1', 'step2', 'step3'] as const).map(key => <li key={key}>{c(key)}</li>)}</ol></section>
+      <section ref={r4} className="ot-install of-reveal" aria-labelledby="install-title">
+        <div className="ot-head"><h2 id="install-title">{c('otInstallTitle')}</h2></div>
+        <ol className="ot-steps">{([['iDownload', 'iDownloadBody'], ['iVerify', 'iVerifyBody'], ['iOpen', 'iOpenBody']] as const).map(([title, body], i) => <li key={title} className="uk-card uk-card-default uk-card-body">
+          <span className="ot-step-num" aria-hidden="true">{number(i + 1, locale)}</span><StepIcon step={i as 0 | 1 | 2} /><h3>{c(title)}</h3><p>{c(body)}</p>
+        </li>)}</ol>
+      </section>
+
+      <section ref={r5} className="of-apps-product ot-web of-reveal" aria-labelledby="web-app-title">
+        <div className="of-apps-copy">
+          <span className="uk-label of-app-tag">{c('webTag')}</span>
+          <h2 id="web-app-title">{c('otWebTitle')}</h2>
+          <p>{c('webLead')}</p>
+          <Link className="uk-button uk-button-default button ghost" to={`/${locale}/prop/trade`}>{c('open')} <DirArrow kind="external" /></Link>
+        </div>
+        <div className="of-apps-webcol">
+          <WebPreview locale={locale} />
+          <p className="uk-text-meta of-apps-note">{c('webCaptured')}</p>
+        </div>
+      </section>
+
+      <section ref={r6} className="of-apps-compare of-reveal" aria-labelledby="compare-title">
+        <h2 id="compare-title">{c('compare')}</h2><p>{c('compareIntro')}</p>
+        <div className="of-apps-table" role="region" tabIndex={0} aria-labelledby="compare-title"><table className="uk-table uk-table-divider uk-table-small">
+          <thead><tr><th scope="col"><span className="sr-only">{c('rowBest')}</span></th><th scope="col">{c('web')}</th><th scope="col">{c('desktopName')}</th></tr></thead>
+          <tbody>{rows.map(([row, web, desk]) => <tr key={row}><th scope="row">{c(row)}</th><td>{c(web)}</td><td>{c(desk)}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+
       <section className="of-app-faq"><h2>{c('faq')}</h2>{([['faq1', 'answer1'], ['faq2', 'answer2'], ['faq3', 'answer3']] as const).map(([question, answer]) => <details key={question}><summary>{c(question)}</summary><p>{c(answer)}</p></details>)}<Link className="text-link" to={`/${locale}/contact`}>{c('support')} <DirArrow kind="external" /></Link></section>
     </div>
   </InformationShell>

@@ -5,6 +5,7 @@ import { useSiteLibrary } from '../../cms/siteContent'
 import type { ToolSpec } from '../../cms/contentTypes'
 import './tools.css'
 import DirArrow from '../../ui/DirArrow'
+import ToolIcon from './ToolIcon'
 
 type Locale = import('../../i18n/locales').AppLocale
 
@@ -18,7 +19,7 @@ const CATEGORY_GLYPHS: Record<ToolSpec['category'], string> = { sizing: '⊙', r
 
 function ToolCard({ tool, locale }: { tool: ToolSpec; locale: Locale }) {
   return <Link to={`/${locale}/tools/${tool.slug}`} className="uk-card uk-card-default uk-card-hover uk-card-body tool-card">
-    <span className="tool-card-glyph" aria-hidden="true">{CATEGORY_GLYPHS[tool.category]}</span>
+    <ToolIcon slug={tool.slug} category={tool.category} />
     <h3>{tool.name[locale]}</h3>
     <p>{tool.tagline[locale]}</p>
     <span className="text-link">{text('Open the tool', 'باز کردن ابزار')[locale]} <DirArrow kind="external" /></span>

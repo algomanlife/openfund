@@ -19,8 +19,8 @@
 [data-theme=light] .of-announcement-warning { --ann-bg: #fdeee4; --ann-fg: #3d1a07; --ann-line: #b5512033; --ann-accent: #9a4513; }
 .of-announcement-inner { inline-size: min(1240px, 100%); margin-inline: auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px 16px; min-block-size: 44px; }
 .of-announcement-text { margin: 0; flex: 1 1 auto; font-size: 13.5px; line-height: 1.7; }
-.of-announcement-cta { flex: none; display: inline-flex; align-items: center; min-block-size: 32px; padding: 4px 14px; border-radius: 999px;
-  border: 1px solid var(--ann-accent); color: var(--ann-accent); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .15s, color .15s; }
+/* a small UIkit button in the campaign's own accent colour */
+.of-announcement-cta { flex: none; display: inline-flex; align-items: center; margin: 0; border: 1px solid var(--ann-accent); background: transparent; color: var(--ann-accent); white-space: nowrap; }
 .of-announcement-cta:hover { background: var(--ann-accent); color: var(--ann-bg); }
 .of-announcement-close { flex: none; inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent;
   color: inherit; font-size: 22px; line-height: 1; opacity: .8; }

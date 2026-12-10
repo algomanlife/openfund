@@ -101,11 +101,7 @@
 
 /* drawer footer controls: same geometry as the header controls */
 .of-offcanvas-foot .of-language-select { height: 40px; min-height: 40px; }
-.of-offcanvas-foot .of-drawer-theme {
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
-  border: 1px solid var(--oc-line); border-radius: 6px; background: none; color: var(--oc-text);
-  font: inherit; font-size: 13px; cursor: pointer;
-}
+.of-offcanvas-foot .of-drawer-theme { display: inline-flex; align-items: center; gap: 8px; }
 .of-offcanvas-foot .of-drawer-theme span[aria-hidden] { font-size: 15px; line-height: 1; }
 
 @media (prefers-reduced-motion: reduce) {

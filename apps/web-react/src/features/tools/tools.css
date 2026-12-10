@@ -13,7 +13,59 @@
 .information-page .tool-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .information-page .tool-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
 .information-page .tool-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.information-page .tool-card-glyph{font-size:20px;color:var(--mint)}
+/* animated tool icons (ToolIcon.tsx, owner request 2026-12-10): a tinted
+   tile per card; slow loops, livelier while the card is hovered or focused,
+   none under reduced motion (the drawing rests on its final frame) */
+.tool-icon{display:grid;place-items:center;inline-size:54px;block-size:54px;border-radius:14px;background:color-mix(in srgb,var(--mint) 9%,transparent);border:1px solid color-mix(in srgb,var(--mint) 24%,transparent);color:var(--mint);--ti-warn:#e89483;--ti-speed:1}
+html[data-theme=light] .tool-icon{--ti-warn:#b8432c}
+.tool-card:is(:hover,:focus-visible) .tool-icon{--ti-speed:.6;background:color-mix(in srgb,var(--mint) 15%,transparent)}
+.tool-icon svg{overflow:visible}
+.tool-icon :is(.ti-line){fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tool-icon .ti-thick{stroke-width:3.2}
+.tool-icon .ti-faint{opacity:.35}
+.tool-icon .ti-dash{stroke-dasharray:4 4}
+.tool-icon .ti-warn{stroke:var(--ti-warn)}
+.tool-icon .ti-fill{fill:currentColor}
+.tool-icon .ti-fill-soft{fill:color-mix(in srgb,currentColor 40%,transparent)}
+.tool-icon .ti-warn-fill{fill:var(--ti-warn)}
+.tool-icon .ti-dot{fill:currentColor}
+.tool-icon .ti-alt{stroke:color-mix(in srgb,currentColor 55%,var(--ti-warn))}
+.tool-icon :is(.ti-grow,.ti-tilt,.ti-spin,.ti-pulse,.ti-bar,.ti-roll,.ti-dip,.ti-even,.ti-scan,.ti-pop,.ti-flash){transform-box:fill-box;transform-origin:center}
+.tool-icon .ti-draw{stroke-dasharray:100;animation:ti-draw calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-grow{animation:ti-grow calc(2.6s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-tilt{transform-box:view-box;transform-origin:24px 32px;animation:ti-tilt calc(2.8s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-flash{animation:ti-flash calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-pop{animation:ti-pop calc(3.2s * var(--ti-speed)) ease-out infinite}
+.tool-icon .ti-spin{transform-box:view-box;transform-origin:24px 24px;animation:ti-spin calc(6s * var(--ti-speed)) linear infinite}
+.tool-icon .ti-pulse{animation:ti-pulse calc(2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-bar{transform-origin:50% 100%}
+.tool-icon .ti-bar-a{animation:ti-bar-a calc(3s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-bar-b{animation:ti-bar-b calc(3s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-roll{animation:ti-roll calc(3.4s * var(--ti-speed)) cubic-bezier(.5,0,.3,1) infinite}
+.tool-icon .ti-dip{transform-box:view-box;animation:ti-dip calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-even{transform-origin:50% 100%}
+.tool-icon .ti-even-0{animation:ti-even-0 calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-even-1{animation:ti-even-1 calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-even-2{animation:ti-even-2 calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-even-3{animation:ti-even-3 calc(3.2s * var(--ti-speed)) ease-in-out infinite}
+.tool-icon .ti-scan{transform-box:view-box;animation:ti-scan calc(3.6s * var(--ti-speed)) ease-in-out infinite}
+@keyframes ti-draw{0%{stroke-dashoffset:100}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes ti-grow{0%,100%{transform:scale(.55)}50%{transform:scale(1.15)}}
+@keyframes ti-tilt{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes ti-flash{0%,45%,100%{opacity:.45}60%,75%{opacity:1}}
+@keyframes ti-pop{0%,40%{opacity:0;transform:translate(-3px,3px)}60%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ti-spin{to{transform:rotate(360deg)}}
+@keyframes ti-pulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+@keyframes ti-bar-a{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes ti-bar-b{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes ti-roll{0%,30%{transform:rotate(0)}55%,100%{transform:rotate(360deg)}}
+@keyframes ti-dip{0%,100%{transform:translate(-14px,-6px);opacity:0}15%{opacity:1}50%{transform:translate(-2px,12px)}85%{transform:translate(14px,-8px);opacity:1}}
+@keyframes ti-even-0{0%,100%{transform:scaleY(.4)}50%,70%{transform:scaleY(1)}}
+@keyframes ti-even-1{0%,100%{transform:scaleY(1.35)}50%,70%{transform:scaleY(1)}}
+@keyframes ti-even-2{0%,100%{transform:scaleY(.7)}50%,70%{transform:scaleY(1)}}
+@keyframes ti-even-3{0%,100%{transform:scaleY(1.2)}50%,70%{transform:scaleY(1)}}
+@keyframes ti-scan{0%,100%{transform:translate(0,0)}25%{transform:translate(-14px,-14px)}50%{transform:translate(-14px,-6px)}75%{transform:translate(-2px,-18px)}}
+@media (prefers-reduced-motion:reduce){.tool-icon *{animation:none!important}.tool-icon .ti-draw{stroke-dashoffset:0}}
 .information-page .tool-card h3{font-size:17px;font-weight:500;line-height:1.7;margin:0}
 .information-page .tool-card p{font-size:12px;line-height:2;color:var(--body);margin:0;flex:1}
 .information-page .tool-card .text-link{font-size:11.5px;cursor:pointer}

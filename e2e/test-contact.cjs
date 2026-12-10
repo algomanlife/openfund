@@ -105,7 +105,7 @@ const ok = (name, value, info = '') => { assert.ok(value, `${name} ${info}`); re
             (await thread.innerText()).includes(replyText) && await thread.locator('li').count() === 2)
           ok(`${locale}: public view is read-only, explains wallet authentication and offers connect`,
             await lookup.locator('textarea').count() === 0 && await lookup.locator('form').count() === 1 &&
-            (await lookup.locator('p.co-muted').innerText()).trim().length > 30 && await lookup.locator('button.text-link').isVisible())
+            (await lookup.locator('p.co-muted').innerText()).trim().length > 30 && await lookup.locator('button.co-lookup-connect').isVisible())
           const state = await view.page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth,
             inputDir: document.querySelector('[name=supportReference]').dir, messageDir: document.querySelector('.co-public-thread li p').dir,
             injected: window.supportInjected === true, missing: Boolean(document.querySelector('[data-i18n-missing]')) }))
