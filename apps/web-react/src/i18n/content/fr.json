@@ -5394,7 +5394,7 @@
   "Now": "Maintenant",
   "${n} days ago": "Il y a ${n} jours",
   "${t}: ${up} min operational, ${degraded} min degraded, ${down} min down": "${t} : ${up} min opérationnel, ${degraded} min dégradé, ${down} min indisponible",
-  "${t}: ${state}": "${t} : ${state}",
+  "${t}: ${state}": "${t}: ${state}",
   "Checked ${t}": "Vérifié ${t}",
   "Not checked yet": "Pas encore vérifié",
   "Checked from": "Vérifié depuis",

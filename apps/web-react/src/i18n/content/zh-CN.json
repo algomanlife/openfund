@@ -5072,7 +5072,7 @@
   "Now": "现在",
   "${n} days ago": "${n} 天前",
   "${t}: ${up} min operational, ${degraded} min degraded, ${down} min down": "${t}：正常 ${up} 分钟，性能下降 ${degraded} 分钟，中断 ${down} 分钟",
-  "${t}: ${state}": "${t}：${state}",
+  "${t}: ${state}": "${t}: ${state}",
   "Checked ${t}": "检查于 ${t}",
   "Not checked yet": "尚未检查",
   "Checked from": "检查来源",
