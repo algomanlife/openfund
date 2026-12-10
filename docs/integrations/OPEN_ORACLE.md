@@ -67,6 +67,8 @@ Default discovery does not invent cross-source equivalence based on ticker text.
 | Hyperliquid + GMX | `DUAL_SOURCE`, renormalized quality weights, or `DIVERGENT` |
 | All three | `TRIPLE_SOURCE`, robust independently calculated composite |
 | Four or five (with dYdX and/or Lighter) | `MULTI_SOURCE` (GAACP-v2), the same robust median/MAD step over every eligible source |
+| Three or more, one or two beyond 5 % (service, GAACP-v3) | The outliers are excluded as `quorum_outlier` when at least three other sources, a strict majority, agree within 2 %; otherwise `DIVERGENT` |
+| Three or more that split by more than 5 % (service, GAACP-v3) | `DIVERGENT`; a market is never priced at a midpoint no source quotes |
 | None | `UNAVAILABLE`, or last reference explicitly `STALE` |
 
 Closed sessions produce `MARKET_CLOSED`. Two-source disagreement never proves
@@ -99,10 +101,18 @@ It exposes no signing, order, payment, account or admin operations.
 | Input | Transport | Price used | Age policy |
 | --- | --- | --- | --- |
 | Gains | The backend's existing Gains price socket (REST snapshot every 60 s) | `mark` | `updatedAt`; 30 s bound, 8 s half-life (last-change time) |
-| Hyperliquid | `metaAndAssetCtxs`, main perp dex only, every 3 s | `oraclePx` (thousand-unit `k` coins × 0.001) | receipt time, accepted for this source only; 9 s bound |
+| Hyperliquid | `metaAndAssetCtxs`, main perp dex only, every 3 s | `oraclePx` (thousand-unit `k` coins × 0.001) | request time, accepted for this source only; 9 s bound |
 | GMX | Arbitrum `/v1/prices/tickers`, every 2 s | min/max midpoint, 30-decimal whole-token encoding | `originTs` (oldest price, conservative); 15 s bound |
-| dYdX | v4 indexer `perpetualMarkets`, every 3 s (about 10 KB gzipped) | `oraclePrice` | receipt time, accepted for this source only; 9 s bound, 3 s half-life |
-| Lighter | `orderBookDetails`, every 6 s (about 430 KB uncompressed per poll) | `index_price` (`1000`-prefixed tickers × 0.001) | receipt time, accepted for this source only; 15 s bound, 5 s half-life |
+| dYdX | v4 indexer `perpetualMarkets`, every 3 s (about 10 KB gzipped) | `oraclePrice` | request time, accepted for this source only; 9 s bound, 3 s half-life |
+| Lighter | `orderBookDetails`, every 6 s (about 430 KB uncompressed per poll) | `index_price` (`1000`-prefixed tickers × 0.001) | request time, accepted for this source only; 15 s bound, 5 s half-life |
+
+"Request time": a snapshot without a provider event time is dated when its
+request was sent, not when the answer arrived, so a slow answer ages by its
+own latency and loses weight instead of looking fresh (ADR 0083). The
+observation still records its receipt time. Requests time out after 5 s
+(Hyperliquid, GMX, dYdX) or 8 s (Lighter, the large catalog) with one retry;
+a failing source backs off exponentially up to 60 s and never delays the
+other sources, which poll in their own loops.
 
 - **Market universe.** One composite per Gains market; Gains stays the
   catalog for symbols, sessions and specifications.
@@ -113,12 +123,36 @@ It exposes no signing, order, payment, account or admin operations.
   distance) of the Gains price at build time. Forex, stocks, indices,
   commodities and stablecoins are never joined. Rules are rebuilt every
   10 minutes; the last composite survives a rebuild as the stale fallback.
-- **Policy** (`SERVICE_CONFIG`, `openfund-service-2`, `GAACP-v2`): weights
+- **Policy** (`SERVICE_CONFIG`, `openfund-service-3`, `GAACP-v3`,
+  [ADR 0083](../decisions/0083-open-oracle-quorum-outliers-and-load-review.md)): weights
   Gains 0.4, Hyperliquid 0.3, GMX 0.3, dYdX 0.3, Lighter 0.3; alignment
   window 12 s; two-source tolerance 2 %; hard deviation 5 % for three or more
-  sources. A source more than 5 % from the median is excluded only when every
-  other source carries independent evidence and agrees within 2 %; otherwise
-  the market is `DIVERGENT`. Three sources give exactly the GAACP-v1 result.
+  sources.
+  - **Aggregation.** Each source's weight is its base weight × freshness
+    (half-life per source) × reliability (5-minute poll health) ×
+    deviation. With three or more sources the deviation factor is a Huber
+    weight on the log distance from the median, scaled by the median
+    absolute deviation, so a source a little away from the others loses
+    weight smoothly. The published price is the weighted mean of the
+    remaining sources: it follows every source that agrees, and the median
+    only decides which sources count.
+  - **Outliers.** A source more than 5 % from the median is excluded as
+    `quorum_outlier` when at least three other sources, a strict majority
+    of those eligible, agree with one another within 2 %. It is also
+    excluded when every other source carries independent evidence and
+    agrees within 2 % (`independently_confirmed_outlier`, GAACP-v2).
+    Otherwise the market is `DIVERGENT`.
+  - **Agreement bound.** The sources a composite uses may not differ from
+    one another by more than 5 %; a market split by more is `DIVERGENT`.
+  - **Two sources** more than 2 % apart are `DIVERGENT`: two sources never
+    prove which one is wrong.
+  - **Three sources** that agree within 5 % give exactly the GAACP-v1 result,
+    and one outlier among three still halts the market.
+- **Evaluation schedule.** Every second (freshness and staleness advance
+  with time) and also as soon as a provider snapshot arrives, at most once
+  per 200 ms, so a new Hyperliquid, GMX, dYdX or Lighter price reaches the
+  engine without waiting for the next periodic evaluation. Gains quotes
+  arrive continuously and wait for the next evaluation.
 - **Execution gate** (`isUsable`): `MULTI_SOURCE`, `TRIPLE_SOURCE`, `DUAL_SOURCE` or
   `SINGLE_SOURCE`, not stale, evaluated within 5 s. `DIVERGENT` and
   `MARKET_CLOSED` composites are kept for valuation but never executed,
@@ -135,10 +169,12 @@ composites and per-source contributions, never provider payloads.
 | `GET /api/oracle/prices` | `{source, at, status, data: [{market, price, mode, confidence, stale, at, eligible, configured}]}` |
 | `GET /api/oracle/prices/:market` | One composite with each source's normalized and raw price, age, eligibility, exclusion reason and weight (`BTC-USD` or `BTC%2FUSD`) |
 | `GET /api/oracle/status` | Service health: modes, joined markets, members per source, poll and failure counts |
-| `GET /api/oracle/stream` | SSE: one `snapshot` event, then `prices` events with the changed composites of each evaluation; 15 s heartbeat |
+| `GET /api/oracle/stream` | SSE: one `snapshot` event, then `prices` events, at most one per second, with the latest composite of every market that changed since the previous event; 15 s heartbeat. A client whose connection falls behind skips events and receives a full `snapshot` once it catches up; a client blocked for 30 s is closed and reconnects |
 | `GET /api/oracle/overview` | `{source, updated, stale, data: [{symbol, base, quote, group, isOpen, price, prevDay, change, dayVolume, openInterest, funding, maxLeverage}]}`: one row per catalog market; `price` is the composite (null while stale), `prevDay` and `dayVolume` (24 h USD notional) come from the joined sources' observations (`marketStats()`), open interest, funding and leverage caps from the Gains catalog. Cached 15 s; the Market Heatmap reads only this route |
 
 Without a running service the routes answer `503 {"error":"oracle_unavailable"}`.
+The price list is serialized once per evaluation and the stream once per
+event, whatever the number of readers.
 
 Market data (catalog, candles and the virtual order book). Rate limited, short
 public caches, the upstream venue envelope `{data: …}` so the browser
@@ -152,7 +188,10 @@ adapters read it unchanged:
 | `GET /api/oracle/markets/:market/trades?limit=1..100` | Executed trades; cached 2 s |
 
 The server reads candles, book and trades from the venue feeds behind the
-service (`oracleMarketData` in `apps/backend/open-oracle.js`); only catalog
+service (`oracleMarketData` in `apps/backend/open-oracle.js`). Concurrent
+requests for the same key share one upstream request, and a failed upstream
+read is remembered for 2 s, so an outage costs one venue request per key and
+interval instead of one per visitor; at most 2,000 keys are cached. Only catalog
 symbols and the listed intervals are accepted, so a request cannot reach any
 other upstream path. A mirror region forwards these routes to
 `OPEN_ORACLE_UPSTREAM`. Browsers never call a venue directly.
@@ -177,6 +216,27 @@ Published Directus copy that still equals a retired default (the old
 (`apps/web-react/src/cms/retiredCopy.ts`); edited copy is never replaced.
 A process without the market-data role can mirror another region with
 `OPEN_ORACLE_UPSTREAM` (it follows that region's stream).
+
+### Load test
+
+`apps/backend/scripts/oracle-load/` measures the service and its routes
+without the network: `providers.mjs` answers every provider endpoint the
+adapters read with catalogs of live size and a known "true" price per
+market, and can make one source slow, failing, frozen, lagging or wrong.
+
+- `node --expose-gc scripts/oracle-load/service.mjs` runs the production
+  service (`createOpenOracle`) in process and reports evaluation time,
+  event-loop delay, error against the true price in basis points,
+  availability, publish latency, requests per source and memory, for a
+  healthy run and each degraded source.
+- `DATABASE_URL=… node scripts/oracle-load/http.mjs` starts `server.js`
+  (roles `http` and `market-data`) on an isolated test database (the name
+  must contain `test`, `audit` or `ci`) and loads every `/api/oracle/*`
+  route, 500 SSE clients and bursts of identical venue reads.
+
+`ORACLE_ROOT=<another checkout>` measures another revision with the same
+harness. The measurements behind ADR 0083 are in
+[OPEN_ORACLE_LOAD_TEST.md](../research/OPEN_ORACLE_LOAD_TEST.md).
 
 ## History and future integration
 

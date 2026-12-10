@@ -16,9 +16,14 @@ class Adapter {
   error(error, sourceMarketId) { this.errors.push({ code: error.code ?? 'SCHEMA_INVALID', sourceMarketId, at: this.now() }); if (this.errors.length > 200) this.errors.shift(); }
   health() { return { source: this.source, inventoryComplete: this.inventoryComplete, marketCount: this.inventory.length,
     capabilities: this.capabilities, verifiedIdentities: this.inventory.filter(m => m.identityVerified).length, schema: this.schema ?? null, errors: this.errors, transport: { ...this.transport.metrics } }; }
-  observation(sourceMarketId, price, providerTime, raw, extra = {}) {
+  /**
+   * A snapshot without a provider event time is dated when its request was sent (`requestedAt`), not when the answer
+   * arrived: the provider produced it no earlier than that, so a slow answer ages by its own latency instead of
+   * looking fresh. Without `requestedAt` the receipt time is used.
+   */
+  observation(sourceMarketId, price, providerTime, raw, extra = {}, requestedAt = null) {
     const receivedAt = this.now(), ts = timestamp(providerTime);
-    return { source: this.source, sourceMarketId, price: valid(price), timestamp: ts ?? receivedAt,
+    return { source: this.source, sourceMarketId, price: valid(price), timestamp: ts ?? Math.min(requestedAt ?? receivedAt, receivedAt),
       receivedAt, timestampKind: ts ? 'PROVIDER' : 'RECEIPT', semantics: 'UNDERLYING_REFERENCE', raw, ...extra };
   }
   async *stream({ signal, intervalMs = 2000, onHealth = () => {} } = {}) {
@@ -104,12 +109,12 @@ export class HyperliquidAdapter extends Adapter {
   async snapshot(signal) {
     const out = [];
     for (const dex of this.dexs) {
-      const response = await this.info({ type: 'metaAndAssetCtxs', dex }, signal);
+      const requestedAt = this.now(), response = await this.info({ type: 'metaAndAssetCtxs', dex }, signal);
       for (const { metadata: m, context: p } of this.parsePerps(response, dex)) try {
         out.push(this.observation(m.sourceMarketId, p.oraclePx, undefined, p, {
           microstructure: { markPrice: p.markPx ?? null, midPrice: p.midPx ?? null, lastTradePrice: null,
             sourceVolume: p.dayNtlVlm ?? null, volumeDefinition: '24h_USD_NOTIONAL', openInterest: p.openInterest ?? null, fundingRate: p.funding ?? null }
-        }));
+        }, requestedAt));
       } catch (error) { this.error(error, m.sourceMarketId); }
     }
     // Public context snapshots do not publish event times. Receipt times are explicit and default-ineligible.
@@ -172,8 +177,10 @@ export class GMXAdapter extends Adapter {
       // This API's documented 10^30 per whole token encoding is distinct from the keeper's per-unit encoding.
       const response = await this.transport.request(`${network.api}/v1/prices/tickers`, undefined, signal);
       if (!response?.prices || typeof response.prices !== 'object' || !timestamp(response.originTs)) throw new ProviderError('SCHEMA_INVALID');
+      // One case-insensitive address index per snapshot instead of a scan of every price for every inventory row.
+      const byAddress = new Map(Object.entries(response.prices).map(([key, value]) => [key.toLowerCase(), value]));
       for (const m of this.inventory.filter(m => m.network === network.name)) try {
-        const p = Object.entries(response.prices).find(([key]) => key.toLowerCase() === m.tokenAddress?.toLowerCase())?.[1];
+        const p = typeof m.tokenAddress === 'string' ? byAddress.get(m.tokenAddress.toLowerCase()) : undefined;
         if (!p) continue;
         if (!/^\d{1,100}$/.test(p.minPrice) || !/^\d{1,100}$/.test(p.maxPrice)) throw new ProviderError('INVALID_PRICE');
         const min = BigInt(p.minPrice), max = BigInt(p.maxPrice);
@@ -223,13 +230,13 @@ export class DydxAdapter extends Adapter {
     this.inventoryComplete = true; return this.inventory;
   }
   async snapshot(signal) {
-    const out = [];
+    const out = [], requestedAt = this.now();
     for (const m of this.parse(await this.transport.request(`${this.url}/perpetualMarkets`, undefined, signal))) {
       if (m?.status !== 'ACTIVE') continue;
       try {
         out.push(this.observation(String(m.ticker), m.oraclePrice, undefined, m, { microstructure: {
           markPrice: null, lastTradePrice: null, sourceVolume: m.volume24H ?? null, volumeDefinition: '24h_USD_NOTIONAL',
-          openInterest: m.openInterest ?? null, fundingRate: m.nextFundingRate ?? null } }));
+          openInterest: m.openInterest ?? null, fundingRate: m.nextFundingRate ?? null } }, requestedAt));
       } catch (error) { this.error(error, m?.ticker); }
     }
     return out;
@@ -271,13 +278,13 @@ export class LighterAdapter extends Adapter {
     this.inventoryComplete = true; return this.inventory;
   }
   async snapshot(signal) {
-    const out = [];
+    const out = [], requestedAt = this.now();
     for (const m of this.parse(await this.transport.request(`${this.url}/orderBookDetails`, undefined, signal))) {
       if (m?.market_type !== 'perp' || m.status !== 'active' || m.is_frozen) continue;
       try {
         out.push(this.observation(String(m.market_id), String(m.index_price), undefined, m, { microstructure: {
           markPrice: m.mark_price ?? null, lastTradePrice: m.last_trade_price ?? null,
-          sourceVolume: m.daily_quote_token_volume ?? null, volumeDefinition: '24h_USDC_NOTIONAL', openInterest: m.open_interest ?? null } }));
+          sourceVolume: m.daily_quote_token_volume ?? null, volumeDefinition: '24h_USDC_NOTIONAL', openInterest: m.open_interest ?? null } }, requestedAt));
       } catch (error) { this.error(error, m?.market_id); }
     }
     return out;

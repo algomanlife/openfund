@@ -37,17 +37,20 @@ export function oracleConfig(env = process.env) {
   return Object.freeze({ source, upstream: upstream || null })
 }
 
+/* Request timeouts per source: an answer slower than the source's freshness bound is stale on arrival, so waiting longer
+   only delays the failure count that lowers its reliability. Lighter's ~430 KB catalog gets more time. */
+export const SOURCE_TIMEOUTS_MS = Object.freeze({ hyperliquid: 5000, gmx: 5000, dydx: 5000, lighter: 8000 })
 export function createOpenOracle({ fetchImpl = fetch, logger = console } = {}) {
-  const transport = () => new PublicTransport({ fetchImpl, retries: 1, timeoutMs: 10000 })
+  const transport = source => new PublicTransport({ fetchImpl, retries: 1, timeoutMs: SOURCE_TIMEOUTS_MS[source] })
   return new OpenOracleService({
     logger,
     adapters: {
       /* main perp dex only: builder dexes and spot are never joined, and skipping them keeps the request budget low */
-      hyperliquid: new HyperliquidAdapter({ transport: transport(), includeBuilderDexs: false, includeSpot: false }),
-      gmx: new GMXAdapter({ transport: transport(), networks: [{ name: 'arbitrum', oracle: 'https://arbitrum-api.gmxinfra.io', api: 'https://arbitrum.gmxapi.io' }] }),
+      hyperliquid: new HyperliquidAdapter({ transport: transport('hyperliquid'), includeBuilderDexs: false, includeSpot: false }),
+      gmx: new GMXAdapter({ transport: transport('gmx'), networks: [{ name: 'arbitrum', oracle: 'https://arbitrum-api.gmxinfra.io', api: 'https://arbitrum.gmxapi.io' }] }),
       /* dYdX v4 indexer oracle prices and Lighter index prices (both public, read-only, no keys) */
-      dydx: new DydxAdapter({ transport: transport() }),
-      lighter: new LighterAdapter({ transport: transport() }),
+      dydx: new DydxAdapter({ transport: transport('dydx') }),
+      lighter: new LighterAdapter({ transport: transport('lighter') }),
     },
   })
 }
@@ -63,6 +66,7 @@ export class OracleMirror {
     Object.assign(this, { upstream, fetchImpl, now, logger, staleAfterMs })
     this.records = new Map(); this.listeners = new Set(); this.stopped = true; this.controller = null
     this.lastEventAt = 0; this.connects = 0; this.failures = 0; this.lastError = null; this.upstreamStatus = null
+    this.version = 0 /* increments with every applied event (response caches key on it) */
   }
   start() {
     if (!this.stopped) return this
@@ -117,7 +121,7 @@ export class OracleMirror {
         eligibleSources: c.eligible, configuredSources: c.configured, sources: [] }
       this.records.set(c.market, record); changed.push(record)
     }
-    this.lastEventAt = this.now(); this.failures = 0; this.lastError = null
+    this.lastEventAt = this.now(); this.failures = 0; this.lastError = null; this.version++
     for (const fn of this.listeners) try { fn(changed, this.now()) } catch {}
   }
   onUpdate(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn) }
@@ -138,6 +142,9 @@ const MAX_STREAMS = 2000
 const MAX_STREAMS_PER_VISITOR = 6 /* a few tabs per visitor */
 
 const GAINS_API = 'https://api.gains.trade/v1/arbitrum'
+const MAX_CACHE_ENTRIES = 2000
+const FAILURE_TTL_MS = 2000
+const VOLUME_WAIT_MS = 4000
 const CANDLE_INTERVALS = new Set(['1m', '5m', '15m', '30m', '1h', '4h', '1d'])
 const MARKET_PATH = /^[A-Za-z0-9._]{1,24}[/-][A-Za-z0-9._]{1,12}$/
 
@@ -151,14 +158,19 @@ const MARKET_PATH = /^[A-Za-z0-9._]{1,24}[/-][A-Za-z0-9._]{1,12}$/
  * call a venue directly.
  */
 export function oracleMarketData({ markets, oracle, upstream = null, fetchImpl = (...a) => fetch(...a), now = () => Date.now(), api = GAINS_API }) {
+  /* One entry per key: concurrent requests share one upstream read (single flight), an answer is kept for `ttlMs`,
+     and a failed read is kept for FAILURE_TTL_MS, so an upstream outage costs one request per key and interval
+     instead of one per visitor. At most MAX_CACHE_ENTRIES keys (oldest evicted first). */
   const cache = new Map()
-  const cached = async (key, ttlMs, load) => {
+  const cached = (key, ttlMs, load) => {
     const hit = cache.get(key)
-    if (hit && hit.until > now()) return hit.value
-    const value = await load()
-    if (cache.size >= 2000) cache.delete(cache.keys().next().value)
-    cache.set(key, { until: now() + ttlMs, value })
-    return value
+    if (hit && hit.until > now()) return hit.promise
+    if (hit) cache.delete(key)
+    while (cache.size >= MAX_CACHE_ENTRIES) cache.delete(cache.keys().next().value)
+    const entry = { until: Infinity, promise: Promise.resolve().then(load) }
+    cache.set(key, entry)
+    entry.promise.then(() => { entry.until = now() + ttlMs }, error => { entry.until = now() + (error?.status === 400 || error?.status === 404 ? ttlMs : FAILURE_TTL_MS) })
+    return entry.promise
   }
   const read = async url => {
     const r = await fetchImpl(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(10_000), redirect: 'error' })
@@ -224,10 +236,11 @@ export function oracleMarketData({ markets, oracle, upstream = null, fetchImpl =
            candleVolumes); a slow or failing venue never delays the prices */
         const o = oracle()
         if (!Array.isArray(candles?.data) || typeof o?.candleVolumes !== 'function') return candles
+        let timer
         const volumes = await Promise.race([
           o.candleVolumes(symbol, { interval, from: f, to: bucket }).catch(() => null),
-          new Promise(resolve => setTimeout(resolve, 4000, null)),
-        ])
+          new Promise(resolve => { timer = setTimeout(resolve, VOLUME_WAIT_MS, null) }),
+        ]).finally(() => clearTimeout(timer))
         if (!volumes || !volumes.size) return candles
         return { ...candles, data: candles.data.map(c => { const v = volumes.get(Number(c.time)); return v == null ? c : { ...c, volume: Math.round(v) } }) }
       })
@@ -273,12 +286,16 @@ export function oracleRoutes({ Router, oracle, limit, now = () => Date.now(), ma
     router.get('/api/oracle/markets/:market/book', limit(240), (req, res) => send(res, 1, marketApi.book(req.params.market, req.query.levels)))
     router.get('/api/oracle/markets/:market/trades', limit(120), (req, res) => send(res, 2, marketApi.trades(req.params.market, req.query.limit)))
   }
-  const streams = new Set(), perVisitor = new Map()
+  const perVisitor = new Map()
+  const hub = streamHub({ now })
   const unavailable = res => res.status(503).set('Cache-Control', 'no-store').json({ error: 'oracle_unavailable' })
+  /* The full price list is serialized once per evaluation (the oracle's `version`), not once per request. */
+  let listCache = { oracle: null, version: -1, data: '', status: '' }
   router.get('/api/oracle/prices', limit(120), (req, res) => {
     const o = oracle(); if (!o) return unavailable(res)
-    const records = o.snapshot()
-    res.set('Cache-Control', 'no-store').json({ source: 'open-oracle', at: now(), status: summary(o.status()), data: records.map(compact) })
+    if (!Number.isInteger(o.version) || listCache.oracle !== o || listCache.version !== o.version)
+      listCache = { oracle: o, version: Number.isInteger(o.version) ? o.version : -1, data: JSON.stringify(o.snapshot().map(compact)), status: JSON.stringify(summary(o.status())) ?? 'null' }
+    res.set('Cache-Control', 'no-store').type('application/json').send(`{"source":"open-oracle","at":${now()},"status":${listCache.status},"data":${listCache.data}}`)
   })
   router.get('/api/oracle/prices/:market', limit(240), (req, res) => {
     const o = oracle(); if (!o) return unavailable(res)
@@ -293,29 +310,102 @@ export function oracleRoutes({ Router, oracle, limit, now = () => Date.now(), ma
   })
   router.get('/api/oracle/stream', limit(30), (req, res) => {
     const o = oracle(); if (!o) return unavailable(res)
-    if (streams.size >= MAX_STREAMS) return res.status(503).set('Cache-Control', 'no-store').json({ error: 'stream_capacity' })
+    if (hub.size() >= MAX_STREAMS) return res.status(503).set('Cache-Control', 'no-store').json({ error: 'stream_capacity' })
     /* one visitor cannot hold the shared capacity (security assessment 2026-11-27) */
     const visitor = req.ip || 'unknown'
     if ((perVisitor.get(visitor) || 0) >= MAX_STREAMS_PER_VISITOR) return res.status(429).set('Cache-Control', 'no-store').json({ error: 'too_many_streams' })
     perVisitor.set(visitor, (perVisitor.get(visitor) || 0) + 1)
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' })
     res.write('retry: 3000\n\n')
-    res.write(`event: snapshot\ndata: ${JSON.stringify({ at: now(), data: o.snapshot().map(compact) })}\n\n`)
-    const unsubscribe = o.onUpdate((changed, time) => {
-      if (!changed.length) return
-      if (!res.write(`event: prices\ndata: ${JSON.stringify({ at: time, data: changed.map(compact) })}\n\n`)) res.destroy()
-    })
-    const heartbeat = setInterval(() => { if (!res.write(': heartbeat\n\n')) res.destroy() }, 15000); heartbeat.unref?.()
+    const leave = hub.join(o, res)
     let closed = false
     const cleanup = () => {
       if (closed) return
-      closed = true; clearInterval(heartbeat); unsubscribe(); streams.delete(cleanup)
+      closed = true; leave()
       const left = (perVisitor.get(visitor) || 1) - 1
       if (left > 0) perVisitor.set(visitor, left); else perVisitor.delete(visitor)
     }
-    streams.add(cleanup)
     req.on('close', cleanup); res.on('close', cleanup)
   })
-  router.close = () => { for (const cleanup of [...streams]) cleanup() }
+  router.close = () => hub.close()
   return router
+}
+
+/**
+ * Shared fan-out for /api/oracle/stream. One oracle subscription serves every
+ * client: each update is serialized once, and `prices` events go out at most
+ * once per `minIntervalMs` with the latest composite of every market that
+ * changed since the last event (the engine reads the oracle directly and is
+ * not throttled). A client whose socket cannot take an event is not
+ * disconnected: it skips events until its buffer drains, then receives a full
+ * `snapshot` (every consumer applies snapshot and prices events the same
+ * way). A client still blocked after `maxBehindMs`, or buffering more than
+ * `maxBufferBytes`, is closed; EventSource reconnects by itself.
+ */
+export function streamHub({ now = () => Date.now(), minIntervalMs = 1000, heartbeatMs = 15000, maxBehindMs = 30000, maxBufferBytes = 4 * 1024 * 1024 } = {}) {
+  const clients = new Set()
+  let oracle = null, unsubscribe = null, pending = new Map(), at = 0, lastSent = -Infinity, timer = null, heartbeat = null
+  let snapshotCache = { version: -1, frame: '' }
+  const snapshotFrame = () => {
+    if (Number.isInteger(oracle.version) && snapshotCache.version === oracle.version) return snapshotCache.frame
+    const frame = `event: snapshot\ndata: ${JSON.stringify({ at: now(), data: oracle.snapshot().map(compact) })}\n\n`
+    snapshotCache = { version: Number.isInteger(oracle.version) ? oracle.version : -1, frame }
+    return frame
+  }
+  const send = (client, frame) => {
+    /* the frame that filled the buffer was accepted; only frames skipped while behind are missed */
+    if (client.behind) { client.missed ||= frame.startsWith('event: prices'); return }
+    if (!client.res.write(frame)) {
+      client.behind = true; client.behindSince = now()
+      client.res.once?.('drain', () => {
+        if (!clients.has(client)) return
+        client.behind = false
+        if (client.missed) { client.missed = false; send(client, snapshotFrame()) }
+      })
+    }
+    if (client.res.writableLength > maxBufferBytes) client.res.destroy()
+  }
+  const flush = () => {
+    timer = null
+    if (!pending.size || !clients.size) return
+    lastSent = now()
+    const frame = `event: prices\ndata: ${JSON.stringify({ at, data: [...pending.values()].map(compact) })}\n\n`
+    pending = new Map()
+    for (const client of clients) send(client, frame)
+  }
+  const onUpdate = (changed, time) => {
+    if (!changed.length) return
+    for (const record of changed) pending.set(record.market, record)
+    at = time
+    if (timer) return
+    const wait = lastSent + minIntervalMs - now()
+    if (wait <= 0) flush()
+    else { timer = setTimeout(flush, wait); timer.unref?.() }
+  }
+  const stop = () => {
+    unsubscribe?.(); unsubscribe = null; oracle = null
+    clearTimeout(timer); timer = null; clearInterval(heartbeat); heartbeat = null
+    pending = new Map(); snapshotCache = { version: -1, frame: '' }
+  }
+  return {
+    size: () => clients.size,
+    join(source, res) {
+      if (oracle !== source) { stop(); oracle = source; unsubscribe = source.onUpdate(onUpdate) }
+      if (!heartbeat) {
+        heartbeat = setInterval(() => {
+          const t = now()
+          for (const client of clients) {
+            if (client.behind) { if (t - client.behindSince > maxBehindMs) client.res.destroy() }
+            else send(client, ': heartbeat\n\n')
+          }
+        }, heartbeatMs)
+        heartbeat.unref?.()
+      }
+      const client = { res, behind: false, behindSince: 0, missed: false }
+      clients.add(client)
+      send(client, snapshotFrame())
+      return () => { clients.delete(client); if (!clients.size) stop() }
+    },
+    close() { for (const client of [...clients]) client.res.destroy?.(); clients.clear(); stop() },
+  }
 }

@@ -3,13 +3,25 @@ import { decimal, format, divRound, SCALE, mul } from './decimal.ts';
 import { CandleEngine } from './candles.mjs';
 /** Rolling counters include expected-but-missing samples; scheduled closures are excluded. */
 export class SourceQuality {
-  constructor(windowMs = 300000, maxSamples = 10000) { this.windowMs = windowMs; this.maxSamples = maxSamples; this.samples = new Map(); }
+  constructor(windowMs = 300000, maxSamples = 10000) { this.windowMs = windowMs; this.maxSamples = maxSamples; this.samples = new Map(); this.scores = new Map(); }
   record(source, { time, received = true, valid = true, timely = true, closed = false }) {
     if (closed) return;
     const a = this.samples.get(source) ?? []; a.push({ time, received, valid, timely });
-    const kept = a.filter(x => x.time >= time - this.windowMs).slice(-this.maxSamples); this.samples.set(source, kept);
+    // Samples arrive in time order: trimming from the front keeps the window without copying the whole list.
+    let drop = 0; while (drop < a.length && a[drop].time < time - this.windowMs) drop++;
+    drop = Math.max(drop, a.length - this.maxSamples);
+    if (drop > 0) a.splice(0, drop);
+    this.samples.set(source, a); this.scores.delete(source);
   }
+  /** One score per source and evaluation time: every market of an evaluation reads the same value. */
   score(source, time) {
+    const cached = this.scores.get(source);
+    if (cached?.time === time) return cached.value;
+    const value = this.#score(source, time);
+    this.scores.set(source, { time, value });
+    return value;
+  }
+  #score(source, time) {
     const a = (this.samples.get(source) ?? []).filter(x => x.time <= time && x.time >= time - this.windowMs);
     if (!a.length) return { reliability: '1', calibrated: false, expected: 0 };
     const received = a.filter(x => x.received), ratio = (n, d) => d ? divRound(BigInt(n) * SCALE, BigInt(d)) : 0n;
@@ -34,7 +46,10 @@ export class OracleEngine {
     if (!Number.isSafeInteger(o.timestamp) || o.timestamp <= 0 || !Number.isSafeInteger(o.receivedAt) || o.receivedAt <= 0) return { accepted: false, reason: 'INVALID_TIMESTAMP' };
     if (o.timestamp < this.lastEvaluation - this.config.watermarkMs) { this.metrics.lateDropped++; return { accepted: false, reason: 'LATE' }; }
     if (list.some(p => p.timestamp === o.timestamp && p.price === o.price)) { this.metrics.duplicates++; return { accepted: false, reason: 'DUPLICATE' }; }
-    list.push(o); list.sort((a, b) => a.timestamp - b.timestamp || a.receivedAt - b.receivedAt);
+    // Ordered insertion (inputs nearly always arrive in order, so this is an append).
+    let at = list.length;
+    while (at > 0 && (list[at - 1].timestamp > o.timestamp || (list[at - 1].timestamp === o.timestamp && list[at - 1].receivedAt > o.receivedAt))) at--;
+    list.splice(at, 0, o);
     while (list.length > this.maxEventsPerSource) { list.shift(); this.metrics.queueDropped++; }
     this.events.set(key, list); this.metrics.accepted++; return { accepted: true, observation: o };
   }
@@ -46,7 +61,9 @@ export class OracleEngine {
     for (const market of this.registry.list()) {
       const observations = [];
       for (const source of market.supportedSources) {
-        const selected = (this.events.get(`${market.id}/${source}`) ?? []).filter(o => o.timestamp <= time && o.receivedAt <= time).at(-1);
+        const list = this.events.get(`${market.id}/${source}`);
+        let selected = null;
+        if (list) for (let i = list.length - 1; i >= 0; i--) if (list[i].timestamp <= time && list[i].receivedAt <= time) { selected = list[i]; break; }
         if (selected) observations.push({ ...selected, ...this.quality.score(source, time) });
       }
       const states = market.sourceMappings.map(m => m.metadata.session);
@@ -56,15 +73,18 @@ export class OracleEngine {
       this.prices.set(market.id, price); outputs.push(price);
       const options = { dataKind, algorithmVersion: policy.algorithmVersion, configurationVersion: policy.version, recordedAt: time };
       this.history?.append('COMPOSITE', price, options); this.history?.append('QUALITY', price.sources, options);
-      const fingerprint = JSON.stringify(observations.map(o => [o.source, o.timestamp, o.price]));
-      const changed = this.fingerprints.get(market.id) !== fingerprint;
-      this.fingerprints.set(market.id, fingerprint);
-      const candles = changed ? this.candles.ingest(price, { dataKind }) : [];
+      // `candles: null` (the pricing service) skips candle generation and its input fingerprint.
+      let candles = [];
+      if (this.candles) {
+        const fingerprint = JSON.stringify(observations.map(o => [o.source, o.timestamp, o.price]));
+        if (this.fingerprints.get(market.id) !== fingerprint) candles = this.candles.ingest(price, { dataKind });
+        this.fingerprints.set(market.id, fingerprint);
+      }
       for (const candle of candles) this.history?.append('CANDLE', candle, options);
       for (const fn of this.listeners) fn({ type: 'price', data: price });
       for (const candle of candles) for (const fn of this.listeners) fn({ type: 'candle', data: candle });
     }
-    for (const candle of this.candles.advance(Math.max(0, time - this.config.watermarkMs))) {
+    for (const candle of this.candles?.advance(Math.max(0, time - this.config.watermarkMs)) ?? []) {
       this.history?.append('CANDLE', candle, { dataKind: candle.dataKind, recordedAt: time });
       for (const fn of this.listeners) fn({ type: 'candle', data: candle });
     }
