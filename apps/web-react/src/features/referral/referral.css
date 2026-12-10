@@ -41,8 +41,7 @@
 .information-page .referral-code-field>span{font-size:11px;color:var(--body)}
 .information-page .referral-code-field strong{font-size:21px;font-weight:500;color:var(--mint);letter-spacing:2px;overflow-wrap:anywhere}
 .information-page .referral-link{font-size:12.5px;letter-spacing:0;color:#b4ecd2}
-.information-page .referral-copy{justify-self:start;border:1px solid #82e7bd45;border-radius:7px;background:none;color:var(--mint);font:inherit;font-size:11px;padding:8px 16px;cursor:pointer;transition:background .2s,border-color .2s}
-.information-page .referral-copy:hover{background:#82e7bd14;border-color:#82e7bd70}
+.information-page .referral-copy{justify-self:start}
 .information-page .referral-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .information-page .referral-stat{display:grid;gap:7px;padding:18px;border:1px solid #ffffff10;border-radius:11px}
 .information-page .referral-stat>span{font-size:11px;color:var(--body)}
@@ -80,7 +79,4 @@
   .information-page .referral-code-panel,.information-page .referral-stats{grid-template-columns:1fr}
   .information-page .referral-dashboard{padding:20px}
   .information-page .referral-decision-list li{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  .information-page .referral-copy{transition:none}
 }

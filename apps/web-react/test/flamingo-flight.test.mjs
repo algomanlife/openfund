@@ -2,7 +2,8 @@
    Checks the same data the generated @keyframes are built from:
    head leads the movement in LTR and RTL for every bird and keyframe segment,
    turning only in place; depth (approach and recede); landing, wading,
-   feeding and take-off; the copy keep-out; at least four visible birds at
+   feeding and take-off; birds spread over the whole scene (the copy sits
+   below it); at least six visible birds at
    every instant (three on phones); wingbeats scale with size and never sync;
    the reduced-motion still; the CSS is generated from the data. */
 import test from 'node:test'
@@ -22,7 +23,7 @@ function load(path) {
 const read = path => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
 const hero = load('../src/features/migration/heroScene.ts')
 const art = load('../src/features/navigation/flamingoArt.ts')
-const { TRACKS, STILL, MASTER_S, HERO_W, HERO_H, WATER_Y, SAFE_X, SKY_LIMIT_Y, FLIGHT_POSES, FLIGHT_LIFT, sample, loopT, trackCss, stillCss, flapFor } = hero
+const { TRACKS, STILL, MASTER_S, HERO_W, HERO_H, WATER_Y, FLIGHT_POSES, FLIGHT_LIFT, sample, loopT, trackCss, stillCss, flapFor } = hero
 const GROUND = ['stand', 'wade', 'feed']
 const EPS = 0.5
 /* the scene mirrored for RTL: x → W − x, facing flips */
@@ -133,22 +134,26 @@ test('wingbeats scale with size and never sync', () => {
   assert.equal(new Set(TRACKS.map(t => t.phase)).size, TRACKS.length, 'every bird has its own wing phase')
 })
 
-test('birds never cross the copy (desktop keep-out) and stay inside the visible scene when seen', () => {
-  for (const track of TRACKS) {
-    for (let t = 0; t <= 100; t += 0.1) {
-      const p = sample(track, t)
-      if (p.o < 0.05) continue
-      const b = box(track, p)
-      const inCopy = b.l < SAFE_X && b.b > SKY_LIMIT_Y
-      assert.ok(!inCopy, `${track.id} at ${t.toFixed(1)}%: box ${JSON.stringify(b)} enters the copy area (x < ${SAFE_X}, y > ${SKY_LIMIT_Y})`)
-    }
+test('birds use the whole scene: flocks land at the inline start, the middle and the inline end', () => {
+  /* owner fix 3: the scene is a band above the copy at every width, so no
+     part of it is kept clear; the water is shared by birds in all three thirds */
+  const third = x => x < HERO_W / 3 ? 0 : x < HERO_W * 2 / 3 ? 1 : 2
+  const ground = new Set(), sky = new Set()
+  for (const track of TRACKS) for (let t = 0; t <= 100; t += 0.5) {
+    const p = sample(track, t)
+    if (p.o < 0.3 || p.x < 0 || p.x > HERO_W) continue
+    ;(GROUND.includes(p.pose) ? ground : sky).add(third(p.x))
   }
+  assert.deepEqual([...ground].sort(), [0, 1, 2], 'birds stand on the water in every third')
+  assert.deepEqual([...sky].sort(), [0, 1, 2], 'birds fly in every third')
+  assert.ok(TRACKS.length >= 14, `at least 14 birds in the scene (${TRACKS.length})`)
 })
 
-test('always alive: at least four birds visible at every instant (three on phones)', () => {
+test('always alive: at least six birds visible at every instant (three on phones)', () => {
   for (const track of TRACKS) assert.equal(MASTER_S % track.dur, 0, `${track.id}: its loop divides the ${MASTER_S}s scene loop`)
-  /* the smallest visible regions: 1920 px crops the top (y ≥ 120); phones show x ≥ 358 */
-  const desktop = { l: 0, r: HERO_W, t: 120, b: HERO_H }, phone = { l: 358, r: HERO_W, t: 0, b: HERO_H }
+  /* the smallest visible regions (xMidYMax slice): a wide band crops the top
+     (y ≥ 210 at 1920 × 1080); phones show the middle (180 ≤ x ≤ 1420) */
+  const desktop = { l: 0, r: HERO_W, t: 210, b: HERO_H }, phone = { l: 180, r: 1420, t: 0, b: HERO_H }
   const visible = (track, sec, view) => {
     const p = sample(track, loopT(track, sec))
     if (p.o < 0.3) return false
@@ -160,7 +165,7 @@ test('always alive: at least four birds visible at every instant (three on phone
     minDesk = Math.min(minDesk, TRACKS.filter(t => visible(t, sec, desktop)).length)
     minPhone = Math.min(minPhone, TRACKS.filter(t => t.mobile && visible(t, sec, phone)).length)
   }
-  assert.ok(minDesk >= 4, `desktop: at least 4 visible at every instant (min ${minDesk})`)
+  assert.ok(minDesk >= 6, `desktop: at least 6 visible at every instant (min ${minDesk})`)
   assert.ok(minPhone >= 3, `phones: at least 3 visible at every instant (min ${minPhone})`)
   assert.ok(TRACKS.filter(t => t.mobile).length < TRACKS.length, 'phones show fewer birds')
 })

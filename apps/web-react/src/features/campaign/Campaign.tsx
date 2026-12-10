@@ -150,8 +150,8 @@ function CampaignPage({ lang }: { lang: Lang }) {
         <p className="cmp-sub">{t('آدرس‌های خزانهٔ اوپن‌فاند و موجودی آن‌ها به تفکیک شبکه مستقیماً از بلاک‌چین خوانده و در صفحهٔ شفافیت منتشر می‌شود. موجودی خزانه به معنای سود، درآمد یا ذخیرهٔ تضمین‌شده نیست.',
           'Openfund’s treasury addresses and their balances per network are read directly from the blockchain and published on the transparency page. A treasury balance is not profit, revenue or a guaranteed reserve.')}</p>
         <div className="cmp-links">
-          <Link className="cmp-link" to={`/${lang}/transparency`} onClick={cta('transparency')}>{t('صفحهٔ شفافیت و خزانه', 'Transparency & treasury')} <DirArrow kind="external" /></Link>
-          <Link className="cmp-link" to={`/${lang}/rulebook`} onClick={cta('rulebook')}>{t('قوانین چالش‌ها، ارزیابی و دریافت سود', 'Challenge rules, evaluation and payouts')} <DirArrow kind="external" /></Link>
+          <Link className="uk-button uk-button-default cmp-link" to={`/${lang}/transparency`} onClick={cta('transparency')}>{t('صفحهٔ شفافیت و خزانه', 'Transparency & treasury')} <DirArrow kind="external" /></Link>
+          <Link className="uk-button uk-button-default cmp-link" to={`/${lang}/rulebook`} onClick={cta('rulebook')}>{t('قوانین چالش‌ها، ارزیابی و دریافت سود', 'Challenge rules, evaluation and payouts')} <DirArrow kind="external" /></Link>
         </div>
       </section>
 

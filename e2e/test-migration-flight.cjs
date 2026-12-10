@@ -3,9 +3,10 @@
  * loop (Web Animations currentTime) and measured in screen coordinates:
  *   - every visible bird's head leads its movement, in RTL (fa, ar) and LTR
  *     (en, ru, zh-CN);
- *   - no bird touches a line of the copy or a call to action at desktop
- *     widths; at 1180 px and below the scene sits above the copy;
- *   - at least four birds are visible at every second (three on phones);
+ *   - the scene sits above the copy at every width (owner fix 3), so no
+ *     bird touches a line of the copy or a call to action;
+ *   - at least six birds are visible at every second on desktop (three on
+ *     phones);
  *   - motion runs only while the hero is on screen; reduced motion shows the
  *     composed still (one flying, one landing, two standing).
  * Screenshots at 390, 768 and 1440 px; recordings in RTL and LTR. */
@@ -54,7 +55,7 @@ const overlap = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
       const rtl = await page.evaluate(() => document.documentElement.dir === 'rtl')
       ok(`${tag}: ${rtl ? 'RTL' : 'LTR'} page, scene live while on screen`, rtl === ['fa', 'ar'].includes(loc) && await page.evaluate(() => document.querySelector('.mh-root').hasAttribute('data-live')))
       const stacked = await page.evaluate(() => document.querySelector('.mh-root').getBoundingClientRect().bottom <= document.querySelector('.mg-hero-copy h1').getBoundingClientRect().top + 1)
-      if (w <= 1180) ok(`${tag}: the scene sits above the copy (≤1180 px)`, stacked)
+      ok(`${tag}: the scene sits above the copy`, stacked)
       const copy = await page.evaluate(copyRects)
       let minSeen = 99, facingChecks = 0, wrong = [], crossings = []
       for (let sec = 0; sec < MASTER; sec += 1) {
@@ -72,7 +73,7 @@ const overlap = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b
       }
       ok(`${tag}: heads lead the movement (${facingChecks} bird-seconds checked)`, wrong.length === 0 && facingChecks > 40, wrong.slice(0, 5).join(' | '))
       if (!stacked) ok(`${tag}: no bird crosses a line of copy or a call to action`, crossings.length === 0, crossings.slice(0, 3).join(' | '))
-      ok(`${tag}: at least ${w < 768 ? 3 : 4} birds visible at every second (min ${minSeen})`, minSeen >= (w < 768 ? 3 : 4))
+      ok(`${tag}: at least ${w < 768 ? 3 : 6} birds visible at every second (min ${minSeen})`, minSeen >= (w < 768 ? 3 : 6))
       ok(`${tag}: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       if ([390, 768, 1440].includes(w) && ['en', 'fa'].includes(loc)) {
         await page.evaluate(sec => { for (const a of document.querySelector('.mh-root').getAnimations({ subtree: true })) a.currentTime = sec * 1000 }, 21)

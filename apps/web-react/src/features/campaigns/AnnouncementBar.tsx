@@ -33,7 +33,7 @@ export default function AnnouncementBar({ locale }: { locale: AppLocale }) {
       <div className="of-announcement-inner">
         <p className="of-announcement-text">{campaign.headline}</p>
         {campaign.ctaUrl && campaign.ctaLabel && (
-          <a className="of-announcement-cta" href={campaign.ctaUrl} onClick={() => report(campaign, 'click')}
+          <a className="uk-button uk-button-small of-announcement-cta" href={campaign.ctaUrl} onClick={() => report(campaign, 'click')}
             {...(campaign.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             {campaign.ctaLabel}
           </a>

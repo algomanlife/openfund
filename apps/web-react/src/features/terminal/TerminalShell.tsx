@@ -151,7 +151,9 @@ export default function TerminalShell({ product }: { product: Product }) {
       cancelAnimationFrame(frame); resize.disconnect(); mutations.disconnect();
       document.removeEventListener("load", onLoad, true); window.removeEventListener("load", onLoad);
     };
-  }, [locale, pathname, messages]);
+  /* the header widens when the wallet signs in and the account list fills:
+     measure again then, not only on route and copy changes */
+  }, [locale, pathname, messages, session.status, directory.accounts.length, context.data?.accountRef]);
   useEffect(() => {
     let active = true;
     const load = () =>

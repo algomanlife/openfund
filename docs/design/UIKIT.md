@@ -185,6 +185,14 @@ that carry no UIkit class, because UIkit has no tile equivalent:
 | `mega-tile` | Product menu tiles |
 | `of-daynight` | Day/night artwork switch |
 
+The product menu's link tiles (`mega-tile`, `mega-platform`, `mega-banner`)
+are brand components too: menu artwork, not page cards. Open Chart and the
+Vela chart stay outside UIkit (ADR 0082). Every other link that
+looks like a box is a UIkit card (`uk-card uk-card-default uk-card-hover`) or
+a UIkit button, and page stylesheets set only layout on UIkit controls (size,
+position, alignment), never their border, background, radius, padding or
+font.
+
 The community buttons (provider brand colours) take their class from the
 provider record. Adding a brand control needs a reason in the pull request and
 an entry here.

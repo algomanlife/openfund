@@ -31,7 +31,7 @@
     const initial = now();
     host.replaceChildren();
     const form = el('form', null, host); form.className = 'calendar-filters';
-    const refresh = el('button', null, form); refresh.type = 'submit'; refresh.className = 'calendar-refresh';
+    const refresh = el('button', null, form); refresh.type = 'submit'; refresh.className = 'uk-button uk-button-primary calendar-refresh';
     refresh.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3.5v3.6h-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const refreshText = el('span', copy('retry'), refresh);
     const controls = {};

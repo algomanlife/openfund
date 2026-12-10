@@ -1,0 +1,186 @@
+/* /:locale/about, redesigned 2026-12-10 (About.tsx). Built on the landing
+   tokens (--mint, --white, --body, --muted, --line, --surface) so both
+   themes follow. Motion: transform, opacity and stroke-dashoffset only; it
+   starts when a block is revealed (.is-visible from useReveal, or at once
+   for blocks already on screen) and is removed under reduced motion. */
+
+/* ---- hero: copy beside the orbit drawing, then the figures --------------- */
+.information-page .ab-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px 48px;text-align:start;padding-block:64px 32px}
+.information-page .ab-hero h1{margin:18px 0 16px;font-size:clamp(30px,3.7vw,50px);line-height:1.35;text-wrap:balance}
+.information-page .ab-hero h1 em{display:block}
+.information-page .co-hero.ab-hero :is(.ab-hero-copy,.ab-hero-copy h1,.ab-hero-copy p){text-align:start}
+.information-page .co-hero.ab-hero .eyebrow{justify-content:flex-start}
+.ab-hero .hero-intro{font-size:clamp(16px,1.6vw,19px);color:var(--body);max-inline-size:560px;margin:0}
+.ab-hero .co-actions{justify-content:flex-start;margin-top:28px}
+.ab-hero .co-actions .uk-button{display:inline-flex;align-items:center;gap:10px}
+.ab-hero .co-footnote{grid-column:1/-1;text-align:center;margin-top:8px}
+
+.ab-orbit{position:relative;inline-size:min(420px,100%);aspect-ratio:1;justify-self:center}
+.ab-orbit-rings{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
+.ab-ring{fill:none;stroke:color-mix(in srgb,var(--mint) 30%,transparent);stroke-width:1.2}
+.ab-ring-dash{stroke-dasharray:3 7}
+.ab-ring-faint{stroke:color-mix(in srgb,var(--mint) 12%,transparent)}
+.ab-spark{fill:var(--mint)}
+.ab-orbit-spin{transform-origin:200px 200px;animation:ab-spin 26s linear infinite}
+.ab-orbit-spin-rev{animation-duration:34s;animation-direction:reverse}
+.ab-orbit-core{position:absolute;inset:33%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mint) 18%,transparent),transparent 70%)}
+.ab-orbit-core img{inline-size:58%;block-size:auto;animation:ab-breathe 5s ease-in-out infinite}
+.ab-orbit-node{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);color:var(--white);font-size:13px;white-space:nowrap;box-shadow:0 10px 30px -18px #000;animation:ab-float 6s ease-in-out infinite}
+.ab-orbit-node svg{fill:none;stroke:var(--mint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ab-orbit-node.n0{inset-block-start:6%;inset-inline-start:50%;translate:-50% 0}
+[dir=rtl] .ab-orbit-node.n0{translate:50% 0}
+.ab-orbit-node.n1{inset-block-start:44%;inset-inline-end:-4%;animation-delay:-1.5s}
+.ab-orbit-node.n2{inset-block-end:6%;inset-inline-start:50%;translate:-50% 0;animation-delay:-3s}
+[dir=rtl] .ab-orbit-node.n2{translate:50% 0}
+.ab-orbit-node.n3{inset-block-start:44%;inset-inline-start:-4%;animation-delay:-4.5s}
+
+.ab-stats{grid-column:1/-1;list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ab-stats li{display:grid;gap:4px;margin:0;text-align:center}
+.ab-stats b{font-size:clamp(30px,3.4vw,44px);font-weight:600;color:var(--mint);line-height:1.1;font-variant-numeric:tabular-nums}
+.ab-stats span{font-size:13px;color:var(--body)}
+
+/* ---- body: section list beside the content ------------------------------ */
+.ab-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.ab-toc{position:sticky;inset-block-start:96px;padding-block-start:42px}
+.ab-toc b{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-block-end:12px}
+.ab-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-inline-start:1px solid var(--line)}
+.ab-toc a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;margin-inline-start:-1px;border-inline-start:2px solid transparent;color:var(--muted);font-size:13px;line-height:1.5;text-decoration:none;transition:color .2s,border-color .2s}
+.ab-toc a span{font-variant-numeric:tabular-nums;font-size:11px;opacity:.7}
+.ab-toc a:hover{color:var(--white)}
+.ab-toc a[aria-current]{color:var(--mint);border-inline-start-color:var(--mint)}
+.ab-body{padding-bottom:90px}
+.ab-body .co-section{max-width:none}
+.co-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* story: the opening scene as a quote over a chart that ends in a breach */
+.ab-quote{position:relative;margin:8px 0 22px;padding:28px 30px;border-radius:18px;border:1px solid color-mix(in srgb,var(--mint) 25%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 7%,var(--surface)),var(--surface));overflow:hidden}
+.ab-quote p{position:relative;margin:0;font-size:clamp(17px,1.8vw,20px);line-height:1.95;color:var(--white)}
+.ab-quote-chart{position:absolute;inset:auto 0 0;inline-size:100%;block-size:55%;opacity:.28}
+.ab-quote-chart path{fill:none;stroke:var(--mint);stroke-width:1.6;stroke-dasharray:100;vector-effect:non-scaling-stroke}
+.ab-breach{fill:#e89483;opacity:0}
+html[data-theme=light] .ab-breach{fill:#b8432c}
+.ab-section.is-visible .ab-draw,.ab-section:not(.co-motion) .ab-draw{animation:ab-draw 2.4s ease-out forwards}
+.ab-section.is-visible .ab-breach,.ab-section:not(.co-motion) .ab-breach{animation:ab-breach 2.4s ease-out forwards,ab-pulse 2s ease-in-out 2.4s infinite}
+
+/* problem and answer cards */
+.ab-card{position:relative;transition:transform .25s ease,border-color .25s ease}
+.ab-card:hover{transform:translateY(-3px)}
+.ab-card.is-problem:hover{border-color:color-mix(in srgb,#e89483 45%,var(--line))}
+.ab-card.is-answer:hover{border-color:color-mix(in srgb,var(--mint) 45%,var(--line))}
+.ab-mark{display:inline-grid;place-items:center;inline-size:28px;block-size:28px;border-radius:50%;margin-block-end:12px;flex:none}
+.ab-mark svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-mark.is-no{color:#e89483;background:color-mix(in srgb,#e89483 14%,transparent)}
+.ab-mark.is-yes{color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
+html[data-theme=light] .ab-mark.is-no{color:#b8432c}
+
+/* why: the building blocks settling into a stack */
+.ab-why-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.ab-why-grid p{color:var(--body);line-height:1.95;font-size:15px}
+.ab-blocks{display:grid;gap:10px}
+.ab-blocks span{display:block;padding:14px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));background:color-mix(in srgb,var(--mint) 6%,var(--surface));color:var(--white);font-size:14px;text-align:center}
+.ab-blocks .b0{margin-inline:18%}.ab-blocks .b1{margin-inline:10%}.ab-blocks .b2{margin-inline:4%}
+.ab-blocks .b3{background:color-mix(in srgb,var(--mint) 16%,var(--surface));border-color:var(--mint)}
+.ab-section.co-motion .ab-blocks span{opacity:0;transform:translateY(-16px)}
+.ab-section.is-visible .ab-blocks span{animation:ab-drop .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ab-section.is-visible .ab-blocks .b1{animation-delay:.15s}.ab-section.is-visible .ab-blocks .b2{animation-delay:.3s}.ab-section.is-visible .ab-blocks .b3{animation-delay:.45s}
+
+/* mission and vision */
+.ab-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;scroll-margin-top:96px}
+.ab-mv{margin:0;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 9%,var(--surface)),var(--surface) 60%)}
+.ab-mv h2{font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.4;margin:10px 0 12px;color:var(--white)}
+.ab-mv p{color:var(--body);line-height:1.9;margin:0}
+.ab-mv-icon{display:block;inline-size:56px;block-size:56px;margin-block-end:14px}
+.ab-mv-icon svg{inline-size:100%;block-size:100%;fill:none;stroke:var(--mint);stroke-width:2}
+.ab-mv-icon .ab-fill{fill:var(--mint);stroke:none}
+.is-mission .ab-mv-icon circle:not(.ab-fill){transform-origin:24px 24px;animation:ab-ring 3s ease-in-out infinite}
+.is-mission .ab-mv-icon circle:nth-child(2){animation-delay:-1.5s}
+.ab-pupil{transform-origin:24px 24px;animation:ab-look 5s ease-in-out infinite}
+
+/* technology: partner marks on light tiles */
+.ab-logo{display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:12px;background:color-mix(in srgb,var(--white) 6%,var(--surface));border:1px solid var(--line)}
+.ab-logo img{inline-size:26px;block-size:26px;object-fit:contain}
+.ab-logo svg{fill:none;stroke:var(--mint);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ab-tech .co-tech{transition:transform .25s ease,border-color .25s ease}
+.ab-tech .co-tech:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mint) 40%,var(--line))}
+.co-badge.testnet{color:#c7a6ff}
+html[data-theme=light] .co-badge.testnet{color:#6a3fc2}
+
+/* decentralization: what runs today and what is planned, as two rails */
+.ab-rails{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.ab-rail{border-radius:16px;padding:20px 22px;border:1px solid var(--line);background:var(--surface)}
+.ab-rail.is-today{border-color:color-mix(in srgb,var(--mint) 40%,var(--line))}
+.ab-rail.is-planned{border-style:dashed;background:transparent}
+.ab-rail h3{font-size:15px;margin:0 0 14px}
+.ab-rail ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.ab-rail li{display:flex;gap:12px;align-items:center;color:var(--body);font-size:14px;line-height:1.7}
+.ab-rail .ab-mark{margin:0;inline-size:24px;block-size:24px}
+.ab-dot{flex:none;inline-size:24px;block-size:24px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--muted) 70%,transparent)}
+
+/* fairness: one specification flowing into four places */
+.ab-flow{display:grid;justify-items:center;margin:26px 0 8px;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.ab-flow-source{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent);color:var(--white);font-weight:600;font-size:14px}
+.ab-flow-lines{inline-size:100%;block-size:56px;overflow:visible}
+.ab-flow-lines path{fill:none;stroke:color-mix(in srgb,var(--mint) 60%,transparent);stroke-width:1.6;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;animation:ab-flow 1.6s linear infinite}
+.ab-flow-targets{list-style:none;margin:0;padding:0;inline-size:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ab-flow-targets li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--white);font-size:13px;text-align:center}
+.ab-flow-targets .ab-mark{margin:0}
+[dir=rtl] .ab-flow-lines{transform:scaleX(-1)}
+
+/* future: the planned milestones on one path */
+.ab-path{list-style:none;margin:24px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.ab-path::before{content:'';position:absolute;inset-inline:16% 16%;inset-block-start:21px;block-size:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--mint) 60%,transparent) 0 8px,transparent 8px 16px);background-size:32px 2px;animation:ab-march 1.2s linear infinite}
+[dir=rtl] .ab-path::before{animation-direction:reverse}
+.ab-path li{position:relative;display:grid;justify-items:center;gap:6px;text-align:center}
+.ab-path-node{display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:50%;border:2px dashed var(--mint);background:var(--bg);color:var(--mint);font-weight:600}
+.ab-path b{color:var(--white);font-size:14px;font-weight:500;line-height:1.6}
+.ab-path small{color:var(--muted);font-size:12px}
+
+/* join: a closing band */
+.ab-join{padding:36px;margin-top:40px;border-top:0;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--mint) 14%,transparent),transparent 60%),var(--surface);border:1px solid color-mix(in srgb,var(--mint) 28%,var(--line))}
+[dir=rtl] .ab-join{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--mint) 14%,transparent),transparent 60%),var(--surface)}
+
+@keyframes ab-spin{to{transform:rotate(360deg)}}
+@keyframes ab-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ab-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes ab-breach{0%,85%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes ab-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ab-drop{to{opacity:1;transform:none}}
+@keyframes ab-ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.88);opacity:.6}}
+@keyframes ab-look{0%,40%,100%{transform:translateX(0)}55%,75%{transform:translateX(5px)}}
+@keyframes ab-flow{to{stroke-dashoffset:-20}}
+@keyframes ab-march{to{background-position:32px 0}}
+.ab-breach{transform-box:fill-box;transform-origin:center}
+
+@media (max-width:1100px){
+  .ab-layout{grid-template-columns:minmax(0,1fr)}
+  .ab-toc{display:none}
+}
+@media (max-width:900px){
+  .information-page .ab-hero{grid-template-columns:minmax(0,1fr);text-align:center;padding-block:48px 24px}
+  .information-page .co-hero.ab-hero :is(.ab-hero-copy,.ab-hero-copy h1,.ab-hero-copy p){text-align:center}
+  .information-page .co-hero.ab-hero .eyebrow{justify-content:center}
+  .ab-hero .hero-intro{margin-inline:auto}
+  .ab-hero .co-actions{justify-content:center}
+  .ab-orbit{inline-size:min(340px,86vw)}
+  .ab-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-why-grid,.ab-pair,.ab-rails{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .co-cards.two{grid-template-columns:minmax(0,1fr)}
+  .ab-flow-targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-flow-lines{display:none}
+  .ab-flow-source{margin-block-end:14px;text-align:center}
+  .ab-path{grid-template-columns:minmax(0,1fr)}
+  .ab-path::before{display:none}
+  .ab-quote{padding:22px}
+  .ab-join{padding:24px}
+  .ab-orbit-node{font-size:12px;padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ab-orbit *,.ab-orbit-node,.ab-mv-icon *,.ab-flow-lines path,.ab-path::before{animation:none!important}
+  .ab-quote-chart path{stroke-dashoffset:0;animation:none!important}
+  .ab-breach{opacity:1;animation:none!important}
+  .ab-blocks span{opacity:1!important;transform:none!important;animation:none!important}
+  .ab-card,.ab-tech .co-tech{transition:none}
+}

@@ -220,6 +220,19 @@ test('every trading frame control is a UIkit control', () => {
     assert.match(read('public/legacy/' + file), kind)
 })
 
+test('buttons the legacy scripts create carry a UIkit class', () => {
+  /* a button made in script (el('button', …) / createElement('button')) and
+     then given a className must keep a UIkit class (the calendar refresh
+     button had none until the 2026-12 pass) */
+  const dir = path.join(app, 'public/legacy')
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) {
+    const src = fs.readFileSync(path.join(dir, file), 'utf8')
+    for (const m of src.matchAll(/const (\w+) = (?:el\('button'[^)]*\)|document\.createElement\('button'\));[^\n]*?\1\.className = '([^']*)'/g))
+      assert.match(m[2], /\buk-/, `${file}: button ${m[1]} has className '${m[2]}' without a UIkit class`)
+  }
+  assert.match(read('public/legacy/economic-calendar.js'), /refresh\.className = 'uk-button uk-button-primary/)
+})
+
 test('no page defines its own card, button, label or field', () => {
   const found = new Set()
   for (const file of walk(path.join(app, 'src')).filter(f => f.endsWith('.css') && !OUTSIDE.some(r => r.test(f)))) {

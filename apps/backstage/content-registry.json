@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5325,
-    "mappedCalls": 2431,
+    "uniqueRecords": 5388,
+    "mappedCalls": 2442,
     "exceptions": 71,
     "validationFindings": 0,
-    "reviewedExclusions": 50
+    "reviewedExclusions": 51
   },
   "editorial": {
     "locales": [
@@ -1405,7 +1405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 175,
+          "line": 224,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1920,7 +1920,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 73,
+          "line": 79,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2020,7 +2020,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 168,
+          "line": 169,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2554,7 +2554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 64,
+          "line": 70,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2694,7 +2694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 326,
+          "line": 330,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3221,7 +3221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 91,
+          "line": 97,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3329,6 +3329,13 @@
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
           "line": 61,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3803,7 +3810,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 54,
+          "line": 60,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4570,7 +4577,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 48,
+          "line": 54,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4670,7 +4677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 110,
+          "line": 111,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4764,7 +4771,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 75,
+          "line": 81,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5215,7 +5222,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 61,
+          "line": 67,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6070,6 +6077,26 @@
       ]
     },
     {
+      "key": "react.0a4926b842ef0d4c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گواهی برداشت با لینک تأیید",
+      "en": "Payout certificate with a verification link",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/migration/MigratePage.tsx",
+          "line": 45,
+          "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0a4a6ddf966f00db",
       "namespace": "react",
       "area": "Website",
@@ -6229,7 +6256,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 154,
+          "line": 155,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7040,6 +7067,26 @@
       ]
     },
     {
+      "key": "react.0cc7f56c3b68fe62",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مدرک هویتی؛ هرگز درخواست نمی‌شود",
+      "en": "identity documents, never requested",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 200,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0ce421f536d8b3dd",
       "namespace": "react",
       "area": "Website",
@@ -7469,6 +7516,26 @@
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 111,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.0e0d03e70792b6bd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ثبت روی زنجیره",
+      "en": "On-chain record",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 195,
+          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -8955,6 +9022,26 @@
       ]
     },
     {
+      "key": "react.11927c63c9314c31",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرورگر را ترجیح می‌دهید؟",
+      "en": "Prefer the browser?",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 103,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.119b703dd9ea9369",
       "namespace": "react",
       "area": "Website",
@@ -9295,6 +9382,26 @@
       ]
     },
     {
+      "key": "react.129067a2cdb56332",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فایل نصب سیستم خود را از بالا بردارید. در مک، Apple Silicon یا Intel را مطابق پردازندهٔ دستگاه انتخاب کنید.",
+      "en": "Pick the installer for your system above. On a Mac, choose Apple Silicon or Intel to match your processor.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 98,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.1292fd50458685a6",
       "namespace": "react",
       "area": "Global Content",
@@ -9407,7 +9514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9751,7 +9858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 125,
+          "line": 126,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10078,7 +10185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 93,
+          "line": 99,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10409,6 +10516,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.147734a8889aadd0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پلن چلنج منتشرشده",
+      "en": "published challenge plans",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 198,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -10794,7 +10921,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 13,
+          "line": 14,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -11141,7 +11268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 157,
+          "line": 206,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11456,7 +11583,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 201,
+          "line": 205,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12085,7 +12212,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 56,
+          "line": 62,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12940,7 +13067,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 52,
+          "line": 58,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13360,7 +13487,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 172,
+          "line": 173,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13688,7 +13815,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 70,
+          "line": 76,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14089,7 +14216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14123,7 +14250,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 127,
+          "line": 129,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14531,7 +14658,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 60,
+          "line": 66,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14771,7 +14898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 176,
+          "line": 225,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14851,7 +14978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 88,
+          "line": 94,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16066,7 +16193,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 79,
+          "line": 85,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16146,7 +16273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 134,
+          "line": 135,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16247,6 +16374,13 @@
         {
           "component": "apps/web-react/src/features/applications/content.ts",
           "line": 56,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 97,
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
@@ -16453,9 +16587,29 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 14,
+          "line": 15,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.22be04bd9fe3ee67",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نوار پوزیشن‌ها",
+      "en": "Positions strip",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 88,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -16833,7 +16987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 325,
+          "line": 329,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17021,6 +17175,26 @@
       ]
     },
     {
+      "key": "react.23cef607a9893803",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پیش از باز کردن، چک‌سام SHA-256 فایل را با مقدار بخش «جزئیات» در همین صفحه مقایسه کنید.",
+      "en": "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 100,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.23d36ad993c67763",
       "namespace": "react",
       "area": "Website",
@@ -17053,7 +17227,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 54,
+          "line": 56,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17473,7 +17647,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 151,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17513,7 +17687,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 160,
+          "line": 209,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -18142,7 +18316,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 53,
+          "line": 62,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18442,7 +18616,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 217,
+          "line": 221,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18862,7 +19036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 46,
+          "line": 52,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18942,7 +19116,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 89,
+          "line": 95,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19122,7 +19296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 70,
+          "line": 72,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19389,7 +19563,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 35,
+          "line": 36,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -19924,7 +20098,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 57,
+          "line": 63,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20996,6 +21170,26 @@
       ]
     },
     {
+      "key": "react.2cd6d3a73e378ea9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade اپلیکیشن دسکتاپ اوپن‌فاند است: تا چهار چارت مستقل، واچ‌لیست فشرده و تیکت سفارش شناور در یک پنجرهٔ سبک برای macOS، ویندوز و لینوکس.",
+      "en": "Open Trade is the Openfund desktop app: up to four independent charts, a compact watchlist and a floating order ticket in one light window for macOS, Windows and Linux.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 72,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2cdc2d92b2438274",
       "namespace": "react",
       "area": "Website",
@@ -21155,7 +21349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 67,
+          "line": 73,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22061,6 +22255,26 @@
           "line": 20,
           "page": "search",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2f1d117b811ecb49",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade با کیف پول شما به همان حساب‌هایی وصل می‌شود که در وب‌سایت استفاده می‌کنید.",
+      "en": "Open Trade connects to the accounts you already use on the website, with your wallet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 93,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -23371,7 +23585,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 47,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23847,7 +24061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 48,
+          "line": 54,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25717,6 +25931,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.361df1540a6a3654",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سابقهٔ برداشت در داشبورد معامله‌گر",
+      "en": "Payout history in the trader dashboard",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/migration/MigratePage.tsx",
+          "line": 46,
+          "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -27774,7 +28008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 55,
+          "line": 61,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29113,7 +29347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 76,
+          "line": 82,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29313,7 +29547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 145,
+          "line": 194,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29654,7 +29888,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 43,
+          "line": 49,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29674,7 +29908,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 47,
+          "line": 48,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -30502,7 +30736,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 147,
+          "line": 148,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31022,7 +31256,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 117,
+          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31463,7 +31697,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 129,
+          "line": 130,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31651,6 +31885,26 @@
       ]
     },
     {
+      "key": "react.445a7db8b950429e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک مشخصات تأییدشدهٔ پلن",
+      "en": "One approved plan specification",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 204,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4462caa06bce7426",
       "namespace": "react",
       "area": "Global Content",
@@ -31770,7 +32024,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 150,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31810,7 +32064,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32478,7 +32732,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 302,
+          "line": 306,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32786,7 +33040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34170,6 +34424,26 @@
       ]
     },
     {
+      "key": "react.49be8963c9097bef",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر چه چارت لازم دارد، نه بیشتر",
+      "en": "Everything the chart needs, nothing it does not",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 80,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.49caa8a29585b3f8",
       "namespace": "react",
       "area": "Global Content",
@@ -34743,7 +35017,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 258,
+          "line": 262,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35707,6 +35981,26 @@
       ]
     },
     {
+      "key": "react.4cdf52eaf9e8cf0e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ثبت روی زنجیره",
+      "en": "On-chain records",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 110,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4ce38533da899375",
       "namespace": "react",
       "area": "Website",
@@ -36642,7 +36936,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 90,
+          "line": 96,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37506,6 +37800,26 @@
       ]
     },
     {
+      "key": "react.510e25faa13a4a98",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سفارش را روی خود چارت تنظیم کنید، یا تیکت را هر وقت خواستید در جای ثابتی قرار دهید.",
+      "en": "Size the order over the chart, or dock the ticket when you want it fixed in place.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 87,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5112efda5024f7d6",
       "namespace": "react",
       "area": "Global Content",
@@ -37618,7 +37932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 146,
+          "line": 195,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37912,14 +38226,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 213,
+          "line": 217,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 224,
+          "line": 228,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38162,6 +38476,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 201,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5257edbc9ba6eb62",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موتور ارزیابی",
+      "en": "Evaluation engine",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 208,
+          "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -38943,6 +39277,26 @@
       ]
     },
     {
+      "key": "react.546ecb79de303a0f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چارت حرفه‌ای",
+      "en": "Professional chart",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 194,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.546f037974a0f1a7",
       "namespace": "react",
       "area": "Website",
@@ -38959,6 +39313,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.548251cd3cb05189",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "زبان، همراه با راست‌به‌چپ",
+      "en": "languages, right-to-left included",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 199,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -39456,7 +39830,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 77,
+          "line": 83,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40708,7 +41082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 117,
+          "line": 118,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40832,6 +41206,13 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -41042,7 +41423,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 144,
+          "line": 145,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41673,6 +42054,26 @@
       ]
     },
     {
+      "key": "react.5a085a05bf030899",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تسویهٔ بستن بخشی از پوزیشن",
+      "en": "Partial close settled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 51,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.5a222a6fba4e3851",
       "namespace": "react",
       "area": "Global Content",
@@ -41967,7 +42368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 71,
+          "line": 77,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42014,7 +42415,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 82,
+          "line": 88,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42161,7 +42562,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 86,
+          "line": 92,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42388,7 +42789,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 133,
+          "line": 134,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42562,7 +42963,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 78,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -43022,7 +43423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 54,
+          "line": 55,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -43045,6 +43446,26 @@
           "line": 16,
           "page": "learn",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5d0f135c216e7600",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تاریخ انتشار",
+      "en": "Published",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 79,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -43172,6 +43593,26 @@
           "line": 90,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5d6f95ef6b158a1d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برداشت پاداش",
+      "en": "Reward withdrawal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -45021,6 +45462,26 @@
       ]
     },
     {
+      "key": "react.61833f78b5e5caa4",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تغییر موجودی",
+      "en": "Balance change",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 54,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.61869fbb4ff9622b",
       "namespace": "react",
       "area": "Website",
@@ -45036,6 +45497,26 @@
           "line": 55,
           "page": "objectives",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.619dba73215294f5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سیستم‌عامل خود را انتخاب کنید",
+      "en": "Choose your platform",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 73,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -45553,7 +46034,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 89,
+          "line": 95,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45813,7 +46294,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 69,
+          "line": 75,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45987,7 +46468,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 47,
+          "line": 53,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46704,7 +47185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 181,
+          "line": 183,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47064,7 +47545,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 55,
+          "line": 61,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47124,7 +47605,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 119,
+          "line": 121,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47412,7 +47893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 290,
+          "line": 294,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47902,6 +48383,26 @@
           "line": 168,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.68ba25de290ba4c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade چارت را در مرکز نگه می‌دارد و ابزارها را کنار آن می‌آورد.",
+      "en": "Open Trade keeps the chart in the middle and brings the tools to it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 81,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -48748,6 +49249,26 @@
       ]
     },
     {
+      "key": "react.6aa410620e53b60e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "صفحهٔ پرداخت",
+      "en": "Checkout",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 206,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6aa6c36aef0b843e",
       "namespace": "react",
       "area": "Global Content",
@@ -48800,7 +49321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 115,
+          "line": 116,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48968,7 +49489,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 24,
+          "line": 25,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -49188,7 +49709,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 42,
+          "line": 48,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49637,14 +50158,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 203,
+          "line": 207,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 222,
+          "line": 226,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50367,6 +50888,26 @@
       ]
     },
     {
+      "key": "react.6e20adf90b0e72ff",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حاکمیت جامعه‌محور",
+      "en": "Community governance",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 212,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6e287076a5bc3e5a",
       "namespace": "react",
       "area": "User Dashboard",
@@ -50624,6 +51165,26 @@
           "line": 54,
           "page": "applications",
           "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6ed9bc649541146c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب تو",
+      "en": "Your account",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 207,
+          "page": "company",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -51336,7 +51897,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 64,
+          "line": 70,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51403,7 +51964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 47,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -51590,7 +52151,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/applications/content.ts",
-          "line": 70,
+          "line": 104,
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
@@ -52365,7 +52926,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 76,
+          "line": 78,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52525,14 +53086,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 45,
+          "line": 51,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 93,
+          "line": 99,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52552,7 +53113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 170,
+          "line": 171,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52693,7 +53254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 45,
+          "line": 47,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53080,7 +53641,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 78,
+          "line": 84,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53730,7 +54291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53810,7 +54371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 144,
+          "line": 193,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53870,7 +54431,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 56,
+          "line": 62,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53950,7 +54511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 110,
+          "line": 111,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54178,7 +54739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 41,
+          "line": 47,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54766,6 +55327,26 @@
       ]
     },
     {
+      "key": "react.79502461ac311ed1",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اثر انگشت تصویر گواهی",
+      "en": "Certificate image fingerprint",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 48,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.79547e2f4d44eb9f",
       "namespace": "react",
       "area": "Website",
@@ -54945,7 +55526,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 140,
+          "line": 141,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55005,7 +55586,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 148,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55263,6 +55844,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7a025af74ca92a7d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برگشت پاداش",
+      "en": "Reward reversal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -56215,7 +56816,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 74,
+          "line": 80,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57390,7 +57991,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 68,
+          "line": 69,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -57551,6 +58152,26 @@
         {
           "component": "apps/web-react/src/features/applications/content.ts",
           "line": 56,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7fb926a83658e50a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن",
+      "en": "Open it",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 101,
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
@@ -58238,7 +58859,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 334,
+          "line": 338,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59372,6 +59993,46 @@
       ]
     },
     {
+      "key": "react.8421426cbae1bf1a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نصب در سه گام",
+      "en": "Install in three steps",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 96,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.842f0265e4b5883b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قوانین منتشرشده",
+      "en": "Published rules",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 193,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8430c1913199685b",
       "namespace": "react",
       "area": "Website",
@@ -59424,7 +60085,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 173,
+          "line": 174,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60665,7 +61326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 127,
+          "line": 128,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61079,7 +61740,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 73,
+          "line": 74,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -61179,7 +61840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 153,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61219,7 +61880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 128,
+          "line": 129,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61239,7 +61900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 159,
+          "line": 208,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61277,6 +61938,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 190,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
           "line": 56,
@@ -61413,7 +62081,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 50,
+          "line": 56,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61560,7 +62228,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 43,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61600,7 +62268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 65,
+          "line": 67,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61781,7 +62449,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 66,
+          "line": 72,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61801,7 +62469,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 86,
+          "line": 92,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62105,7 +62773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 56,
+          "line": 62,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62440,7 +63108,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 54,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -62594,7 +63262,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 87,
+          "line": 93,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63111,6 +63779,26 @@
       ]
     },
     {
+      "key": "react.8cac909a8fed796c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همان حساب‌های اوپن‌فاند",
+      "en": "Same Openfund accounts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 92,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8cada495614bf17f",
       "namespace": "react",
       "area": "Global Content",
@@ -63183,7 +63871,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 43,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63343,7 +64031,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 69,
+          "line": 71,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63497,7 +64185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 76,
+          "line": 82,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64018,7 +64706,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 180,
+          "line": 182,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64078,7 +64766,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 75,
+          "line": 77,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64178,7 +64866,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 160,
+          "line": 161,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64332,7 +65020,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 155,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65087,7 +65775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 138,
+          "line": 139,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65848,7 +66536,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 148,
+          "line": 149,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66108,7 +66796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 332,
+          "line": 336,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -66343,6 +67031,46 @@
       ]
     },
     {
+      "key": "react.937f8f22b0299eac",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تیکت سفارش شناور",
+      "en": "Floating order ticket",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 86,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9391da7ba3be01a9",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "شارژ اولیهٔ حساب",
+      "en": "Account funded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 50,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.939c20302ee28086",
       "namespace": "react",
       "area": "Website",
@@ -66542,7 +67270,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 69,
+          "line": 75,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67349,7 +68077,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 92,
+          "line": 98,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68659,7 +69387,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 72,
+          "line": 78,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68679,7 +69407,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 120,
+          "line": 169,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69669,6 +70397,26 @@
       ]
     },
     {
+      "key": "react.9b6c3816ad1b3554",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سیستم‌عامل",
+      "en": "Operating systems",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 77,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9b76f34a644a4cd4",
       "namespace": "react",
       "area": "Website",
@@ -70001,7 +70749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 175,
+          "line": 176,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70061,7 +70809,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 161,
+          "line": 162,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70201,7 +70949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70248,7 +70996,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 207,
+          "line": 211,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70543,7 +71291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 124,
+          "line": 126,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71058,7 +71806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 48,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71272,7 +72020,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 71,
+          "line": 73,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72502,7 +73250,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 110,
+          "line": 112,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72877,6 +73625,26 @@
       ]
     },
     {
+      "key": "react.a223885f7e6013a3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رمز عبور ذخیره‌شده",
+      "en": "account passwords stored",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 201,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.a226a3726ba6173a",
       "namespace": "react",
       "area": "Website",
@@ -73069,7 +73837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 77,
+          "line": 83,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73416,7 +74184,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 68,
+          "line": 74,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74594,7 +75362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 91,
+          "line": 97,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74762,6 +75530,26 @@
       ]
     },
     {
+      "key": "react.a5fe923f9c90cf21",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "مارجین پوزیشن جدید",
+      "en": "Margin for a new position",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 50,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a60bc65a163875a0",
       "namespace": "react",
       "area": "Global Content",
@@ -74854,7 +75642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 116,
+          "line": 165,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74898,6 +75686,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a655f041ee9df4e3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پنجرهٔ معاملاتی‌ای که حول چارت ساخته شده است.",
+      "en": "The trading window built around the chart.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 71,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -75436,7 +76244,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 381,
+          "line": 385,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -75466,6 +76274,26 @@
           "line": 112,
           "page": "global",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a7a1ac9faae7282b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با صفحه‌کلید",
+      "en": "Keyboard first",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 90,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -75932,7 +76760,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 174,
+          "line": 175,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76146,10 +76974,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 174,
+          "line": 223,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a94e531d5f900dcb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پنجره را به حداکثر چهار چارت Vela تقسیم کنید؛ هر پنل نماد و تایم‌فریم خودش را نگه می‌دارد.",
+      "en": "Split the window into up to four Vela charts; each pane keeps its own symbol and timeframe.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 83,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -76186,7 +77034,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 139,
+          "line": 140,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76420,7 +77268,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76582,10 +77430,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 122,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.aa4a3807252dc087",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شبکهٔ آزمایشی",
+      "en": "Test network",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 181,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -76682,7 +77550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 130,
+          "line": 131,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77565,7 +78433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 173,
+          "line": 222,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77660,7 +78528,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 179,
+          "line": 180,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77841,7 +78709,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 147,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78384,7 +79252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 87,
+          "line": 93,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78985,14 +79853,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 211,
+          "line": 215,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 223,
+          "line": 227,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79375,7 +80243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 53,
+          "line": 59,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79635,7 +80503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 46,
+          "line": 47,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -80062,7 +80930,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 82,
+          "line": 88,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80369,7 +81237,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 87,
+          "line": 89,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80429,7 +81297,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 75,
+          "line": 81,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80690,7 +81558,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 161,
+          "line": 210,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81257,7 +82125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 119,
+          "line": 168,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81672,7 +82540,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 156,
+          "line": 205,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81900,7 +82768,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82101,7 +82969,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 154,
+          "line": 203,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82570,7 +83438,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82677,7 +83545,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 228,
+          "line": 232,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82905,7 +83773,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 171,
+          "line": 172,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82940,6 +83808,26 @@
       ]
     },
     {
+      "key": "react.b8faa5d180099b4d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کیف پول تو",
+      "en": "Your wallet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 192,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b906e06798a45947",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -82952,7 +83840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -83400,7 +84288,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -83440,7 +84328,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 149,
+          "line": 150,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83761,7 +84649,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 41,
+          "line": 47,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83841,7 +84729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 162,
+          "line": 211,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84005,6 +84893,46 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.bbcfa3c14619a029",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با Alt+W، Alt+T و Alt+P واچ‌لیست، تیکت و نوار پوزیشن‌ها را نمایش دهید یا پنهان کنید.",
+      "en": "Alt+W, Alt+T and Alt+P show or hide the watchlist, the ticket and the positions strip.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 91,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.bbd0118314e4dedf",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همچنین برای",
+      "en": "Also for",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 74,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -84229,6 +85157,26 @@
       ]
     },
     {
+      "key": "react.bc33cb45cf783bcf",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "لیکوئید شدن",
+      "en": "Liquidation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.bc38963a04facd18",
       "namespace": "react",
       "area": "Website",
@@ -84308,7 +85256,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 146,
+          "line": 147,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84757,7 +85705,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 83,
+          "line": 89,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -85018,7 +85966,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 45,
+          "line": 46,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -85386,7 +86334,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85834,6 +86782,26 @@
       ]
     },
     {
+      "key": "react.c026882875c55bba",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب فاندشده پس از ارزیابی",
+      "en": "Funded account after an evaluation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/migration/MigratePage.tsx",
+          "line": 44,
+          "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c02fac8615043556",
       "namespace": "react",
       "area": "Website",
@@ -85966,7 +86934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 169,
+          "line": 170,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86455,6 +87423,26 @@
       ]
     },
     {
+      "key": "react.c17fea20c5cf7eea",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وب‌سایت",
+      "en": "Website",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 205,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c1940f5eccc2711e",
       "namespace": "react",
       "area": "Website",
@@ -86674,7 +87662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 152,
+          "line": 153,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87999,7 +88987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 67,
+          "line": 68,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -88063,6 +89051,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c5c68a2f67a6c44d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بتای فعلی",
+      "en": "Current beta",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 76,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -88267,7 +89275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 92,
+          "line": 98,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88398,6 +89406,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c6566f327739df96",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دانلود Open Trade",
+      "en": "Download Open Trade",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 95,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -88541,7 +89569,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 80,
+          "line": 86,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89717,7 +90745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 159,
+          "line": 160,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89905,7 +90933,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 47,
+          "line": 53,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91701,6 +92729,26 @@
       ]
     },
     {
+      "key": "react.ce68b6dc4a2d67dc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بتای بدون امضا: سیستم‌عامل پیش از باز کردن از شما تأیید می‌گیرد.",
+      "en": "Unsigned beta: your system will ask you to confirm before opening it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 75,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ce6cf42bbdc45551",
       "namespace": "react",
       "area": "Global Content",
@@ -91753,7 +92801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 158,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92080,7 +93128,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 51,
+          "line": 57,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93478,7 +94526,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 44,
+          "line": 50,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93561,6 +94609,26 @@
           "line": 54,
           "page": "economy",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d1e60c7054745438",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تسویهٔ بستن پوزیشن",
+      "en": "Position close settled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 51,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -93748,6 +94816,26 @@
           "line": 80,
           "page": "rulebook",
           "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d28e9ff8da4ab950",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اصلاح موجودی",
+      "en": "Balance adjustment",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -94012,7 +95100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 63,
+          "line": 69,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94479,7 +95567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 42,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94522,6 +95610,26 @@
           "line": 19,
           "page": "company",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d44433bc8ce958f0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازارها و قیمت‌هایشان در ستونی باریک کنار چارت؛ با انتخاب هر کدام، چارت آن باز می‌شود.",
+      "en": "Markets and their prices in a narrow column beside the chart; pick one to load it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 85,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -95304,7 +96412,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 121,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95678,7 +96786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 48,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95772,7 +96880,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97047,7 +98155,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 39,
+          "line": 40,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -97181,7 +98289,7 @@
         },
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 145,
+          "line": 146,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97208,7 +98316,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 407,
+          "line": 411,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97468,7 +98576,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 81,
+          "line": 87,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97809,14 +98917,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 282,
+          "line": 286,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 283,
+          "line": 287,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97856,7 +98964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 114,
+          "line": 115,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97996,7 +99104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 63,
+          "line": 69,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98444,7 +99552,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 49,
+          "line": 55,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98644,7 +99752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 143,
+          "line": 144,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98744,7 +99852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 58,
+          "line": 64,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98811,7 +99919,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 65,
+          "line": 67,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99940,7 +101048,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 124,
+          "line": 125,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100030,6 +101138,26 @@
           "line": 311,
           "page": "global",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e0e4f3c2cce19f4c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌ها، سفارش‌ها و فعالیت در یک نوار که هر وقت جا لازم داشتید جمع می‌شود.",
+      "en": "Positions, orders and activity in one strip that folds away when you need the space.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 89,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -100428,7 +101556,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 152,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100448,7 +101576,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 62,
+          "line": 68,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101028,7 +102156,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 87,
+          "line": 93,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101482,7 +102610,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 40,
+          "line": 41,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -101522,7 +102650,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 89,
+          "line": 91,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101562,7 +102690,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 394,
+          "line": 398,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101849,7 +102977,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 153,
+          "line": 154,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102124,6 +103252,26 @@
       ]
     },
     {
+      "key": "react.e529543a576468ec",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade در عمل",
+      "en": "See it in action",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 94,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e538280dfa9eb6a7",
       "namespace": "react",
       "area": "Website",
@@ -102356,7 +103504,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 323,
+          "line": 327,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102676,7 +103824,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 61,
+          "line": 67,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102776,10 +103924,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 42,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.e699d888f36ca002",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دسترسی عمیق‌تر به بازار غیرمتمرکز",
+      "en": "Deeper decentralized market access",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 211,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -103678,7 +104846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 54,
+          "line": 60,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104688,7 +105856,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 12,
+          "line": 13,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -104868,7 +106036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 51,
+          "line": 60,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104988,7 +106156,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 164,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105175,7 +106343,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 322,
+          "line": 326,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105195,7 +106363,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 61,
+          "line": 67,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105743,7 +106911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 149,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105870,7 +107038,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/aboutContent.ts",
-          "line": 120,
+          "line": 121,
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106246,7 +107414,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 65,
+          "line": 71,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106502,7 +107670,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 62,
+          "line": 68,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106884,6 +108052,26 @@
       ]
     },
     {
+      "key": "react.efe9858b0bd70fb7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "انتشار اقتصاد به‌صورت داده",
+      "en": "Economics published as data",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 213,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.efe9a268b928cf42",
       "namespace": "react",
       "area": "Global Content",
@@ -106939,6 +108127,26 @@
           "line": 150,
           "page": "company",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.f0041fdcf934ff40",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این بتا هنوز امضا نشده است؛ پس یک بار هشدار را تأیید کنید: Open در macOS، گزینهٔ Run anyway در ویندوز و chmod +x برای AppImage.",
+      "en": "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 102,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -107770,7 +108978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 120,
+          "line": 122,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107834,6 +109042,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f1e7fd76fcbcd6b2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فایل نصب با SHA-256",
+      "en": "Installers with SHA-256",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 78,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -108117,7 +109345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108686,7 +109914,7 @@
         },
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 59,
+          "line": 65,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109267,7 +110495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109921,7 +111149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 41,
+          "line": 42,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -110992,6 +112220,13 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 84,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -111155,7 +112390,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 52,
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111746,6 +112981,26 @@
       ]
     },
     {
+      "key": "react.faf07a9fee38590b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گواهی‌ها، رویدادهای حساب و معاملات چلنج در قراردادهای عمومی روی Arbitrum Sepolia (یک شبکهٔ آزمایشی) ثبت می‌شوند و هر کدام لینک مرورگر بلاکچین دارند.",
+      "en": "Certificates, account events and challenge trades are written to public contracts on Arbitrum Sepolia, a test network, each with an explorer link.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/company/aboutContent.ts",
+          "line": 110,
+          "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.faf6fa71abc63f41",
       "namespace": "react",
       "area": "User Dashboard",
@@ -111818,7 +113073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 126,
+          "line": 128,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111858,7 +113113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/company/About.tsx",
-          "line": 37,
+          "line": 104,
           "page": "company",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112149,6 +113404,26 @@
       ]
     },
     {
+      "key": "react.fb8c1e07bc0eed0f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بررسی",
+      "en": "Verify",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 99,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.fb8da0cd3375fa9f",
       "namespace": "react",
       "area": "Website",
@@ -112185,6 +113460,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.fbbb9904613944c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک تا چهار چارت",
+      "en": "One to four charts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 82,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -113196,7 +114491,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 88,
+          "line": 94,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113825,7 +115120,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 41,
+          "line": 47,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114105,7 +115400,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-          "line": 57,
+          "line": 63,
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114376,7 +115671,7 @@
     },
     {
       "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-      "line": 126,
+      "line": 132,
       "page": "migration",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -114384,7 +115679,7 @@
     },
     {
       "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-      "line": 142,
+      "line": 148,
       "page": "migration",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -114392,7 +115687,7 @@
     },
     {
       "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-      "line": 282,
+      "line": 293,
       "page": "migration",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -114400,7 +115695,7 @@
     },
     {
       "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-      "line": 295,
+      "line": 306,
       "page": "migration",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -114408,7 +115703,7 @@
     },
     {
       "component": "apps/web-react/src/features/migration/MigratePage.tsx",
-      "line": 317,
+      "line": 328,
       "page": "migration",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -114632,7 +115927,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-      "line": 67,
+      "line": 79,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "literal-jsx-review",
@@ -114744,7 +116039,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 207,
+      "line": 211,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -114752,7 +116047,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 221,
+      "line": 225,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -114760,7 +116055,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 380,
+      "line": 384,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -114795,15 +116090,23 @@
     },
     {
       "component": "apps/web-react/src/features/applications/Applications.tsx",
-      "line": 259,
+      "line": 294,
       "page": "applications",
       "route": "/:locale/apps",
       "reason": "language-neutral-brand-or-identifier",
       "text": "OPENFUND ·"
     },
     {
+      "component": "apps/web-react/src/features/applications/Applications.tsx",
+      "line": 319,
+      "page": "applications",
+      "route": "/:locale/apps",
+      "reason": "aria-hidden-not-rendered-copy",
+      "text": "Alt"
+    },
+    {
       "component": "apps/web-react/src/features/company/About.tsx",
-      "line": 60,
+      "line": 135,
       "page": "company",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -115067,7 +116370,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 276,
+      "line": 280,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -115075,7 +116378,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 376,
+      "line": 380,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -115147,7 +116450,7 @@
     },
     {
       "component": "apps/web-react/src/trading/TradingBridge.tsx",
-      "line": 45,
+      "line": 91,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",

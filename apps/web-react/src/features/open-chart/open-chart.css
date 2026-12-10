@@ -1,3 +1,13 @@
+/* Inside the terminal (/:locale/prop/openchart) its element defaults
+   (@layer base in terminal.css: 9px 12px padding, a border, the panel
+   background, a mint hover) reached these controls and moved the tab close
+   buttons off their tabs and resized the tabs (owner report on 0.13.0).
+   This unlayered, zero-specificity reset wins over those defaults and loses
+   to every Open Chart class rule, so each control keeps only its own box. */
+:where(.oc-workspace) :where(button){margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;max-inline-size:none;line-height:inherit}
+:where(.oc-workspace) :where(button:hover){color:inherit}
+:where(.oc-workspace) :where(input){margin:0;max-inline-size:none}
+.oc-tab-main{padding-block:0}
 /* Open Chart (OpenChartWorkspace.tsx): one compact app bar over the chart
    document, TradingView-style. Fonts: Ubuntu and Dastkhat only. */
 .oc-workspace{--oc-bg:#060808;--oc-bar:#0d1110;--oc-line:#ffffff17;--oc-text:#e6efe9;--oc-muted:#93a69b;--oc-hover:#ffffff0f;--oc-active:#ffffff14;--oc-mint:#82e7bd;
