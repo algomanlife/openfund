@@ -5244,5 +5244,8 @@
   "Partial close settled": "Teilschließung abgerechnet",
   "Position close settled": "Positionsschließung abgerechnet",
   "Reward reversal": "Rückbuchung der Belohnung",
-  "Reward withdrawal": "Auszahlung der Belohnung"
+  "Reward withdrawal": "Auszahlung der Belohnung",
+  "Funded account after an evaluation": "Finanziertes Konto nach einer Bewertung",
+  "Payout certificate with a verification link": "Auszahlungszertifikat mit Prüflink",
+  "Payout history in the trader dashboard": "Auszahlungsverlauf im Trader-Dashboard"
 }

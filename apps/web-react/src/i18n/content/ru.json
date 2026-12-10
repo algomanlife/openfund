@@ -4919,5 +4919,8 @@
   "Partial close settled": "Частичное закрытие рассчитано",
   "Position close settled": "Закрытие позиции рассчитано",
   "Reward reversal": "Отмена вознаграждения",
-  "Reward withdrawal": "Вывод вознаграждения"
+  "Reward withdrawal": "Вывод вознаграждения",
+  "Funded account after an evaluation": "Финансируемый счёт после оценки",
+  "Payout certificate with a verification link": "Сертификат выплаты со ссылкой для проверки",
+  "Payout history in the trader dashboard": "История выплат в панели трейдера"
 }

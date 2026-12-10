@@ -4919,5 +4919,8 @@
   "Partial close settled": "تسوية إغلاق جزئي",
   "Position close settled": "تسوية إغلاق المركز",
   "Reward reversal": "عكس المكافأة",
-  "Reward withdrawal": "سحب المكافأة"
+  "Reward withdrawal": "سحب المكافأة",
+  "Funded account after an evaluation": "حساب ممول بعد التقييم",
+  "Payout certificate with a verification link": "شهادة سحب مع رابط تحقق",
+  "Payout history in the trader dashboard": "سجل السحوبات في لوحة المتداول"
 }

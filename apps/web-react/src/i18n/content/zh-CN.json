@@ -4919,5 +4919,8 @@
   "Partial close settled": "部分平仓已结算",
   "Position close settled": "平仓已结算",
   "Reward reversal": "奖励撤回",
-  "Reward withdrawal": "奖励提取"
+  "Reward withdrawal": "奖励提取",
+  "Funded account after an evaluation": "通过评估后的资助账户",
+  "Payout certificate with a verification link": "带验证链接的出金证书",
+  "Payout history in the trader dashboard": "交易员面板中的出金记录"
 }

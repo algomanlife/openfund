@@ -24,20 +24,19 @@
  *   - wingbeats scale with size (small, far birds flap faster) and no two
  *     birds share a phase.
  *
- * Birds never cross the copy or the calls to action: at desktop widths the
- * copy sits at the inline start below SKY_LIMIT_Y, so a bird is either above
- * SKY_LIMIT_Y or entirely beyond SAFE_X (checked in the unit test against
- * these constants and in e2e/test-migration-flight.cjs against the real page
- * at several widths and locales). At 1180 px and below the scene sits above
- * the copy (migration.css). Motion is transform/opacity only and runs only
- * while the hero is on screen and the tab is visible ([data-live]); reduced
- * motion shows a composed still (STILL): one bird flying, one landing, two
+ * The scene is a full-width band above the copy at every width (owner fix
+ * 3, 2026-12-10: the birds were crowded into one corner to keep clear of a
+ * copy block laid over the scene), so birds use the whole sky and water:
+ * flocks land and wade at the inline start, the middle and the inline end
+ * (checked in the unit test and in e2e/test-migration-flight.cjs, which also
+ * confirms the scene ends above the headline). Motion is transform/opacity
+ * only and runs only while the hero is on screen and the tab is visible
+ * ([data-live]); reduced motion shows a composed still (STILL): one bird
+ * flying, one landing, two
  * standing. Phones show fewer birds (mobile: false). */
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 export const HERO_W = 1600, HERO_H = 720, WATER_Y = 600
-/** desktop copy keep-out: the copy lies at x < SAFE_X and y > SKY_LIMIT_Y (scene units) */
-export const SAFE_X = 1060, SKY_LIMIT_Y = 160
 /** one loop of the whole scene; every track duration divides it */
 export const MASTER_S = 48
 
@@ -107,8 +106,13 @@ const join = (...parts: Key[][]) => parts.flat().filter((key, i, all) => i === 0
 const reset = (last: Key, first: Key): Key[] => [{ ...last, t: +(last.t + 0.1).toFixed(3), o: 0 }, { ...first, t: 100, o: 0 }]
 
 const sized = (base: Omit<Track, 'flap' | 'size'>, s: number): Track => ({ ...base, size: s, flap: flapFor(s) })
+/** the same flight moved dx along the scene, with its own id, timing and wing phase */
+const shifted = (track: Track, id: string, dx: number, delay: number, phase: number, mobile: boolean): Track => ({
+  ...track, id, delay, phase, mobile, keys: track.keys.map(key => ({ ...key, x: +(key.x + dx).toFixed(1) })),
+  ...(track.splashes ? { splashes: track.splashes.map(sp => ({ ...sp, x: +(sp.x + dx).toFixed(1) })) } : {}),
+})
 
-export const TRACKS: Track[] = [
+const BASE_TRACKS: Track[] = [
   /* far crossers: small, faint, high (one each way) */
   sized({ id: 'cf1', kind: 'cross', depth: 'far', dur: 24, delay: -3, phase: -0.11, anchor: 'body', mobile: true,
     keys: join([k(0, -80, 140, 0.5, 0.55, 1, 'fly'), k(96, 1700, 142, 0.5, 0.55, 1, 'fly')], reset(k(96, 1700, 142, 0.5, 0.55, 1, 'fly'), k(0, -80, 140, 0.5, 0.55, 1, 'fly'))) }, 0.5),
@@ -179,6 +183,26 @@ export const TRACKS: Track[] = [
       k(84, 1060, 110, 0.7, 0.75, -1, 'fly'), k(96, -80, 50, 0.7, 0.75, -1, 'fly'), k(96.1, -80, 50, 0.7, 0, -1, 'fly'), k(100, 1700, 300, 0.7, 0, -1, 'fly'),
     ],
     splashes: [{ t: 16, x: 1514 }, { t: 57.5, x: 1470 }, { t: 59.5, x: 1460 }, { t: 61.5, x: 1450 }] }, 0.7),
+]
+
+const byId = (id: string) => BASE_TRACKS.find(t => t.id === id)!
+export const TRACKS: Track[] = [
+  ...BASE_TRACKS,
+  /* a second mid crosser the other way, lower across the middle of the sky */
+  sized({ id: 'cm2', kind: 'cross', depth: 'mid', dur: 16, delay: -2, phase: -0.71, anchor: 'body', mobile: true,
+    keys: join(curve(0, 92, [1760, 300], [800, 200], [-140, 250], 0.95, 0.95, 0.8, 0.8, -1, 'fly', 6),
+      reset(k(92, -140, 250, 0.95, 0.8, -1, 'fly'), k(0, 1760, 300, 0.95, 0.8, -1, 'fly'))) }, 0.95),
+  /* a far pair low over the hills, crossing the whole scene */
+  sized({ id: 'cf3', kind: 'cross', depth: 'far', dur: 24, delay: -9, phase: -0.13, anchor: 'body', mobile: true,
+    keys: join([k(0, 1700, 360, 0.55, 0.6, -1, 'fly'), k(96, -80, 340, 0.55, 0.6, -1, 'fly')], reset(k(96, -80, 340, 0.55, 0.6, -1, 'fly'), k(0, 1700, 360, 0.55, 0.6, -1, 'fly'))) }, 0.55),
+  sized({ id: 'cf4', kind: 'cross', depth: 'far', dur: 24, delay: -21, phase: -0.59, anchor: 'body', mobile: false,
+    keys: join([k(0, -80, 420, 0.5, 0.55, 1, 'fly'), k(96, 1700, 400, 0.5, 0.55, 1, 'fly')], reset(k(96, 1700, 400, 0.5, 0.55, 1, 'fly'), k(0, -80, 420, 0.5, 0.55, 1, 'fly'))) }, 0.5),
+  /* the same landing flights at the inline start and in the middle, out of step */
+  shifted(byId('ln'), 'ln2', -980, -3, -0.47, true),
+  shifted(byId('lm'), 'lm2', -560, -20, -0.89, true),
+  shifted(byId('lf'), 'lf2', -560, -21, -0.97, false),
+  /* a third bird towards the camera, from the horizon at the inline start */
+  shifted(byId('ap1'), 'ap3', -860, -6, -0.31, false),
 ]
 
 /** reduced motion: a composed still (track id → loop time %): one flying, one landing, two standing */
@@ -284,7 +308,7 @@ function pose(parent: Element, track: Track, name: Pose): SVGElement {
 
 /** The hero scene as an SVG node (decorative; the page provides the text). */
 export function migrationHeroNode(): SVGSVGElement {
-  const svg = el('svg', { viewBox: `0 0 ${HERO_W} ${HERO_H}`, preserveAspectRatio: 'xMaxYMax slice', 'aria-hidden': 'true', focusable: 'false', class: 'mh-svg' }) as SVGSVGElement
+  const svg = el('svg', { viewBox: `0 0 ${HERO_W} ${HERO_H}`, preserveAspectRatio: 'xMidYMax slice', 'aria-hidden': 'true', focusable: 'false', class: 'mh-svg' }) as SVGSVGElement
   el('style', {}, svg).textContent = TRACKS.map(trackCss).join('') + stillCss()
   const defs = el('defs', {}, svg)
   const sky = el('linearGradient', { id: 'mh-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs)
