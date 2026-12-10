@@ -592,7 +592,7 @@ own terms:
 | Black hole sound on the gateway: sonification of the black hole at the centre of the Perseus galaxy cluster, NASA/CXC/SAO/K. Arcand, SYSTEM Sounds | No copyright asserted by NASA/SAO for Chandra content |
 | Public service brand assets | Brand-owner terms |
 | npm packages | Per package |
-| Directus | BSL 1.1 for the pinned 11.17.4 image |
+| Directus | MSCL-1.0-GPL |
 
 Generated from [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the authoritative list with license texts.
 

@@ -51,7 +51,7 @@
           "role": "Directus CMS",
           "provider": "render",
           "resource": "srv-dbnfij3rjlhs738m29sg",
-          "version": "directus/directus:11.17.4",
+          "version": "directus/directus:12.7.0",
           "commit": null,
           "official": null,
           "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong and the public read check reports 29/29 live (2026-12-09); /server/ping answers pong after the v0.13.0 deploy.",
