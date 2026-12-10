@@ -963,8 +963,38 @@ html[data-theme="light"] body:has(.of-terminal) {
 }
 
 /* Shared private-page rhythm; public website chrome remains untouched. */
-.of-terminal-compact .of-header-account select{width:112px;height:28px;padding:2px 6px;font-size:11px;border-radius:3px}
-.of-terminal-compact .of-header-account{min-width:0;flex:0 0 auto}
+/* Header account switch (Accounts.tsx HeaderAccountSwitch): a fixed-width
+   trigger with the account's glyph, name and balance, and a list anchored
+   to it like "More". */
+.of-terminal-compact .of-header-account{position:relative;min-width:0;flex:0 0 auto;display:flex;align-items:center}
+.of-terminal-compact .of-header-account>summary{list-style:none}
+.of-terminal-compact .of-header-account>summary::-webkit-details-marker{display:none}
+.of-terminal-compact .of-account-switch-trigger{display:flex;align-items:center;gap:7px;inline-size:168px;block-size:32px;box-sizing:border-box;padding:0 8px 0 4px;
+  border:1px solid var(--of-line);border-radius:8px;background:var(--of-panel);color:var(--of-ink,inherit);cursor:pointer;font-size:12px;transition:border-color .15s ease,background-color .15s ease}
+[dir="rtl"] .of-terminal-compact .of-account-switch-trigger{padding:0 4px 0 8px}
+.of-terminal-compact .of-account-switch-trigger:hover,.of-terminal-compact .of-header-account[open]>.of-account-switch-trigger{border-color:color-mix(in srgb,var(--of-mint) 45%,var(--of-line))}
+.of-terminal-compact .of-account-switch-trigger:focus-visible{outline:2px solid var(--of-mint);outline-offset:1px}
+.of-terminal-compact .of-header-account[data-ready="false"] .of-account-switch-trigger{inline-size:auto;cursor:default;color:var(--of-muted);padding-inline:10px}
+.of-terminal-compact .of-account-switch-trigger .of-account-glyph,.of-account-switch-item .of-account-glyph{inline-size:24px;block-size:24px;border-radius:6px}
+.of-terminal-compact .of-account-switch-trigger .of-account-glyph svg,.of-account-switch-item .of-account-glyph svg{inline-size:13px;block-size:13px}
+.of-terminal-compact .of-account-switch-trigger .of-more-chevron{flex:none;opacity:.7;transition:transform .15s ease}
+.of-terminal-compact .of-header-account[open] .of-more-chevron{transform:rotate(180deg)}
+.of-account-switch-text{display:grid;min-inline-size:0;flex:1;line-height:1.2;text-align:start}
+.of-account-switch-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.of-account-switch-balance{font-size:10.5px;color:var(--of-muted);font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+.of-terminal-compact .of-account-switch-list{position:fixed;top:var(--menu-top,40px);left:var(--menu-left,auto);right:auto;inline-size:340px;max-inline-size:calc(100vw - 16px);
+  max-block-size:min(70vh,480px);overflow:auto;overscroll-behavior:contain;padding:6px;background:var(--of-panel);border:1px solid var(--of-line);border-radius:12px;z-index:80;
+  box-shadow:0 18px 40px -16px #000c,0 0 0 1px color-mix(in srgb,var(--of-mint) 8%,transparent);animation:of-more-in .16s ease-out}
+@media (prefers-reduced-motion: reduce){.of-terminal-compact .of-account-switch-list{animation:none}}
+.of-account-switch-head{display:flex;justify-content:space-between;padding:6px 10px 8px;font-size:11px;color:var(--of-muted);text-transform:uppercase;letter-spacing:.04em}
+.of-account-switch-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;font-size:12.5px;transition:background-color .15s ease}
+.of-account-switch-item:hover,.of-account-switch-item:focus-visible{background:color-mix(in srgb,var(--of-mint) 9%,transparent);color:inherit;text-decoration:none;outline:none}
+.of-account-switch-item.selected{background:color-mix(in srgb,var(--of-mint) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--of-mint) 40%,transparent)}
+.of-account-switch-id{font-size:10.5px;color:var(--of-muted);font-variant-numeric:tabular-nums;text-align:start}
+.of-account-switch-side{display:grid;justify-items:end;gap:4px;flex:none}
+.of-account-switch-side .of-account-status{font-size:10px;padding:1px 7px;line-height:16px}
+.of-account-switch-all{display:block;margin-top:4px;padding:9px 10px;border-block-start:1px solid var(--of-line);font-size:12px;color:var(--of-mint);text-decoration:none;border-radius:0 0 8px 8px}
+.of-account-switch-all:hover{background:color-mix(in srgb,var(--of-mint) 9%,transparent);text-decoration:none}
 .of-terminal-compact:not(.of-terminal-trading) .of-terminal-main{max-width:none;padding:14px 18px 28px}
 .of-terminal-compact .of-editorial{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:14px}
 .of-terminal-compact .of-editorial>div{min-width:0}
@@ -1070,6 +1100,7 @@ html[data-theme="light"] body:has(.of-terminal) {
   .of-terminal-compact .of-brand b { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .of-terminal-compact .of-product-switch { grid-area:2/1; }
   .of-terminal-compact .of-header-account { grid-area:2/2; }
+  .of-terminal-compact .of-account-switch-trigger { inline-size:150px; block-size:30px; }
   .of-terminal-compact #terminal-navigation { grid-area:2/4; justify-self:end; align-self:stretch; overflow:visible; }
   .of-terminal-compact #terminal-navigation > a { display:none; }
   .of-terminal-compact .of-terminal-actions { grid-area:1/2/2/5; justify-self:end; gap:4px; }
@@ -1084,7 +1115,8 @@ html[data-theme="light"] body:has(.of-terminal) {
 }
 @media(max-width:380px) {
   .of-terminal-compact .of-product-switch select { width:112px; }
-  .of-terminal-compact .of-header-account select { width:96px; }
+  .of-terminal-compact .of-account-switch-trigger { inline-size:120px; }
+  .of-terminal-compact .of-account-switch-trigger .of-account-glyph { display:none; }
 }
 /* Direct terminal entries need the same root palette as public pages, including
    portalled profile/checkout UI that is outside the .of-terminal subtree. */

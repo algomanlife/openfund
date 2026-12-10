@@ -1,10 +1,11 @@
 import { intlLocale } from '../../i18n/locales'
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { backendUrl, useSession } from "../../session/useOpenfundSession";
 import { useTerminal } from "./TerminalContext";
 import { money, route } from "./model";
 import DirArrow from '../../ui/DirArrow'
+import { anchorMenu, detailsPopover, registerPopover } from "./popovers";
 export function useAccounts() {
   const session = useSession(),
     [state, setState] = useState<{
@@ -89,7 +90,7 @@ export function AccountPicker() {
   );
 }
 /* account status in the reader's language, with a tone for the badge */
-function statusLabel(status: string, t: (fa: string, en: string) => string) {
+export function statusLabel(status: string, t: (fa: string, en: string) => string) {
   switch (status) {
     case "active": return t("فعال", "Active");
     case "started": return t("در حال ارزیابی", "In evaluation");
@@ -106,7 +107,7 @@ function statusLabel(status: string, t: (fa: string, en: string) => string) {
     default: return status.replaceAll("_", " ");
   }
 }
-function statusTone(status: string) {
+export function statusTone(status: string) {
   return ["active", "started", "passed"].includes(status) ? "pos" : ["failed", "permanently_disabled", "liquidating", "expired"].includes(status) ? "neg" : "flat";
 }
 export function AccountCards({ compact = false, selectedId }: { compact?: boolean; selectedId?: string } = {}) {
@@ -230,5 +231,103 @@ export function AccountLinks() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+const TRIAL_GLYPH = "M2 6h12v8H2zM1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5";
+const CHALLENGE_GLYPH = "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5";
+function AccountGlyph({ account }: { account: any }) {
+  const trial = account?.type === "free_trial" || account?.freeTrial;
+  return (
+    <span className="of-account-glyph" data-kind={trial ? "trial" : "challenge"} aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path d={trial ? TRIAL_GLYPH : CHALLENGE_GLYPH} /></svg>
+    </span>
+  );
+}
+const balanceText = (a: any) => a?.balance == null ? "—" : `${money(a.balance)} ${a.currency || ""}`.trim();
+/* plan names are stored as "fa — en"; the switch shows the reader's half */
+const accountName = (name: string, persian: boolean) => {
+  const parts = String(name || "").split(" — ").map(part => part.trim());
+  return parts.length === 2 && parts[0] && parts[1] ? parts[persian ? 0 : 1] : name;
+};
+const shortId = (id: string) => id.length > 14 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;
+
+/* The header's active-account switch (owner report on 0.14.0: the native
+   select cut the name off and showed only a bare id). A <details> menu shares
+   placement and outside-click / Escape dismissal with "More". Choosing an
+   account only changes the ?account= query, as the select did. */
+export function HeaderAccountSwitch({ accounts, selectedRef, signedIn, hrefFor, allHref, t, locale }: {
+  accounts: any[];
+  selectedRef?: string;
+  signedIn: boolean;
+  hrefFor: (id: string) => string;
+  allHref: string;
+  t: (fa: string, en: string) => string;
+  locale: string;
+}) {
+  const persian = locale === "fa";
+  const menu = useRef<HTMLDetailsElement>(null);
+  const selected = accounts.find(a => a.id === selectedRef);
+  const ready = signedIn && accounts.length > 0;
+  useEffect(() => {
+    const details = menu.current;
+    if (!details) return;
+    const place = () => {
+      const list = details.querySelector<HTMLElement>(".of-account-switch-list");
+      const trigger = details.querySelector("summary");
+      if (!details.open || !list || !trigger) return;
+      anchorMenu(trigger, list, getComputedStyle(details).direction === "rtl", 4);
+    };
+    const onToggle = () => { place(); requestAnimationFrame(place); };
+    details.addEventListener("toggle", onToggle);
+    window.addEventListener("resize", place);
+    const release = registerPopover(detailsPopover(details));
+    return () => { details.removeEventListener("toggle", onToggle); window.removeEventListener("resize", place); release(); };
+  }, [ready]);
+  const label = t("حساب فعال", "Active account");
+  if (!ready)
+    return (
+      <div className="of-header-account" data-ready="false">
+        <span className="of-account-switch-trigger" aria-disabled="true" title={label}>
+          <span className="of-account-switch-name">{t("بدون حساب", "No account")}</span>
+        </span>
+      </div>
+    );
+  return (
+    <details className="of-header-account" data-ready="true" ref={menu} onKeyDown={event => {
+      if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); }
+    }}>
+      <summary className="of-account-switch-trigger" aria-label={`${label}: ${selected ? accountName(selected.name, persian) : t("انتخاب نشده", "none selected")}`}>
+        <AccountGlyph account={selected} />
+        <span className="of-account-switch-text">
+          <span className="of-account-switch-name">{selected ? accountName(selected.name, persian) : t("انتخاب حساب", "Choose account")}</span>
+          {selected && <span className="of-account-switch-balance">
+            {selected.balance == null ? statusLabel(selected.status, t) : <bdi dir="ltr">{balanceText(selected)}</bdi>}
+          </span>}
+        </span>
+        <svg className="of-more-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </summary>
+      <div className="of-account-switch-list" role="menu" aria-label={label}>
+        <div className="of-account-switch-head">{t("حساب‌های شما", "Your accounts")} <span>{accounts.length}</span></div>
+        {accounts.map(a => (
+          <Link key={a.id} role="menuitemradio" aria-checked={a.id === selectedRef} data-switch-account={a.id}
+            className={a.id === selectedRef ? "of-account-switch-item selected" : "of-account-switch-item"}
+            to={hrefFor(a.id)} onClick={() => { if (menu.current) menu.current.open = false; }}>
+            <AccountGlyph account={a} />
+            <span className="of-account-switch-text">
+              <span className="of-account-switch-name" title={a.name}>{accountName(a.name, persian)}</span>
+              <bdi className="of-account-switch-id" dir="ltr" title={a.id}>{shortId(a.id)}</bdi>
+            </span>
+            <span className="of-account-switch-side">
+              {a.balance != null && <span className="of-account-switch-balance"><bdi dir="ltr">{balanceText(a)}</bdi></span>}
+              <span className="uk-label of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
+            </span>
+          </Link>
+        ))}
+        <Link className="of-account-switch-all" to={allHref} onClick={() => { if (menu.current) menu.current.open = false; }}>
+          {t("مدیریت همهٔ حساب‌ها", "Manage all accounts")}
+        </Link>
+      </div>
+    </details>
   );
 }

@@ -4973,5 +4973,9 @@
   "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.": "قارن قيمة SHA-256 للملف بالقيمة الموجودة في «التفاصيل» على هذه الصفحة قبل فتحه.",
   "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.": "النسخة التجريبية غير موقّعة بعد، لذا أكّد التحذير مرة واحدة: Open في macOS، وRun anyway في Windows، وchmod +x لملف AppImage.",
   "Prefer the browser?": "تفضّل المتصفح؟",
-  "Open it": "افتحه"
+  "Open it": "افتحه",
+  "Choose account": "اختر حسابًا",
+  "Manage all accounts": "إدارة جميع الحسابات",
+  "Your accounts": "حساباتك",
+  "none selected": "لم يتم الاختيار"
 }

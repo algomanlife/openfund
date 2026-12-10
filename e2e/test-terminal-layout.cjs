@@ -201,7 +201,7 @@ async function metrics(page) {
       /* signed-in header (owner report on 0.13.0): a long account name and a
          wider wallet chip must leave "More" in the row, full height, apart
          from the account box, at every desktop width */
-      await page.evaluate(()=>{const s=document.querySelector('.of-header-account select');if(s)s.innerHTML='<option>Free Trial · 32679d96</option>';
+      await page.evaluate(()=>{const s=document.querySelector('.of-header-account .of-account-switch-name');if(s){s.textContent='Free Trial Challenge Account · 32679d96';s.closest('.of-header-account').dataset.ready='true'}
         const w=document.querySelector('.of-terminal-actions');if(w){const pad=document.createElement('span');pad.className='e2e-wallet-pad';pad.style.cssText='display:inline-block;inline-size:60px';w.append(pad)}});
       for(let width=1150;width<=1920;width+=30) {
         await page.setViewportSize({width,height:1080});await page.waitForTimeout(140);
@@ -259,7 +259,9 @@ async function metrics(page) {
       if(!sameStyle)console.error('Open Chart tabs differ',JSON.stringify({inTerminal,standalone}));
       check('Open Chart in the terminal: tab and close-button styles match the Open Chart page',sameStyle);
       check('Open Chart in the terminal: every close button sits inside its tab',inTerminal.every(t=>t.inside&&t.closeSize&&t.closeSize[0]===22));
-      const openMenus=()=>doc.evaluate(()=>[...document.querySelectorAll('ul.vela-menu')].filter(l=>!l.hidden&&l.getBoundingClientRect().height>0).length);
+      /* on screen, not merely un-[hidden]: a closed menu that a stylesheet still
+         displayed passed an attribute check while it stayed visible (0.14.0) */
+      const openMenus=()=>doc.evaluate(()=>[...document.querySelectorAll('ul.vela-menu')].filter(l=>{const r=l.getBoundingClientRect();if(!r.height)return false;const h=document.elementFromPoint(r.left+r.width/2,r.top+Math.min(r.height/2,40));return !!h&&l.contains(h)}).length);
       await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
       check('Timeframe menu opens',await openMenus()===1);
       await doc.locator('button:has-text("Indicators")').first().click();await page.waitForTimeout(500);
@@ -267,6 +269,9 @@ async function metrics(page) {
       await page.keyboard.press('Escape');await page.waitForTimeout(300);
       await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
       check('Timeframe menu opens again on the next press',await openMenus()===1);
+      await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(500);
+      check('Timeframe menu closes from its own button and leaves the screen',await openMenus()===0);
+      await page.keyboard.press('Escape');await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
       await doc.locator('ul.vela-menu .vela-menu-item[data-vei-id="240"]').click();await page.waitForTimeout(800);
       check('A timeframe pick closes the menu and charts it',await openMenus()===0&&(await doc.locator('#vela-topbar-tf').textContent()).trim()==='4h');
     }

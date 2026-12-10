@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5388,
-    "mappedCalls": 2442,
+    "uniqueRecords": 5392,
+    "mappedCalls": 2446,
     "exceptions": 71,
     "validationFindings": 0,
     "reviewedExclusions": 51
@@ -2207,7 +2207,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 157,
+          "line": 158,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2694,7 +2694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 330,
+          "line": 324,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3328,7 +3328,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 61,
+          "line": 62,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3429,7 +3429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 96,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9498,6 +9498,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.12b495b4cb6311a8",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "انتخاب حساب",
+      "en": "Choose account",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 303,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -16987,7 +17007,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 329,
+          "line": 323,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17607,7 +17627,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 160,
+          "line": 161,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -24101,7 +24121,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 105,
+          "line": 106,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -27146,7 +27166,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 97,
+          "line": 98,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32732,7 +32752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 306,
+          "line": 300,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38072,7 +38092,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 104,
+          "line": 105,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41329,7 +41349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 196,
+          "line": 197,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42833,6 +42853,26 @@
           "page": "airdrop",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5bce5c3e1c8a95a0",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "مدیریت همهٔ حساب‌ها",
+      "en": "Manage all accounts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 328,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -47883,7 +47923,7 @@
     {
       "key": "react.67a26fcbb057b277",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "User Dashboard",
       "owner": "Content editor",
       "fa": "بدون حساب",
       "en": "No account",
@@ -47892,8 +47932,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 294,
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 292,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53234,7 +53274,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 100,
+          "line": 101,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53625,6 +53665,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.76010ec4f336087c",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "انتخاب نشده",
+      "en": "none selected",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 300,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -55379,7 +55439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 101,
+          "line": 102,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57357,7 +57417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 80,
+          "line": 81,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58859,7 +58919,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 338,
+          "line": 332,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59509,7 +59569,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 144,
+          "line": 145,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63013,7 +63073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 152,
+          "line": 153,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63710,7 +63770,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 102,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -66796,7 +66856,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 336,
+          "line": 330,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76244,7 +76304,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 385,
+          "line": 379,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82259,7 +82319,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 94,
+          "line": 95,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -86327,7 +86387,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 98,
+          "line": 99,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92139,7 +92199,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 95,
+          "line": 96,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98316,7 +98376,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 411,
+          "line": 405,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98909,22 +98969,15 @@
       "validation": "mapped",
       "locations": [
         {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 287,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
           "line": 49,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 286,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 287,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -100030,6 +100083,26 @@
           "line": 52,
           "page": "partners",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.ddf663910f3e794b",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حساب‌های شما",
+      "en": "Your accounts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 311,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -102690,7 +102763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 398,
+          "line": 392,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102877,7 +102950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 206,
+          "line": 207,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -103504,7 +103577,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 327,
+          "line": 321,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104799,7 +104872,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 99,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106196,7 +106269,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 121,
+          "line": 122,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106343,7 +106416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 326,
+          "line": 320,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111329,7 +111402,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 103,
+          "line": 104,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114698,7 +114771,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 119,
+          "line": 120,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115911,7 +115984,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 170,
+      "line": 171,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -115919,7 +115992,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 229,
+      "line": 230,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -116055,7 +116128,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 384,
+      "line": 378,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -116378,7 +116451,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 380,
+      "line": 374,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

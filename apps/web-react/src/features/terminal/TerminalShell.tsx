@@ -7,7 +7,7 @@ import {
   useParams,
 } from "react-router-dom";
 import ReleaseStatus from "./ReleaseStatus";
-import { useAccounts } from "./Accounts";
+import { HeaderAccountSwitch, useAccounts } from "./Accounts";
 import { TradingBridge } from "../../trading/TradingBridge";
 import { RainbowConnect } from "../../wallet/RainbowConnect";
 import { useSession } from "../../session/useOpenfundSession";
@@ -282,20 +282,14 @@ export default function TerminalShell({ product }: { product: Product }) {
             {navigation}
             <TerminalMenu locale={locale} product={product} page={page} accountsHref={accountsHref}
               accountsSection={accountsSection} pathname={pathname} search={search} />
-            <label className="of-header-account">
-              <span className="sr-only">{t("حساب فعال", "Active account")}</span>
-              <select className="uk-select" aria-label={t("حساب فعال", "Active account")} value={context.data?.accountRef || ""}
-                disabled={session.status !== "authenticated" || !directory.accounts.length}
-                onChange={event => {
-                  const query = new URLSearchParams(search); query.set("account", event.target.value);
-                  query.delete("trade"); query.delete("transaction");
-                  navigate(pathname + "?" + query);
-                }}>
-                {!context.data && <option value="">{t("بدون حساب", "No account")}</option>}
-                {directory.accounts.filter(account => account.product === product).map(account =>
-                  <option key={account.id} value={account.id}>{account.name} · {account.id.slice(0, 8)}</option>)}
-              </select>
-            </label>
+            <HeaderAccountSwitch t={t} locale={locale} signedIn={session.status === "authenticated"}
+              accounts={directory.accounts.filter(account => account.product === product)}
+              selectedRef={context.data?.accountRef || new URLSearchParams(search).get("account") || undefined} allHref={accountsHref}
+              hrefFor={id => {
+                const query = new URLSearchParams(search); query.set("account", id);
+                query.delete("trade"); query.delete("transaction");
+                return pathname + "?" + query;
+              }} />
             <div className="of-terminal-actions">
               {version}
               <SearchTrigger locale={locale} />

@@ -5295,5 +5295,9 @@
   "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.": "Avant de l’ouvrir, comparez la somme SHA-256 du fichier avec la valeur sous « Détails » sur cette page.",
   "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.": "La bêta n’est pas encore signée : confirmez l’avertissement une fois — Open sur macOS, Run anyway sur Windows, chmod +x pour l’AppImage.",
   "Prefer the browser?": "Vous préférez le navigateur ?",
-  "Open it": "Ouvrez-le"
+  "Open it": "Ouvrez-le",
+  "Choose account": "Choisir un compte",
+  "Manage all accounts": "Gérer tous les comptes",
+  "Your accounts": "Vos comptes",
+  "none selected": "aucun sélectionné"
 }
