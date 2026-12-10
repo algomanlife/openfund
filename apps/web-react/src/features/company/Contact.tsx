@@ -310,7 +310,7 @@ export default function Contact() {
         <h2 id="help-title">{tx(locale, helpCopy.title)}</h2>
         <p>{tx(locale, helpCopy.intro)}</p>
         <ul className="co-help">
-          {published.map(item => <li key={item.key}><Link to={item.to}>
+          {published.map(item => <li key={item.key}><Link className="uk-card uk-card-default uk-card-hover uk-card-small uk-card-body co-help-card" to={item.to}>
             <svg className="co-help-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={HELP_ICONS[item.key]} /></svg>
             <span>{item.label}</span><DirArrow kind="forward" className="co-help-arrow" />
           </Link></li>)}

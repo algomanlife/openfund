@@ -250,14 +250,18 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
 .co-location-stage .co-address h3{margin:0 0 6px;font-size:15px}
 
 /* quick help: icon tiles */
-.co-help{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.co-help a{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--white);font-size:14px;overflow:hidden;isolation:isolate;transition:border-color .25s,transform .25s}
-.co-help a::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(80% 120% at 20% 0%,color-mix(in srgb,var(--mint) 16%,transparent),transparent 70%)}
-.co-help a:hover,.co-help a:focus-visible{border-color:var(--mint);color:var(--mint);transform:translateY(-2px)}
-.co-help a:hover::before,.co-help a:focus-visible::before{opacity:1}
+/* quick help: UIkit cards on an even grid (4 / 2 / 1 columns), every card the same height */
+.co-help{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+.co-help>li{display:flex;min-width:0}
+.co-help a.co-help-card{display:flex;flex:1;align-items:center;gap:12px;min-height:64px;margin:0;color:var(--white);font-size:14px;line-height:1.7;text-decoration:none}
+.co-help a.co-help-card:hover,.co-help a.co-help-card:focus-visible{color:var(--mint)}
+.co-help a.co-help-card:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .co-help-icon{flex:none;color:var(--mint)}
 .co-help a>span:not(.co-help-arrow){flex:1;min-width:0}
-.co-help-arrow{color:var(--muted)}
+.co-help-arrow{flex:none;color:var(--muted)}
+.co-help a.co-help-card:hover .co-help-arrow,.co-help a.co-help-card:focus-visible .co-help-arrow{color:var(--mint)}
+@media (max-width:960px){.co-help{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.co-help{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}}
 
 @media (max-width:1023.98px){
   .information-page .co-contact-hero{grid-template-columns:1fr;text-align:center;justify-items:center}
@@ -277,7 +281,7 @@ html[data-theme=light] .co-map-marker{stroke:#fff}
   .co-route.is-running .co-route-pulse,.co-route.is-running .co-route-pulse circle,.co-route.is-running .co-route-glow,.co-route.is-running .co-route-halo,
   .co-envelope,.co-envelope-flap,.co-envelope-trail,.co-typed i.is-typing{animation:none!important}
   .co-route-node .co-route-glow{opacity:.1}
-  .co-help a,.co-help a:hover{transform:none;transition:none}
+  .co-help a,.co-help a:hover{transition:none}
   .co-progress>i>i{transition:none}
 }
 /* the Telegram call to action carries a long handle: let it wrap inside the
