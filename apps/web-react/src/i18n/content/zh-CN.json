@@ -4910,5 +4910,14 @@
   "The entry is not valid.": "该条目无效。",
   "The date is not valid.": "日期无效。",
   "The tags are not valid.": "标签无效。",
-  "Use the Gains records for this product.": "此产品请使用 Gains 记录。"
+  "Use the Gains records for this product.": "此产品请使用 Gains 记录。",
+  "Account funded": "账户已注资",
+  "Balance adjustment": "余额调整",
+  "Balance change": "余额变动",
+  "Certificate image fingerprint": "证书图像指纹",
+  "Margin for a new position": "新仓位保证金",
+  "Partial close settled": "部分平仓已结算",
+  "Position close settled": "平仓已结算",
+  "Reward reversal": "奖励撤回",
+  "Reward withdrawal": "奖励提取"
 }

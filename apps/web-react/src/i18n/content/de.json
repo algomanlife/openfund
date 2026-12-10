@@ -5235,5 +5235,14 @@
   "The entry is not valid.": "Der Eintrag ist ungültig.",
   "The date is not valid.": "Das Datum ist ungültig.",
   "The tags are not valid.": "Die Tags sind ungültig.",
-  "Use the Gains records for this product.": "Verwenden Sie für dieses Produkt die Gains-Aufzeichnungen."
+  "Use the Gains records for this product.": "Verwenden Sie für dieses Produkt die Gains-Aufzeichnungen.",
+  "Account funded": "Konto aufgeladen",
+  "Balance adjustment": "Saldoanpassung",
+  "Balance change": "Saldoänderung",
+  "Certificate image fingerprint": "Fingerabdruck des Zertifikatsbilds",
+  "Margin for a new position": "Margin für eine neue Position",
+  "Partial close settled": "Teilschließung abgerechnet",
+  "Position close settled": "Positionsschließung abgerechnet",
+  "Reward reversal": "Rückbuchung der Belohnung",
+  "Reward withdrawal": "Auszahlung der Belohnung"
 }

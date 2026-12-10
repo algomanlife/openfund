@@ -132,6 +132,7 @@ const I18N = {
     'pos.details': ['موقعیت', 'بازار', 'جهت', 'اندازه', 'نقطه ورود', 'قیمت مارک', 'اهرم', 'کولترال', 'لیکوییدیشن تخمینی', 'سود/زیان شناور', 'استاپ‌لاس / تیک‌پرافیت', 'زمان باز شدن', 'کارمزد باز شدن'],
     'act.close': 'بستن', 'act.sltp': 'SL/TP', 'act.details': 'جزئیات', 'act.cancel': 'لغو',
     'act.share': 'اشتراک‌گذاری',
+    'act.chain': 'مشاهدهٔ این معامله در Arbiscan', 'act.chainPending': 'ثبت این معامله روی بلاکچین در صف است', 'act.chainFailed': 'ثبت این معامله روی بلاکچین ناموفق بود',
     'share.title': 'اشتراک‌گذاری سود و زیان', 'share.download': 'دانلود PNG', 'share.native': 'اشتراک‌گذاری', 'share.close': 'بستن',
     'share.unrealized': 'سود/زیان شناور', 'share.realized': 'سود/زیان تحقق‌یافته',
     'share.entry': 'قیمت ورود', 'share.mark': 'قیمت فعلی', 'share.exit': 'قیمت بسته شدن', 'share.size': 'اندازه',
@@ -262,6 +263,7 @@ const EN = {
   'cf.detail': 'Position details', 'sltp.title': 'Modify risk',
   'act.close': 'Close', 'act.sltp': 'SL/TP', 'act.details': 'Details', 'act.cancel': 'Cancel',
   'act.share': 'Share',
+  'act.chain': 'View this trade on Arbiscan', 'act.chainPending': 'This trade is queued for recording on the blockchain', 'act.chainFailed': 'Recording this trade on the blockchain failed',
   'share.title': 'Share P&L', 'share.download': 'Download PNG', 'share.native': 'Share', 'share.close': 'Close',
   'share.unrealized': 'Unrealized P&L', 'share.realized': 'Realized P&L',
   'share.entry': 'Entry price', 'share.mark': 'Current price', 'share.exit': 'Closing price', 'share.size': 'Size',
@@ -2553,6 +2555,7 @@ function renderBottom(){
         <button class="uk-button uk-button-default uk-button-small act-btn" ${tp.canTrade===false?'disabled':''} data-close="${p.id}">${t('act.close')}</button>
         <button class="uk-button uk-button-default uk-button-small act-btn" ${tp.canTrade===false?'disabled':''} data-sltp="${p.id}">${t('act.sltp')}</button>
         <button class="uk-button uk-button-default uk-button-small act-btn" data-detail="${p.id}">${t('act.details')}</button>
+        ${chainBtn(p)}
         <button class="uk-button uk-button-default uk-button-small act-btn act-share" data-share="${p.id}">${t('act.share')}</button>
       </td></tr>`;
   }).join('') || emptyRow(12, t('empty.positions')));
@@ -2582,7 +2585,7 @@ function renderBottom(){
       <td class="r num">${fmt.price(h.price, d)}</td>
       <td><span class="tag ${cls}">${tp.readOnly ? h.result : t('res.' + h.result)}</span></td>
       <td class="num">${fmt.dt(h.time / 1000)}</td>
-      <td>${h.realized != null && Number.isFinite(h.realized) ? `<button class="uk-button uk-button-default uk-button-small act-btn act-share" data-share-history="${h.id}">${t('act.share')}</button>` : ''}</td>
+      <td>${h.realized != null && Number.isFinite(h.realized) ? `<button class="uk-button uk-button-default uk-button-small act-btn act-share" data-share-history="${h.id}">${t('act.share')}</button>` : ''}${chainBtn(h)}</td>
     </tr>`;
   }).join('') || emptyRow(8, t('empty.history')));
   patchBody($('tb-fills'), st.fills.map(f => {
@@ -2609,6 +2612,18 @@ function renderBottom(){
   }).join('') || emptyRow(4, t('empty.funding')));
   wireRowActions();
   window.OpenfundShareCard?.refresh();
+}
+/* ADR 0063: the trade's Arbitrum Sepolia record (server provider only; the
+   demo engine and untracked trades have no chainState and show nothing) */
+function chainBtn(x){
+  if (!x || !x.chainState) return '';
+  const icon = '<img src="/assets/arbitrum-logo.svg" alt="" width="16" height="18" decoding="async">';
+  if (x.chainUrl && /^https:\/\//.test(x.chainUrl)) {
+    const label = esc(t('act.chain'));
+    return `<a class="uk-icon-button act-btn act-chain" href="${esc(x.chainUrl)}" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">${icon}</a>`;
+  }
+  const label = esc(t(x.chainState === 'failed' ? 'act.chainFailed' : 'act.chainPending'));
+  return `<button type="button" class="uk-icon-button act-btn act-chain" disabled data-chain-state="${esc(x.chainState)}" title="${label}" aria-label="${label}">${icon}</button>`;
 }
 function emptyRow(cols, text){
   return `<tr class="empty-tr"><td colspan="${cols}" style="color:var(--muted);padding:22px 18px;white-space:normal">${text}</td></tr>`;

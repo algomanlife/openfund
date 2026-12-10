@@ -5235,5 +5235,14 @@
   "The entry is not valid.": "L’entrée n’est pas valide.",
   "The date is not valid.": "La date n’est pas valide.",
   "The tags are not valid.": "Les étiquettes ne sont pas valides.",
-  "Use the Gains records for this product.": "Utilisez les enregistrements Gains pour ce produit."
+  "Use the Gains records for this product.": "Utilisez les enregistrements Gains pour ce produit.",
+  "Account funded": "Compte provisionné",
+  "Balance adjustment": "Ajustement du solde",
+  "Balance change": "Variation du solde",
+  "Certificate image fingerprint": "Empreinte de l'image du certificat",
+  "Margin for a new position": "Marge d'une nouvelle position",
+  "Partial close settled": "Clôture partielle réglée",
+  "Position close settled": "Clôture de position réglée",
+  "Reward reversal": "Annulation de récompense",
+  "Reward withdrawal": "Retrait de récompense"
 }

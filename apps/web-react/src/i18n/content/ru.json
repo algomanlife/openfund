@@ -4910,5 +4910,14 @@
   "The entry is not valid.": "Запись недействительна.",
   "The date is not valid.": "Дата недействительна.",
   "The tags are not valid.": "Теги недействительны.",
-  "Use the Gains records for this product.": "Для этого продукта используйте записи Gains."
+  "Use the Gains records for this product.": "Для этого продукта используйте записи Gains.",
+  "Account funded": "Счёт пополнен",
+  "Balance adjustment": "Корректировка баланса",
+  "Balance change": "Изменение баланса",
+  "Certificate image fingerprint": "Отпечаток изображения сертификата",
+  "Margin for a new position": "Маржа новой позиции",
+  "Partial close settled": "Частичное закрытие рассчитано",
+  "Position close settled": "Закрытие позиции рассчитано",
+  "Reward reversal": "Отмена вознаграждения",
+  "Reward withdrawal": "Вывод вознаграждения"
 }

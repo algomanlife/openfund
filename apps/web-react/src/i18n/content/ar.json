@@ -4910,5 +4910,14 @@
   "The entry is not valid.": "الإدخال غير صالح.",
   "The date is not valid.": "التاريخ غير صالح.",
   "The tags are not valid.": "الوسوم غير صالحة.",
-  "Use the Gains records for this product.": "استخدم سجلات Gains لهذا المنتج."
+  "Use the Gains records for this product.": "استخدم سجلات Gains لهذا المنتج.",
+  "Account funded": "تمويل الحساب",
+  "Balance adjustment": "تعديل الرصيد",
+  "Balance change": "تغيير الرصيد",
+  "Certificate image fingerprint": "بصمة صورة الشهادة",
+  "Margin for a new position": "هامش مركز جديد",
+  "Partial close settled": "تسوية إغلاق جزئي",
+  "Position close settled": "تسوية إغلاق المركز",
+  "Reward reversal": "عكس المكافأة",
+  "Reward withdrawal": "سحب المكافأة"
 }

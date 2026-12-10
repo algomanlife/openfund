@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5325,
-    "mappedCalls": 2431,
+    "uniqueRecords": 5335,
+    "mappedCalls": 2442,
     "exceptions": 71,
     "validationFindings": 0,
     "reviewedExclusions": 50
@@ -1405,7 +1405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 175,
+          "line": 224,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2694,7 +2694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 326,
+          "line": 328,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3329,6 +3329,13 @@
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
           "line": 61,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9407,7 +9414,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -11141,7 +11148,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 157,
+          "line": 206,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11456,7 +11463,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 201,
+          "line": 203,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14089,7 +14096,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14123,7 +14130,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 127,
+          "line": 129,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14771,7 +14778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 176,
+          "line": 225,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16833,7 +16840,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 325,
+          "line": 327,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17053,7 +17060,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 54,
+          "line": 56,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17473,7 +17480,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 151,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17513,7 +17520,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 160,
+          "line": 209,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -18142,7 +18149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 53,
+          "line": 62,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18442,7 +18449,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 217,
+          "line": 219,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -19122,7 +19129,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 70,
+          "line": 72,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23371,7 +23378,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 47,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -29313,7 +29320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 145,
+          "line": 194,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31022,7 +31029,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 117,
+          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31770,7 +31777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 150,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31810,7 +31817,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32478,7 +32485,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 302,
+          "line": 304,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32786,7 +32793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34743,7 +34750,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 258,
+          "line": 260,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -37618,7 +37625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 146,
+          "line": 195,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37912,14 +37919,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 213,
+          "line": 215,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 224,
+          "line": 226,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40832,6 +40839,13 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -41669,6 +41683,26 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5a085a05bf030899",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تسویهٔ بستن بخشی از پوزیشن",
+      "en": "Partial close settled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 51,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -42562,7 +42596,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 78,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -43172,6 +43206,26 @@
           "line": 90,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5d6f95ef6b158a1d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برداشت پاداش",
+      "en": "Reward withdrawal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -45017,6 +45071,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.61833f78b5e5caa4",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تغییر موجودی",
+      "en": "Balance change",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 54,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -47124,7 +47198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 119,
+          "line": 121,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47412,7 +47486,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 290,
+          "line": 292,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49637,14 +49711,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 203,
+          "line": 205,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 222,
+          "line": 224,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -51403,7 +51477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 47,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -52365,7 +52439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 76,
+          "line": 78,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52693,7 +52767,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 45,
+          "line": 47,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53730,7 +53804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53810,7 +53884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 144,
+          "line": 193,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54766,6 +54840,26 @@
       ]
     },
     {
+      "key": "react.79502461ac311ed1",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اثر انگشت تصویر گواهی",
+      "en": "Certificate image fingerprint",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 48,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.79547e2f4d44eb9f",
       "namespace": "react",
       "area": "Website",
@@ -55005,7 +55099,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 148,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55263,6 +55357,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7a025af74ca92a7d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "برگشت پاداش",
+      "en": "Reward reversal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -58238,7 +58352,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 334,
+          "line": 336,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61179,7 +61293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 153,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61239,7 +61353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 159,
+          "line": 208,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61560,7 +61674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 43,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61600,7 +61714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 65,
+          "line": 67,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62440,7 +62554,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 54,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63183,7 +63297,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 43,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63343,7 +63457,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 69,
+          "line": 71,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64078,7 +64192,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 75,
+          "line": 77,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64332,7 +64446,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 155,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66108,7 +66222,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 332,
+          "line": 334,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -66338,6 +66452,26 @@
           "line": 555,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9391da7ba3be01a9",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "شارژ اولیهٔ حساب",
+      "en": "Account funded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 50,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -68679,7 +68813,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 120,
+          "line": 169,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70201,7 +70335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70248,7 +70382,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 207,
+          "line": 209,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70543,7 +70677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 124,
+          "line": 126,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71058,7 +71192,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 48,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71272,7 +71406,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 71,
+          "line": 73,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72502,7 +72636,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 110,
+          "line": 112,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74762,6 +74896,26 @@
       ]
     },
     {
+      "key": "react.a5fe923f9c90cf21",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "مارجین پوزیشن جدید",
+      "en": "Margin for a new position",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 50,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a60bc65a163875a0",
       "namespace": "react",
       "area": "Global Content",
@@ -74854,7 +75008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 116,
+          "line": 165,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75436,7 +75590,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 381,
+          "line": 383,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76146,7 +76300,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 174,
+          "line": 223,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76420,7 +76574,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76582,7 +76736,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 122,
+          "line": 171,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77565,7 +77719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 173,
+          "line": 222,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77841,7 +77995,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 147,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78985,14 +79139,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 211,
+          "line": 213,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 223,
+          "line": 225,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -80369,7 +80523,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 87,
+          "line": 89,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80690,7 +80844,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 161,
+          "line": 210,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81257,7 +81411,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 119,
+          "line": 168,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81672,7 +81826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 156,
+          "line": 205,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81900,7 +82054,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82101,7 +82255,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 154,
+          "line": 203,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82570,7 +82724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82677,7 +82831,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 228,
+          "line": 230,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82952,7 +83106,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -83400,7 +83554,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -83841,7 +83995,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 162,
+          "line": 211,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84224,6 +84378,26 @@
           "line": 213,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.bc33cb45cf783bcf",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "لیکوئید شدن",
+      "en": "Liquidation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -85386,7 +85560,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91753,7 +91927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 158,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93566,6 +93740,26 @@
       ]
     },
     {
+      "key": "react.d1e60c7054745438",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "تسویهٔ بستن پوزیشن",
+      "en": "Position close settled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 51,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d1f0c4eaa98c4b46",
       "namespace": "react",
       "area": "Global Content",
@@ -93748,6 +93942,26 @@
           "line": 80,
           "page": "rulebook",
           "route": "/:locale/rulebook",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d28e9ff8da4ab950",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اصلاح موجودی",
+      "en": "Balance adjustment",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -94479,7 +94693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 42,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95304,7 +95518,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 121,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95678,7 +95892,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 48,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95772,7 +95986,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97208,7 +97422,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 407,
+          "line": 409,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97809,14 +98023,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 282,
+          "line": 284,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 283,
+          "line": 285,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98811,7 +99025,7 @@
         },
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 65,
+          "line": 67,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100428,7 +100642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 152,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101522,7 +101736,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 89,
+          "line": 91,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101562,7 +101776,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 394,
+          "line": 396,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102356,7 +102570,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 323,
+          "line": 325,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102776,7 +102990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 42,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104868,7 +105082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 51,
+          "line": 60,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104988,7 +105202,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 164,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105175,7 +105389,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 322,
+          "line": 324,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105743,7 +105957,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 149,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107770,7 +107984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 120,
+          "line": 122,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108117,7 +108331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109267,7 +109481,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111155,7 +111369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 52,
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111818,7 +112032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 126,
+          "line": 128,
           "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114632,7 +114846,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-      "line": 67,
+      "line": 79,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "literal-jsx-review",
@@ -114744,7 +114958,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 207,
+      "line": 209,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -114752,7 +114966,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 221,
+      "line": 223,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -114760,7 +114974,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 380,
+      "line": 382,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -115067,7 +115281,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 276,
+      "line": 278,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -115075,7 +115289,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 376,
+      "line": 378,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -115147,7 +115361,7 @@
     },
     {
       "component": "apps/web-react/src/trading/TradingBridge.tsx",
-      "line": 45,
+      "line": 91,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
