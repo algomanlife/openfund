@@ -2,22 +2,22 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-12-09**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-12-10**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.12.0](https://github.com/algomanlife/openfund/releases/tag/v0.12.0) — commit `0bbfe4bfd410d6586ac8c6434e66f093895b83c5`, published 2026-12-09.
-- **Next release:** v0.12.1 — in development; candidate commit not yet tagged. No work after v0.12.0 is released. v0.12.0 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.12.0 at 0bbfe4b, official, matched (read 2026-12-09). The owner asked to hold the next release until the reported front-end issues are fixed. ([evidence](https://github.com/algomanlife/openfund/compare/v0.12.0...main))
+- **Latest official release:** [v0.13.0](https://github.com/algomanlife/openfund/releases/tag/v0.13.0) — commit `8218821579fe803486073f536aa79e6595e7b050`, published 2026-12-09.
+- **Next release:** v0.13.1 — in development; candidate commit not yet tagged. No work after v0.13.0 is released. v0.13.0 is deployed on GLOBAL: /version on openfi.cloud and openfund.cloud reports 0.13.0 at 8218821, official, matched (read 2026-12-10). The owner asked to hold the next release until the reported front-end issues are fixed. ([evidence](https://github.com/algomanlife/openfund/compare/v0.13.0...main))
 
 ## Services
 
 | Environment | Service | Role | Version | Commit | Official | Verified | Evidence | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GLOBAL — Render | `openfund` | Web/API | 0.12.0 | `0bbfe4b` | yes | 2026-12-09 14:54 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/48294868339 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.12.0 at 0bbfe4b (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, database ok). |
-| GLOBAL — Render | `openfund-backstage` | Backstage | 0.12.0 | `0bbfe4b` | yes | 2026-12-09 14:54 UTC | [evidence](https://backstage.openfi.cloud/health) | https://backstage.openfi.cloud/health reports commit 0bbfe4b, the v0.12.0 release commit (no skew with the web/API service). |
-| GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:11.17.4 | — | — | 2026-12-09 14:54 UTC | [evidence](https://cms.openfi.cloud/server/health) | Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong and the public read check reports 29/29 live (2026-12-09); /server/ping answers pong after the v0.12.0 deploy. |
+| GLOBAL — Render | `openfund` | Web/API | 0.13.0 | `8218821` | yes | 2026-12-10 04:21 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/48368210957 and the owner's production approval, /version on https://openfi.cloud and https://openfund.cloud reports 0.13.0 at 8218821 (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, database ok). |
+| GLOBAL — Render | `openfund-backstage` | Backstage | 0.13.0 | `8218821` | yes | 2026-12-10 04:21 UTC | [evidence](https://backstage.openfi.cloud/health) | https://backstage.openfi.cloud/health reports commit 8218821, the v0.13.0 release commit (no skew with the web/API service). |
+| GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:11.17.4 | — | — | 2026-12-10 04:21 UTC | [evidence](https://cms.openfi.cloud/server/health) | Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong and the public read check reports 29/29 live (2026-12-09); /server/ping answers pong after the v0.13.0 deploy. |
 | Historical IRAN — retired by ADR 0071 | `openfund-iran` | Web/API | 0.6.5 | `a87804a` | no | 2026-11-20 10:24 UTC | [evidence](https://openfi.live/version) | Built without RELEASE_OFFICIAL (reports official: false). Runs OPENFUND_ROLES=http, so it holds no market data (execution suspended_no_authoritative_marks). On 2026-11-28 the v0.9.2 deploy's two-region identity report got HTTP 502 from IRAN /version (release run 46162134809), so the state above is the last verified one. |
 | Historical IRAN — retired by ADR 0071 | `openfund-iran-worker` | Worker | — | — | — | 2026-11-18 07:40 UTC | Liara API GET /v1/projects/openfund-iran-worker | Running (Liara status ACTIVE, defaultSubdomain false). Its commit is not independently attributable: the worker exposes no public route and Liara's release listing was unavailable through the API on this date. |
 
