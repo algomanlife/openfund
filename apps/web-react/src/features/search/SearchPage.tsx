@@ -73,7 +73,7 @@ export default function SearchPage() {
           <p className="of-search-summary">{number(filtered.length, locale)} {t(c.count)}</p>
           {shown.length > 0 ? <ol className="of-search-results">
             {shown.map(e => <li key={e.id}>
-              <Link to={e.url} className="of-search-result" onClick={() => { rememberSearch(q); if (!index.fallback) reportClick(locale, q) }}>
+              <Link to={e.url} className="uk-card uk-card-default uk-card-hover uk-card-small uk-card-body of-search-result" onClick={() => { rememberSearch(q); if (!index.fallback) reportClick(locale, q) }}>
                 <EntryIcon entry={e} />
                 <span className="of-search-text">
                   <span className="of-search-kind">{t(kindLabels[e.kind])}</span>
@@ -86,7 +86,7 @@ export default function SearchPage() {
           </ol> : <div className="of-search-empty">
             <p>{t(c.none)}</p>
             {index.suggestions.length > 0 && <><h2>{t(c.tryThese)}</h2>
-              <ul className="of-search-suggestions">{index.suggestions.map(s => <li key={s.url}><Link to={s.url}>{s.label}<DirArrow kind="forward" /></Link></li>)}</ul></>}
+              <ul className="of-search-suggestions">{index.suggestions.map(s => <li key={s.url}><Link className="uk-button uk-button-default uk-button-small" to={s.url}>{s.label}<DirArrow kind="forward" /></Link></li>)}</ul></>}
           </div>}
           {pages > 1 && <nav className="of-search-pager" aria-label={`${t(c.page)} ${number(current, locale)} ${t(c.of)} ${number(pages, locale)}`}>
             <button className="uk-button uk-button-default" type="button" disabled={current <= 1} onClick={() => go({ page: current - 1 })}><DirArrow kind="back" /> {t(c.previous)}</button>

@@ -28,9 +28,8 @@
 
 .of-radar-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block-end: 10px; }
 .of-radar-note { color: var(--of-muted); font-size: .82rem; line-height: 1.7; }
-.of-radar-toggle { margin-inline-start: auto; padding: 5px 12px; border: 1px solid var(--of-line); border-radius: 8px; background: none; color: var(--of-text); font: inherit; font-size: .8rem; cursor: pointer; }
+.of-radar-toggle { margin-inline-start: auto; }
 .of-radar-toggle[aria-pressed=true] { border-color: var(--of-mint); color: var(--of-mint); }
-.of-radar-toggle:disabled { opacity: .6; cursor: not-allowed; }
 
 .of-radar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-block-end: 12px; }
 /* metric tiles are uk-card uk-card-default uk-card-small uk-card-body */

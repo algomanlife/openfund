@@ -120,13 +120,13 @@ export default function About() {
       <Section id="join" index={11} locale={locale} eyebrow={tx(locale, s.join.eyebrow)} title={tx(locale, s.join.title)}>
         <p>{tx(locale, s.join.body)}</p>
         <nav className="co-cta-grid" aria-label={tx(locale, s.join.eyebrow)}>
-          <Link className="co-cta primary" to={L('challenges')}>{tx(locale, aboutLinks.challenges)}<DirArrow kind="forward" /></Link>
-          <Link className="co-cta" to={L('prop/trade')}>{tx(locale, aboutLinks.terminal)}<DirArrow kind="forward" /></Link>
-          <Link className="co-cta" to={L('revenue-model')}>{tx(locale, aboutLinks.economy)}<DirArrow kind="forward" /></Link>
-          <Link className="co-cta" to={L('transparency')}>{tx(locale, aboutLinks.transparency)}<DirArrow kind="forward" /></Link>
-          <Link className="co-cta" to={L('governance')}>{tx(locale, aboutLinks.governance)}<DirArrow kind="forward" /></Link>
-          <Link className="co-cta" to={L('contact')}>{tx(locale, aboutLinks.contact)}<DirArrow kind="forward" /></Link>
-          <a className="co-cta" href={OFFICIAL_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">{tx(locale, aboutLinks.community)}<DirArrow kind="external" /></a>
+          <Link className="uk-button uk-button-primary co-cta" to={L('challenges')}>{tx(locale, aboutLinks.challenges)}<DirArrow kind="forward" /></Link>
+          <Link className="uk-button uk-button-default co-cta" to={L('prop/trade')}>{tx(locale, aboutLinks.terminal)}<DirArrow kind="forward" /></Link>
+          <Link className="uk-button uk-button-default co-cta" to={L('revenue-model')}>{tx(locale, aboutLinks.economy)}<DirArrow kind="forward" /></Link>
+          <Link className="uk-button uk-button-default co-cta" to={L('transparency')}>{tx(locale, aboutLinks.transparency)}<DirArrow kind="forward" /></Link>
+          <Link className="uk-button uk-button-default co-cta" to={L('governance')}>{tx(locale, aboutLinks.governance)}<DirArrow kind="forward" /></Link>
+          <Link className="uk-button uk-button-default co-cta" to={L('contact')}>{tx(locale, aboutLinks.contact)}<DirArrow kind="forward" /></Link>
+          <a className="uk-button uk-button-default co-cta" href={OFFICIAL_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">{tx(locale, aboutLinks.community)}<DirArrow kind="external" /></a>
         </nav>
       </Section>
     </div>
