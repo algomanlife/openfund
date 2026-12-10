@@ -3,6 +3,8 @@
    (typed entry, MINUTES 1m 5m 15m 30m, HOURS 1h 2h 4h, DAYS AND UP 1D 1W 1M, key hints),
    the timeframe button's caret, and the legend's currency-pair logo (vela-bridge.js). */
 ul.vela-menu.oc-tf-grid{display:grid;grid-template-columns:repeat(4,62px);gap:6px;padding:0 12px;min-inline-size:0!important;inline-size:max-content;background:var(--vela-surface-elev,var(--bg));border:1px solid var(--vela-border,var(--line));border-radius:10px}
+/* a closed menu keeps its node with [hidden]; the grid display above must not show it (it stayed on screen in Open Chart) */
+ul.vela-menu.oc-tf-grid[hidden],ul.vela-menu.oc-tf-grid[data-state="closed"]{display:none}
 .oc-tf-grid>:is(.oc-tf-entry,.oc-tf-section,.oc-tf-keys){grid-column:1/-1;list-style:none}
 .oc-tf-entry{display:flex;align-items:center;gap:8px;margin-inline:-12px;padding:12px 12px 11px;border-block-end:1px solid var(--vela-border,var(--line))}
 .oc-tf-clock{flex:none;inline-size:15px;block-size:15px;color:var(--vela-fg-muted,var(--muted))}

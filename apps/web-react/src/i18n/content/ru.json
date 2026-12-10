@@ -4973,5 +4973,9 @@
   "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.": "Перед запуском сравните контрольную сумму SHA-256 файла со значением в разделе «Подробности» на этой странице.",
   "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.": "Бета пока не подписана, поэтому один раз подтвердите предупреждение: Open в macOS, Run anyway в Windows, chmod +x для AppImage.",
   "Prefer the browser?": "Предпочитаете браузер?",
-  "Open it": "Откройте"
+  "Open it": "Откройте",
+  "Choose account": "Выберите счёт",
+  "Manage all accounts": "Управление всеми счетами",
+  "Your accounts": "Ваши счета",
+  "none selected": "не выбран"
 }

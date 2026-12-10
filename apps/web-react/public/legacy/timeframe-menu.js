@@ -55,7 +55,11 @@
     return (list.id && document.querySelector('[aria-controls="' + CSS.escape(list.id) + '"]'))
       || document.getElementById('vela-topbar-tf');
   }
-  function menuOpen(list) { return list.isConnected && !list.hidden && getComputedStyle(list).display !== 'none'; }
+  /* Vela marks a closed menu with [hidden] and data-state="closed"; a stylesheet
+     can still display it, so the state decides, not the computed display. */
+  function menuOpen(list) {
+    return list.isConnected && !list.hidden && list.getAttribute('data-state') !== 'closed' && getComputedStyle(list).display !== 'none';
+  }
   /* A synthetic Escape is not always honoured (Vela 0.10.x kept the menu open
      and the typed value was lost, owner report 2026-12-08): fall back to the
      menu's own trigger, and apply only once the menu is closed. */

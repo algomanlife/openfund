@@ -24,6 +24,12 @@ const OUT=path.resolve(__dirname,'../output/playwright/terminal-completion');
 fs.mkdirSync(OUT,{recursive:true});
 const results=[],measurements=[],screenshots=[];
 function check(name,value){assert.ok(value,name);results.push(name);console.log('PASS - '+name)}
+/* the header account switch: open it and choose an account (replaces the old select) */
+async function chooseAccount(page,id){
+  await page.locator('.of-header-account[data-ready="true"] > summary').click();
+  await page.locator(`.of-account-switch-item[data-switch-account="${id}"]`).click();
+  await page.waitForURL(url=>new URL(url).searchParams.get('account')===id);
+}
 async function walletContext(browser,{fixtures=false}={}){
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const wallets=[privateKeyToAccount(generatePrivateKey()),privateKeyToAccount(generatePrivateKey())];
@@ -130,6 +136,18 @@ async function functional(browser){
   await call(page,'/internal/inject-price',{symbol:'BTC/USD',price:'50000',metadata:{base:'BTC',group:'crypto',maxLeverage:100}});
   await page.goto(BASE+'/en/prop/trade?account='+trial.id);
   await page.waitForFunction(()=>window.__ofServerTP?.canTrade);
+  /* header account switch (owner report on 0.14.0: the select cut the
+     bilingual name off): every Prop account, the reader's half of its name
+     uncut, the active one checked with its balance, and Escape closes it */
+  await page.locator('.of-header-account[data-ready="true"] > summary').click();
+  const switchNames=await page.evaluate(()=>[...document.querySelectorAll('.of-account-switch-item .of-account-switch-name')].map(n=>({text:n.textContent,cut:n.scrollWidth>n.clientWidth})));
+  check('Header account switch lists every Prop account',switchNames.length===accounts.filter(a=>a.product==='prop').length);
+  check('Header account switch shows one language of each name, uncut',switchNames.every(n=>!n.text.includes(' — ')&&!n.cut));
+  check('Header account switch marks the active account and shows its balance',
+    await page.locator(`.of-account-switch-item[data-switch-account="${trial.id}"]`).getAttribute('aria-checked')==='true'
+    && /\d/.test(await page.locator('.of-header-account > summary .of-account-switch-balance').innerText()));
+  await page.keyboard.press('Escape');
+  check('Header account switch closes on Escape',!(await page.locator('.of-header-account').evaluate(d=>d.open)));
   const f=page.frameLocator('iframe');await f.locator('#submit-order').waitFor();
   await f.locator('#of-sl').fill('bad-number');await f.locator('#submit-order').click();
   check('Invalid protection input is not silently discarded',(await f.locator('#of-err').innerText()).includes('valid number'));
@@ -192,11 +210,11 @@ async function functional(browser){
   const user=(await call(page,'/auth/me')).data.user;
   const pool=new Pool({connectionString:process.env.DATABASE_URL});let challenge;
   try{challenge=(await pool.query("INSERT INTO openfund_challenges(user_id,challenge_plan_id) SELECT $1,id FROM challenge_plans WHERE slug='standard' RETURNING id",[user.id])).rows[0]}finally{await pool.end()}
-  await page.reload();await page.getByLabel('Active account',{exact:true}).selectOption(challenge.id);
+  await page.reload();await chooseAccount(page,challenge.id);
   await page.waitForFunction(()=>!window.__ofServerTP);
   await page.frameLocator('iframe').locator('#account-feed-state').filter({hasText:'Challenge execution is not activated'}).waitFor();
   check('Unactivated Challenge cannot borrow the Free Trial execution adapter',await page.frameLocator('iframe').locator('#submit-order').isDisabled());
-  await page.getByLabel('Active account',{exact:true}).selectOption(trial.id);await page.waitForFunction(()=>window.__ofServerTP?.canTrade);
+  await chooseAccount(page,trial.id);await page.waitForFunction(()=>window.__ofServerTP?.canTrade);
   check('Returning to the owned Free Trial restores execution without resetting history',(await call(page,'/trading/state?account='+trial.id)).data.history.length>=2);
   await page.goto(BASE+'/en/prop/journal?account='+trial.id);
   await page.getByRole('combobox',{name:'Journal layout'}).selectOption('compact');
@@ -210,7 +228,7 @@ async function functional(browser){
   await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByText('Entry saved.',{exact:true}).waitFor();
   await page.reload();await page.getByRole('heading',{name:'Integration recovery playbook',exact:true}).waitFor();
   check('Journal playbook writes persist in PostgreSQL across reload',true);
-  await page.getByLabel('Active account',{exact:true}).selectOption(challenge.id);
+  await chooseAccount(page,challenge.id);
   await page.getByRole('button',{name:'Playbooks',exact:true}).click();
   check('Challenge journal does not show the trial private note',await page.getByRole('heading',{name:'Integration recovery playbook',exact:true}).count()===0);
   await page.goto(BASE+'/en/prop/trade?account='+trial.id);await page.waitForFunction(()=>window.__ofServerTP?.canTrade);

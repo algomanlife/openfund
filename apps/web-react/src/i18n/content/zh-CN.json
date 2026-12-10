@@ -4973,5 +4973,9 @@
   "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.": "打开前，将文件的 SHA-256 校验值与本页“详情”中的数值进行比对。",
   "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.": "测试版尚未签名，因此需确认一次警告：macOS 选 Open，Windows 选 Run anyway，AppImage 先执行 chmod +x。",
   "Prefer the browser?": "更喜欢用浏览器？",
-  "Open it": "打开"
+  "Open it": "打开",
+  "Choose account": "选择账户",
+  "Manage all accounts": "管理所有账户",
+  "Your accounts": "您的账户",
+  "none selected": "未选择"
 }

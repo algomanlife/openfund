@@ -181,7 +181,7 @@ async function record(browser, name, account, setup, play) {
 
 const frame = page => page.frameLocator('iframe')
 /* signed in: the header's active-account selector is enabled */
-const signedIn = page => page.locator('.of-header-account select:not([disabled])').waitFor({ timeout: 30_000 })
+const signedIn = page => page.locator('.of-header-account[data-ready="true"] > summary').waitFor({ timeout: 30_000 })
 const signIn = async page => {
   await page.goto(`${BASE}/en/prop/trade`)
   await page.getByRole('button', { name: 'Connect Wallet', exact: true }).first().click()
