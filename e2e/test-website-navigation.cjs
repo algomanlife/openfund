@@ -208,6 +208,8 @@ async function auditRoutes(page) {
       if(href==='#') { if(await page.locator('header a[href="#"],footer a[href="#"]').count()) throw new Error('Chrome placeholder on '+route); continue; }
       if(href.startsWith('/') && !/^\/(assets|downloads)\//.test(href)) {
         const target=href.split(/[?#]/)[0]; /* an anchor on a known page is that page */
+        /* the status page links its public JSON answer (ADR 0085); no other API path is a link */
+        if(target==='/api/status' && route==='status') continue;
         if(!allowed.has(target) && !/^\/(en|fa)\/(prop|perpetual)\/(trade|dashboard)$/.test(target) && target!=='/terminal' && !/^\/(en|fa)\/whitepaper(\/|$)/.test(target) && !/^\/(en|fa)\/governance(\/|$)/.test(target) && !/^\/(en|fa)\/checkout$/.test(target)) throw new Error('Unknown route '+href+' on '+route);
       } else if(href.startsWith('#') && href!=='#' && !href.startsWith('#/') && !await page.evaluate(id=>!!document.getElementById(id),decodeURIComponent(href.slice(1)))) throw new Error('Missing anchor '+href+' on '+route);
     }
