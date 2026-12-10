@@ -147,7 +147,7 @@ jobs:
           # Suites the required CI Backend job already runs on this commit are not
           # repeated on pull requests (scripts/release/pr-coverage.mjs); main pushes
           # and dispatched releases run every gate.
-          RELEASE_PR_COVERED_BY_CI: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          RELEASE_PR_COVERED_BY_CI: ''   # DIAGNOSTIC DRAFT ONLY, never merged: run every gate on this PR
           RELEASE_CANDIDATE: ${{ github.event_name != 'workflow_dispatch' || !inputs.publish }}
         run: |
           if [ "$RELEASE_CANDIDATE" = true ]; then npm run release:build -- --candidate; else npm run release:build; fi
