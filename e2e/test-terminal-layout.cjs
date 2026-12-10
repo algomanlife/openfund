@@ -243,14 +243,20 @@ async function metrics(page) {
         const doc=page.frames().find(f=>f.url()==='about:srcdoc');await doc.waitForFunction(()=>!!window.__openChart);
         await doc.evaluate(()=>{window.__openChart.add('XAU/USD');window.__openChart.add('ETH/USD')});
         await page.waitForFunction(()=>document.querySelectorAll('.oc-tab').length>=3);
-        return {doc,tabs:await page.evaluate(()=>[...document.querySelectorAll('.oc-tab')].map(t=>{const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.width),Math.round(b.height)]};const c=t.querySelector('.oc-tab-close'),m=t.querySelector('.oc-tab-main');
-          const tb=t.getBoundingClientRect(),cb=c&&c.getBoundingClientRect();return {tab:r(t),main:r(m),close:c&&r(c),inside:!cb||(cb.left>=tb.left&&cb.right<=tb.right)}}))};
+        /* compare the styles the terminal defaults used to override, not
+           content widths (prices and icons depend on live data) */
+        return {doc,tabs:await page.evaluate(()=>[...document.querySelectorAll('.oc-tab')].map(t=>{const c=t.querySelector('.oc-tab-close'),m=t.querySelector('.oc-tab-main');
+          const st=e=>{const s=getComputedStyle(e);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft,s.borderTopWidth,s.backgroundColor,s.borderRadius,s.marginLeft,s.marginRight].join(' ')};
+          const tb=t.getBoundingClientRect(),cb=c&&c.getBoundingClientRect();
+          return {height:Math.round(tb.height),main:st(m),close:c&&st(c),closeSize:cb&&[Math.round(cb.width),Math.round(cb.height)],inside:!cb||(cb.left>=tb.left-0.5&&cb.right<=tb.right+0.5&&cb.top>=tb.top-0.5&&cb.bottom<=tb.bottom+0.5)}}))};
       };
       await page.setViewportSize({width:1440,height:900});
       const standalone=(await tabGeometry(`${BASE}/fa/openchart`)).tabs;
       const {doc,tabs:inTerminal}=await tabGeometry(`${BASE}/fa/prop/openchart`);
-      check('Open Chart in the terminal: tab and close-button geometry matches the Open Chart page',JSON.stringify(inTerminal)===JSON.stringify(standalone));
-      check('Open Chart in the terminal: every close button sits inside its tab',inTerminal.every(t=>t.inside&&t.close&&t.close[0]===22));
+      const sameStyle=inTerminal.length===standalone.length&&inTerminal.every((t,i)=>JSON.stringify(t)===JSON.stringify(standalone[i]));
+      if(!sameStyle)console.error('Open Chart tabs differ',JSON.stringify({inTerminal,standalone}));
+      check('Open Chart in the terminal: tab and close-button styles match the Open Chart page',sameStyle);
+      check('Open Chart in the terminal: every close button sits inside its tab',inTerminal.every(t=>t.inside&&t.closeSize&&t.closeSize[0]===22));
       const openMenus=()=>doc.evaluate(()=>[...document.querySelectorAll('ul.vela-menu')].filter(l=>!l.hidden&&l.getBoundingClientRect().height>0).length);
       await doc.locator('#vela-topbar-tf').click();await page.waitForTimeout(300);
       check('Timeframe menu opens',await openMenus()===1);
