@@ -43,6 +43,7 @@ Blueprint (`render.yaml`, root). Applying the Blueprint is a reviewed manual ope
 | `openfund-db` | Managed Postgres 17 (0.5c-1g) | the single persistent store — application tables (users, sessions, challenges, trading engine, portfolio) AND Directus CMS tables. One database **on purpose**: Directus is the editing surface for catalog tables (`challenge_plans`), so splitting it would create a second source of truth. |
 | `openfund-cms` | web service from the official `directus/directus:11.17.4` image | editorial content, challenge catalog editing, media. `KEY`/`SECRET` auto-generated; admin credentials prompted at first apply; uploads on a persistent 5GB disk. |
 | `openfund` | Node web service | the whole product surface: builds the React app (`apps/web-react`), runs the backend (`apps/backend`), serves the app same-origin from the site root with a browser-history SPA fallback (HttpOnly session cookies stay first-party; `/react/` permanently redirects to `/`). |
+| `openfund-status-probe` | Node web service, region **Ohio** | the outside status check ([ADR 0086](../decisions/0086-status-probe-in-a-second-region.md)): once a minute it requests the public website's `/health` from a region other than Frankfurt and keeps 24 hours in memory; `openfund` imports it from `GET /probes` with a generated token. No database, no dependencies. |
 
 ### Deliberate non-services (documented decisions)
 
@@ -193,7 +194,7 @@ encrypted and no redirect loop occurs.
 - `0.5c-1g` Postgres (0.5 CPU, 1 GB RAM): the plan production runs. `render.yaml` must name the plan production actually uses, because merging a `render.yaml` change syncs the Blueprint, and a sync applies this value (on 2026-12-08 a sync with the stale `0.1c-256mb` downgraded the database and caused two short outages).
 - Persistent disk (5GB) on `openfund-cms`: cannot downsize later; S3-compatible
   storage can replace it via `DIRECTUS_STORAGE_*` env vars without code changes.
-- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured plans match production: `openfund` on `pro` (2 CPU, 4 GB), `openfund-cms` and `openfund-backstage` on `starter`, `openfund-db` on `0.5c-1g`. Change a plan in the dashboard and in `render.yaml` together; a Blueprint sync applies the file.
+- Resource plans and billing are defined by the Blueprint and current Render account. Check current provider limits before applying; the configured plans match production: `openfund` on `pro` (2 CPU, 4 GB), `openfund-cms`, `openfund-backstage` and `openfund-status-probe` on `starter`, `openfund-db` on `0.5c-1g`. Change a plan in the dashboard and in `render.yaml` together; a Blueprint sync applies the file.
 
 ### Integration audit corrections (2026-11-02)
 
@@ -219,3 +220,19 @@ allowlisted set of requests to the authoritative GLOBAL backend. It uses the
 existing backend and CMS origins, with no database connection of its own.
 See the [provisioning and domain instructions](../backstage/OPERATIONS_GUIDE.md)
 before applying the Blueprint change.
+
+## Outside status probe (Ohio)
+
+`openfund-status-probe` ([ADR 0086](../decisions/0086-status-probe-in-a-second-region.md))
+is the only service outside Frankfurt, on purpose: it measures an outage of
+the whole region. It has one instance and a manual deployment trigger, like
+the other services.
+
+- Build: `npm --prefix apps/status-probe run build` (a syntax check; there is
+  nothing to install). Start: `npm --prefix apps/status-probe start`.
+- `STATUS_PROBE_TOKEN` is generated on the probe. `openfund` reads it and the
+  probe's public host through `fromService`, so no secret is entered by hand.
+- Until the probe is deployed, "Public access from the US" shows as not
+  monitored on `/status`.
+- `infra/render/validate-blueprint.mjs` fails if the probe is moved into the
+  API's region.

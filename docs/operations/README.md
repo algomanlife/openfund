@@ -40,7 +40,10 @@ No automated alerting is configured in the repository or on Render. Before
 enabling payments, the owner should configure at least:
 
 - Render notifications for failed deploys and health-check failures;
-- an uptime monitor on `/health` and `/version` for both production hosts;
+- an uptime monitor on `/health` and `/version` for both production hosts
+  (the public [service status page](../decisions/0085-public-service-status-page.md)
+  records per-minute state and uptime but sends no alert; an independent
+  external monitor is still recommended);
 - a daily check that no `payment_attempts` row is pending and retryable for
   more than one hour, and that the review queue is empty or acknowledged.
 

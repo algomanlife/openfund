@@ -12,7 +12,7 @@ import { LOCALES, normalizeLocale, type AppLocale } from '../../i18n/locales'
 
 /* Mirrors PUBLIC_SITE_ROUTES in apps/backend/seo.js (the sitemap); the
    public-content test fails when the two lists disagree. */
-const PUBLIC_ROUTES = /^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\/(?:home|challenges|news|markets|rulebook|transparency|revenue-model|live-market-access|ambassador|governance|faq|tools|learn|glossary|referral|campaign|open-bot|about|contact|apps|roadmap|developers|bug-bounty|airdrop|smart-contracts|terms|privacy|whitepaper|tournament|trading-objectives|labs|migrate|certificate-verification)(?:\/|$)/
+const PUBLIC_ROUTES = /^\/(?:fa|en|ar|ru|zh-CN|es|fr|de)\/(?:home|challenges|news|markets|rulebook|transparency|revenue-model|live-market-access|ambassador|governance|faq|tools|learn|glossary|referral|campaign|open-bot|about|contact|apps|roadmap|developers|bug-bounty|airdrop|smart-contracts|status|terms|privacy|whitepaper|tournament|trading-objectives|labs|migrate|certificate-verification)(?:\/|$)/
 
 const isPublic = (pathname: string) => PUBLIC_ROUTES.test(pathname)
 const routeLocale = (pathname: string) => normalizeLocale(pathname.split('/')[1], 'fa')

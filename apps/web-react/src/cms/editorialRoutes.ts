@@ -41,6 +41,7 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/:locale/open-bot', view: 'open-bot', collections: site },
   { path: '/:locale/openchart', view: 'openchart', collections: site },
   { path: '/:locale/smart-contracts', view: 'smart-contracts', collections: site },
+  { path: '/:locale/status', view: 'status', collections: site },
   { path: '/:locale/terms', view: 'terms', collections: [...site, 'legal_documents'] },
   { path: '/:locale/privacy', view: 'privacy', collections: [...site, 'legal_documents'] },
   { path: '/:locale/tournament/terms', view: 'tournament', collections: ['legal_documents', ...site] },

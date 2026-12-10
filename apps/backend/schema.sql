@@ -3710,3 +3710,41 @@ BEGIN
     EXECUTE format('CREATE TRIGGER %I BEFORE TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION reject_truncate()', t || '_no_truncate', t);
   END LOOP;
 END $$;
+
+-- ==================================================================
+-- ADR 0085: public service status. One row per component and minute
+-- (kept 48 hours), daily minute counts per component (kept 400 days) and
+-- incidents (a run of degraded or down minutes). A minute with no row is
+-- "no data": it is never counted as up.
+-- ==================================================================
+CREATE TABLE IF NOT EXISTS service_status_samples (
+  component   text        NOT NULL CHECK (component ~ '^[a-z][a-z0-9-]{1,39}$'),
+  minute      timestamptz NOT NULL,
+  state       text        NOT NULL CHECK (state IN ('up', 'degraded', 'down')),
+  latency_ms  integer     CHECK (latency_ms IS NULL OR latency_ms >= 0),
+  reason      text        CHECK (reason IS NULL OR reason ~ '^[a-z0-9_]{1,40}$'),
+  source      text        NOT NULL DEFAULT 'internal' CHECK (source IN ('internal', 'external')),
+  recorded_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (component, minute)
+);
+CREATE INDEX IF NOT EXISTS service_status_samples_minute ON service_status_samples (minute);
+CREATE TABLE IF NOT EXISTS service_status_daily (
+  component        text    NOT NULL,
+  day              date    NOT NULL,
+  up_minutes       integer NOT NULL DEFAULT 0 CHECK (up_minutes >= 0),
+  degraded_minutes integer NOT NULL DEFAULT 0 CHECK (degraded_minutes >= 0),
+  down_minutes     integer NOT NULL DEFAULT 0 CHECK (down_minutes >= 0),
+  PRIMARY KEY (component, day)
+);
+CREATE TABLE IF NOT EXISTS service_status_incidents (
+  id           bigserial   PRIMARY KEY,
+  component    text        NOT NULL,
+  state        text        NOT NULL CHECK (state IN ('degraded', 'down')),
+  reason       text,
+  started_at   timestamptz NOT NULL,
+  last_seen_at timestamptz NOT NULL,
+  ended_at     timestamptz,
+  CHECK (ended_at IS NULL OR ended_at >= started_at)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS service_status_incidents_open ON service_status_incidents (component) WHERE ended_at IS NULL;
+CREATE INDEX IF NOT EXISTS service_status_incidents_started ON service_status_incidents (started_at DESC);

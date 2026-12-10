@@ -1602,6 +1602,56 @@
         "h1": "راستی‌آزمایی گواهی",
         "lead": "شمارهٔ گواهی را وارد کنید یا پیوند کد QR آن را باز کنید. نیازی به اتصال کیف پول نیست."
       }
+    },
+    "status": {
+      "en": {
+        "title": "Service status | Openfund",
+        "description": "Live status, uptime and incidents of every Openfund service, checked every minute.",
+        "h1": "Service status Checked every minute",
+        "lead": "The live state of every Openfund product, website, API, server and data service, with uptime and incidents. Openfund checks each one every minute and the Backstage service checks the website from outside."
+      },
+      "es": {
+        "title": "Estado de los servicios | Openfund",
+        "description": "Estado en vivo, disponibilidad e incidentes de cada servicio de Openfund, comprobados cada minuto.",
+        "h1": "Estado de los servicios Comprobado cada minuto",
+        "lead": "El estado en vivo de cada producto de Openfund, el sitio web, la API, los servidores y los servicios de datos, con su disponibilidad e incidentes. Openfund comprueba cada uno cada minuto y el servicio Backstage comprueba el sitio web desde fuera."
+      },
+      "fr": {
+        "title": "État des services | Openfund",
+        "description": "État en direct, disponibilité et incidents de chaque service Openfund, vérifiés chaque minute.",
+        "h1": "État des services Vérifié chaque minute",
+        "lead": "L'état en direct de chaque produit Openfund, du site web, de l'API, des serveurs et des services de données, avec leur disponibilité et leurs incidents. Openfund vérifie chacun chaque minute et le service Backstage vérifie le site web depuis l'extérieur."
+      },
+      "de": {
+        "title": "Dienststatus | Openfund",
+        "description": "Live-Status, Verfügbarkeit und Vorfälle aller Openfund-Dienste, jede Minute geprüft.",
+        "h1": "Dienststatus Jede Minute geprüft",
+        "lead": "Der Live-Zustand jedes Openfund-Produkts, der Website, der API, der Server und der Datendienste, mit Verfügbarkeit und Vorfällen. Openfund prüft jeden davon jede Minute, und der Backstage-Dienst prüft die Website von außen."
+      },
+      "ru": {
+        "title": "Статус сервисов | Openfund",
+        "description": "Текущий статус, аптайм и инциденты всех сервисов Openfund с проверкой каждую минуту.",
+        "h1": "Статус сервисов Проверка каждую минуту",
+        "lead": "Текущее состояние каждого продукта Openfund, сайта, API, серверов и сервисов данных, с аптаймом и инцидентами. Openfund проверяет каждый из них каждую минуту, а сервис Backstage проверяет сайт снаружи."
+      },
+      "zh-CN": {
+        "title": "服务状态 | Openfund",
+        "description": "Openfund 所有服务的实时状态、可用时间和事件，每分钟检查一次。",
+        "h1": "服务状态 每分钟检查",
+        "lead": "Openfund 每个产品、网站、API、服务器和数据服务的实时状态，以及可用时间和事件。Openfund 每分钟检查每一项，Backstage 服务从外部检查网站。"
+      },
+      "ar": {
+        "title": "حالة الخدمات | Openfund",
+        "description": "الحالة المباشرة ومدة التشغيل والحوادث لكل خدمات Openfund، مع فحص كل دقيقة.",
+        "h1": "حالة الخدمات فحص كل دقيقة",
+        "lead": "الحالة المباشرة لكل منتج من منتجات Openfund وللموقع وواجهة API والخوادم وخدمات البيانات، مع مدة التشغيل والحوادث. يفحص Openfund كل واحد منها كل دقيقة، وتفحص خدمة Backstage الموقع من الخارج."
+      },
+      "fa": {
+        "title": "وضعیت سرویس‌ها | Openfund",
+        "description": "وضعیت زنده، آپ‌تایم و حادثه‌های همهٔ سرویس‌های اوپن‌فاند، با بررسی در هر دقیقه.",
+        "h1": "وضعیت سرویس‌ها بررسی در هر دقیقه",
+        "lead": "وضعیت زندهٔ همهٔ محصولات، وب‌سایت، API، سرورها و سرویس‌های دادهٔ اوپن‌فاند، همراه با آپ‌تایم و حادثه‌ها. اوپن‌فاند هر کدام را هر دقیقه بررسی می‌کند و سرویس Backstage وب‌سایت را از بیرون بررسی می‌کند."
+      }
     }
   }
 }

@@ -250,7 +250,7 @@ async function walletDisclosureFits(page){
     /* Trading challenges is a mega-menu group (item C of the second batch) */
     challenges: ['challenges', 'checkout', 'trading-objectives', 'labs', 'migrate', 'tournament', 'airdrop', 'rulebook'],
     economy: ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'],
-    resources: ['learn', 'learn/glossary', 'faq', 'apps', 'tools', 'roadmap', 'developers', 'about', 'contact', 'certificate-verification', 'bug-bounty', 'smart-contracts'],
+    resources: ['learn', 'learn/glossary', 'faq', 'apps', 'tools', 'roadmap', 'developers', 'about', 'contact', 'certificate-verification', 'status', 'bug-bounty', 'smart-contracts'],
    };
    for (const [group, routes] of Object.entries(expectedNavigation)) {
     /* mega menu: destination tiles in section order; the featured banner is checked separately */

@@ -16,13 +16,13 @@ const challengeGroup = ['challenges', 'checkout', 'trading-objectives', 'labs', 
 /** Economy dropdown: governance, the consolidated Ambassador (IB) page and
  *  Referral & Rewards (formerly "Growth Partner" under Resources; same /referral page). */
 const economy = ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'] as const
-const resources = ['faq', 'learn', 'tools', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact', 'bug-bounty', 'smart-contracts'] as const
+const resources = ['faq', 'learn', 'tools', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact', 'bug-bounty', 'smart-contracts', 'status'] as const
 /** footer columns (headings and destinations); the order follows the menu */
 const FOOTER_COLUMNS: ReadonlyArray<readonly [string, { fa: string; en: string }, readonly string[]]> = [
   ['challenges', text('Trading challenges', 'چلنج‌های معاملاتی'), [...challengeGroup, 'campaign']],
   ['markets', text('Markets and economy', 'بازارها و اقتصاد'), [...primary, ...economy]],
-  ['resources', text('Resources', 'منابع'), [...resources.filter(r => !['about', 'contact'].includes(r)), 'glossary']],
-  ['company', text('Openfund', 'اوپن‌فاند'), ['about', 'contact', 'terms', 'privacy']],
+  ['resources', text('Resources', 'منابع'), [...resources.filter(r => !['about', 'contact', 'status'].includes(r)), 'glossary']],
+  ['company', text('Openfund', 'اوپن‌فاند'), ['about', 'contact', 'status', 'terms', 'privacy']],
 ]
 /** Website-owned labels that win over a stale CMS navigation/footer label. */
 const FIXED_LABELS = new Set(['referral'])

@@ -454,3 +454,37 @@ test('named operators sign in with their own role and are named to the backend',
   const editor = await call('/api/login', { username: 'editor', password: 'editor-password-long-enough' })
   assert.equal(editor.body.role, 'content')
 })
+
+test('the outside website check is served only with the service token, and keeps one result per minute', async t => {
+  const { createSiteProbe, PROBE_HISTORY } = await import('../status-probes.js')
+  let status = 200, clock = Date.UTC(2031, 0, 1)
+  const site = createServer((req, res) => { res.writeHead(req.url === '/health' ? status : 404).end('{}') })
+  const siteUrl = await open(site)
+  t.after(() => site.close())
+  const probe = createSiteProbe({ backend: siteUrl, now: () => clock })
+  assert.equal((await probe.check()).state, 'up')
+  status = 503
+  assert.deepEqual(await probe.check(), { state: 'down', latencyMs: 0, reason: 'http_503' })
+  assert.equal(probe.results().length, 1, 'the same minute is replaced, not added')
+  clock += 60_000
+  await probe.check()
+  assert.equal(probe.results().length, 2)
+  for (let i = 0; i < PROBE_HISTORY + 5; i++) { clock += 60_000; await probe.check() }
+  assert.equal(probe.results().length, PROBE_HISTORY)
+
+  const credential = randomBytes(32).toString('hex')
+  const server = createBackstage({ origin: 'https://backstage.example.test', backend: siteUrl, cms: 'http://127.0.0.1:8055', owner: 'owner-fixture',
+    credential, verifier: await createVerifier(randomBytes(24).toString('base64url')), releaseCommit: null }, { siteProbe: probe })
+  const local = await open(server)
+  t.after(() => server.close())
+  const get = auth => new Promise((resolve, reject) => request(local + '/status/probes', { headers: { Host: 'backstage.example.test', ...(auth ? { Authorization: auth } : {}) } }, async res => {
+    const parts = []; for await (const p of res) parts.push(p); resolve({ status: res.statusCode, body: JSON.parse(Buffer.concat(parts) || '{}') })
+  }).on('error', reject).end())
+  assert.equal((await get()).status, 404)
+  assert.equal((await get('Bearer ' + 'x'.repeat(64))).status, 404)
+  const ok = await get('Bearer ' + credential)
+  assert.equal(ok.status, 200)
+  assert.equal(ok.body.probes.length, PROBE_HISTORY)
+  assert.ok(ok.body.probes.every(p => p.component === 'public-access' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:00\.000Z$/.test(p.minute)))
+  assert.doesNotMatch(JSON.stringify(ok.body), /127\.0\.0\.1|http:/)
+})

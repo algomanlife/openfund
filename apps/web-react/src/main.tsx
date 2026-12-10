@@ -25,6 +25,7 @@ const OpenBotPage = lazy(() => import('./features/open-bot/OpenBotPage'))
 const OpenChartPage = lazy(() => import('./features/open-chart/OpenChartPage'))
 const LegalPage = lazy(() => import('./features/legal/LegalPage'))
 const SmartContractsPage = lazy(() => import('./features/contracts/SmartContractsPage'))
+const StatusPage = lazy(() => import('./features/status/StatusPage'))
 const TournamentTermsPage = lazy(() => import('./features/tournament/TournamentTermsPage'))
 const MigratePage = lazy(() => import('./features/migration/MigratePage'))
 const SearchPage = lazy(() => import('./features/search/SearchPage'))
@@ -209,6 +210,7 @@ const routes = [
   /* Open Chart: the Openfund chart with symbol tabs, every locale, no sign-up */
   { path: '/:locale/openchart', element: <Suspense fallback={null}><OpenChartPage /></Suspense> },
   { path: '/:locale/smart-contracts', element: <Suspense fallback={null}><SmartContractsPage /></Suspense> },
+  { path: '/:locale/status', element: <Suspense fallback={null}><StatusPage /></Suspense> },
   { path: '/:locale/terms', element: <Suspense fallback={null}><LegalPage doc="terms" /></Suspense> },
   { path: '/:locale/privacy', element: <Suspense fallback={null}><LegalPage doc="privacy" /></Suspense> },
   { path: '/:locale/tournament/terms', element: <Suspense fallback={null}><TournamentTermsPage /></Suspense> },

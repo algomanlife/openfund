@@ -280,6 +280,18 @@ services:
       - key: CSP_EXTRA_CONNECT
         sync: false             # optional extra connect-src origins for the CSP
                                 # (production CMS is https, same as VITE_DIRECTUS_HOST)
+      - key: STATUS_BACKSTAGE_ORIGIN
+        value: "https://backstage.openfi.cloud"   # ADR 0085: service status checks Backstage and imports its outside check of the site
+      - key: STATUS_PROBE_HOST    # ADR 0086: public host of the Ohio status probe; its outside check is imported each minute
+        fromService:
+          type: web
+          name: openfund-status-probe
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: STATUS_PROBE_TOKEN   # ADR 0086: service token shared with the Ohio status probe (generated there)
+        fromService:
+          type: web
+          name: openfund-status-probe
+          envVarKey: STATUS_PROBE_TOKEN
       - key: CMS_SNAPSHOT_ORIGIN
         sync: false             # optional origin for the same-origin /cms content path; unset = CMS_PUBLIC_URL
       - key: INTERNAL_API_TOKEN
@@ -361,3 +373,26 @@ services:
         sync: false             # optional secret: Directus static token of an editorial-only user; unset = Content workspace read-only
       - key: BACKSTAGE_REAL_SETTLEMENT
         value: "false"
+
+  # Outside status check (ADR 0086). A second region on purpose: every other
+  # service runs in Frankfurt, so an outage of that region is still measured.
+  # No dependencies, no database; the backend imports its last 24 hours.
+  - type: web
+    name: openfund-status-probe
+    runtime: node
+    region: ohio
+    plan: starter               # the free plan sleeps when idle and cannot check every minute
+    numInstances: 1
+    autoDeployTrigger: off
+    healthCheckPath: /health
+    buildCommand: npm --prefix apps/status-probe run build
+    startCommand: npm --prefix apps/status-probe start
+    envVars:
+      - key: NODE_VERSION
+        value: "26.13.0"
+      - key: NODE_ENV
+        value: production
+      - key: STATUS_PROBE_TARGET
+        value: "https://openfi.cloud"   # the public website, checked at /health from outside
+      - key: STATUS_PROBE_TOKEN
+        generateValue: true             # shared with the openfund service through fromService

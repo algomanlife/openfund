@@ -573,6 +573,31 @@
       }
     },
     {
+      "path": "status",
+      "view": "status",
+      "icon": "status",
+      "title": {
+        "fa": "وضعیت سرویس‌ها",
+        "en": "Service status",
+        "ar": "حالة الخدمات",
+        "ru": "Статус сервисов",
+        "zh-CN": "服务状态",
+        "es": "Estado de los servicios",
+        "fr": "État des services",
+        "de": "Dienststatus"
+      },
+      "description": {
+        "fa": "وضعیت زنده و آپ‌تایم همهٔ سرویس‌ها.",
+        "en": "Live state and uptime of every service.",
+        "ar": "الحالة المباشرة ومدة التشغيل لكل خدمة.",
+        "ru": "Текущее состояние и аптайм каждого сервиса.",
+        "zh-CN": "每项服务的实时状态和可用率。",
+        "es": "Estado en vivo y disponibilidad de cada servicio.",
+        "fr": "État en direct et disponibilité de chaque service.",
+        "de": "Live-Zustand und Verfügbarkeit jedes Dienstes."
+      }
+    },
+    {
       "path": "terms",
       "view": "terms",
       "icon": null,
@@ -824,8 +849,8 @@
         "fa": "ساختار مونوریپو"
       },
       "text": {
-        "en": "The root package.json only orchestrates commands; applications install their own dependencies. apps/web react/ — the React application: routes, wallet and session context, terminal shell, checkout. apps/backend/ — the Express API, the simulated trading engine, challenge evaluation, purchases, governance and additive migrations (schema.sql, migrate.js). apps/backstage/scripts/ — Directus schema (apply schema.py), content seeding and administration. apps/open trade/ — the Open Trade desktop app (Electron). apps/open chart app/ — the Open Chart desktop app (Electron): one sandboxed window showing",
-        "fa": "package.json ریشه فقط دستورها را هماهنگ می‌کند؛ هر اپلیکیشن وابستگی‌های خودش را نصب می‌کند. apps/web react/ — اپلیکیشن React: مسیرها، کیف پول و نشست، پوستهٔ ترمینال و صفحهٔ خرید. apps/backend/ — API مبتنی بر Express، موتور معاملات شبیه‌سازی‌شده، ارزیابی چلنج، خریدها، حاکمیت و migrationهای افزایشی (schema.sql و migrate.js). apps/backstage/scripts/ — اسکیمای Directus (apply schema.py)، seed محتوا و مدیریت. apps/open trade/ — اپلیکیشن دسکتاپ Open Trade (Electron). apps/open chart app/ — اپلیکیشن دسکتاپ Open Chart (Electron): یک پنجرهٔ ایزوله که صفحهٔ /:locale/openchart سایت را نشان می‌دهد؛ نصب‌کن"
+        "en": "The root package.json only orchestrates commands; applications install their own dependencies. apps/web react/ — the React application: routes, wallet and session context, terminal shell, checkout. apps/backend/ — the Express API, the simulated trading engine, challenge evaluation, purchases, governance and additive migrations (schema.sql, migrate.js). apps/backstage/scripts/ — Directus schema (apply schema.py), content seeding and administration. apps/status probe/ — the outside status check (ADR 0086): a dependency free Render web service in Ohio that requests the public website's /health on",
+        "fa": "package.json ریشه فقط دستورها را هماهنگ می‌کند؛ هر اپلیکیشن وابستگی‌های خودش را نصب می‌کند. apps/web react/ — اپلیکیشن React: مسیرها، کیف پول و نشست، پوستهٔ ترمینال و صفحهٔ خرید. apps/backend/ — API مبتنی بر Express، موتور معاملات شبیه‌سازی‌شده، ارزیابی چلنج، خریدها، حاکمیت و migrationهای افزایشی (schema.sql و migrate.js). apps/backstage/scripts/ — اسکیمای Directus (apply schema.py)، seed محتوا و مدیریت. apps/status probe/ — بررسی بیرونی وضعیت (ADR 0086): یک سرویس وب بدون وابستگی روی Render در اوهایو که هر دقیقه /health وب‌سایت عمومی را درخواست می‌کند. apps/open trade/ — اپلیکیشن دسکتاپ Open T"
       }
     },
     {
