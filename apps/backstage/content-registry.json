@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5357,
+    "uniqueRecords": 5388,
     "mappedCalls": 2442,
     "exceptions": 71,
     "validationFindings": 0,
-    "reviewedExclusions": 50
+    "reviewedExclusions": 51
   },
   "editorial": {
     "locales": [
@@ -9002,6 +9002,26 @@
       ]
     },
     {
+      "key": "react.11927c63c9314c31",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرورگر را ترجیح می‌دهید؟",
+      "en": "Prefer the browser?",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 103,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.119b703dd9ea9369",
       "namespace": "react",
       "area": "Website",
@@ -9338,6 +9358,26 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.129067a2cdb56332",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فایل نصب سیستم خود را از بالا بردارید. در مک، Apple Silicon یا Intel را مطابق پردازندهٔ دستگاه انتخاب کنید.",
+      "en": "Pick the installer for your system above. On a Mac, choose Apple Silicon or Intel to match your processor.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 98,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -16317,6 +16357,13 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 97,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -16523,6 +16570,26 @@
           "line": 15,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.22be04bd9fe3ee67",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نوار پوزیشن‌ها",
+      "en": "Positions strip",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 88,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -17084,6 +17151,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.23cef607a9893803",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پیش از باز کردن، چک‌سام SHA-256 فایل را با مقدار بخش «جزئیات» در همین صفحه مقایسه کنید.",
+      "en": "Compare the file’s SHA-256 checksum with the value under “Details” on this page before you open it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 100,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -21063,6 +21150,26 @@
       ]
     },
     {
+      "key": "react.2cd6d3a73e378ea9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade اپلیکیشن دسکتاپ اوپن‌فاند است: تا چهار چارت مستقل، واچ‌لیست فشرده و تیکت سفارش شناور در یک پنجرهٔ سبک برای macOS، ویندوز و لینوکس.",
+      "en": "Open Trade is the Openfund desktop app: up to four independent charts, a compact watchlist and a floating order ticket in one light window for macOS, Windows and Linux.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 72,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2cdc2d92b2438274",
       "namespace": "react",
       "area": "Website",
@@ -22128,6 +22235,26 @@
           "line": 20,
           "page": "search",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2f1d117b811ecb49",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade با کیف پول شما به همان حساب‌هایی وصل می‌شود که در وب‌سایت استفاده می‌کنید.",
+      "en": "Open Trade connects to the accounts you already use on the website, with your wallet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 93,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -34277,6 +34404,26 @@
       ]
     },
     {
+      "key": "react.49be8963c9097bef",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر چه چارت لازم دارد، نه بیشتر",
+      "en": "Everything the chart needs, nothing it does not",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 80,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.49caa8a29585b3f8",
       "namespace": "react",
       "area": "Global Content",
@@ -37628,6 +37775,26 @@
           "line": 50,
           "page": "global",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.510e25faa13a4a98",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سفارش را روی خود چارت تنظیم کنید، یا تیکت را هر وقت خواستید در جای ثابتی قرار دهید.",
+      "en": "Size the order over the chart, or dock the ticket when you want it fixed in place.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 87,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -43264,6 +43431,26 @@
       ]
     },
     {
+      "key": "react.5d0f135c216e7600",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تاریخ انتشار",
+      "en": "Published",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 79,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5d109a0b3514971d",
       "namespace": "react",
       "area": "Website",
@@ -45290,6 +45477,26 @@
           "line": 55,
           "page": "objectives",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.619dba73215294f5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سیستم‌عامل خود را انتخاب کنید",
+      "en": "Choose your platform",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 73,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -48156,6 +48363,26 @@
           "line": 168,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.68ba25de290ba4c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade چارت را در مرکز نگه می‌دارد و ابزارها را کنار آن می‌آورد.",
+      "en": "Open Trade keeps the chart in the middle and brings the tools to it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 81,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -51904,7 +52131,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/applications/content.ts",
-          "line": 70,
+          "line": 104,
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
@@ -57912,6 +58139,26 @@
       ]
     },
     {
+      "key": "react.7fb926a83658e50a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن",
+      "en": "Open it",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 101,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.7fc4508589583869",
       "namespace": "react",
       "area": "Website",
@@ -59721,6 +59968,26 @@
           "line": 79,
           "page": "tournament",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8421426cbae1bf1a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نصب در سه گام",
+      "en": "Install in three steps",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 96,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -63492,6 +63759,26 @@
       ]
     },
     {
+      "key": "react.8cac909a8fed796c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همان حساب‌های اوپن‌فاند",
+      "en": "Same Openfund accounts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 92,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8cada495614bf17f",
       "namespace": "react",
       "area": "Global Content",
@@ -66720,6 +67007,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.937f8f22b0299eac",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تیکت سفارش شناور",
+      "en": "Floating order ticket",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 86,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -70066,6 +70373,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9b6c3816ad1b3554",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سیستم‌عامل",
+      "en": "Operating systems",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 77,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -75343,6 +75670,26 @@
       ]
     },
     {
+      "key": "react.a655f041ee9df4e3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پنجرهٔ معاملاتی‌ای که حول چارت ساخته شده است.",
+      "en": "The trading window built around the chart.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 71,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.a6661720cc177b74",
       "namespace": "react",
       "area": "Website",
@@ -75907,6 +76254,26 @@
           "line": 112,
           "page": "global",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a7a1ac9faae7282b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با صفحه‌کلید",
+      "en": "Keyboard first",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 90,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -76591,6 +76958,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a94e531d5f900dcb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پنجره را به حداکثر چهار چارت Vela تقسیم کنید؛ هر پنل نماد و تایم‌فریم خودش را نگه می‌دارد.",
+      "en": "Split the window into up to four Vela charts; each pane keeps its own symbol and timeframe.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 83,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -84490,6 +84877,46 @@
       ]
     },
     {
+      "key": "react.bbcfa3c14619a029",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با Alt+W، Alt+T و Alt+P واچ‌لیست، تیکت و نوار پوزیشن‌ها را نمایش دهید یا پنهان کنید.",
+      "en": "Alt+W, Alt+T and Alt+P show or hide the watchlist, the ticket and the positions strip.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 91,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.bbd0118314e4dedf",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همچنین برای",
+      "en": "Also for",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 74,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.bbd8d180ae3970ec",
       "namespace": "react",
       "area": "Website",
@@ -88608,6 +89035,26 @@
       ]
     },
     {
+      "key": "react.c5c68a2f67a6c44d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بتای فعلی",
+      "en": "Current beta",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 76,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c5cf7c386b45f332",
       "namespace": "react",
       "area": "Global Content",
@@ -88939,6 +89386,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c6566f327739df96",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دانلود Open Trade",
+      "en": "Download Open Trade",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 95,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -92242,6 +92709,26 @@
       ]
     },
     {
+      "key": "react.ce68b6dc4a2d67dc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بتای بدون امضا: سیستم‌عامل پیش از باز کردن از شما تأیید می‌گیرد.",
+      "en": "Unsigned beta: your system will ask you to confirm before opening it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 75,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ce6cf42bbdc45551",
       "namespace": "react",
       "area": "Global Content",
@@ -95103,6 +95590,26 @@
           "line": 19,
           "page": "company",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d44433bc8ce958f0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازارها و قیمت‌هایشان در ستونی باریک کنار چارت؛ با انتخاب هر کدام، چارت آن باز می‌شود.",
+      "en": "Markets and their prices in a narrow column beside the chart; pick one to load it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 85,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -100616,6 +101123,26 @@
       ]
     },
     {
+      "key": "react.e0e4f3c2cce19f4c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌ها، سفارش‌ها و فعالیت در یک نوار که هر وقت جا لازم داشتید جمع می‌شود.",
+      "en": "Positions, orders and activity in one strip that folds away when you need the space.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 89,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e0ea14e47aebfb72",
       "namespace": "react",
       "area": "Website",
@@ -102700,6 +103227,26 @@
           "line": 48,
           "page": "learn",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e529543a576468ec",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "Open Trade در عمل",
+      "en": "See it in action",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 94,
+          "page": "applications",
+          "route": "/:locale/apps",
           "method": "bilingual-record"
         }
       ]
@@ -107565,6 +108112,26 @@
       ]
     },
     {
+      "key": "react.f0041fdcf934ff40",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این بتا هنوز امضا نشده است؛ پس یک بار هشدار را تأیید کنید: Open در macOS، گزینهٔ Run anyway در ویندوز و chmod +x برای AppImage.",
+      "en": "The beta is not signed yet, so confirm the warning once: Open on macOS, Run anyway on Windows, chmod +x for the AppImage.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 102,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f00552e91a51903b",
       "namespace": "react",
       "area": "Global Content",
@@ -108475,6 +109042,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f1e7fd76fcbcd6b2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فایل نصب با SHA-256",
+      "en": "Installers with SHA-256",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 78,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -111633,6 +112220,13 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 84,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -112810,6 +113404,26 @@
       ]
     },
     {
+      "key": "react.fb8c1e07bc0eed0f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بررسی",
+      "en": "Verify",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 99,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.fb8da0cd3375fa9f",
       "namespace": "react",
       "area": "Website",
@@ -112846,6 +113460,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.fbbb9904613944c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک تا چهار چارت",
+      "en": "One to four charts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/applications/content.ts",
+          "line": 82,
+          "page": "applications",
+          "route": "/:locale/apps",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -115456,11 +116090,19 @@
     },
     {
       "component": "apps/web-react/src/features/applications/Applications.tsx",
-      "line": 259,
+      "line": 294,
       "page": "applications",
       "route": "/:locale/apps",
       "reason": "language-neutral-brand-or-identifier",
       "text": "OPENFUND ·"
+    },
+    {
+      "component": "apps/web-react/src/features/applications/Applications.tsx",
+      "line": 319,
+      "page": "applications",
+      "route": "/:locale/apps",
+      "reason": "aria-hidden-not-rendered-copy",
+      "text": "Alt"
     },
     {
       "component": "apps/web-react/src/features/company/About.tsx",
