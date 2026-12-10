@@ -158,6 +158,34 @@ test('the public view: uptime over measured minutes, coverage beside it, 90 days
   assert.doesNotMatch(JSON.stringify(view), /127\.0\.0\.1|https?:\/\/|ECONN|Error/)
 })
 
+test('the public view: 24 hourly bars and the last 60 minutes with response times', async () => {
+  await clean()
+  const now = Date.UTC(2031, 0, 15, 12, 30, 20) /* 12:30:20 UTC */
+  const at = m => new Date(Date.UTC(2031, 0, 15, 12, 30) - m * MIN)
+  await recordSample(pool, 'api', at(0), { state: 'up', latencyMs: 40 })
+  await recordSample(pool, 'api', at(1), { state: 'degraded', latencyMs: 3500, reason: 'slow' })
+  await recordSample(pool, 'api', at(2), { state: 'down', reason: 'timeout' })
+  await recordSample(pool, 'api', at(59), { state: 'up', latencyMs: 12 })
+  await recordSample(pool, 'api', at(60), { state: 'up', latencyMs: 99 }) /* 61 minutes ago: outside the hour */
+  await recordSample(pool, 'api', new Date(Date.UTC(2031, 0, 14, 13, 5)), { state: 'down', reason: 'timeout' }) /* first hourly bar */
+  await recordSample(pool, 'api', new Date(Date.UTC(2031, 0, 14, 12, 59)), { state: 'down', reason: 'timeout' }) /* 24 h + 1 min ago */
+  const api = (await readStatus(pool, { now })).groups.flatMap(g => g.components).find(c => c.id === 'api')
+  assert.equal(api.hours.length, 24)
+  assert.equal(api.hours[0].hour, '2031-01-14T13:00:00.000Z')
+  assert.deepEqual(api.hours[0], { hour: '2031-01-14T13:00:00.000Z', up: 0, degraded: 0, down: 1 })
+  assert.deepEqual(api.hours[23], { hour: '2031-01-15T12:00:00.000Z', up: 1, degraded: 1, down: 1 })
+  assert.equal(api.hours[22].up, 2, 'the 11:30 and 11:31 minutes are in the 11:00 bar')
+  assert.equal(api.recent.from, '2031-01-15T11:31:00.000Z')
+  assert.equal(api.recent.states.length, 60)
+  assert.equal(api.recent.states, 'u' + '-'.repeat(56) + 'xdu')
+  assert.equal(api.recent.latencyMs.length, 60)
+  assert.deepEqual(api.recent.latencyMs.slice(-3), [null, 3500, 40])
+  assert.equal(api.recent.latencyMs[0], 12)
+  const cms = (await readStatus(pool, { now })).groups.flatMap(g => g.components).find(c => c.id === 'cms')
+  assert.equal(cms.recent.states, '-'.repeat(60))
+  assert.ok(cms.hours.every(h => h.up + h.degraded + h.down === 0))
+})
+
 test('GET /api/status serves the view and caches it for 30 seconds', async t => {
   await clean()
   let clock = Date.now()

@@ -70,6 +70,9 @@ monitoring service.
    - It carries states, latencies, bounded reason codes (for example
      `timeout` or `http_503`) and times.
    - It never carries host names, addresses or error text.
+   - Per component it also carries 24 hourly minute counts and the last
+     60 minutes (one state and one response time per minute), so the page
+     can show the last day, a live strip and response-time statistics.
    - The page is `/:locale/status`, linked from the Resources menu
      (Company) and the footer.
 8. `STATUS_MONITOR=off` turns the monitor off. The page then shows no data.

@@ -20,6 +20,10 @@ export const INCIDENT_DAYS = 30
 export const HISTORY_DAYS = 90
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
+const HOUR = 60 * MINUTE
+/** the public view's short history: 24 hourly bars and the last 60 minutes */
+export const RECENT_HOURS = 24
+export const RECENT_MINUTES = 60
 export const SLOW_MS = 3000
 export const STATES = Object.freeze(['up', 'degraded', 'down'])
 const RANK = { up: 0, degraded: 1, down: 2 }
@@ -188,7 +192,10 @@ const pct = (good, measured) => (measured > 0 ? Math.round((good / measured) * 1
 export async function readStatus(pool, { now = Date.now(), monitored = null } = {}) {
   const today = new Date(Math.floor(now / DAY) * DAY)
   const firstDay = new Date(today.getTime() - (HISTORY_DAYS - 1) * DAY)
-  const [latest, recent, daily, incidents] = await Promise.all([
+  const nowMinute = minuteOf(now).getTime()
+  const firstHour = Math.floor(now / HOUR) * HOUR - (RECENT_HOURS - 1) * HOUR
+  const firstMinute = nowMinute - (RECENT_MINUTES - 1) * MINUTE
+  const [latest, recent, daily, incidents, hourly, minutes] = await Promise.all([
     pool.query(`SELECT DISTINCT ON (component) component, minute, state, latency_ms, reason FROM service_status_samples
       WHERE minute >= $1 ORDER BY component, minute DESC`, [new Date(now - 10 * MINUTE)]),
     pool.query(`SELECT component, count(*) FILTER (WHERE state = 'up')::int AS up, count(*) FILTER (WHERE state = 'degraded')::int AS degraded,
@@ -198,7 +205,22 @@ export async function readStatus(pool, { now = Date.now(), monitored = null } = 
       WHERE day >= $1::date ORDER BY day`, [firstDay.toISOString().slice(0, 10)]),
     pool.query(`SELECT id, component, state, reason, started_at, last_seen_at, ended_at FROM service_status_incidents
       WHERE started_at >= $1 OR ended_at IS NULL ORDER BY started_at DESC LIMIT 50`, [new Date(now - INCIDENT_DAYS * DAY)]),
+    pool.query(`SELECT component, date_trunc('hour', minute) AS hour, count(*) FILTER (WHERE state = 'up')::int AS up,
+      count(*) FILTER (WHERE state = 'degraded')::int AS degraded, count(*) FILTER (WHERE state = 'down')::int AS down
+      FROM service_status_samples WHERE minute >= $1 GROUP BY component, hour`, [new Date(firstHour)]),
+    pool.query(`SELECT component, minute, state, latency_ms FROM service_status_samples WHERE minute >= $1 AND minute <= $2`,
+      [new Date(firstMinute), new Date(nowMinute)]),
   ])
+  const hoursBy = new Map(), minutesBy = new Map()
+  for (const r of hourly.rows) {
+    if (!hoursBy.has(r.component)) hoursBy.set(r.component, new Map())
+    hoursBy.get(r.component).set(r.hour.getTime(), r)
+  }
+  for (const r of minutes.rows) {
+    if (!minutesBy.has(r.component)) minutesBy.set(r.component, new Map())
+    minutesBy.get(r.component).set(r.minute.getTime(), r)
+  }
+  const STATE_CODE = { up: 'u', degraded: 'd', down: 'x' }
   const byComponent = new Map(STATUS_COMPONENTS.map(c => [c.id, { days: new Map() }]))
   for (const r of daily.rows) byComponent.get(r.component)?.days.set(r.day, { up: r.up_minutes, degraded: r.degraded_minutes, down: r.down_minutes })
   /* the current UTC day counts only the minutes elapsed so far */
@@ -236,6 +258,21 @@ export async function readStatus(pool, { now = Date.now(), monitored = null } = 
         d7: window(7, c), d30: window(30, c), d90: window(90, c),
       },
       days,
+      /* 24 UTC hours, oldest first, the current hour so far last */
+      hours: Array.from({ length: RECENT_HOURS }, (_, i) => {
+        const at = firstHour + i * HOUR, v = hoursBy.get(def.id)?.get(at)
+        return { hour: new Date(at).toISOString(), up: v?.up ?? 0, degraded: v?.degraded ?? 0, down: v?.down ?? 0 }
+      }),
+      /* the last 60 minutes, oldest first: one state letter per minute
+         (u operational, d degraded, x down, - no data) and its response time */
+      recent: (() => {
+        const m = minutesBy.get(def.id), states = [], latency = []
+        for (let i = 0; i < RECENT_MINUTES; i++) {
+          const v = m?.get(firstMinute + i * MINUTE)
+          states.push(v ? STATE_CODE[v.state] : '-'); latency.push(v?.latency_ms ?? null)
+        }
+        return { from: new Date(firstMinute).toISOString(), states: states.join(''), latencyMs: latency }
+      })(),
     }
   }) }))
   const all = groups.flatMap(g => g.components)
