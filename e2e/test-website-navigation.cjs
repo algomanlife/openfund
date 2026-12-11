@@ -214,6 +214,15 @@ async function auditRoutes(page) {
       } else if(href.startsWith('#') && href!=='#' && !href.startsWith('#/') && !await page.evaluate(id=>!!document.getElementById(id),decodeURIComponent(href.slice(1)))) throw new Error('Missing anchor '+href+' on '+route);
     }
     if(/not found|پیدا نشد/.test(await page.locator('h1').innerText())) throw new Error('Missing content '+route);
+    if(route==='status') {
+      /* the detail drawer title is a service name in the page face, not the Latin-only Ubuntu logotype of the offcanvas brand slot (owner report 2026-12-11) */
+      await page.locator('main button.uk-button-text[aria-haspopup="dialog"]').first().click();
+      const title=page.locator('.of-status-drawer-title');
+      await title.waitFor();
+      const [titleFace,pageFace]=await title.evaluate(t=>[getComputedStyle(t).fontFamily,getComputedStyle(document.querySelector('.of-status-drawer')).fontFamily]);
+      if(titleFace!==pageFace) throw new Error('Status drawer title face '+titleFace+' differs from the page face '+pageFace+' ('+locale+')');
+      await page.keyboard.press('Escape');
+    }
     records.push({locale,route,links:links.length,bodyPlaceholders:links.filter(href=>href==='#').length});
   }
   return records;
