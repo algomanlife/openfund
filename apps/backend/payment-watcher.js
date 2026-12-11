@@ -59,6 +59,25 @@ export const watcherSettings = (env = process.env) => ({
  *  clientFactory(chain) → { request, getBlockNumber, getBlock } (tests),
  *  solanaRpc(chain) → (method, params) (tests), owner, now, log
  */
+/** A scan failure as one bounded, secret-free line: error name, HTTP status,
+ *  RPC code and the provider's own message, along the cause chain. viem puts
+ *  the endpoint URL (an API key in its path or query for most providers) in
+ *  the message, so every URL is cut to its origin. Before, only the first line
+ *  ("RPC Request failed.") reached the log, cut at 40 characters. */
+export function rpcErrorDetail(e) {
+  const hide = t => String(t).replace(/\b([a-z][a-z0-9+.-]*:\/\/)(?:[^\s/@]+@)?([^\s/?#]+)[^\s]*/gi, '$1$2/…')
+  const parts = []
+  for (let x = e, depth = 0; x && depth < 5; x = x.cause, depth++) {
+    const part = [x.name && x.name !== 'Error' ? x.name : null,
+      x.status != null ? `status ${x.status}` : null,
+      x.code != null && !Number.isNaN(Number(x.code)) ? `code ${x.code}` : null,
+      x.details || x.shortMessage || String(x.message || '').split('\n')[0]].filter(Boolean).join(' ')
+    /* a cause that only repeats what is already said adds nothing */
+    if (part && !parts.some(p => p.includes(part) || part.split(' ').every(w => p.includes(w)))) parts.push(part)
+  }
+  return hide(parts.join(' <- ') || String(e?.message || e || 'error')).replace(/\s+/g, ' ').slice(0, 300)
+}
+
 /** an RPC answer that rejects the eth_getLogs block range (provider caps) */
 export function rangeRejected(e) {
   const codes = new Set([-32600, -32602, -32005, -32000, -32011, 400, 413])
@@ -103,7 +122,7 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
   }
   const cursorError = (key, e) => pool.query(
     `UPDATE payment_monitor_cursors SET last_error=$4, last_error_at=now(), updated_at=now() WHERE chain_id=$1 AND receiver=$2 AND token_address=$3`,
-    [...key, String(e?.message || e).slice(0, 200)]).catch(() => {})
+    [...key, rpcErrorDetail(e).slice(0, 200)]).catch(() => {})
 
   /** record (or refresh) one observed inbound transaction; returns { row, inserted } */
   async function observe({ chainId, txHash, token, from, to, units, blockNumber, blockHash, blockTime = null, detail = {} }) {
@@ -293,8 +312,8 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
       const key = [c.chainId, c.receiver, c.token]
       try { results.push(await (c.solana ? scanSolana(c) : scanEvm(c))) } catch (e) {
         await cursorError(key, e)
-        log('error', c.chainId, e.message)
-        results.push({ chainId: c.chainId, error: String(e.message).slice(0, 120) })
+        log('error', c.chainId, rpcErrorDetail(e))
+        results.push({ chainId: c.chainId, error: rpcErrorDetail(e).slice(0, 120) })
       }
     }
     return results

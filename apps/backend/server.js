@@ -1175,7 +1175,12 @@ const watcherConfig = watcherSettings()
 const paymentWatcher = hasRole(region, 'payment-recovery') && watcherConfig.enabled
   ? createPaymentWatcher({ pool, chains: () => paymentChains().filter(chainReady), settle: watcherSettle({ pool }), settings: watcherConfig,
       lateGraceMinutes: Number(process.env.PURCHASE_LATE_GRACE_MINUTES ?? 60) || 0,
-      log: (level, ...a) => { if (level === 'error') recordFailure('payment_watcher_failure', { action: 'scan', error: { code: `chain ${a[0]}: ${String(a[1] || 'error').split('\n')[0]}` } }); else console.log('[payments] watcher', level, ...a) } })
+      log: (level, ...a) => {
+        if (level !== 'error') return console.log('[payments] watcher', level, ...a)
+        recordFailure('payment_watcher_failure', { action: 'scan', error: { code: `chain ${a[0]}` } })
+        /* the whole cause, secret-free (rpcErrorDetail): HTTP status, RPC code and the provider's message */
+        log('error', 'payment_watcher_scan_failed', { chainId: a[0], detail: String(a[1] || 'error') })
+      } })
   : null
 let watcherRunning = false
 const paymentWatcherTimer = paymentWatcher ? setInterval(() => {
