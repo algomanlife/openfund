@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Error pages (owner request 2026-12-11): the 404 page and the other server-written error pages showed a still frame of the home gateway's solar system with a slow CSS drift. They now run the same live scene as the home page (`solarScene.ts`): orbiting planets, rocks and spacecraft falling into the black hole, which sits between the message and the suggested routes, with the home page's tilt-shift bands. The corner shows the site logo (the Openfund mark and the OpenFi wordmark, as in the header) instead of the plain word "Openfund", and the routes are the home page's product dock (Openfund Prop, Open Chart, Open Trade, Open Bot) and Contact us instead of Home, Challenges, FAQ and Contact; the logo links home. The "404" figure is solid text; its gradient clipped to the glyphs rendered hollow over the scene. The scene is a separate 28 KB build entry (`/assets/error-scene.js`, no React or app bundle). The page is still complete without it: until the script runs, or when it cannot load, the still frame shows as before. The error pages' Content-Security-Policy now allows same-origin script files only (`script-src 'self'`; still no inline script, no network access). Under reduced motion the scene draws one still frame. The contact link is a round glass button with a mail icon beside the product dock.
+
 ## v0.15.1 — 2026-12-11
 
 - **Release summary.** A fix release on 0.15.0: the status page detail drawer title now uses the page face (Dastkhat in fa/ar), and a failed payment watcher scan logs its whole cause (error name, HTTP status, RPC code, provider message) with every URL cut to its origin. Tag `v0.15.1` at 610e5a2, published and deployed 2026-12-11 (release run https://github.com/algomanlife/openfund/actions/runs/48735099702).

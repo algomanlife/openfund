@@ -310,8 +310,9 @@ export function errorResponse(status, locale = 'en') {
     status,
     headers: {
       'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
-      /* error pages carry no script: the strictest policy applies */
-      'Content-Security-Policy': "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      /* error pages run only the same-origin scene script (no inline
+         script, no network access): the strictest policy otherwise applies */
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     },
     body: errorPage(status, locale),
   }

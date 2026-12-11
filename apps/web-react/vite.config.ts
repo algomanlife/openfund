@@ -34,7 +34,18 @@ export default defineConfig(({ mode }) => ({
        root (/) for clean history-routed URLs; `vite build --mode publish`
        targets publish-openfund/ */
     outDir: mode === 'publish' ? publishDir : repoReact,
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      /* the app, and the live scene of the server-written error pages
+         (apps/backend/errors.js loads it by its fixed, revalidated name) */
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        'error-scene': fileURLToPath(new URL('./src/errorScene.ts', import.meta.url)),
+      },
+      output: {
+        entryFileNames: chunk => chunk.name === 'error-scene' ? 'assets/error-scene.js' : 'assets/[name]-[hash].js',
+      },
+    },
   },
   server: { port: 5173 }
 }))
