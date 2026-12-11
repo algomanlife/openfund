@@ -67,6 +67,21 @@ export default function TerminalShell({ product }: { product: Product }) {
     true,
   );
   const t = (fa: string, en: string) => pick(locale, fa, en);
+  /* A trader whose only accounts are challenges (no Free Trial demo account)
+     has no default account scope: /context answered with none, the pages
+     then asked for a scope they did not have and showed "Request failed",
+     and the portfolio account list was empty. With no account in the
+     address, open the trader's first live account (or the first one). */
+  useEffect(() => {
+    if (product !== "prop" || !context.data || context.data.accountRef) return;
+    const query = new URLSearchParams(search);
+    if (query.get("account")) return;
+    const own = directory.accounts.filter(account => account.product === product);
+    const first = own.find(account => ["active", "started"].includes(account.status)) || own[0];
+    if (!first) return;
+    query.set("account", first.id);
+    navigate(pathname + "?" + query, { replace: true });
+  }, [product, context.data, directory.accounts, pathname, search, navigate]);
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dirOf(locale);
@@ -261,6 +276,7 @@ export default function TerminalShell({ product }: { product: Product }) {
         refresh: () => setRevision((x) => x + 1),
         t,
         message,
+        accounts: directory.accounts,
       }}
     >
       {product === "prop" && context.data?.state?.account && <TradingBridge pricing={context.data?.pricing} accountId={context.data.accountRef}/> }
