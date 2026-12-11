@@ -18,7 +18,7 @@
  *    Responses carry composites and per-source contributions only, never
  *    provider payloads.
  */
-import { OpenOracleService, HyperliquidAdapter, GMXAdapter, DydxAdapter, LighterAdapter, PublicTransport } from '../../packages/open-oracle/src/index.mjs'
+import { OpenOracleService, HyperliquidAdapter, GMXAdapter, DydxAdapter, LighterAdapter, PublicTransport, aliasBuilderDexs } from '../../packages/open-oracle/src/index.mjs'
 
 export const PRICE_SOURCES = Object.freeze(['open-oracle', 'gains'])
 
@@ -45,8 +45,9 @@ export function createOpenOracle({ fetchImpl = fetch, logger = console } = {}) {
   return new OpenOracleService({
     logger,
     adapters: {
-      /* main perp dex only: builder dexes and spot are never joined, and skipping them keeps the request budget low */
-      hyperliquid: new HyperliquidAdapter({ transport: transport('hyperliquid'), includeBuilderDexs: false, includeSpot: false }),
+      /* main perp dex plus only the builder dexes the reviewed forex/metal aliases use (ADR 0087: `xyz`, one more
+         request per poll); other builder dexes and spot are never joined, which keeps the request budget low */
+      hyperliquid: new HyperliquidAdapter({ transport: transport('hyperliquid'), builderDexs: aliasBuilderDexs(), includeSpot: false }),
       gmx: new GMXAdapter({ transport: transport('gmx'), networks: [{ name: 'arbitrum', oracle: 'https://arbitrum-api.gmxinfra.io', api: 'https://arbitrum.gmxapi.io' }] }),
       /* dYdX v4 indexer oracle prices and Lighter index prices (both public, read-only, no keys) */
       dydx: new DydxAdapter({ transport: transport('dydx') }),

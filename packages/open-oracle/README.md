@@ -59,7 +59,9 @@ Public redistribution is disabled pending provider usage-term verification.
 
 Every discovered instrument stays visible. Unverified identities stay separate;
 a matching ticker never establishes economic equivalence. Builder perps and
-spot instruments without proven reference semantics remain ambiguous.
+spot instruments without proven reference semantics remain ambiguous, except
+the forex and metal markets named in the reviewed `SYMBOL_ALIASES` table
+(ADR 0087), which still need price confirmation.
 Receipt-only timestamps are explicit and default-ineligible. Historical provider
 OHLC remains `PROVIDER_REFERENCE`, never native Open Oracle candles. No market
 microstructure or volume is fabricated from oracle prices.

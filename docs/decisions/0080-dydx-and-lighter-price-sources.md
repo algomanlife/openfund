@@ -32,7 +32,9 @@ Neither source reports a per-market event time.
    perpetual and one active Lighter perp to a Gains crypto/USD market. The same
    10 % price-confirmation rule applies. A duplicate symbol is rejected as
    `ambiguous_unit`, and `1000X` tickers use the multiplier 0.001. Forex,
-   stocks, indices, commodities and stablecoins are still never joined.
+   stocks, indices, commodities and stablecoins are still never joined
+   (amended by [ADR 0087](0087-open-oracle-forex-and-metal-symbol-aliases.md):
+   forex and metals join through a reviewed alias table).
 3. **Timing.** Both sources use receipt timestamps, accepted for these sources only:
    - dYdX: polled every 3 s, 9 s bound, 3 s half-life;
    - Lighter: polled every 6 s, 15 s bound, 5 s half-life.

@@ -90,7 +90,8 @@ export function createProviders({ seed = 11, stepMs = 250, volatility = 0.0002, 
     'gains:/v1/arbitrum/markets': () => ({ data: markets.map((m, i) => ({ symbol: `${m.base}/USD`, base: m.base, quote: 'USD', group: m.crypto ? 'crypto' : m.group, isOpen: true, pairIndex: i, maxLeverage: m.crypto ? 150 : 50,
       funding: { openInterestLongUsd: 1000 + i, openInterestShortUsd: 900 + i, fundingRateLongHourly: 0.00001 } })) }),
     'gains:/v1/arbitrum/prices': () => ({ data: markets.map(m => ({ market: `${m.base}/USD`, mark: fixed(quote('gains', m)), index: fixed(quote('gains', m) * 1.03), updatedAt: gainsChanged.get(m.base) })) }),
-    'hyperliquid:metaAndAssetCtxs': () => snapshot('hyperliquid', () => {
+    /* builder dexes (the service polls `xyz` for forex and metal aliases, ADR 0087) list nothing in the load test */
+    'hyperliquid:metaAndAssetCtxs': body => body?.dex ? [{ universe: [] }, []] : snapshot('hyperliquid', () => {
       const list = markets.filter(m => m.hyperliquid);
       return [{ universe: list.map(m => ({ name: tickerOf('hyperliquid', m), szDecimals: 3 })) },
         list.map(m => { const p = quote('hyperliquid', m); return { oraclePx: fixed(p), markPx: fixed(p), midPx: fixed(p), prevDayPx: fixed(p * 0.99), dayNtlVlm: '1000000', openInterest: '10', funding: '0.00001' }; })];
