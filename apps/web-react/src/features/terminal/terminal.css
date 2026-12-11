@@ -359,6 +359,10 @@
   flex-wrap: wrap;
   margin: 24px 0;
 }
+/* filter controls share one row: UIkit selects and inputs are full-width by default */
+.of-terminal .of-filters > label { display: grid; gap: 6px; flex: 0 1 170px; min-width: 140px; font-size: 12px; color: var(--of-muted); }
+.of-terminal .of-filters > :is(select.uk-select, .uk-button) { width: auto; flex: 0 1 170px; min-width: 130px; }
+.of-terminal .of-filters > .uk-button { flex: 0 0 auto; margin-inline-start: auto; }
 .of-terminal .of-table-scroll {
   overflow-x: auto;
   width: 100%;

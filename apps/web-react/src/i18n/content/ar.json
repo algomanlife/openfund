@@ -5153,5 +5153,7 @@
   "PNG, JPG, WebP or GIF up to 256 KB": "PNG أو JPG أو WebP أو GIF حتى 256 كيلوبايت",
   "Understand the market,": "افهم السوق،",
   "View challenges": "عرض التحديات",
-  "then trade it": "ثم تداوله"
+  "then trade it": "ثم تداوله",
+  "Closed positions": "المراكز المغلقة",
+  "Liquidated positions": "المراكز المصفّاة"
 }

@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5568,
-    "mappedCalls": 2459,
+    "uniqueRecords": 5570,
+    "mappedCalls": 2461,
     "exceptions": 72,
     "validationFindings": 0,
     "reviewedExclusions": 50
@@ -3446,6 +3446,26 @@
           "page": "bounty",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.044aa0cf0a6bd41b",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌های بسته",
+      "en": "Closed positions",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 262,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -50776,6 +50796,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 261,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -79947,6 +79974,26 @@
           "line": 479,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a9fb79930549d117",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌های لیکوئیدشده",
+      "en": "Liquidated positions",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 263,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]

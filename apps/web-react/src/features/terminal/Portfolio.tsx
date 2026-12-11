@@ -258,9 +258,9 @@ export default function ProductPortfolio() {
               onChange={(e) => change("status", e.target.value)}
             >
               <option value="">{t("همهٔ وضعیت‌ها", "All statuses")}</option>
-              {["open", "closed", "liquidated"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
+              <option value="open">{t("پوزیشن‌های باز", "Open positions")}</option>
+              <option value="closed">{t("پوزیشن‌های بسته", "Closed positions")}</option>
+              <option value="liquidated">{t("پوزیشن‌های لیکوئیدشده", "Liquidated positions")}</option>
             </select>
             <select className="uk-select"
               aria-label={t("مرتب‌سازی", "Sort")}

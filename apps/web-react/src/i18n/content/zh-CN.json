@@ -5153,5 +5153,7 @@
   "PNG, JPG, WebP or GIF up to 256 KB": "PNG、JPG、WebP 或 GIF，最大 256 KB",
   "Understand the market,": "先读懂市场，",
   "View challenges": "查看挑战",
-  "then trade it": "再去交易"
+  "then trade it": "再去交易",
+  "Closed positions": "已平仓位",
+  "Liquidated positions": "已强平仓位"
 }
