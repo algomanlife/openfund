@@ -6,6 +6,7 @@ import type { Locale } from '../information/content'
 import { fetchCmsHome, type CmsHome } from '../../cms/client'
 import { startSolarScene, type SceneView, type SolarScene } from './solarScene'
 import { OPENFUND_PRODUCTS, productCopy, productHref, productMark, productPitch } from '../navigation/products'
+import DirArrow from '../../ui/DirArrow'
 import './home.css'
 
 /* the single shared checkout route (also used by the wallet card and the campaign page) */
@@ -144,7 +145,7 @@ function SolarGateway({ locale }: { locale: Locale }) {
         <h2>{pickRecord(locale, pitch.title)}</h2>
         <p className="solar-pitch-lead">{pickRecord(locale, pitch.lead)}</p>
         <Link className="solar-pitch-cta" to={href} data-cta={`home-product-${product.id}`}>
-          <span>{pickRecord(locale, pitch.cta)}</span><span className="solar-pitch-arrow" aria-hidden="true">{locale === 'fa' || locale === 'ar' ? '←' : '→'}</span>
+          <span>{pickRecord(locale, pitch.cta)}</span><DirArrow kind="forward" className="solar-pitch-arrow" />
         </Link>
       </section>
     })}

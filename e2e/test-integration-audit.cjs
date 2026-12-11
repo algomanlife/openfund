@@ -76,7 +76,9 @@ function check(name,value) { assert.ok(value,name); results.push(name); console.
       check(`Home ${locale} ${width}: site navigation with terminal access`,await page.locator('header #navigation').count()===1 && await page.locator('header .nav-cta').count()===1)
       const navLinks=await page.locator('header #navigation a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       check(`Home ${locale} ${width}: navigation stays localized`,navLinks.length>0&&navLinks.every(href=>!href||!href.startsWith('/')||href.startsWith(`/${locale}/`)||href==='/terminal'))
-      check(`Home ${locale} ${width}: product tiles scoped`,JSON.stringify(await page.locator('.solar-product').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))===JSON.stringify([`/${locale}/challenges`,`/${locale}/openchart`,`/${locale}/apps`,`/${locale === 'fa' ? 'fa' : 'en'}/open-bot`]))
+      check(`Home ${locale} ${width}: product tiles only change the view`,(await page.locator('.solar-product').evaluateAll(tiles=>tiles.every(t=>t.tagName==='BUTTON'&&!t.closest('a')))))
+      /* each product's copy carries the one link into it (owner request 2026-12-11) */
+      check(`Home ${locale} ${width}: product links scoped`,JSON.stringify(await page.locator('.solar-pitch-cta').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))===JSON.stringify([`/${locale}/challenges`,`/${locale}/openchart`,`/${locale}/apps`,`/${locale === 'fa' ? 'fa' : 'en'}/open-bot`]))
       check(`Home ${locale} ${width}: product tiles on one row`,await page.locator('.solar-product').evaluateAll(links=>new Set(links.map(a=>Math.round(a.getBoundingClientRect().top))).size===1))
       check(`Home ${locale} ${width}: one screen, no overflow`,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1))
       check(`Home ${locale} ${width}: scene behind the actions`,await page.locator('.solar-canvas').evaluate(el=>getComputedStyle(el).position==='absolute')&&await page.locator('.solar-actions').evaluate(el=>getComputedStyle(el).zIndex==='2'))

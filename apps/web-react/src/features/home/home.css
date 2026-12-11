@@ -125,9 +125,9 @@ html[data-theme=light] .solar-gateway .solar-pitch { color: #0b3d27; text-shadow
 }
 .solar-gateway .solar-pitch-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(130, 231, 189, .85), inset 0 1px 0 rgba(255, 255, 255, .5); }
 .solar-gateway .solar-pitch-cta:focus-visible { outline: 2px solid #f3fff9; outline-offset: 3px; }
-.solar-gateway .solar-pitch-arrow { font-family: 'Ubuntu', sans-serif; transition: transform .2s ease; }
-.solar-gateway .solar-pitch-cta:hover .solar-pitch-arrow { transform: translateX(3px); }
-html[dir=rtl] .solar-gateway .solar-pitch-cta:hover .solar-pitch-arrow { transform: translateX(-3px); }
+.solar-gateway .solar-pitch-arrow { width: 16px; height: 16px; transition: translate .2s ease; }
+.solar-gateway .solar-pitch-cta:hover .solar-pitch-arrow { translate: 3px 0; }
+.solar-gateway .solar-pitch-cta:dir(rtl):hover .solar-pitch-arrow { translate: -3px 0; }
 .solar-gateway .solar-product.is-active { background: color-mix(in srgb, var(--mint, #82e7bd) 12%, transparent); }
 html[data-theme=light] .solar-gateway .solar-pitch-lead { color: #1c5a40; }
 html[data-theme=light] .solar-gateway .solar-pitch-name { color: #12965d; }
