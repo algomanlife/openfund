@@ -115,7 +115,9 @@
 
 /* drawer (portalled to <body>) */
 .of-offcanvas.of-status-drawer { --oc-width: min(520px, 94vw); }
-.of-status-drawer .of-status-drawer-title { display: inline-flex; align-items: center; font-size: 17px; }
+/* the drawer title sits in the shared offcanvas brand slot, whose rule sets the Latin-only Ubuntu
+   logotype face and negative tracking; a service name takes the page face (Dastkhat in fa/ar) */
+.of-status-drawer .of-offcanvas-brand .of-status-drawer-title { display: inline-flex; align-items: center; font-family: inherit; font-size: 17px; letter-spacing: normal; }
 .of-status-drawer .of-status-detail { display: grid; gap: 12px; padding: 4px 20px 28px; }
 .of-status-drawer .of-status-detail h3 { margin: 10px 0 0; font-size: 14.5px; }
 .of-status-drawer .of-status-lead { margin: 0; color: var(--oc-muted); line-height: 1.8; }
