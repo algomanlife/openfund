@@ -14,10 +14,57 @@ const LEVEL_LABELS: Record<LearningPathContent['level'], ReturnType<typeof text>
   advanced: text('Advanced', 'پیشرفته'),
 }
 
-function PathCard({ path, locale }: { path: LearningPathContent; locale: Locale }) {
+/* one quiet animated mark per path (owner request 2026-12-11): the motion
+   says what the path is about; it stops for reduced motion */
+const PATH_ART: Record<string, string> = {
+  'perpetual-futures-mechanics': 'perp',
+  'leverage-and-risk': 'lever',
+  'prop-trading-explained': 'prop',
+  'trading-process-and-psychology': 'mind',
+  'on-chain-transparency': 'chain',
+}
+function PathArt({ kind }: { kind: string }) {
+  return <span className="learn-path-art" data-art={kind} aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      {kind === 'perp' && <>
+        <path className="la-soft" d="M6 32h52" />
+        <path className="la-line" d="M6 32c6-14 12-14 18 0s12 14 18 0 12-14 16-6" />
+        <circle className="la-dot la-run" r="3" ><animateMotion dur="4s" repeatCount="indefinite" path="M6 32c6-14 12-14 18 0s12 14 18 0 12-14 16-6" /></circle>
+      </>}
+      {kind === 'lever' && <>
+        <path className="la-fill la-dim" d="M32 38l-9 16h18z" />
+        <path className="la-soft" d="M8 56h48" />
+        <g className="la-tilt"><path className="la-line" d="M6 36h52" /><rect className="la-fill" x="8" y="22" width="14" height="14" rx="3" /><circle className="la-fill la-dim" cx="51" cy="31" r="5" /></g>
+      </>}
+      {kind === 'prop' && <>
+        <path className="la-soft" d="M8 54h48" />
+        <rect className="la-bar" x="12" y="40" width="9" height="14" rx="2" />
+        <rect className="la-bar" x="27" y="30" width="9" height="24" rx="2" style={{ animationDelay: '.3s' }} />
+        <rect className="la-bar" x="42" y="18" width="9" height="36" rx="2" style={{ animationDelay: '.6s' }} />
+        <path className="la-line la-flag" d="M46.5 18V7l8 3.5-8 3.5" />
+      </>}
+      {kind === 'mind' && <>
+        <circle className="la-soft" cx="32" cy="32" r="22" />
+        <circle className="la-ring" cx="32" cy="32" r="14" />
+        <circle className="la-ring" cx="32" cy="32" r="14" style={{ animationDelay: '1.2s' }} />
+        <circle className="la-dot" cx="32" cy="32" r="4" />
+        <path className="la-line" d="M32 6v8M32 50v8M6 32h8M50 32h8" />
+      </>}
+      {kind === 'chain' && <>
+        {[0, 1, 2].map(i => <rect key={i} className="la-block" x={6 + i * 20} y="24" width="14" height="16" rx="3" style={{ animationDelay: `${i * .45}s` }} />)}
+        <path className="la-line" d="M20 32h6M40 32h6" />
+      </>}
+    </svg>
+  </span>
+}
+
+function PathCard({ path, locale, index }: { path: LearningPathContent; locale: Locale; index: number }) {
   const minutes = path.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0)
   return <Link to={`/${locale}/learn/paths/${path.slug}`} className="uk-card uk-card-default uk-card-hover uk-card-body learn-path-card">
-    <span className="learn-path-eyebrow">{path.eyebrow[locale]}</span>
+    <div className="learn-path-top">
+      <PathArt kind={PATH_ART[path.slug] || ['perp', 'lever', 'prop', 'mind', 'chain'][index % 5]} />
+      <span className="learn-path-eyebrow">{path.eyebrow[locale]}</span>
+    </div>
     <h2>{path.title[locale]}</h2>
     <p>{path.summary[locale]}</p>
     <div className="learn-path-meta">
@@ -38,11 +85,11 @@ export default function Learn() {
     'The Openfund Learning Center: five learning paths from perpetual futures mechanics to on-chain transparency, a 40-term glossary and lessons that link to the calculators.',
     'مركز آموزش اوپن‌فاند: پنج مسیر یادگیری از مکانیک معاملات آنی تا شفافیت درون‌زنجیره‌ای، واژه‌نامهٔ ۴۰ اصطلاح و درس‌هایی که به محاسبه‌گرها وصل می‌شوند.')[locale]}>
     <Hero locale={locale} page="learn"
-      title={text('Learn the mechanics,', 'مکانیک را یاد بگیر،')[locale]}
-      accent={text('not the hype', 'نه شعار را')[locale]}
+      title={text('Understand the market,', 'بازار را بفهم،')[locale]}
+      accent={text('then trade it', 'بعد معامله کن')[locale]}
       intro={text(
-        'Five paths, from how a perpetual contract actually works to what on-chain transparency can and cannot prove. Every lesson states what it assumes, shows the formulas, and points at the tool that puts it into practice.',
-        'پنج مسیر، از اینکه یک قرارداد آنی واقعاً چگونه کار می‌کند تا اینکه شفافیت درون‌زنجیره‌ای چه چیزی را می‌تواند اثبات کند و چه چیزی را نه. هر درس فرض‌هایش را می‌گوید، فرمول‌ها را نشان می‌دهد و به ابزاری که آن را عملی می‌کند اشاره دارد.')[locale]}>
+        'Five short paths that take you from how a perpetual contract works to managing risk, passing a prop challenge and checking every trade on-chain. Each lesson is plain, shows its formulas and ends with a tool to try it yourself.',
+        'پنج مسیر کوتاه که از سازوکار قرارداد آنی شروع می‌شود و تا مدیریت ریسک، قبولی در چلنج پراپ و بررسی درون‌زنجیره‌ای هر معامله پیش می‌رود. هر درس ساده است، فرمول‌هایش را نشان می‌دهد و با ابزاری تمام می‌شود که خودت امتحانش کنی.')[locale]}>
       <div className="info-hero-meta">
         <span className="pill">{text('Educational, not advice', 'آموزشی، نه توصیه')[locale]}</span>
         <span>{number(library.paths.length, locale)} {text('paths', 'مسیر')[locale]}</span>
@@ -60,7 +107,7 @@ export default function Learn() {
       </aside>
 
       <div className="learn-path-grid">
-        {library.paths.map(path => <PathCard key={path.slug} path={path} locale={locale} />)}
+        {library.paths.map((path, i) => <PathCard key={path.slug} path={path} locale={locale} index={i} />)}
       </div>
 
       <section className="learn-glossary-teaser">

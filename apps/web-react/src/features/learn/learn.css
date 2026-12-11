@@ -5,6 +5,27 @@
 .information-page .learn-path-card{display:flex;flex-direction:column;gap:14px;text-decoration:none;min-width:0}
 .information-page .learn-path-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .information-page .learn-path-eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.information-page .learn-path-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+/* animated path marks */
+.information-page .learn-path-art{flex:none;display:grid;place-items:center;inline-size:64px;block-size:64px;border-radius:16px;border:1px solid color-mix(in srgb,var(--mint) 22%,var(--line));background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--mint) 16%,transparent),transparent 70%);transition:border-color .3s,transform .3s}
+.information-page .learn-path-card:hover .learn-path-art{border-color:var(--mint);transform:translateY(-2px) rotate(-2deg)}
+.information-page .learn-path-art svg{inline-size:46px;block-size:46px;overflow:visible}
+.information-page .learn-path-art :is(.la-line,.la-soft,.la-ring){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.information-page .learn-path-art .la-line{stroke:var(--mint);stroke-width:2.4}
+.information-page .learn-path-art .la-soft{stroke:color-mix(in srgb,var(--mint) 30%,transparent);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+.information-page .learn-path-art .la-dot,.information-page .learn-path-art .la-fill{fill:var(--mint)}
+.information-page .learn-path-art .la-dim{opacity:.5}
+.information-page .learn-path-art .la-tilt{transform-origin:32px 37px;animation:la-tilt 4.5s ease-in-out infinite}
+.information-page .learn-path-art .la-bar{fill:color-mix(in srgb,var(--mint) 70%,transparent);transform-box:fill-box;transform-origin:bottom;animation:la-grow 3.6s ease-in-out infinite}
+.information-page .learn-path-art .la-flag{transform-box:fill-box;transform-origin:left bottom;animation:la-wave 1.8s ease-in-out infinite}
+.information-page .learn-path-art .la-ring{stroke:var(--mint);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:la-ping 2.4s ease-out infinite}
+.information-page .learn-path-art .la-block{fill:none;stroke:var(--mint);stroke-width:2;animation:la-block 2.7s ease-in-out infinite}
+@keyframes la-tilt{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes la-grow{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes la-wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-8deg)}}
+@keyframes la-ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes la-block{0%,100%{fill:transparent}35%,55%{fill:color-mix(in srgb,var(--mint) 45%,transparent)}}
+@media (prefers-reduced-motion:reduce){.information-page .learn-path-art *{animation:none!important}.information-page .learn-path-art .la-run{display:none}}
 .information-page .learn-path-card h2{font-size:22px;font-weight:500;line-height:1.6;letter-spacing:normal;margin:0}
 .information-page .learn-path-card p{font-size:12.5px;line-height:2.1;color:var(--body);margin:0;flex:1}
 .information-page .learn-path-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
