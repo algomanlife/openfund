@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Link,
   Outlet,
@@ -78,6 +78,24 @@ export default function TerminalShell({ product }: { product: Product }) {
       window.dispatchEvent(new Event("of-language"));
     }
   }, [locale, pathname, search]);
+  /* The website pages hoist the legacy landing sheets (legacy/style.css and
+     legacy/wallet.css, InformationShell <link precedence>) and React keeps
+     them after a client-side move into the terminal. Their element rules
+     (summary, button and select fonts and sizes) then restyled the header
+     account switch and the symbol tabs until a reload. The terminal never
+     loads them on a direct visit, so it switches them off while it is
+     mounted and back on when the visitor leaves. */
+  useLayoutEffect(() => {
+    const LEAKED = /\/legacy\/(style|wallet)\.css(\?|$)/;
+    const off = new Set<HTMLLinkElement>();
+    const sweep = () => document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach(link => {
+      if (LEAKED.test(link.href) && !link.disabled) { link.disabled = true; off.add(link); }
+    });
+    sweep();
+    const late = new MutationObserver(sweep);
+    late.observe(document.head, { childList: true });
+    return () => { late.disconnect(); off.forEach(link => { link.disabled = false; }); };
+  }, []);
   useEffect(() => {
     const sync = () => setTheme(currentTheme());
     const observer = new MutationObserver(sync);
