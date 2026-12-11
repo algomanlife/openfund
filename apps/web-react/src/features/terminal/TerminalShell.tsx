@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Link,
   Outlet,
@@ -67,6 +67,21 @@ export default function TerminalShell({ product }: { product: Product }) {
     true,
   );
   const t = (fa: string, en: string) => pick(locale, fa, en);
+  /* A trader whose only accounts are challenges (no Free Trial demo account)
+     has no default account scope: /context answered with none, the pages
+     then asked for a scope they did not have and showed "Request failed",
+     and the portfolio account list was empty. With no account in the
+     address, open the trader's first live account (or the first one). */
+  useEffect(() => {
+    if (product !== "prop" || !context.data || context.data.accountRef) return;
+    const query = new URLSearchParams(search);
+    if (query.get("account")) return;
+    const own = directory.accounts.filter(account => account.product === product);
+    const first = own.find(account => ["active", "started"].includes(account.status)) || own[0];
+    if (!first) return;
+    query.set("account", first.id);
+    navigate(pathname + "?" + query, { replace: true });
+  }, [product, context.data, directory.accounts, pathname, search, navigate]);
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dirOf(locale);
@@ -78,6 +93,24 @@ export default function TerminalShell({ product }: { product: Product }) {
       window.dispatchEvent(new Event("of-language"));
     }
   }, [locale, pathname, search]);
+  /* The website pages hoist the legacy landing sheets (legacy/style.css and
+     legacy/wallet.css, InformationShell <link precedence>) and React keeps
+     them after a client-side move into the terminal. Their element rules
+     (summary, button and select fonts and sizes) then restyled the header
+     account switch and the symbol tabs until a reload. The terminal never
+     loads them on a direct visit, so it switches them off while it is
+     mounted and back on when the visitor leaves. */
+  useLayoutEffect(() => {
+    const LEAKED = /\/legacy\/(style|wallet)\.css(\?|$)/;
+    const off = new Set<HTMLLinkElement>();
+    const sweep = () => document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach(link => {
+      if (LEAKED.test(link.href) && !link.disabled) { link.disabled = true; off.add(link); }
+    });
+    sweep();
+    const late = new MutationObserver(sweep);
+    late.observe(document.head, { childList: true });
+    return () => { late.disconnect(); off.forEach(link => { link.disabled = false; }); };
+  }, []);
   useEffect(() => {
     const sync = () => setTheme(currentTheme());
     const observer = new MutationObserver(sync);
@@ -243,6 +276,7 @@ export default function TerminalShell({ product }: { product: Product }) {
         refresh: () => setRevision((x) => x + 1),
         t,
         message,
+        accounts: directory.accounts,
       }}
     >
       {product === "prop" && context.data?.state?.account && <TradingBridge pricing={context.data?.pricing} accountId={context.data.accountRef}/> }

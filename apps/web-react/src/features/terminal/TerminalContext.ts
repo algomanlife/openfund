@@ -7,6 +7,8 @@ type Context = {
   refresh: () => void;
   t: (fa: string, en: string) => string;
   message: (key: string) => string;
+  /** every account of the signed-in trader (GET /accounts), all products */
+  accounts: any[];
 };
 export const TerminalContext = createContext<Context>(null!);
 export const useTerminal = () => useContext(TerminalContext);

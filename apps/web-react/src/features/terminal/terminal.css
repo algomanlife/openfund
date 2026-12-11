@@ -359,6 +359,10 @@
   flex-wrap: wrap;
   margin: 24px 0;
 }
+/* filter controls share one row: UIkit selects and inputs are full-width by default */
+.of-terminal .of-filters > label { display: grid; gap: 6px; flex: 0 1 170px; min-width: 140px; font-size: 12px; color: var(--of-muted); }
+.of-terminal .of-filters > :is(select.uk-select, .uk-button) { width: auto; flex: 0 1 170px; min-width: 130px; }
+.of-terminal .of-filters > .uk-button { flex: 0 0 auto; margin-inline-start: auto; }
 .of-terminal .of-table-scroll {
   overflow-x: auto;
   width: 100%;
@@ -704,7 +708,37 @@ html[data-theme="light"] body:has(.of-terminal) {
 }
 .of-account-card-heading h3 {
   margin: 0;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
 }
+/* the account glyph breathes: a trial's gift lifts, a challenge's cup glints */
+.of-account-card .of-account-glyph svg { animation: of-glyph-lift 3.6s ease-in-out infinite; transform-origin: 50% 80%; }
+.of-account-card .of-account-glyph[data-kind="challenge"] svg { animation-name: of-glyph-glint; }
+.of-account-card:hover .of-account-glyph svg { animation-duration: 1.6s; }
+@keyframes of-glyph-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px) rotate(-4deg); } }
+@keyframes of-glyph-glint { 0%, 100% { transform: rotate(0); filter: none; } 45% { transform: rotate(-6deg); } 55% { transform: rotate(5deg); filter: drop-shadow(0 0 3px var(--of-mint)); } }
+/* account insight: balance path and the record's key figures */
+.of-account-insight { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: stretch; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--of-line); }
+.of-account-chart { display: grid; gap: 6px; min-width: 0; }
+.of-account-chart > span, .of-account-chart small { font-size: 11px; color: var(--of-muted); }
+.of-account-spark { display: block; inline-size: 100%; block-size: 64px; overflow: visible; }
+.of-account-spark.is-empty { block-size: 64px; border-radius: 8px; background: repeating-linear-gradient(90deg, transparent 0 10px, color-mix(in srgb, var(--of-line) 60%, transparent) 10px 11px); }
+.of-account-spark-base { stroke: var(--of-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; vector-effect: non-scaling-stroke; }
+.of-account-spark-line { fill: none; stroke: var(--of-mint); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: of-spark-draw 1.2s ease-out forwards; }
+.of-account-spark[data-tone="neg"] .of-account-spark-line { stroke: var(--of-red, #ef6b6b); }
+.of-account-spark-fill { fill: color-mix(in srgb, var(--of-mint) 12%, transparent); }
+.of-account-spark[data-tone="neg"] .of-account-spark-fill { fill: color-mix(in srgb, var(--of-red, #ef6b6b) 12%, transparent); }
+@keyframes of-spark-draw { to { stroke-dashoffset: 0; } }
+.of-account-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-content: center; }
+.of-account-facts li { display: grid; gap: 2px; min-width: 0; }
+.of-account-facts span { font-size: 11px; color: var(--of-muted); }
+.of-account-facts b { font-size: 15px; font-variant-numeric: tabular-nums; text-align: start; }
+@media (max-width: 720px) { .of-account-insight { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .of-account-card .of-account-glyph svg, .of-account-spark-line { animation: none; stroke-dashoffset: 0; } }
 .of-account-id {
   display: block;
   color: var(--of-muted);
@@ -1020,6 +1054,22 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-dashboard-workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
 .of-dashboard-accounts,.of-dashboard-content{min-width:0}
 .of-dashboard-content{display:flex;flex-direction:column;gap:12px}
+.of-dashboard-accounts{display:flex;flex-direction:column;gap:12px}
+/* the standing "buy a challenge" card under the account cards */
+.of-buy-challenge{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1px dashed color-mix(in srgb,var(--of-mint) 45%,var(--of-line));border-radius:10px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--of-mint) 9%,var(--of-panel)),var(--of-panel));color:var(--of-ink,inherit);text-decoration:none;overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+.of-buy-challenge:hover,.of-buy-challenge:focus-visible{border-style:solid;border-color:var(--of-mint);color:var(--of-ink,inherit);text-decoration:none;transform:translateY(-1px)}
+.of-buy-challenge:focus-visible{outline:2px solid var(--of-mint);outline-offset:2px}
+.of-buy-challenge-icon{flex:none;display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:10px;color:var(--of-mint);background:color-mix(in srgb,var(--of-mint) 14%,transparent);animation:of-buy-glow 3.2s ease-in-out infinite}
+.of-buy-challenge-text{display:grid;gap:3px;min-inline-size:0;flex:1}
+.of-buy-challenge-text b{font-size:13px}
+.of-buy-challenge-text small{font-size:11px;color:var(--of-muted);line-height:1.5}
+.of-buy-challenge-arrow{flex:none;inline-size:16px;block-size:16px;color:var(--of-mint)}
+@keyframes of-buy-glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--of-mint) 0%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--of-mint) 10%,transparent)}}
+.of-dashboard-skeleton{block-size:220px;border-radius:10px;border:1px solid var(--of-line);background:linear-gradient(100deg,var(--of-panel) 30%,color-mix(in srgb,var(--of-mint) 6%,var(--of-panel)) 50%,var(--of-panel) 70%) 0 0/200% 100%;animation:of-skeleton 1.4s linear infinite}
+@keyframes of-skeleton{to{background-position:-200% 0}}
+.of-dashboard-loading{display:flex;align-items:center;gap:10px}
+@media (prefers-reduced-motion: reduce){.of-buy-challenge-icon,.of-dashboard-skeleton{animation:none}.of-buy-challenge{transition:none}}
 .of-dashboard-content>.of-metrics{margin:0}
 .of-dashboard-content:only-child{grid-column:1/-1}
 .of-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}

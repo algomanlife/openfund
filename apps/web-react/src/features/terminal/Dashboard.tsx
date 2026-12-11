@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { JournalAnalytics } from "./JournalAnalytics";
-import { AccountCards, AccountLinks, useAccounts } from "./Accounts";
+import { AccountCards, AccountLinks, statusLabel, useAccounts } from "./Accounts";
 import { ChallengePanel } from "./ChallengePanel";
 import { TrialActivation } from "./TrialActivation";
 import { ChainRecords } from "./ChainRecords";
@@ -29,11 +29,20 @@ export function ProductDashboard() {
   /* ADR 0062: no account is created at sign-in. A Prop trader without a
      running account (no Free Trial, no challenge in progress) is offered the
      Free Trial and the challenge checkout here. */
+  /* until the account list answers, show its place instead of the account
+     dashboard: a trader with no account saw the empty dashboard for a few
+     seconds before the Free Trial and checkout offer replaced it */
+  if (product === "prop" && !directory.loaded && !directory.error)
+    return <div className="of-dashboard-workspace" aria-busy="true">
+      <aside className="of-dashboard-accounts"><div className="of-dashboard-skeleton" /></aside>
+      <div className="of-dashboard-content"><p role="status" className="uk-card uk-card-default uk-card-body of-panel of-dashboard-loading">
+        <span className="uk-spinner" aria-hidden="true" />{t("در حال دریافت حساب‌ها…", "Loading your accounts…")}</p></div>
+    </div>;
   const propAccounts = directory.accounts.filter(account => account.product === "prop");
   const running = propAccounts.some(account => !account.readOnly);
   if (product === "prop" && directory.loaded && !directory.error && !selected) {
     return <div className="of-dashboard-workspace">
-      {propAccounts.length > 0 && <aside className="of-dashboard-accounts"><AccountCards compact /></aside>}
+      {propAccounts.length > 0 && <aside className="of-dashboard-accounts"><AccountCards compact /><BuyChallengeCard /></aside>}
       <div className="of-dashboard-content">{running
         ? <p role="status" className="uk-card uk-card-default uk-card-body of-panel">{t("در حال دریافت حساب…", "Loading account…")}</p>
         : <TrialActivation />}</div>
@@ -43,7 +52,7 @@ export function ProductDashboard() {
   const a = overview.data?.account;
   const positions = context?.state?.positions || [];
   return <div className="of-dashboard-workspace">
-    <aside className="of-dashboard-accounts"><AccountCards compact selectedId={selected?.id} /></aside>
+    <aside className="of-dashboard-accounts"><AccountCards compact selectedId={selected?.id} />{product === "prop" && <BuyChallengeCard />}</aside>
     <div className="of-dashboard-content">
       <section className="uk-card uk-card-default uk-card-body of-dashboard-heading of-panel">
         <div><span className="of-eyebrow">{t("حساب فعال", "Active account")}</span>
@@ -75,7 +84,7 @@ export function ProductDashboard() {
           <section className="uk-card uk-card-default uk-card-body of-panel">
             <h2>{t("وضعیت حساب و ریسک", "Account status & risk")}</h2>
             <dl className="of-dashboard-values">
-              <div><dt>{t("وضعیت", "Status")}</dt><dd>{a?.status || selected?.status || "—"}</dd></div>
+              <div><dt>{t("وضعیت", "Status")}</dt><dd>{a?.status || selected?.status ? statusLabel(a?.status || selected?.status, t) : "—"}</dd></div>
               <div><dt>{t("مارجین مصرف‌شده", "Used margin")}</dt><dd dir="ltr">{money(a?.usedMargin)} {unit}</dd></div>
               <div><dt>{t("مارجین آزاد", "Free margin")}</dt><dd dir="ltr">{money(a?.freeMargin)} {unit}</dd></div>
               <div><dt>{t("افت روزانهٔ ثبت‌شده", "Observed daily drawdown")}</dt><dd dir="ltr">{money(context?.state?.account?.risk?.daily_drawdown)} {unit}</dd></div>
@@ -112,4 +121,20 @@ export function CapabilityPage() {
       <p>{message("unsupported")}</p>
     </div>
   );
+}
+
+/* a standing offer under the trader's accounts (owner request 2026-12-11):
+   another challenge is one step away from the dashboard */
+function BuyChallengeCard() {
+  const { locale, t } = useTerminal();
+  return <Link className="of-buy-challenge" to={`/${locale}/checkout`} data-cta="dashboard-buy-challenge">
+    <span className="of-buy-challenge-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z M8 6H5a3 3 0 0 0 3 3 M16 6h3a3 3 0 0 1-3 3 M12 12v4 M8.5 20h7 M10 16h4l.5 4h-5l.5-4Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" /></svg>
+    </span>
+    <span className="of-buy-challenge-text">
+      <b>{t("خرید چلنج جدید", "Buy a new challenge")}</b>
+      <small>{t("اندازهٔ حساب و مدل ارزیابی را انتخاب کنید.", "Choose your account size and evaluation model.")}</small>
+    </span>
+    <DirArrow kind="forward" className="of-buy-challenge-arrow" />
+  </Link>;
 }

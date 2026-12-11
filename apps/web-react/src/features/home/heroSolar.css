@@ -1,0 +1,23 @@
+/* Challenges hero background: the home solar system, dimmed. The middle of
+   the hero (headline, intro, actions) is masked down to a faint view, the
+   bottom fades into the page, and the whole layer stays under the copy. */
+.hero > canvas.hero-solar {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: -96px; left: 50%; transform: translateX(-50%);
+  width: 100vw; height: 940px; max-width: none;
+  opacity: 0; transition: opacity 1.8s ease;
+  -webkit-mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.06) 0%, rgba(0,0,0,.35) 60%, #000 100%), linear-gradient(#000 62%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.06) 0%, rgba(0,0,0,.35) 60%, #000 100%), linear-gradient(#000 62%, transparent 98%);
+  mask-composite: intersect;
+}
+.hero > canvas.hero-solar.is-on { opacity: .42; }
+/* light theme: no scene, the page canvas stays exact white */
+html[data-theme='light'] .hero > canvas.hero-solar, .hero > canvas.hero-solar[hidden] { display: none; }
+@media (max-width: 700px) {
+  .hero > canvas.hero-solar { top: -70px; height: 820px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 30% at 50% 40%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.3) 60%, #000 100%), linear-gradient(#000 60%, transparent 98%);
+    mask-image: radial-gradient(ellipse 60% 30% at 50% 40%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.3) 60%, #000 100%), linear-gradient(#000 60%, transparent 98%); }
+  .hero > canvas.hero-solar.is-on { opacity: .36; }
+}
+@media (prefers-reduced-motion: reduce) { .hero > canvas.hero-solar { transition: none; } }

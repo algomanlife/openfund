@@ -1,7 +1,8 @@
 import { intlLocale } from '../../i18n/locales'
 import { Curve, PnlCalendar } from "./Analytics";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { accountName, shortId } from "./Accounts";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
@@ -10,7 +11,7 @@ import { Metric } from "./Metric";
 import GainsPortfolio from "./GainsPortfolio";
 import DirArrow from '../../ui/DirArrow'
 export default function ProductPortfolio() {
-  const { product, locale, context, t, message } = useTerminal(),
+  const { product, locale, context, t, message, accounts } = useTerminal(),
     session = useSession(),
     [tab, setTab] = useState("positions"),
     [filter, setFilter] = useState({
@@ -65,6 +66,12 @@ export default function ProductPortfolio() {
     setPage(0);
     setDetail(null);
   };
+  const where = useLocation(), go = useNavigate();
+  const listed = (accounts || []).filter((a: any) => a.product === product);
+  /* the scoped account is listed even before the directory answers */
+  const choices = context?.accountRef && !listed.some((a: any) => a.id === context.accountRef)
+    ? [...listed, { id: context.accountRef, name: context.accounts?.[0]?.type === "free_demo" ? t("حساب تمرینی", "Practice account") : context.accountRef }]
+    : listed;
   if (!signed) return <AccessGate />;
   if (product === "perpetual") return <GainsPortfolio />;
   const data = overview.data,
@@ -130,20 +137,23 @@ export default function ProductPortfolio() {
       <div className="of-account-bar">
         <label>
           {t("حساب", "Account")}{" "}
+          {/* every account of this product, by name; choosing one moves the
+              whole terminal to it (?account=), as the header switch does */}
           <select className="uk-select"
             aria-label={t("انتخاب حساب", "Account selection")}
             value={context?.accountRef || ""}
-            onChange={() => {
-              setPage(0);
-              setRevision((x) => x + 1);
+            onChange={(event) => {
+              const query = new URLSearchParams(where.search);
+              query.set("account", event.target.value);
+              query.delete("trade"); query.delete("transaction");
+              setPage(0); setDetail(null);
+              go(where.pathname + "?" + query);
             }}
           >
-            {context?.accounts.map((a: any) => (
+            {!context?.accountRef && <option value="">{t("انتخاب حساب", "Choose account")}</option>}
+            {choices.map((a: any) => (
               <option key={a.id} value={a.id}>
-                {a.type === "free_demo"
-                  ? t("حساب تمرینی", "Practice account")
-                  : t("کیف پول", "Wallet")}{" "}
-                · {a.id}
+                {accountName(a.name, locale === "fa")} · {shortId(a.id)}
               </option>
             ))}
           </select>
@@ -248,9 +258,9 @@ export default function ProductPortfolio() {
               onChange={(e) => change("status", e.target.value)}
             >
               <option value="">{t("همهٔ وضعیت‌ها", "All statuses")}</option>
-              {["open", "closed", "liquidated"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
+              <option value="open">{t("پوزیشن‌های باز", "Open positions")}</option>
+              <option value="closed">{t("پوزیشن‌های بسته", "Closed positions")}</option>
+              <option value="liquidated">{t("پوزیشن‌های لیکوئیدشده", "Liquidated positions")}</option>
             </select>
             <select className="uk-select"
               aria-label={t("مرتب‌سازی", "Sort")}

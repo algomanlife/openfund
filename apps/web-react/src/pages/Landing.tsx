@@ -10,6 +10,7 @@ import '../features/home/platform-orbs.css'
 import landingBody from './landing-body.html?raw'
 import { withBrandWordmark } from '../brand/wordmark'
 import { mountHeroJourney } from '../features/home/heroJourney'
+import { mountHeroSolar } from '../features/home/heroSolar'
 import { RainbowConnect } from '../wallet/RainbowConnect'
 import { legacyStylesheet, versioned } from '../config/legacyAssets'
 import ChallengeWalletPanel from '../wallet/ChallengeWalletPanel'
@@ -268,6 +269,11 @@ export default function Landing() {
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>('.hero-product')
     return hero ? mountHeroJourney(hero) : undefined
+  }, [])
+  /* hero background: a calm view of the home solar system */
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>('section.hero#top')
+    return hero ? mountHeroSolar(hero) : undefined
   }, [])
   useEffect(() => {
     const pageRoot = document.getElementById('builder')

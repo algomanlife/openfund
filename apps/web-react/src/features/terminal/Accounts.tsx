@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { backendUrl, useSession } from "../../session/useOpenfundSession";
 import { useTerminal } from "./TerminalContext";
-import { money, route } from "./model";
+import { api, money, route } from "./model";
 import DirArrow from '../../ui/DirArrow'
 import { anchorMenu, detailsPopover, registerPopover } from "./popovers";
 export function useAccounts() {
@@ -137,7 +137,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                   ? "M2 6h12v8H2zM1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5"
                   : "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5"} /></svg>
               </span>
-              <h3>{a.name}</h3>
+              <h3 title={a.name}>{accountName(a.name, locale === "fa")}</h3>
               <span className="uk-label of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
             </div>
             <bdi className="of-account-id" title={a.id}>{a.id.length > 14 ? `${a.id.slice(0, 8)}…${a.id.slice(-4)}` : a.id}</bdi>
@@ -200,6 +200,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                 )}
               </small>
             )}
+            {!compact && <AccountInsight account={a} />}
             {a.unavailableReason && (
               <p className="of-muted">{a.unavailableReason}</p>
             )}
@@ -246,11 +247,11 @@ function AccountGlyph({ account }: { account: any }) {
 }
 const balanceText = (a: any) => a?.balance == null ? "—" : `${money(a.balance)} ${a.currency || ""}`.trim();
 /* plan names are stored as "fa — en"; the switch shows the reader's half */
-const accountName = (name: string, persian: boolean) => {
+export const accountName = (name: string, persian: boolean) => {
   const parts = String(name || "").split(" — ").map(part => part.trim());
   return parts.length === 2 && parts[0] && parts[1] ? parts[persian ? 0 : 1] : name;
 };
-const shortId = (id: string) => id.length > 14 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;
+export const shortId = (id: string) => id.length > 14 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;
 
 /* The header's active-account switch (owner report on 0.14.0: the native
    select cut the name off and showed only a bare id). A <details> menu shares
@@ -329,5 +330,79 @@ export function HeaderAccountSwitch({ accounts, selectedRef, signedIn, hrefFor, 
         </Link>
       </div>
     </details>
+  );
+}
+
+/* ---- account insight (owner request 2026-12-11) --------------------------
+   The full account cards (the Accounts section) add the account's own
+   record: its balance line from the ledger, trades, win rate, the deepest
+   realized drawdown, trading days and, for a challenge, its stage and the
+   days left. Every figure comes from the account's /overview; nothing is
+   estimated, and a figure the record does not have yet shows a dash. */
+function useAccountOverview(account: any) {
+  const { product } = useTerminal();
+  const [state, setState] = useState<{ id: string; data: any; failed: boolean }>({ id: "", data: null, failed: false });
+  const id = account?.id, scoped = account?.product === "prop" && !!(account?.type === "free_trial" || account?.tradingAccountId);
+  useEffect(() => {
+    if (!id || !scoped) return;
+    const ctrl = new AbortController();
+    api(product, "/overview", { signal: ctrl.signal }, id)
+      .then(data => { if (!ctrl.signal.aborted) setState({ id, data, failed: false }); })
+      .catch(() => { if (!ctrl.signal.aborted) setState({ id, data: null, failed: true }); });
+    return () => ctrl.abort();
+  }, [product, id, scoped]);
+  return state.id === id ? state : { id, data: null, failed: false };
+}
+
+function Sparkline({ points, start }: { points: number[]; start: number | null }) {
+  const W = 240, H = 56, pad = 4;
+  /* one point (the opening balance) or none draws the flat starting line */
+  const values = points.length > 1 ? points : points.length === 1 ? [start ?? points[0], points[0]] : start != null ? [start, start] : [];
+  if (values.length < 2) return <div className="of-account-spark is-empty" aria-hidden="true" />;
+  const all = start != null ? [...values, start] : values;
+  /* a flat record sits mid-height, not on the floor */
+  const flat = Math.max(...all) === Math.min(...all), pad2 = Math.abs(all[0]) * .01 || 1;
+  const lo = Math.min(...all) - (flat ? pad2 : 0), hi = Math.max(...all) + (flat ? pad2 : 0), span = hi - lo;
+  const x = (i: number) => pad + (i / (values.length - 1)) * (W - pad * 2);
+  const y = (v: number) => H - pad - ((v - lo) / span) * (H - pad * 2);
+  const line = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const last = values[values.length - 1], tone = start == null || last >= start ? "pos" : "neg";
+  return (
+    <svg className="of-account-spark" data-tone={tone} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      {start != null && <line x1={pad} x2={W - pad} y1={y(start)} y2={y(start)} className="of-account-spark-base" />}
+      <path d={`${line} L${x(values.length - 1).toFixed(1)} ${H} L${x(0).toFixed(1)} ${H} Z`} className="of-account-spark-fill" />
+      <path d={line} className="of-account-spark-line" pathLength={1} />
+    </svg>
+  );
+}
+
+function AccountInsight({ account }: { account: any }) {
+  const { t, locale } = useTerminal();
+  const { data, failed } = useAccountOverview(account);
+  const start = account.startingBalance != null ? Number(account.startingBalance) : data?.account?.initialBalance ?? null;
+  const points = (data?.balanceCurve || []).map((p: any) => Number(p.cumNetPnl)).filter(Number.isFinite);
+  const m = data?.metrics, dd = data?.drawdown;
+  const daysLeft = account.expiresAt ? Math.max(0, Math.ceil((new Date(account.expiresAt).getTime() - Date.now()) / 86400000)) : null;
+  const num = (v: unknown, digits = 0) => v == null || !Number.isFinite(Number(v)) ? "—" : new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: digits }).format(Number(v));
+  const pct = (v: unknown) => v == null || !Number.isFinite(Number(v)) ? "—" : `${num(Number(v) * 100, 1)}%`;
+  const facts: [string, string][] = [
+    [t("معاملات", "Trades"), num(m?.trades ?? data?.account?.totalTrades)],
+    [t("نرخ برد", "Win rate"), m?.trades ? pct(m?.winRate) : "—"],
+    [t("بیشترین افت", "Max drawdown"), dd?.maxDrawdownPct != null ? pct(dd.maxDrawdownPct) : "—"],
+    [t("روزهای معاملاتی", "Trading days"), data ? num((data.daily || []).length) : "—"],
+  ];
+  if (account.type === "challenge" && account.phases) facts.push([t("مرحله", "Stage"), `${num(account.stage || 1)} / ${num(account.phases)}`]);
+  if (daysLeft != null) facts.push([t("روزهای باقی‌مانده", "Days left"), num(daysLeft)]);
+  return (
+    <div className="of-account-insight" aria-busy={!data && !failed}>
+      <div className="of-account-chart">
+        <span>{t("مسیر موجودی", "Balance path")}</span>
+        <Sparkline points={points} start={start} />
+        {data && points.length < 2 && <small>{t("هنوز معامله‌ای بسته نشده است.", "No closed trade yet.")}</small>}
+      </div>
+      <ul className="of-account-facts">
+        {facts.map(([label, value]) => <li key={label}><span>{label}</span><b><bdi dir="ltr">{value}</bdi></b></li>)}
+      </ul>
+    </div>
   );
 }

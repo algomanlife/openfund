@@ -140,3 +140,25 @@
   .information-page .of-status-live .of-status-spark { grid-column: 1 / -1; }
   .of-status-drawer .of-status-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* narrow screens (2026-12-11): grid children default to their content
+   width, so the Open Oracle tables pushed the whole page past the viewport.
+   Every grid child may shrink; the tables scroll inside their card. */
+.information-page .of-status > *,
+.information-page :is(.of-status-oracle, .of-status-oracle-grid, .of-status-group, .of-status-list) > * { min-width: 0; max-width: 100%; }
+.information-page .of-status .uk-overflow-auto { max-width: 100%; -webkit-overflow-scrolling: touch; }
+@media (max-width: 760px) {
+  .information-page .of-status-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .information-page .of-status-summary .of-stat > strong { font-size: 22px; }
+  .information-page .of-status-summary .of-stat small { overflow-wrap: anywhere; }
+  .information-page .of-status-item { padding: 16px 14px 12px; }
+  .information-page .of-status-head { flex-wrap: wrap; }
+  .information-page .of-status-state { max-inline-size: none; justify-items: start; text-align: start; }
+  .information-page .of-status-toolbar .of-tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; }
+  .information-page .of-status-overall { padding: 10px 14px; justify-content: center; text-align: center; }
+  .information-page .of-status-oracle .uk-card-body { padding: 16px 14px; }
+  .information-page .of-status-incidents .of-status-outcome { margin-inline-start: 0; }
+}
+@media (max-width: 380px) {
+  .information-page .of-status-summary { grid-template-columns: minmax(0, 1fr); }
+}
