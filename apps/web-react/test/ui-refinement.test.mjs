@@ -302,7 +302,7 @@ test('the public header measures real widths instead of a fixed English-length b
 
 test('Home is the one-screen solar gateway with the hero line and the four product tiles', () => {
   const home = src('features/home/Home.tsx'), css = src('features/home/home.css')
-  assert.match(home, /startSolarScene\(element, \{ still: reduced\.matches, theme: current, anchor, logoSrc \}\)/)
+  assert.match(home, /startSolarScene\(element, \{ still: reduced\.matches, theme: current, anchor, logoSrc, copySide: /)
   /* owner request 2026-12-08: the products as app tiles; the sound toggle stays */
   assert.match(home, /OPENFUND_PRODUCTS\.map\(product =>/)
   assert.match(home, /<img src=\{productMark\(product\.id\)\}/)

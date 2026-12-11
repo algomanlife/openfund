@@ -58,7 +58,9 @@ html.of-gateway-locked.has-bitpin-ticker body { padding-bottom: 0; }
 .solar-gateway .solar-product {
   /* sized by the longest name ("Openfund Prop"), never narrower than the icon row */
   display: grid; justify-items: center; gap: 6px; width: auto; min-width: clamp(68px, 8vw, 92px);
-  padding: 6px 8px 4px; border-radius: 18px; text-decoration: none; color: #e6fff3;
+  padding: 6px 8px 4px; border: 0; border-radius: 18px; background: transparent; font: inherit; text-decoration: none; color: #e6fff3; cursor: default;
+  /* a UIkit button (docs/design/UIKIT.md) in the tile's own look */
+  min-height: 0; line-height: normal; text-transform: none; letter-spacing: normal; vertical-align: top; box-shadow: none;
   transition: transform .18s ease, background .18s ease;
 }
 /* the mark has its own rounded square; a mint halo lifts it on hover */
@@ -90,6 +92,49 @@ html:is([lang=fa], [lang=ar]) .solar-gateway .solar-hero { font-family: var(--ds
 html[data-theme=light] .solar-gateway .solar-hero { color: #0b3d27; text-shadow: 0 1px 14px rgba(255, 255, 255, .85); }
 html[data-theme=light] .solar-gateway .solar-hero p { color: #1c5a40; }
 html[data-theme=light] .solar-gateway .solar-hero p span:last-child { color: #12965d; }
+/* product copy (owner request 2026-12-11): each product's headline, one
+   line and its button take the hero's place while its tile is hovered */
+.solar-gateway .solar-hero-home, .solar-gateway .solar-pitch { transition: opacity .55s ease, transform .7s cubic-bezier(.2, .7, .2, 1), filter .55s ease; }
+.solar-gateway .solar-hero[data-active]:not([data-active=home]) .solar-hero-home { opacity: 0; transform: translateY(-10px); filter: blur(6px); }
+.solar-gateway .solar-pitch {
+  /* the reading side of the screen (right in Persian and Arabic, left
+     otherwise); the camera keeps the product's subject on the other side */
+  position: absolute; z-index: 2; inset-inline-start: clamp(24px, 6vw, 110px); top: 45%; width: min(600px, 44vw);
+  text-align: start; color: #f3fff9; text-shadow: 0 2px 18px rgba(2, 10, 6, .65), 0 0 2px rgba(2, 10, 6, .5);
+  opacity: 0; transform: translateY(calc(-50% + 12px)); filter: blur(6px); pointer-events: none;
+}
+/* a soft shade behind the copy keeps it readable over passing planets */
+.solar-gateway .solar-pitch::before { content: ''; position: absolute; z-index: -1; inset: -18% -14%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(3, 12, 8, .55), rgba(3, 12, 8, .28) 60%, transparent); }
+html[data-theme=light] .solar-gateway .solar-pitch::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .6), rgba(255, 255, 255, .3) 60%, transparent); }
+html:is([lang=fa], [lang=ar]) .solar-gateway .solar-pitch { font-family: var(--ds-font-persian, 'Dastkhat', 'Ubuntu', sans-serif); }
+html[data-theme=light] .solar-gateway .solar-pitch { color: #0b3d27; text-shadow: 0 1px 14px rgba(255, 255, 255, .85); }
+/* tall screens: the copy at the top, the subject below it */
+@media (max-aspect-ratio: 1/1) {
+  .solar-gateway .solar-pitch { inset-inline: 0; margin-inline: auto; top: clamp(14px, 6vh, 64px); width: auto; max-width: 560px; padding-inline: 20px; text-align: center; transform: translateY(12px); }
+}
+.solar-gateway .solar-pitch.is-on { opacity: 1; transform: translateY(-50%); filter: none; pointer-events: auto; transition-delay: .12s; }
+@media (max-aspect-ratio: 1/1) { .solar-gateway .solar-pitch.is-on { transform: none; } }
+.solar-gateway .solar-pitch-name { margin: 0 0 clamp(4px, 1vh, 10px); font-family: 'Ubuntu', sans-serif; font-size: clamp(11px, 1vw, 13px); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--mint, #82e7bd); }
+.solar-gateway .solar-pitch h2 { margin: 0; text-wrap: balance; font-size: clamp(24px, 2.9vw, 42px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.solar-gateway .solar-pitch-lead { margin: clamp(10px, 1.6vh, 16px) 0 0; font-size: clamp(14px, 1.45vw, 19px); line-height: 1.75; color: #c9f5df; }
+.solar-gateway .solar-pitch-cta {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(12px, 2.4vh, 24px);
+  min-height: 46px; padding: 0 22px 0 24px; border-radius: 999px; text-decoration: none; text-shadow: none;
+  font-size: clamp(14px, 1.1vw, 16px); font-weight: 700; color: #04150d;
+  background: linear-gradient(180deg, #a6f3d2, var(--mint, #82e7bd)); box-shadow: 0 12px 30px -12px rgba(130, 231, 189, .7), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.solar-gateway .solar-pitch-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(130, 231, 189, .85), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.solar-gateway .solar-pitch-cta:focus-visible { outline: 2px solid #f3fff9; outline-offset: 3px; }
+.solar-gateway .solar-pitch-arrow { width: 16px; height: 16px; transition: translate .2s ease; }
+.solar-gateway .solar-pitch-cta:hover .solar-pitch-arrow { translate: 3px 0; }
+.solar-gateway .solar-pitch-cta:dir(rtl):hover .solar-pitch-arrow { translate: -3px 0; }
+.solar-gateway .solar-product.is-active { background: color-mix(in srgb, var(--mint, #82e7bd) 12%, transparent); }
+html[data-theme=light] .solar-gateway .solar-pitch-lead { color: #1c5a40; }
+html[data-theme=light] .solar-gateway .solar-pitch-name { color: #12965d; }
+@media (max-height: 520px) { .solar-gateway .solar-pitch-lead { display: none; } .solar-gateway .solar-pitch h2 { font-size: clamp(18px, 3vw, 26px); } }
+@media (prefers-reduced-motion: reduce) { .solar-gateway .solar-hero-home, .solar-gateway .solar-pitch { transition: opacity .2s linear; filter: none !important; } }
 @keyframes solar-hero-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 @media (max-height: 520px) { .solar-gateway .solar-hero p { display: none; } .solar-gateway .solar-hero h1 { font-size: clamp(18px, 3vw, 26px); } }
 /* phones: the four tiles keep one row; the sound toggle sits above it */

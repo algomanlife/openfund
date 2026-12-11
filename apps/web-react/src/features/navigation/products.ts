@@ -24,6 +24,33 @@ export const OPENFUND_PRODUCTS: readonly OpenfundProduct[] = [
   { id: 'open-bot', name: 'Open Bot', route: 'open-bot', bilingual: true, description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
 ]
 
+/* the home gateway's copy for each product, shown while its tile is
+   hovered or focused (owner request 2026-12-11): a headline, one line on
+   what it does, and the call to its landing page. Plain statements of what
+   each product is; no figures, partners or promises of returns. */
+export const productPitch: Record<OpenfundProduct['id'], Record<'title' | 'lead' | 'cta', ReturnType<typeof text>>> = {
+  'openfund-prop': {
+    title: text('Pass the challenge. Earn a funded account.', 'چلنج را پاس کن، حساب فاند بگیر.'),
+    lead: text('Transparent prop trading challenges with clear rules, in a simulated environment: your path from evaluation to a funded account.', 'چلنج‌های شفاف پراپ تریدینگ با قوانین روشن در محیط شبیه‌سازی‌شده؛ مسیر تو از ارزیابی تا حساب فاند.'),
+    cta: text('Explore the challenges', 'مشاهدهٔ چلنج‌ها'),
+  },
+  'open-chart': {
+    title: text('Read every market at a glance.', 'همهٔ بازارها را در یک نگاه بخوان.'),
+    lead: text('Professional charts with symbol tabs: free, in your browser, with no sign-up.', 'نمودار حرفه‌ای با تب نمادها؛ رایگان، در مرورگر و بدون ثبت‌نام.'),
+    cta: text('Open the chart', 'باز کردن نمودار'),
+  },
+  'open-trade': {
+    title: text('Your trading desk, on your desktop.', 'میز معامله‌گری تو، روی دسکتاپ.'),
+    lead: text('The Openfund trading app for desktop: one focused workspace for the way you trade.', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ؛ یک فضای کاری متمرکز برای سبک معامله‌گری تو.'),
+    cta: text('Get the app', 'دریافت اپلیکیشن'),
+  },
+  'open-bot': {
+    title: text('Let your strategy do the trading.', 'بگذار استراتژی‌ات معامله کند.'),
+    lead: text('Automated trading on decentralized exchanges: your rules, carried out automatically.', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز؛ قوانین تو، به‌صورت خودکار اجرا می‌شود.'),
+    cta: text('Discover Open Bot', 'آشنایی با اوپن بات'),
+  },
+}
+
 export const productCopy = {
   menu: text('Openfund products', 'محصولات اوپن‌فاند'),
   soon: text('Soon', 'به‌زودی'),

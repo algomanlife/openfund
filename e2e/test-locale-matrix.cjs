@@ -192,7 +192,8 @@ function leaks(locale, texts) {
   await page.goto(`${BASE}/ru/perpetual/trade`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(4000)
   check('direct entry ru Perpetual stays on Perpetual', new URL(page.url()).pathname === '/ru/perpetual/trade', page.url())
   await page.goto(`${BASE}/ru/home`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(2500)
-  check('ru Home shows the four product tiles', await page.locator('.solar-actions a[href="/ru/challenges"]').count() === 1 && await page.locator('.solar-actions a[href="/ru/openchart"]').count() === 1 && await page.locator('.solar-actions a[href="/ru/apps"]').count() === 1 && await page.locator('.solar-actions a[href="/en/open-bot"]').count() === 1)
+  /* the tiles only turn the view; each product's copy carries its localized link (owner request 2026-12-11) */
+  check('ru Home shows the four product tiles', await page.locator('.solar-actions .solar-product').count() === 4 && await page.locator('.solar-pitch-cta[href="/ru/challenges"]').count() === 1 && await page.locator('.solar-pitch-cta[href="/ru/openchart"]').count() === 1 && await page.locator('.solar-pitch-cta[href="/ru/apps"]').count() === 1 && await page.locator('.solar-pitch-cta[href="/en/open-bot"]').count() === 1)
   await context.close()
   }
 

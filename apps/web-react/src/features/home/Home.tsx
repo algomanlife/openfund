@@ -4,8 +4,9 @@ import { Link, useParams } from 'react-router-dom'
 import InformationShell from '../information/InformationShell'
 import type { Locale } from '../information/content'
 import { fetchCmsHome, type CmsHome } from '../../cms/client'
-import { startSolarScene } from './solarScene'
-import { OPENFUND_PRODUCTS, productCopy, productHref, productMark } from '../navigation/products'
+import { startSolarScene, type SceneView, type SolarScene } from './solarScene'
+import { OPENFUND_PRODUCTS, productCopy, productHref, productMark, productPitch } from '../navigation/products'
+import DirArrow from '../../ui/DirArrow'
 import './home.css'
 
 /* the single shared checkout route (also used by the wallet card and the campaign page) */
@@ -36,6 +37,24 @@ export default function Home() {
 function SolarGateway({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  /* the running scene and the camera view its product tiles ask for */
+  const scene = useRef<SolarScene | null>(null)
+  const view = useRef<SceneView>('home')
+  const [active, setActive] = useState<SceneView>('home')
+  const leaving = useRef<number | undefined>(undefined)
+  const showView = (next: SceneView) => {
+    clearTimeout(leaving.current)
+    view.current = next; scene.current?.setView(next); setActive(next)
+  }
+  /* the product stays on screen while the pointer travels up to its
+     button; it returns home a moment after leaving the tiles and the copy */
+  const stay = () => clearTimeout(leaving.current)
+  const leave = () => { clearTimeout(leaving.current); leaving.current = window.setTimeout(() => showView('home'), 1800) }
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') showView('home') }
+    addEventListener('keydown', onKey)
+    return () => { removeEventListener('keydown', onKey); clearTimeout(leaving.current) }
+  }, [])
 
   /* one screen: the stage spans from the bottom of the header (and the
      announcement bar above it) to the top of the fixed price strip */
@@ -89,14 +108,19 @@ function SolarGateway({ locale }: { locale: Locale }) {
       return { x: box.width / 2, y: (hero.bottom + actions.top) / 2 - box.top, room: Math.max(0, actions.top - hero.bottom) }
     }
     const logoSrc = `${import.meta.env.BASE_URL}assets/mark-mint.svg`
-    const start = () => startSolarScene(element, { still: reduced.matches, theme: current, anchor, logoSrc })
+    const start = () => {
+      const next = startSolarScene(element, { still: reduced.matches, theme: current, anchor, logoSrc, copySide: getComputedStyle(element).direction === 'rtl' ? 'right' : 'left' })
+      next.setView(view.current)
+      scene.current = next
+      return next
+    }
     let current = theme()
     let stop = start()
     const restart = () => { current = theme(); stop(); stop = start() }
     const themeWatch = new MutationObserver(() => { if (theme() !== current) restart() })
     themeWatch.observe(html, { attributes: true, attributeFilter: ['data-theme'] })
     reduced.addEventListener('change', restart)
-    return () => { themeWatch.disconnect(); reduced.removeEventListener('change', restart); stop() }
+    return () => { themeWatch.disconnect(); reduced.removeEventListener('change', restart); stop(); scene.current = null }
   }, [])
 
   return <div id="top" ref={stage} className="home-gateway solar-gateway">
@@ -104,21 +128,44 @@ function SolarGateway({ locale }: { locale: Locale }) {
     {/* miniature look: the near and far parts of the scene fall out of focus */}
     <div className="solar-focus solar-focus-top" aria-hidden="true" />
     <div className="solar-focus solar-focus-bottom" aria-hidden="true" />
-    <div className="solar-hero">
-      <h1>{pick(locale, 'داستان معامله‌گری تو از اینجا شروع خواهد شد…', 'Your trading story starts here…')}</h1>
-      <p><span>{pick(locale, 'همهٔ بازارها در کنار تمام ابزارها', 'Every market alongside every tool')}</span>
-        <span>{pick(locale, 'همه و همه در یک پلتفرم', 'All of it on one platform')}</span></p>
+    <div className="solar-hero" data-active={active}>
+      <div className="solar-hero-home" aria-hidden={active !== 'home'}>
+        <h1>{pick(locale, 'داستان معامله‌گری تو از اینجا شروع خواهد شد…', 'Your trading story starts here…')}</h1>
+        <p><span>{pick(locale, 'همهٔ بازارها در کنار تمام ابزارها', 'Every market alongside every tool')}</span>
+          <span>{pick(locale, 'همه و همه در یک پلتفرم', 'All of it on one platform')}</span></p>
+      </div>
     </div>
+    {/* each product's copy and the one way into it: its landing page */}
+    {OPENFUND_PRODUCTS.map(product => {
+      const href = productHref(product, locale), pitch = productPitch[product.id], on = active === product.id
+      if (!href) return null
+      return <section key={product.id} id={`solar-pitch-${product.id}`} className={`solar-pitch${on ? ' is-on' : ''}`}
+          aria-hidden={!on} inert={!on} onPointerEnter={stay} onPointerLeave={leave}>
+        <p className="solar-pitch-name"><span dir="ltr">{product.name}</span></p>
+        <h2>{pickRecord(locale, pitch.title)}</h2>
+        <p className="solar-pitch-lead">{pickRecord(locale, pitch.lead)}</p>
+        <Link className="solar-pitch-cta" to={href} data-cta={`home-product-${product.id}`}>
+          <span>{pickRecord(locale, pitch.cta)}</span><DirArrow kind="forward" className="solar-pitch-arrow" />
+        </Link>
+      </section>
+    })}
     <nav className="solar-actions solar-products" aria-label={pickRecord(locale, productCopy.menu)}>
-      <ul className="solar-product-row">
+      {/* the camera returns home only when the pointer or focus leaves the
+          whole row, never in the gaps between tiles */}
+      <ul className="solar-product-row" onPointerEnter={stay} onPointerLeave={leave}>
         {OPENFUND_PRODUCTS.map(product => {
           const href = productHref(product, locale)
           if (!href) return null
           return <li key={product.id}>
-            <Link className="solar-product" to={href} data-cta={`home-product-${product.id}`} title={pickRecord(locale, product.description)}>
+            {/* the tiles only turn the camera and bring up the product's copy
+                (hover, focus, or a tap on touch screens); the way in is the
+                button under that copy, or the products menu in the header */}
+            <button type="button" className={`uk-button solar-product${active === product.id ? ' is-active' : ''}`} aria-pressed={active === product.id}
+              aria-controls={`solar-pitch-${product.id}`} data-cta={`home-product-view-${product.id}`}
+              onPointerEnter={() => showView(product.id)} onFocus={() => showView(product.id)} onClick={() => showView(product.id)}>
               <img src={productMark(product.id)} width="72" height="72" alt="" />
               <span dir="ltr">{product.name}</span>
-            </Link>
+            </button>
           </li>
         })}
       </ul>

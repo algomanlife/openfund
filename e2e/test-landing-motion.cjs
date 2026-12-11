@@ -101,8 +101,13 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     const q1 = await digest(quiet); await quiet.waitForTimeout(900); const q2 = await digest(quiet);
     check('reduced motion draws one still frame', q1.lit > 20 && q1.sum === q2.sum);
     await still.close();
-    for (const [selector,target] of [['.solar-product[data-cta="home-product-openfund-prop"]',/\/fa\/challenges$/],['.solar-product[data-cta="home-product-open-chart"]',/\/fa\/openchart$/],['.solar-product[data-cta="home-product-open-bot"]',/\/fa\/open-bot$/]]) {
-      await page.goto(BASE+'/fa/home'); await page.locator(selector).click(); await page.waitForURL(target);
+    /* a tile only turns the camera and shows its product's copy; the button
+       under the copy opens the product (owner request 2026-12-11) */
+    for (const [id,target] of [['openfund-prop',/\/fa\/challenges$/],['open-chart',/\/fa\/openchart$/],['open-bot',/\/fa\/open-bot$/]]) {
+      const selector = `.solar-pitch-cta[data-cta="home-product-${id}"]`
+      await page.goto(BASE+'/fa/home'); await page.locator(`.solar-product[data-cta="home-product-view-${id}"]`).click()
+      check(`${id}: the tile stays on the gateway`, /\/fa\/home$/.test(page.url()) && await page.locator(`#solar-pitch-${id}.is-on`).count()===1)
+      await page.locator(selector).click(); await page.waitForURL(target);
       check(`${selector} opens ${target}`, target.test(page.url()));
       /* the URL changes before a lazy route has rendered: wait for the gateway to unmount */
       const unlocked = await page.waitForFunction(()=>!document.documentElement.classList.contains('of-gateway-locked'), null, {timeout:10000}).then(()=>true, ()=>false);
@@ -115,7 +120,7 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     await toggleLanguage(page); await page.waitForFunction(()=>document.documentElement.lang==='fa'); await page.locator('.solar-gateway').waitFor();
     check('language round trip returns the Persian gateway', page.url().includes('/fa/home'));
     const touch = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); await fixture(touch);
-    const mobile = await touch.newPage(); await mobile.goto(BASE+'/fa/home'); await mobile.locator('.solar-product[data-cta="home-product-openfund-prop"]').tap(); await mobile.waitForURL(/\/fa\/challenges$/);
+    const mobile = await touch.newPage(); await mobile.goto(BASE+'/fa/home'); await mobile.locator('.solar-product[data-cta="home-product-view-openfund-prop"]').tap(); await mobile.locator('.solar-pitch-cta[data-cta="home-product-openfund-prop"]').tap(); await mobile.waitForURL(/\/fa\/challenges$/);
     check('touch opens the Prop product', /\/fa\/challenges$/.test(mobile.url()));
     await touch.close();
     check('no browser exceptions',errors.length===0);
