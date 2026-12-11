@@ -8,7 +8,7 @@
       "icon": "candles",
       "href": "docs/trading/TERMINAL.md",
       "items": [
-        "Dashboard, accounts, balances and challenge progress",
+        "Dashboard, accounts, balances and challenge progress; a standing buy-challenge card and an account panel with copyable identity",
         "Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates",
         "Market, limit and stop orders with risk preview",
         "Chart protection: SL/TP handles and P/L zones",
@@ -29,7 +29,8 @@
         "Net PnL, win rate, profit factor, drawdown",
         "Edge Score v2 and calendar performance",
         "Account-scoped notes with safe import",
-        "Errors in plain Persian or English sentences, never raw API codes"
+        "Errors in plain Persian or English sentences, never raw API codes",
+        "Account cards with the balance path, win rate, drawdown, trading days and days left from each account's own record"
       ]
     },
     {
@@ -99,7 +100,7 @@
       "icon": "school",
       "href": "docs/website/WEBSITE_EXPANSION.md",
       "items": [
-        "Learning paths and lessons",
+        "Learning paths and lessons, each path with an animated mark",
         "Searchable glossary",
         "FAQ hub, rulebook and whitepaper",
         "Tools link to the matching lessons"
