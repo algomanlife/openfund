@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.15.1 — 2026-12-11
+
+- **Release summary.** A fix release on 0.15.0: the status page detail drawer title now uses the page face (Dastkhat in fa/ar), and a failed payment watcher scan logs its whole cause (error name, HTTP status, RPC code, provider message) with every URL cut to its origin. Tag `v0.15.1` at 610e5a2, published and deployed 2026-12-11 (release run https://github.com/algomanlife/openfund/actions/runs/48735099702).
 - Payment watcher logs (owner request 2026-12-11): a failed scan logged only the first line of the error, cut at 40 characters ("chain 10: JSON is not a valid request ob"), so the cause of the long-running RPC outage could not be read from the logs. Each failure now also writes one `payment_watcher_scan_failed` line with the chain and the whole cause: error name, HTTP status, RPC code and the provider's message. Every URL in it is cut to its origin, so an RPC API key in the path or query is never logged or stored in `payment_monitor_cursors.last_error`.
 - Status page: the detail drawer title (a service name) used the Latin-only Ubuntu logotype face of the shared offcanvas brand slot, so Persian and Arabic names fell back to a system font. It now takes the page face (Dastkhat in fa/ar) with normal tracking; the route audit checks the title face against the drawer face in en and fa.
 
