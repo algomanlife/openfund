@@ -59,6 +59,8 @@ html.of-gateway-locked.has-bitpin-ticker body { padding-bottom: 0; }
   /* sized by the longest name ("Openfund Prop"), never narrower than the icon row */
   display: grid; justify-items: center; gap: 6px; width: auto; min-width: clamp(68px, 8vw, 92px);
   padding: 6px 8px 4px; border: 0; border-radius: 18px; background: transparent; font: inherit; text-decoration: none; color: #e6fff3; cursor: default;
+  /* a UIkit button (docs/design/UIKIT.md) in the tile's own look */
+  min-height: 0; line-height: normal; text-transform: none; letter-spacing: normal; vertical-align: top; box-shadow: none;
   transition: transform .18s ease, background .18s ease;
 }
 /* the mark has its own rounded square; a mint halo lifts it on hover */

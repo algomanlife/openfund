@@ -160,7 +160,7 @@ function SolarGateway({ locale }: { locale: Locale }) {
             {/* the tiles only turn the camera and bring up the product's copy
                 (hover, focus, or a tap on touch screens); the way in is the
                 button under that copy, or the products menu in the header */}
-            <button type="button" className={`solar-product${active === product.id ? ' is-active' : ''}`} aria-pressed={active === product.id}
+            <button type="button" className={`uk-button solar-product${active === product.id ? ' is-active' : ''}`} aria-pressed={active === product.id}
               aria-controls={`solar-pitch-${product.id}`} data-cta={`home-product-view-${product.id}`}
               onPointerEnter={() => showView(product.id)} onFocus={() => showView(product.id)} onClick={() => showView(product.id)}>
               <img src={productMark(product.id)} width="72" height="72" alt="" />
