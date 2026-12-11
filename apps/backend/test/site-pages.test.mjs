@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, offersFromPlans, wantsDocument } from '../site-pages.js'
+import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, offersFromPlans, wantsDocument, errorResponse } from '../site-pages.js'
 import { errorPage, ERROR_STATUSES } from '../errors.js'
 import { PUBLIC_SITE_ROUTES, SITE_LOCALES, localesFor } from '../seo.js'
 
@@ -109,17 +109,29 @@ test('Product offers come from paid, non-lab plan prices', () => {
   assert.equal(offersFromPlans([]), null)
 })
 
-test('error pages: real status text in the solar theme, no script, links back into the site', () => {
+test('error pages: real status text in the solar theme, only the same-origin scene script, links back into the site', () => {
   for (const status of ERROR_STATUSES) for (const locale of ['fa', 'en', 'ru']) {
     const html = errorPage(status, locale)
     assert.ok(html.includes(`<p class="code">${status}</p>`), `${status}`)
-    assert.ok(!/<script/i.test(html), 'no script')
+    /* one script, the live scene by its fixed same-origin path; no inline script */
+    assert.deepEqual([...html.matchAll(/<script\b[^>]*>([^<]*)<\/script>/gi)].map(m => [m[0].match(/src="([^"]+)"/)?.[1], m[1]]), [['/assets/error-scene.js', '']], 'only the scene script')
+    assert.match(html, /<canvas class="scene-live"><\/canvas>/)
+    assert.match(html, /solar-scene-still\.webp/, 'the still frame stays as the fallback')
     assert.match(html, /<meta name="robots" content="noindex">/)
-    assert.ok(html.includes(`href="/${locale}/home"`), `${status} ${locale} home link`)
+    assert.ok(html.includes(`href="/${locale}/home"`), `${status} ${locale} home link (the logo)`)
+    for (const page of ['challenges', 'openchart', 'apps', 'contact']) assert.ok(html.includes(`href="/${locale}/${page}"`), `${status} ${locale} ${page}`)
+    assert.ok(html.includes(`href="/${locale === 'fa' ? 'fa' : 'en'}/open-bot"`), `${status} ${locale} Open Bot`)
+    assert.match(html, /<img src="\/assets\/mark-mint\.svg"/)
     assert.match(html, /prefers-reduced-motion/)
   }
   assert.match(errorPage(404, 'fa'), /<html lang="fa" dir="rtl">/)
   assert.match(errorPage(999, 'en'), /<p class="code">500<\/p>/)
+  /* the error policy admits only same-origin script files: no inline script, eval or network */
+  const csp = errorResponse(404, 'en').headers['Content-Security-Policy']
+  assert.match(csp, /default-src 'none'/)
+  assert.match(csp, /script-src 'self';/)
+  assert.ok(!/unsafe-inline'[^;]*;[^;]*$/.test(csp.split('script-src')[1].split(';')[0]) && !/script-src[^;]*unsafe/.test(csp), 'no unsafe script source')
+  assert.ok(!/connect-src/.test(csp), 'no network access')
 })
 
 test('the catalog covers exactly the public routes and locales', () => {
