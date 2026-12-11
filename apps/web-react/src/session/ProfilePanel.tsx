@@ -217,7 +217,7 @@ export function ProfilePanel(props: {
         <div className="of-profile-actions">
           {/* Perpetual is hidden from the interface while the product is inactive */}
           {(['prop'] as const).map(product => <a key={product} className="uk-button uk-button-primary button"
-            href={`/${locale}/${product}/dashboard`} onClick={onClose}>{product === 'prop' ? t('ورود به داشبورد پراپ', 'Open Prop dashboard') : 'Openfund Perpetual'} <DirArrow kind="external" />
+            href={`/${locale}/${product}/dashboard`} onClick={onClose}>Openfund {product === 'prop' ? 'Prop' : 'Perpetual'} <DirArrow kind="external" />
           </a>)}
           <button className="uk-button uk-button-default button danger" onClick={onLogout}>
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 3H3.5v10h3M10 5l3 3-3 3M13 8H6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>

@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5570,
-    "mappedCalls": 2461,
+    "uniqueRecords": 5569,
+    "mappedCalls": 2460,
     "exceptions": 72,
     "validationFindings": 0,
-    "reviewedExclusions": 50
+    "reviewedExclusions": 51
   },
   "editorial": {
     "locales": [
@@ -63213,26 +63213,6 @@
       ]
     },
     {
-      "key": "react.8741435fbba296c7",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "ورود به داشبورد پراپ",
-      "en": "Open Prop dashboard",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 220,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.87487d14d63ef7c2",
       "namespace": "react",
       "area": "Website",
@@ -120380,6 +120360,14 @@
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
       "expression": "pick(locale, fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/session/ProfilePanel.tsx",
+      "line": 220,
+      "page": "global",
+      "route": "/:locale/*",
+      "reason": "language-neutral-brand-or-identifier",
+      "text": "Openfund"
     },
     {
       "component": "apps/web-react/src/trading/TradingBridge.tsx",

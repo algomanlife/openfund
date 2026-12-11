@@ -2425,7 +2425,6 @@
 "Open Oracle price",
 "Open Oracle, Openfund’s own price service, combines Gains, Hyperliquid, GMX, dYdX and Lighter prices into one composite per market and streams it from our servers; Gains Network supplies market metadata. Vela displays charts. Market prices are not evidence of orders being executed on-chain.",
 "Open Positions",
-"Open Prop dashboard",
 "Open Telegram",
 "Open Trade 0.0.4 is an unsigned, experimental beta published on GitHub. Check the SHA-256 checksum before installing; your operating system will warn because the build is not signed.",
 "Open Trade connects to the accounts you already use on the website, with your wallet.",
