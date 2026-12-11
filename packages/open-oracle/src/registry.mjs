@@ -24,7 +24,9 @@ export class MarketRegistry {
     const key = `${source}:${sourceId}`;
     const { rule, member } = this.members.get(key) ?? {};
     const multiplier = member?.priceMultiplier ?? '1';
-    const compatible = rule && rule.quoteAsset === metadata.quoteAsset && (member?.sourceUnit ?? rule.unit) === metadata.unit && metadata.semantics === 'UNDERLYING_REFERENCE';
+    // An alias member (ADR 0087) carries its venue's own quote label (`sourceQuote`, possibly null), as it carries `sourceUnit`.
+    const quote = member && Object.hasOwn(member, 'sourceQuote') ? member.sourceQuote : rule?.quoteAsset;
+    const compatible = rule && quote === metadata.quoteAsset && (member?.sourceUnit ?? rule.unit) === metadata.unit && metadata.semantics === 'UNDERLYING_REFERENCE';
     const id = compatible ? rule.canonicalId : `${source}:${hash(sourceId)}`;
     if (!this.entries.has(id) && this.entries.size >= this.maxMarkets) throw new Error('registry_capacity');
     const status = compatible ? 'VERIFIED_EQUIVALENCE' : metadata.identityVerified ? 'SOURCE_SCOPED' : 'AMBIGUOUS';
