@@ -15,6 +15,7 @@
  * their paths bend around it. */
 
 import { BlackHole, type BlackHoleLayout } from './blackHole'
+import { ORBITS, YEAR_SECONDS, keplerRate, planetPolar, yearsSinceJ2000 } from './orbits'
 import { drawCraft, type CraftKind } from './spacecraft'
 
 export interface SolarSceneOptions {
@@ -28,12 +29,31 @@ export interface SolarSceneOptions {
   anchor?: () => { x: number; y: number; room: number } | null
   /** the Openfund mark at the bottom of the black hole */
   logoSrc?: string
+  /** the side of a wide screen where the page shows a product's copy; the
+   *  product views keep their subject on the other side */
+  copySide?: 'left' | 'right'
 }
 
+/** a camera view: home, or one per product, shown while its tile is hovered */
+export type SceneView = 'home' | 'openfund-prop' | 'open-chart' | 'open-trade' | 'open-bot'
+
+/** a running scene: call it to stop; setView moves the camera */
+export type SolarScene = (() => void) & { setView: (view: SceneView) => void }
+
+/* where the camera stands, in CSS px: the sun's place and size, the disc
+   radius, the viewing angle (k: squash, phi: roll), the planet scale, how
+   fast the camera circles the system and how much of the black hole shows */
+interface Camera { sx: number; sy: number; R: number; k: number; phi: number; sunR: number; P: number; spinRate: number; hole: number }
+/** a camera that follows a planet: its index and where it sits on screen */
+interface Track { planet: number; fx: number; fy: number }
+
+/* seconds for a cinematic move between two views */
+const MOVE = 1.6
+const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
+
 interface Planet {
-  orbit: number      // orbit radius, fraction of disc radius
+  orbit: number      // mean orbit radius, fraction of disc radius
   size: number       // radius, fraction of the planet scale
-  phase: number      // starting angle (rad)
   colors: [string, string, string] // light, base, dark
   bands?: string[]   // gas giant bands
   ring?: boolean
@@ -41,24 +61,20 @@ interface Planet {
 }
 
 /* angles: 0 is "toward the right of the screen" in the disc plane; a positive
-   angle moves toward the viewer. Planets start scattered around their orbits
-   (owner request 2026-11-28: never in one row) and pass at their own pace. */
-/* The sun sits on the screen edge, so half of every orbit is off screen.
-   Inner orbits are faster (ω ∝ r^-½, gentler than Kepler's r^-1.5) so
-   planets keep crossing the visible half. Radians per second at radius 1. */
-const ORBIT_SPEED = .025
-/* rocks stream visibly faster than the planets around them */
-const ROCK_SPEED = 2.6
-
+   angle moves toward the viewer. Every planet follows its real orbit
+   (orbits.ts: Kepler's equation on the J2000 elements), standing where it
+   really is today; one Earth year passes every YEAR_SECONDS. The system is
+   turned once, at the start, so the home view shows as many planets as it
+   can; nothing else about their places is arranged. */
 const PLANETS: Planet[] = [
-  { orbit: .19, size: .0075, phase: 2.4, colors: ['#d9d2c6', '#9a9085', '#3b352f'] },
-  { orbit: .245, size: .0115, phase: -1.1, colors: ['#fff0c8', '#e0b878', '#6d4f25'] },
-  { orbit: .305, size: .0125, phase: .7, colors: ['#bfe8ff', '#3f8fd0', '#123257'], spots: '#5fae6a' },
-  { orbit: .365, size: .0095, phase: 3.9, colors: ['#ffc7a3', '#c8643a', '#4f1e10'] },
-  { orbit: .55, size: .042, phase: -.45, colors: ['#fff1dc', '#d9b48c', '#5b3d22'], bands: ['#b5835a', '#efd8b8', '#a06f48', '#f4e2c6', '#c79a72'] },
-  { orbit: .69, size: .034, phase: 1.35, colors: ['#fff3d6', '#dcbf8a', '#5e4624'], bands: ['#c9a46c', '#f1deb4', '#b8915c'], ring: true },
-  { orbit: .83, size: .019, phase: -2.2, colors: ['#e6fbff', '#8fd3df', '#24545e'] },
-  { orbit: .955, size: .0185, phase: .15, colors: ['#cfe3ff', '#3f6fd6', '#13255c'] },
+  { orbit: ORBITS[0].display, size: ORBITS[0].size, colors: ['#d9d2c6', '#9a9085', '#3b352f'] },
+  { orbit: ORBITS[1].display, size: ORBITS[1].size, colors: ['#fff0c8', '#e0b878', '#6d4f25'] },
+  { orbit: ORBITS[2].display, size: ORBITS[2].size, colors: ['#bfe8ff', '#3f8fd0', '#123257'], spots: '#5fae6a' },
+  { orbit: ORBITS[3].display, size: ORBITS[3].size, colors: ['#ffc7a3', '#c8643a', '#4f1e10'] },
+  { orbit: ORBITS[4].display, size: ORBITS[4].size, colors: ['#fff1dc', '#d9b48c', '#5b3d22'], bands: ['#b5835a', '#efd8b8', '#a06f48', '#f4e2c6', '#c79a72'] },
+  { orbit: ORBITS[5].display, size: ORBITS[5].size, colors: ['#fff3d6', '#dcbf8a', '#5e4624'], bands: ['#c9a46c', '#f1deb4', '#b8915c'], ring: true },
+  { orbit: ORBITS[6].display, size: ORBITS[6].size, colors: ['#e6fbff', '#8fd3df', '#24545e'] },
+  { orbit: ORBITS[7].display, size: ORBITS[7].size, colors: ['#cfe3ff', '#3f6fd6', '#13255c'] },
 ]
 
 /* mulberry32: deterministic noise so every visit draws the same disc */
@@ -187,24 +203,14 @@ function makeRocks(): Rock[] {
       for (let k = 0; k < pts; k++) shape.push(.65 + rand() * .45)
       const r = rMin + rand() * (rMax - rMin)
       const size = sMin + rand() * (sMax - sMin)
-      rocks.push({ r, a: rand() * Math.PI * 2, size, base: size, shape, tone: rand(), speed: .6 + rand() * 1.1, born: -1e9 })
+      /* speed: Kepler's law for its radius, within a few percent (eccentricity) */
+      rocks.push({ r, a: rand() * Math.PI * 2, size, base: size, shape, tone: rand(), speed: .94 + rand() * .12, born: -1e9 })
     }
   }
   add(.41, .49, 130, .0018, .0055)  // the belt between Mars and Jupiter
   add(.18, 1.02, 70, .0016, .0065)  // strays across the disc
+  add(.6, 1.04, 26, .0055, .009)    // a few larger bodies out past Jupiter
   return rocks
-}
-
-interface Debris { x: number; y: number; size: number; shape: number[]; tone: number; drift: number; phase: number }
-function makeDebris(): Debris[] {
-  const rand = rng(4242), out: Debris[] = []
-  for (let i = 0; i < 16; i++) {
-    const shape: number[] = []
-    for (let k = 0; k < 7; k++) shape.push(.6 + rand() * .5)
-    /* below the disc, nearer the viewer: larger and later blurred */
-    out.push({ x: rand(), y: .66 + rand() * .3, size: .004 + rand() * .007, shape, tone: rand(), drift: (rand() - .5) * .004, phase: rand() * 6.28 })
-  }
-  return out
 }
 
 /* Spacecraft crossing the system in the disc plane: probes drift outward
@@ -241,6 +247,9 @@ interface Shard { r: number; a: number; vr: number; va: number; size: number; sh
 /* the flash and dust puff of an impact, in disc coordinates */
 interface Impact { r: number; a: number; speed: number; born: number; size: number }
 
+/* the dust rings that turn separately, as fractions of the disc radius */
+const DUST_RINGS: [number, number][] = [[0, .22], [.22, .34], [.34, .5], [.5, .7], [.7, 1.01]]
+
 /** an object the black hole has caught: its place on the spiral, in shadow radii */
 interface Capture { r: number; th: number; t: number; trail: { x: number; y: number }[] }
 
@@ -254,14 +263,81 @@ function rockPath(g: CanvasRenderingContext2D, x: number, y: number, s: number, 
   g.closePath()
 }
 
-export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOptions = {}): () => void {
+/** The one free choice in placing the planets: where the camera stands
+ *  around the system. The home view shows the half of the disc to the right
+ *  of the sun; pick the turn that shows the most planets there (larger ones
+ *  count more) without any two overlapping on screen. */
+function frameTurn(years: number) {
+  const now = ORBITS.map(o => planetPolar(o, years))
+  let best = 0, bestScore = -Infinity
+  for (let step = 0; step < 120; step++) {
+    const turn = step / 120 * Math.PI * 2
+    const seen = now.map((p, i) => ({ x: p.r * Math.cos(p.a + turn), y: p.r * Math.sin(p.a + turn) * .25, s: ORBITS[i].size }))
+    let score = 0
+    seen.forEach((p, i) => {
+      /* on screen: right of the sun and not hidden under the hero copy */
+      if (p.x > .08 && p.x < .98) score += 1 + p.s * 40
+      /* not behind the black hole, which sits mid-screen on the near side */
+      if (Math.hypot(p.x - .5, (p.y - .03) / .25) < .14) score -= 3
+      for (let j = 0; j < i; j++) {
+        const q = seen[j]
+        if (Math.hypot(p.x - q.x, p.y - q.y) < (p.s + q.s) * 3) score -= 2
+      }
+    })
+    if (score > bestScore) { bestScore = score; best = turn }
+  }
+  return best
+}
+
+/** the camera of a view for a W×H stage (owner request 2026-12-11). On a
+ *  wide screen the product views put their subject on the left, clear of the
+ *  product copy on the right; `mirror` swaps the sides. */
+function cameraFor(view: SceneView, W: number, H: number, mirror = false): Camera & { track?: Track } {
+  const portrait = H > W
+  const deg = Math.PI / 180
+  const side = (x: number) => portrait ? x : mirror ? 1 - x : x
+  if (view === 'openfund-prop') {
+    /* the star seen from low on the disc: the planets in front of it throw
+       long shadows toward the viewer */
+    const R = portrait ? H * .62 : Math.max(W * .62, H * 1.1)
+    return { sx: W * side(portrait ? .5 : .33), sy: H * (portrait ? .6 : .55), R, k: portrait ? .3 : .24, phi: 0,
+      sunR: Math.min(W * (portrait ? .14 : .065), H * .11), P: Math.min(R, H * 1.25), spinRate: 0, hole: 0 }
+  }
+  if (view === 'open-chart') {
+    /* from high above: the orbits open into rings, like the lines of a chart */
+    const R = portrait ? Math.min(W * .46, H * .3) : Math.min(W * .3, H * .44 / .7), k = portrait ? .62 : .7
+    return { sx: W * side(portrait ? .5 : .32), sy: H * (portrait ? .64 : .54), R, k, phi: 0, sunR: Math.min(W, H) * .05, P: R * 1.15, spinRate: .05, hole: 0 }
+  }
+  if (view === 'open-trade') {
+    /* close in on the ringed planet and ride along its orbit */
+    const R = Math.max(W, H) * 2.6
+    return { sx: 0, sy: 0, R, k: .22, phi: -2 * deg, sunR: H * .1, P: Math.max(W, H) * 1.3, spinRate: 0, hole: 0,
+      track: { planet: 5, fx: side(portrait ? .5 : .3), fy: portrait ? .52 : .56 } }
+  }
+  if (view === 'open-bot') {
+    /* the sun to one side, the camera circling the system on its own */
+    const R = Math.max(W * .9, H * 1.1)
+    return { sx: W * side(portrait ? .5 : .16), sy: H * (portrait ? .62 : .54), R, k: portrait ? .36 : .34, phi: (mirror ? 6 : -6) * deg,
+      sunR: Math.min(W, H) * (portrait ? .12 : .085), P: Math.min(R, H * 1.3), spinRate: .22, hole: 0 }
+  }
+  /* home: the original view, the sun on the screen edge */
+  const R = portrait ? W * 1.12 : Math.max(W * .96, H * 1.1)
+  const sunR = Math.min(R * (portrait ? .15 : .1), H * (portrait ? .095 : .17))
+  return { sx: -sunR * .3, sy: H * (portrait ? .45 : .47), R, k: portrait ? .33 : .25, phi: (portrait ? 4 : 3) * deg,
+    sunR, P: portrait ? R * 1.3 : Math.min(R, H * 1.3), spinRate: 0, hole: 1 }
+}
+
+export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOptions = {}): SolarScene {
   const g = canvas.getContext('2d')
-  if (!g) return () => {}
+  if (!g) return Object.assign(() => {}, { setView: () => {} })
   const small = Math.min(innerWidth, innerHeight) < 600
   const pal = PALETTES[options.theme === 'light' ? 'light' : 'dark']
   const disc = paintDisc(small ? 1280 : 2048, pal)
   const shade = (alpha: number) => `rgba(${pal.shade},${(alpha * pal.shadeAlpha).toFixed(3)})`
-  const rocks = makeRocks(), debris = makeDebris()
+  const rocks = makeRocks()
+  /* the real sky of the visit, turned so the home view sees the most of it */
+  const startYears = yearsSinceJ2000(Date.now())
+  const turn = frameTurn(startYears)
   const stars = (() => { const rand = rng(9); return Array.from({ length: 140 }, () => ({ x: rand(), y: rand(), s: rand(), t: rand() * 6.28 })) })()
 
   const crafts = makeCrafts()
@@ -274,6 +350,10 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
   let W = 0, H = 0, dpr = 1, frame = 0, last = 0, running = true
   let simTime = options.startAt ?? 0, lastSim = simTime
   let anchor: { x: number; y: number; room: number } | null = null, anchorAt = -1e9
+  /* the camera: the view it is moving to, from where, and since when */
+  let view: SceneView = 'home', from: Camera | null = null, movedAt = -1e9
+  let cam: Camera | null = null
+  let spin = 0 /* the camera's own turn around the system (rad) */
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect()
@@ -286,17 +366,38 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
   const draw = (time: number) => {
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     const portrait = H > W
-    /* disc radius: reaches past the far edge; the sun sits on the near edge */
-    const R = portrait ? W * 1.12 : Math.max(W * .96, H * 1.1)
-    const k = portrait ? .33 : .25                       // squash: viewing angle
-    const phi = (portrait ? 4 : 3) * Math.PI / 180       // slight roll
-    const sunR = Math.min(R * (portrait ? .15 : .1), H * (portrait ? .095 : .17))
-    const sx = -sunR * .3, sy = H * (portrait ? .45 : .47)
-    const P = portrait ? R * 1.3 : Math.min(R, H * 1.3)  // planet scale
+    const dtCam = options.still ? 0 : Math.max(0, Math.min(.05, simTime - lastSim))
+    /* the camera: the current view, or a cinematic move between two */
+    const target = cameraFor(view, W, H, options.copySide === 'left')
+    /* where every planet really is now (Kepler), turned once for the frame */
+    const years = startYears + simTime / YEAR_SECONDS
+    const orbitNow = ORBITS.map(o => planetPolar(o, years))
+    const planetAngle = (i: number) => orbitNow[i].a + turn
+    if (target.track) {
+      /* place the sun so the followed planet sits at its point on screen */
+      const t = target.track, a = planetAngle(t.planet) + spin, r = target.R * orbitNow[t.planet].r
+      const u = r * Math.cos(a), v = r * Math.sin(a), cp = Math.cos(target.phi), sp = Math.sin(target.phi)
+      target.sx = W * t.fx - (u * cp - v * target.k * sp)
+      target.sy = H * t.fy - (u * sp + v * target.k * cp) + target.P * PLANETS[t.planet].size * .6
+    }
+    const m = from ? ease(Math.min(1, (time - movedAt) / 1000 / MOVE)) : 1
+    if (m >= 1) from = null
+    const lerp = (a: number, b: number) => a + (b - a) * m
+    /* the disc radius moves on a log scale, so a long zoom keeps an even pace */
+    const glide = (a: number, b: number) => a * Math.pow(b / a, m)
+    cam = from ? {
+      sx: lerp(from.sx, target.sx), sy: lerp(from.sy, target.sy), R: glide(from.R, target.R), k: lerp(from.k, target.k),
+      phi: lerp(from.phi, target.phi), sunR: glide(from.sunR, target.sunR), P: glide(from.P, target.P),
+      spinRate: lerp(from.spinRate, target.spinRate), hole: lerp(from.hole, target.hole),
+    } : target
+    spin += cam.spinRate * dtCam
+    const { R, k, phi, sunR, sx, sy, P } = cam
+    const holeShow = Math.max(0, Math.min(1, cam.hole))
     const cosP = Math.cos(phi), sinP = Math.sin(phi)
     const project = (r: number, a: number) => {
-      const u = r * Math.cos(a), v = r * Math.sin(a)
-      return { x: sx + u * cosP - v * k * sinP, y: sy + u * sinP + v * k * cosP, depth: Math.sin(a) }
+      const u = r * Math.cos(a + spin), v = r * Math.sin(a + spin)
+      /* depth: how far toward the viewer, in disc radii (decides what covers what) */
+      return { x: sx + u * cosP - v * k * sinP, y: sy + u * sinP + v * k * cosP, depth: r / R * Math.sin(a + spin) }
     }
 
     /* the black hole: fixed between the hero copy and the actions */
@@ -318,63 +419,79 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
       const u = Math.cos(th) * r * rh, v = Math.sin(th) * r * rh * kd
       return { x: hx + u * cosP - v * sinP, y: hy + u * sinP + v * cosP }
     }
-    const REACH = 6.2
+    /* the hole as a point mass, worked in Schwarzschild radii (rs): its
+       shadow, drawn by blackHole.ts, has radius 2.6 rs (the photon capture
+       radius), so one shadow radius is 2.6 rs */
+    const RS = 2.6
+    const REACH = 6.2 /* shadow radii (about 16 rs) */
     const smooth = (t: number) => t * t * (3 - 2 * t)
-    interface Caught { x: number; y: number; r: number; th: number; ang: number; trail: { x: number; y: number }[]; size: number; body: () => void; alpha: number }
+    interface Caught { x: number; y: number; r: number; th: number; radial: number; stretch: number; heat: number; shift: number; fade: number; trail: { x: number; y: number }[]; size: number; body: () => void }
     const caughtNow: Caught[] = []
     /** follow an object into the hole once it strays within reach; returns
-     *  false when it has crossed the horizon (the caller respawns it) */
+     *  false when it is gone (the caller respawns it) */
     const fall = (key: object, x: number, y: number, size: number, alpha: number, body: () => void): boolean | 'free' => {
       let c = caught.get(key)
       if (!c) {
-        if (options.still) return 'free'
+        if (options.still || holeShow < .5) return 'free'
         const h = toHole(x, y)
         if (h.r > REACH) return 'free'
         c = { r: h.r, th: h.th, t: 0, trail: [] }
         caught.set(key, c)
       }
-      /* inflow quickens and the orbit tightens as it nears the horizon */
       c.t += dt
-      c.r -= dt * (.34 + 1.7 / (c.r * c.r))
-      c.th += dt * .32 * Math.pow(REACH / Math.max(c.r, .9), 1.5)
-      if (c.r <= 1) { caught.delete(key); return false }
-      const sp = fromHole(c.r, c.th), w = smooth(Math.min(1, c.t / 1.8))
+      const rr = c.r * RS
+      /* seen from far away, time runs slow near the horizon: the fall
+         seems to stall while the light reddens and fades */
+      const lapse = Math.max(.04, 1 - 1 / rr)
+      /* angular momentum drains away: a slow drift down to the innermost
+         stable orbit (3 rs), then a plunge */
+      const inflow = rr > 3 ? 1 + 30 / (rr * rr) : (4.3 + 6 * (3 - rr)) * lapse * 1.5
+      c.r -= inflow * dt / RS
+      /* Paczynski-Wiita orbital speed, light speed taken as 27 rs per second */
+      const omega = Math.min(8, Math.sqrt(1 / (2 * Math.max(rr, 1.05))) * 27 / Math.max(rr - 1, .05)) * (rr < 3 ? lapse : 1)
+      c.th += omega * dt
+      if (rr <= 1.12) { caught.delete(key); return false }
+      const sp = fromHole(c.r, c.th), w = smooth(Math.min(1, c.t / 1.4))
       const px = x + (sp.x - x) * w, py = y + (sp.y - y) * w
-      const ahead = fromHole(c.r, c.th + .02)
-      c.trail.push({ x: px, y: py }); if (c.trail.length > 26) c.trail.shift()
-      caughtNow.push({ x: px, y: py, r: c.r, th: c.th, ang: Math.atan2(ahead.y - sp.y, ahead.x - sp.x), trail: c.trail, size, body, alpha })
+      c.trail.push({ x: px, y: py }); if (c.trail.length > 30) c.trail.shift()
+      /* tides stretch it along the line to the hole (as 1 / r^3) and squeeze it across */
+      const stretch = 1 + Math.min(5, 40 / (rr * rr * rr)) * w
+      const shift = Math.sqrt(lapse) /* gravitational redshift factor */
+      caughtNow.push({ x: px, y: py, r: c.r, th: c.th, radial: Math.atan2(py - hy, px - hx), stretch, shift,
+        heat: Math.max(0, Math.min(1, (8 - rr) / 6)) * w, fade: Math.max(0, Math.min(1, (rr - 1.12) / .7)) * alpha, trail: c.trail, size, body })
       return true
     }
     const drawCaught = (it: Caught) => {
-      const near = Math.max(0, Math.min(1, (3.6 - it.r) / 2.4))
-      const fade = Math.max(0, Math.min(1, (it.r - 1) / .75)) * it.alpha
-      /* tidal stream: a warm trail along the path */
+      const { heat, shift, fade } = it
+      /* hot matter: white-gold, reddening as its light climbs out */
+      const tint = (a: number) => `rgba(255,${(120 + 110 * shift) | 0},${(50 + 130 * shift * shift) | 0},${a.toFixed(3)})`
+      /* tidal stream: the material it sheds along its path */
       if (it.trail.length > 2) {
         g.save()
         g.globalCompositeOperation = pal.glow
-        g.lineCap = 'butt'; g.lineJoin = 'round'
+        g.lineCap = 'round'; g.lineJoin = 'round'
         for (let i = 1; i < it.trail.length; i++) {
           const t = i / it.trail.length
-          g.strokeStyle = `rgba(255,${(200 - near * 60) | 0},${(140 - near * 70) | 0},${(t * (.12 + near * .35) * fade).toFixed(3)})`
-          g.lineWidth = Math.max(.6, it.size * (.4 + t * .9))
+          g.strokeStyle = tint(t * (.08 + heat * .4) * fade)
+          g.lineWidth = Math.max(.6, it.size * (.3 + t * .8))
           g.beginPath(); g.moveTo(it.trail[i - 1].x, it.trail[i - 1].y); g.lineTo(it.trail[i].x, it.trail[i].y); g.stroke()
         }
         g.restore()
       }
-      /* spaghettification: longer and thinner along the path near the hole */
-      const st = 1 + 2.8 * near * near
+      /* spaghettification: long along the line to the hole, thin across it */
       g.save()
-      g.globalAlpha = fade * (1 - near * .75)
-      g.translate(it.x, it.y); g.rotate(it.ang); g.scale(st, 1 / Math.sqrt(st))
+      g.globalAlpha = fade * (1 - heat * .55)
+      g.translate(it.x, it.y); g.rotate(it.radial); g.scale(it.stretch, 1 / Math.sqrt(it.stretch))
       it.body()
       g.restore()
-      if (near > 0) {
+      if (heat > 0) {
         g.save()
         g.globalCompositeOperation = pal.glow
-        const heat = g.createRadialGradient(it.x, it.y, 0, it.x, it.y, it.size * (2 + near * 3))
-        heat.addColorStop(0, `rgba(255,214,160,${(.55 * near * fade).toFixed(3)})`); heat.addColorStop(1, 'rgba(255,150,80,0)')
-        g.fillStyle = heat
-        g.beginPath(); g.arc(it.x, it.y, it.size * (2 + near * 3), 0, Math.PI * 2); g.fill()
+        const rad = it.size * (1.6 + heat * 2.6) * Math.sqrt(it.stretch)
+        const glow = g.createRadialGradient(it.x, it.y, 0, it.x, it.y, rad)
+        glow.addColorStop(0, tint(.6 * heat * fade * shift)); glow.addColorStop(1, tint(0))
+        g.fillStyle = glow
+        g.beginPath(); g.arc(it.x, it.y, rad, 0, Math.PI * 2); g.fill()
         g.restore()
       }
     }
@@ -394,12 +511,19 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
 
     /* the disc: rotate in its own plane, then project */
     g.save()
-    g.translate(sx, sy); g.rotate(phi); g.scale(1, k); g.rotate(simTime * ORBIT_SPEED * .6)
+    g.translate(sx, sy); g.rotate(phi); g.scale(1, k); g.rotate(spin)
+    /* differential rotation: each ring of dust turns with the Kepler period
+       of its own radius (the inner rings visibly faster), the streaks being
+       concentric arcs that slide past each other without tearing */
     g.globalAlpha = .95
-    g.drawImage(disc, -R, -R, R * 2, R * 2)
-    g.rotate(-simTime * ORBIT_SPEED * .3) /* a second, slower pass: differential swirl */
-    g.globalAlpha = .35
-    g.drawImage(disc, -R * .62, -R * .62, R * 1.24, R * 1.24)
+    for (const [r0, r1] of DUST_RINGS) {
+      g.save()
+      g.beginPath(); g.arc(0, 0, R * r1, 0, Math.PI * 2); if (r0 > 0) g.arc(0, 0, R * r0, 0, Math.PI * 2, true)
+      g.clip()
+      g.rotate(simTime * keplerRate((r0 + r1) / 2 || .12))
+      g.drawImage(disc, -R, -R, R * 2, R * 2)
+      g.restore()
+    }
     g.restore()
     g.globalAlpha = 1
 
@@ -412,7 +536,7 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
       rockPath(g, 0, 0, s, rock.shape, rock.a)
       g.fill()
     }
-    const rockRate = (r: number, speed: number) => ORBIT_SPEED * ROCK_SPEED * speed / Math.sqrt(r)
+    const rockRate = (r: number, speed: number) => keplerRate(r) * speed
     const free: { rock: Rock; a: number; x: number; y: number }[] = []
     for (const rock of rocks) {
       const a = rock.a + simTime * rockRate(rock.r, rock.speed)
@@ -544,15 +668,18 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
     const radialPx = R * Math.hypot(Math.cos(aB), k * Math.sin(aB))
     const tangentPx = R * rB * Math.hypot(Math.sin(aB), k * Math.cos(aB))
     const placed = PLANETS.map((pl, index) => {
-      const a = pl.phase + simTime * ORBIT_SPEED / Math.sqrt(pl.orbit)
+      const a = planetAngle(index)
       const s0 = P * pl.size
-      const clear = rh * 5.6 + s0 * 2.6
+      const clear = (rh * 5.6 + s0 * 2.6) * holeShow
       const gap = clear / radialPx, width = clear * 1.8 / Math.max(1, tangentPx)
-      const da = Math.atan2(Math.sin(a - aB), Math.cos(a - aB))
-      const sep = pl.orbit - rB, need = gap - Math.abs(sep)
-      const r = need > 0 ? pl.orbit + (sep >= 0 ? 1 : -1) * need * Math.exp(-((da / width) ** 2)) : pl.orbit
+      const da = Math.atan2(Math.sin(a + spin - aB), Math.cos(a + spin - aB))
+      const r0 = orbitNow[index].r
+      const sep = r0 - rB, need = gap - Math.abs(sep)
+      const r = need > 0 && clear > 0 ? r0 + (sep >= 0 ? 1 : -1) * need * Math.exp(-((da / width) ** 2)) : r0
       const p = project(R * r, a)
-      return { pl, index, ...p, s: P * pl.size * (1 + p.depth * .32) }
+      /* height above the disc from the orbit's inclination */
+      const rise = orbitNow[index].z * R * Math.sqrt(1 - k * k)
+      return { pl, index, ...p, y: p.y - rise, rise, s: P * pl.size * (1 + p.depth * .32) }
     }).sort((a, b) => a.depth - b.depth)
 
     const orbiters = (index: number, x: number, cy: number, s: number, front: boolean) => {
@@ -568,15 +695,15 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
         g.restore()
       }
     }
-    const drawPlanet = ({ pl, index, x, y, s, depth }: typeof placed[number]) => {
+    const drawPlanet = ({ pl, index, x, y, s, depth, rise }: typeof placed[number]) => {
       if (x < -s * 4 || x > W + s * 4) return
       const dx = x - sx, dy = y - sy, d = Math.hypot(dx, dy) || 1
       const ux = dx / d, uy = dy / d
       const lift = s * .6  // the planet rides just above the dust
       /* shadow cast across the disc, away from the sun */
-      const len = s * (2.6 + pl.orbit * 2.2)
+      const len = s * (2.6 + Math.hypot(x - sx, (y + rise - sy) / k) / R * 2.2)
       g.save()
-      g.translate(x + ux * s * .6, y + lift * .9)
+      g.translate(x + ux * s * .6, y + rise + lift * .9)
       g.rotate(Math.atan2(uy * k * 1.6, ux))
       const sh = g.createLinearGradient(0, 0, len, 0)
       sh.addColorStop(0, shade(.32)); sh.addColorStop(.5, shade(.12)); sh.addColorStop(1, shade(0))
@@ -642,7 +769,7 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
       orbiters(index, x, cy, s, true)
     }
 
-    for (const p of placed) if (p.depth < 0) drawPlanet(p)
+    const drawSun = () => {
     /* vignette under the sun's light, so the star never greys out */
     const vig = g.createRadialGradient(W * .45, H * .5, Math.min(W, H) * .4, W * .45, H * .5, Math.max(W, H) * .9)
     vig.addColorStop(0, pal.vignette.replace(/[\d.]+\)$/, '0)')); vig.addColorStop(1, pal.vignette)
@@ -691,28 +818,32 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
     g.beginPath(); g.arc(0, 0, R * .6, 0, 6.28); g.fill()
     g.restore()
 
-    /* the black hole, with whatever it has caught on either side of it */
-    hole.drawBack(g, hl, time, dpr)
-    for (const it of caughtNow) if (Math.sin(it.th) < 0) drawCaught(it)
-    hole.drawFront(g, hl, time, dpr, options.still)
-    for (const it of caughtNow) if (Math.sin(it.th) >= 0) drawCaught(it)
-
-    for (const p of placed) if (p.depth >= 0) drawPlanet(p)
-
-    /* near debris: below the disc, closer to the viewer */
-    for (const d of debris) {
-      const x = ((d.x + d.drift * simTime * 2.2) % 1 + 1) % 1 * W
-      const y = d.y * H + Math.sin(d.phase + time * .0004) * 3
-      const s = P * d.size
-      const tone = Math.round(60 + d.tone * 60)
-      g.fillStyle = shade(.4)
-      g.beginPath(); g.ellipse(x + s * 2.4, y + s * 2.2, s * 2.4, s * .5, .25, 0, 6.28); g.fill()
-      const lit = g.createLinearGradient(x - s, y - s, x + s, y + s)
-      lit.addColorStop(0, `rgb(${tone + 80},${tone + 60},${tone + 35})`); lit.addColorStop(1, `rgb(${tone * .3 | 0},${tone * .32 | 0},${tone * .28 | 0})`)
-      g.fillStyle = lit
-      rockPath(g, x, y, s, d.shape, d.phase)
-      g.fill()
     }
+    const drawHoleLayer = () => {
+    /* the black hole, with whatever it has caught on either side of it */
+    /* in the product views the hole closes to a point, with what it holds;
+       a transform, so its layers keep their size and nothing is rebuilt */
+    if (holeShow > .02) {
+      const z = ease(holeShow)
+      g.save()
+      g.translate(hx, hy); g.scale(z, z); g.translate(-hx, -hy)
+      hole.drawBack(g, hl, time, dpr)
+      for (const it of caughtNow) if (Math.sin(it.th) < 0) drawCaught(it)
+      hole.drawFront(g, hl, time, dpr, options.still)
+      for (const it of caughtNow) if (Math.sin(it.th) >= 0) drawCaught(it)
+      g.restore()
+    }
+
+    }
+    /* everything in depth order: a nearer body always covers a farther one;
+       the sun sits at depth 0, the hole at its own place on the disc */
+    const holeDepth = rB * Math.sin(aB)
+    const layers = [{ depth: 0, draw: drawSun }, { depth: holeDepth, draw: drawHoleLayer }].sort((a, b) => a.depth - b.depth)
+    for (const p of placed) {
+      while (layers.length && layers[0].depth <= p.depth) layers.shift()!.draw()
+      drawPlanet(p)
+    }
+    for (const l of layers) l.draw()
 
   }
 
@@ -737,10 +868,18 @@ export function startSolarScene(canvas: HTMLCanvasElement, options: SolarSceneOp
   if (options.still) draw(performance.now())
   else frame = requestAnimationFrame(tick)
 
-  return () => {
+  const stop = () => {
     running = false
     cancelAnimationFrame(frame)
     ro.disconnect()
     document.removeEventListener('visibilitychange', onVisibility)
   }
+  /* a cinematic move from wherever the camera is now; a still scene cuts */
+  const setView = (next: SceneView) => {
+    if (next === view) return
+    from = options.still || !cam ? null : { ...cam }
+    view = next; movedAt = performance.now()
+    if (options.still || document.hidden) draw(performance.now())
+  }
+  return Object.assign(stop, { setView })
 }
