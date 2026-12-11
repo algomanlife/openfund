@@ -93,3 +93,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0084 — Soft launch before the commercial launch](0084-soft-launch-before-commercial-launch.md)
 - [0085 — Public service status page](0085-public-service-status-page.md)
 - [0086 — Outside status check from a second region (Ohio)](0086-status-probe-in-a-second-region.md)
+- [0087 — Open Oracle: reviewed symbol aliases for forex and metals](0087-open-oracle-forex-and-metal-symbol-aliases.md)

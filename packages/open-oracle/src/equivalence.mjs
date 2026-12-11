@@ -12,8 +12,9 @@ import { decimal, mul, ln, abs, format } from './decimal.ts';
  *   2. price confirmation: a live observation whose unit-normalized price is
  *      within `maxDeviation` (log distance) of the Gains price taken in the
  *      same discovery window.
- * Members that fail either check stay source-scoped. Forex, stocks, indices
- * and commodities are never joined (no structurally verified counterpart).
+ * Members that fail either check stay source-scoped. Forex and metals join
+ * only through the reviewed `SYMBOL_ALIASES` table below (ADR 0087), never by
+ * ticker similarity; stocks, indices and energy are never joined.
  * Stablecoins are excluded: their USD price is the quantity under test.
  */
 export const STABLECOINS = Object.freeze(new Set(['USDC', 'USDT', 'DAI', 'USDE', 'FDUSD', 'TUSD', 'USDC.E', 'USDS', 'PYUSD', 'FRAX', 'LUSD', 'GHO', 'USD1', 'RLUSD']));
@@ -22,6 +23,34 @@ const HL_THOUSANDS = /^k([A-Z0-9]+)$/;
 /** Lighter (and dYdX, where used) list some low-priced assets per 1,000 units (1000PEPE). */
 const THOUSANDS = /^1000([A-Z0-9]+)$/;
 
+/**
+ * Reviewed venue symbols for Gains forex and metal markets (ADR 0087). Each entry names the one venue market that
+ * tracks the same spot underlying in the same orientation (USD/JPY is yen per dollar on every venue). An alias is an
+ * identity claim, not a price: every member still needs price confirmation within `aliasMaxDeviation` of Gains.
+ * Verified against the public market lists on 2026-12-11: Lighter `orderBookDetails` (active perps) and the Hyperliquid
+ * `xyz` builder dex (`metaAndAssetCtxs`, not delisted). Deliberately absent:
+ *   - PAXG and XAUT (Hyperliquid main dex, Lighter, dYdX): tokenized gold with its own premium and issuer risk;
+ *   - NATGAS, WTI, BRENT (energy futures): contract months differ by venue (NATGAS was 12 % from Gains);
+ *   - xyz:KRW and xyz:DXY: delisted; every other Hyperliquid builder dex lists these markets only as delisted.
+ * Hyperliquid names are builder-dex coins (`dex:COIN`); the service must poll that dex (`builderDexs`).
+ */
+export const SYMBOL_ALIASES = Object.freeze({
+  'XAU/USD': Object.freeze({ lighter: 'XAU', hyperliquid: 'xyz:GOLD' }),
+  'XAG/USD': Object.freeze({ lighter: 'XAG', hyperliquid: 'xyz:SILVER' }),
+  'XPT/USD': Object.freeze({ lighter: 'XPT', hyperliquid: 'xyz:PLATINUM' }),
+  'XPD/USD': Object.freeze({ lighter: 'XPD', hyperliquid: 'xyz:PALLADIUM' }),
+  'HG/USD': Object.freeze({ lighter: 'XCU', hyperliquid: 'xyz:COPPER' }),
+  'EUR/USD': Object.freeze({ lighter: 'EURUSD', hyperliquid: 'xyz:EUR' }),
+  'GBP/USD': Object.freeze({ lighter: 'GBPUSD', hyperliquid: 'xyz:GBP' }),
+  'USD/JPY': Object.freeze({ lighter: 'USDJPY', hyperliquid: 'xyz:JPY' }),
+  'USD/CHF': Object.freeze({ lighter: 'USDCHF' }),
+  'USD/CAD': Object.freeze({ lighter: 'USDCAD' }),
+  'AUD/USD': Object.freeze({ lighter: 'AUDUSD' }),
+  'NZD/USD': Object.freeze({ lighter: 'NZDUSD' }),
+  'USD/KRW': Object.freeze({ lighter: 'USDKRW' }),
+});
+/** The builder dexes the alias table needs, so a host polls no more Hyperliquid dexes than it uses. */
+export const aliasBuilderDexs = (aliases = SYMBOL_ALIASES) => [...new Set(Object.values(aliases).map(a => a.hyperliquid?.split(':')[0]).filter(Boolean))].sort();
 const upper = value => typeof value === 'string' ? value.trim().toUpperCase() : '';
 const isCrypto = market => /crypto/i.test(String(market.assetClass ?? market.raw?.group ?? market.raw?.category ?? ''));
 const distance = (a, b) => abs(ln(a) - ln(b));
@@ -33,7 +62,8 @@ const positive = value => { try { const n = decimal(String(value)); return n > 0
  * @param {{gmxNetwork?: string, maxDeviation?: string, exclude?: string[], at?: number}} options
  * @returns {{rules: object[], rejected: object[]}}
  */
-export function buildEquivalences(inventories, prices, { gmxNetwork = 'arbitrum', maxDeviation = '0.1', exclude = [], at = Date.now() } = {}) {
+export function buildEquivalences(inventories, prices, { gmxNetwork = 'arbitrum', maxDeviation = '0.1', exclude = [], at = Date.now(),
+  aliases = SYMBOL_ALIASES, aliasMaxDeviation = '0.03' } = {}) {
   const limit = decimal(maxDeviation), excluded = new Set(exclude.map(upper)), rules = [], rejected = [];
   // Hyperliquid main-dex perps by unit; a unit listed twice is ambiguous and never joined.
   const hl = new Map(), hlCount = new Map();
@@ -101,5 +131,49 @@ export function buildEquivalences(inventories, prices, { gmxNetwork = 'arbitrum'
     if (members.length > 1) rules.push({ canonicalId: g.sourceMarketId, quoteAsset: 'USD', unit: g.unit ?? g.baseAsset, members,
       evidence: `Openfund service equivalence (structural identity + price confirmation ≤ ${maxDeviation}): ${evidence.join(' | ')}` });
   }
+  rules.push(...aliasRules(inventories, prices, { aliases, maxDeviation: aliasMaxDeviation, excluded, at }, rejected));
   return { rules, rejected };
+}
+
+/**
+ * Forex and metal rules from the reviewed alias table. The table supplies the identity (one named venue market per
+ * Gains market); each member must still be live, unambiguous on its venue and within `maxDeviation` of the Gains price.
+ * The members keep their own unit and quote labels (Lighter `EURUSD` quotes in USD, a Hyperliquid builder-dex coin has
+ * no quote label), so the registry accepts them only for the market the table names.
+ */
+function aliasRules(inventories, prices, { aliases, maxDeviation, excluded, at }, rejected) {
+  const limit = decimal(maxDeviation), rules = [];
+  const index = (rows, key, keep) => {
+    const byKey = new Map(), count = new Map();
+    for (const m of rows ?? []) { if (!keep(m)) continue; const k = key(m); count.set(k, (count.get(k) ?? 0) + 1); byKey.set(k, m); }
+    return { byKey, count };
+  };
+  const venues = {
+    lighter: index(inventories.lighter, m => String(m.coin ?? m.symbol), m => m.identityVerified && !m.delisted && m.instrumentType === 'PERPETUAL_UNDERLYING'),
+    // Builder-dex coins are unverified by the adapter (no default-dex USD semantics); the alias table is their identity.
+    hyperliquid: index(inventories.hyperliquid, m => String(m.coin), m => m.dex && !m.delisted && m.instrumentType === 'PERPETUAL_UNDERLYING' && String(m.coin).startsWith(`${m.dex}:`)),
+  };
+  for (const g of inventories.gains ?? []) {
+    const names = Object.hasOwn(aliases, g.sourceMarketId) ? aliases[g.sourceMarketId] : null;
+    if (!names || !g.identityVerified || isCrypto(g) || excluded.has(upper(g.baseAsset))) continue;
+    const reference = positive(prices.gains?.get(g.sourceMarketId));
+    if (!reference) { rejected.push({ market: g.sourceMarketId, source: 'gains', reason: 'no_reference_price' }); continue; }
+    const members = [{ source: 'gains', sourceMarketId: g.sourceMarketId }], evidence = [`gains:${g.sourceMarketId} (catalog)`];
+    for (const source of ['hyperliquid', 'lighter']) {
+      const name = names[source];
+      if (!name) continue;
+      const set = venues[source], m = set.byKey.get(name);
+      if (!m) { rejected.push({ market: g.sourceMarketId, source, reason: 'alias_not_listed', alias: name }); continue; }
+      if (set.count.get(name) > 1) { rejected.push({ market: g.sourceMarketId, source, reason: 'ambiguous_unit', alias: name }); continue; }
+      const p = positive(prices[source]?.get(m.sourceMarketId));
+      if (!p) { rejected.push({ market: g.sourceMarketId, source, sourceMarketId: m.sourceMarketId, reason: 'no_candidate_price' }); continue; }
+      const d = distance(p, reference);
+      if (d > limit) { rejected.push({ market: g.sourceMarketId, source, sourceMarketId: m.sourceMarketId, reason: 'price_unconfirmed', distance: format(d) }); continue; }
+      members.push({ source, sourceMarketId: m.sourceMarketId, sourceUnit: m.unit ?? null, sourceQuote: m.quoteAsset ?? null });
+      evidence.push(`${source}:${m.sourceMarketId} reviewed alias ${name}; price within ${format(d)} log distance of Gains at ${new Date(at).toISOString()}`);
+    }
+    if (members.length > 1) rules.push({ canonicalId: g.sourceMarketId, quoteAsset: g.quoteAsset, unit: g.unit ?? g.baseAsset, members,
+      evidence: `Openfund reviewed symbol alias (ADR 0087) + price confirmation ≤ ${maxDeviation}: ${evidence.join(' | ')}` });
+  }
+  return rules;
 }

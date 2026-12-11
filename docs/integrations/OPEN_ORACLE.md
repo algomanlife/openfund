@@ -101,7 +101,7 @@ It exposes no signing, order, payment, account or admin operations.
 | Input | Transport | Price used | Age policy |
 | --- | --- | --- | --- |
 | Gains | The backend's existing Gains price socket (REST snapshot every 60 s) | `mark` | `updatedAt`; 30 s bound, 8 s half-life (last-change time) |
-| Hyperliquid | `metaAndAssetCtxs`, main perp dex only, every 3 s | `oraclePx` (thousand-unit `k` coins × 0.001) | request time, accepted for this source only; 9 s bound |
+| Hyperliquid | `metaAndAssetCtxs`, main perp dex and the `xyz` builder dex (forex and metal aliases only, ADR 0087), every 3 s | `oraclePx` (thousand-unit `k` coins × 0.001) | request time, accepted for this source only; 9 s bound |
 | GMX | Arbitrum `/v1/prices/tickers`, every 2 s | min/max midpoint, 30-decimal whole-token encoding | `originTs` (oldest price, conservative); 15 s bound |
 | dYdX | v4 indexer `perpetualMarkets`, every 3 s (about 10 KB gzipped) | `oraclePrice` | request time, accepted for this source only; 9 s bound, 3 s half-life |
 | Lighter | `orderBookDetails`, every 6 s (about 430 KB uncompressed per poll) | `index_price` (`1000`-prefixed tickers × 0.001) | request time, accepted for this source only; 15 s bound, 5 s half-life |
@@ -120,8 +120,12 @@ other sources, which poll in their own loops.
   one Hyperliquid main-dex perp, one GMX Arbitrum token, one active dYdX
   `BASE-USD` perpetual and one active Lighter perp, each with a unique
   symbol (a duplicate symbol is rejected as `ambiguous_unit`), only when the member's normalized price is within 10 % (log
-  distance) of the Gains price at build time. Forex, stocks, indices,
-  commodities and stablecoins are never joined. Rules are rebuilt every
+  distance) of the Gains price at build time. Forex and metal markets join
+  only through the reviewed alias table `SYMBOL_ALIASES`
+  ([ADR 0087](../decisions/0087-open-oracle-forex-and-metal-symbol-aliases.md)):
+  for example `XAU/USD` with Lighter `XAU` and Hyperliquid `xyz:GOLD`, each
+  member within 3 % of the Gains price. Tokenized gold (`PAXG`), energy
+  futures, stocks, indices and stablecoins are never joined. Rules are rebuilt every
   10 minutes; the last composite survives a rebuild as the stale fallback.
 - **Policy** (`SERVICE_CONFIG`, `openfund-service-3`, `GAACP-v3`,
   [ADR 0083](../decisions/0083-open-oracle-quorum-outliers-and-load-review.md)): weights

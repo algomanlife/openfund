@@ -10,8 +10,8 @@ import { setTimeout as delay } from 'node:timers/promises';
  * Gains observations are pushed in by the host (the backend already holds
  * the Gains price socket) or polled through a GainsAdapter. Hyperliquid,
  * GMX, dYdX and Lighter are polled within a fixed request budget. Every `evaluateMs` the
- * engine computes one composite per Gains market; joined crypto markets use
- * the price-confirmed equivalences from `buildEquivalences`, every other
+ * engine computes one composite per Gains market; joined crypto, forex and metal markets use
+ * the price-confirmed equivalences from `buildEquivalences` (forex and metals through the reviewed aliases), every other
  * market is honestly single-source. Composites are published per Gains
  * symbol, so existing market identifiers stay stable for every consumer.
  *

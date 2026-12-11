@@ -73,7 +73,10 @@ export class GainsAdapter extends Adapter {
 export class HyperliquidAdapter extends Adapter {
   constructor(options = {}) { super('hyperliquid', options); this.url = options.url ?? 'https://api.hyperliquid.xyz/info'; this.dexs = ['']; this.spot = [];
     // Builder dexes and spot are research inventory; a polling service can restrict itself to the main perp dex (rate budget).
-    this.includeBuilderDexs = options.includeBuilderDexs ?? true; this.includeSpot = options.includeSpot ?? true; }
+    this.includeBuilderDexs = options.includeBuilderDexs ?? true; this.includeSpot = options.includeSpot ?? true;
+    // `builderDexs` names the builder dexes to poll (the service polls only those its symbol aliases use, ADR 0087).
+    // A failing builder dex never costs the main-dex snapshot.
+    this.builderDexs = Array.isArray(options.builderDexs) ? [...new Set(options.builderDexs.filter(d => typeof d === 'string' && /^[a-z0-9]+$/.test(d)))] : null; }
   async info(body, signal) { return this.transport.request(this.url, body, signal); }
   parsePerps(response, dex, receivedAt = this.now()) {
     if (!Array.isArray(response) || !Array.isArray(response[0]?.universe) || !Array.isArray(response[1]) || response[0].universe.length !== response[1].length) throw new ProviderError('SCHEMA_INVALID');
@@ -88,7 +91,7 @@ export class HyperliquidAdapter extends Adapter {
   }
   async discover(signal) {
     this.inventoryComplete = false;
-    const dexs = this.includeBuilderDexs ? array(await this.info({ type: 'perpDexs' }, signal)) : [];
+    const dexs = this.builderDexs ? this.builderDexs.map(name => ({ name })) : this.includeBuilderDexs ? array(await this.info({ type: 'perpDexs' }, signal)) : [];
     this.dexs = ['', ...new Set(dexs.filter(Boolean).map(d => d.name).filter(n => typeof n === 'string' && n))];
     const all = [];
     for (const dex of this.dexs) {
@@ -109,8 +112,11 @@ export class HyperliquidAdapter extends Adapter {
   async snapshot(signal) {
     const out = [];
     for (const dex of this.dexs) {
-      const requestedAt = this.now(), response = await this.info({ type: 'metaAndAssetCtxs', dex }, signal);
-      for (const { metadata: m, context: p } of this.parsePerps(response, dex)) try {
+      const requestedAt = this.now();
+      let parsed;
+      try { parsed = this.parsePerps(await this.info({ type: 'metaAndAssetCtxs', dex }, signal), dex); }
+      catch (error) { if (!dex || signal?.aborted) throw error; this.error(error, `dex:${dex}`); continue; }
+      for (const { metadata: m, context: p } of parsed) try {
         out.push(this.observation(m.sourceMarketId, p.oraclePx, undefined, p, {
           microstructure: { markPrice: p.markPx ?? null, midPrice: p.midPx ?? null, lastTradePrice: null,
             sourceVolume: p.dayNtlVlm ?? null, volumeDefinition: '24h_USD_NOTIONAL', openInterest: p.openInterest ?? null, fundingRate: p.funding ?? null }
