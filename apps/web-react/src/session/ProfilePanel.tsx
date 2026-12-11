@@ -107,9 +107,9 @@ export function ProfilePanel(props: {
       <dialog ref={dialog} onCancel={onClose} onClick={e => {
         const rect = e.currentTarget.getBoundingClientRect()
         if (e.target === e.currentTarget && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) onClose()
-      }} className="of-profile" dir={dirOf(locale)}>
+      }} className="of-profile" aria-labelledby="of-profile-title" dir={dirOf(locale)}>
         <div className="of-profile-top">
-          <span className="of-profile-kicker">{t('حساب اوپن‌فاند', 'Openfund Account')}</span>
+          <h2 id="of-profile-title" className="of-profile-kicker">{t('حساب اوپن‌فاند', 'Openfund Account')}</h2>
           <button className="uk-close dialog-close of-profile-close" onClick={onClose} aria-label={t('بستن', 'Close')}>×</button>
         </div>
 
@@ -119,22 +119,22 @@ export function ProfilePanel(props: {
               <Avatar url={user.avatarUrl} displayName={user.displayName} seed={user.walletAddress} size={68} />
               <i className="of-profile-presence" data-tone={user.status === 'active' ? 'ok' : 'bad'} aria-hidden="true" />
             </div>
-            <div className="of-profile-identity">
+            <div className="of-profile-identity of-profile-headinfo">
               {user.displayName
-                ? <h2 dir="auto">{user.displayName}</h2>
-                : <h2 className="of-profile-noname">{t('نام نمایشی تعیین نشده', 'No display name yet')}</h2>}
+                ? <b className="of-profile-name" dir="auto">{user.displayName}</b>
+                : <b className="of-profile-name of-profile-noname">{t('نام نمایشی تعیین نشده', 'No display name yet')}</b>}
               <CopyValue value={user.walletAddress} label={t('کپی آدرس کیف پول', 'Copy wallet address')}
                 shown={`${user.walletAddress.slice(0, 6)}…${user.walletAddress.slice(-4)}`} />
               <div className="of-profile-badges">
-                <span className="of-profile-pill" data-tone={user.status === 'active' ? 'ok' : 'bad'}>
+                <span className="uk-label of-profile-pill" data-tone={user.status === 'active' ? 'ok' : 'bad'}>
                   {user.status === 'active' ? t('فعال', 'Active') : t('معلق', 'Suspended')}</span>
-                <span className="of-profile-pill" data-tone="idle">{t('عضو از', 'Member since')} {fmtDate(user.createdAt)}</span>
+                <span className="uk-label of-profile-pill" data-tone="idle">{t('عضو از', 'Member since')} {fmtDate(user.createdAt)}</span>
               </div>
             </div>
             <button className="uk-button uk-button-default uk-button-small of-profile-editbtn"
               onClick={() => { setEditing(true); setName(user.displayName || ''); setAvatar(user.avatarUrl) }}>
               <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 11.5V13h1.5l7-7L10 4.5l-7 7zM9 5.5l1.5 1.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>
-              {user.displayName ? t('ویرایش', 'Edit') : t('افزودن نام و تصویر', 'Add name & picture')}
+              {t('ویرایش نام و تصویر', 'Edit name & avatar')}
             </button>
           </> : (
             <div className="of-profile-editform">
@@ -206,7 +206,7 @@ export function ProfilePanel(props: {
                       <b>{planDisplayName(locale, c.plan_name)}</b>
                       <small><bdi dir="ltr">{c.id.slice(0, 8)}</bdi> · {fmtDate(c.started_at || c.created_at)}</small>
                     </span>
-                    <span className="of-profile-pill" data-tone={STATUS_TONE[c.status] || 'idle'}>{label}</span>
+                    <span className="uk-label of-profile-pill" data-tone={STATUS_TONE[c.status] || 'idle'}>{label}</span>
                   </a>
                 </li>
               })}

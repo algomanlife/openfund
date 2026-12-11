@@ -11754,13 +11754,6 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 137,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -69779,6 +69772,26 @@
       ]
     },
     {
+      "key": "react.94f716117989e4ef",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ویرایش نام و تصویر",
+      "en": "Edit name & avatar",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/session/ProfilePanel.tsx",
+          "line": 137,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.9508b45849dd12ac",
       "namespace": "react",
       "area": "Global Content",
@@ -112381,26 +112394,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.f0f90e08fdc1e2b0",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "افزودن نام و تصویر",
-      "en": "Add name & picture",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/session/ProfilePanel.tsx",
-          "line": 137,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
