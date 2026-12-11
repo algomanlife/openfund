@@ -15,14 +15,9 @@ import FundedAgreementCard from './FundedAgreementCard'
  * Phase 1: editable display name + avatar (PATCH /auth/profile). The wallet
  * identity itself is immutable — one wallet = one Openfund user.
  */
-/* challenge status: label and tone for the status pill */
-const STATUS: Record<string, { fa: string, en: string, tone: 'live' | 'ok' | 'bad' | 'idle' }> = {
-  created: { fa: 'در انتظار شروع', en: 'Not started', tone: 'idle' },
-  started: { fa: 'در جریان', en: 'In progress', tone: 'live' },
-  passed: { fa: 'قبول‌شده', en: 'Passed', tone: 'ok' },
-  failed: { fa: 'ناموفق', en: 'Failed', tone: 'bad' },
-  expired: { fa: 'منقضی', en: 'Expired', tone: 'idle' },
-  cancelled: { fa: 'لغوشده', en: 'Cancelled', tone: 'idle' }
+/* challenge status: tone for the status pill (labels are written out in the panel) */
+const STATUS_TONE: Record<string, 'live' | 'ok' | 'bad' | 'idle'> = {
+  created: 'idle', started: 'live', passed: 'ok', failed: 'bad', expired: 'idle', cancelled: 'idle'
 }
 
 const AVATAR_MAX = 256 * 1024
@@ -200,14 +195,18 @@ export function ProfilePanel(props: {
           ) : (
             <ul className="of-challenges">
               {challenges.map(c => {
-                const st = STATUS[c.status]
+                const label = ({
+                  created: t('در انتظار شروع', 'Not started'), started: t('در جریان', 'In progress'),
+                  passed: t('قبول‌شده', 'Passed'), failed: t('ناموفق', 'Failed'),
+                  expired: t('منقضی', 'Expired'), cancelled: t('لغوشده', 'Cancelled')
+                } as Record<string, string>)[c.status] || c.status
                 return <li key={c.id}>
                   <a href={`/${locale}/prop/dashboard?account=${encodeURIComponent(c.id)}`} onClick={onClose}>
                     <span className="of-challenge-main">
                       <b>{planDisplayName(locale, c.plan_name)}</b>
                       <small><bdi dir="ltr">{c.id.slice(0, 8)}</bdi> · {fmtDate(c.started_at || c.created_at)}</small>
                     </span>
-                    <span className="of-profile-pill" data-tone={st?.tone || 'idle'}>{st ? t(st.fa, st.en) : c.status}</span>
+                    <span className="of-profile-pill" data-tone={STATUS_TONE[c.status] || 'idle'}>{label}</span>
                   </a>
                 </li>
               })}

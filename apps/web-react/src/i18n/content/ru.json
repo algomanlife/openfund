@@ -5125,5 +5125,22 @@
   "No price": "Нет цены",
   "Ohio, US, from outside": "Огайо, США, снаружи",
   "Public access from the US": "Публичный доступ из США",
-  "The website as seen from a separate service in another region (Ohio, US).": "Сайт глазами отдельного сервиса в другом регионе (Огайо, США)."
+  "The website as seen from a separate service in another region (Ohio, US).": "Сайт глазами отдельного сервиса в другом регионе (Огайо, США).",
+  "Add name & picture": "Добавить имя и фото",
+  "Balance path": "Динамика баланса",
+  "Buy a new challenge": "Купить новый челлендж",
+  "Choose your account size and evaluation model.": "Выберите размер счёта и модель оценки.",
+  "Copy user ID": "Скопировать ID пользователя",
+  "Copy wallet address": "Скопировать адрес кошелька",
+  "Days left": "Осталось дней",
+  "Five short paths that take you from how a perpetual contract works to managing risk, passing a prop challenge and checking every trade on-chain. Each lesson is plain, shows its formulas and ends with a tool to try it yourself.": "Пять коротких курсов: от того, как устроен бессрочный контракт, до управления риском, прохождения проп-челленджа и проверки каждой сделки в блокчейне. Каждый урок написан просто, показывает формулы и заканчивается инструментом, чтобы попробовать самому.",
+  "Loading your accounts…": "Загрузка ваших счетов…",
+  "Member since": "Участник с",
+  "No closed trade yet.": "Закрытых сделок пока нет.",
+  "No display name yet": "Отображаемое имя не задано",
+  "Open Prop dashboard": "Открыть панель Prop",
+  "PNG, JPG, WebP or GIF up to 256 KB": "PNG, JPG, WebP или GIF до 256 КБ",
+  "Understand the market,": "Поймите рынок,",
+  "View challenges": "Смотреть челленджи",
+  "then trade it": "затем торгуйте"
 }

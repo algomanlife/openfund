@@ -5447,5 +5447,22 @@
   "No price": "Kein Preis",
   "Ohio, US, from outside": "Ohio, USA, von außen",
   "Public access from the US": "Öffentlicher Zugriff aus den USA",
-  "The website as seen from a separate service in another region (Ohio, US).": "Die Website aus Sicht eines eigenen Dienstes in einer anderen Region (Ohio, USA)."
+  "The website as seen from a separate service in another region (Ohio, US).": "Die Website aus Sicht eines eigenen Dienstes in einer anderen Region (Ohio, USA).",
+  "Add name & picture": "Name und Bild hinzufügen",
+  "Balance path": "Saldoverlauf",
+  "Buy a new challenge": "Neue Challenge kaufen",
+  "Choose your account size and evaluation model.": "Wählen Sie Kontogröße und Bewertungsmodell.",
+  "Copy user ID": "Benutzer-ID kopieren",
+  "Copy wallet address": "Wallet-Adresse kopieren",
+  "Days left": "Verbleibende Tage",
+  "Five short paths that take you from how a perpetual contract works to managing risk, passing a prop challenge and checking every trade on-chain. Each lesson is plain, shows its formulas and ends with a tool to try it yourself.": "Fünf kurze Lernpfade: von der Funktionsweise eines Perpetual-Kontrakts über Risikomanagement und das Bestehen einer Prop-Challenge bis zur On-Chain-Prüfung jedes Trades. Jede Lektion ist verständlich, zeigt ihre Formeln und endet mit einem Werkzeug zum Selbstausprobieren.",
+  "Loading your accounts…": "Ihre Konten werden geladen…",
+  "Member since": "Mitglied seit",
+  "No closed trade yet.": "Noch kein geschlossener Trade.",
+  "No display name yet": "Noch kein Anzeigename",
+  "Open Prop dashboard": "Prop-Dashboard öffnen",
+  "PNG, JPG, WebP or GIF up to 256 KB": "PNG, JPG, WebP oder GIF bis 256 KB",
+  "Understand the market,": "Verstehen Sie den Markt,",
+  "View challenges": "Challenges ansehen",
+  "then trade it": "dann handeln Sie ihn"
 }

@@ -5125,5 +5125,22 @@
   "No price": "无价格",
   "Ohio, US, from outside": "美国俄亥俄州，从外部",
   "Public access from the US": "从美国的公开访问",
-  "The website as seen from a separate service in another region (Ohio, US).": "由另一区域（美国俄亥俄州）的独立服务看到的网站。"
+  "The website as seen from a separate service in another region (Ohio, US).": "由另一区域（美国俄亥俄州）的独立服务看到的网站。",
+  "Add name & picture": "添加名称和头像",
+  "Balance path": "余额走势",
+  "Buy a new challenge": "购买新挑战",
+  "Choose your account size and evaluation model.": "选择账户规模和评估模式。",
+  "Copy user ID": "复制用户 ID",
+  "Copy wallet address": "复制钱包地址",
+  "Days left": "剩余天数",
+  "Five short paths that take you from how a perpetual contract works to managing risk, passing a prop challenge and checking every trade on-chain. Each lesson is plain, shows its formulas and ends with a tool to try it yourself.": "五条简短的学习路径：从永续合约的运作方式，到风险管理、通过自营挑战，再到在链上核查每一笔交易。每节课都通俗易懂，展示公式，并以一个可亲自尝试的工具结尾。",
+  "Loading your accounts…": "正在加载您的账户…",
+  "Member since": "注册于",
+  "No closed trade yet.": "尚无已平仓交易。",
+  "No display name yet": "尚未设置显示名称",
+  "Open Prop dashboard": "打开 Prop 仪表盘",
+  "PNG, JPG, WebP or GIF up to 256 KB": "PNG、JPG、WebP 或 GIF，最大 256 KB",
+  "Understand the market,": "先读懂市场，",
+  "View challenges": "查看挑战",
+  "then trade it": "再去交易"
 }
