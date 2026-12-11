@@ -114,7 +114,8 @@ test('error pages: real status text in the solar theme, only the same-origin sce
     const html = errorPage(status, locale)
     assert.ok(html.includes(`<p class="code">${status}</p>`), `${status}`)
     /* one script, the live scene by its fixed same-origin path; no inline script */
-    assert.deepEqual([...html.matchAll(/<script\b[^>]*>([^<]*)<\/script>/gi)].map(m => [m[0].match(/src="([^"]+)"/)?.[1], m[1]]), [['/assets/error-scene.js', '']], 'only the scene script')
+    assert.equal(html.split(/<script/i).length - 1, 1, 'exactly one script element')
+    assert.ok(html.includes('<script type="module" src="/assets/error-scene.js"></script>'), 'only the scene script, with no inline code')
     assert.match(html, /<canvas class="scene-live"><\/canvas>/)
     assert.match(html, /solar-scene-still\.webp/, 'the still frame stays as the fallback')
     assert.match(html, /<meta name="robots" content="noindex">/)
