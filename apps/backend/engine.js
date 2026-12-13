@@ -254,8 +254,8 @@ export class Engine {
    *   - two-phase stage-1 pass provisions the stage-2 challenge.
    * @returns null | 'failed' | 'passed' | 'expired' | 'stage_passed'
    * ======================================================= */
-  async #challengeRiskTx(c, acc) {
-    if (acc.account_type !== 'challenge' || acc.status !== 'active') return null
+  async #challengeRiskTx(c, acc, onProtection = () => {}) {
+    if (acc?.account_type !== 'challenge' || acc.status !== 'active') return null
     const challenge = (await c.query(
       `SELECT c.*, p.configuration AS plan_configuration
          FROM openfund_challenges c JOIN challenge_plans p ON p.id = c.challenge_plan_id
@@ -264,8 +264,21 @@ export class Engine {
     const rules = challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})
     if (!rules.evaluationCapable) return null
 
-    const positions = (await c.query(
+    let positions = (await c.query(
       "SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'", [acc.id])).rows
+    // Apply already triggered guaranteed exits before observing challenge equity.
+    // The account lock serializes this with the standalone exit worker.
+    const remaining = []
+    for (const p of positions) {
+      const protection = this.#triggeredProtection(p)
+      if (protection) await this.#closeTx(c, p, protection.price, protection.reason)
+      else remaining.push(p)
+    }
+    if (remaining.length !== positions.length) {
+      acc = (await c.query('SELECT * FROM demo_accounts WHERE id=$1', [acc.id])).rows[0]
+      positions = remaining
+      onProtection()
+    }
     const view = accountMetrics(acc, positions, this.md)
     const equity = view.equity === null ? null : D(view.equity)
     const day = await this.challenges.observeEquityTx(c, challenge, acc.balance, equity?.toString() ?? null)
@@ -405,9 +418,10 @@ export class Engine {
       try {
         await c.query('BEGIN')
         const acc = (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [accountId])).rows[0]
-        const transition = await this.#challengeRiskTx(c, acc)
+        let protectionSettled = false
+        const transition = await this.#challengeRiskTx(c, acc, () => { protectionSettled = true })
         await c.query('COMMIT')
-        if (transition) this.emit(accountId)
+        if (transition || protectionSettled) this.emit(accountId)
         return transition
       } catch (e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
     })
@@ -840,9 +854,9 @@ export class Engine {
       throw Object.assign(new Error("invalid_numeric_input"), { status: 400 });
 
     /* ---------- validation ---------- */
-    const reject = async (reason) => {
+    const reject = async (reason, db = this.db) => {
       if (!idempotencyKey) return { ok: false, reason };
-      const { rows } = await this.db.query(
+      const { rows } = await db.query(
         `INSERT INTO trading_orders (idempotency_key, account_id, user_id, market, side, order_type,
            margin, leverage, target_price, sl_price, tp_price, status, reject_reason, request_meta)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'rejected',$12,$13) ON CONFLICT (idempotency_key) DO NOTHING RETURNING *`,
@@ -864,7 +878,7 @@ export class Engine {
       );
       if (!rows[0]) {
         const winner = (
-          await this.db.query(
+          await db.query(
             "SELECT * FROM trading_orders WHERE user_id=$1 AND idempotency_key=$2",
             [userId, idempotencyKey],
           )
@@ -873,7 +887,7 @@ export class Engine {
           winner,
           req,
           winner.position_id
-            ? await this.#positionById(winner.position_id)
+            ? await this.#positionByIdTx(db, winner.position_id)
             : null,
         );
       }
@@ -919,23 +933,20 @@ export class Engine {
     }
     if (order.margin.gt(D("100000000"))) return reject("margin_too_large");
 
-    /* SL/TP sanity vs side */
-    const mark =
-      order.order_type === "market"
-        ? withSpread(t.mark, order.side, "open", t.meta, order.market)
-        : order.target_price;
-    if (order.sl_price != null) {
-      if (order.side === "long" && order.sl_price.gte(mark))
-        return reject("sl_above_mark");
-      if (order.side === "short" && order.sl_price.lte(mark))
-        return reject("sl_below_mark");
+    const protectionError = price => {
+      const mark = D(price)
+      if (order.sl_price != null) {
+        if (order.side === 'long' && order.sl_price.gte(mark)) return 'sl_above_mark'
+        if (order.side === 'short' && order.sl_price.lte(mark)) return 'sl_below_mark'
+      }
+      if (order.tp_price != null) {
+        if (order.side === 'long' && order.tp_price.lte(mark)) return 'tp_below_mark'
+        if (order.side === 'short' && order.tp_price.gte(mark)) return 'tp_above_mark'
+      }
+      return null
     }
-    if (order.tp_price != null) {
-      if (order.side === "long" && order.tp_price.lte(mark))
-        return reject("tp_below_mark");
-      if (order.side === "short" && order.tp_price.gte(mark))
-        return reject("tp_above_mark");
-    }
+    const initialProtectionError = protectionError(order.order_type === 'market' ? t.mark : order.target_price)
+    if (initialProtectionError) return reject(initialProtectionError)
 
     return withAccountLock(account.id, async () => {
       const c = await this.db.connect();
@@ -1001,13 +1012,30 @@ export class Engine {
           D(acc.balance).minus(acc.used_margin),
           D(view.free_margin ?? 0),
         );
-        const openingFee = fpEconomics?.fee ?? order.margin
-          .times(order.leverage)
-          .times(feePct(t.meta, order.market))
-          .div(100);
-        if (order.margin.plus(openingFee).gt(free)) {
-          await c.query("ROLLBACK");
-          return reject("insufficient_margin");
+        let execution = null
+        let openingFee = fpEconomics?.fee ?? order.margin.times(order.leverage).times(feePct(t.meta, order.market)).div(100)
+        let reason = null
+        if (order.order_type === 'market') {
+          const current = this.md.tradeable(order.market)
+          if (!current.ok) throw Object.assign(new Error(current.reason), { status: 409 })
+          const price = withSpread(current.mark, order.side, 'open', current.meta, order.market)
+          reason = protectionError(price)
+          // Use the same economics for validation and for the ledger write.
+          execution = this.#fillEconomics({
+            market: order.market, side: order.side, leverage: order.leverage,
+            margin: order.margin, request_meta: { size, fpRules: fpEconomics ? rules : null },
+          }, price, current.meta)
+          order.margin = execution.margin
+          openingFee = execution.fee
+          const limits = instrumentSpec(current.meta, order.market)
+          if (!reason && execution.margin.lt(SIM.MIN_MARGIN)) reason = 'margin_too_small'
+          if (!reason && (execution.margin.lt(limits.minMargin) || execution.notional.lt(limits.minNotional))) reason = 'instrument_minimum_size'
+          if (!reason && execution.margin.gt('100000000')) reason = 'margin_too_large'
+        }
+        if (!reason && order.margin.plus(openingFee).gt(free)) reason = 'insufficient_margin'
+        if (reason) {
+          await c.query("ROLLBACK")
+          return reject(reason, c)
         }
 
         /* create the order row first (idempotency captured even on race) */
@@ -1045,16 +1073,15 @@ export class Engine {
 
         let result;
         if (order.order_type === "market") {
-          const current = this.md.tradeable(order.market);
-          if (!current.ok)
-            throw Object.assign(new Error(current.reason), { status: 409 });
           result = await this.#fill(
             c,
             acc,
             orow,
-            current.mark,
+            execution.price,
             order.sl_price?.toFixed(10) || null,
             order.tp_price?.toFixed(10) || null,
+            false,
+            execution,
           );
           /* post-fill evaluation: the opening fee and immediate PnL can
              breach daily/total limits or complete the profit target.
@@ -1103,11 +1130,7 @@ export class Engine {
      enters at the mark and a pending order at its target; the opening fee is the market's
      per-class tier on the initial notional; the notional itself is NOT
      shrunk by fees (v10 behaviour). */
-  async #fill(c, acc, orow, price, sl, tp, applySpread = true) {
-    const meta = this.md.marketMeta(orow.market)
-    /* withSpread is kept as the single entry point; its spread is zero on
-       every market (trading-math.js). Pending orders fill AT their target. */
-    const execPrice = applySpread ? withSpread(price, orow.side, 'open', meta, orow.market) : D(price)
+  #fillEconomics(orow, execPrice, meta) {
     const lev = Number(orow.leverage)
     /* a quantity or lots order fills its exact size; the collateral follows the fill price */
     const size = orow.request_meta?.size?.quantity ? orow.request_meta.size : null
@@ -1118,7 +1141,17 @@ export class Engine {
     const qty = economics?.quantity ?? (size ? D(size.quantity) : notional.div(execPrice).toDecimalPlaces(spec.quantityPrecision,Decimal.ROUND_DOWN))
     if (qty.lte(0) || qty.gte('100000000000000')) throw Object.assign(new Error('position_size_out_of_range'), {status:400})
     const fee = economics?.fee ?? notional.times(D(feePct(meta, orow.market))).div(100)
-    price = execPrice.toString()
+    return { price: execPrice, lev, qty, margin, notional, fee, commissionModel: economics ? orow.request_meta.fpRules.model : null }
+  }
+
+  async #fill(c, acc, orow, price, sl, tp, applySpread = true, execution = null) {
+    if (!execution) {
+      const meta = this.md.marketMeta(orow.market)
+      const execPrice = applySpread ? withSpread(price, orow.side, 'open', meta, orow.market) : D(price)
+      execution = this.#fillEconomics(orow, execPrice, meta)
+    }
+    const { lev, qty, margin, fee, commissionModel } = execution
+    price = execution.price.toString()
 
     /* balance -= open fee; used_margin += margin */
     const newBal = D(acc.balance).minus(fee)
@@ -1131,7 +1164,7 @@ export class Engine {
          entry_price, margin, leverage, sl_price, tp_price, status, open_fee, commission_model)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'open',$12,$13) RETURNING *`,
       [orow.id, acc.id, orow.user_id, orow.market, orow.side, qty.toFixed(10), D(price).toFixed(10),
-       margin.toFixed(10), lev, sl, tp, fee.toFixed(10), economics ? orow.request_meta.fpRules.model : null])
+       margin.toFixed(10), lev, sl, tp, fee.toFixed(10), commissionModel])
     const pos = prows[0]
 
     await c.query('UPDATE trading_orders SET status=$1, filled_price=$2, position_id=$3, margin=$5, updated_at=now() WHERE id=$4',
@@ -1468,7 +1501,11 @@ export class Engine {
         const rules = challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})
         /* anything unusual is left to the one-by-one path */
         if (acc.account_type !== 'challenge' || acc.status !== 'active' || challenge.status !== 'started' || !rules.evaluationCapable) continue
-        const view = accountMetrics(acc, positions.get(acc.id), this.md)
+        const open = positions.get(acc.id)
+        // Do not observe a peak or a breach before the per-account path
+        // processes any triggered guaranteed exits under the same account lock.
+        if (open.some(p => this.#triggeredProtection(p))) continue
+        const view = accountMetrics(acc, open, this.md)
         items.push({ acc, challenge, rules, view, equity: view.equity, balance: acc.balance, positions: positions.get(acc.id) })
       }
       const done = items.filter(i => i.equity === null).map(i => i.acc.id) /* stale marks: deferred, nothing written */
@@ -1512,7 +1549,7 @@ export class Engine {
     return o.side === 'long' ? mark.gte(target) : mark.lte(target)
   }
 
-  #exitReason(p, mark, pnl, margin) {
+  #protectionReason(p, mark) {
     if (p.sl_price != null) {
       const sl = D(p.sl_price)
       if (p.side === 'long' ? mark.lte(sl) : mark.gte(sl)) return 'sl'
@@ -1521,6 +1558,20 @@ export class Engine {
       const tp = D(p.tp_price)
       if (p.side === 'long' ? mark.gte(tp) : mark.lte(tp)) return 'tp'
     }
+    return null
+  }
+
+  #triggeredProtection(p) {
+    if (p.sl_price == null && p.tp_price == null) return null
+    const mark = freshMark(this.md, p.market)
+    if (!mark || !this.md.tradeable(p.market).ok) return null
+    const reason = this.#protectionReason(p, D(mark.mark))
+    return reason ? { reason, price: reason === 'sl' ? p.sl_price : p.tp_price } : null
+  }
+
+  #exitReason(p, mark, pnl, margin) {
+    const protection = this.#protectionReason(p, mark)
+    if (protection) return protection
     /* liquidation: margin + unrealized ≤ maintenance level */
     const maint = margin.times(D(SIM.MAINT_PCT)).div(100)
     if (margin.plus(pnl).lte(maint)) return 'liquidation'

@@ -150,3 +150,49 @@ test('an operator decision beside the loop neither deadlocks nor settles twice',
   }
   engine.running = false
 })
+
+test('a guaranteed stop settles before a price gap can fail the challenge', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  const [a] = await group(engine, md, 'ProtectionGap')
+  await pool.query("UPDATE trading_positions SET sl_price=9900 WHERE account_id=$1 AND status='open'", [a.account])
+  md.set(a.market, 8000)
+  engine.running = true
+  try { await engine.pass() } finally { engine.running = false }
+  const [result] = await outcome([a])
+  assert.equal(result.chain[0][0], 'started')
+  assert.equal(result.positions[0].exit_reason, 'sl')
+  assert.equal(Number(result.positions[0].exit_price), 9900)
+})
+
+test('market orders recheck margin and protection against the fill quote', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  const { rows: [user] } = await pool.query('INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id',
+    ['0x' + crypto.randomBytes(20).toString('hex')])
+  const account = await engine.ensureDemoAccount(user.id)
+  await pool.query('UPDATE demo_accounts SET balance=100 WHERE id=$1', [account.id])
+  md.set('SOL/USD', 100)
+  const tradeable = md.tradeable.bind(md)
+  const quoteMove = next => {
+    let reads = 0
+    md.tradeable = market => {
+      if (++reads === 2) md.set(market, next)
+      return tradeable(market)
+    }
+  }
+  quoteMove(200)
+  const margin = await engine.submitOrder(user.id, { market: 'SOL/USD', side: 'long', quantity: '9.9', leverage: 10 },
+    'margin-' + crypto.randomUUID())
+  assert.equal(margin.reason, 'insufficient_margin')
+  md.set('SOL/USD', 100)
+  quoteMove(98)
+  const stop = await engine.submitOrder(user.id, { market: 'SOL/USD', side: 'long', margin: '10', leverage: 2, sl: '99' },
+    'stop-' + crypto.randomUUID())
+  assert.equal(stop.reason, 'sl_above_mark')
+  const { rows: [saved] } = await pool.query(
+    'SELECT balance, used_margin FROM demo_accounts WHERE id=$1', [account.id])
+  assert.deepEqual([Number(saved.balance), Number(saved.used_margin)], [100, 0])
+  const { rows: [positions] } = await pool.query('SELECT count(*)::int AS n FROM trading_positions WHERE account_id=$1', [account.id])
+  assert.equal(positions.n, 0)
+})

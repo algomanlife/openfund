@@ -2928,6 +2928,8 @@ CREATE TABLE IF NOT EXISTS payment_refund_liabilities (
 CREATE INDEX IF NOT EXISTS idx_refund_liabilities_status ON payment_refund_liabilities (status);
 CREATE INDEX IF NOT EXISTS idx_refund_liabilities_order ON payment_refund_liabilities (purchase_order_id);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_refund_liabilities_tx ON payment_refund_liabilities (refund_chain_id, refund_tx_hash) WHERE refund_tx_hash IS NOT NULL;
+ALTER TABLE payment_refund_liabilities ADD COLUMN IF NOT EXISTS confirmation_evidence jsonb;
+
 CREATE OR REPLACE FUNCTION refund_transition_allowed(f text, t text) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
   SELECT (f || '>' || t) = ANY (ARRAY[
     'refund_due>refund_review','refund_due>refund_rejected',
@@ -2945,6 +2947,17 @@ BEGIN
   END IF;
   IF OLD.refund_tx_hash IS NOT NULL AND NEW.refund_tx_hash IS DISTINCT FROM OLD.refund_tx_hash AND OLD.status <> 'refund_failed' THEN
     RAISE EXCEPTION 'refund_tx_immutable' USING ERRCODE = '23514';
+  END IF;
+  IF OLD.confirmation_evidence IS NOT NULL AND NEW.confirmation_evidence IS DISTINCT FROM OLD.confirmation_evidence THEN
+    RAISE EXCEPTION 'refund_evidence_immutable' USING ERRCODE = '23514';
+  END IF;
+  IF NEW.status = 'refund_confirmed' AND OLD.status <> 'refund_confirmed' AND (
+      jsonb_typeof(NEW.confirmation_evidence) IS DISTINCT FROM 'object'
+      OR NEW.confirmation_evidence->>'txHash' IS DISTINCT FROM NEW.refund_tx_hash
+      OR NEW.confirmation_evidence->>'chainId' IS DISTINCT FROM NEW.chain_id::text
+      OR NEW.confirmation_evidence->>'destination' IS DISTINCT FROM NEW.destination
+      OR NEW.confirmation_evidence->>'liabilityId' IS DISTINCT FROM NEW.id::text) THEN
+    RAISE EXCEPTION 'refund_evidence_required' USING ERRCODE = '23514';
   END IF;
   IF NEW.status IS DISTINCT FROM OLD.status AND NOT refund_transition_allowed(OLD.status, NEW.status) THEN
     RAISE EXCEPTION 'invalid_refund_transition % -> %', OLD.status, NEW.status USING ERRCODE = '23514';
@@ -2991,6 +3004,35 @@ CREATE TABLE IF NOT EXISTS payment_monitor_cursors (
   updated_at       timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (chain_id, receiver, token_address)
 );
+
+-- New checkout orders carry the normalized terms as sold. NULL preserves
+-- the preexisting provisioning policy for orders without historical evidence.
+ALTER TABLE purchase_orders ADD COLUMN IF NOT EXISTS purchased_rules jsonb;
+CREATE OR REPLACE FUNCTION guard_purchased_rules() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.purchased_rules IS DISTINCT FROM OLD.purchased_rules THEN
+    RAISE EXCEPTION 'purchased_rules_immutable' USING ERRCODE = '23514';
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS purchase_order_rules_immutable ON purchase_orders;
+CREATE TRIGGER purchase_order_rules_immutable BEFORE UPDATE OF purchased_rules ON purchase_orders
+  FOR EACH ROW EXECUTE FUNCTION guard_purchased_rules();
+
+-- Keep Solana scan progress separate from processing. A temporary RPC failure
+-- cannot erase a discovered signature or block the rest of the queue.
+CREATE TABLE IF NOT EXISTS payment_solana_scan_queue (
+  chain_id integer NOT NULL,
+  receiver text NOT NULL,
+  token_address text NOT NULL,
+  signature text NOT NULL,
+  slot bigint NOT NULL,
+  retry_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (chain_id, receiver, token_address, signature),
+  FOREIGN KEY (chain_id, receiver, token_address) REFERENCES payment_monitor_cursors (chain_id, receiver, token_address)
+);
+CREATE INDEX IF NOT EXISTS idx_payment_solana_scan_ready
+  ON payment_solana_scan_queue (chain_id, receiver, token_address, retry_at, slot);
 
 -- ==================================================================
 -- Backstage operations (2026-11-22): plan administration history,

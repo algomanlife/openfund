@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prop market orders validate collateral, fees and protection against their execution quote. Triggered stops and targets settle before automatic challenge drawdown decisions.
+- New checkout orders preserve the purchased rules through partial and delayed settlement. Solana payment discovery persists every page and retries unavailable transactions after restart. Refund confirmation records immutable chain evidence, including finalized SPL transfers on Solana.
+
 - Site and terminal polish (owner requests 2026-12-11, one batch).
   - Terminal header: the account switch and the symbol tab showed unstyled after moving from a website page into the terminal until a reload. React keeps the website's landing stylesheets (`legacy/style.css`, `legacy/wallet.css`) in the document after a route change, and their element rules (summary, button and select fonts) reached the terminal. The terminal now switches those two sheets off while it is mounted and back on when it leaves.
   - Default account: a trader whose only accounts are challenges had no account in scope without `?account=`, so the portfolio's account select was empty and its requests failed ("Request failed"). The terminal now opens the first running Prop account (or the first account) when none is chosen. The portfolio's select lists every Prop account by name and short id and really switches the whole terminal to the chosen one; before, it only refreshed the current account and showed raw ids.

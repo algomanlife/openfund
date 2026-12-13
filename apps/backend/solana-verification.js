@@ -66,8 +66,8 @@ export function analyzeSolanaPayment(tx, expect) {
 }
 
 /** `rpc(method, params)` is injectable for tests; production posts JSON-RPC to rpcUrl */
-export function createSolanaVerifier({ rpcUrl, rpc: injected } = {}) {
-  const rpc = injected || (async (method, params) => {
+function solanaRpc(rpcUrl) {
+  return async (method, params) => {
     /* one dedicated endpoint or an ordered failover list */
     const urls = (Array.isArray(rpcUrl) ? rpcUrl : [rpcUrl]).filter(Boolean)
     if (!urls.length) throw paymentError(503, 'payment_misconfigured', { retryable: false, detail: 'rpc_url_missing' })
@@ -82,7 +82,9 @@ export function createSolanaVerifier({ rpcUrl, rpc: injected } = {}) {
       } catch { last = 'network' }
     }
     throw paymentError(503, 'rpc_unavailable', { retryable: true, detail: last })
-  })
+  }
+}
+export function createSolanaVerifier({ rpcUrl, rpc = solanaRpc(rpcUrl) } = {}) {
   const decimalsCache = new Map()
 
   return async function verify(signature, expect) {
@@ -103,5 +105,51 @@ export function createSolanaVerifier({ rpcUrl, rpc: injected } = {}) {
     const result = analyzeSolanaPayment(tx, { ...expect, signature, minAmountUnits })
     if (result.blockTimestamp && new Date(result.blockTimestamp).getTime() < expect.notBefore) throw paymentError(400, 'tx_too_old')
     return { ...result, confirmations: commitment === 'finalized' ? 'finalized' : 'confirmed', requiredConfirmations: commitment, tokenDecimals: decimals, minAmountUnits }
+  }
+}
+
+/** Verify an outgoing finalized SPL transfer from treasury-owned accounts. */
+export function createSolanaRefundVerifier({ rpcUrl, rpc = solanaRpc(rpcUrl) } = {}) {
+  return async (signature, { treasury, destination, token, minAmountUnits }) => {
+    const tx = await rpc('getTransaction', [signature, {
+      encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 0,
+    }])
+    if (!tx) throw paymentError(409, 'tx_not_final', { retryable: true })
+    if (!tx.meta || tx.meta.err !== null || tx.transaction?.signatures?.[0] !== signature)
+      throw paymentError(409, 'refund_transaction_invalid')
+    const keys = tx.transaction.message.accountKeys.map(key => typeof key === 'string' ? key : key.pubkey)
+    const owners = new Map()
+    for (const b of [...(tx.meta.preTokenBalances ?? []), ...(tx.meta.postTokenBalances ?? [])]) {
+      if (b.mint !== token || !b.owner) continue
+      const key = keys[b.accountIndex]
+      if (!key) continue
+      if (owners.has(key) && owners.get(key) !== b.owner) owners.set(key, null)
+      else owners.set(key, b.owner)
+    }
+    let amount = 0n
+    const instructions = [
+      ...(tx.transaction.message.instructions ?? []),
+      ...(tx.meta.innerInstructions ?? []).flatMap(group => group.instructions ?? []),
+    ]
+    for (const ix of instructions) {
+      if (!['spl-token', 'spl-token-2022'].includes(ix.program) || !['transfer', 'transferChecked'].includes(ix.parsed?.type)) continue
+      const info = ix.parsed.info
+      if (!info || owners.get(info.source) !== treasury || owners.get(info.destination) !== destination || info.source === info.destination) continue
+      if (info.mint && info.mint !== token) continue
+      const units = info.tokenAmount?.amount ?? info.amount
+      if (typeof units === 'string' && /^\d+$/.test(units)) amount += BigInt(units)
+    }
+    // Require the recipient's net credit, including for Token-2022 transfer
+    // fees and transactions with additional outgoing instructions.
+    const balance = list => (list ?? []).filter(b => b.owner === destination && b.mint === token)
+      .reduce((total, b) => total + BigInt(b.uiTokenAmount.amount), 0n)
+    const netCredit = balance(tx.meta.postTokenBalances) - balance(tx.meta.preTokenBalances)
+    if (netCredit < amount) amount = netCredit
+    if (amount < BigInt(minAmountUnits)) throw paymentError(409, 'refund_transfer_mismatch')
+    return {
+      txHash: signature, amount: amount.toString(), blockNumber: String(tx.slot),
+      blockTimestamp: tx.blockTime == null ? null : new Date(tx.blockTime * 1000).toISOString(),
+      finality: 'finalized',
+    }
   }
 }

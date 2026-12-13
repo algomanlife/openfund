@@ -11,7 +11,7 @@
         "Dashboard, accounts, balances and challenge progress; a standing buy-challenge card and an account panel with copyable identity",
         "Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates",
         "Market, limit and stop orders with risk preview",
-        "Chart protection: SL/TP handles and P/L zones",
+        "Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks",
         "Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market",
         "Funding and Details tabs with our own hourly funding history",
         "Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events",

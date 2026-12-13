@@ -280,10 +280,11 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
       if (!from.includes(l.status)) throw fail(409, 'refund_invalid_state')
       if (check) await check(l, client)
       const sets = ['status=$2', 'decision_note=$3'], params = [l.id, to, note]
-      for (const [k, v] of Object.entries(typeof fields === 'function' ? fields(actor, l) : fields)) { params.push(v); sets.push(`${k}=$${params.length}`) }
+      const update = typeof fields === 'function' ? fields(actor, l) : fields
+      for (const [k, v] of Object.entries(update)) { params.push(v); sets.push(`${k}=$${params.length}`) }
       await client.query(`UPDATE payment_refund_liabilities SET ${sets.join(', ')} WHERE id=$1`, params)
-      await paymentEvent(client, { orderId: l.purchase_order_id, transactionId: l.transaction_id, liabilityId: l.id, kind: to, actor, detail: { note } })
-      await financialAudit(client, actor, to, 'payment_refund_liability', l.id, { status: l.status }, { status: to, note, ...(typeof fields === 'function' ? fields(actor, l) : fields) })
+      await paymentEvent(client, { orderId: l.purchase_order_id, transactionId: l.transaction_id, liabilityId: l.id, kind: to, actor, detail: { note, ...(update.confirmation_evidence ? { evidence: update.confirmation_evidence } : {}) } })
+      await financialAudit(client, actor, to, 'payment_refund_liability', l.id, { status: l.status }, { status: to, note, ...update })
       await client.query('COMMIT')
       res.json({ ok: true, status: to })
     } catch (e) {
@@ -310,7 +311,7 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
     })
   }))
   router.post('/refunds/:id/failed', requireStepUp, wrap((req, res) => transition(req, res, ['refund_sent'], 'refund_failed')))
-  /* confirmation verifies the OUTGOING transfer on-chain: approved token,
+  /* confirmation verifies the OUTGOING transfer on both chain families: approved token,
      from the treasury, to the recorded destination, at least the liability */
   router.post('/refunds/:id/confirm', requireStepUp, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'refund_not_found')
@@ -319,14 +320,33 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
     if (l.status !== 'refund_sent') throw fail(409, 'refund_invalid_state')
     const c = chainConfig(l.chain_id)
     if (!c) throw fail(409, 'unsupported_chain')
-    if (l.chain_id !== SOLANA_CHAIN_ID) {
-      try {
-        await refundVerifier(l.refund_tx_hash, { chainId: l.chain_id, token: l.token_address, treasury: c.receiver, destination: l.destination, minAmountUnits: String(l.amount_units), minConfirmations: c.minConfirmations })
-      } catch (e) {
-        return res.status(e.status && e.status < 500 ? e.status : 409).json({ ok: false, error: e.message, retryable: !!e.retryable })
-      }
-    } else if (req.body?.manualEvidence == null) throw fail(400, 'solana_refund_evidence_required')
-    return transition(req, res, ['refund_sent'], 'refund_confirmed', a => ({ confirmed_by: a }))
+    let verified
+    try {
+      verified = await refundVerifier(l.refund_tx_hash, {
+        chainId: l.chain_id, token: l.token_address, treasury: c.receiver,
+        destination: l.destination, minAmountUnits: String(l.amount_units), minConfirmations: c.minConfirmations,
+      })
+    } catch (e) {
+      return res.status(e.status && e.status < 500 ? e.status : 409).json({ ok: false, error: e.message, retryable: !!e.retryable })
+    }
+    if (verified?.txHash !== l.refund_tx_hash || !/^\d+$/.test(verified.amount ?? '') ||
+        BigInt(verified.amount) < BigInt(l.amount_units) || !/^\d+$/.test(String(verified.blockNumber ?? '')))
+      throw fail(409, 'refund_evidence_invalid')
+    const evidence = {
+      version: 1, method: 'on_chain', chainId: l.chain_id, txHash: l.refund_tx_hash,
+      liabilityId: l.id, orderId: l.purchase_order_id, token: l.token_address, treasury: c.receiver,
+      destination: l.destination, amountUnits: verified.amount, liabilityUnits: String(l.amount_units),
+      blockNumber: verified.blockNumber, blockHash: verified.blockHash ?? null,
+      blockTimestamp: verified.blockTimestamp ?? null, finality: verified.finality ?? 'confirmations',
+      confirmations: verified.confirmations ?? null,
+    }
+    return transition(req, res, ['refund_sent'], 'refund_confirmed', actor => ({
+      confirmed_by: actor,
+      confirmation_evidence: { ...evidence, confirmedBy: actor, confirmedAt: new Date().toISOString(), note: noteOf(req.body?.note, 5) },
+    }), current => {
+      if (current.refund_tx_hash !== l.refund_tx_hash || current.refund_chain_id !== l.refund_chain_id)
+        throw fail(409, 'refund_transaction_changed')
+    })
   }))
 
   /* ---------- runtime payment settings (audited) ---------- */
@@ -406,10 +426,14 @@ export function defaultRefundVerifier(verifierOrNull) {
     const { paymentChains } = await import('./purchases.js')
     void verifierOrNull
     const c = paymentChains().find(x => x.chainId === chainId)
+    if (chainId === SOLANA_CHAIN_ID) {
+      const { createSolanaRefundVerifier } = await import('./solana-verification.js')
+      return createSolanaRefundVerifier({ rpcUrl: c?.rpcUrl })(txHash, { treasury, destination, token, minAmountUnits })
+    }
     const v = createRpcVerifier({ rpcUrls: { [chainId]: c?.rpcUrl } })
     /* reuse the RPC verifier's finality + canonical-block checks */
     const units = BigInt(minAmountUnits)
     return v(txHash, { chainId, receiver: destination, token, tokenDecimals: null, priceUsd: '0', routers: [], requireSender: false,
-      attestedSender: treasury, allowPartial: false, notBefore: 0, minConfirmations, minUnitsOverride: units.toString() })
+      attestedSender: treasury, requiredTransferSender: treasury, allowPartial: false, notBefore: 0, minConfirmations, minUnitsOverride: units.toString() })
   }
 }
