@@ -123,13 +123,16 @@ test('README gate fails on a curated gallery image from an older commit (drift g
   fs.unlinkSync(path.join(dir, 'docs'))
   fs.cpSync(path.join(repo, 'docs'), path.join(dir, 'docs'), { recursive: true })
   const g = JSON.parse(fs.readFileSync(gallery, 'utf8'))
-  const item = g.rows.flatMap(r => r.items).find(i => !i.historical)
-  item.sourceSha = '0'.repeat(40)
+  const kept = g.rows.flatMap(r => r.items).find(i => i.historical)
+  assert.ok(kept, 'the gallery includes a historical item')
+  // Keep the historical entry and add an unmarked older image to the fixture.
+  const item = { ...kept, label: 'Unmarked older fixture', sourceSha: '0'.repeat(40) }
+  delete item.historical
+  g.rows[0].items.push(item)
   fs.writeFileSync(gallery, JSON.stringify(g, null, 2))
   const r = run('check-readme.mjs', dir)
   assert.equal(r.status, 1, 'expected failure'); assert.match(r.stderr, /not the latest official release/)
-  const kept = g.rows.flatMap(r => r.items).find(i => i.historical)
-  assert.ok(kept, 'a historical item stays allowed')
+  assert.ok(!r.stderr.includes(kept.label + '" was captured from'), 'the historical item stays allowed')
 })
 
 /* ---------- docs-impact gate (merge rule) ---------- */
