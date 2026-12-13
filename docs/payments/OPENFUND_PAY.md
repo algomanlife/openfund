@@ -183,3 +183,25 @@ role, which is GLOBAL-only (`region.js`). Purchases stay refused in IRAN.
   code (the lifecycle constraint keeps the value), so its received payments
   stay recorded. Reconcile such orders before rolling back. Do not drop the
   new tables: they hold financial evidence.
+
+## Checkout terms and recovery
+
+New checkout orders store the effective challenge rules when the order is created.
+Payment completion, including partial or delayed payments, uses those terms to
+provision the challenge. Existing orders without a snapshot retain their original
+provisioning policy. A later publication affects new orders.
+
+The Solana watcher paginates signature discovery and persists each page in its
+database queue before advancing its discovery checkpoint. Transactions that are
+temporarily unavailable stay in the queue for another attempt after a restart.
+Operations should reconcile any transactions missed before this change using their
+transaction signatures.
+
+## Refund confirmation evidence
+
+New confirmations require an outgoing on-chain transfer. Solana confirmation
+uses finalized SPL transfers from treasury-owned token accounts to the recorded
+destination. The evidence records the chain, transaction, token, parties, base
+units, block or slot, confirmation time and operator. The liability, payment
+timeline and financial audit retain the evidence in the same transaction. Older
+confirmations may have no structured evidence.

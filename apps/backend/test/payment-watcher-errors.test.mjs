@@ -32,3 +32,40 @@ test('the line is bounded', () => {
   assert.ok(rpcErrorDetail(new Error('x'.repeat(5000))).length <= 300)
   assert.equal(rpcErrorDetail(undefined), 'error')
 })
+
+test('Solana outgoing refund requires a finalized treasury transfer with sufficient recipient credit', async () => {
+  const { createSolanaRefundVerifier } = await import('../solana-verification.js')
+  const signature = 'fixture-signature'
+  const token = 'mint'
+  const treasury = 'treasury'
+  const destination = 'recipient'
+  const balances = (from, to, owner = treasury) => [
+    { accountIndex: 0, owner, mint: token, uiTokenAmount: { amount: from } },
+    { accountIndex: 1, owner: destination, mint: token, uiTokenAmount: { amount: to } },
+  ]
+  const tx = {
+    slot: 300, blockTime: 1797100000,
+    transaction: { signatures: [signature], message: {
+      accountKeys: [{ pubkey: 'treasury-ata' }, { pubkey: 'recipient-ata' }],
+      instructions: [{ program: 'spl-token', parsed: { type: 'transferChecked', info: {
+        source: 'treasury-ata', destination: 'recipient-ata', mint: token, tokenAmount: { amount: '100' },
+      } } }],
+    } },
+    meta: { err: null, preTokenBalances: balances('200', '0'), postTokenBalances: balances('100', '100') },
+  }
+  let record = tx
+  const verify = createSolanaRefundVerifier({ rpc: async (method, [hash, options]) => {
+    assert.equal(method, 'getTransaction')
+    assert.equal(hash, signature)
+    assert.equal(options.commitment, 'finalized')
+    return record
+  } })
+  const expect = { token, treasury, destination, minAmountUnits: '100' }
+  assert.equal((await verify(signature, expect)).amount, '100')
+  record = { ...tx, meta: { ...tx.meta, preTokenBalances: balances('200', '0', 'other'), postTokenBalances: balances('100', '100', 'other') } }
+  await assert.rejects(verify(signature, expect), /refund_transfer_mismatch/)
+  record = { ...tx, meta: { ...tx.meta, postTokenBalances: balances('100', '99') } }
+  await assert.rejects(verify(signature, expect), /refund_transfer_mismatch/)
+  record = null
+  await assert.rejects(verify(signature, expect), /tx_not_final/)
+})

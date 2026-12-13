@@ -597,6 +597,11 @@
    "protected": true,
    "cms": "none"
   },
+  "payment_solana_scan_queue": {
+   "domain": "financial",
+   "protected": true,
+   "cms": "none"
+  },
   "payment_transactions": {
    "domain": "financial",
    "protected": true,

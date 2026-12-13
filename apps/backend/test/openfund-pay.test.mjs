@@ -16,8 +16,9 @@ import crypto from 'node:crypto'
 import express from 'express'
 import pg from 'pg'
 import { createRpcVerifier, TRANSFER_TOPIC, SOLANA_CHAIN_ID } from '../payment-verification.js'
-import { createSolanaVerifier } from '../solana-verification.js'
+import { createSolanaVerifier, createSolanaRefundVerifier } from '../solana-verification.js'
 import { verifyAndConfirm, purchaseRoutes, watcherSettle, confirmPurchase, reconcileStrandedPayments } from '../purchases.js'
+import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 import { paymentAdminRoutes } from '../payments-admin.js'
 import { createPaymentWatcher, escalatePendingPayments, reviewOverduePartialOrders, paymentMetrics } from '../payment-watcher.js'
 import { derivePaymentStatus, PAYMENT_STATUS_CODES } from '../payment-status.js'
@@ -106,7 +107,13 @@ const solTxs = new Map()
 const solRpc = async (method, params) => {
   if (method === 'getTransaction') return solTxs.get(params[0])?.tx ?? null
   if (method === 'getTokenSupply') return { value: { decimals: 6 } }
-  if (method === 'getSignaturesForAddress') return [...solTxs.keys()].reverse().map(signature => ({ signature, err: null }))
+  if (method === 'getSignaturesForAddress') {
+    const { before, until, limit } = params[1]
+    const signatures = [...solTxs.keys()].reverse()
+    const end = signatures.indexOf(until)
+    return signatures.slice(before ? signatures.indexOf(before) + 1 : 0, end < 0 ? undefined : end)
+      .slice(0, limit).map(signature => ({ signature, slot: signatures.length - signatures.indexOf(signature), err: null }))
+  }
   throw new Error(method)
 }
 const solTransfer = ({ memo, units, payer = b58(44), mint = SOL_MINT }) => {
@@ -165,7 +172,9 @@ async function server() {
   app.use(express.json())
   let user = null
   app.use(purchaseRoutes({ pool, requireAuth: (req, res, next) => { req.user = user; next() }, audit: async () => {}, verifier }))
-  app.use('/admin/payments', paymentAdminRoutes({ pool, verifier, refundVerifier: async () => ({ ok: true }) }))
+  app.use('/admin/payments', paymentAdminRoutes({ pool, verifier, refundVerifier: (sig, expect) => expect.chainId === SOLANA_CHAIN_ID
+    ? createSolanaRefundVerifier({ rpc: solRpc })(sig, expect)
+    : Promise.resolve({ txHash: sig, amount: expect.minAmountUnits, blockNumber: 77, confirmations: 20 }) }))
   app.use((e, req, res, next) => res.status(e.status || 500).json({ error: e.message }))
   const s = app.listen(0); await new Promise(r => s.once('listening', r))
   const base = `http://127.0.0.1:${s.address().port}`
@@ -524,6 +533,12 @@ test('P24/P30 refund lifecycle: authorization, destination check, single refund,
   assert.equal(await n(`SELECT count(*) n FROM payment_refund_liabilities WHERE id=$1 AND status='refund_confirmed'`, [l.id]), 1)
   assert.ok(await n(`SELECT count(*) n FROM financial_audit_log WHERE entity='payment_refund_liability' AND entity_id=$1`, [l.id]) >= 5)
   await assert.rejects(pool.query(`UPDATE payment_refund_liabilities SET status='refund_due' WHERE id=$1`, [l.id]), /invalid_refund_transition/)
+  const evidence = (await one('SELECT confirmation_evidence FROM payment_refund_liabilities WHERE id=$1', [l.id])).confirmation_evidence
+  assert.equal(evidence.txHash, refundTx)
+  assert.equal(evidence.confirmedBy, 'admin:ops.owner')
+  assert.equal(evidence.liabilityId, l.id)
+  assert.equal(evidence.method, 'on_chain')
+  await assert.rejects(pool.query("UPDATE payment_refund_liabilities SET confirmation_evidence='{}' WHERE id=$1", [l.id]), /refund_evidence_immutable/)
   await assert.rejects(pool.query(`UPDATE payment_refund_liabilities SET destination=$2 WHERE id=$1`, [l.id, addr()]), /immutable/)
 })
 
@@ -716,4 +731,61 @@ test('status: a rejected attempt is never hidden behind payment_detected (v0.7.0
   assert.equal(derivePaymentStatus({ order: { status: 'paid', lifecycle_state: 'provisioned' }, refunds: [{ status: 'refund_due' }], now }).refund, 'refund_pending')
   for (const c of ['incorrect_network', 'incorrect_receiver', 'wrong_sender', 'duplicate_transaction'])
     assert.ok(PAYMENT_STATUS_CODES.includes(c))
+})
+
+test('checkout freezes the purchased terms through partial payment and later plan publication', async () => {
+  const customerRecord = await customer()
+  const configuration = { accountSizesUsd: [5000], priceUsd: { 5000: 12 }, phases: 1,
+    phase1TargetPct: 10, dailyLossPct: 5, maxTotalLossPct: 10 }
+  const planId = await plan()
+  await pool.query('UPDATE challenge_plans SET configuration=$2 WHERE id=$1', [planId, configuration])
+  srv.as(customerRecord)
+  const checkout = {
+    planSlug: 'ofpay-test', accountSize: 5000, acceptTerms: true, termsVersion: BUILT_IN_TERMS_VERSION,
+  }
+  const created = await srv.call('POST', '/purchases/orders', { ...checkout, idempotencyKey: crypto.randomUUID() })
+  assert.equal(created.status, 200, JSON.stringify(created.data))
+  const o = await one('SELECT * FROM purchase_orders WHERE id=$1', [created.data.order.id])
+  assert.equal(o.purchased_rules.dailyLossPct, 5)
+  const partial = ARB.transfer({ from: customerRecord.wallet, units: 5_000_000n })
+  ARB.mine()
+  assert.equal((await pay(customerRecord, o, partial)).outcome, 'partially_paid')
+  await pool.query('UPDATE challenge_plans SET configuration=$2 WHERE id=$1', [planId, { ...configuration, dailyLossPct: 4 }])
+  const completion = ARB.transfer({ from: customerRecord.wallet, units: 7_000_000n })
+  ARB.mine()
+  assert.equal((await pay(customerRecord, o, completion)).outcome, 'provisioned')
+  const challenge = await one('SELECT rules_snapshot FROM openfund_challenges WHERE purchase_order_id=$1', [o.id])
+  assert.equal(challenge.rules_snapshot.dailyLossPct, 5)
+  const next = await srv.call('POST', '/purchases/orders', { ...checkout, idempotencyKey: crypto.randomUUID() })
+  assert.equal(next.status, 200, JSON.stringify(next.data))
+  const newOrder = await one('SELECT purchased_rules FROM purchase_orders WHERE id=$1', [next.data.order.id])
+  assert.equal(newOrder.purchased_rules.dailyLossPct, 4)
+  await assert.rejects(pool.query('UPDATE purchase_orders SET purchased_rules=NULL WHERE id=$1', [o.id]), /purchased_rules_immutable/)
+})
+
+test('Solana watcher discovers all pages and recovers an unavailable transaction after restart', async () => {
+  const c = await customer()
+  const o = await order(c)
+  const delayed = solTransfer({ memo: o.id, units: 10_800_000n })
+  for (let i = 0; i < 100; i++) solTransfer({ units: 0n })
+  const scans = []
+  const offline = async (method, params) => {
+    if (method === 'getSignaturesForAddress') scans.push(params[1])
+    if (method === 'getTransaction' && params[0] === delayed) return null
+    return solRpc(method, params)
+  }
+  const solanaOnly = () => [{ chainId: SOLANA_CHAIN_ID, solana: true, receiver: SOL_TREASURY,
+    token: SOL_MINT, receiverTokenAccount: SOL_ATA }]
+  const scanner = rpc => createPaymentWatcher({ pool, chains: solanaOnly, solanaRpc: () => rpc,
+    settle: watcherSettle({ pool, verifier }) })
+  await pool.query("UPDATE payment_monitor_cursors SET lease_until=now() - interval '1 second' WHERE chain_id=501")
+  await scanner(offline).runOnce()
+  assert.ok(scans.some(page => page.before))
+  assert.equal(await n('SELECT count(*) n FROM payment_solana_scan_queue WHERE signature=$1', [delayed]), 1)
+  assert.equal(await challenges(o.id), 0)
+  await pool.query("UPDATE payment_monitor_cursors SET lease_until=now() - interval '1 second' WHERE chain_id=501")
+  await pool.query("UPDATE payment_solana_scan_queue SET retry_at=now() WHERE chain_id=501")
+  await scanner(solRpc).runOnce()
+  assert.equal(await n('SELECT count(*) n FROM payment_solana_scan_queue WHERE signature=$1', [delayed]), 0)
+  assert.equal(await challenges(o.id), 1)
 })

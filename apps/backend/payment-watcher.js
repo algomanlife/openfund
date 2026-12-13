@@ -282,27 +282,82 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
     const cur = await lease(key, {})
     if (!cur) return { chainId: c.chainId, skipped: 'lease_held' }
     const rpc = solRpc(c)
-    const sigs = (await rpc('getSignaturesForAddress', [c.receiverTokenAccount, { limit: 100, commitment: 'finalized', ...(cur.last_signature ? { until: cur.last_signature } : {}) }])) || []
-    let observed = 0, matched = 0
-    for (const s of [...sigs].reverse()) {
-      if (s.err) continue
-      const tx = await rpc('getTransaction', [s.signature, { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 0 }])
-      if (!tx || tx.meta?.err) continue
-      const owned = list => (list || []).filter(b => b.owner === c.receiver && b.mint === c.token).reduce((a, b) => a + BigInt(b.uiTokenAmount?.amount || '0'), 0n)
-      const units = owned(tx.meta.postTokenBalances) - owned(tx.meta.preTokenBalances)
-      if (units <= 0n) continue
-      const keys = (tx.transaction?.message?.accountKeys || []).map(k => (typeof k === 'string' ? k : k.pubkey))
-      const memo = solanaMemos(tx).join(' ')
-      const row = await observe({ chainId: SOLANA_CHAIN_ID, txHash: s.signature, token: c.token, from: keys[0] || null, to: c.receiver, units,
-        blockNumber: String(tx.slot), blockHash: null, blockTime: tx.blockTime ? new Date(tx.blockTime * 1000).toISOString() : null, detail: { memo: memo.slice(0, 200) } })
-      observed++
-      const r = await correlate(c, row, { memo })
-      if (r.decision === 'matched') matched++
+    let before, newest
+    // Persist each page first. A crash before checkpointing replays discovery
+    // with the same primary keys. An expired lease cannot advance the cursor.
+    while (true) {
+      const page = await rpc('getSignaturesForAddress', [c.receiverTokenAccount, {
+        limit: 100, commitment: 'finalized',
+        ...(cur.last_signature ? { until: cur.last_signature } : {}),
+        ...(before ? { before } : {}),
+      }])
+      if (!Array.isArray(page)) throw new Error('solana_signatures_unavailable')
+      if (!page.length) break
+      newest ??= page[0].signature
+      const next = page.at(-1).signature
+      if (!next || next === before) throw new Error('solana_signature_pagination_stalled')
+      const good = page.filter(row => !row.err)
+      if (good.length) await pool.query(
+        `INSERT INTO payment_solana_scan_queue (chain_id, receiver, token_address, signature, slot)
+         SELECT $1,$2,$3,s.signature,s.slot FROM unnest($4::text[], $5::bigint[]) AS s(signature, slot)
+         ON CONFLICT DO NOTHING`,
+        [...key, good.map(row => row.signature), good.map(row => row.slot ?? 0)])
+      const leaseResult = await pool.query(
+        `UPDATE payment_monitor_cursors SET lease_until=now() + make_interval(secs => $5)
+           WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$4`,
+        [...key, owner, settings.leaseSeconds])
+      if (!leaseResult.rowCount) return { chainId: c.chainId, skipped: 'lease_lost' }
+      before = next
+      if (page.length < 100) break
     }
-    if (sigs.length) await pool.query(
-      `UPDATE payment_monitor_cursors SET last_signature=$4, last_success_at=now(), last_error=NULL, updated_at=now() WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$5`,
-      [...key, sigs[0].signature, owner])
-    return { chainId: c.chainId, observed, matched }
+    const checkpoint = await pool.query(
+      `UPDATE payment_monitor_cursors SET last_signature=coalesce($4,last_signature), updated_at=now()
+         WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$5 AND last_signature IS NOT DISTINCT FROM $6`,
+      [...key, newest ?? null, owner, cur.last_signature])
+    if (!checkpoint.rowCount) return { chainId: c.chainId, skipped: 'lease_lost' }
+
+    const queued = (await pool.query(
+      `SELECT signature FROM payment_solana_scan_queue
+         WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND retry_at <= now()
+         ORDER BY slot, signature LIMIT 100`, key)).rows
+    let observed = 0, matched = 0, deferred = 0
+    for (const { signature } of queued) {
+      let tx
+      try {
+        tx = await rpc('getTransaction', [signature, { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 0 }])
+      } catch (error) {
+        log('error', c.chainId, rpcErrorDetail(error))
+      }
+      if (!tx?.meta) {
+        deferred++
+        await pool.query(
+          `UPDATE payment_solana_scan_queue SET retry_at=now() + interval '30 seconds'
+             WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND signature=$4`, [...key, signature])
+        continue
+      }
+      if (!tx.meta.err) {
+        const owned = list => (list || []).filter(b => b.owner === c.receiver && b.mint === c.token).reduce((a, b) => a + BigInt(b.uiTokenAmount?.amount || '0'), 0n)
+        const units = owned(tx.meta.postTokenBalances) - owned(tx.meta.preTokenBalances)
+        if (units > 0n) {
+          const keys = (tx.transaction?.message?.accountKeys || []).map(k => (typeof k === 'string' ? k : k.pubkey))
+          const memo = solanaMemos(tx).join(' ')
+          const row = await observe({ chainId: SOLANA_CHAIN_ID, txHash: signature, token: c.token, from: keys[0] || null, to: c.receiver, units,
+            blockNumber: String(tx.slot), blockHash: null, blockTime: tx.blockTime ? new Date(tx.blockTime * 1000).toISOString() : null, detail: { memo: memo.slice(0, 200) } })
+          observed++
+          const r = await correlate(c, row, { memo })
+          if (r.decision === 'matched') matched++
+        }
+      }
+      // Delete only after the observation and any attribution are durable.
+      await pool.query(
+        `DELETE FROM payment_solana_scan_queue WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND signature=$4`, [...key, signature])
+    }
+    await pool.query(
+      `UPDATE payment_monitor_cursors SET last_success_at=now(), last_error=$5,
+         last_error_at=CASE WHEN $5::text IS NULL THEN last_error_at ELSE now() END, updated_at=now()
+         WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$4`,
+      [...key, owner, deferred ? 'solana_transactions_deferred' : null])
+    return { chainId: c.chainId, observed, matched, deferred }
   }
 
   async function runOnce() {

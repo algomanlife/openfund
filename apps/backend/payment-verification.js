@@ -118,6 +118,7 @@ export function analyzePayment({ tx, receipt }, expect) {
   if (!expect.token) {
     if (!expect.allowNative) throw paymentError(400, 'native_payment_unsupported')
     if (lc(tx.to) !== receiver) throw paymentError(400, 'wrong_receiver')
+    if (expect.requiredTransferSender && lc(tx.from) !== lc(expect.requiredTransferSender)) throw paymentError(400, 'wrong_sender')
     const amount = BigInt(tx.value || 0n)
     if (amount === 0n || (amount < min && !expect.allowPartial)) throw paymentError(400, 'insufficient_amount', { received: amount.toString() })
     return evidence({ tx, receipt, expect, amount, toAddress: receiver, route: 'native' })
@@ -150,7 +151,8 @@ export function analyzePayment({ tx, receipt }, expect) {
     anyToReceiver = true
     if (lc(log.address) !== token) continue
     tokenToReceiver = true
-    if (!allowedSenders.has(topicAddress(log.topics[1]))) continue
+    const sender = topicAddress(log.topics[1])
+    if (!allowedSenders.has(sender) || (expect.requiredTransferSender && sender !== lc(expect.requiredTransferSender))) continue
     received += BigInt(log.data)
   }
   if (received === 0n) {

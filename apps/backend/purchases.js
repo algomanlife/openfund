@@ -287,10 +287,14 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
       [orderId])
     if (!paid) throw fail(409, 'order_not_pending')
 
-    /* the plan configuration of record is read in the SAME transaction as
-       the status flip, then frozen into the challenge's rules_snapshot */
-    const planConfiguration = (await client.query(
-      'SELECT configuration FROM challenge_plans WHERE id=$1', [order.challenge_plan_id])).rows[0]?.configuration ?? {}
+    // Older orders have no historical terms to recover. Keep their original
+    // provisioning policy while using the immutable rules for new orders.
+    let purchasedRules = order.purchased_rules
+    if (!purchasedRules) {
+      const plan = (await client.query(
+        'SELECT configuration FROM challenge_plans WHERE id=$1', [order.challenge_plan_id])).rows[0]
+      purchasedRules = normalizeRules(plan?.configuration ?? {}, { dailyLossVariant: order.daily_loss_variant || 'default' })
+    }
 
     const { rows: [controlled] } = order.coupon_id ? await client.query(
       'SELECT * FROM controlled_challenge_coupons WHERE coupon_id=$1', [order.coupon_id]) : { rows: [] }
@@ -331,7 +335,7 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
       }
     }
 
-    let rules = controlledRules(normalizeRules(planConfiguration, { dailyLossVariant: order.daily_loss_variant || 'default' }), controlled)
+    let rules = controlledRules(purchasedRules, controlled)
     const fundedStart = entitlement?.start_stage === 0 || !!migrationPass
     if (fundedStart) rules = fundedEntitlementSnapshot(rules, { orderCreatedAt: order.created_at })
     if (rules.fpParityVersion >= 1 && !controlled && (fundedStart || rules.model === 'instant')) {
@@ -354,10 +358,7 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
        event, immutable provisioning event, frozen rules snapshot) —
        the user starts the evaluation via POST /challenges/:id/start */
     const challenges = new ChallengeService(client)
-    await challenges.provisionTx(client, {
-      ...challenge,
-      plan_configuration: planConfiguration,
-    })
+    await challenges.provisionTx(client, challenge)
 
     if (controlled?.profile === 'instant') await challenges.startTx(client, challenge)
     if (migrationPass) {
@@ -971,12 +972,12 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
         [`user:${req.user.user_id}`, coupon ? `coupon:${controlledCoupon ? coupon.id : coupon.code}` : 'order_created'])
       const ins = await client.query(
         `INSERT INTO purchase_orders (user_id, challenge_plan_id, account_size_usd, list_price_usd, discount_usd, price_usd,
-                                      coupon_id, payment_required, payment_method, idempotency_key, customer, daily_loss_variant, migration_pass_id, terms_version, terms_accepted_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,now()) ON CONFLICT (user_id, idempotency_key) DO NOTHING RETURNING id`,
+                                      coupon_id, payment_required, payment_method, idempotency_key, customer, daily_loss_variant, migration_pass_id, terms_version, terms_accepted_at, purchased_rules)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,now(),$15) ON CONFLICT (user_id, idempotency_key) DO NOTHING RETURNING id`,
         [req.user.user_id, plan.id, size.toFixed(2), pricing.list, pricing.discount, pricing.net, coupon?.id ?? null, !zero,
           /* payment method of record: a 100% coupon order has no payment; an
              internal test coupon is recorded as such */
-          zero ? (coupon.internal ? 'internal_coupon' : 'coupon') : 'crypto', key, customer && JSON.stringify(customer), variant, pass?.id ?? null, termsVersion])
+          zero ? (coupon.internal ? 'internal_coupon' : 'coupon') : 'crypto', key, customer && JSON.stringify(customer), variant, pass?.id ?? null, termsVersion, JSON.stringify(normalizeRules(plan.configuration, { dailyLossVariant: variant }))])
       if (!ins.rows[0]) conflict = true /* same idempotency key committed concurrently */
       else {
       orderId = ins.rows[0].id
