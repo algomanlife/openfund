@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI browser jobs use Ubuntu 24.04 to keep Playwright system dependency installation reproducible.
+
 - Prop market orders validate collateral, fees and protection against their execution quote. Triggered stops and targets settle before automatic challenge drawdown decisions.
 - New checkout orders preserve the purchased rules through partial and delayed settlement. Solana payment discovery persists every page and retries unavailable transactions after restart. Refund confirmation records immutable chain evidence, including finalized SPL transfers on Solana.
 
