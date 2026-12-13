@@ -548,6 +548,54 @@
       "description": null
     },
     {
+      "path": "bots",
+      "view": "bots",
+      "icon": "bots",
+      "title": {
+        "fa": "اوپن بات",
+        "en": "Open Bot",
+        "ar": "Open Bot",
+        "ru": "Open Bot",
+        "zh-CN": "Open Bot",
+        "es": "Open Bot",
+        "fr": "Open Bot",
+        "de": "Open Bot"
+      },
+      "description": null
+    },
+    {
+      "path": "charts",
+      "view": "charts",
+      "icon": "charts",
+      "title": {
+        "fa": "اوپن چارت",
+        "en": "Open Chart",
+        "ar": "Open Chart",
+        "ru": "Open Chart",
+        "zh-CN": "Open Chart",
+        "es": "Open Chart",
+        "fr": "Open Chart",
+        "de": "Open Chart"
+      },
+      "description": null
+    },
+    {
+      "path": "trade",
+      "view": "trade-landing",
+      "icon": "trade",
+      "title": {
+        "fa": "اوپن ترید",
+        "en": "Open Trade",
+        "ar": "Open Trade",
+        "ru": "Open Trade",
+        "zh-CN": "Open Trade",
+        "es": "Open Trade",
+        "fr": "Open Trade",
+        "de": "Open Trade"
+      },
+      "description": null
+    },
+    {
       "path": "smart-contracts",
       "view": "smart-contracts",
       "icon": "smart-contracts",

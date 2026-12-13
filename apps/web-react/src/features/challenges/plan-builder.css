@@ -1,0 +1,67 @@
+/* Prop plan picker, redesigned (owner request 2026-12-13).
+   One focus per row: the account card on one side; on the other, the size,
+   the four figures that change with it, the price and one primary action.
+   The rules below use two even columns and a summary bar, and the second
+   action is secondary. legacy/style.css is appended at runtime, after this
+   file, so every rule here is scoped to #builder / the v2 classes. */
+
+#builder.builder-v2 { border-radius: 20px; border-color: color-mix(in srgb, var(--mint) 16%, transparent);
+  background: radial-gradient(ellipse at 22% 18%, color-mix(in srgb, var(--mint) 9%, transparent), transparent 62%), var(--surface); }
+#builder.builder-v2 .builder-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; padding: 44px 48px; align-items: center; }
+
+/* the card: flat until hovered, then a light tilt */
+#builder.builder-v2 .account-card { transform: perspective(1100px) rotateX(3deg) rotateY(-4deg); transition: transform .6s var(--ease-expo, ease), box-shadow .6s;
+  box-shadow: 0 40px 90px -50px color-mix(in srgb, var(--mint) 50%, #000); max-width: 460px; justify-self: center; width: 100%; }
+#builder.builder-v2 .account-card:hover { transform: perspective(1100px) rotateX(0) rotateY(0) translateY(-4px); }
+
+#builder.builder-v2 .builder-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+#builder.builder-v2 .size-control { padding: 0; border: 0; }
+#builder.builder-v2 .control-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+#builder.builder-v2 .control-heading h3 { font-size: 14px; font-weight: 500; margin: 0; color: var(--white); }
+#builder.builder-v2 .control-heading span { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+#builder.builder-v2 .builder-sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+
+/* the four figures: a 2 × 2 grid that swaps its values in place */
+#builder.builder-v2 .stage-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+#builder.builder-v2 .stage-fact { display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 6px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--bg) 35%, transparent); }
+#builder.builder-v2 .stage-fact:last-child { align-items: flex-start; text-align: start; }
+#builder.builder-v2 .stage-fact dt { font-size: 11px; color: var(--muted); }
+#builder.builder-v2 .stage-fact dd { margin: 0; font-size: 20px; font-weight: 500; color: var(--white); font-variant-numeric: tabular-nums; }
+
+#builder.builder-v2 .builder-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+#builder.builder-v2 .builder-facts > span { display: inline-flex; gap: 6px; align-items: center; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+#builder.builder-v2 .builder-facts b { color: var(--white); font-weight: 500; unicode-bidi: isolate; }
+
+/* price and the one primary action */
+#builder.builder-v2 .price-control { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; margin: 0;
+  border-radius: 14px; border: 1px solid color-mix(in srgb, var(--mint) 22%, transparent); background: color-mix(in srgb, var(--mint) 6%, transparent); }
+#builder.builder-v2 .price-summary { display: flex; flex-direction: column; gap: 2px; }
+#builder.builder-v2 .price-summary span { font-size: 11px; color: var(--muted); }
+#builder.builder-v2 .price-summary strong { font-size: 34px; line-height: 1.1; }
+#builder.builder-v2 #review-selection { width: auto; flex: 0 1 260px; }
+
+/* rules: two even columns, then the summary as a bar */
+.challenge-detail-v2 .challenge-columns { grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.challenge-detail-v2 .challenge-columns > article:not(.challenge-order) dl > div { padding-block: 12px; }
+.challenge-detail-v2 .challenge-columns dd { font-variant-numeric: tabular-nums; }
+.challenge-detail-v2 .challenge-order { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 26px; padding: 18px 22px;
+  border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 35%, transparent); }
+.challenge-detail-v2 .challenge-order h3 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
+.challenge-detail-v2 #challenge-order { display: flex; flex-wrap: wrap; gap: 4px 22px; flex: 1; }
+.challenge-detail-v2 #challenge-order p { margin: 0; font-size: 13px; }
+.challenge-detail-v2 #challenge-order p:last-child { flex-basis: 100%; font-size: 11px; color: var(--muted); }
+.challenge-detail-v2 #detail-review { width: auto; flex: 0 0 auto; padding-inline: 26px; }
+
+@media (max-width: 1000px) {
+  #builder.builder-v2 .builder-stage { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+}
+@media (max-width: 700px) {
+  #builder.builder-v2 .builder-stage { padding: 22px 18px; }
+  #builder.builder-v2 .price-control { flex-direction: column; align-items: stretch; text-align: center; }
+  #builder.builder-v2 #review-selection { flex-basis: auto; width: 100%; }
+  .challenge-detail-v2 .challenge-columns { grid-template-columns: 1fr; }
+  .challenge-detail-v2 .challenge-order { flex-direction: column; align-items: stretch; }
+  .challenge-detail-v2 #detail-review { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { #builder.builder-v2 .account-card { transition: none; } }

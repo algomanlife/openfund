@@ -43,6 +43,8 @@ export const MEGA_ICONS: Record<string, string> = {
   status: 'M3 12h4l2-5 4 10 2-5h6M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18',
   'smart-contracts': 'M6 3h9l4 4v6M15 3v4h4M6 3v18h6M9 8h4M9 11h6M15.5 16.5l-1 1a2 2 0 0 0 2.8 2.8l1-1M18.5 18.5l1-1a2 2 0 0 0-2.8-2.8l-1 1M16 19l3-3',
   home: 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',
+  bots: 'M8 8h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3ZM12 8V4M10 4h4M9.5 13h.1M14.5 13h.1M3 13v2M21 13v2',
+  charts: 'M4 19h16M6 15l4-5 3 3 5-6M7 4v3M5.5 5.5h3',
   /* terminal destinations */
   dashboard: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
   trade: 'M7 4v16M17 4v16M4 8h6M14 15h6M4 15h6M14 8h6',

@@ -6,7 +6,7 @@ import { MEGA_BANNERS, MEGA_BANNER_STACK, MEGA_DESCRIPTIONS, MEGA_ICONS, MEGA_PL
 import { PREMIUM_LEAGUE_START, daysUntil } from '../tournament/schedule'
 import { openLabDrop } from '../labs/labsStatus'
 import { intlLocale, pickFormat } from '../../i18n/locales'
-import { OPENFUND_PRODUCTS, apiOrigin, currentBuild, loadDeployedBuild, paintBuildStamps, productCopy, productHref, productMark } from '../navigation/products'
+import { OPEN_BOT_URL, OPENFUND_PRODUCTS, apiOrigin, currentBuild, loadDeployedBuild, paintBuildStamps, productCopy, productHref, productMark } from '../navigation/products'
 type Locale = AppLocale
 
 const primary = ['markets', 'news', 'rulebook'] as const
@@ -46,6 +46,40 @@ const challengeTileLabels: Record<string, { en: string; fa: string }> = {
   rulebook: text('Trading rules', 'قوانین معاملاتی'),
 }
 const tileIcons: Record<string, string> = { challenges: 'compare' }
+
+/* Product menus (owner request 2026-12-13): on a product's own pages the
+   first menu belongs to that product; Markets, News, Economy and Resources
+   stay the same everywhere. Anywhere else (Prop and the shared pages) the
+   first menu is Trading challenges. */
+export type ProductMenuId = 'bots' | 'charts' | 'trade'
+const PRODUCT_PATHS: Record<ProductMenuId, readonly string[]> = { bots: ['bots', 'open-bot'], charts: ['charts', 'openchart'], trade: ['trade', 'apps'] }
+export function productMenuFor(pathname: string): ProductMenuId | null {
+  const segment = pathname.split('/')[2] || ''
+  return (Object.keys(PRODUCT_PATHS) as ProductMenuId[]).find(id => PRODUCT_PATHS[id].includes(segment)) ?? null
+}
+const PRODUCT_MENUS: Record<ProductMenuId, { label: { en: string; fa: string }; links: ReadonlyArray<readonly [string, { en: string; fa: string }, string, { en: string; fa: string }]> }> = {
+  bots: { label: text('Open Bot', 'اوپن بات'), links: [
+    ['bots', text('Open Bot overview', 'معرفی اوپن بات'), 'bots', text('What Open Bot does and who it is for.', 'اوپن بات چه می‌کند و برای چه کسی است.')],
+    ['bots#editions', text('Alert sources', 'منابع هشدار'), 'live-market-access', text('TradingView, the Openfund chart and indicator rules.', 'TradingView، نمودار اوپن‌فاند و قانون‌های اندیکاتور.')],
+    ['bots#how', text('How it works', 'چطور کار می‌کند'), 'roadmap', text('Sign in, connect an exchange, arm routing.', 'ورود، اتصال صرافی، فعال‌سازی مسیریابی.')],
+    ['open-bot-app', text('Open Open Bot', 'ورود به اوپن بات'), 'trade', text('The bot at bot.openfi.cloud.', 'خود بات در bot.openfi.cloud.')],
+    ['charts', text('Open Chart', 'اوپن چارت'), 'chart', text('The chart behind your alerts.', 'نموداری که هشدارهایت از آن می‌آید.')],
+  ] },
+  charts: { label: text('Open Chart', 'اوپن چارت'), links: [
+    ['charts', text('Open Chart overview', 'معرفی اوپن چارت'), 'charts', text('Free charts for every market, no sign-up.', 'نمودار رایگان برای همهٔ بازارها، بدون ثبت‌نام.')],
+    ['openchart', text('Open the chart', 'باز کردن نمودار'), 'chart', text('Start charting in your browser.', 'نمودار را در مرورگرت باز کن.')],
+    ['charts#editions', text('Ways to chart', 'راه‌های استفاده'), 'compare', text('Browser, terminal or desktop.', 'مرورگر، ترمینال یا دسکتاپ.')],
+    ['tools', text('Tools', 'ابزارها'), 'tools', text('Calculators for size, risk and analysis.', 'ماشین‌حساب‌های اندازه، ریسک و تحلیل.')],
+    ['bots', text('Open Bot', 'اوپن بات'), 'bots', text('Turn chart alerts into orders.', 'هشدارهای نمودار را به سفارش تبدیل کن.')],
+  ] },
+  trade: { label: text('Open Trade', 'اوپن ترید'), links: [
+    ['trade', text('Open Trade overview', 'معرفی اوپن ترید'), 'trade', text('The trading window built around the chart.', 'پنجرهٔ معاملاتی‌ای که حول چارت ساخته شده است.')],
+    ['apps', text('Download the app', 'دریافت اپلیکیشن'), 'apps', text('Installers for macOS, Windows and Linux.', 'فایل نصب برای macOS، ویندوز و لینوکس.')],
+    ['trade#editions', text('Web or desktop', 'وب یا دسکتاپ'), 'compare', text('Two workspaces, one set of accounts.', 'دو فضای کار، یک مجموعه حساب.')],
+    ['prop/trade', text('Web Terminal', 'ترمینال وب'), 'dashboard', text('The complete workspace in your browser.', 'محیط کامل در مرورگرت.')],
+    ['charts', text('Open Chart', 'اوپن چارت'), 'chart', text('Free charts for every market.', 'نمودار رایگان برای همهٔ بازارها.')],
+  ] },
+}
 const newBadge = text('New', 'جدید')
 const hotBadge = text('Hot', 'داغ')
 /** the open Labs drop's badge (labsStatus.ts; none until a drop is open) */
@@ -58,6 +92,7 @@ export function navigationHref(route: string, locale: Locale): string {
   /* the sales landing and the whitepaper are Persian and English publications */
   if (route === 'campaign' || route === 'whitepaper') return `/${locale === 'fa' ? 'fa' : 'en'}/${route}`
   if (route === 'github') return 'https://github.com/algomanlife/openfund'
+  if (route === 'open-bot-app') return OPEN_BOT_URL
   return `/${locale}/${route}`
 }
 
@@ -112,11 +147,17 @@ export function navigationModel(locale: Locale, pathname: string, navItems: CmsN
     }
     return item
   })
+  const productMenu = productMenuFor(pathname)
+  const productLinks = productMenu ? PRODUCT_MENUS[productMenu].links.map(([route, label, icon, description]) => {
+    const href = navigationHref(route, locale)
+    const current = !route.includes('#') && href === pathname
+    return { route, href, label: pickRecord(locale, label), current, activeSection: false, description: pickRecord(locale, description), icon }
+  }) : []
   return {
     home: link('home'),
     primary: primary.map(route => link(route)),
     groups: [
-      group('website-challenges', labels.challenges, challengeLinks),
+      productMenu ? group(`website-${productMenu}`, PRODUCT_MENUS[productMenu].label, productLinks) : group('website-challenges', labels.challenges, challengeLinks),
       group('website-economy', labels.economy, economy.map(route => link(route))),
       /* the economy group alone marks its trigger active (existing behaviour) */
       { ...group('website-resources', labels.resources, resourceLinks, resourceSections), current: false },
@@ -170,6 +211,7 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
   const tile = (item: NavigationLink) => {
     const a = anchor(item)
     a.className = 'mega-tile'
+    if (/^https?:/.test(item.href)) { a.target = '_blank'; a.rel = 'noopener' }
     a.replaceChildren()
     const icon = document.createElement('span'); icon.className = 'mega-icon'; icon.append(megaIconNode(item.icon))
     const textBox = document.createElement('span'); textBox.className = 'mega-text'

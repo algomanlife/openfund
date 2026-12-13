@@ -29,19 +29,19 @@ test('the switcher lists Openfund Prop, Open Chart, Open Trade and Open Bot, eac
 test('each product opens its page on this site', () => {
   const [prop, chart, trade, bot] = products.OPENFUND_PRODUCTS
   assert.equal(products.productHref(prop, 'fa'), '/fa/challenges', 'Prop opens the challenges page')
-  assert.equal(products.productHref(bot, 'fa'), '/fa/open-bot')
-  assert.equal(products.productHref(bot, 'en'), '/en/open-bot')
-  assert.equal(products.productHref(bot, 'ar'), '/en/open-bot', 'a fa/en publication')
-  assert.equal(products.productHref(trade, 'ru'), '/ru/apps', 'Open Trade keeps the downloads page')
-  assert.equal(products.productHref(chart, 'en'), '/en/openchart')
-  assert.equal(products.productHref(chart, 'ar'), '/ar/openchart', 'Open Chart opens in every language')
+  /* each product has its own landing page in every locale (owner request 2026-12-13) */
+  assert.equal(products.productHref(bot, 'fa'), '/fa/bots')
+  assert.equal(products.productHref(bot, 'ar'), '/ar/bots', 'Open Bot opens in every language')
+  assert.equal(products.productHref(trade, 'ru'), '/ru/trade')
+  assert.equal(products.productHref(chart, 'en'), '/en/charts')
+  assert.equal(products.productHref(chart, 'ar'), '/ar/charts')
 })
 
 test('the Open Bot page is routed, registered and links to bot.openfi.cloud', () => {
   assert.match(read('../src/main.tsx'), /path: '\/:locale\/open-bot'/)
   assert.match(read('../src/cms/editorialRoutes.ts'), /path: '\/:locale\/open-bot', view: 'open-bot'/)
   const page = read('../src/features/open-bot/OpenBotPage.tsx')
-  assert.match(page, /OPEN_BOT_URL = 'https:\/\/bot\.openfi\.cloud'/)
+  assert.match(read('../src/features/navigation/products.ts'), /OPEN_BOT_URL = 'https:\/\/bot\.openfi\.cloud'/)
   assert.match(page, /owner wallets only/)
 })
 

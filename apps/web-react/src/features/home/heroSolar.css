@@ -6,18 +6,22 @@
   top: -96px; left: 50%; transform: translateX(-50%);
   width: 100vw; height: 940px; max-width: none;
   opacity: 0; transition: opacity 1.8s ease;
-  -webkit-mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.06) 0%, rgba(0,0,0,.35) 60%, #000 100%), linear-gradient(#000 62%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.14) 0%, rgba(0,0,0,.5) 60%, #000 100%), linear-gradient(#000 64%, transparent 98%);
   -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.06) 0%, rgba(0,0,0,.35) 60%, #000 100%), linear-gradient(#000 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 40% 40% at 50% 45%, rgba(0,0,0,.14) 0%, rgba(0,0,0,.5) 60%, #000 100%), linear-gradient(#000 64%, transparent 98%);
   mask-composite: intersect;
 }
-.hero > canvas.hero-solar.is-on { opacity: .42; }
-/* light theme: no scene, the page canvas stays exact white */
-html[data-theme='light'] .hero > canvas.hero-solar, .hero > canvas.hero-solar[hidden] { display: none; }
+/* a little clearer than before (owner request 2026-12-13), still masked
+   quiet behind the headline so the hero keeps its order */
+.hero > canvas.hero-solar.is-on { opacity: .62; }
+.hero > canvas.hero-solar[hidden] { display: none; }
+/* light theme: the pale palette, multiplied into the white page */
+html[data-theme='light'] .hero > canvas.hero-solar { mix-blend-mode: multiply; }
+html[data-theme='light'] .hero > canvas.hero-solar.is-on { opacity: .8; }
 @media (max-width: 700px) {
   .hero > canvas.hero-solar { top: -70px; height: 820px;
     -webkit-mask-image: radial-gradient(ellipse 60% 30% at 50% 40%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.3) 60%, #000 100%), linear-gradient(#000 60%, transparent 98%);
     mask-image: radial-gradient(ellipse 60% 30% at 50% 40%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.3) 60%, #000 100%), linear-gradient(#000 60%, transparent 98%); }
-  .hero > canvas.hero-solar.is-on { opacity: .36; }
+  .hero > canvas.hero-solar.is-on { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) { .hero > canvas.hero-solar { transition: none; } }
