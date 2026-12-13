@@ -180,9 +180,9 @@ evidence. A merge is not production until `/version` reports it.
 
 <!-- status:summary -->
 
-**Current status** (updated 2026-12-11; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
+**Current status** (updated 2026-12-13; runtime verification dates are per record; canonical: [docs/status](docs/status/README.md)):
 
-- Latest official release: **v0.15.1** (`610e5a2`, 2026-12-11).
+- Latest official release: **v0.15.2** (`74444ea`, 2026-12-11).
 - GLOBAL (Render) Web/API: last verified 2026-12-11, v0.15.1 `610e5a2`. Retired-region observations are historical in [docs/status](docs/status/README.md).
 - Purchases: enabled in GLOBAL; owner purchase acceptance open (see the purchases row in docs/status).
 - Live execution: disabled (Approved signer/custody design, supported Arbitrum Sepolia contracts, simulation, security review and management activation).
@@ -461,14 +461,10 @@ Backend suites need a disposable database. Guides:
 
 ## <img src="docs/assets/readme/icons/tag.svg" width="30" height="30" alt="tag icon" /> Versioning and releases
 
-The current official platform release is **v0.15.1** (2026-12-11): the
-status page drawer title in the page face and full cause logging (without
-keys) for failed payment watcher scans, on top of the 0.15 line's public
-service status page with per-minute checks, uptime, incidents and a
-detail drawer, an outside check from Ohio (`openfund-status-probe`), the
-terminal header account switch, Open Oracle GAACP-v3 and the soft-launch
-record, on top of the owner's visual fixes, the redesigned About and Open
-Trade pages and the completed UIkit migration from the previous release.
+The current official platform release is **v0.15.2** (2026-12-11).
+It includes the updated account panel and terminal account views, changes to
+the gateway and error pages, and reviewed forex and metals aliases for Open
+Oracle. The status register records the last verified deployment separately.
 Tags are `vMAJOR.MINOR.PATCH`, allocated from Conventional Commits; Open Trade
 has its own `open-trade-vX.Y.Z` line. `/version` returns the deployed version,
 commit and whether the build is official; merging deploys nothing.
