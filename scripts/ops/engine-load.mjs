@@ -28,6 +28,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const backend = createRequire(path.join(root, 'apps/backend/package.json'));
 const pg = backend('pg');
 const { Engine } = await import(path.join(root, 'apps/backend/engine.js'));
+const { ConductService } = await import(path.join(root, 'apps/backend/conduct.js'));
 
 const url = new URL(process.env.DATABASE_URL || 'postgres://invalid');
 if (!['localhost', '127.0.0.1'].includes(url.hostname) || !/_load_test$/.test(url.pathname)
@@ -58,7 +59,13 @@ const md = new FakeMarket();
 const MARKETS = ['XLOADA/USD', 'XLOADB/USD', 'XLOADC/USD', 'XLOADD/USD'];
 for (const m of MARKETS) md.set(m, 100);
 const loopPool = new pg.Pool({ connectionString: url.href, max: 3 });
-const engine = new Engine(pool, md, { loopPool });
+// Use the most recent weekday at noon UTC+3 for calendar-based conduct.
+// Mark freshness, database timestamps and the latency measurements use real time.
+const sessionTime = new Date();
+sessionTime.setUTCHours(9, 0, 0, 0);
+while ([0, 6].includes(sessionTime.getUTCDay())) sessionTime.setUTCDate(sessionTime.getUTCDate() - 1);
+const conduct = new ConductService(pool, { now: () => sessionTime.getTime() });
+const engine = new Engine(pool, md, { loopPool, conduct });
 const pct = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p / 100 * s.length))] };
 const ms = t => Math.round(Number(process.hrtime.bigint() - t) / 1e5) / 10;
 
