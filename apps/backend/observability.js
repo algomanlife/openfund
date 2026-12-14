@@ -10,14 +10,28 @@
  */
 const counters = new Map()
 const lastAt = new Map()
+const activeFailures = new Set()
 
 export function recordFailure(event, { action = null, error = null, now = Date.now() } = {}) {
+  activeFailures.add(event)
   counters.set(event, (counters.get(event) || 0) + 1)
   lastAt.set(event, now)
   const code = error?.code || error?.name || 'error'
   console.error('[obs] ' + JSON.stringify({ event, action, code: String(code).slice(0, 40), count: counters.get(event) }))
 }
-export function recordSuccess(event, { now = Date.now() } = {}) { lastAt.set(`${event}:ok`, now) }
+export function recordSuccess(event, { now = Date.now() } = {}) {
+  lastAt.set(`${event}:ok`, now)
+  activeFailures.delete(`${event}_failure`)
+}
+
+export function finishWatcherPass(results, scanFailed = false) {
+  if (scanFailed) return // the scan logger has already recorded the failure
+  if (results.some(row => row.error || row.deferred > 0)) {
+    recordFailure('payment_watcher_failure', { action: 'deferred_or_failed' })
+  } else if (results.length && results.every(row => !row.skipped)) {
+    recordSuccess('payment_watcher')
+  }
+}
 
 export function failureCounts() {
   return Object.fromEntries([...counters].map(([event, count]) => [event, { count, lastAt: new Date(lastAt.get(event)).toISOString() }]))
@@ -34,9 +48,9 @@ export function metricsSnapshot({ engine = null, marketData = null, pools = null
   const alerts = []
   if (engine && (lagMs === null || lagMs > lagLimitMs)) alerts.push('engine_loop_lag')
   if (marketData && (feedAgeMs === null || feedAgeMs > staleLimitMs)) alerts.push('market_feed_stale')
-  if (failures.payment_recovery_failure) alerts.push('payment_recovery_failures')
-  if (failures.payment_watcher_failure) alerts.push('payment_watcher_failures')
-  if (failures.payment_escalation_failure) alerts.push('payment_escalation_failures')
+  if (activeFailures.has('payment_recovery_failure')) alerts.push('payment_recovery_failures')
+  if (activeFailures.has('payment_watcher_failure')) alerts.push('payment_watcher_failures')
+  if (activeFailures.has('payment_escalation_failure')) alerts.push('payment_escalation_failures')
   if (failures.audit_insert_failure) alerts.push('audit_insert_failures')
   /* OPS N5: requests are queueing for a database connection */
   if (pools && Object.values(pools).some(p => p?.saturated)) alerts.push('db_pool_saturated')
@@ -47,4 +61,4 @@ export function metricsSnapshot({ engine = null, marketData = null, pools = null
     ...(pools ? { pools } : {}), failures, alerts, ok: alerts.length === 0 }
 }
 
-export function resetForTests() { counters.clear(); lastAt.clear() }
+export function resetForTests() { counters.clear(); lastAt.clear(); activeFailures.clear() }

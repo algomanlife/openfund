@@ -319,7 +319,7 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
     const queued = (await pool.query(
       `SELECT signature FROM payment_solana_scan_queue
          WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND retry_at <= now()
-         ORDER BY slot, signature LIMIT 100`, key)).rows
+         ORDER BY retry_at, slot, signature LIMIT 100`, key)).rows
     let observed = 0, matched = 0, deferred = 0
     for (const { signature } of queued) {
       let tx

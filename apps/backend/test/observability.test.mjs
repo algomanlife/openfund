@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import express from 'express'
-import { recordFailure, metricsSnapshot, failureCounts, resetForTests } from '../observability.js'
+import { finishWatcherPass, recordSuccess, recordFailure, metricsSnapshot, failureCounts, resetForTests } from '../observability.js'
 import { operationsAdminRoutes } from '../admin-operations.js'
 
 test('failures are counted and logged as one structured line without request details', () => {
@@ -48,4 +48,24 @@ test('the metrics endpoint requires the admin token', async () => {
     const body = await ok.json()
     assert.ok('engineLoop' in body && 'marketFeed' in body && Array.isArray(body.alerts))
   } finally { server.close() }
+})
+
+test('only clean payment passes resolve alerts and retain failure counts', () => {
+  resetForTests()
+  try {
+    finishWatcherPass([{ chainId: 501, deferred: 1 }])
+    finishWatcherPass([{ chainId: 1 }, { chainId: 501, error: 'rpc' }])
+    finishWatcherPass([{ chainId: 501, skipped: 'lease_held' }])
+    assert.deepEqual(metricsSnapshot().alerts, ['payment_watcher_failures'])
+    finishWatcherPass([{ chainId: 501, deferred: 0 }])
+    assert.equal(metricsSnapshot().ok, true)
+    assert.equal(failureCounts().payment_watcher_failure.count, 2)
+    for (const name of ['payment_recovery', 'payment_escalation']) {
+      recordFailure(name + '_failure')
+      assert.equal(metricsSnapshot().ok, false)
+      recordSuccess(name)
+      assert.equal(metricsSnapshot().ok, true)
+      assert.equal(failureCounts()[name + '_failure'].count, 1)
+    }
+  } finally { resetForTests() }
 })

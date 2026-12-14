@@ -789,3 +789,26 @@ test('Solana watcher discovers all pages and recovers an unavailable transaction
   assert.equal(await n('SELECT count(*) n FROM payment_solana_scan_queue WHERE signature=$1', [delayed]), 0)
   assert.equal(await challenges(o.id), 1)
 })
+
+test('a full batch of Solana retries cannot starve an unattempted deposit', async () => {
+  const blocked = new Set(Array.from({ length: 100 }, () => solTransfer({ units: 0n })))
+  const c = await customer()
+  const o = await order(c)
+  const valid = solTransfer({ memo: o.id, units: 10_800_000n })
+  const rpc = async (method, params) => method === 'getTransaction' && blocked.has(params[0]) ? null : solRpc(method, params)
+  const watcher = createPaymentWatcher({ pool, chains: () => [{ chainId: SOLANA_CHAIN_ID, solana: true,
+    receiver: SOL_TREASURY, token: SOL_MINT, receiverTokenAccount: SOL_ATA }], solanaRpc: () => rpc,
+    settle: watcherSettle({ pool, verifier }) })
+  await pool.query("UPDATE payment_monitor_cursors SET lease_until=now()-interval '1 second' WHERE chain_id=501")
+  await watcher.runOnce()
+  // Simulate time advancing beyond the retry interval with all rows due again.
+  await pool.query("UPDATE payment_solana_scan_queue SET retry_at=now()-interval '1 second' WHERE chain_id=501")
+  await pool.query("UPDATE payment_solana_scan_queue SET retry_at=now()-interval '31 seconds' WHERE signature=$1", [valid])
+  await watcher.runOnce()
+  assert.equal(await challenges(o.id), 1)
+  assert.equal(await n("SELECT count(*) n FROM payment_solana_scan_queue WHERE signature=ANY($1::text[])", [[...blocked]]), 100)
+  blocked.clear()
+  await pool.query("UPDATE payment_solana_scan_queue SET retry_at=now() WHERE chain_id=501")
+  await watcher.runOnce()
+  assert.equal(await challenges(o.id), 1)
+})

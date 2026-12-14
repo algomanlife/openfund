@@ -215,26 +215,41 @@ export class Engine {
       try {
         await c.query('BEGIN')
         const acc = (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [account.id])).rows[0]
-        const stopped = await this.#trialRiskTx(c, acc)
+        let protectedExit = false
+        const stopped = await this.#trialRiskTx(c, acc, () => { protectedExit = true })
         await c.query('COMMIT')
-        if (stopped) this.emit(account.id)
+        if (stopped || protectedExit) this.emit(account.id)
       } catch(e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
     })
   }
 
-  async #trialRiskTx(c, acc) {
+  async #trialRiskTx(c, acc, onProtection = () => {}) {
     if (acc.account_type !== 'free_demo' || !['active','liquidating'].includes(acc.status)) return acc.status === 'permanently_disabled'
     const positions = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open' ORDER BY id FOR UPDATE", [acc.id])).rows
-    let equity = D(acc.balance)
+    // Guaranteed exits take precedence over the trial's permanent zero-equity rule.
+    const remaining = []
     for (const p of positions) {
+      const protection = this.#triggeredProtection(p)
+      if (protection) await this.#closeTx(c, p, protection.price, protection.reason)
+      else remaining.push(p)
+    }
+    if (remaining.length !== positions.length) {
+      // submitOrder also uses this locked account for its subsequent margin check.
+      Object.assign(acc, (await c.query('SELECT * FROM demo_accounts WHERE id=$1', [acc.id])).rows[0])
+      onProtection()
+    }
+    let equity = D(acc.balance)
+    const marks = new Map()
+    for (const p of remaining) {
       const m = freshMark(this.md,p.market)
       if (!m || !this.md.tradeable(p.market).ok) return false // Never force settlement using an unavailable quote.
+      marks.set(p.id, m.mark)
       equity = equity.plus(pnl(p.quantity,p.entry_price,m.mark,p.side))
     }
     if (equity.gt(0)) return false
     await c.query("UPDATE demo_accounts SET status='liquidating',updated_at=now() WHERE id=$1",[acc.id])
     await c.query("INSERT INTO trading_events(account_id,kind,detail) VALUES ($1,'trial_liquidating',$2)",[acc.id,JSON.stringify({equity:equity.toString(),threshold:'0',policy:1})])
-    for (const p of positions) await this.#closeTx(c,p,freshMark(this.md,p.market).mark,'liquidation')
+    for (const p of remaining) await this.#closeTx(c, p, marks.get(p.id), 'liquidation')
     const cancelled = (await c.query("UPDATE trading_orders SET status='cancelled',reject_reason='account_permanently_disabled',updated_at=now() WHERE account_id=$1 AND status='pending' RETURNING id",[acc.id])).rows
     await c.query("UPDATE demo_accounts SET status='permanently_disabled',disabled_at=now(),disable_reason='equity_at_or_below_zero',updated_at=now() WHERE id=$1",[acc.id])
     await c.query("INSERT INTO trading_events(account_id,kind,detail) VALUES ($1,'trial_permanently_disabled',$2)",[acc.id,JSON.stringify({threshold:'0',cancelled:cancelled.map(o=>o.id),policy:1})])
@@ -1228,7 +1243,10 @@ export class Engine {
         if (pos.status !== 'open') { await c.query('ROLLBACK'); return { duplicate: true, position: this.#positionView(pos) } }
         const t = this.md.tradeable(pos.market)
         if (!t.ok) { await c.query('ROLLBACK'); throw Object.assign(new Error(t.reason), { status: 409 }) }
-        if (f.lt(1)) {
+        // A crossed stop/target owns the entire position, even if the competing
+        // manual request asked to close only part. Keep the original replay key.
+        const protection = this.#protectionReason(pos, D(t.mark))
+        if (!protection && f.lt(1)) {
           const precision = this.md.marketMeta(pos.market)?.sizePrecision ?? 10
           const qty = D(pos.quantity).times(f).toDecimalPlaces(precision,Decimal.ROUND_DOWN)
           const allocated = qty.div(pos.quantity)
@@ -1242,7 +1260,8 @@ export class Engine {
           await c.query('UPDATE trading_positions SET quantity=quantity-$1, margin=margin-$2, open_fee=open_fee-$3 WHERE id=$4', [qty.toFixed(10),margin.toFixed(10),fee.toFixed(10),pos.id])
           pos = rows[0]
         }
-        const out = await this.#closeTx(c, pos, t.mark, f.lt(1) ? 'partial' : 'manual')
+        const price = protection === 'sl' ? pos.sl_price : protection === 'tp' ? pos.tp_price : t.mark
+        const out = await this.#closeTx(c, pos, price, protection ?? (f.lt(1) ? 'partial' : 'manual'))
         await this.#trialRiskTx(c,(await c.query('SELECT * FROM demo_accounts WHERE id=$1',[locked.id])).rows[0])
         /* post-close evaluation: realized profit can complete a target,
            and the realized loss can breach a limit */
@@ -1411,9 +1430,8 @@ export class Engine {
   /** accounts worked on at the same time: what the loop's own pool can serve */
   get loopWidth() { return Math.max(1, this.loopPool?.options?.max ?? 3) }
 
-  /* Free-demo accounts: an account whose equity is above zero (or not known)
-     needs no transaction, exactly the case in which #trialRiskTx returns
-     without a write. The others take the locked path. Sampling is one
+  /* A crossed protection or nonpositive equity requires locked evaluation.
+     Sampling is one
      statement per batch; an account locked by another transaction at that
      moment is sampled on its own. */
   async #trialPass(rows) {
@@ -1446,7 +1464,7 @@ export class Engine {
       const equity = known ? accountMetrics(acc, positions, this.md).equity : null
       let exact = D(acc.balance)
       if (settleable) for (const p of positions) exact = exact.plus(pnl(p.quantity, p.entry_price, freshMark(this.md, p.market).mark, p.side))
-      return { account: acc, equity, idle: positions.length === 0, stop: settleable && exact.lte(0) }
+      return { account: acc, equity, idle: positions.length === 0, stop: positions.some(p => this.#triggeredProtection(p)) || (settleable && exact.lte(0)) }
     })
   }
   async #sampleRiskBatch(items) {
@@ -1598,7 +1616,9 @@ export class Engine {
       if (acc.status !== 'active' || owner?.status !== 'active') { await c.query('ROLLBACK'); return }
       const open = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'", [acc.id])).rows
       const view = accountMetrics(acc, open, this.md)
-      const free = Decimal.min(D(acc.balance).minus(acc.used_margin), D(view.free_margin ?? 0))
+      // A missing mark is transient. Re-evaluate the trigger and margin next pass.
+      if (view.free_margin == null) { await c.query('ROLLBACK'); return }
+      const free = Decimal.min(D(acc.balance).minus(acc.used_margin), D(view.free_margin))
       const sized = cur.request_meta?.size?.quantity ? cur.request_meta.size : null
       const economics = fpEnabled(cur.request_meta?.fpRules) ? fpOrderEconomics({ meta: this.md.marketMeta(cur.market), market: cur.market, rules: cur.request_meta.fpRules, price: cur.target_price, leverage: cur.leverage, quantity: sized?.quantity, margin: cur.margin }) : null
       const margin = economics?.margin ?? (sized ? marginFor(sized.quantity, cur.target_price, Number(cur.leverage)) : D(cur.margin))

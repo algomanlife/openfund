@@ -20,11 +20,23 @@ interface Thread {
 
 const POLL_MS = 60_000
 
-function mergePage<T>(current: T[] | null, page: T[], id: (row: T) => string, older: boolean) {
+type HistoryPage<T> = { rows: T[]; more: boolean }
+
+function mergePage<T>(current: HistoryPage<T> | null, page: T[], id: (row: T) => string, more: boolean, before?: string) {
+  const previous = current?.rows ?? []
+  const tail = previous.at(-1)
+  // Ignore a late response from a cursor chain that was replaced by a poll.
+  if (before && (!tail || id(tail) !== before)) return current
+  const ids = new Set(page.map(id))
+  if (!before && (!current || !more || !previous.some(row => ids.has(id(row))))) {
+    // A disjoint first page must restart pagination, even if history was exhausted.
+    return { rows: page, more }
+  }
   const rows = new Map<string, T>()
-  const combined = older ? [...(current ?? []), ...page] : [...page, ...(current ?? [])]
-  for (const row of combined) if (!rows.has(id(row))) rows.set(id(row), row)
-  return [...rows.values()]
+  for (const row of before ? [...previous, ...page] : [...page, ...previous]) {
+    if (!rows.has(id(row))) rows.set(id(row), row)
+  }
+  return { rows: [...rows.values()], more: before ? more : current?.more ?? more }
 }
 
 export default function InboxPage() {
@@ -37,9 +49,11 @@ function UserInbox() {
   const locale = normalizeLocale(routeLocale, 'fa')
   const t = (fa: string, en: string) => pick(locale, fa, en)
   const session = useSession()
-  const [notifications, setNotifications] = useState<Notification[] | null>(null)
+  const [notificationPage, setNotifications] = useState<HistoryPage<Notification> | null>(null)
+  const notifications = notificationPage?.rows
   const [unread, setUnread] = useState(0)
-  const [conversations, setConversations] = useState<Conversation[] | null>(null)
+  const [ticketPage, setConversations] = useState<HistoryPage<Conversation> | null>(null)
+  const conversations = ticketPage?.rows
   const [open, setOpen] = useState<string | null>(null)
   const [thread, setThread] = useState<Thread | null>(null)
   const [message, setMessage] = useState('')
@@ -48,8 +62,6 @@ function UserInbox() {
   const [listFailed, setListFailed] = useState(false)
   const [ackFailed, setAckFailed] = useState(false)
   const [marking, setMarking] = useState(false)
-  const [moreNotifications, setMoreNotifications] = useState(false)
-  const [moreTickets, setMoreTickets] = useState(false)
   const [paging, setPaging] = useState(false)
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -78,16 +90,13 @@ function UserInbox() {
       const [n, s] = await Promise.all([apiFetch('/notifications'), apiFetch('/support/inbox')])
       if (!n.ok || !s.ok) throw new Error('inbox_unavailable')
       if (request !== lists.current) return
-      setNotifications(prev => mergePage(prev, n.data.notifications, row => row.id, false))
+      setNotifications(prev => mergePage(prev, n.data.notifications, row => row.id, n.data.notifications.length === 30))
       setUnread(n.data.unread)
-      setConversations(prev => mergePage(prev, s.data.messages, row => row.reference, false))
-      setMoreNotifications(n.data.notifications.length === 30)
-      setMoreTickets(Boolean(s.data.nextBefore))
+      setConversations(prev => mergePage(prev, s.data.messages, row => row.reference, Boolean(s.data.nextBefore)))
       setListFailed(false)
     } catch { if (request === lists.current) setListFailed(true) }
   }, [])
 
-  const [history, setHistory] = useState({ tickets: false, notifications: false })
   const [pageFailed, setPageFailed] = useState(false)
   const older = async (tickets: boolean) => {
     const cursor = tickets ? conversations?.at(-1)?.reference : notifications?.at(-1)?.id
@@ -98,11 +107,9 @@ function UserInbox() {
       if (!response.ok) throw new Error('history_unavailable')
       const data = response.data
       if (tickets) {
-        setConversations(prev => mergePage(prev, data.messages, row => row.reference, true))
-        setHistory(prev => ({ ...prev, tickets: !data.nextBefore }))
+        setConversations(prev => mergePage(prev, data.messages, row => row.reference, Boolean(data.nextBefore), cursor))
       } else {
-        setNotifications(prev => mergePage(prev, data.notifications, row => row.id, true))
-        setHistory(prev => ({ ...prev, notifications: data.notifications.length < 30 }))
+        setNotifications(prev => mergePage(prev, data.notifications, row => row.id, data.notifications.length === 30, cursor))
       }
       setPageFailed(false)
     } catch { setPageFailed(true) } finally { setPaging(false) }
@@ -120,7 +127,7 @@ function UserInbox() {
     try {
       const r = await apiFetch('/notifications/read', { method: 'POST', body: JSON.stringify({}) })
       if (!r.ok) throw new Error('read_failed')
-      setNotifications(prev => prev?.map(item => ({ ...item, read_at: item.read_at ?? new Date().toISOString() })) ?? null)
+      setNotifications(prev => prev ? { ...prev, rows: prev.rows.map(item => ({ ...item, read_at: item.read_at ?? new Date().toISOString() })) } : null)
       setAckFailed(false)
       await loadLists()
     } catch { setAckFailed(true) } finally { setMarking(false) }
@@ -153,7 +160,7 @@ function UserInbox() {
         const ack = await apiFetch(path, { method: 'POST', body: JSON.stringify({ action: 'read', through: next.total }) })
         if (request !== selection.current) return
         if (!ack.ok) throw new Error('read_failed')
-        setConversations(prev => prev?.map(item => item.reference === reference ? { ...item, unread: 0 } : item) ?? null)
+        setConversations(prev => prev ? { ...prev, rows: prev.rows.map(item => item.reference === reference ? { ...item, unread: 0 } : item) } : null)
       }
     } catch { if (request === selection.current) setFailed(true) }
     finally { if (request === selection.current) setBusy(false) }
@@ -203,7 +210,7 @@ function UserInbox() {
           onClick={() => void openThread(item.payload.reference as string)}><bdi dir="ltr">{item.payload.reference}</bdi></button></>}
         {!item.read_at && <>{' '}<span className="of-status pending">{t('جدید', 'New')}</span></>}
       </li>)}</ol>
-      {moreNotifications && !history.notifications && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(false)}>{t('بیشتر', 'More')} · {t('اعلان‌ها', 'Notifications')}</button>}
+      {notificationPage?.more && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(false)}>{t('بیشتر', 'More')} · {t('اعلان‌ها', 'Notifications')}</button>}
     </section>
 
     <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('پیام‌های پشتیبانی', 'Support messages')}>
@@ -215,7 +222,7 @@ function UserInbox() {
         <span className="of-status">{statusLabel[item.status] ?? item.status}</span>
         {item.unread > 0 && <>{' · '}<span className="of-status pending">{t('پاسخ تازه', 'New reply')}</span></>}
       </li>)}</ul>
-      {moreTickets && !history.tickets && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(true)}>{t('بیشتر', 'More')} · {t('پیام‌های پشتیبانی', 'Support messages')}</button>}
+      {ticketPage?.more && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(true)}>{t('بیشتر', 'More')} · {t('پیام‌های پشتیبانی', 'Support messages')}</button>}
     </section>
 
     {thread && open && <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('گفت‌وگوی پشتیبانی', 'Support conversation')}>

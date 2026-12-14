@@ -41,7 +41,7 @@ export default function PayoutThread({ id, locale, close }: { id: string; locale
       const response = await apiFetch(path, { method: 'POST', body: JSON.stringify({ action, message }) })
       if (!response.ok) throw new Error('thread_unavailable')
       setThread(response.data)
-      setMessage('')
+      setMessage(current => current === message ? '' : current)
     } catch { setFailed(true) }
     finally { setBusy(false) }
   }
