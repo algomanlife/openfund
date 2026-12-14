@@ -57,27 +57,33 @@ export function productMenuFor(pathname: string): ProductMenuId | null {
   const segment = pathname.split('/')[2] || ''
   return (Object.keys(PRODUCT_PATHS) as ProductMenuId[]).find(id => PRODUCT_PATHS[id].includes(segment)) ?? null
 }
+/* each product menu: six tiles in two columns beside the product's featured
+   banner, like the Trading challenges menu (owner request 2026-12-14) */
+const shortAnswers = (id: string) => [`${id}#faq`, text('Short answers', 'پاسخ‌های کوتاه'), 'faq', text('Short answers to common questions.', 'پاسخ کوتاه به پرسش‌های رایج.')] as const
 const PRODUCT_MENUS: Record<ProductMenuId, { label: { en: string; fa: string }; links: ReadonlyArray<readonly [string, { en: string; fa: string }, string, { en: string; fa: string }]> }> = {
   bots: { label: text('Open Bot', 'اوپن بات'), links: [
     ['bots', text('Open Bot overview', 'معرفی اوپن بات'), 'bots', text('What Open Bot does and who it is for.', 'اوپن بات چه می‌کند و برای چه کسی است.')],
     ['bots#editions', text('Alert sources', 'منابع هشدار'), 'live-market-access', text('TradingView, the Openfund chart and indicator rules.', 'TradingView، نمودار اوپن‌فاند و قانون‌های اندیکاتور.')],
     ['bots#how', text('How it works', 'چطور کار می‌کند'), 'roadmap', text('Sign in, connect an exchange, arm routing.', 'ورود، اتصال صرافی، فعال‌سازی مسیریابی.')],
-    ['open-bot-app', text('Open Open Bot', 'ورود به اوپن بات'), 'trade', text('The bot at bot.openfi.cloud.', 'خود بات در bot.openfi.cloud.')],
+    shortAnswers('bots'),
     ['charts', text('Open Chart', 'اوپن چارت'), 'chart', text('The chart behind your alerts.', 'نموداری که هشدارهایت از آن می‌آید.')],
+    ['learn', text('Learn', 'آموزش'), 'learn', text('Learning paths and lessons.', 'مسیرهای یادگیری و درس‌ها.')],
   ] },
   charts: { label: text('Open Chart', 'اوپن چارت'), links: [
     ['charts', text('Open Chart overview', 'معرفی اوپن چارت'), 'charts', text('Free charts for every market, no sign-up.', 'نمودار رایگان برای همهٔ بازارها، بدون ثبت‌نام.')],
-    ['openchart', text('Open the chart', 'باز کردن نمودار'), 'chart', text('Start charting in your browser.', 'نمودار را در مرورگرت باز کن.')],
     ['charts#editions', text('Ways to chart', 'راه‌های استفاده'), 'compare', text('Browser, terminal or desktop.', 'مرورگر، ترمینال یا دسکتاپ.')],
+    shortAnswers('charts'),
     ['tools', text('Tools', 'ابزارها'), 'tools', text('Calculators for size, risk and analysis.', 'ماشین‌حساب‌های اندازه، ریسک و تحلیل.')],
+    ['trade', text('Open Trade', 'اوپن ترید'), 'trade', text('The trading window built around the chart.', 'پنجرهٔ معاملاتی‌ای که حول چارت ساخته شده است.')],
     ['bots', text('Open Bot', 'اوپن بات'), 'bots', text('Turn chart alerts into orders.', 'هشدارهای نمودار را به سفارش تبدیل کن.')],
   ] },
   trade: { label: text('Open Trade', 'اوپن ترید'), links: [
     ['trade', text('Open Trade overview', 'معرفی اوپن ترید'), 'trade', text('The trading window built around the chart.', 'پنجرهٔ معاملاتی‌ای که حول چارت ساخته شده است.')],
-    ['apps', text('Download the app', 'دریافت اپلیکیشن'), 'apps', text('Installers for macOS, Windows and Linux.', 'فایل نصب برای macOS، ویندوز و لینوکس.')],
     ['trade#editions', text('Web or desktop', 'وب یا دسکتاپ'), 'compare', text('Two workspaces, one set of accounts.', 'دو فضای کار، یک مجموعه حساب.')],
     ['prop/trade', text('Web Terminal', 'ترمینال وب'), 'dashboard', text('The complete workspace in your browser.', 'محیط کامل در مرورگرت.')],
+    shortAnswers('trade'),
     ['charts', text('Open Chart', 'اوپن چارت'), 'chart', text('Free charts for every market.', 'نمودار رایگان برای همهٔ بازارها.')],
+    ['bots', text('Open Bot', 'اوپن بات'), 'bots', text('Turn chart alerts into orders.', 'هشدارهای نمودار را به سفارش تبدیل کن.')],
   ] },
 }
 const newBadge = text('New', 'جدید')
@@ -260,6 +266,7 @@ export function renderNavigation(root: ParentNode, locale: Locale, pathname: str
     }
     const a = document.createElement('a')
     a.className = `mega-banner is-${b.kind}`; a.href = b.href
+    if (/^https?:/.test(b.href)) { a.target = '_blank'; a.rel = 'noopener' }
     const copy = document.createElement('span'); copy.className = 'mega-banner-copy'
     const title = document.createElement('b'); title.textContent = b.title
     const p = document.createElement('small'); p.textContent = b.body

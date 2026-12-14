@@ -105,7 +105,7 @@ export const RESOURCE_SECTIONS: { id: string; label: { en: string; fa: string };
   { id: 'security', label: text('Security', 'امنیت'), routes: ['bug-bounty', 'smart-contracts'] },
 ]
 
-export type MegaBannerKind = 'council' | 'desktop' | 'flamingo' | 'whitepaper' | 'chart'
+export type MegaBannerKind = 'council' | 'desktop' | 'flamingo' | 'whitepaper' | 'chart' | 'bot'
 /** featured banner per group: copy is editable through the interface registry */
 export interface MegaBannerDef { kind: MegaBannerKind; route: string; hash?: string; title: { en: string; fa: string }; body: { en: string; fa: string }; cta: { en: string; fa: string }; description?: { en: string; fa: string } }
 /** one or more featured banners per group (Economy has two) */
@@ -143,6 +143,21 @@ export const MEGA_BANNERS: Record<string, MegaBannerDef | MegaBannerDef[]> = {
     cta: text('Open the chart', 'باز کردن نمودار'),
   }],
 }
+/* the product menus (owner request 2026-12-14): each product's own banner,
+   with the copy its other surfaces already use */
+const chartBanner: MegaBannerDef = { kind: 'chart', route: 'openchart',
+  title: text('Open Chart', 'اوپن چارت'),
+  body: text('The Openfund chart in tabs, free and without sign-up.', 'نمودار اوپن‌فاند در چند تب، رایگان و بدون ثبت‌نام.'),
+  cta: text('Open the chart', 'باز کردن نمودار') }
+MEGA_BANNERS['website-charts'] = chartBanner
+MEGA_BANNERS['website-trade'] = { kind: 'desktop', route: 'apps', hash: '#desktop-builds',
+  title: text('Open Trade for desktop', 'Open Trade برای دسکتاپ'),
+  body: text('Desktop app for macOS, Windows and Linux; mobile coming soon.', 'اپ دسکتاپ برای macOS، ویندوز و لینوکس؛ نسخهٔ موبایل به‌زودی.'),
+  cta: text('Desktop downloads', 'دانلودهای دسکتاپ') }
+MEGA_BANNERS['website-bots'] = { kind: 'bot', route: 'open-bot-app',
+  title: text('Open Bot', 'اوپن بات'),
+  body: text('Automated trading on decentralized exchanges: your rules, carried out automatically.', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز؛ قوانین تو، به‌صورت خودکار اجرا می‌شود.'),
+  cta: text('Open Open Bot', 'ورود به اوپن بات') }
 /** groups whose banners stack in one column instead of sitting side by side */
 export const MEGA_BANNER_STACK = new Set(['website-resources'])
 
@@ -232,6 +247,22 @@ export function megaBannerArt(kind: MegaBannerKind): SVGSVGElement {
       }
       chart.append(g)
     })
+    return svg
+  }
+  if (kind === 'bot') {
+    /* Open Bot: an alert card, a rule node and an order card joined by a
+       path; a pulse travels the path while the menu is open (transform and
+       opacity only; still under reduced motion). Decorative: no market data. */
+    add('rect', { x: 6, y: 6, width: 148, height: 78, rx: 6, class: 'mega-art-window' })
+    add('path', { d: 'M40 45C58 45 60 28 80 28S102 62 120 62', class: 'ob-art-path' })
+    add('path', { d: 'M40 45C58 45 60 28 80 28S102 62 120 62', class: 'ob-art-flow' })
+    add('rect', { x: 14, y: 34, width: 30, height: 22, rx: 4, class: 'ob-art-card is-alert' })
+    add('path', { d: 'M29 39v6M29 49v.5', class: 'ob-art-mark' })
+    add('circle', { cx: 80, cy: 28, r: 11, class: 'ob-art-ring' })
+    add('circle', { cx: 80, cy: 28, r: 8, class: 'ob-art-node' })
+    add('path', { d: 'M76 28h8M80 24v8', class: 'ob-art-mark' })
+    add('rect', { x: 116, y: 51, width: 32, height: 22, rx: 4, class: 'ob-art-card is-order' })
+    add('path', { d: 'M125 62l4 4 8-8', class: 'ob-art-check' })
     return svg
   }
   if (kind === 'council') {

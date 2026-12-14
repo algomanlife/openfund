@@ -40,7 +40,13 @@ test('the first menu follows the product; the other menus stay', () => {
   assert.equal(nav.productMenuFor('/fa/prop/trade'), null, 'the terminal is not the Open Trade page')
   const bot = nav.navigationModel('fa', '/fa/bots', null).groups[0]
   assert.equal(bot.links[0].current, true)
-  assert.ok(bot.links.some(l => l.href === 'https://bot.openfi.cloud'))
+  /* the bot itself is the Open Bot menu's featured banner (owner request 2026-12-14) */
+  assert.equal(bot.banner?.href, 'https://bot.openfi.cloud')
+  for (const path of ['/fa/bots', '/fa/charts', '/fa/trade']) {
+    const first = nav.navigationModel('fa', path, null).groups[0]
+    assert.equal(first.links.length, 6, `${path}: six tiles in two columns`)
+    assert.ok(first.banner, `${path}: a featured banner`)
+  }
   const primary = nav.navigationModel('fa', '/fa/bots', null).primary.map(l => l.route)
   /* Trading rules are a Prop menu only (owner request 2026-12-14) */
   assert.deepEqual(primary, ['markets', 'news'])
