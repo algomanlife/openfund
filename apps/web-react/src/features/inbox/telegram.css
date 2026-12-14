@@ -8,9 +8,9 @@
 .of-telegram-wait { margin-top: 10px; }
 .of-telegram-prefs { border: 0; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .of-telegram-prefs legend { font-weight: 600; margin-bottom: 8px; }
-.of-telegram-prefs label { display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
-.of-telegram-prefs .uk-checkbox { flex: none; margin-top: 3px; }
-.of-telegram-language { display: flex; align-items: center; gap: 8px; max-inline-size: 360px; margin-bottom: 12px; }
+.of-telegram-settings .of-telegram-prefs label { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.of-telegram-settings .of-telegram-prefs .uk-checkbox { flex: none; margin-top: 3px; }
+.of-telegram-settings .of-telegram-language { display: flex; flex-direction: column; align-items: stretch; gap: 6px; max-inline-size: 360px; margin-bottom: 12px; }
 .of-telegram-language .uk-select { flex: 1; }
 .of-telegram-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
