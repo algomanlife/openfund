@@ -103,3 +103,12 @@ test("retired settings cannot enable peer routing or region-selection IPC", () =
   assert.doesNotMatch(preload, /selectRegion/);
   assert.doesNotMatch(renderer, /value="iran"|bridge\.selectRegion|iranEnabled/);
 });
+
+test("beta updates compare numeric prerelease identifiers in order", () => {
+  const versions = ["rc", "rc.2", "rc.10", "rc.beta"];
+  for (let i = 1; i < versions.length; i++)
+    assert.ok(compareVersions("0.0.4-" + versions[i], "0.0.4-" + versions[i - 1]) > 0);
+  const releases = ["10", "3"].map(n => ({ tag_name: "open-trade-v0.0.4-rc." + n, prerelease: true }));
+  assert.equal(newerRelease(releases, "0.0.4-rc.2", "beta").version, "0.0.4-rc.10");
+  assert.ok(compareVersions("0.0.4", "0.0.4-rc.10") > 0);
+});

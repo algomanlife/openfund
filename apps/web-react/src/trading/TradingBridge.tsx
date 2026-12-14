@@ -26,6 +26,9 @@ function orderSize(req: { sizeMode?: string; quantity?: string | null; lots?: st
 }
   ;(window as any).__ofBackendUrl = BACKEND
 
+// A lost response can outlive a bridge remount. Persist only the request key in this tab.
+const pendingCloses = new Map<string, string>()
+
 export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,number>; accountId?: string } = {}) {
   const pricingRef = useRef(pricing)
   pricingRef.current = pricing
@@ -34,6 +37,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
   useEffect(() => {
     if (session.status !== 'authenticated' || !session.user) return
 
+    const closeScope = [session.user.id, accountId]
     let es = null
     let stopped = false
     let connection = 'loading'
@@ -212,7 +216,27 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
         }
         return { ok: false, errors: [reasons[data?.error] || data?.error || L('خطای سرور.', 'Server error.')] }
       },
-      async closePosition(id: string, fraction = 1) { await post(`/trading/positions/${id}/close`, { fraction }, crypto.randomUUID()); await refresh() },
+      async closePosition(id: string, fraction = 1) {
+        const intent = 'of-close:' + JSON.stringify([...closeScope, id, Number(fraction)])
+        let key = pendingCloses.get(intent)
+        if (!key) {
+          try { key = window.sessionStorage.getItem(intent) ?? undefined } catch { /* storage unavailable */ }
+          key ??= crypto.randomUUID()
+          pendingCloses.set(intent, key)
+          try { window.sessionStorage.setItem(intent, key) } catch { /* in-memory fallback */ }
+        }
+        const res = await postRaw(`/trading/positions/${id}/close`, { fraction }, key)
+        // Timeouts, rate limits and server errors do not resolve the original intent.
+        if ((res.ok || [400, 404, 409, 422].includes(res.status)) && pendingCloses.get(intent) === key) {
+          pendingCloses.delete(intent)
+          try { window.sessionStorage.removeItem(intent) } catch { /* storage unavailable */ }
+        }
+        if (!res.ok) {
+          const data = await res.json().catch(() => null)
+          throw new Error(data?.error || `HTTP ${res.status}`)
+        }
+        await refresh()
+      },
       async cancelOrder(id: string) { await post(`/trading/orders/${id}/cancel`, {}); await refresh() },
       async modifyRisk(id: string, sl: number | null, tp: number | null) {
         const res = await postRaw(`/trading/positions/${id}/protection`, { sl, tp })

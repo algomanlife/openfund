@@ -1347,7 +1347,10 @@ export class Engine {
       /* v3 conduct on idle accounts (inactivity, rolling profitable days):
          no open position moves equity, so check each at most once a minute */
       const nowMs = Date.now()
-      const idle = started.filter(r => r.conduct && !withOpen.has(r.id)).map(r => r.id).filter(id => nowMs - (this.idleChecked.get(id) ?? 0) >= 60_000);
+      for (const [id, checked] of this.idleChecked) {
+        if (nowMs - checked >= 60_000) this.idleChecked.delete(id)
+      }
+      const idle = started.filter(r => r.conduct && !withOpen.has(r.id)).map(r => r.id).filter(id => !this.idleChecked.has(id));
       for (const id of idle) this.idleChecked.set(id, nowMs)
       await this.#challengePass(idle);
       /* D8 funded daily holding window (isolated: an error elsewhere never skips it) */
@@ -1393,8 +1396,13 @@ export class Engine {
           this.#autoExit(p).catch(console.error),
         );
       });
+      this.lastPassAt = Date.now();
+      this.consecutivePassFailures = 0;
+    } catch (error) {
+      this.lastFailedPassAt = Date.now();
+      this.consecutivePassFailures = (this.consecutivePassFailures ?? 0) + 1;
+      throw error;
     } finally {
-      this.lastPassAt = Date.now();   /* engine health for the regional operations view */
       this.loopBusy = false;
       this.loopPass = null; done();
     }

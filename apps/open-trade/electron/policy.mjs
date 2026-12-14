@@ -162,7 +162,19 @@ export function compareVersions(a, b) {
   if (x.pre === y.pre) return 0;
   if (!x.pre) return 1;
   if (!y.pre) return -1;
-  return x.pre < y.pre ? -1 : 1;
+  const left = x.pre.split("."), right = y.pre.split(".");
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    const aPart = left[i], bPart = right[i];
+    if (aPart === bPart) continue;
+    const aNumeric = /^\d+$/.test(aPart), bNumeric = /^\d+$/.test(bPart);
+    if (aNumeric !== bNumeric) return aNumeric ? -1 : 1;
+    if (aNumeric) {
+      if (BigInt(aPart) === BigInt(bPart)) continue;
+      return BigInt(aPart) < BigInt(bPart) ? -1 : 1;
+    }
+    return aPart < bPart ? -1 : 1;
+  }
+  return left.length - right.length;
 }
 
 /** Newest published Open Trade release newer than `current` for a channel.

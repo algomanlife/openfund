@@ -152,7 +152,8 @@ export function operationsAdminRoutes({ pool, engine = null, marketData = null, 
       generatedAt: new Date(now).toISOString(),
       accounts, exposure,
       feed: { markets: total, fresh, newestMarkAgeMs: newest ? now - newest : null },
-      engineLoop: { lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs: lastPassAt ? now - lastPassAt : null },
+      engineLoop: { lastFailedPassAt: engine?.lastFailedPassAt ? new Date(engine.lastFailedPassAt).toISOString() : null,
+        consecutiveFailures: engine?.consecutivePassFailures ?? 0, lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs: lastPassAt ? now - lastPassAt : null },
     })
   }))
 

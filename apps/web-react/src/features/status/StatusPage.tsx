@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
 import { tx } from '../information/content'
 import { intlLocale, pickFormat } from '../../i18n/locales'
@@ -61,6 +61,8 @@ export default function StatusPage() {
   const [group, setGroup] = useState('all')
   const [query, setQuery] = useState('')
   const [problems, setProblems] = useState(false)
+  const statusRequest = useRef(0)
+  const [refreshFailed, setRefreshFailed] = useState(false)
   const [auto, setAuto] = useState(true)
   const [now, setNow] = useState(() => Date.now())
   const [open, setOpen] = useState<string | null>(hashId)
@@ -73,7 +75,17 @@ export default function StatusPage() {
   }
 
   const load = useCallback(() => {
-    void apiFetch('/api/status').then(r => setData(prev => (r.ok && valid(r.data) ? r.data : keep(prev)))).catch(() => setData(prev => keep(prev)))
+    const request = ++statusRequest.current
+    void apiFetch('/api/status', { signal: AbortSignal.timeout(20000) }).then(r => {
+      if (request !== statusRequest.current) return
+      if (!r.ok || !valid(r.data)) throw new Error('status_unavailable')
+      setData(r.data)
+      setRefreshFailed(false)
+    }).catch(() => {
+      if (request !== statusRequest.current) return
+      setRefreshFailed(true)
+      setData(prev => keep(prev))
+    })
     void Promise.all([apiFetch('/api/oracle/status'), apiFetch('/api/oracle/prices')]).then(([s, p]) => {
       const prices = (p.data as { data?: OraclePrice[] } | null)?.data
       setOracle(prev => (s.ok && p.ok && s.data && Array.isArray(prices)
@@ -311,10 +323,13 @@ export default function StatusPage() {
     </div>
   }
 
+  const notice = refreshFailed ? c.cached : !auto ? null
+    : status && !(now - Date.parse(status.generatedAt) < 2 * REFRESH_MS) ? c.outdated : null
   return <InformationShell page="status" description={t(c.description)} title={`${t(c.title)} | Openfund`}>
     <Hero locale={locale} page="status" title={t(c.title)} accent={t(c.accent)} intro={t(c.intro)}>
       {status && overall && <p className="of-status-overall" data-state={status.overall} role="status">
-        <span className="of-status-dot is-live" aria-hidden="true" /><b>{t(overall)}</b>
+        {auto && !notice && <span className="of-status-dot is-live" aria-hidden="true" />}<b>{t(overall)}</b>
+        {notice && <span>{t(notice)}</span>}
         <span className="of-status-updated">{f(c.updated, { t: time(status.generatedAt) })}</span>
       </p>}
     </Hero>

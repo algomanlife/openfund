@@ -93,6 +93,7 @@ let updatedAt: number | null = null
 let failing = false
 let failures = 0
 let timer: ReturnType<typeof setTimeout> | undefined
+let expiry: ReturnType<typeof setTimeout> | undefined
 let controller: AbortController | undefined
 /** id of the request currently allowed to write state; an aborted or
  *  superseded request can never block a new one or overwrite fresher data */
@@ -115,23 +116,35 @@ async function refresh() {
   if (inFlight || !listeners.size || document.hidden) return
   const id = ++request
   inFlight = true
-  controller = new AbortController()
+  const current = new AbortController()
+  controller = current
+  const deadline = setTimeout(() => current.abort(), 15_000)
   let ok = false
   try {
-    const response = await fetch(BITPIN_TICKERS_URL, { signal: controller.signal, credentials: 'omit', cache: 'no-store' })
+    const response = await fetch(BITPIN_TICKERS_URL, { signal: current.signal, credentials: 'omit', cache: 'no-store' })
     if (!response.ok) throw new Error(`bitpin ${response.status}`)
     const parsed = parseTickers(await response.json())
     if (!parsed.length) throw new Error('bitpin: no supported markets')
     if (id === request) { quotes = parsed; ok = true }
   } catch {
     /* network error, HTTP error (incl. 429) or abort — handled below */
+  } finally {
+    clearTimeout(deadline)
   }
   if (id !== request) return /* cancelled: the canceller already reset the loop */
   inFlight = false; controller = undefined
   if (ok) { updatedAt = Date.now(); failing = false; failures = 0 }
   else { failing = true; failures++ }
+  if (ok) scheduleExpiry()
   emit()
   schedule(failing ? Math.min(REFRESH_MS * 2 ** failures, MAX_BACKOFF_MS) : REFRESH_MS)
+}
+
+function scheduleExpiry() {
+  clearTimeout(expiry)
+  if (updatedAt === null) return
+  const remaining = updatedAt + WITHDRAW_AFTER_MS + 1 - Date.now()
+  if (remaining > 0) expiry = setTimeout(emit, remaining)
 }
 
 function onVisibility() {
@@ -143,7 +156,7 @@ function onVisibility() {
 
 export function subscribeTicker(listener: Listener): () => void {
   listeners.add(listener)
-  if (listeners.size === 1) document.addEventListener('visibilitychange', onVisibility)
+  if (listeners.size === 1) { scheduleExpiry(); document.addEventListener('visibilitychange', onVisibility) }
   listener(snapshot())
   if (updatedAt === null || Date.now() - updatedAt >= REFRESH_MS) void refresh()
   else if (!timer) schedule(REFRESH_MS - (Date.now() - updatedAt))
@@ -151,7 +164,7 @@ export function subscribeTicker(listener: Listener): () => void {
     listeners.delete(listener)
     if (listeners.size) return
     document.removeEventListener('visibilitychange', onVisibility)
-    clearTimeout(timer); timer = undefined
+    clearTimeout(expiry); clearTimeout(timer); timer = undefined
     /* cancel the request and release the loop immediately */
     request++; inFlight = false
     controller?.abort(); controller = undefined

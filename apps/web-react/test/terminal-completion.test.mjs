@@ -41,10 +41,11 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
   globalThis.Event=dom.window.Event;globalThis.CustomEvent=dom.window.CustomEvent
   class Stream { close(){} }
   globalThis.EventSource=Stream
-  const calls=[];let fail=true
+  const calls=[];let fail=true, loseClose=true
   const state={as_of:1,account:{status:'active',valuation_status:'fresh',currency:'USD',balance:100000,equity:100000,free_margin:100000,used_margin:0,unrealized_pnl:0,realized_pnl:0},positions:[],orders:[],history:[]}
   globalThis.fetch=async(url,options={})=>{
     calls.push({url,options})
+    if(url.includes('/positions/p1/close') && loseClose){loseClose=false;throw new Error('Close response lost')}
     if(url.includes('/trading/order')&&fail){fail=false;throw new Error('Response lost')}
     return {ok:true,status:200,json:async()=>url.includes('/trading/order')?{ok:true,pending:false}:state}
   }
@@ -64,6 +65,13 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     for(const call of calls)assert.ok(call.url.includes('account=owned-account'))
     assert.equal(JSON.parse(writes[0].options.body).accountId,'owned-account')
     assert.equal(JSON.parse(writes[0].options.body).product,'prop')
+    await assert.rejects(provider.closePosition('p1',0.5),/Close response lost/)
+    await provider.closePosition('p1',0.5)
+    await provider.closePosition('p1',0.5)
+    const keys=calls.filter(c=>c.url.includes('/positions/p1/close')).map(c=>c.options.headers['Idempotency-Key'])
+    assert.ok(keys[0])
+    assert.equal(keys[0],keys[1])
+    assert.notEqual(keys[1],keys[2])
     await act(async()=>root.unmount())
     await assert.rejects(()=>provider.previewAsync(request),/Account context changed/)
   } finally {

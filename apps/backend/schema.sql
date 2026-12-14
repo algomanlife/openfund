@@ -3031,6 +3031,8 @@ CREATE TABLE IF NOT EXISTS payment_solana_scan_queue (
   PRIMARY KEY (chain_id, receiver, token_address, signature),
   FOREIGN KEY (chain_id, receiver, token_address) REFERENCES payment_monitor_cursors (chain_id, receiver, token_address)
 );
+-- Preserve discovery age across retries. Existing rows start at migration time.
+ALTER TABLE payment_solana_scan_queue ADD COLUMN IF NOT EXISTS enqueued_at timestamptz NOT NULL DEFAULT now();
 CREATE INDEX IF NOT EXISTS idx_payment_solana_scan_ready
   ON payment_solana_scan_queue (chain_id, receiver, token_address, retry_at, slot);
 
