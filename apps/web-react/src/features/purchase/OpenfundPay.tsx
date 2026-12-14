@@ -228,7 +228,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         setBusy(true)
         try { await submitHash(pending.intentId, sent) } finally { setBusy(false) }
       }}>{retryLabel}</button>}
-      {error && <p className="of-profile-error" role="alert">{error}</p>}}
+      {error && <p className="of-profile-error" role="alert">{error}</p>}
     </div>
   )
 }
