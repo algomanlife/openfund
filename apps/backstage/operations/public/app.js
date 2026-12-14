@@ -1302,7 +1302,8 @@ async function render() {
         table('workers', [['worker', r => t('worker_' + r.worker)], ['status', r => badge('worker_state_' + r.state)],
           ['lastActivity', r => { const a = r.lastPassAgeMs ?? r.lastFetchAgeMs ?? r.oldestSuccessAgeMs ?? r.lastConfirmedAgeMs; return a == null ? '—' : number(Math.round(a / 60000)) + ' ' + t('minutesShort') }],
           ['queue', r => r.due != null ? number(r.due) : r.backlog != null ? number(r.backlog) : '—']], d.workers ?? []),
-        table('watcher', [['network', r => technical(String(r.chainId))], ['lagBlocks', r => number(r.lagBlocks)], ['lastSuccess', r => r.secondsSinceSuccess == null ? '—' : number(r.secondsSinceSuccess) + 's'],
+        table('watcher', [['network', r => technical(String(r.chainId))], ['lagBlocks', r => number(r.lagBlocks)],
+          ['queueDepth', r => number(r.queueDepth)], ['oldestPending', r => r.oldestPendingSeconds == null ? '—' : number(r.oldestPendingSeconds) + 's'], ['lastSuccess', r => r.secondsSinceSuccess == null ? '—' : number(r.secondsSinceSuccess) + 's'],
           ['status', r => badge(r.failing ? 'failing' : 'ready')]], d.watcher ?? []),
         table('paymentMethods', [['method', r => t(r.method)], ['status', r => badge(r.enabled ? 'active' : 'inactive')], ['source', r => t(r.source)]],
           Object.entries(d.methods ?? {}).map(([method, v]) => ({ method, ...v }))))

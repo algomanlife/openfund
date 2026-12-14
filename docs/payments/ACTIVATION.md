@@ -1,6 +1,6 @@
 # Payment activation checklist
 
-**Current state (verified 2026-11-18, [status](../status/README.md)):** purchases are
+**Historical snapshot (verified 2026-11-18, [status](../status/README.md)):** purchases are
 **enabled on GLOBAL**. `GET https://openfi.cloud/purchases/plans` reports
 `paymentsEnabled: true`, DePay on seven chains and manual transfer. The signed
 DePay routes are live: an unsigned `POST /api/payments/depay/config` is refused
@@ -16,9 +16,10 @@ accepted**.
 
 The fix is [Openfund Pay](OPENFUND_PAY.md) (ADR 0046): direct wallet
 payment, partial payments, refund liabilities, a treasury watcher and the
-corrected status. It is implemented with deterministic tests, but it is
-**not released or deployed**, and no real-network test has been made with
-it. Passing automated tests is necessary, not sufficient.
+corrected status. For publication and deployment evidence by region,
+see the [canonical status register](../status/status.json). Publication and
+prior deployment do not establish real-network acceptance. Retain every
+acceptance gate below until its own evidence is recorded.
 
 ## Acceptance status
 
@@ -31,7 +32,7 @@ it. Passing automated tests is necessary, not sufficient.
 | DePay router path (`PURCHASE_ROUTER_ADDRESSES`) | Implemented; **awaiting real-network acceptance** |
 | DePay server callback hint | Implemented; **awaiting real-network acceptance** (signature format is verified only against locally generated keys) |
 | Refund execution | Not automated by design. Openfund Pay records the refund-liability lifecycle with on-chain confirmation of the outgoing transfer (unreleased) |
-| Openfund Pay: partial payments, excess, watcher, wallet payment | Implemented; `openfund-pay.test.mjs` 32/32 with mocked chain data and real PostgreSQL; **not released, not deployed, awaiting real-network acceptance** |
+| Openfund Pay: partial payments, excess, watcher, wallet payment | Implemented; `openfund-pay.test.mjs` 32/32 with mocked chain data and real PostgreSQL; **real-network acceptance requires separate evidence (see gates below)** |
 
 ## Openfund Pay — real-network acceptance checklist
 

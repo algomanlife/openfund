@@ -251,8 +251,11 @@ export function supportInboxRoutes({ pool, requireAuth, limit = () => (req, res,
       `SELECT reference, department, subject, status, created_at, updated_at,
               (SELECT count(*)::int FROM jsonb_array_elements(thread_events) WITH ORDINALITY e(value, idx)
                 WHERE e.idx > trader_read_count AND e.value->>'role'='operator') AS unread
-         FROM support_messages WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100`, [req.user.user_id])
-    res.set('Cache-Control', 'no-store').json({ messages: rows })
+         FROM support_messages WHERE user_id=$1
+            AND ($2::text IS NULL OR (created_at, reference) <
+              (SELECT created_at, reference FROM support_messages WHERE user_id=$1 AND reference=$2))
+          ORDER BY created_at DESC, reference DESC LIMIT 101`, [req.user.user_id, req.query.before ?? null])
+    res.set('Cache-Control', 'no-store').json({ messages: rows.slice(0, 100), nextBefore: rows.length > 100 ? rows[99].reference : null })
   }))
   router.get('/support/inbox/:ref/thread', limit(45), requireAuth, wrap(async (req, res) => {
     const before = req.query.before == null ? Number.MAX_SAFE_INTEGER : Number(req.query.before)

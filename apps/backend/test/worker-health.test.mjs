@@ -70,3 +70,28 @@ test('N4 limits are several worker intervals', () => {
   assert.ok(WORKER_LIMITS.notificationRelayMs >= 10 * 30_000)
   assert.ok(WORKER_LIMITS.calendarMs >= 3 * 900_000)
 })
+
+test('failed engine passes preserve the last success and prune expired idle timers on recovery', async () => {
+  const { Engine } = await import('../engine.js')
+  let fail = true
+  const engine = new Engine({ query: async () => {
+    if (fail) throw new Error('temporary query failure')
+    return { rows: [] }
+  } }, {})
+  engine.running = true
+  engine.holdingSweep = async () => {}
+  engine.lastPassAt = 123
+  await assert.rejects(engine.pass(), /temporary query failure/)
+  assert.equal(engine.lastPassAt, 123)
+  assert.ok(engine.lastFailedPassAt)
+  assert.equal(engine.consecutivePassFailures, 1)
+  fail = false
+  engine.idleChecked.set('recent', Date.now())
+  for (let i = 0; i < 10; i++) {
+    engine.idleChecked.set(i, Date.now() - 60_000)
+    await engine.pass()
+    assert.deepEqual([...engine.idleChecked.keys()], ['recent'])
+  }
+  assert.ok(engine.lastPassAt > 123)
+  assert.equal(engine.consecutivePassFailures, 0)
+})

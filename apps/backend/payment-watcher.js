@@ -446,21 +446,30 @@ export async function paymentMetrics(q) {
                 percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM last_attempt_at - first_seen_at))
                   FILTER (WHERE status='confirmed' AND last_attempt_at > now() - interval '7 days') AS confirm_latency_p50_s
            FROM payment_attempts`),
-    q.query(`SELECT chain_id, last_block::text, head_block::text, last_success_at, last_error IS NOT NULL AS failing,
-                    extract(epoch FROM now() - last_success_at)::int AS seconds_since_success
-               FROM payment_monitor_cursors ORDER BY chain_id`).then(r => r.rows),
+    q.query(`SELECT c.chain_id, c.last_block::text, c.head_block::text,
+                    c.last_success_at, c.last_error IS NOT NULL AS failing,
+                    extract(epoch FROM now() - c.last_success_at)::int AS seconds_since_success,
+                    coalesce(q.depth, 0) AS depth, q.oldest_seconds
+               FROM payment_monitor_cursors c
+               LEFT JOIN (
+                 SELECT chain_id, count(*)::int AS depth,
+                        floor(extract(epoch FROM now() - min(enqueued_at)))::int AS oldest_seconds
+                   FROM payment_solana_scan_queue GROUP BY chain_id
+               ) q USING (chain_id) ORDER BY c.chain_id`).then(r => r.rows),
     /* OPS A8: a paid order whose challenge account has not been created 15 minutes after payment */
     one(`SELECT count(*)::int AS n FROM purchase_orders o
           WHERE o.status = 'paid' AND o.paid_at < now() - interval '15 minutes'
             AND NOT EXISTS (SELECT 1 FROM openfund_challenges c WHERE c.purchase_order_id = o.id)`),
   ])
   const watcher = cursors.map(c => ({ chainId: c.chain_id, lagBlocks: c.head_block && c.last_block ? Number(BigInt(c.head_block) - BigInt(c.last_block)) : null,
+    queueDepth: c.depth, oldestPendingSeconds: c.oldest_seconds,
     secondsSinceSuccess: c.seconds_since_success, failing: c.failing }))
   const alerts = []
   if (attempts.pending_over_20m > 0) alerts.push('payments_pending_over_20m')
   if (attempts.provisioning_failures > 0) alerts.push('provisioning_failed_after_settlement')
   if (attempts.rpc_failures > 2) alerts.push('payment_rpc_unavailable')
   if (watcher.some(w => w.failing || (w.secondsSinceSuccess ?? 0) > 900 || (w.lagBlocks ?? 0) > 5000)) alerts.push('payment_watcher_behind')
+  if (watcher.some(w => w.oldestPendingSeconds >= 900)) alerts.push('payment_solana_backlog')
   if (tx.reorged > 0) alerts.push('payment_reorg_observed')
   if (tx.unmatched + tx.ambiguous > 0) alerts.push('unattributed_deposits')
   /* OPS A8: underpayment and a paid order without its challenge */

@@ -41,7 +41,8 @@ export function metricsSnapshot({ engine = null, marketData = null, pools = null
   /* OPS N5: requests are queueing for a database connection */
   if (pools && Object.values(pools).some(p => p?.saturated)) alerts.push('db_pool_saturated')
   return { generatedAt: new Date(now).toISOString(), uptimeSeconds: Math.round(process.uptime()),
-    engineLoop: { lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs, limitMs: lagLimitMs },
+    engineLoop: { lastFailedPassAt: engine?.lastFailedPassAt ? new Date(engine.lastFailedPassAt).toISOString() : null,
+        consecutiveFailures: engine?.consecutivePassFailures ?? 0, lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs, limitMs: lagLimitMs },
     marketFeed: { markets, fresh, newestMarkAgeMs: feedAgeMs, limitMs: staleLimitMs },
     ...(pools ? { pools } : {}), failures, alerts, ok: alerts.length === 0 }
 }
