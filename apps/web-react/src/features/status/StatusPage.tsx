@@ -323,12 +323,12 @@ export default function StatusPage() {
     </div>
   }
 
-  const notice = refreshFailed ? c.cached : !auto ? c.paused
+  const notice = refreshFailed ? c.cached : !auto ? null
     : status && !(now - Date.parse(status.generatedAt) < 2 * REFRESH_MS) ? c.outdated : null
   return <InformationShell page="status" description={t(c.description)} title={`${t(c.title)} | Openfund`}>
     <Hero locale={locale} page="status" title={t(c.title)} accent={t(c.accent)} intro={t(c.intro)}>
       {status && overall && <p className="of-status-overall" data-state={status.overall} role="status">
-        {!notice && <span className="of-status-dot is-live" aria-hidden="true" />}<b>{t(overall)}</b>
+        {auto && !notice && <span className="of-status-dot is-live" aria-hidden="true" />}<b>{t(overall)}</b>
         {notice && <span>{t(notice)}</span>}
         <span className="of-status-updated">{f(c.updated, { t: time(status.generatedAt) })}</span>
       </p>}

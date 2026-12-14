@@ -31,7 +31,7 @@ acceptance gate below until its own evidence is recorded.
 | DePay checkout (Buy Challenge → widget → signed callback → verification → challenge) | Implemented; browser-tested end to end with a **stub widget, mock chain and locally signed callbacks** ([acceptance test](../../e2e/test-depay-checkout.cjs)); **awaiting real-network acceptance** |
 | DePay router path (`PURCHASE_ROUTER_ADDRESSES`) | Implemented; **awaiting real-network acceptance** |
 | DePay server callback hint | Implemented; **awaiting real-network acceptance** (signature format is verified only against locally generated keys) |
-| Refund execution | Not automated by design. Openfund Pay records the refund-liability lifecycle with on-chain confirmation of the outgoing transfer (unreleased) |
+| Refund execution | Not automated by design. Openfund Pay records the refund-liability lifecycle with on-chain confirmation of the outgoing transfer. See the status register for release evidence |
 | Openfund Pay: partial payments, excess, watcher, wallet payment | Implemented; `openfund-pay.test.mjs` 32/32 with mocked chain data and real PostgreSQL; **real-network acceptance requires separate evidence (see gates below)** |
 
 ## Openfund Pay — real-network acceptance checklist
