@@ -147,3 +147,10 @@ description must declare `Docs-impact: none — <reason>`. See the
 Use Node 26, an isolated PostgreSQL database whose name contains `test`, and the
 variables from `scripts/release/build.mjs`. See
 [Local development](LOCAL_DEVELOPMENT.md) and [Testing](TESTING.md).
+
+## Browser runner image
+
+The main CI workflow pins the backend browser matrix, responsive matrix, and
+campaign browser test to Ubuntu 24.04. These jobs install Playwright's system
+dependencies through apt. Review runner and Playwright compatibility together
+before changing the image.
