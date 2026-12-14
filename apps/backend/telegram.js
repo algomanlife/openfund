@@ -470,7 +470,9 @@ export async function handleUpdate(pool, update) {
   const name = command.toLowerCase().replace(/@\w+$/, '')
   const { rows: [linked] } = await pool.query(`SELECT user_id, locale FROM telegram_links WHERE chat_id=$1 AND status='active'`, [chatId])
   const locale = linked?.locale ?? localeFromTelegram(message.from?.language_code)
-  const reply = (body, kind = 'reply') => enqueue(pool, { userId: linked?.user_id ?? null, chatId, kind, body, dedupeKey: `update:${update.update_id}` })
+  /* a redelivered update is answered once; update ids restart with a new bot, so the chat and message time are part of the key */
+  const replyKey = `update:${update.update_id}:${chatId}:${message.date ?? 0}`
+  const reply = (body, kind = 'reply') => enqueue(pool, { userId: linked?.user_id ?? null, chatId, kind, body, dedupeKey: replyKey })
 
   if (name === '/start' && arg) {
     if (!CODE.test(arg)) { await reply(renderText(locale, 'invalidCode')); return 'invalid_code' }
@@ -488,7 +490,7 @@ export async function handleUpdate(pool, update) {
       await client.query(`UPDATE telegram_links SET status='unlinked', chat_id=NULL, unlinked_at=now(), updated_at=now() WHERE chat_id=$1 AND user_id<>$2`, [chatId, link.user_id])
       await client.query(`UPDATE telegram_links SET chat_id=$2, status='active', link_code_hash=NULL, link_code_expires_at=NULL,
           linked_at=now(), unlinked_at=NULL, updated_at=now() WHERE user_id=$1`, [link.user_id, chatId])
-      await enqueue(client, { userId: link.user_id, chatId, kind: 'reply', body: renderText(link.locale, 'linked'), dedupeKey: `update:${update.update_id}` })
+      await enqueue(client, { userId: link.user_id, chatId, kind: 'reply', body: renderText(link.locale, 'linked'), dedupeKey: replyKey })
       await client.query('COMMIT')
       return 'linked'
     } catch (error) {

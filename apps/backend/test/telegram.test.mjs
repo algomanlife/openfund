@@ -43,6 +43,8 @@ after(async () => {
 })
 
 const hex = n => crypto.randomBytes(n).toString('hex')
+/* update ids unique per run, so a reused test database never dedupes a reply */
+const U = crypto.randomInt(1, 2 ** 40)
 const newChat = () => { let id; do { id = 10_000_000 + crypto.randomInt(1, 2 ** 30) } while (chatIds.has(id)); chatIds.add(id); return id }
 async function user() {
   const { rows: [u] } = await pool.query(`INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id, wallet_address`, ['0x' + hex(20)])
@@ -133,10 +135,10 @@ test('link flow: one-time code, hashed at rest, single use, binds a private chat
     body: JSON.stringify({ update_id: updateId, message: { chat: { id: chatId, type }, from: { language_code: 'en' }, text } }) })
 
   assert.equal((await api('/telegram/webhook', { method: 'POST', headers: { 'x-telegram-bot-api-secret-token': 'wrong' }, body: '{}' })).status, 401)
-  assert.equal((await start(1, `/start ${code}`, 'group')).status, 200)
+  assert.equal((await start(U + 1, `/start ${code}`, 'group')).status, 200)
   assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'pending', 'group chats are ignored')
 
-  assert.equal((await start(2, `/start ${code}`)).status, 200)
+  assert.equal((await start(U + 2, `/start ${code}`)).status, 200)
   const linked = (await api('/notifications/telegram')).body
   assert.equal(linked.status, 'active')
   assert.equal(linked.locale, 'fa')
@@ -145,10 +147,10 @@ test('link flow: one-time code, hashed at rest, single use, binds a private chat
   assert.match(confirmation.body, /اعلان‌های تلگرام/, 'the confirmation follows the locale chosen on the site')
 
   /* replayed webhook delivery: no second reply; the used code no longer links */
-  await start(2, `/start ${code}`)
+  await start(U + 2, `/start ${code}`)
   assert.equal((await outbox(chatId)).length, 1)
   const other = newChat()
-  await handleUpdate(pool, { update_id: 3, message: { chat: { id: other, type: 'private' }, from: { language_code: 'de' }, text: `/start ${code}` } })
+  await handleUpdate(pool, { update_id: U + 3, message: { chat: { id: other, type: 'private' }, from: { language_code: 'de' }, text: `/start ${code}` } })
   const [invalid] = await outbox(other)
   assert.match(invalid.body, /ungültig/, 'an unknown chat is answered in its Telegram language')
   assert.equal((await pool.query(`SELECT chat_id FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].chat_id, String(chatId))
@@ -159,7 +161,7 @@ test('an expired code does not link', { skip }, async () => {
   const code = crypto.randomBytes(16).toString('base64url')
   await pool.query(`INSERT INTO telegram_links (user_id, link_code_hash, link_code_expires_at) VALUES ($1,$2, now() - interval '1 second')`, [u.id, hashLinkCode(code)])
   const chatId = newChat()
-  assert.equal(await handleUpdate(pool, { update_id: 10, message: { chat: { id: chatId, type: 'private' }, text: `/start ${code}` } }), 'invalid_code')
+  assert.equal(await handleUpdate(pool, { update_id: U + 10, message: { chat: { id: chatId, type: 'private' }, text: `/start ${code}` } }), 'invalid_code')
   assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'pending')
 })
 
@@ -332,7 +334,7 @@ test('bot commands: /status summarises accounts, /stop and a kicked bot end deli
   const { challenge } = await challengeAccount(u.id)
   await equityDay(challenge.id, { equity: 98000 })
   await freeAccount(u.id, '50000')
-  assert.equal(await handleUpdate(pool, { update_id: 100, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'status')
+  assert.equal(await handleUpdate(pool, { update_id: U + 100, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'status')
   const [status] = await outbox(chatId)
   assert.match(status.body, /Account summary/)
   assert.match(status.body, /Challenge · \$100,000 · Phase 1/)
@@ -340,13 +342,13 @@ test('bot commands: /status summarises accounts, /stop and a kicked bot end deli
   assert.match(status.body, /Maximum loss left: 8,000\.00 USD/)
   assert.match(status.body, /Free trial/)
 
-  assert.equal(await handleUpdate(pool, { update_id: 101, message: { chat: { id: chatId, type: 'private' }, text: '/stop' } }), 'stopped')
+  assert.equal(await handleUpdate(pool, { update_id: U + 101, message: { chat: { id: chatId, type: 'private' }, text: '/stop' } }), 'stopped')
   assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'unlinked')
-  assert.equal(await handleUpdate(pool, { update_id: 102, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'not_linked')
+  assert.equal(await handleUpdate(pool, { update_id: U + 102, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'not_linked')
 
   const v = await user()
   const vChat = await link(v.id)
-  assert.equal(await handleUpdate(pool, { update_id: 103, my_chat_member: { chat: { id: vChat, type: 'private' }, new_chat_member: { status: 'kicked' } } }), 'blocked')
+  assert.equal(await handleUpdate(pool, { update_id: U + 103, my_chat_member: { chat: { id: vChat, type: 'private' }, new_chat_member: { status: 'kicked' } } }), 'blocked')
   assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [v.id])).rows[0].status, 'blocked')
 })
 
