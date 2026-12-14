@@ -290,7 +290,8 @@ export class Engine {
       else remaining.push(p)
     }
     if (remaining.length !== positions.length) {
-      acc = (await c.query('SELECT * FROM demo_accounts WHERE id=$1', [acc.id])).rows[0]
+      // The caller validates margin and fills using this same locked object.
+      Object.assign(acc, (await c.query('SELECT * FROM demo_accounts WHERE id=$1', [acc.id])).rows[0])
       positions = remaining
       onProtection()
     }

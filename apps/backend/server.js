@@ -743,6 +743,16 @@ app.post('/trading/positions/:id/protection', objectRouteLimit, tradingAuth, uui
   }
 })
 
+// Read-only recovery after a cancellation response was lost. Scope by both owner and account.
+app.get('/trading/orders/:id', objectRouteLimit, tradingAuth, uuidParam, asyncRoute(async (req, res) => {
+  const account = req.accountId ?? (await engine.getAccount(req.user.user_id))?.id
+  const { rows: [order] } = await pool.query(
+    'SELECT id, account_id, status FROM trading_orders WHERE id=$1 AND user_id=$2 AND account_id=$3',
+    [req.params.id, req.user.user_id, account])
+  if (!order) return res.status(404).json({ error: 'order_not_found' })
+  res.set('Cache-Control', 'no-store').json(order)
+}))
+
 app.post('/trading/orders/:id/cancel', objectRouteLimit, tradingAuth, uuidParam, async (req, res) => {
   try {
     res.json(await engine.cancelOrder(req.user.user_id, req.params.id))

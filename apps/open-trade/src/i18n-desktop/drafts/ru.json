@@ -2,6 +2,9 @@
  "_status": "draft-unreviewed",
  "_note": "Machine-drafted by an AI agent for Open Trade 0.0.3. Not loaded at runtime. A fluent reviewer moves approved entries into ../reviewed/ru.json (AGENTS.md: no machine translations are published).",
  "strings": {
+  "Cannot save operation. Nothing was sent.": "Не удалось сохранить операцию. Запрос не отправлен.",
+  "Order filled before cancellation.": "Ордер исполнен до отмены.",
+  "Order rejected.": "Ордер отклонён.",
   "The workspace could not render. Restart the application to recover.": "Не удалось отобразить рабочее пространство. Перезапустите приложение для восстановления.",
   "You have the latest official release.": "У вас установлен последний официальный выпуск.",
   "Release information is unavailable. Try again later.": "Информация о выпусках недоступна. Повторите попытку позже.",

@@ -2,6 +2,9 @@
  "_status": "draft-unreviewed",
  "_note": "Machine-drafted by an AI agent for Open Trade 0.0.3. Not loaded at runtime. A fluent reviewer moves approved entries into ../reviewed/zh-CN.json (AGENTS.md: no machine translations are published).",
  "strings": {
+  "Cannot save operation. Nothing was sent.": "无法保存操作。未发送任何请求。",
+  "Order filled before cancellation.": "订单在取消前已成交。",
+  "Order rejected.": "订单已被拒绝。",
   "The workspace could not render. Restart the application to recover.": "工作区无法显示。请重新启动应用程序以恢复。",
   "You have the latest official release.": "您已安装最新的正式版本。",
   "Release information is unavailable. Try again later.": "版本信息不可用。请稍后重试。",

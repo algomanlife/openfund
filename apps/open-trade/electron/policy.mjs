@@ -37,6 +37,7 @@ export function validateRequest(r) {
   const allowed =
     r.method === "GET"
       ? reads.has(r.path) ||
+        (!!r.account && /^\/trading\/orders\/[a-f0-9-]{36}$/.test(r.path)) ||
         /^\/products\/prop\/trades\/[a-f0-9-]{36}$/.test(r.path)
       : writes.has(r.path) ||
         /^\/trading\/(positions\/[a-f0-9-]{36}\/(close|protection)|orders\/[a-f0-9-]{36}\/cancel)$/.test(
@@ -193,4 +194,18 @@ export function newerRelease(releases, current, channel) {
       best = { version: m[1], tag: r.tag_name, prerelease: r.prerelease === true };
   }
   return best;
+}
+
+export function cancellationOutcome(order, id, account) {
+  if (order?.id !== id || order.account_id !== account) return null;
+  return ["cancelled", "filled", "rejected"].includes(order.status) ? order.status : null;
+}
+
+export function instrumentPrice(value, precision) {
+  if (value == null || !Number.isFinite(Number(value))) return "—";
+  const digits = Number.isInteger(precision) && precision >= 0 && precision <= 20 ? precision : null;
+  const n = Number(value);
+  if (digits == null || (n !== 0 && Number(n.toFixed(digits)) === 0))
+    return n.toLocaleString("en-US", { maximumSignificantDigits: 15 });
+  return n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

@@ -1,6 +1,7 @@
 /* Checkout: DePay + Manual Payment on one order, statuses derived only from
    server records (checkoutStatus.ts), and the source contract of the page. */
 import test from 'node:test'
+import { acknowledged, matchesIntent, sameTransfer } from '../src/features/purchase/walletIntent.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { checkoutStatus, STATUS_TEXT, txIdValid, PAYMENT_STATUS_TEXT, statusTone } from '../src/features/purchase/checkoutStatus.ts'
@@ -80,7 +81,7 @@ test('wallet payment signs exactly one server-prepared ERC-20 transfer and persi
   assert.match(pay, /functionName: 'transfer', args: \[intent\.receiver, BigInt\(intent\.amountUnits\)\]/)
   assert.doesNotMatch(pay, /functionName: '(approve|permit|transferFrom|increaseAllowance)'|signTypedData|sendTransaction/)
   assert.equal((pay.match(/writeContractAsync\(/g) || []).length, 1)
-  assert.ok(pay.indexOf('savePending(orderId, { intentId: intent.id, txHash: hash })') < pay.indexOf('/purchases/intents/${intent.id}/submit'))
+  assert.match(pay, /savePending\(orderId, \{ intentId: fresh.id, txHash: hash \}\)[\s\S]*await submitHash\(fresh.id, hash\)/)
   /* a switched wallet account is refused before signing (identity never follows another wallet) */
   assert.match(pay, /if \(wrongAccount\) \{ setError\(errText\('wallet_mismatch'\)\); return \}/)
 })
@@ -93,4 +94,25 @@ test('server payment status codes all have Persian and English labels', () => {
   for (const c of codes) { const v = PAYMENT_STATUS_TEXT[c]; assert.ok(v && /[؀-ۿ]/.test(v[0]) && !/[؀-ۿ]/.test(v[1]), c) }
   assert.equal(statusTone('partially_received'), 'attention')
   assert.equal(statusTone('challenge_activated'), 'ok')
+})
+
+test('wallet confirmation binds the current order, payer, time and transfer terms', () => {
+  const intent = { orderId: 'a', amountUsd: '100', payer: '0xabc', chainId: 1, amountUnits: '100000000',
+    receiver: '0x123', token: '0x456', tokenDecimals: 6, expiresAt: new Date(Date.now() + 60000).toISOString() }
+  const valid = (i, amount = '100.00') => matchesIntent(i, 'a', '0xABC', 1, amount)
+  assert.ok(valid(intent))
+  assert.equal(valid(intent, '40'), false)
+  for (const patch of [{ expiresAt: '2000-01-01' }, { chainId: 2 }, { orderId: 'b' }, { payer: '0xdef' }])
+    assert.equal(valid({ ...intent, ...patch }), false)
+  for (const patch of [{ receiver: '0x777' }, { token: '0x777' }, { amountUnits: '40000000' }])
+    assert.equal(sameTransfer(intent, { ...intent, ...patch }), false)
+})
+
+test('only a matching server receipt acknowledges a wallet broadcast', () => {
+  const data = { orderId: 'a', txHash: '0xabc' }
+  assert.ok(acknowledged({ ok: true, data }, 'a', '0xABC'))
+  assert.ok(!acknowledged({ ok: false, status: 409, data }, 'a', '0xabc'))
+  assert.ok(!acknowledged({ ok: true, data }, 'b', '0xabc'))
+  assert.ok(!acknowledged({ ok: true, data }, 'a', '0xdef'))
+  assert.ok(!acknowledged(null, 'a', '0xabc'))
 })
