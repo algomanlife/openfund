@@ -203,7 +203,7 @@ function UserInbox() {
           onClick={() => void openThread(item.payload.reference as string)}><bdi dir="ltr">{item.payload.reference}</bdi></button></>}
         {!item.read_at && <>{' '}<span className="of-status pending">{t('جدید', 'New')}</span></>}
       </li>)}</ol>
-      {moreNotifications && !history.notifications && <button type="button" disabled={paging} onClick={() => void older(false)}>{t('بیشتر', 'More')} · {t('اعلان‌ها', 'Notifications')}</button>}
+      {moreNotifications && !history.notifications && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(false)}>{t('بیشتر', 'More')} · {t('اعلان‌ها', 'Notifications')}</button>}
     </section>
 
     <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('پیام‌های پشتیبانی', 'Support messages')}>
@@ -215,7 +215,7 @@ function UserInbox() {
         <span className="of-status">{statusLabel[item.status] ?? item.status}</span>
         {item.unread > 0 && <>{' · '}<span className="of-status pending">{t('پاسخ تازه', 'New reply')}</span></>}
       </li>)}</ul>
-      {moreTickets && !history.tickets && <button type="button" disabled={paging} onClick={() => void older(true)}>{t('بیشتر', 'More')} · {t('پیام‌های پشتیبانی', 'Support messages')}</button>}
+      {moreTickets && !history.tickets && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(true)}>{t('بیشتر', 'More')} · {t('پیام‌های پشتیبانی', 'Support messages')}</button>}
     </section>
 
     {thread && open && <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" aria-label={t('گفت‌وگوی پشتیبانی', 'Support conversation')}>
