@@ -49,8 +49,8 @@ const WALLET_ERR: Record<string, [string, string]> = {
   intent_already_submitted: ['برای این درخواست پرداخت قبلاً تراکنشی ثبت شده است.', 'A transaction was already submitted for this payment request.'],
 }
 
-export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, onSubmitted }: {
-  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, onSubmitted: () => void
+export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, reviewLabel, retryLabel, onSubmitted }: {
+  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, reviewLabel: string, retryLabel: string, onSubmitted: () => void
 }) {
   const { address, chainId: walletChain, isConnected } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
@@ -60,6 +60,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState<string | null>(() => readPending(orderId)?.txHash ?? null)
+  const broadcast = useRef(readPending(orderId))
   const [recorded, setRecorded] = useState(false)
   const current = useRef(false)
   const [fee, setFee] = useState<string | null>(null)
@@ -130,7 +131,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     if (!current.current || active.current !== context) return null
     if (!r?.ok || !r.data?.intent || !matchesIntent(r.data.intent, orderId, address, chain!.chainId, remainingUsd)) {
       setIntent(null)
-      setError(r?.data?.error ? errText(r.data.error) : t('مبلغ یا وضعیت سفارش را دوباره بررسی کن.', 'Check the amount and order status again.'))
+      setError(r?.data?.error ? errText(r.data.error) : t(...PAYMENT_STATUS_TEXT.requires_review))
       return null
     }
     return r.data.intent
@@ -157,12 +158,13 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       if (!fresh) return
       if (!matchesIntent(intent, orderId, address, chain.chainId, remainingUsd) || !sameTransfer(intent, fresh)) {
         setIntent(fresh)
-        setError(t('درخواست به‌روز شد. جزئیات را دوباره تأیید کن.', 'Payment request updated. Review the details again.'))
+        setError(reviewLabel)
         return
       }
       const hash = await writeContractAsync({ chainId: intent.chainId as PayChainId, address: intent.token, abi: erc20Abi, functionName: 'transfer', args: [intent.receiver, BigInt(intent.amountUnits)], account: address as `0x${string}`, chain: undefined })
       /* persist FIRST (browser may close), then tell the server */
       savePending(orderId, { intentId: fresh.id, txHash: hash })
+      broadcast.current = { intentId: fresh.id, txHash: hash }
       setSent(hash)
       await submitHash(fresh.id, hash)
     } catch (e) {
@@ -217,10 +219,16 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       )}
       {sent && (
         <p className="of-checkout-status" role="status">{recorded ? t('تراکنش ارسال و ثبت شد؛ سرور اوپن‌فاند آن را مستقیماً روی بلاک‌چین بررسی می‌کند.', 'Transaction submitted and recorded — Openfund’s server is verifying it on-chain.')
-          : t('تراکنش ارسال شد ولی ثبت آن تأیید نشده است. دوباره پرداخت نکن. برای پیگیری، هش را نگه دار و صفحه را تازه کن.', 'Broadcast, awaiting server acknowledgement. Do not pay again. Save the hash and reload to retry registration.')}{' '}
+          : t(...PAYMENT_STATUS_TEXT.verification_pending)}{' '}
           {txExplorerUrl(intent?.chainId, sent) ? <a dir="ltr" href={txExplorerUrl(intent?.chainId, sent)!} target="_blank" rel="noreferrer">{recorded ? short(sent) : sent}</a> : <bdi dir="ltr">{recorded ? short(sent) : sent}</bdi>}</p>
       )}
-      {error && <p className="of-profile-error" role="alert">{error}</p>}
+      {sent && !recorded && <button type="button" className="uk-button uk-button-text" disabled={busy} onClick={async () => {
+        const pending = broadcast.current
+        if (!pending || pending.txHash !== sent) return
+        setBusy(true)
+        try { await submitHash(pending.intentId, sent) } finally { setBusy(false) }
+      }}>{retryLabel}</button>}
+      {error && <p className="of-profile-error" role="alert">{error}</p>}}
     </div>
   )
 }
