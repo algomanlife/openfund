@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createSiweMessage } from "viem/siwe";
 import { getAddress, stringToHex } from "viem";
-import { acceptSnapshot, retryDelay } from "../electron/policy.mjs";
+import { acceptSnapshot, retryDelay, cancellationOutcome, instrumentPrice } from "../electron/policy.mjs";
 import {
   canSimulateTrade,
   perpetualAccount,
@@ -844,10 +844,15 @@ function App() {
       intent = { path, body, key, account: id, time: Date.now() };
     operation.current = true;
     setBusy(true);
-    setPending(intent);
-    localStorage.setItem(pendingKey(id), JSON.stringify(intent));
-    setNotice(t("Pending confirmation…", "در انتظار تأیید…"));
     try {
+      try {
+        localStorage.setItem(pendingKey(id), JSON.stringify(intent));
+      } catch {
+        setNotice(t("Cannot save operation. Nothing was sent.", "ذخیره عملیات ممکن نیست. هیچ درخواستی ارسال نشد."));
+        return;
+      }
+      setPending(intent);
+      setNotice(t("Pending confirmation…", "در انتظار تأیید…"));
       const result = await request(path, body, id, key);
       if (scope.current !== id) return;
       if (!result.ok && (result.status === 0 || result.status >= 500)) {
@@ -885,10 +890,18 @@ function App() {
     const id = scope.current;
     setBusy(true);
     try {
+      const cancelId = /^\/trading\/orders\/([a-f0-9-]{36})\/cancel$/.exec(pending.path)?.[1];
+      let outcome = null;
+      if (cancelId && pending.account === id) {
+        const detail = await request("/trading/orders/" + cancelId, undefined, id);
+        if (scope.current !== id) return;
+        if (detail.ok) outcome = cancellationOutcome(detail.data, cancelId, id);
+      }
       const result = await request("/trading/state", undefined, id);
+      if (scope.current !== id) return;
       if (!result.ok) throw new Error("Account snapshot unavailable");
       const next = result.data;
-      let confirmed = false;
+      let confirmed = !!outcome;
       if (pending.path === "/trading/order") {
         confirmed = next.orders.some((o: any) =>
           String(o.idempotency_key || "").endsWith(":" + pending.key),
@@ -927,11 +940,18 @@ function App() {
       } else if (pending.path.endsWith("/close"))
         confirmed = next.history.some((p: any) => pending.path.includes(p.id));
       if (scope.current !== id) return;
-      setState(next);
-      setConnection("ready");
+      setState((old: any) => acceptSnapshot(old, next) ? next : old);
       if (confirmed) {
         localStorage.removeItem(pendingKey(id));
         setPending(null);
+        if (outcome === "filled") {
+          setNotice(t("Order filled before cancellation.", "سفارش پیش از لغو اجرا شد."));
+          return;
+        }
+        if (outcome === "rejected") {
+          setNotice(t("Order rejected.", "سفارش رد شد."));
+          return;
+        }
         setNotice(
           t(
             "Operation reconciled with the authoritative account.",
@@ -1309,7 +1329,7 @@ function App() {
                     {m.symbol}
                     <small>{m.group}</small>
                   </span>
-                  <b dir="ltr">{money(prices[m.symbol]?.mark)}</b>
+                  <b dir="ltr">{instrumentPrice(prices[m.symbol]?.mark, m.pricePrecision)}</b>
                 </button>
               ))}
             </aside>
@@ -1509,10 +1529,10 @@ function App() {
                         <tr key={p.id}>
                           <td>{p.market}</td>
                           <td>{sideLabel(t, p.side)}</td>
-                          <td dir="ltr">{money(p.entry_price ?? p.target_price)}</td>
+                          <td dir="ltr">{instrumentPrice(p.entry_price ?? p.target_price, markets.get(p.market)?.pricePrecision)}</td>
                           <td dir="ltr">{money(p.unrealized_pnl ?? p.realized_pnl)}</td>
-                          <td dir="ltr">{money(p.sl_price)}</td>
-                          <td dir="ltr">{money(p.tp_price)}</td>
+                          <td dir="ltr">{instrumentPrice(p.sl_price, markets.get(p.market)?.pricePrecision)}</td>
+                          <td dir="ltr">{instrumentPrice(p.tp_price, markets.get(p.market)?.pricePrecision)}</td>
                           <td>
                             {tab !== "activity" && (
                               <button
@@ -1662,7 +1682,7 @@ function App() {
                   </label>
                 </div>
                 <div className="ticket-quotes">
-                  <span className="negative" dir="ltr">{money(price?.mark)}</span>
+                  <span className="negative" dir="ltr">{instrumentPrice(price?.mark, meta?.pricePrecision)}</span>
                   <span>
                     {t("Available", "آزاد")}:{" "}
                     {money(state?.account?.free_margin)}

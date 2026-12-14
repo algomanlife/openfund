@@ -189,3 +189,55 @@ test('test seam: injected prices override the feed without touching freshness ru
   md.clearInjection('BTC/USD')
   assert.equal(md.mark('BTC/USD').injected, false)
 })
+
+test('catalog refresh rejects partial responses and retires delisted symbols until relisted', async () => {
+  mock.timers.enable({ apis: ['setInterval'] })
+  let catalog = markets
+  const { md, socket } = await started({ fetchImpl: async url => json(url.endsWith('/markets') ? catalog : prices) })
+  try {
+    const refresh = async () => { mock.timers.tick(60000); await new Promise(resolve => setImmediate(resolve)) }
+    const data = markets.data.filter(m => m.symbol !== 'BTC/USD')
+    catalog = { data, total: markets.data.length }
+    await refresh()
+    assert.ok(md.marketMeta('BTC/USD'))
+    catalog = { data: [...data, null] }
+    await refresh()
+    assert.ok(md.marketMeta('BTC/USD'))
+    catalog = { data }
+    await refresh()
+    socket().push({ channel: 'prices', snapshot: true, data: prices.data })
+    assert.equal(md.marketMeta('BTC/USD'), null)
+    assert.equal(md.mark('BTC/USD'), null)
+    assert.equal(md.gainsMarks.has('BTC/USD'), false)
+    assert.equal(md.tradeable('BTC/USD').ok, false)
+    catalog = markets
+    await refresh()
+    assert.ok(md.marketMeta('BTC/USD'))
+  } finally { md.stop(); mock.timers.reset() }
+})
+
+test('ping-only sockets time out, late frames are ignored and stop cancels recovery', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] })
+  const { md, socket } = await started({ silenceMs: 100, reconnectMs: 10 })
+  try {
+    const old = socket()
+    mock.timers.tick(90)
+    old.push({ op: 'ping' })
+    mock.timers.tick(10)
+    mock.timers.tick(10)
+    assert.equal(FakeSocket.instances.length, 2)
+    socket().emit('open')
+    mock.timers.tick(80)
+    const frame = mark => ({ channel: 'prices', snapshot: true, data: [{ market: 'BTC/USD', mark, updatedAt: NOW }] })
+    socket().push(frame('42'))
+    old.push(frame('99'))
+    assert.equal(md.mark('BTC/USD').mark, '42')
+    mock.timers.tick(30)
+    assert.equal(socket().closed, false)
+    mock.timers.tick(70)
+    assert.equal(socket().closed, true)
+    md.stop()
+    mock.timers.tick(1000)
+    assert.equal(FakeSocket.instances.length, 2)
+  } finally { md.stop(); mock.timers.reset() }
+})

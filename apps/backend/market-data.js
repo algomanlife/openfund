@@ -42,7 +42,7 @@ export function quoteRecord(p, now = Date.now()) {
 export class MarketData {
   /* Injection seam for contract tests (recorded fixtures, fake socket, fake clock).
      Production uses the defaults; behaviour is identical. */
-  constructor({ fetchImpl = (...a) => fetch(...a), WebSocketImpl = WebSocket, now = () => Date.now(), api = API, wss = WSS, reconnectMs = 2000 } = {}) {
+  constructor({ fetchImpl = (...a) => fetch(...a), WebSocketImpl = WebSocket, now = () => Date.now(), api = API, wss = WSS, reconnectMs = 2000, silenceMs = 15000 } = {}) {
     this.fetchImpl = fetchImpl; this.WebSocketImpl = WebSocketImpl; this.now = now
     this.api = api; this.wss = wss; this.reconnectMs = reconnectMs
     this.markets = new Map()   /* symbol → metadata (maxLeverage, isOpen, …) */
@@ -56,6 +56,8 @@ export class MarketData {
     this.stopped = false
     this.retryTimer = null
     this.refreshTimer = null
+    this.silenceMs = silenceMs
+    this.silenceTimer = null
   }
 
   async bootstrap() {
@@ -77,7 +79,7 @@ export class MarketData {
 
   stop() {
     this.stopped = true
-    clearTimeout(this.retryTimer); clearInterval(this.refreshTimer)
+    clearTimeout(this.silenceTimer); clearTimeout(this.retryTimer); clearInterval(this.refreshTimer)
     this.retryTimer = null; this.refreshTimer = null
     try { this.ws?.close() } catch {}
   }
@@ -88,9 +90,22 @@ export class MarketData {
     const j = await r.json()
     if (!Array.isArray(j.data) || !j.data.length) throw new Error('invalid_market_schema')
     if (this.stopped) return
-    for (const m of (j.data || [])) {
-      if (m && typeof m.symbol === 'string') this.markets.set(m.symbol, m)
+    // /markets is an unpaginated snapshot. Never commit a partial page or malformed row.
+    const next = new Map()
+    for (const m of j.data) {
+      if (!m || typeof m.symbol !== 'string' || !m.symbol.trim() || next.has(m.symbol) ||
+          typeof m.isOpen !== 'boolean') throw new Error('invalid_market_schema')
+      next.set(m.symbol, m)
     }
+    if (j.partial || j.hasMore || j.nextCursor || j.meta?.hasMore ||
+        Number(j.total ?? j.meta?.total ?? next.size) !== next.size) throw new Error('incomplete_market_catalog')
+    // Existing positions wait for a relisting and a fresh quote. Never synthesize an exit.
+    for (const symbol of this.markets.keys()) {
+      if (next.has(symbol)) continue
+      this.gainsMarks.delete(symbol)
+      this.marks.delete(symbol)
+    }
+    this.markets = next
     this.oracle?.setGainsCatalog([...this.markets.values()])
     console.log(`[market-data] ${this.markets.size} markets loaded`)
   }
@@ -104,7 +119,7 @@ export class MarketData {
     let n = 0
     for (const p of (j.data || [])) {
       const quote = quoteRecord(p, this.now())
-      if (quote && (!this.gainsMarks.has(p.market) || quote.at >= this.gainsMarks.get(p.market).at)) {
+      if (quote && this.markets.has(p.market) && (!this.gainsMarks.has(p.market) || quote.at >= this.gainsMarks.get(p.market).at)) {
         this.#quote(p.market, quote, false)
         n++
       }
@@ -114,41 +129,65 @@ export class MarketData {
 
   #connect() {
     if (this.stopped) return
-    this.ws = new this.WebSocketImpl(this.wss)
-    this.ws.on('open', () => {
+    const socket = this.ws = new this.WebSocketImpl(this.wss)
+    const disconnect = () => {
+      if (this.stopped || socket !== this.ws) return
+      if (socket.terminate) socket.terminate()
+      else socket.close()
+    }
+    const watch = () => {
+      clearTimeout(this.silenceTimer)
+      this.silenceTimer = setTimeout(disconnect, this.silenceMs)
+      this.silenceTimer.unref?.()
+    }
+    watch()
+    socket.on('open', () => {
+      if (this.stopped || socket !== this.ws) return
+      watch()
       this.priceSeq = null
-      this.ws.send(JSON.stringify({ op: 'subscribe', channel: 'prices' }))
+      socket.send(JSON.stringify({ op: 'subscribe', channel: 'prices' }))
       console.log('[market-data] ws subscribed')
     })
-    this.ws.on('message', (raw) => {
+    socket.on('message', (raw) => {
+      if (this.stopped || socket !== this.ws) return
       let msg
       try { msg = JSON.parse(raw.toString()) } catch { return }
       if (msg && msg.op === 'ping') {
-        try { this.ws.send(JSON.stringify({ op: 'pong' })) } catch {}
+        try { socket.send(JSON.stringify({ op: 'pong' })) } catch {}
         return
       }
       if (msg && msg.channel === 'prices' && Array.isArray(msg.data)) {
         /* sequence-gap → resubscribe for a snapshot resync */
         if (!msg.snapshot && this.priceSeq !== null && Number.isFinite(msg.seq) && msg.seq !== this.priceSeq + 1) {
           console.warn(`[market-data] seq gap ${this.priceSeq} → ${msg.seq}, resubscribing`)
-          try { this.ws.send(JSON.stringify({ op: 'unsubscribe', channel: 'prices' })) } catch {}
+          try { socket.send(JSON.stringify({ op: 'unsubscribe', channel: 'prices' })) } catch {}
           this.priceSeq = null
-          try { this.ws.send(JSON.stringify({ op: 'subscribe', channel: 'prices' })) } catch {}
+          try { socket.send(JSON.stringify({ op: 'subscribe', channel: 'prices' })) } catch {}
           this.gainsMarks.clear()
           if (!this.oracle) this.marks.clear()
           return
         }
         if (Number.isFinite(msg.seq)) this.priceSeq = msg.seq
         const now = this.now()
+        let active = false
         for (const p of msg.data) {
           const quote = quoteRecord(p,now)
-          if (!quote || (this.gainsMarks.has(p.market) && quote.at < this.gainsMarks.get(p.market).at)) continue
+          if (!quote || !this.markets.has(p.market) || (this.gainsMarks.has(p.market) && quote.at < this.gainsMarks.get(p.market).at)) continue
+          if (quote.at >= now - STALE_MS && quote.at > (this.gainsMarks.get(p.market)?.at ?? 0)) active = true
           this.#quote(p.market, quote, true)
         }
+        if (active) watch()
       }
     })
-    this.ws.on('close', () => { if (!this.stopped) { this.retryTimer = setTimeout(() => this.#connect(), this.reconnectMs); this.retryTimer.unref?.() } })
-    this.ws.on('error', () => { try { this.ws.close() } catch {} })
+    socket.on('close', () => {
+      if (socket !== this.ws) return
+      clearTimeout(this.silenceTimer)
+      this.ws = null
+      if (this.stopped) return
+      this.retryTimer = setTimeout(() => this.#connect(), this.reconnectMs)
+      this.retryTimer.unref?.()
+    })
+    socket.on('error', disconnect)
   }
 
   #emit(symbol, mark) { for (const fn of this.subscribers) { try { fn(symbol, mark) } catch {} } }
@@ -181,6 +220,7 @@ export class MarketData {
   #applyComposites(changed, time) {
     const now = this.now(), moved = new Set(changed.map(r => r.market))
     for (const record of this.oracle.snapshot()) {
+      if (!this.markets.has(record.market)) continue
       if (isUsable(record, now, STALE_MS)) {
         const previous = this.marks.get(record.market)
         this.marks.set(record.market, { mark: record.price, index: null, at: record.at, updatedAt: record.at, mode: record.mode, confidence: record.confidence })

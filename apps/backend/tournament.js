@@ -135,10 +135,14 @@ export async function accountReport(q, t, reg) {
   const { rows: [c] } = await q.query(`SELECT c.demo_account_id, a.balance, a.status AS account_status FROM openfund_challenges c JOIN demo_accounts a ON a.id=c.demo_account_id WHERE c.id=$1`, [reg.challenge_id])
   if (!c) return null
   const start = D(t.account_size_usd)
-  const closed = (await q.query(`SELECT realized_pnl, closed_at FROM trading_positions WHERE account_id=$1 AND status IN ('closed','liquidated') AND closed_at IS NOT NULL ORDER BY closed_at`, [c.demo_account_id])).rows
+  const closed = (await q.query(`SELECT realized_pnl, open_fee, closed_at FROM trading_positions WHERE account_id=$1 AND status IN ('closed','liquidated') AND closed_at IS NOT NULL ORDER BY closed_at`, [c.demo_account_id])).rows
   const open = (await q.query(`SELECT count(*)::int n FROM trading_positions WHERE account_id=$1 AND status='open'`, [c.demo_account_id])).rows[0].n
   const days = new Map()
-  for (const p of closed) days.set(tradingDay(p.closed_at), (days.get(tradingDay(p.closed_at)) ?? D(0)).plus(p.realized_pnl))
+  // Partial exits carry their allocated entry fee. Attribute it once on the UTC+3 closing day.
+  for (const p of closed) {
+    const day = tradingDay(p.closed_at)
+    days.set(day, (days.get(day) ?? D(0)).plus(p.realized_pnl).minus(p.open_fee))
+  }
   const balance = D(c.balance)
   const total = balance.minus(start)
   const best = [...days.values()].reduce((m, v) => (v.gt(m) ? v : m), D(0))
@@ -156,7 +160,11 @@ export function rankRows(rows) {
   const ranked = rows.filter(r => r.ranked).sort((a, b) => {
     const e = D(b.finalEquity).cmp(D(a.finalEquity)); if (e) return e
     const d = D(a.maxDrawdown).cmp(D(b.maxDrawdown)); if (d) return d
-    return new Date(a.reachedAt ?? 8.64e15) - new Date(b.reachedAt ?? 8.64e15)
+    const time = new Date(a.reachedAt ?? 8.64e15) - new Date(b.reachedAt ?? 8.64e15)
+    if (time) return time
+    // Registration UUIDs are immutable and independent of query order.
+    const left = a.registrationId ?? a.id, right = b.registrationId ?? b.id
+    return left < right ? -1 : left > right ? 1 : 0
   })
   ranked.forEach((r, i) => { r.rank = i + 1 })
   return rows.map(r => ({ ...r, rank: r.ranked ? r.rank : null }))

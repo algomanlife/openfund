@@ -668,7 +668,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               </div>
             )}
             {useWallet && method === 'wallet' && (
-              <WalletPayment t={t} orderId={order.id} chains={walletChains} sessionWallet={session.user?.walletAddress} remainingUsd={remainingUsd}
+              <WalletPayment key={order.id} t={t} orderId={order.id} chains={walletChains} sessionWallet={session.user?.walletAddress} remainingUsd={remainingUsd}
                 disabled={remainingUsd === '0' || remainingUsd === '0.00'} onSubmitted={() => { void loadPaymentStatus(order.id) }} />
             )}
             {useDePay && method === 'depay' && (
