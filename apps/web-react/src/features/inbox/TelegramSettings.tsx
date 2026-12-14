@@ -87,7 +87,7 @@ export default function TelegramSettings({ locale, focus = false }: { locale: Ap
 
   return <section ref={section} id="telegram" tabIndex={-1} className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block of-telegram-settings" aria-label={t('اعلان‌های تلگرام', 'Telegram notifications')}>
     <div className="of-reward-head">
-      <h3><span className="of-telegram-badge"><TelegramIcon size={14} /></span> {t('اعلان‌های تلگرام', 'Telegram notifications')}</h3>
+      <h3><span className="of-telegram-mark"><TelegramIcon size={14} /></span> {t('اعلان‌های تلگرام', 'Telegram notifications')}</h3>
       {active && <span className="of-status">{t('متصل', 'Connected')}</span>}
     </div>
     <p>{t('وضعیت معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش و خلاصهٔ حساب را در تلگرام دریافت کنید.',

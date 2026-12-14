@@ -2,7 +2,7 @@
    Telegram brand blue is used only for the Telegram mark and its shortcut;
    the connect button keeps the site's .button look. */
 :root { --of-telegram: #229ed9; }
-.of-telegram-badge { display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--of-telegram); color: #fff; vertical-align: -5px; }
+.of-telegram-mark { display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--of-telegram); color: #fff; vertical-align: -5px; }
 .of-telegram-connect { display: inline-flex; align-items: center; gap: 8px; }
 .of-telegram-connect svg { color: var(--of-telegram); }
 .of-telegram-wait { margin-top: 10px; }
