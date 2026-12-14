@@ -47,9 +47,9 @@ browser acceptances `e2e/test-backstage-operations.mjs` and
 Trader Inbox and in-app notifications are **Completed in source (merged;
 release v0.6.5; deployed on GLOBAL Web/API and IRAN at `a87804a`, verified
 through `/version` on 2026-11-18)**, including `purchase_paid`: `/{locale}/{prop|perpetual}/inbox` with payout,
-support and challenge notifications and support conversations. No email or
-other external delivery is sent; an outbound provider is owner
-infrastructure.
+support and challenge notifications and support conversations. No email is
+sent. A Telegram channel for Prop traders is **In Progress** (implemented on a
+branch, not merged; [ADR 0088](../decisions/0088-telegram-notification-channel.md)).
 
 ## Launch scope and journey acceptance — 2026-11-20
 
@@ -72,6 +72,7 @@ acceptance stay **Blocked** on owner authorization.
 | Trade Radar | Completed (local; fixed fixtures) | Post-launch | `test-heatmap-radar` (required); live feed non-blocking |
 | Footprint chart | In Progress (deployed acceptance pending) | Post-launch | `test-footprint` (flag-off path in CI); live order-flow acceptance pending |
 | Notifications (in-app inbox) | Completed (deployed in v0.6.5; no external delivery) | Launch-essential | `test-journey-acceptance` J4, `test-backstage-operations` (support reply); required checks |
+| Telegram notifications (Prop: trades, SL/TP, near-fail warnings, challenge results, account summary) | In Progress (implemented on `agent/claude/telegram-notifications`, verified locally against a disposable PostgreSQL database with a fake Bot API; not merged, released or deployed; inactive until the owner creates the bot, sets `TELEGRAM_BOT_TOKEN` / `TELEGRAM_WEBHOOK_SECRET` / `TELEGRAM_BOT_USERNAME` and registers the webhook) | Post-launch | `apps/backend/test/telegram.test.mjs` (`npm run test:telegram`, 14 tests: linking, webhook secret, relay, near-fail levels, rate-limited sender, 403 stop, commands); [ADR 0088](../decisions/0088-telegram-notification-channel.md) |
 | Brand Ambassador program | Completed (local) | Post-launch | Backend partner tests, `test-backstage-operations` (application review); no browser trader journey |
 | Verified Trading Coach program | Completed (local) | Post-launch | Backend partner tests; no browser journey |
 | Hybrid Governance | Completed in source (local); not active | Post-launch | Backend governance tests; public page rendered by `test-locale-matrix`; no council seated |

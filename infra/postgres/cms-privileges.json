@@ -806,6 +806,24 @@
    },
    "reason": "Support Agent queue: operator fields only; content immutability is also enforced by trigger."
   },
+  "telegram_links": {
+   "domain": "application",
+   "protected": false,
+   "cms": "none",
+   "reason": "Telegram notification links, outbox and near-fail state (ADR 0088); backend only, no Directus access."
+  },
+  "telegram_outbox": {
+   "domain": "application",
+   "protected": false,
+   "cms": "none",
+   "reason": "Telegram notification links, outbox and near-fail state (ADR 0088); backend only, no Directus access."
+  },
+  "telegram_risk_alerts": {
+   "domain": "application",
+   "protected": false,
+   "cms": "none",
+   "reason": "Telegram notification links, outbox and near-fail state (ADR 0088); backend only, no Directus access."
+  },
   "tournament_awards": {
    "domain": "rewards",
    "protected": true,

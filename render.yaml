@@ -195,6 +195,12 @@ services:
         sync: false             # public sender on a verified domain, e.g. "Openfund <no-reply@openfi.cloud>"
       - key: EMAIL_API_KEY
         sync: false             # secret: provider API key (owner enters it; never in Git)
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false             # secret: Telegram bot token from @BotFather (apps/backend/telegram.js, ADR 0088); channel off until set
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false             # secret: 16-256 chars [A-Za-z0-9_-], echoed by Telegram in X-Telegram-Bot-Api-Secret-Token
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false             # public bot username (without @) for the t.me deep link
       - key: TOURNAMENT_CODE_PEPPER
         sync: false             # optional secret: extra HMAC key for tournament email codes
       - key: TOURNAMENT_SAMPLE_INTERVAL_MS

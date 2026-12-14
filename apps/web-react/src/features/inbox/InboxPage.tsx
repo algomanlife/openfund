@@ -3,13 +3,15 @@ import { useParams } from 'react-router-dom'
 import { apiFetch, useSession } from '../../session/useOpenfundSession'
 import { dirOf, intlLocale, normalizeLocale, pick } from '../../i18n/locales'
 import '../purchase/purchase.css'
+import TelegramSettings from './TelegramSettings'
 
 /**
  * Trader inbox — in-app notifications and support conversations.
  * Data: GET /notifications, POST /notifications/read, GET /support/inbox,
  * GET/POST /support/inbox/:ref/thread (all session-scoped; a trader only
  * sees records linked to their own account). Delivery is by polling;
- * nothing here sends email or touches financial records.
+ * nothing here sends email or touches financial records. Prop users also
+ * manage the Telegram channel here (TelegramSettings, ADR 0088).
  */
 interface Notification { id: string; kind: string; payload: Record<string, unknown>; read_at: string | null; created_at: string }
 interface Conversation { reference: string; department: string; subject: string; status: string; created_at: string; unread: number }
@@ -49,6 +51,9 @@ function UserInbox() {
   const locale = normalizeLocale(routeLocale, 'fa')
   const t = (fa: string, en: string) => pick(locale, fa, en)
   const session = useSession()
+  /* the Telegram channel covers Prop accounts only; the header shortcut links to #telegram */
+  const prop = window.location.pathname.includes('/prop/')
+  const hash = window.location.hash
   const [notificationPage, setNotifications] = useState<HistoryPage<Notification> | null>(null)
   const notifications = notificationPage?.rows
   const [unread, setUnread] = useState(0)
@@ -192,6 +197,7 @@ function UserInbox() {
 
   return <div className="of-purchase-page" dir={dirOf(locale)}>
     <h2>{t('پیام‌ها و اعلان‌ها', 'Messages and notifications')}</h2>
+    {prop && <TelegramSettings locale={locale} focus={hash === '#telegram'} />}
     {ackFailed && <p role="alert">{t('علامت‌گذاری همه به‌عنوان خوانده‌شده', 'Mark all as read')} · {t('خطا', 'Error')}</p>}
     {(listFailed || pageFailed || failed) && <p role="alert">{t('بارگذاری یا ارسال پیام ناموفق بود.', 'Could not load or send messages.')}</p>}
 

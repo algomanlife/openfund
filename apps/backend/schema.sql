@@ -3792,3 +3792,57 @@ CREATE TABLE IF NOT EXISTS service_status_incidents (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS service_status_incidents_open ON service_status_incidents (component) WHERE ended_at IS NULL;
 CREATE INDEX IF NOT EXISTS service_status_incidents_started ON service_status_incidents (started_at DESC);
+
+-- ------------------------------------------------------------------
+-- Telegram notification channel (telegram.js, ADR 0088). Additive and
+-- idempotent. A user links one private Telegram chat with a one-time
+-- deep-link code (only its SHA-256 hash is stored). The outbox persists
+-- every message with retry state; the relay reads committed engine rows
+-- (trading_events, challenge risk tables) and never runs inside a trade
+-- transaction.
+-- ------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS telegram_links (
+  user_id              uuid PRIMARY KEY REFERENCES openfund_users(id) ON DELETE CASCADE,
+  chat_id              bigint UNIQUE,
+  status               text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'unlinked', 'blocked')),
+  locale               text NOT NULL DEFAULT 'en' CHECK (locale IN ('fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de')),
+  preferences          jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(preferences) = 'object'),
+  link_code_hash       text UNIQUE,
+  link_code_expires_at timestamptz,
+  linked_at            timestamptz,
+  unlinked_at          timestamptz,
+  created_at           timestamptz NOT NULL DEFAULT now(),
+  updated_at           timestamptz NOT NULL DEFAULT now(),
+  CHECK (status <> 'active' OR chat_id IS NOT NULL)
+);
+CREATE INDEX IF NOT EXISTS idx_telegram_links_active ON telegram_links (user_id) WHERE status = 'active';
+
+CREATE TABLE IF NOT EXISTS telegram_outbox (
+  id              bigserial PRIMARY KEY,
+  user_id         uuid REFERENCES openfund_users(id) ON DELETE CASCADE,
+  chat_id         bigint NOT NULL,
+  kind            text NOT NULL CHECK (kind ~ '^[a-z_]{1,40}$'),
+  body            text NOT NULL CHECK (length(body) BETWEEN 1 AND 4096),
+  dedupe_key      text UNIQUE,
+  status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sending', 'sent', 'failed', 'dropped')),
+  attempts        integer NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+  next_attempt_at timestamptz NOT NULL DEFAULT now(),
+  lease_until     timestamptz,
+  last_error      text CHECK (last_error IS NULL OR length(last_error) <= 200),
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  sent_at         timestamptz
+);
+CREATE INDEX IF NOT EXISTS idx_telegram_outbox_due ON telegram_outbox (next_attempt_at, id) WHERE status = 'pending';
+CREATE INDEX IF NOT EXISTS idx_telegram_outbox_chat ON telegram_outbox (chat_id, status);
+
+-- Near-fail warning state per challenge and limit: the highest level already
+-- sent in the current period (the UTC+3 day for daily loss, 'all' for the
+-- maximum loss). Recovery below the re-arm ratio resets it.
+CREATE TABLE IF NOT EXISTS telegram_risk_alerts (
+  challenge_id uuid NOT NULL REFERENCES openfund_challenges(id) ON DELETE CASCADE,
+  metric       text NOT NULL CHECK (metric IN ('daily_loss', 'max_loss')),
+  period       text NOT NULL,
+  level        integer NOT NULL DEFAULT 0 CHECK (level BETWEEN 0 AND 2),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (challenge_id, metric)
+);

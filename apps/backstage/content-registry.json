@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5775,
-    "mappedCalls": 2460,
+    "uniqueRecords": 5794,
+    "mappedCalls": 2486,
     "exceptions": 74,
     "validationFindings": 0,
-    "reviewedExclusions": 57
+    "reviewedExclusions": 58
   },
   "editorial": {
     "locales": [
@@ -1477,7 +1477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 224,
+          "line": 248,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2093,7 +2093,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2480,7 +2480,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 248,
+          "line": 137,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 138,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 268,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2867,7 +2881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 358,
+          "line": 360,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3475,7 +3489,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 157,
+          "line": 159,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3831,7 +3845,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 95,
+          "line": 121,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3851,7 +3865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 31,
+          "line": 33,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3993,14 +4007,14 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 103,
+          "line": 105,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4494,7 +4508,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 36,
+          "line": 38,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4594,7 +4608,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 63,
+          "line": 71,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5686,7 +5700,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6982,6 +6996,26 @@
       ]
     },
     {
+      "key": "react.0b097093fc7fb9c1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چه اعلان‌هایی ارسال شود",
+      "en": "What to send",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 110,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.0b2008ee17d96932",
       "namespace": "react",
       "area": "Global Content",
@@ -7315,7 +7349,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 45,
+          "line": 47,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7803,7 +7837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -8702,7 +8736,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 67,
+          "line": 75,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8976,7 +9010,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 37,
+          "line": 39,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9277,7 +9311,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 108,
+          "line": 131,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9317,7 +9351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 210,
+          "line": 230,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9358,6 +9392,13 @@
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 142,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 150,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10018,7 +10059,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 144,
+          "line": 146,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10756,7 +10797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 25,
+          "line": 27,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11263,7 +11304,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 82,
+          "line": 84,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11571,7 +11612,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 90,
+          "line": 92,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12160,7 +12201,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 67,
+          "line": 69,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12240,7 +12281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 206,
+          "line": 210,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12555,7 +12596,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 238,
+          "line": 239,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12884,7 +12925,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 86,
+          "line": 88,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13064,7 +13105,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 22,
+          "line": 24,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13304,7 +13345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 63,
+          "line": 66,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -13484,7 +13525,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 53,
+          "line": 55,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14139,7 +14180,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 210,
+          "line": 230,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -14626,7 +14667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 156,
+          "line": 244,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14813,10 +14854,10 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 65,
-          "page": "information",
-          "route": "/:locale/:page",
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 160,
+          "page": "navigation",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -15303,7 +15344,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 64,
+          "line": 67,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -15321,6 +15362,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.1ce90bd70ac19219",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز شدن پوزیشن",
+      "en": "Position opened",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 75,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -16106,7 +16167,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 108,
+          "line": 110,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16246,7 +16307,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 225,
+          "line": 249,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16286,7 +16347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16767,7 +16828,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 129,
+          "line": 131,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17248,7 +17309,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 145,
+          "line": 147,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17388,7 +17449,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 54,
+          "line": 56,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17468,7 +17529,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 97,
+          "line": 99,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17915,7 +17976,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 158,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17935,7 +17996,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 35,
+          "line": 37,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18542,7 +18603,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 357,
+          "line": 359,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18790,6 +18851,26 @@
       ]
     },
     {
+      "key": "react.23d7b28416d30d02",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هشدار نزدیک شدن به حد ضرر روزانه و کل (۷۰٪ و ۹۰٪)",
+      "en": "Warning near the daily and maximum loss limits (70% and 90%)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 80,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.23e6b52075370662",
       "namespace": "react",
       "area": "Website",
@@ -18942,7 +19023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 54,
+          "line": 62,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -19269,7 +19350,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 200,
+          "line": 204,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19309,7 +19390,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 209,
+          "line": 213,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19745,7 +19826,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 75,
+          "line": 77,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 80,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -19785,7 +19873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 232,
+          "line": 252,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -20005,7 +20093,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 56,
+          "line": 58,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20245,7 +20333,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 58,
+          "line": 66,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -20295,7 +20383,7 @@
     {
       "key": "react.274dcda38c4c5c31",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "بیشتر",
       "en": "More",
@@ -20304,8 +20392,22 @@
       "validation": "mapped",
       "locations": [
         {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 219,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 231,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 254,
+          "line": 255,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -20345,7 +20447,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21941,7 +22043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 165,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22441,7 +22543,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22468,7 +22570,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 55,
+          "line": 63,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23025,7 +23127,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 231,
+          "line": 251,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23286,7 +23388,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 150,
+          "line": 152,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23842,8 +23944,15 @@
       "en": "Unknown",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 52,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/purchase/purchaseContent.ts",
           "line": 15,
@@ -24537,7 +24646,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 149,
+          "line": 237,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24579,7 +24688,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 63,
+          "line": 65,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24801,7 +24910,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 24,
+          "line": 26,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -25252,6 +25361,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.30e7b4edfd072559",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اتصال تلگرام",
+      "en": "Connect Telegram",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 100,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -26194,6 +26323,26 @@
       ]
     },
     {
+      "key": "react.3289d1e588be9a8b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نتیجهٔ چالش",
+      "en": "Challenge result",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 81,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3295f15a9abf71b2",
       "namespace": "react",
       "area": "Website",
@@ -26974,15 +27123,15 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 70,
-          "page": "information",
-          "route": "/:locale/:page",
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 143,
+          "page": "navigation",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 143,
+          "line": 151,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27311,7 +27460,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 204,
+          "line": 224,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27511,6 +27660,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 16,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
           "line": 68,
           "page": "transparency",
@@ -27532,14 +27688,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 138,
+          "line": 157,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 149,
+          "line": 168,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27779,7 +27935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 86,
+          "line": 92,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -28916,6 +29072,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 159,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/navigation/products.ts",
           "line": 54,
@@ -30529,14 +30692,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 49,
+          "line": 57,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 165,
+          "line": 185,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -30610,7 +30773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 164,
+          "line": 184,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -30750,7 +30913,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 126,
+          "line": 128,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30837,7 +31000,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 139,
+          "line": 141,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30959,7 +31122,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 122,
+          "line": 124,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31400,7 +31563,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 75,
+          "line": 77,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31460,7 +31623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 57,
+          "line": 59,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31560,7 +31723,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 165,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31961,7 +32124,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 191,
+          "line": 211,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -32042,7 +32205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 194,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32369,7 +32532,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 61,
+          "line": 63,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32450,7 +32613,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 125,
+          "line": 127,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32797,7 +32960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 147,
+          "line": 149,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32897,7 +33060,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 122,
+          "line": 201,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 208,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33264,7 +33434,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 196,
+          "line": 216,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -33586,6 +33756,26 @@
       ]
     },
     {
+      "key": "react.41a2f11f041bfc07",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فعال شدن حد سود",
+      "en": "Take profit hit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 78,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.41a5ffbb81cde8d1",
       "namespace": "react",
       "area": "Website",
@@ -33618,7 +33808,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 185,
+          "line": 205,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -33898,7 +34088,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 166,
+          "line": 170,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34559,7 +34749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 83,
+          "line": 85,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34706,7 +34896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 199,
+          "line": 203,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35053,7 +35243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35093,7 +35283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 71,
+          "line": 73,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35494,7 +35684,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 334,
+          "line": 336,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35790,6 +35980,26 @@
       ]
     },
     {
+      "key": "react.467b4b043a5a28e0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بسته شدن دستی پوزیشن",
+      "en": "Position closed manually",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 76,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.467fb5c3d8f21dfb",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -35862,7 +36072,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 165,
+          "line": 253,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36284,7 +36494,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 142,
+          "line": 229,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36525,7 +36735,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 115,
+          "line": 117,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37640,7 +37850,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 150,
+          "line": 169,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -37954,7 +38164,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 296,
+          "line": 297,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38181,7 +38391,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 171,
+          "line": 186,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38221,7 +38431,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 42,
+          "line": 79,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38241,7 +38451,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 64,
+          "line": 72,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -38632,7 +38842,7 @@
     {
       "key": "react.4c84ab49c1ff4eb5",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "به‌روزرسانی",
       "en": "Refresh",
@@ -38640,6 +38850,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 175,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
           "line": 174,
@@ -38843,7 +39060,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 91,
+          "line": 117,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39171,7 +39388,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 146,
+          "line": 152,
           "page": "information",
           "route": "/:locale/:page",
           "method": "pick-pipeline"
@@ -39835,7 +40052,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 106,
+          "line": 108,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40102,7 +40319,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 79,
+          "line": 83,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -40463,7 +40680,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 113,
+          "line": 115,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -41025,7 +41242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 195,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41326,14 +41543,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 250,
+          "line": 251,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 261,
+          "line": 262,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42050,7 +42267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 48,
+          "line": 85,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42318,6 +42535,26 @@
       ]
     },
     {
+      "key": "react.54116338ec5a6e72",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ربات در تلگرام مسدود شده بود و ارسال متوقف شد. برای ادامه دوباره متصل کنید.",
+      "en": "The bot was blocked in Telegram, so sending stopped. Connect again to continue.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 98,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.5415e243b7935323",
       "namespace": "react",
       "area": "Global Content",
@@ -42410,7 +42647,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 143,
+          "line": 145,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42806,7 +43043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 65,
+          "line": 73,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43186,7 +43423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 65,
+          "line": 67,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43346,7 +43583,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 40,
+          "line": 77,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44126,7 +44363,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 153,
+          "line": 241,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44592,7 +44829,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 137,
+          "line": 224,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -45449,7 +45686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 78,
+          "line": 82,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -45771,7 +46008,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 49,
+          "line": 51,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46766,7 +47003,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 46,
+          "line": 83,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46806,7 +47043,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46886,7 +47123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 140,
+          "line": 159,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -46910,6 +47147,26 @@
           "page": "faq",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5cf4091730f0f86b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعلان‌های تلگرام فعال است",
+      "en": "Telegram notifications are on",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramShortcut.tsx",
+          "line": 20,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -47681,7 +47938,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 51,
+          "line": 59,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47922,7 +48179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 234,
+          "line": 254,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -48276,7 +48533,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 48,
+          "line": 56,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -48804,7 +49061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 169,
+          "line": 184,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48878,7 +49135,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 52,
+          "line": 89,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49238,7 +49495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 67,
+          "line": 75,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -49438,7 +49695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 216,
+          "line": 236,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -49478,7 +49735,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 158,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49518,7 +49775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 218,
+          "line": 238,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -49838,7 +50095,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -49878,7 +50135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 45,
+          "line": 82,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50326,7 +50583,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 68,
+          "line": 76,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50374,7 +50631,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 101,
+          "line": 103,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50755,7 +51012,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 49,
+          "line": 57,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51603,7 +51860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 18,
+          "line": 20,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51697,7 +51954,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 66,
+          "line": 68,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51717,7 +51974,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 195,
+          "line": 215,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51964,7 +52221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 27,
+          "line": 29,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51984,7 +52241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 79,
+          "line": 81,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52865,7 +53122,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 95,
+          "line": 121,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53354,7 +53611,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 68,
+          "line": 76,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53608,7 +53865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53748,7 +54005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 34,
+          "line": 36,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53824,14 +54081,28 @@
       "en": "Error",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 201,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 111,
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 138,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -54177,14 +54448,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 240,
+          "line": 241,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 259,
+          "line": 260,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -54325,7 +54596,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 163,
+          "line": 251,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54392,21 +54663,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 118,
+          "line": 204,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 120,
+          "line": 206,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 219,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 174,
+          "line": 176,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55342,7 +55620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 130,
+          "line": 132,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55763,7 +56041,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 151,
+          "line": 153,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55878,6 +56156,26 @@
       ]
     },
     {
+      "key": "react.702876b7bce88df3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فعال شدن حد ضرر",
+      "en": "Stop loss hit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 77,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.703dbb21e2ce2a4f",
       "namespace": "react",
       "area": "Global Content",
@@ -55977,7 +56275,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 61,
+          "line": 69,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56373,6 +56671,26 @@
       ]
     },
     {
+      "key": "react.716644653cc238cd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بسته شدن توسط سیستم (لیکوئید، پایان چالش، مهلت نگهداری)",
+      "en": "Closed by the system (liquidation, challenge end, holding limit)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 79,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.716dc12da7a55523",
       "namespace": "react",
       "area": "Website",
@@ -56445,7 +56763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 60,
+          "line": 68,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56966,7 +57284,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 125,
+          "line": 211,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57080,7 +57398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 80,
+          "line": 82,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57394,7 +57712,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 49,
+          "line": 57,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57475,7 +57793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 109,
+          "line": 193,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57555,7 +57873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 168,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57755,7 +58073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 233,
+          "line": 253,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58639,7 +58957,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 193,
+          "line": 197,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58788,6 +59106,33 @@
           "component": "apps/web-react/src/features/economy/ui.tsx",
           "line": 61,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.77d42383706a67d9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعلان‌های تلگرام",
+      "en": "Telegram notifications",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 88,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 90,
+          "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -59901,7 +60246,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 197,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59975,7 +60320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 109,
+          "line": 132,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60904,6 +61249,26 @@
       ]
     },
     {
+      "key": "react.7b6d7893f141aeb9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در تلگرام دکمهٔ Start را بزنید. این صفحه پس از تأیید به‌روز می‌شود.",
+      "en": "Press Start in Telegram. This page updates once the bot confirms.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 103,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.7b6f53cbdcdf2d85",
       "namespace": "react",
       "area": "Global Content",
@@ -61090,7 +61455,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 107,
+          "line": 191,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61365,7 +61730,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61652,7 +62017,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 146,
+          "line": 148,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61732,7 +62097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62179,7 +62544,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 229,
+          "line": 249,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62199,7 +62564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 149,
+          "line": 151,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62934,7 +63299,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 72,
+          "line": 74,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63395,7 +63760,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 366,
+          "line": 368,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -64092,7 +64457,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 189,
+          "line": 209,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64495,7 +64860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 84,
+          "line": 90,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -64715,7 +65080,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64886,26 +65251,6 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.84b3eb8922b66c1b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "دریافت اپلیکیشن",
-      "en": "Download the app",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 77,
-          "page": "information",
-          "route": "/:locale/:page",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -65082,7 +65427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 74,
+          "line": 76,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65282,7 +65627,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 133,
+          "line": 135,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65302,14 +65647,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 222,
+          "line": 242,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 225,
+          "line": 245,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65496,7 +65841,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 41,
+          "line": 43,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65616,7 +65961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 175,
+          "line": 177,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65756,7 +66101,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 120,
+          "line": 122,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66063,7 +66408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 202,
+          "line": 222,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -66183,7 +66528,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 15,
+          "line": 17,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66323,7 +66668,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 117,
+          "line": 119,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66570,7 +66915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 93,
+          "line": 95,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66751,7 +67096,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 202,
+          "line": 206,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66811,7 +67156,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 208,
+          "line": 212,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67000,6 +67345,26 @@
       ]
     },
     {
+      "key": "react.896101bb570c2ce7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعلان‌های تلگرام به‌زودی فعال می‌شود.",
+      "en": "Telegram notifications open soon.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 96,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.896887be80404dea",
       "namespace": "react",
       "area": "Website",
@@ -67052,7 +67417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 28,
+          "line": 30,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67313,7 +67678,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 51,
+          "line": 53,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67704,7 +68069,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 115,
+          "line": 199,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67944,10 +68309,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 21,
+          "line": 23,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8af29b9507e2d63f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وضعیت معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش و خلاصهٔ حساب را در تلگرام دریافت کنید.",
+      "en": "Get your trades, stop loss and take profit hits, challenge near-fail warnings and account summaries in Telegram.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 93,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -68079,7 +68464,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 16,
+          "line": 18,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68327,7 +68712,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 41,
+          "line": 78,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68487,14 +68872,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 19,
+          "line": 21,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 87,
+          "line": 89,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68983,7 +69368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 47,
+          "line": 49,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69268,6 +69653,26 @@
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8d624c7bdbff1f91",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "زبان پیام‌ها",
+      "en": "Message language",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 115,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -69679,6 +70084,26 @@
       ]
     },
     {
+      "key": "react.8e46c804e4bb70bc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تنظیمات تلگرام بارگذاری یا ذخیره نشد.",
+      "en": "Telegram settings could not be loaded or saved.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 95,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.8e5d6b8807f393c2",
       "namespace": "react",
       "area": "Global Content",
@@ -69843,6 +70268,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 70,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 84,
@@ -70139,7 +70571,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 204,
+          "line": 208,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70279,7 +70711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 23,
+          "line": 25,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71001,7 +71433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 204,
+          "line": 224,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71809,7 +72241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 62,
+          "line": 65,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -72003,7 +72435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 69,
+          "line": 71,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72063,7 +72495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 364,
+          "line": 366,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -72225,6 +72657,33 @@
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
           "line": 44,
           "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.936c72371581dcc3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن ربات",
+      "en": "Open the bot",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 104,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 121,
+          "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -72424,16 +72883,30 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 61,
+          "line": 64,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 73,
+          "line": 78,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 86,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 158,
+          "page": "navigation",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
@@ -72598,7 +73071,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 39,
+          "line": 76,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72878,7 +73351,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 85,
+          "line": 87,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73225,7 +73698,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 175,
+          "line": 177,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73605,7 +74078,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 48,
+          "line": 50,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73899,7 +74372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73946,7 +74419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 78,
+          "line": 82,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -74273,7 +74746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 57,
+          "line": 65,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74293,7 +74766,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 116,
+          "line": 202,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74420,7 +74893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 59,
+          "line": 67,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74440,7 +74913,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74580,14 +75053,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 62,
+          "line": 70,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 179,
+          "line": 199,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74855,7 +75328,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 169,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75015,7 +75488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 84,
+          "line": 86,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75155,7 +75628,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 81,
+          "line": 83,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75502,7 +75975,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 47,
+          "line": 84,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75830,7 +76303,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 68,
+          "line": 76,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76411,7 +76884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 128,
+          "line": 130,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76578,7 +77051,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 244,
+          "line": 245,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76672,7 +77145,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 153,
+          "line": 172,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76893,7 +77366,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 109,
+          "line": 111,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77246,6 +77719,13 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 62,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/products/productPages.ts",
           "line": 131,
           "page": "products",
@@ -77502,7 +77982,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 71,
+          "line": 74,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -77670,7 +78150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77690,7 +78170,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 76,
+          "line": 81,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -77770,7 +78250,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 79,
+          "line": 83,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -77890,7 +78370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 77,
+          "line": 79,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78010,7 +78490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 69,
+          "line": 73,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -78121,6 +78601,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 70,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -78205,6 +78692,13 @@
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 136,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 154,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78511,7 +79005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 114,
+          "line": 116,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80797,7 +81291,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 73,
+          "line": 78,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 86,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -81051,7 +81552,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81348,7 +81849,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 138,
+          "line": 140,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81568,7 +82069,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 132,
+          "line": 134,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81668,7 +82169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 165,
+          "line": 169,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81735,7 +82236,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 76,
+          "line": 77,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 81,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -81863,6 +82371,26 @@
       ]
     },
     {
+      "key": "react.a6d4f898b83438ee",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "متصل",
+      "en": "Connected",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 91,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.a6e0022f9caa6d5b",
       "namespace": "react",
       "area": "Global Content",
@@ -81895,7 +82423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 223,
+          "line": 243,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82136,7 +82664,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 76,
+          "line": 78,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82176,14 +82704,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 20,
+          "line": 22,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 88,
+          "line": 90,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82263,7 +82791,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 92,
+          "line": 118,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82324,7 +82852,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 413,
+          "line": 415,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82611,7 +83139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 66,
+          "line": 69,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -82982,26 +83510,6 @@
       ]
     },
     {
-      "key": "react.a8e110055b7407e7",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فایل نصب برای macOS، ویندوز و لینوکس.",
-      "en": "Installers for macOS, Windows and Linux.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 77,
-          "page": "information",
-          "route": "/:locale/:page",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.a8ee41a638564d80",
       "namespace": "react",
       "area": "Website",
@@ -83114,7 +83622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 223,
+          "line": 247,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83428,7 +83936,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 62,
+          "line": 64,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83637,7 +84145,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 171,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84640,7 +85148,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 222,
+          "line": 246,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84687,14 +85195,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 111,
+          "line": 113,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 124,
+          "line": 126,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84964,7 +85472,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 196,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85420,7 +85928,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 156,
+          "line": 244,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86196,14 +86704,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 248,
+          "line": 249,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 260,
+          "line": 261,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -86332,21 +86840,21 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 51,
+          "line": 88,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 131,
+          "line": 217,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 83,
+          "line": 89,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -86426,7 +86934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 175,
+          "line": 195,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86626,7 +87134,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 125,
+          "line": 144,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86702,8 +87210,15 @@
       "en": "Not available",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 137,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/purchase/purchaseContent.ts",
           "line": 15,
@@ -87393,7 +87908,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 77,
+          "line": 90,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -87573,7 +88088,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87700,7 +88215,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87761,7 +88276,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 157,
+          "line": 159,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87981,7 +88496,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 210,
+          "line": 214,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88568,7 +89083,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 168,
+          "line": 172,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88695,7 +89210,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 197,
+          "line": 217,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89003,7 +89518,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 205,
+          "line": 209,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89432,7 +89947,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 203,
+          "line": 207,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89686,7 +90201,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 148,
+          "line": 150,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90029,6 +90544,26 @@
       ]
     },
     {
+      "key": "react.b85495e5ee5fc3eb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قطع اتصال تلگرام",
+      "en": "Disconnect Telegram",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 122,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.b8559284e4560be0",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -90048,7 +90583,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 265,
+          "line": 266,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90088,7 +90623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 116,
+          "line": 118,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90248,7 +90783,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 39,
+          "line": 41,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90510,7 +91045,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 146,
+          "line": 234,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90737,7 +91272,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 17,
+          "line": 19,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91360,7 +91895,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 211,
+          "line": 215,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91420,7 +91955,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 44,
+          "line": 81,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91480,7 +92015,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 165,
+          "line": 185,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92323,7 +92858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 64,
+          "line": 66,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92758,7 +93293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94220,7 +94755,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 71,
+          "line": 74,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -94247,7 +94782,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -94748,7 +95283,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 51,
+          "line": 88,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94868,7 +95403,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 119,
+          "line": 121,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95135,7 +95670,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 131,
+          "line": 133,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95204,7 +95739,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 55,
+          "line": 57,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95886,7 +96421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 42,
+          "line": 44,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96648,7 +97183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 56,
+          "line": 64,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -97175,7 +97710,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 50,
+          "line": 52,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97939,7 +98474,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 110,
+          "line": 194,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97960,7 +98495,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 141,
+          "line": 160,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98403,7 +98938,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 60,
+          "line": 62,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99259,7 +99794,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 162,
+          "line": 250,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99614,7 +100149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 176,
+          "line": 196,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -99874,7 +100409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 207,
+          "line": 211,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99894,7 +100429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 170,
+          "line": 190,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100522,7 +101057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 69,
+          "line": 73,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -101480,6 +102015,26 @@
       ]
     },
     {
+      "key": "react.d1601faae311a3b8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خلاصهٔ روزانهٔ حساب",
+      "en": "Daily account summary",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 82,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d162222fa2b400db",
       "namespace": "react",
       "area": "Website",
@@ -101492,7 +102047,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101966,7 +102521,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 46,
+          "line": 48,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102026,7 +102581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 100,
+          "line": 102,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102593,7 +103148,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 53,
+          "line": 61,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103268,7 +103823,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 58,
+          "line": 60,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103739,7 +104294,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 170,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104001,6 +104556,26 @@
       ]
     },
     {
+      "key": "react.d674eb1dfb871893",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعتبار لینک تا",
+      "en": "Link valid until",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 105,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d67792f7927ec2b7",
       "namespace": "react",
       "area": "Global Content",
@@ -104193,7 +104768,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104227,7 +104802,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 121,
+          "line": 123,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104415,7 +104990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 72,
+          "line": 76,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -104883,6 +105458,13 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
+          "component": "apps/web-react/src/features/information/navigation.ts",
+          "line": 62,
+          "page": "information",
+          "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 83,
           "page": "navigation",
@@ -105198,7 +105780,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 30,
+          "line": 32,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105637,14 +106219,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 38,
+          "line": 40,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 89,
+          "line": 91,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105684,7 +106266,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 62,
+          "line": 65,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -105704,7 +106286,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 44,
+          "line": 46,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105765,7 +106347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 439,
+          "line": 441,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106359,7 +106941,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 91,
+          "line": 93,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107194,7 +107776,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 204,
+          "line": 224,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107254,7 +107836,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 98,
+          "line": 100,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107577,7 +108159,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 112,
+          "line": 114,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107684,7 +108266,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 43,
+          "line": 80,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108165,21 +108747,21 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 66,
+          "line": 69,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 68,
+          "line": 72,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 80,
+          "line": 85,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -108187,6 +108769,13 @@
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 141,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 149,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108253,7 +108842,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 40,
+          "line": 42,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108827,7 +109416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 140,
+          "line": 142,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108927,7 +109516,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 78,
+          "line": 80,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109335,7 +109924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 201,
+          "line": 205,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109769,7 +110358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110149,14 +110738,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 135,
+          "line": 222,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 136,
+          "line": 223,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
+          "line": 231,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110183,7 +110779,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 52,
+          "line": 89,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110363,7 +110959,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 59,
+          "line": 61,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110543,7 +111139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 29,
+          "line": 31,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110623,7 +111219,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 426,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -110717,7 +111313,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 168,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111511,7 +112107,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 355,
+          "line": 357,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111651,7 +112247,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 123,
+          "line": 125,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111851,7 +112447,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 93,
+          "line": 119,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -112238,7 +112834,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 107,
+          "line": 109,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112405,7 +113001,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 105,
+          "line": 107,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112659,7 +113255,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112926,7 +113522,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 159,
+          "line": 179,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -113157,26 +113753,6 @@
           "line": 22,
           "page": "applications",
           "route": "/:locale/apps",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.e9342cfa880f20a8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "نمودار را در مرورگرت باز کن.",
-      "en": "Start charting in your browser.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 70,
-          "page": "information",
-          "route": "/:locale/:page",
           "method": "bilingual-record"
         }
       ]
@@ -114017,7 +114593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 68,
+          "line": 70,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114084,7 +114660,7 @@
         },
         {
           "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-          "line": 52,
+          "line": 89,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114404,7 +114980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 213,
+          "line": 217,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114591,7 +115167,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 354,
+          "line": 356,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114832,7 +115408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 32,
+          "line": 34,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115099,7 +115675,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 26,
+          "line": 28,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115199,7 +115775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 198,
+          "line": 202,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -115346,7 +115922,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 110,
+          "line": 112,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115654,7 +116230,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 99,
+          "line": 101,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115851,7 +116427,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 230,
+          "line": 52,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
+          "line": 250,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116220,7 +116803,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 104,
+          "line": 106,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116240,7 +116823,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 118,
+          "line": 120,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116540,7 +117123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 33,
+          "line": 35,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116600,7 +117183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 96,
+          "line": 98,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116740,7 +117323,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 95,
+          "line": 97,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116862,6 +117445,26 @@
           "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
           "line": 166,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f061cb5265dba864",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دریافت اعلان‌ها در تلگرام",
+      "en": "Get notifications in Telegram",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramShortcut.tsx",
+          "line": 21,
+          "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -117187,7 +117790,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 92,
+          "line": 94,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117345,6 +117948,13 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 156,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -117441,7 +118051,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 47,
+          "line": 55,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -117649,26 +118259,6 @@
       ]
     },
     {
-      "key": "react.f1f5a072a9f96768",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "خود بات در bot.openfi.cloud.",
-      "en": "The bot at bot.openfi.cloud.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 65,
-          "page": "information",
-          "route": "/:locale/:page",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.f2079da7db3c4c89",
       "namespace": "react",
       "area": "Website",
@@ -117701,7 +118291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 134,
+          "line": 136,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117801,7 +118391,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 94,
+          "line": 96,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -118209,7 +118799,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 170,
+          "line": 185,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -118517,7 +119107,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 125,
+          "line": 144,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -118765,7 +119355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 70,
+          "line": 72,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -119870,14 +120460,21 @@
     {
       "key": "react.f73185d057ec465e",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "اتصال ناموفق؛ آخرین دادهٔ تأییدشده (قدیمی)",
       "en": "Connection failed; showing last verified data (outdated)",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 15,
+          "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
           "line": 31,
@@ -121369,7 +121966,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 80,
+          "line": 85,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -121563,7 +122160,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 153,
+          "line": 172,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121664,7 +122261,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 47,
+          "line": 55,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121731,7 +122328,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 64,
+          "line": 67,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -121971,7 +122568,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 152,
+          "line": 154,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122207,7 +122804,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 72,
+          "line": 76,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -122701,7 +123298,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 73,
+          "line": 75,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122822,6 +123419,13 @@
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 137,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 155,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123061,7 +123665,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/navigation.ts",
-          "line": 63,
+          "line": 66,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -123228,7 +123832,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 197,
+          "line": 217,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123395,7 +123999,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 174,
+          "line": 176,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123663,7 +124267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-          "line": 250,
+          "line": 270,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -124419,7 +125023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 52,
+          "line": 54,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -124727,7 +125331,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/navigation.ts",
-      "line": 131,
+      "line": 137,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -124863,7 +125467,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 70,
+      "line": 78,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -124871,7 +125475,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 71,
+      "line": 79,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -125143,7 +125747,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 244,
+      "line": 245,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125151,7 +125755,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 258,
+      "line": 259,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125159,7 +125763,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 412,
+      "line": 414,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125322,7 +125926,15 @@
     },
     {
       "component": "apps/web-react/src/features/inbox/InboxPage.tsx",
-      "line": 26,
+      "line": 52,
+      "page": "inbox",
+      "route": "/:locale/*",
+      "reason": "helper-wrapper-definition",
+      "expression": "pick(locale, fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+      "line": 24,
       "page": "inbox",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
@@ -125458,7 +126070,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
-      "line": 36,
+      "line": 41,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
@@ -125514,7 +126126,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 69,
+      "line": 70,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "helper-wrapper-definition",
@@ -125522,7 +126134,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 314,
+      "line": 315,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -125530,7 +126142,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 408,
+      "line": 410,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -125602,7 +126214,7 @@
     },
     {
       "component": "apps/web-react/src/trading/TradingBridge.tsx",
-      "line": 91,
+      "line": 95,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",

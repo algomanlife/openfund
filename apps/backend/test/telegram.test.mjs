@@ -1,0 +1,406 @@
+/* Telegram notification channel (ADR 0088). Needs an isolated, migrated test
+ * DATABASE_URL (the name must contain "test", "_ci" or "audit"). Every row is
+ * synthetic and owned by users created here. The Bot API is a local fake:
+ * nothing reaches api.telegram.org and no real token is used. */
+import test, { before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import express from 'express'
+import pg from 'pg'
+import {
+  telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
+  telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES,
+} from '../telegram.js'
+import { notify } from '../notifications.js'
+import { normalizeRules, challengeDay } from '../evaluation.js'
+import { telegramOutboxHealth } from '../worker-health.js'
+
+const runDb = /test|_ci|audit/.test(process.env.DATABASE_URL || '')
+const skip = !runDb && 'needs an isolated test DATABASE_URL'
+/* syntactically valid placeholders, not credentials */
+const FAKE_ENV = { TELEGRAM_BOT_TOKEN: '123456:' + 'A'.repeat(35), TELEGRAM_BOT_USERNAME: 'openfund_test_bot', TELEGRAM_WEBHOOK_SECRET: 'w'.repeat(32) }
+const config = telegramConfig(FAKE_ENV)
+let pool, server, base, currentUser = null
+const chatIds = new Set()
+
+before(async () => {
+  if (!runDb) return
+  pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
+  /* history before this suite is never relayed: the cursor starts at the tip */
+  await pool.query(`DELETE FROM notification_relay_state WHERE relay='telegram_trading_events'`)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  const app = express()
+  app.use(express.json())
+  const requireAuth = (req, res, next) => currentUser ? (req.user = { user_id: currentUser }, next()) : res.status(401).json({ error: 'unauthenticated' })
+  app.use(telegramRoutes({ pool, requireAuth, config, log: { error() {} } }))
+  app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.message })) // eslint-disable-line no-unused-vars
+  server = app.listen(0)
+  base = `http://127.0.0.1:${server.address().port}`
+})
+after(async () => {
+  server?.close()
+  await pool?.end()
+})
+
+const hex = n => crypto.randomBytes(n).toString('hex')
+/* update ids unique per run, so a reused test database never dedupes a reply */
+const U = crypto.randomInt(1, 2 ** 40)
+const newChat = () => { let id; do { id = 10_000_000 + crypto.randomInt(1, 2 ** 30) } while (chatIds.has(id)); chatIds.add(id); return id }
+async function user() {
+  const { rows: [u] } = await pool.query(`INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id, wallet_address`, ['0x' + hex(20)])
+  return u
+}
+async function link(userId, { locale = 'en', preferences = {} } = {}) {
+  const chatId = newChat()
+  await pool.query(`INSERT INTO telegram_links (user_id, chat_id, status, locale, preferences, linked_at) VALUES ($1,$2,'active',$3,$4,now())`,
+    [userId, chatId, locale, JSON.stringify(preferences)])
+  return chatId
+}
+async function freeAccount(userId, balance = '100000') {
+  const { rows: [a] } = await pool.query(`INSERT INTO demo_accounts (user_id, account_type, balance, currency) VALUES ($1,'free_demo',$2,'USD') RETURNING *`, [userId, balance])
+  return a
+}
+async function challengeAccount(userId, { size = 100000, dailyLossPct = 5, maxTotalLossPct = 10, controlled = false } = {}) {
+  const { rows: [plan] } = await pool.query(`INSERT INTO challenge_plans (slug, name, configuration) VALUES ($1,'Telegram test plan',$2) RETURNING id`,
+    [`tg-test-${hex(4)}`, JSON.stringify({ dailyLossPct, maxTotalLossPct, phases: 2, phase1TargetPct: 8 })])
+  const { rows: [a] } = await pool.query(`INSERT INTO demo_accounts (user_id, account_type, balance, currency) VALUES ($1,'challenge',$2,'USD') RETURNING *`, [userId, size])
+  const rules = { ...normalizeRules({ dailyLossPct, maxTotalLossPct, phases: 2, phase1TargetPct: 8 }), ...(controlled ? { controlledTest: true } : {}) }
+  const { rows: [c] } = await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, demo_account_id, started_at)
+    VALUES ($1,$2,'started',$3,1,$4,$5,now()) RETURNING *`, [userId, plan.id, size, JSON.stringify(rules), a.id])
+  return { account: a, challenge: c }
+}
+async function equityDay(challengeId, { basis = 100000, equity }) {
+  await pool.query(`INSERT INTO challenge_equity_days (challenge_id, day, day_start_balance, day_start_equity, basis, peak_equity, last_equity)
+    VALUES ($1,$2,$3,$3,$3,$3,$4) ON CONFLICT (challenge_id, day) DO UPDATE SET last_equity=EXCLUDED.last_equity`, [challengeId, challengeDay(), basis, equity])
+}
+async function position(account, { market = 'BTC/USD', side = 'long', qty = '0.5', entry = '60000', sl = null, tp = null } = {}) {
+  const { rows: [o] } = await pool.query(`INSERT INTO trading_orders (account_id, user_id, market, side, order_type, margin, leverage, status, filled_price)
+    VALUES ($1,$2,$3,$4,'market',3000,10,'filled',$5) RETURNING id`, [account.id, account.user_id, market, side, entry])
+  const { rows: [p] } = await pool.query(`INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, sl_price, tp_price)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,3000,10,$8,$9) RETURNING *`, [o.id, account.id, account.user_id, market, side, qty, entry, sl, tp])
+  return p
+}
+const event = (accountId, kind, detail, agoSeconds = 60) =>
+  pool.query(`INSERT INTO trading_events (account_id, kind, detail, ts) VALUES ($1,$2,$3, now() - make_interval(secs => $4)) RETURNING id`,
+    [accountId, kind, JSON.stringify(detail), agoSeconds]).then(r => r.rows[0].id)
+const outbox = chatId => pool.query(`SELECT * FROM telegram_outbox WHERE chat_id=$1 ORDER BY id`, [chatId]).then(r => r.rows)
+const api = (path, init = {}) => fetch(base + path, { ...init, headers: { 'content-type': 'application/json', ...(init.headers || {}) } })
+  .then(async r => ({ status: r.status, body: await r.json() }))
+
+/** A fake Bot API: answers from `script(chatId)` and records each call. */
+function fakeApi(script = () => ({ ok: true })) {
+  const calls = []
+  return { calls, sendMessage: async (chatId, text) => { calls.push({ chatId, text }); return { status: 200, ...script(chatId, calls.length) } } }
+}
+
+test('configuration: the channel is off without a valid token, username and webhook secret', () => {
+  assert.equal(telegramConfig({}).configured, false)
+  assert.equal(telegramConfig({ ...FAKE_ENV, TELEGRAM_BOT_TOKEN: 'not-a-token' }).configured, false)
+  assert.equal(telegramConfig({ ...FAKE_ENV, TELEGRAM_WEBHOOK_SECRET: '' }).configured, false, 'webhook mode needs the secret')
+  assert.equal(telegramConfig({ ...FAKE_ENV, TELEGRAM_WEBHOOK_SECRET: '', TELEGRAM_UPDATES_MODE: 'polling' }).configured, true)
+  assert.equal(config.configured, true)
+  assert.equal(telegramConfig({ ...FAKE_ENV, TELEGRAM_BOT_USERNAME: '@openfund_test_bot' }).username, 'openfund_test_bot')
+})
+
+test('Bot API client never puts the token into a returned error', async () => {
+  const token = FAKE_ENV.TELEGRAM_BOT_TOKEN
+  const failing = createTelegramApi({ token, fetchImpl: async url => { throw new Error(`connect failed ${url}`) } })
+  const r = await failing.sendMessage(1, 'x')
+  assert.equal(r.ok, false)
+  assert.ok(!r.description.includes(token) && !r.description.includes(token.split(':')[1]))
+})
+
+test('link flow: one-time code, hashed at rest, single use, binds a private chat', { skip }, async () => {
+  const u = await user()
+  currentUser = u.id
+  const off = await api('/notifications/telegram')
+  assert.equal(off.status, 200)
+  assert.equal(off.body.status, 'none')
+  assert.equal(off.body.available, true)
+  assert.deepEqual(off.body.preferences, { ...TELEGRAM_PREFERENCES })
+
+  const created = await api('/notifications/telegram/link', { method: 'POST', body: JSON.stringify({ locale: 'fa' }) })
+  assert.equal(created.status, 200)
+  const url = new URL(created.body.url)
+  assert.equal(url.origin + url.pathname, 'https://t.me/openfund_test_bot')
+  const code = url.searchParams.get('start')
+  assert.match(code, /^[A-Za-z0-9_-]{22}$/)
+  const { rows: [stored] } = await pool.query(`SELECT * FROM telegram_links WHERE user_id=$1`, [u.id])
+  assert.equal(stored.link_code_hash, hashLinkCode(code))
+  assert.ok(!JSON.stringify(stored).includes(code), 'the plain code is never stored')
+
+  const chatId = newChat()
+  const start = (updateId, text, type = 'private') => api('/telegram/webhook', { method: 'POST',
+    headers: { 'x-telegram-bot-api-secret-token': FAKE_ENV.TELEGRAM_WEBHOOK_SECRET },
+    body: JSON.stringify({ update_id: updateId, message: { chat: { id: chatId, type }, from: { language_code: 'en' }, text } }) })
+
+  assert.equal((await api('/telegram/webhook', { method: 'POST', headers: { 'x-telegram-bot-api-secret-token': 'wrong' }, body: '{}' })).status, 401)
+  assert.equal((await start(U + 1, `/start ${code}`, 'group')).status, 200)
+  assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'pending', 'group chats are ignored')
+
+  assert.equal((await start(U + 2, `/start ${code}`)).status, 200)
+  const linked = (await api('/notifications/telegram')).body
+  assert.equal(linked.status, 'active')
+  assert.equal(linked.locale, 'fa')
+  assert.equal(linked.linkExpiresAt, null)
+  const [confirmation] = await outbox(chatId)
+  assert.match(confirmation.body, /اعلان‌های تلگرام/, 'the confirmation follows the locale chosen on the site')
+
+  /* replayed webhook delivery: no second reply; the used code no longer links */
+  await start(U + 2, `/start ${code}`)
+  assert.equal((await outbox(chatId)).length, 1)
+  const other = newChat()
+  await handleUpdate(pool, { update_id: U + 3, message: { chat: { id: other, type: 'private' }, from: { language_code: 'de' }, text: `/start ${code}` } })
+  const [invalid] = await outbox(other)
+  assert.match(invalid.body, /ungültig/, 'an unknown chat is answered in its Telegram language')
+  assert.equal((await pool.query(`SELECT chat_id FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].chat_id, String(chatId))
+})
+
+test('an expired code does not link', { skip }, async () => {
+  const u = await user()
+  const code = crypto.randomBytes(16).toString('base64url')
+  await pool.query(`INSERT INTO telegram_links (user_id, link_code_hash, link_code_expires_at) VALUES ($1,$2, now() - interval '1 second')`, [u.id, hashLinkCode(code)])
+  const chatId = newChat()
+  assert.equal(await handleUpdate(pool, { update_id: U + 10, message: { chat: { id: chatId, type: 'private' }, text: `/start ${code}` } }), 'invalid_code')
+  assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'pending')
+})
+
+test('preferences, locale and unlink through the session API', { skip }, async () => {
+  const u = await user()
+  currentUser = u.id
+  assert.equal((await api('/notifications/telegram', { method: 'PATCH', body: JSON.stringify({ preferences: { opened: false } }) })).status, 404)
+  const chatId = await link(u.id)
+  assert.equal((await api('/notifications/telegram', { method: 'PATCH', body: JSON.stringify({ preferences: { unknown: true } }) })).status, 400)
+  assert.equal((await api('/notifications/telegram', { method: 'PATCH', body: JSON.stringify({ preferences: { opened: 'no' } }) })).status, 400)
+  assert.equal((await api('/notifications/telegram', { method: 'PATCH', body: JSON.stringify({ locale: 'xx' }) })).status, 400)
+  const patched = await api('/notifications/telegram', { method: 'PATCH', body: JSON.stringify({ locale: 'ru', preferences: { opened: false, daily_summary: true } }) })
+  assert.equal(patched.status, 200)
+  assert.equal(patched.body.locale, 'ru')
+  assert.equal(patched.body.preferences.opened, false)
+  assert.equal(patched.body.preferences.daily_summary, true)
+  assert.equal(patched.body.preferences.sl, true)
+  await pool.query(`INSERT INTO telegram_outbox (user_id, chat_id, kind, body) VALUES ($1,$2,'opened','x')`, [u.id, chatId])
+  const removed = await api('/notifications/telegram', { method: 'DELETE' })
+  assert.equal(removed.body.status, 'unlinked')
+  assert.deepEqual((await outbox(chatId)).map(r => r.status), ['dropped'], 'queued messages are dropped on unlink')
+  currentUser = null
+  assert.equal((await api('/notifications/telegram')).status, 401)
+})
+
+test('relay: committed fills and closes become trade messages with key details and account summary', { skip }, async () => {
+  const u = await user()
+  const chatId = await link(u.id)
+  const account = await freeAccount(u.id)
+  const p = await position(account, { market: 'BTC/USD', side: 'long', qty: '0.5', entry: '60000', sl: '59000', tp: '63000' })
+  await event(account.id, 'order_filled', { position: p.id, market: p.market, entry: '60000', qty: '0.5' })
+  await pool.query(`UPDATE trading_positions SET status='closed', exit_price=63000, exit_reason='tp', realized_pnl=1490 WHERE id=$1`, [p.id])
+  await pool.query(`INSERT INTO trading_ledger (account_id, user_id, event, position_id, amount, balance_after, meta) VALUES ($1,$2,'close',$3,1490,101490,$4)`,
+    [account.id, u.id, p.id, JSON.stringify({ equity: '101490.00' })])
+  await event(account.id, 'position_closed', { position: p.id, market: p.market, reason: 'tp', entry: '60000', exit: '63000', net: '1490' })
+  /* a fresh event is left for the next pass (commit-order safety) */
+  const recent = await position(account, { market: 'ETH/USD' })
+  await event(account.id, 'order_filled', { position: recent.id }, 0)
+
+  await relayTradingEvents(pool)
+  const rows = await outbox(chatId)
+  assert.deepEqual(rows.map(r => r.kind), ['opened', 'tp'])
+  const [opened, closed] = rows.map(r => r.body)
+  for (const fact of ['Position opened', 'BTC/USD', 'Long', '0.5', '60,000', '10×', '59,000', '63,000']) assert.ok(opened.includes(fact), fact)
+  for (const fact of ['Take profit hit', 'Exit: 63,000', '+1,490.00 USD', 'Balance: 101,490.00 USD', 'Equity: 101,490.00 USD']) assert.ok(closed.includes(fact), fact)
+  for (const body of [opened, closed]) {
+    assert.ok(!body.includes(u.wallet_address) && !body.includes(account.id), 'no wallet or full account id')
+    assert.ok(body.includes(`#${account.id.replace(/-/g, '').slice(-4)}`))
+  }
+  await relayTradingEvents(pool)
+  assert.equal((await outbox(chatId)).length, 2, 'a second pass does not repeat')
+  await relayTradingEvents(pool, { settleMs: 0 })
+  assert.equal((await outbox(chatId)).length, 3, 'the settled event follows')
+})
+
+test('relay: preferences, unlinked users and controlled-test challenges are skipped; SL is its own category', { skip }, async () => {
+  const quiet = await user()
+  const quietChat = await link(quiet.id, { preferences: { opened: false } })
+  const a = await freeAccount(quiet.id)
+  const p = await position(a, { side: 'short' })
+  await event(a.id, 'order_filled', { position: p.id })
+  await event(a.id, 'position_closed', { position: p.id, reason: 'sl', exit: '61000', net: '-510' })
+
+  const nobody = await user()
+  const b = await freeAccount(nobody.id)
+  const q = await position(b)
+  await event(b.id, 'order_filled', { position: q.id })
+
+  const tester = await user()
+  const testerChat = await link(tester.id)
+  const { account: controlled } = await challengeAccount(tester.id, { controlled: true })
+  const r = await position(controlled)
+  await event(controlled.id, 'order_filled', { position: r.id })
+
+  await relayTradingEvents(pool, { settleMs: 0 })
+  const rows = await outbox(quietChat)
+  assert.deepEqual(rows.map(x => x.kind), ['sl'])
+  assert.match(rows[0].body, /Stop loss hit/)
+  assert.match(rows[0].body, /Short/)
+  assert.match(rows[0].body, /-510\.00 USD/)
+  assert.equal((await pool.query(`SELECT count(*)::int AS n FROM telegram_outbox WHERE user_id=$1`, [nobody.id])).rows[0].n, 0)
+  assert.equal((await outbox(testerChat)).length, 0)
+})
+
+test('near fail: 70% and 90% of the daily and maximum loss limits warn once per level, re-arm after recovery', { skip }, async () => {
+  const u = await user()
+  const chatId = await link(u.id, { locale: 'fa' })
+  const { challenge } = await challengeAccount(u.id, { size: 100000, dailyLossPct: 5, maxTotalLossPct: 10 })
+  const warnings = async () => (await outbox(chatId)).filter(r => r.kind === 'near_fail')
+
+  await equityDay(challenge.id, { equity: 96500 }) /* daily 70%, max 35% */
+  await scanRiskWarnings(pool)
+  let w = await warnings()
+  assert.equal(w.length, 1)
+  assert.match(w[0].body, /هشدار ضرر روزانه/)
+  assert.match(w[0].body, /۷۰/)
+  await scanRiskWarnings(pool)
+  assert.equal((await warnings()).length, 1, 'the same level is not repeated')
+
+  await equityDay(challenge.id, { equity: 95400 }) /* daily 92% */
+  await scanRiskWarnings(pool)
+  assert.equal((await warnings()).length, 2)
+
+  await equityDay(challenge.id, { equity: 99000 }) /* recovered below 50% */
+  await scanRiskWarnings(pool)
+  await equityDay(challenge.id, { equity: 96400 })
+  await scanRiskWarnings(pool)
+  assert.equal((await warnings()).length, 3, 'a recovery re-arms the warning')
+
+  /* maximum loss: the day basis moves down with the account, so only the maximum limit is near */
+  await pool.query(`UPDATE challenge_equity_days SET basis=92000, last_equity=92000 WHERE challenge_id=$1`, [challenge.id])
+  await scanRiskWarnings(pool)
+  w = await warnings()
+  assert.equal(w.length, 4)
+  assert.match(w[3].body, /هشدار ضرر کل/)
+  assert.match(w[3].body, /۹۰٬۰۰۰٫۰۰/, 'the breach level of record (static: 90% of the starting balance)')
+
+  await pool.query(`UPDATE telegram_links SET preferences='{"near_fail": false}' WHERE user_id=$1`, [u.id])
+  await pool.query(`UPDATE challenge_equity_days SET basis=100000, last_equity=95100 WHERE challenge_id=$1`, [challenge.id])
+  await pool.query(`DELETE FROM telegram_risk_alerts WHERE challenge_id=$1`, [challenge.id])
+  await scanRiskWarnings(pool)
+  assert.equal((await warnings()).length, 4, 'the near-fail preference turns warnings off')
+})
+
+test('sender: delivers once per chat per pass, honours 429, backs off on 5xx and stops a blocked chat', { skip }, async () => {
+  const ok = await user(), limited = await user(), broken = await user(), blocked = await user()
+  const chats = { ok: await link(ok.id), limited: await link(limited.id), broken: await link(broken.id), blocked: await link(blocked.id) }
+  for (const [name, chat] of Object.entries(chats)) {
+    const userId = { ok, limited, broken, blocked }[name].id
+    await pool.query(`INSERT INTO telegram_outbox (user_id, chat_id, kind, body) VALUES ($1,$2,'opened','first'),($1,$2,'opened','second')`, [userId, chat])
+  }
+  const mine = new Set(Object.values(chats).map(Number))
+  const fake = fakeApi(chatId => chatId === chats.limited ? { ok: false, status: 429, retryAfter: 7 }
+    : chatId === chats.broken ? { ok: false, status: 502 }
+    : chatId === chats.blocked ? { ok: false, status: 403, description: 'Forbidden: bot was blocked by the user' } : { ok: true })
+  /* other suites' rows are not ours: only count calls to this test's chats */
+  await sendDue(pool, fake, { batch: 1000 })
+  const ours = fake.calls.filter(c => mine.has(c.chatId))
+  assert.equal(ours.length, 4, 'one message per chat per pass')
+  assert.ok(ours.every(c => c.text === 'first'), 'oldest first')
+
+  const state = async chat => (await outbox(chat)).map(r => `${r.status}:${r.attempts}`)
+  assert.deepEqual(await state(chats.ok), ['sent:1', 'pending:0'])
+  assert.deepEqual(await state(chats.limited), ['pending:1', 'pending:0'])
+  const [limitedRow] = await outbox(chats.limited)
+  assert.ok(new Date(limitedRow.next_attempt_at) > new Date(Date.now() + 5000), 'retry_after is honoured')
+  assert.deepEqual(await state(chats.broken), ['pending:1', 'pending:0'])
+  assert.equal((await outbox(chats.broken))[0].last_error, 'http_502')
+  assert.deepEqual(await state(chats.blocked), ['dropped:1', 'dropped:0'])
+  const { rows: [b] } = await pool.query(`SELECT status, chat_id FROM telegram_links WHERE user_id=$1`, [blocked.id])
+  assert.deepEqual(b, { status: 'blocked', chat_id: null })
+
+  /* per-chat pacing: the second message waits at least a second after the first */
+  fake.calls.length = 0
+  await sendDue(pool, fake, { batch: 1000 })
+  assert.equal(fake.calls.filter(c => c.chatId === chats.ok).length, 0)
+  await pool.query(`UPDATE telegram_outbox SET sent_at = now() - interval '2 seconds' WHERE chat_id=$1 AND status='sent'`, [chats.ok])
+  await sendDue(pool, fake, { batch: 1000 })
+  assert.deepEqual(fake.calls.filter(c => c.chatId === chats.ok).map(c => c.text), ['second'])
+
+  /* a retry exhausted after eight attempts fails for good */
+  await pool.query(`UPDATE telegram_outbox SET attempts=7, next_attempt_at=now() WHERE chat_id=$1 AND status='pending'`, [chats.broken])
+  await sendDue(pool, fake, { batch: 1000 })
+  assert.equal((await outbox(chats.broken))[0].status, 'failed')
+})
+
+test('bot commands: /status summarises accounts, /stop and a kicked bot end delivery', { skip }, async () => {
+  const u = await user()
+  const chatId = await link(u.id)
+  const { challenge } = await challengeAccount(u.id)
+  await equityDay(challenge.id, { equity: 98000 })
+  await freeAccount(u.id, '50000')
+  assert.equal(await handleUpdate(pool, { update_id: U + 100, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'status')
+  const [status] = await outbox(chatId)
+  assert.match(status.body, /Account summary/)
+  assert.match(status.body, /Challenge · \$100,000 · Phase 1/)
+  assert.match(status.body, /Daily loss left: 3,000\.00 USD/)
+  assert.match(status.body, /Maximum loss left: 8,000\.00 USD/)
+  assert.match(status.body, /Free trial/)
+
+  assert.equal(await handleUpdate(pool, { update_id: U + 101, message: { chat: { id: chatId, type: 'private' }, text: '/stop' } }), 'stopped')
+  assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [u.id])).rows[0].status, 'unlinked')
+  assert.equal(await handleUpdate(pool, { update_id: U + 102, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }), 'not_linked')
+
+  const v = await user()
+  const vChat = await link(v.id)
+  assert.equal(await handleUpdate(pool, { update_id: U + 103, my_chat_member: { chat: { id: vChat, type: 'private' }, new_chat_member: { status: 'kicked' } } }), 'blocked')
+  assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [v.id])).rows[0].status, 'blocked')
+})
+
+test('challenge results reach Telegram inside the notification transaction', { skip }, async () => {
+  const u = await user()
+  const chatId = await link(u.id, { locale: 'ar' })
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    await notify(client, { userId: u.id, kind: 'challenge_passed', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
+    await client.query('ROLLBACK')
+    assert.equal((await outbox(chatId)).length, 0, 'a rolled-back notification queues nothing')
+    await client.query('BEGIN')
+    await notify(client, { userId: u.id, kind: 'challenge_failed', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
+    await notify(client, { userId: u.id, kind: 'support_reply', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
+    await client.query('COMMIT')
+  } finally { client.release() }
+  const rows = await outbox(chatId)
+  assert.deepEqual(rows.map(r => r.kind), ['challenge'])
+  assert.match(rows[0].body, /انتهى تحديك/)
+})
+
+test('daily summary is opt-in and queued once per UTC+3 day in its first hour', { skip }, async () => {
+  const on = await user(), offUser = await user()
+  const onChat = await link(on.id, { preferences: { daily_summary: true } })
+  const offChat = await link(offUser.id)
+  await freeAccount(on.id); await freeAccount(offUser.id)
+  const midnight = Date.UTC(2026, 11, 14, 21, 10) /* 00:10 UTC+3 */
+  await queueDailySummaries(pool, { now: midnight + 3_600_000 })
+  assert.equal((await outbox(onChat)).length, 0, 'not outside the first hour')
+  await queueDailySummaries(pool, { now: midnight })
+  await queueDailySummaries(pool, { now: midnight + 60_000 })
+  assert.deepEqual((await outbox(onChat)).map(r => r.kind), ['daily_summary'])
+  assert.equal((await outbox(offChat)).length, 0)
+})
+
+test('worker health reports a Telegram queue that stops draining', { skip }, async () => {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    await client.query(`DELETE FROM telegram_outbox`)
+    assert.equal((await telegramOutboxHealth(client)).state, 'idle')
+    await client.query(`INSERT INTO telegram_outbox (chat_id, kind, body, created_at) VALUES (1,'opened','x', now() - interval '30 minutes')`)
+    assert.equal((await telegramOutboxHealth(client)).state, 'stalled')
+    await client.query(`INSERT INTO telegram_outbox (chat_id, kind, body, status, sent_at) VALUES (2,'opened','y','sent', now())`)
+    assert.equal((await telegramOutboxHealth(client)).state, 'running')
+  } finally { await client.query('ROLLBACK'); client.release() }
+})
+
+test('rendering escapes HTML from market names', () => {
+  const body = renderOpened('en', { account: { id: '00000000-0000-4000-8000-00000000abcd', account_type: 'free_demo' },
+    position: { market: '<b>X</b>&Y', side: 'long', quantity: '1', entry_price: '2', leverage: 5, margin: '10' } })
+  assert.ok(body.includes('&lt;b&gt;X&lt;/b&gt;&amp;Y'))
+  assert.ok(body.includes('#abcd'))
+})
