@@ -105,7 +105,7 @@ function HeroCard({ id, children }: { id: ProductPageId; children: ReactNode }) 
     el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave)
     return () => { cancelAnimationFrame(frame); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
   }, [])
-  return <div ref={ref} className={`pl-card pl-card-${id}`}>{children}</div>
+  return <div ref={ref} className={`uk-card pl-card pl-card-${id}`}>{children}</div>
 }
 
 /* ---- page ---------------------------------------------------------------- */
@@ -143,11 +143,11 @@ export default function ProductLanding({ page: id }: { page: ProductPageId }) {
       </div>
       <div className="hero-micro">{page.micro.map((m, i) => <span key={i} className="pl-micro">{i > 0 && <i />}<span>{t(m)}</span></span>)}</div>
       <div className="pl-stage">
-        <div className="pl-note is-start" aria-hidden="true"><span className="pl-note-icon">◇</span><span>{t(page.notes[0][0])}<strong>{t(page.notes[0][1])}</strong></span></div>
+        <div className="uk-card pl-note is-start" aria-hidden="true"><span className="pl-note-icon">◇</span><span>{t(page.notes[0][0])}<strong>{t(page.notes[0][1])}</strong></span></div>
         <HeroCard id={id}>
           <div className="pl-card-top">
             <span className="pl-brand"><img src={productMark(page.productId)} width="26" height="26" alt="" /><b dir="ltr">{page.brand}</b></span>
-            <span className="pill">{t(page.card.pill)}</span>
+            <span className="uk-label pill">{t(page.card.pill)}</span>
           </div>
           <div className="pl-card-meta"><span>{t(page.card.label)}</span><strong dir="ltr">{page.card.value}</strong></div>
           <Art t={t} />
@@ -157,7 +157,7 @@ export default function ProductLanding({ page: id }: { page: ProductPageId }) {
           </div>
           <span className="pl-card-sheen" aria-hidden="true" />
         </HeroCard>
-        <div className="pl-note is-end" aria-hidden="true"><span className="pl-note-icon">⌁</span><span>{t(page.notes[1][0])}<strong>{t(page.notes[1][1])}</strong></span></div>
+        <div className="uk-card pl-note is-end" aria-hidden="true"><span className="pl-note-icon">⌁</span><span>{t(page.notes[1][0])}<strong>{t(page.notes[1][1])}</strong></span></div>
         <div className="product-caption" dir="ltr">{page.brand.toUpperCase()} / OPENFUND</div>
       </div>
     </section>
@@ -173,16 +173,16 @@ export default function ProductLanding({ page: id }: { page: ProductPageId }) {
       <div className="pl-picker">
         <div className="pl-options" role="radiogroup" aria-label={t(page.picker.choose)}>
           {page.picker.options.map(o => <button key={o.id} type="button" role="radio" aria-checked={o.id === option.id}
-            className={o.id === option.id ? 'pl-option is-active' : 'pl-option'} onClick={() => setChoice(o.id)}>
+            className={o.id === option.id ? 'uk-button uk-button-default pl-option is-active' : 'uk-button uk-button-default pl-option'} onClick={() => setChoice(o.id)}>
             <span>{t(o.caption)}</span><b>{t(o.name)}</b><small>{t(o.tag)}</small>
           </button>)}
         </div>
-        <div className="pl-panel" key={option.id}>
+        <div className="uk-card pl-panel" key={option.id}>
           <div className="pl-panel-stage">
             <div className="pl-mini">
               <div className="pl-card-top">
                 <span className="pl-brand"><img src={productMark(page.productId)} width="22" height="22" alt="" /><b dir="ltr">{page.brand}</b></span>
-                <span className="pill">{t(option.tag)}</span>
+                <span className="uk-label pill">{t(option.tag)}</span>
               </div>
               <span className="pl-mini-label">{t(option.cardLabel)}</span>
               <strong className="pl-swap">{t(option.cardValue)}</strong>

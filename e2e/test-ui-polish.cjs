@@ -130,6 +130,10 @@ async function whiteCanvas(page,selector,theme){
   return rgb.every(value=>Math.abs(value-255)<.01)?[]:[{element:el.tagName+'.'+el.className,background:rgb}];
  }));
  check(`${page.url()} light canvas is exact #FFFFFF: ${JSON.stringify(failures)}`,failures.length===0);
+ // The hero solar scene also runs in the light theme (owner request 2026-12-13):
+ // it is decorative art, so the paint samples are taken below it.
+ const scene=await page.locator('canvas.hero-solar').count()?await page.locator('canvas.hero-solar').first().boundingBox():null;
+ if(scene){await page.mouse.wheel(0,scene.y+scene.height);await page.waitForTimeout(400);}
  // Sample real public main paint, including positioned SVG/gradient layers that
  // ancestor background-color checks cannot see. No style injection or masks.
  const points=await page.locator('main:not(.of-terminal-main)').evaluateAll(elements=>elements.flatMap(el=>{
@@ -139,11 +143,7 @@ async function whiteCanvas(page,selector,theme){
   if(bottom-top<32)return [];
   // The fixed Persian Bitpin price strip is not main paint: skip samples that land on it.
   const strip=document.querySelector('.bitpin-ticker')?.getBoundingClientRect();
-  // The hero solar scene also runs in the light theme (owner request 2026-12-13):
-  // it is decorative art over the white canvas, so samples inside it are skipped.
-  const scenes=[...document.querySelectorAll('canvas.hero-solar')].map(c=>c.getBoundingClientRect());
-  const inScene=(x,y)=>scenes.some(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
-  return [top+16,(top+bottom)/2,bottom-16].filter(y=>!strip||y<strip.top||y>strip.bottom).flatMap(y=>[4,innerWidth-5].map(x=>({x:Math.round(x),y:Math.round(y)}))).filter(p=>!inScene(p.x,p.y));
+  return [top+16,(top+bottom)/2,bottom-16].filter(y=>!strip||y<strip.top||y>strip.bottom).flatMap(y=>[4,innerWidth-5].map(x=>({x:Math.round(x),y:Math.round(y)})));
  }));
  if(points.length){
   const png=(await page.screenshot({animations:'disabled',scale:'css'})).toString('base64');
