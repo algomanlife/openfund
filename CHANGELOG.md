@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.15.3 — 2026-12-14
+
+- **Release summary.** Product pages for Open Bot, Open Chart and Open Trade, the redesigned challenges plan picker, Prop execution and payment-evidence fixes. Published at `6f171f1` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.3).
 - Product pages for Open Bot, Open Chart and Open Trade (owner request 2026-12-13).
   - New landing pages `/:locale/bots`, `/:locale/charts` and `/:locale/trade` in every locale, with the layout and motion of the Prop page `/:locale/challenges`: the hero over the solar scene with a live piece for each product (Open Bot routes an alert through a rule to an order, Open Chart cycles symbol tabs over drawing candles, Open Trade assembles its four-chart window with a floating ticket), an intro band, a picker (alert sources, ways to chart, web or desktop) whose card, four figures and facts change with the choice and end in one action, then features, steps and short answers. Every statement restates what the product does today; there are no prices or figures of our own.
   - The first header menu follows the product: on Open Bot pages (`/bots`, `/open-bot`) it is the Open Bot menu, on Open Chart pages (`/charts`, `/openchart`) the Open Chart menu, on Open Trade pages (`/trade`, `/apps`) the Open Trade menu. Markets, News, Economy and Resources stay the same everywhere; Trading rules is a Prop menu and is left out on these pages. Each product menu is laid out like Trading challenges: six tiles in two columns beside the product's own animated card (the Open Chart window, the Open Trade desktop app with its platforms, and Open Bot's alert travelling through a rule to an order). Elsewhere the first menu stays Trading challenges.
