@@ -155,7 +155,8 @@ export function navigationModel(locale: Locale, pathname: string, navItems: CmsN
   }) : []
   return {
     home: link('home'),
-    primary: primary.map(route => link(route)),
+    /* Trading rules belong to Prop only: the Bot, Chart and Trade pages leave them out (owner request 2026-12-14) */
+    primary: primary.filter(route => !productMenu || route !== 'rulebook').map(route => link(route)),
     groups: [
       productMenu ? group(`website-${productMenu}`, PRODUCT_MENUS[productMenu].label, productLinks) : group('website-challenges', labels.challenges, challengeLinks),
       group('website-economy', labels.economy, economy.map(route => link(route))),

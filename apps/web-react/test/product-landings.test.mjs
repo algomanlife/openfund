@@ -42,7 +42,10 @@ test('the first menu follows the product; the other menus stay', () => {
   assert.equal(bot.links[0].current, true)
   assert.ok(bot.links.some(l => l.href === 'https://bot.openfi.cloud'))
   const primary = nav.navigationModel('fa', '/fa/bots', null).primary.map(l => l.route)
-  assert.deepEqual(primary, ['markets', 'news', 'rulebook'])
+  /* Trading rules are a Prop menu only (owner request 2026-12-14) */
+  assert.deepEqual(primary, ['markets', 'news'])
+  for (const path of ['/en/charts', '/ar/trade', '/fa/apps', '/fa/open-bot']) assert.deepEqual(nav.navigationModel('fa', path, null).primary.map(l => l.route), ['markets', 'news'], path)
+  assert.deepEqual(nav.navigationModel('fa', '/fa/challenges', null).primary.map(l => l.route), ['markets', 'news', 'rulebook'])
 })
 
 test('each page has a picker with real options and its own hero art', () => {
