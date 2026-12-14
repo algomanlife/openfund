@@ -103,7 +103,7 @@ const digest = page => page.locator('.solar-canvas').evaluate(c => {
     await still.close();
     /* a tile only turns the camera and shows its product's copy; the button
        under the copy opens the product (owner request 2026-12-11) */
-    for (const [id,target] of [['openfund-prop',/\/fa\/challenges$/],['open-chart',/\/fa\/openchart$/],['open-bot',/\/fa\/open-bot$/]]) {
+    for (const [id,target] of [['openfund-prop',/\/fa\/challenges$/],['open-chart',/\/fa\/charts$/],['open-bot',/\/fa\/bots$/]]) {
       const selector = `.solar-pitch-cta[data-cta="home-product-${id}"]`
       await page.goto(BASE+'/fa/home'); await page.locator(`.solar-product[data-cta="home-product-view-${id}"]`).click()
       check(`${id}: the tile stays on the gateway`, /\/fa\/home$/.test(page.url()) && await page.locator(`#solar-pitch-${id}.is-on`).count()===1)

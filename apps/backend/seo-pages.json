@@ -1652,6 +1652,156 @@
         "h1": "وضعیت سرویس‌ها بررسی در هر دقیقه",
         "lead": "وضعیت زندهٔ همهٔ محصولات، وب‌سایت، API، سرورها و سرویس‌های دادهٔ اوپن‌فاند، همراه با آپ‌تایم و حادثه‌ها. اوپن‌فاند هر کدام را هر دقیقه بررسی می‌کند و سرویس Backstage وب‌سایت را از بیرون بررسی می‌کند."
       }
+    },
+    "bots": {
+      "en": {
+        "title": "Open Bot: automated trading on your own DEX accounts | Openfund",
+        "description": "Open Bot routes TradingView webhooks and Openfund chart alerts to your own decentralized exchange accounts, with your own keys. Nothing routes until you arm it.",
+        "h1": "Your strategy, carried out on time.",
+        "lead": "Open Bot turns an alert into an order on your own exchange account. You write the rules; the bot carries them out, with your keys and nothing in between."
+      },
+      "es": {
+        "title": "Open Bot: trading automatizado en sus propias cuentas DEX | Openfund",
+        "description": "Open Bot envía los webhooks de TradingView y las alertas de los gráficos de Openfund a sus propias cuentas en exchanges descentralizados, con sus propias claves. No se envía nada hasta que lo active.",
+        "h1": "Su estrategia, ejecutada a tiempo.",
+        "lead": "Open Bot convierte una alerta en una orden en su propia cuenta del exchange. Usted escribe las reglas y el bot las ejecuta, con sus claves y sin intermediarios."
+      },
+      "fr": {
+        "title": "Open Bot : trading automatisé sur vos propres comptes DEX | Openfund",
+        "description": "Open Bot achemine les webhooks TradingView et les alertes des graphiques Openfund vers vos propres comptes d'exchanges décentralisés, avec vos propres clés. Rien n'est envoyé tant que vous ne l'activez pas.",
+        "h1": "Votre stratégie, exécutée au bon moment.",
+        "lead": "Open Bot transforme une alerte en ordre sur votre propre compte d'exchange. Vous écrivez les règles, le bot les exécute, avec vos clés et sans intermédiaire."
+      },
+      "de": {
+        "title": "Open Bot: automatisierter Handel auf Ihren eigenen DEX-Konten | Openfund",
+        "description": "Open Bot leitet TradingView-Webhooks und Openfund-Chart-Alarme mit Ihren eigenen Schlüsseln an Ihre eigenen Konten auf dezentralen Börsen weiter. Nichts wird weitergeleitet, bevor Sie ihn scharf schalten.",
+        "h1": "Ihre Strategie, pünktlich ausgeführt.",
+        "lead": "Open Bot macht aus einem Alarm eine Order auf Ihrem eigenen Börsenkonto. Sie schreiben die Regeln, der Bot führt sie aus – mit Ihren Schlüsseln und ohne Zwischenstelle."
+      },
+      "ru": {
+        "title": "Open Bot: автоматическая торговля на ваших собственных счетах DEX | Openfund",
+        "description": "Open Bot направляет вебхуки TradingView и оповещения графиков Openfund на ваши собственные счета децентрализованных бирж с вашими ключами. Ничего не отправляется, пока вы его не включите.",
+        "h1": "Ваша стратегия — исполняется вовремя.",
+        "lead": "Open Bot превращает оповещение в ордер на вашем собственном биржевом счёте. Вы пишете правила, бот их исполняет — с вашими ключами и без посредников."
+      },
+      "zh-CN": {
+        "title": "Open Bot：在您自己的 DEX 账户上自动交易 | Openfund",
+        "description": "Open Bot 使用您自己的密钥，将 TradingView Webhook 和 Openfund 图表警报路由到您自己的去中心化交易所账户。在您启用之前，不会发送任何订单。",
+        "h1": "你的策略， 准时执行。",
+        "lead": "Open Bot 将警报转换为您自己交易所账户上的订单。规则由您编写，机器人负责执行，使用您的密钥，没有中间环节。"
+      },
+      "ar": {
+        "title": "Open Bot: تداول آلي على حساباتك الخاصة في المنصات اللامركزية | Openfund",
+        "description": "يوجّه Open Bot تنبيهات TradingView عبر الويب هوك وتنبيهات رسوم Openfund البيانية إلى حساباتك الخاصة في المنصات اللامركزية، بمفاتيحك أنت. لا يُرسَل أي أمر حتى تفعّله.",
+        "h1": "استراتيجيتك، تُنفَّذ في وقتها.",
+        "lead": "يحوّل Open Bot التنبيه إلى أمر على حسابك الخاص في المنصة. أنت تكتب القواعد والبوت ينفّذها، بمفاتيحك ومن دون وسيط."
+      },
+      "fa": {
+        "title": "اوپن بات: معامله‌گری خودکار روی حساب‌های خودت در صرافی‌های غیرمتمرکز | Openfund",
+        "description": "اوپن بات وب‌هوک‌های TradingView و هشدارهای نمودار اوپن‌فاند را با کلیدهای خودت به حساب‌هایت در صرافی‌های غیرمتمرکز می‌فرستد. تا وقتی فعالش نکنی، هیچ سفارشی ارسال نمی‌شود.",
+        "h1": "استراتژی تو، سر وقت اجرا می‌شود.",
+        "lead": "اوپن بات هر هشدار را به سفارشی روی حساب خودت در صرافی تبدیل می‌کند. قانون را تو می‌نویسی و بات اجرایش می‌کند؛ با کلیدهای خودت و بدون واسطه."
+      }
+    },
+    "charts": {
+      "en": {
+        "title": "Open Chart: free charts for every market, no sign-up | Openfund",
+        "description": "Open Chart is the Openfund chart with symbol tabs, Openfund indicators and Open Oracle prices. Free in your browser, no sign-up; connect a wallet to save your charts.",
+        "h1": "Every market, in one clear view.",
+        "lead": "Open Chart puts crypto, forex, stocks, indices and commodities side by side in tabs. It is free, runs in your browser and needs no account."
+      },
+      "es": {
+        "title": "Open Chart: gráficos gratuitos para todos los mercados, sin registro | Openfund",
+        "description": "Open Chart es el gráfico de Openfund con pestañas de símbolos, indicadores de Openfund y precios de Open Oracle. Gratis en su navegador, sin registro; conecte una billetera para guardar sus gráficos.",
+        "h1": "Todos los mercados, en una vista clara.",
+        "lead": "Open Chart pone cripto, forex, acciones, índices y materias primas lado a lado en pestañas. Es gratis, funciona en su navegador y no necesita cuenta."
+      },
+      "fr": {
+        "title": "Open Chart : des graphiques gratuits pour tous les marchés, sans inscription | Openfund",
+        "description": "Open Chart est le graphique Openfund avec onglets de symboles, indicateurs Openfund et prix Open Oracle. Gratuit dans votre navigateur, sans inscription ; connectez un portefeuille pour enregistrer vos graphiques.",
+        "h1": "Tous les marchés, en une vue claire.",
+        "lead": "Open Chart place crypto, forex, actions, indices et matières premières côte à côte dans des onglets. Il est gratuit, fonctionne dans votre navigateur et ne demande aucun compte."
+      },
+      "de": {
+        "title": "Open Chart: kostenlose Charts für jeden Markt, ohne Registrierung | Openfund",
+        "description": "Open Chart ist der Openfund-Chart mit Symbol-Tabs, Openfund-Indikatoren und Open-Oracle-Preisen. Kostenlos im Browser, ohne Registrierung; verbinden Sie eine Wallet, um Ihre Charts zu speichern.",
+        "h1": "Jeder Markt, in einer klaren Ansicht.",
+        "lead": "Open Chart zeigt Krypto, Forex, Aktien, Indizes und Rohstoffe nebeneinander in Tabs. Kostenlos, im Browser und ohne Konto."
+      },
+      "ru": {
+        "title": "Open Chart: бесплатные графики для всех рынков без регистрации | Openfund",
+        "description": "Open Chart — это график Openfund со вкладками символов, индикаторами Openfund и ценами Open Oracle. Бесплатно в браузере, без регистрации; подключите кошелёк, чтобы сохранять графики.",
+        "h1": "Все рынки — в одном ясном виде.",
+        "lead": "Open Chart размещает криптовалюты, форекс, акции, индексы и сырьё рядом во вкладках. Он бесплатный, работает в браузере и не требует аккаунта."
+      },
+      "zh-CN": {
+        "title": "Open Chart：覆盖所有市场的免费图表，无需注册 | Openfund",
+        "description": "Open Chart 是带有品种标签、Openfund 指标和 Open Oracle 价格的 Openfund 图表。在浏览器中免费使用，无需注册；连接钱包即可保存图表。",
+        "h1": "所有市场， 一览无余。",
+        "lead": "Open Chart 将加密货币、外汇、股票、指数和大宗商品以标签页并排呈现。免费、在浏览器中运行，无需账户。"
+      },
+      "ar": {
+        "title": "Open Chart: رسوم بيانية مجانية لكل الأسواق، دون تسجيل | Openfund",
+        "description": "Open Chart هو رسم Openfund البياني مع علامات تبويب للرموز ومؤشرات Openfund وأسعار Open Oracle. مجاني في متصفحك ودون تسجيل؛ اربط محفظة لحفظ رسومك.",
+        "h1": "كل الأسواق، في نظرة واحدة واضحة.",
+        "lead": "يضع Open Chart العملات المشفرة والفوركس والأسهم والمؤشرات والسلع جنبًا إلى جنب في علامات تبويب. إنه مجاني ويعمل في متصفحك ولا يحتاج إلى حساب."
+      },
+      "fa": {
+        "title": "اوپن چارت: نمودار رایگان برای همهٔ بازارها، بدون ثبت‌نام | Openfund",
+        "description": "اوپن چارت نمودار اوپن‌فاند با تب نمادها، اندیکاتورهای اوپن‌فاند و قیمت‌های Open Oracle است؛ رایگان در مرورگر و بدون ثبت‌نام. برای ذخیرهٔ نمودارها کیف پولت را وصل کن.",
+        "h1": "همهٔ بازارها، در یک نگاه روشن.",
+        "lead": "اوپن چارت رمزارز، فارکس، سهام، شاخص‌ها و کالاها را در تب‌ها کنار هم می‌گذارد؛ رایگان است، در مرورگر اجرا می‌شود و حساب کاربری نمی‌خواهد."
+      }
+    },
+    "trade": {
+      "en": {
+        "title": "Open Trade: the Openfund trading app for desktop and web | Openfund",
+        "description": "Open Trade is the Openfund trading window: up to four independent charts, a compact watchlist and a floating order ticket, for macOS, Windows and Linux, next to the Web Terminal.",
+        "h1": "Your trading desk, built around the chart.",
+        "lead": "Open Trade brings the chart, the watchlist and the order ticket into one light window. Trade from the desktop app or the Web Terminal, on the same Openfund accounts."
+      },
+      "es": {
+        "title": "Open Trade: la aplicación de trading de Openfund para escritorio y web | Openfund",
+        "description": "Open Trade es la ventana de trading de Openfund: hasta cuatro gráficos independientes, una lista de seguimiento compacta y un ticket de órdenes flotante, para macOS, Windows y Linux, junto al terminal web.",
+        "h1": "Su mesa de trading, construida alrededor del gráfico.",
+        "lead": "Open Trade reúne el gráfico, la lista de seguimiento y el ticket de órdenes en una ventana ligera. Opere desde la aplicación de escritorio o el terminal web, con las mismas cuentas de Openfund."
+      },
+      "fr": {
+        "title": "Open Trade : l'application de trading Openfund pour le bureau et le web | Openfund",
+        "description": "Open Trade est la fenêtre de trading d'Openfund : jusqu'à quatre graphiques indépendants, une liste de suivi compacte et un ticket d'ordre flottant, pour macOS, Windows et Linux, à côté du terminal web.",
+        "h1": "Votre poste de trading, construit autour du graphique.",
+        "lead": "Open Trade réunit le graphique, la liste de suivi et le ticket d'ordre dans une fenêtre légère. Tradez depuis l'application de bureau ou le terminal web, sur les mêmes comptes Openfund."
+      },
+      "de": {
+        "title": "Open Trade: die Trading-App von Openfund für Desktop und Web | Openfund",
+        "description": "Open Trade ist das Trading-Fenster von Openfund: bis zu vier unabhängige Charts, eine kompakte Watchlist und ein schwebendes Order-Ticket für macOS, Windows und Linux, neben dem Web-Terminal.",
+        "h1": "Ihr Trading-Arbeitsplatz, rund um den Chart gebaut.",
+        "lead": "Open Trade vereint Chart, Watchlist und Order-Ticket in einem leichten Fenster. Handeln Sie per Desktop-App oder Web-Terminal auf denselben Openfund-Konten."
+      },
+      "ru": {
+        "title": "Open Trade: торговое приложение Openfund для компьютера и веба | Openfund",
+        "description": "Open Trade — торговое окно Openfund: до четырёх независимых графиков, компактный список наблюдения и плавающий тикет ордера для macOS, Windows и Linux, рядом с веб-терминалом.",
+        "h1": "Ваш торговый стол, построенный вокруг графика.",
+        "lead": "Open Trade объединяет график, список наблюдения и тикет ордера в одном лёгком окне. Торгуйте из настольного приложения или веб-терминала на тех же счетах Openfund."
+      },
+      "zh-CN": {
+        "title": "Open Trade：Openfund 桌面与网页交易应用 | Openfund",
+        "description": "Open Trade 是 Openfund 的交易窗口：最多四张独立图表、紧凑的自选列表和浮动下单面板，支持 macOS、Windows 和 Linux，与网页终端并行。",
+        "h1": "你的交易台， 围绕图表打造。",
+        "lead": "Open Trade 将图表、自选列表和下单面板集中在一个轻量窗口中。可通过桌面应用或网页终端，在同一组 Openfund 账户上交易。"
+      },
+      "ar": {
+        "title": "Open Trade: تطبيق التداول من Openfund لسطح المكتب والويب | Openfund",
+        "description": "Open Trade هو نافذة التداول من Openfund: حتى أربعة رسوم بيانية مستقلة وقائمة مراقبة مدمجة وتذكرة أوامر عائمة، لأنظمة macOS وWindows وLinux، إلى جانب منصة الويب.",
+        "h1": "مكتب تداولك، مبني حول الرسم البياني.",
+        "lead": "يجمع Open Trade الرسم البياني وقائمة المراقبة وتذكرة الأوامر في نافذة واحدة خفيفة. تداول من تطبيق سطح المكتب أو منصة الويب، على حسابات Openfund نفسها."
+      },
+      "fa": {
+        "title": "اوپن ترید: اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ و وب | Openfund",
+        "description": "اوپن ترید پنجرهٔ معاملاتی اوپن‌فاند است: تا چهار نمودار مستقل، واچ‌لیست فشرده و تیکت سفارش شناور برای macOS، ویندوز و لینوکس، در کنار ترمینال وب.",
+        "h1": "میز معامله‌گری تو، حول نمودار ساخته شده.",
+        "lead": "اوپن ترید نمودار، واچ‌لیست و تیکت سفارش را در یک پنجرهٔ سبک کنار هم می‌آورد. از اپ دسکتاپ یا ترمینال وب، روی همان حساب‌های اوپن‌فاند معامله کن."
+      }
     }
   }
 }

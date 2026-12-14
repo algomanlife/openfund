@@ -110,8 +110,8 @@ html[data-theme=light] .mega-badge.is-hot{color:#1a0a02}
 .mega-banner.is-flamingo:focus-visible{outline-color:var(--flamingo,#f4a3b8)}
 .openfund-header .nav-mega a.mega-banner.is-flamingo{padding:0}
 .mega-banner.is-flamingo .flamingo-scene{aspect-ratio:8/5;max-height:none}
-#website-challenges .mega-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
-@media (max-width:900px){#website-challenges .mega-tiles{grid-template-columns:minmax(0,1fr)}}
+#website-challenges .mega-tiles,#website-bots .mega-tiles,#website-charts .mega-tiles,#website-trade .mega-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+@media (max-width:900px){#website-challenges .mega-tiles,#website-bots .mega-tiles,#website-charts .mega-tiles,#website-trade .mega-tiles{grid-template-columns:minmax(0,1fr)}}
 .mega-banner.is-flamingo .mega-banner-copy{padding:12px 16px 16px}
 .mega-banner.is-flamingo .mega-banner-copy em{color:var(--flamingo,#f4a3b8)}
 html[data-theme=light] .mega-banner.is-flamingo{background:#f8f4f5}
@@ -318,3 +318,33 @@ html[data-theme=light] .mega-badge.is-new{color:#04140c}
 .of-drawer-products { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .of-drawer-product { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .of-drawer-product > img { width: 24px; height: 24px; flex: none; border-radius: 6px; }
+
+/* ---- Product menus (Open Bot, Open Chart, Open Trade; owner request 2026-12-14) ----
+   the banner column matches the Trading challenges menu; the chart and the
+   desktop banners fill it like the flamingo scene */
+#website-bots .mega-body,#website-charts .mega-body,#website-trade .mega-body{grid-template-columns:minmax(0,1fr) 300px}
+#website-charts .mega-banner-art,#website-bots .mega-banner-art{max-height:none;aspect-ratio:16/9}
+/* the chart banner is a compact row in Resources; here it fills the column */
+.openfund-header .nav-mega #website-charts a.mega-banner.is-chart,#website-charts .mega-banner.is-chart{grid-template-columns:minmax(0,1fr);align-content:space-between;padding:16px}
+#website-charts .mega-banner.is-chart .mega-banner-art{max-height:none;width:100%}
+@media (max-width:1180px){#website-bots .mega-body,#website-charts .mega-body,#website-trade .mega-body{grid-template-columns:minmax(0,1fr)}
+  #website-charts .mega-banner-art,#website-bots .mega-banner-art{max-height:84px;aspect-ratio:auto}}
+/* Open Bot banner: alert -> rule -> order with a pulse along the path */
+.ob-art-path{fill:none;stroke:color-mix(in srgb,var(--mint,#82e7bd) 30%,transparent);stroke-width:1.4;stroke-dasharray:3 3}
+.ob-art-flow{fill:none;stroke:var(--mint,#82e7bd);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 140;stroke-dashoffset:154;opacity:0}
+.ob-art-card{fill:color-mix(in srgb,var(--mint,#82e7bd) 8%,transparent);stroke:color-mix(in srgb,var(--mint,#82e7bd) 45%,transparent);stroke-width:.9}
+.ob-art-card.is-alert{stroke:#ffc66d}
+.ob-art-card.is-order{fill:color-mix(in srgb,var(--mint,#82e7bd) 18%,transparent);stroke:var(--mint,#82e7bd)}
+.ob-art-mark{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.6;stroke-linecap:round}
+.ob-art-card.is-alert + .ob-art-mark{stroke:#ffc66d}
+.ob-art-node{fill:color-mix(in srgb,var(--mint,#82e7bd) 22%,var(--surface,#0b1510));stroke:var(--mint,#82e7bd);stroke-width:1.1}
+.ob-art-ring{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.ob-art-check{fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:0}
+.openfund-header .nav-account.resources-open .ob-art-flow{animation:ob-flow 2.6s cubic-bezier(.45,0,.2,1) infinite}
+.openfund-header .nav-account.resources-open .ob-art-ring{animation:ob-ring 2.6s ease-out infinite}
+.openfund-header .nav-account.resources-open .ob-art-check{animation:ob-check 2.6s ease-out infinite}
+@keyframes ob-flow{0%{stroke-dashoffset:154;opacity:0}8%{opacity:1}80%{opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ob-ring{0%,38%{opacity:0;transform:scale(.7)}45%{opacity:.9}70%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes ob-check{0%,72%{stroke-dashoffset:16}88%,100%{stroke-dashoffset:0}}
+.mega-banner.is-bot:hover .mega-art-window{stroke:var(--mint,#82e7bd)}
+@media (prefers-reduced-motion:reduce){.openfund-header .nav-account.resources-open :is(.ob-art-flow,.ob-art-ring,.ob-art-check){animation:none}}

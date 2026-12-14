@@ -17,11 +17,16 @@ export type OpenfundProduct = {
   description: { en: string; fa: string }
 }
 
+/** Open Bot itself (the app), linked from its landing page and menu */
+export const OPEN_BOT_URL = 'https://bot.openfi.cloud'
+
+/* Each product opens its own landing page (owner request 2026-12-13):
+   /bots, /charts and /trade, laid out like the Prop page /challenges. */
 export const OPENFUND_PRODUCTS: readonly OpenfundProduct[] = [
   { id: 'openfund-prop', name: 'Openfund Prop', route: 'challenges', description: text('Prop trading challenges with a funded account at the end', 'چلنج‌های پراپ تریدینگ و حساب فاند در پایان مسیر') },
-  { id: 'open-chart', name: 'Open Chart', route: 'openchart', description: text('The Openfund chart with symbol tabs, free and without sign-up', 'نمودار اوپن‌فاند با تب نمادها، رایگان و بدون ثبت‌نام') },
-  { id: 'open-trade', name: 'Open Trade', route: 'apps', description: text('The Openfund trading app for desktop', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ') },
-  { id: 'open-bot', name: 'Open Bot', route: 'open-bot', bilingual: true, description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
+  { id: 'open-chart', name: 'Open Chart', route: 'charts', description: text('The Openfund chart with symbol tabs, free and without sign-up', 'نمودار اوپن‌فاند با تب نمادها، رایگان و بدون ثبت‌نام') },
+  { id: 'open-trade', name: 'Open Trade', route: 'trade', description: text('The Openfund trading app for desktop', 'اپلیکیشن معامله‌گری اوپن‌فاند برای دسکتاپ') },
+  { id: 'open-bot', name: 'Open Bot', route: 'bots', description: text('Automated trading on decentralized exchanges', 'معامله‌گری خودکار روی صرافی‌های غیرمتمرکز') },
 ]
 
 /* the home gateway's copy for each product, shown while its tile is

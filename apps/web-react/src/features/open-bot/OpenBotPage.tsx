@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
 import { text, tx, type Localized } from '../information/content'
-import { productMark } from '../navigation/products'
+import { OPEN_BOT_URL, productMark } from '../navigation/products'
 import './open-bot.css'
 
 /* /:locale/open-bot: the Open Bot landing page (owner request 2026-12-06).
@@ -10,7 +10,7 @@ import './open-bot.css'
    user's own DEX accounts. It runs at bot.openfi.cloud; sign-in is limited
    to owner wallets while it is a candidate. It is not connected to Prop
    accounts, challenges or payouts. */
-export const OPEN_BOT_URL = 'https://bot.openfi.cloud'
+export { OPEN_BOT_URL }
 const REPOSITORY = 'https://github.com/algomanlife/open-bot'
 
 const c = {

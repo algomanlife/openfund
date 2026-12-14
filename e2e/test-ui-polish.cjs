@@ -130,6 +130,10 @@ async function whiteCanvas(page,selector,theme){
   return rgb.every(value=>Math.abs(value-255)<.01)?[]:[{element:el.tagName+'.'+el.className,background:rgb}];
  }));
  check(`${page.url()} light canvas is exact #FFFFFF: ${JSON.stringify(failures)}`,failures.length===0);
+ // The hero solar scene also runs in the light theme (owner request 2026-12-13):
+ // it is decorative art, so the paint samples are taken below it.
+ const scene=await page.locator('canvas.hero-solar').count()?await page.locator('canvas.hero-solar').first().boundingBox():null;
+ if(scene){await page.mouse.wheel(0,scene.y+scene.height);await page.waitForTimeout(400);}
  // Sample real public main paint, including positioned SVG/gradient layers that
  // ancestor background-color checks cannot see. No style injection or masks.
  const points=await page.locator('main:not(.of-terminal-main)').evaluateAll(elements=>elements.flatMap(el=>{

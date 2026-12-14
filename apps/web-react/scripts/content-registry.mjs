@@ -16,7 +16,7 @@ const value = node => node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTe
 const routeHints = {
   terminal: '/:locale/:product/*', purchase: '/:locale/checkout; /:locale/:product/purchases', home: '/:locale/home',
   information: '/:locale/:page', markets: '/:locale/markets', certificates: '/:locale/certificate-verification; /:locale/:product/certificates',
-  applications: '/:locale/apps', rulebook: '/:locale/rulebook', tools: '/:locale/tools', learning: '/:locale/learn',
+  applications: '/:locale/apps', products: '/:locale/bots; /:locale/charts; /:locale/trade', rulebook: '/:locale/rulebook', tools: '/:locale/tools', learning: '/:locale/learn',
 }
 for (const file of files(join(root, 'src')).filter(f => !f.includes('/i18n/content/') && !f.includes('/i18n/messages/'))) {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
@@ -109,7 +109,7 @@ const VIEW_AREAS = {
   campaign: ['campaign'], news: ['news'], markets: ['markets'], rulebook: ['rulebook'], transparency: ['transparency'],
   governance: ['governance'], 'governance-new': ['governance'], 'governance-workspace': ['governance'], 'governance-proposal': ['governance'],
   'economy-redirect': [], 'revenue-model': ['economy'], 'live-market-access': ['economy'], ambassador: ['partners'], coach: ['partners'],
-  whitepaper: ['whitepaper'], 'certificate-verification': ['certificates'], applications: ['applications'], roadmap: ['roadmap'], tournament: ['tournament'], 'trading-objectives': ['objectives'], labs: ['labs'], 'bug-bounty': ['bounty'], airdrop: ['airdrop'], 'open-bot': ['applications'], openchart: ['applications'], 'smart-contracts': ['contracts'], status: ['status'], terms: ['legal'], privacy: ['legal'], migrate: ['migration'], search: ['search'],
+  whitepaper: ['whitepaper'], 'certificate-verification': ['certificates'], applications: ['applications'], roadmap: ['roadmap'], tournament: ['tournament'], 'trading-objectives': ['objectives'], labs: ['labs'], 'bug-bounty': ['bounty'], airdrop: ['airdrop'], 'open-bot': ['applications'], openchart: ['applications'], bots: ['applications'], charts: ['applications'], 'trade-landing': ['applications'], 'smart-contracts': ['contracts'], status: ['status'], terms: ['legal'], privacy: ['legal'], migrate: ['migration'], search: ['search'],
   about: ['company'], contact: ['company'], developers: ['developers'], faq: ['faq'], 'faq-question': ['faq'], tools: ['tools'], tool: ['tools'],
   learn: ['learn'], 'learning-path': ['learn'], lesson: ['learn'], glossary: ['learn'], 'glossary-term': ['learn'],
   referral: ['referral'], 'referral-entry': ['referral'], 'product-shell': ['terminal'], dashboard: ['terminal'], trade: ['terminal'],

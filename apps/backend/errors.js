@@ -24,12 +24,12 @@ const COPY = {
   504: { fa: ['پاسخ دیر رسید', 'سرویس در زمان مقرر پاسخ نداد. دوباره تلاش کنید.'], en: ['Gateway timeout', 'A service did not answer in time. Try again.'] },
 }
 /* the home gateway's product dock (apps/web-react/src/features/navigation/products.ts),
-   then contact; Open Bot has Persian and English pages only */
+   then contact; each product opens its own landing page in every locale */
 const PRODUCTS = [
   ['openfund-prop', 'Openfund Prop', 'challenges'],
-  ['open-chart', 'Open Chart', 'openchart'],
-  ['open-trade', 'Open Trade', 'apps'],
-  ['open-bot', 'Open Bot', 'open-bot', true],
+  ['open-chart', 'Open Chart', 'charts'],
+  ['open-trade', 'Open Trade', 'trade'],
+  ['open-bot', 'Open Bot', 'bots'],
 ]
 const CONTACT = { fa: 'تماس با ما', en: 'Contact us' }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

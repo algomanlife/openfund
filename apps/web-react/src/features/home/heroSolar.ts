@@ -2,8 +2,9 @@
  * gateway's solar system behind the hero copy. The same scene as the home
  * page, dimmed and masked: the middle of the hero, where the headline and
  * the actions are, stays quiet, and the planets show around the edges. The
- * black hole sits low, under the actions, small. It runs in the dark theme
- * only: the light theme keeps its exact white page canvas (test-ui-polish).
+ * black hole sits low, under the actions, small. Both themes run it (owner
+ * request 2026-12-13): the light theme draws the pale mint palette over the
+ * white canvas, masked the same way so the copy stays clean.
  * It draws one still frame under prefers-reduced-motion, and pauses when the
  * hero is off screen. */
 import { startSolarScene } from './solarScene'
@@ -28,8 +29,6 @@ export function mountHeroSolar(hero: HTMLElement): () => void {
   let current = theme(), visible = true, stop: () => void = () => {}
   const start = () => {
     stop(); stop = () => {}
-    canvas.hidden = current === 'light'
-    if (current === 'light') return
     stop = startSolarScene(canvas, { still: reduced.matches || !visible, theme: current, anchor, logoSrc, startAt: 40 })
   }
   start()

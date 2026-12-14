@@ -120,8 +120,8 @@ test('error pages: real status text in the solar theme, only the same-origin sce
     assert.match(html, /solar-scene-still\.webp/, 'the still frame stays as the fallback')
     assert.match(html, /<meta name="robots" content="noindex">/)
     assert.ok(html.includes(`href="/${locale}/home"`), `${status} ${locale} home link (the logo)`)
-    for (const page of ['challenges', 'openchart', 'apps', 'contact']) assert.ok(html.includes(`href="/${locale}/${page}"`), `${status} ${locale} ${page}`)
-    assert.ok(html.includes(`href="/${locale === 'fa' ? 'fa' : 'en'}/open-bot"`), `${status} ${locale} Open Bot`)
+    /* each product opens its own landing page (owner request 2026-12-13) */
+    for (const page of ['challenges', 'charts', 'trade', 'bots', 'contact']) assert.ok(html.includes(`href="/${locale}/${page}"`), `${status} ${locale} ${page}`)
     assert.match(html, /<img src="\/assets\/mark-mint\.svg"/)
     assert.match(html, /prefers-reduced-motion/)
   }
