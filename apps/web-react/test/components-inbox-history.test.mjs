@@ -16,9 +16,9 @@ function component(apiFetch, page = 'inbox/InboxPage') {
   const mod = { exports: {} }
   const resolve = name => {
     if (name.endsWith('/planNames')) return { planDisplayName: (_, n) => n }
-    if (name.endsWith('/InformationShell')) return { __esModule: true, default: p => p.children, Hero: p => p.children, useInformationLocale: () => 'en' }
+    if (name.endsWith('/InformationShell')) return Object.assign(p => p.children, { Hero: p => p.children, useInformationLocale: () => 'en' })
     if (name.endsWith('/information/content')) return { text: (en, fa) => ({ en, fa }), tx: (_, v) => v.en }
-    if (name.endsWith('/OffCanvas')) return { __esModule: true, default: () => null }
+    if (name.endsWith('/OffCanvas')) return () => null
     if (name.endsWith('.css')) return {}
     if (name.endsWith('/useOpenfundSession')) return { apiFetch, useSession: () => ({ status: 'authenticated', user: { id: 'test' } }) }
     if (name.endsWith('/locales')) return { pickFormat: (_, fa, en) => en, pick: (_, fa, en) => en, normalizeLocale: () => 'en', intlLocale: () => 'en', dirOf: () => 'ltr' }
