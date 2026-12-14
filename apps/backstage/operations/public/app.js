@@ -217,7 +217,7 @@ const decisionButtons = (section, row) => el('div', { class: 'tools' },
 
 /* generic owner mutation dialog: custom fields + password re-entry; every
    privileged action re-enters the owner password (confirmOwner server-side) */
-function operate(section, record, action, fields = [], titleKey = action) {
+function operate(section, record, action, fields = [], titleKey = action, extraFields) {
   const password = el('input', { required: '', type: 'password', dir: 'ltr', autocomplete: 'current-password' })
   const submit = el('button', { class: 'primary' }, t('confirm'))
   const feedback = el('p', { role: 'alert' })
@@ -229,6 +229,10 @@ function operate(section, record, action, fields = [], titleKey = action) {
       for (const [key, input, read] of fields) {
         const value = read ? read(input) : input.value
         if (value !== undefined) payload[key] = value
+      }
+      if (extraFields) {
+        Object.assign(payload, await extraFields())
+        if (!dialog.open || !dialog.contains(form)) return
       }
       await api(section + '/' + encodeURIComponent(record), payload)
       dialog.close()
@@ -892,21 +896,26 @@ function firmDialog(f = null) {
 /* the owner's own logo file: PNG, JPEG or WebP up to 200 KB (never downloaded or recreated here) */
 function logoDialog(f) {
   const file = el('input', { type: 'file', required: '', accept: 'image/png,image/jpeg,image/webp' })
-  const read = () => new Promise((resolve, reject) => {
+  // Bind the bytes and media type to the file selected at submit time.
+  const read = async () => {
     const picked = file.files?.[0]
-    if (!picked || picked.size > 204800) return reject(Object.assign(new Error('file_too_large'), { code: 'file_too_large' }))
-    const reader = new FileReader()
-    reader.onload = () => resolve({ contentType: picked.type, dataBase64: String(reader.result).split(',')[1] })
-    reader.onerror = reject
-    reader.readAsDataURL(picked)
-  })
-  const holder = { value: null }
-  file.addEventListener('change', () => { read().then(v => { holder.value = v }).catch(() => { holder.value = null }) })
+    const invalid = () => Object.assign(new Error('invalid_file'), { code: 'invalid_file' })
+    if (!picked || !picked.size || picked.size > 204800 || !['image/png', 'image/jpeg', 'image/webp'].includes(picked.type)) throw invalid()
+    file.disabled = true
+    try {
+      const dataBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result).split(',')[1])
+        reader.onerror = reader.onabort = () => reject(invalid())
+        reader.readAsDataURL(picked)
+      })
+      if (!dataBase64 || file.files?.[0] !== picked) throw invalid()
+      return { contentType: picked.type, dataBase64 }
+    } finally { file.disabled = false }
+  }
   operate('migrationFirms', f.id, 'logo', [
     ['file', file, () => undefined, 'logoFile'],
-    ['contentType', el('span', { hidden: '' }), () => holder.value?.contentType],
-    ['dataBase64', el('span', { hidden: '' }), () => holder.value?.dataBase64],
-    ['reason', areaInput({ required: '' })]], 'uploadLogo')
+    ['reason', areaInput({ required: '' })]], 'uploadLogo', read)
 }
 
 /* ---------- site search analytics (ADR 0052) ---------- */

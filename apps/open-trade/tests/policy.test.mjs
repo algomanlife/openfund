@@ -5,6 +5,8 @@ import {
   validateRequest,
   retryDelay,
   acceptSnapshot,
+  instrumentPrice,
+  cancellationOutcome,
   trustedFrame,
 } from "../electron/policy.mjs";
 test("backend configuration rejects credential-bearing, insecure and path URLs", () => {
@@ -53,4 +55,25 @@ test("only the packaged application origin is trusted", () => {
     "invalid",
   ])
     assert.equal(trustedFrame(u), false);
+});
+
+test("cancellation recovery only resolves the exact owned terminal order", () => {
+  const id = "a".repeat(36), account = "b".repeat(36);
+  const path = "/trading/orders/" + id;
+  assert.throws(() => validateRequest({ method: "GET", path }));
+  validateRequest({ method: "GET", account, path });
+  assert.throws(() => validateRequest({ method: "POST", account, path }));
+  for (const status of ["cancelled", "filled", "rejected"]) {
+    const row = { id, account_id: account, status };
+    assert.equal(cancellationOutcome(row, id, account), status);
+    assert.equal(cancellationOutcome(row, id, "other"), null);
+    assert.equal(cancellationOutcome(row, "other", account), null);
+  }
+  assert.equal(cancellationOutcome({ id, account_id: account, status: "pending" }, id, account), null);
+});
+
+test("quotes and protection levels preserve market precision", () => {
+  assert.deepEqual([1.08342, 1.0831, 1.0847].map(v => instrumentPrice(v, 5)), ["1.08342", "1.08310", "1.08470"]);
+  assert.equal(instrumentPrice("0.000018", undefined), "0.000018");
+  assert.equal(instrumentPrice(null, 5), "—");
 });

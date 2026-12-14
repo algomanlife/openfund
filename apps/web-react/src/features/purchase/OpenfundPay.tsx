@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { acknowledged, matchesIntent, sameTransfer, type Intent } from './walletIntent'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { erc20Abi, formatUnits, UserRejectedRequestError } from 'viem'
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWriteContract } from 'wagmi'
 import { apiFetch } from '../../session/useOpenfundSession'
@@ -23,7 +24,7 @@ import DirArrow from '../../ui/DirArrow'
 type T = (fa: string, en: string) => string
 type PayChainId = (typeof PAYMENT_CHAINS)[number]['id']
 export interface WalletChain { chainId: number, blockchain: string | null, network: string | null, token: string, tokenSymbol: string | null, tokenDecimals: number, receiver: string, minConfirmations: number }
-interface Intent { id: string, orderId: string, chainId: number, token: `0x${string}`, tokenSymbol: string | null, tokenDecimals: number, receiver: `0x${string}`, amountUnits: string, amount: string, amountUsd: string, payer: string, expiresAt: string }
+
 
 const pendingKey = (orderId: string) => `of.checkout.pending.${orderId}`
 const savePending = (orderId: string, v: { intentId: string, txHash: string } | null) => {
@@ -39,6 +40,9 @@ export const wrongNetwork = (connected: boolean, walletChain: number | undefined
 const copyText = (value: string) => { void navigator.clipboard?.writeText(value).catch(() => {}) }
 
 const WALLET_ERR: Record<string, [string, string]> = {
+  broadcast_unconfirmed: ['کیف پول تراکنش را ارسال کرد اما سرور هنوز ثبت آن را تأیید نکرده است. دوباره پرداخت نکن. هش را نگه دار و ثبت همین تراکنش را دوباره بررسی کن.', 'Your wallet sent the transaction. The server has not confirmed receipt yet. Do not pay again. Keep the hash and retry registration of this transaction.'],
+  intent_changed: ['درخواست پرداخت به‌روز شد. پیش از امضا، مبلغ و مشخصات انتقال را دوباره بررسی کن.', 'The payment request changed. Review the amount and transfer details again before signing.'],
+  intent_refresh_failed: ['امکان تأیید مبلغ فعلی نبود. صفحه را تازه کن و دوباره تلاش کن. تراکنشی ارسال نشد.', 'Could not confirm the current amount. Refresh and try again. No transfer was sent.'],
   wallet_mismatch: ['کیف پول متصل با کیف پولی که با آن وارد شده‌ای یکی نیست. به همان کیف پول برگرد.', 'The connected wallet is not the wallet you signed in with. Switch back to that wallet.'],
   method_disabled: ['پرداخت با کیف پول موقتاً غیرفعال است؛ از پرداخت دستی استفاده کن.', 'Wallet payment is temporarily disabled — use Manual Transfer.'],
   unsupported_chain: ['این شبکه برای پرداخت پیکربندی نشده است.', 'This network is not configured for payment.'],
@@ -48,8 +52,8 @@ const WALLET_ERR: Record<string, [string, string]> = {
   intent_already_submitted: ['برای این درخواست پرداخت قبلاً تراکنشی ثبت شده است.', 'A transaction was already submitted for this payment request.'],
 }
 
-export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, onSubmitted }: {
-  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, onSubmitted: () => void
+export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, retryLabel, onSubmitted }: {
+  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, retryLabel: string, onSubmitted: () => void
 }) {
   const { address, chainId: walletChain, isConnected } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
@@ -58,19 +62,47 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   const [intent, setIntent] = useState<Intent | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sent, setSent] = useState<string | null>(null)
+  const [sent, setSent] = useState<string | null>(() => readPending(orderId)?.txHash ?? null)
+  const broadcast = useRef(readPending(orderId))
+  const [recorded, setRecorded] = useState(false)
+  const current = useRef(false)
   const [fee, setFee] = useState<string | null>(null)
   const errText = (code: string) => { const e = WALLET_ERR[code]; return e ? t(...e) : code }
   const wrongAccount = !!address && !!sessionWallet && address.toLowerCase() !== sessionWallet.toLowerCase()
   const chain = chains.find(c => c.chainId === chainId) || chains[0]
   const publicClient = usePublicClient({ chainId: intent?.chainId as PayChainId })
 
-  /* a hash the wallet returned before the page closed is sent again (idempotent on the server) */
+  // Invalidate outstanding preparation and preflight work when the payment context changes.
+  const context = [orderId, chain?.chainId, address, sessionWallet, remainingUsd, disabled, isConnected].join('|')
+  const active = useRef('')
+  useEffect(() => {
+    current.current = true
+    active.current = context
+    setIntent(null)
+    return () => { current.current = false; active.current = '' }
+  }, [context])
+
+  const submitHash = async (intentId: string, hash: string) => {
+    for (let i = 0; i < 3; i++) {
+      const r = await apiFetch(`/purchases/intents/${intentId}/submit`, { method: 'POST', body: JSON.stringify({ txHash: hash }) }).catch(() => null)
+      if (acknowledged(r, orderId, hash)) {
+        if (readPending(orderId)?.txHash === hash) savePending(orderId, null)
+        setRecorded(true)
+        setError(null)
+        onSubmitted()
+        return
+      }
+      if (r && r.status !== 503 && r.status !== 429) {
+        if (r.data?.error) setError(errText(r.data.error))
+        return
+      }
+      if (i < 2) await new Promise(res => setTimeout(res, 1500 * (i + 1)))
+    }
+  }
+
   useEffect(() => {
     const p = readPending(orderId)
-    if (!p) return
-    void apiFetch(`/purchases/intents/${p.intentId}/submit`, { method: 'POST', body: JSON.stringify({ txHash: p.txHash }) })
-      .then(r => { if (r.ok || r.status === 409) { savePending(orderId, null); setSent(p.txHash); onSubmitted() } }).catch(() => {})
+    if (p) void submitHash(p.intentId, p.txHash)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId])
 
@@ -97,33 +129,47 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     return () => { stop = true }
   }, [intent, publicClient, address])
 
+  const requestIntent = async (): Promise<Intent | null> => {
+    const r = await apiFetch(`/purchases/orders/${orderId}/intents`, { method: 'POST', body: JSON.stringify({ chainId: chain!.chainId, payerAddress: address }) }).catch(() => null)
+    if (!current.current || active.current !== context) return null
+    if (!r?.ok || !r.data?.intent || !matchesIntent(r.data.intent, orderId, address, chain!.chainId, remainingUsd)) {
+      setIntent(null)
+      setError(r?.data?.error ? errText(r.data.error) : errText('intent_refresh_failed'))
+      return null
+    }
+    return r.data.intent
+  }
+
   const prepare = async () => {
     if (busy || !chain) return
     setBusy(true); setError(null)
     try {
-      const r = await apiFetch(`/purchases/orders/${orderId}/intents`, { method: 'POST', body: JSON.stringify({ chainId: chain.chainId, payerAddress: address }) })
-      if (!r.ok) { setError(errText(r.data?.error || 'order_not_payable')); return }
-      setIntent(r.data.intent)
+      const prepared = await requestIntent()
+      if (prepared) setIntent(prepared)
     } finally { setBusy(false) }
   }
 
   const pay = async () => {
-    if (!intent || busy || signing || sent) return
+    if (!intent || !chain || !isConnected || disabled || busy || signing || sent) return
     if (wrongAccount) { setError(errText('wallet_mismatch')); return }
     setBusy(true); setError(null)
     try {
       if (walletChain !== intent.chainId) await switchChainAsync({ chainId: intent.chainId as PayChainId })
+      if (!current.current || active.current !== context) return
+      // Re-prepare after any wallet network prompt. Only sign terms already shown to the payer.
+      const fresh = await requestIntent()
+      if (!fresh) return
+      if (!matchesIntent(intent, orderId, address, chain.chainId, remainingUsd) || !sameTransfer(intent, fresh)) {
+        setIntent(fresh)
+        setError(errText('intent_changed'))
+        return
+      }
       const hash = await writeContractAsync({ chainId: intent.chainId as PayChainId, address: intent.token, abi: erc20Abi, functionName: 'transfer', args: [intent.receiver, BigInt(intent.amountUnits)], account: address as `0x${string}`, chain: undefined })
       /* persist FIRST (browser may close), then tell the server */
-      savePending(orderId, { intentId: intent.id, txHash: hash })
+      savePending(orderId, { intentId: fresh.id, txHash: hash })
+      broadcast.current = { intentId: fresh.id, txHash: hash }
       setSent(hash)
-      for (let i = 0; i < 3; i++) {
-        const r = await apiFetch(`/purchases/intents/${intent.id}/submit`, { method: 'POST', body: JSON.stringify({ txHash: hash }) }).catch(() => null)
-        if (r?.ok) { savePending(orderId, null); break }
-        if (r && r.status !== 503 && r.status !== 429) { setError(errText(r.data?.error || 'tx_already_used')); break }
-        await new Promise(res => setTimeout(res, 1500 * (i + 1)))
-      }
-      onSubmitted()
+      await submitHash(fresh.id, hash)
     } catch (e) {
       const rejected = e instanceof UserRejectedRequestError || /reject|denied|cancel/i.test(String((e as Error)?.message || ''))
       setError(rejected
@@ -136,7 +182,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   return (
     <div className="of-pay-wallet">
       <label className="of-co-field">{t('شبکهٔ پرداخت', 'Payment network')}
-        <select className="uk-select" value={chain?.chainId} disabled={!!intent || !!sent} onChange={e => { setChainId(Number(e.target.value)); setIntent(null) }}>
+        <select className="uk-select" value={chain?.chainId} disabled={busy || !!intent || !!sent} onChange={e => { setChainId(Number(e.target.value)); setIntent(null) }}>
           {chains.map(c => <option key={c.chainId} value={c.chainId}>{chainLabel(c.blockchain || c.chainId)}{c.tokenSymbol ? ` · ${c.tokenSymbol}` : ''}</option>)}
         </select>
       </label>
@@ -175,9 +221,16 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         </button>
       )}
       {sent && (
-        <p className="of-checkout-status" role="status">{t('تراکنش ارسال و ثبت شد؛ سرور اوپن‌فاند آن را مستقیماً روی بلاک‌چین بررسی می‌کند.', 'Transaction submitted and recorded — Openfund’s server is verifying it on-chain.')}{' '}
-          {txExplorerUrl(intent?.chainId, sent) ? <a dir="ltr" href={txExplorerUrl(intent?.chainId, sent)!} target="_blank" rel="noreferrer">{short(sent)}</a> : <bdi dir="ltr">{short(sent)}</bdi>}</p>
+        <p className="of-checkout-status" role="status">{recorded ? t('تراکنش ارسال و ثبت شد؛ سرور اوپن‌فاند آن را مستقیماً روی بلاک‌چین بررسی می‌کند.', 'Transaction submitted and recorded — Openfund’s server is verifying it on-chain.')
+          : errText('broadcast_unconfirmed')}{' '}
+          {txExplorerUrl(intent?.chainId, sent) ? <a dir="ltr" href={txExplorerUrl(intent?.chainId, sent)!} target="_blank" rel="noreferrer">{recorded ? short(sent) : sent}</a> : <bdi dir="ltr">{recorded ? short(sent) : sent}</bdi>}</p>
       )}
+      {sent && !recorded && <button type="button" className="uk-button uk-button-text" disabled={busy} onClick={async () => {
+        const pending = broadcast.current
+        if (!pending || pending.txHash !== sent) return
+        setBusy(true)
+        try { await submitHash(pending.intentId, sent) } finally { setBusy(false) }
+      }}>{retryLabel}</button>}
       {error && <p className="of-profile-error" role="alert">{error}</p>}
     </div>
   )

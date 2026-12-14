@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Preserve settled challenge balances and released margin on immediate re-entry. Retire removed Gains symbols and reconnect after price silence.
+- Revalidate wallet transfers before signing and keep unacknowledged hashes recoverable. Bind Backstage logo reads to the submitted selection.
+- Open Trade preserves price precision, handles local storage failures and reconciles cancellations without rolling back newer snapshots.
+- Premium League includes allocated entry fees on the closing day and resolves exact ranking ties by registration UUID.
+
 ## v0.15.3 — 2026-12-14
 
 - **Release summary.** Product pages for Open Bot, Open Chart and Open Trade, the redesigned challenges plan picker, Prop execution and payment-evidence fixes. Published at `6f171f1` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.3).

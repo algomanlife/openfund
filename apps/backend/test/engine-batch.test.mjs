@@ -263,3 +263,21 @@ test('stale portfolio valuation defers a pending order and rechecks the trigger 
     assert.equal(await status(), 'filled')
   } finally { engine.running = false }
 })
+
+test('a challenge fill uses the balance and collateral released by a concurrent protection trigger', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  const accounts = await group(engine, md, 'Reentry')
+  for (const [a, price] of [[accounts[0], 9800], [accounts[1], 10200]]) {
+    await pool.query("UPDATE trading_positions SET sl_price=9900, tp_price=10100 WHERE account_id=$1 AND status='open'", [a.account])
+    md.set(a.market, price)
+    const fill = await engine.submitOrder(a.user, { market: a.market, side: 'long', order_type: 'market', margin: '5000', leverage: 1 }, crypto.randomUUID(), a.account)
+    assert.ok(fill.ok, JSON.stringify(fill))
+    const { rows: [row] } = await pool.query(
+      `SELECT used_margin = (SELECT margin FROM trading_positions WHERE account_id=$1 AND status='open') AS margin_matches,
+       balance = 10000 + (SELECT sum(amount) FROM trading_ledger
+       WHERE account_id=$1 AND event IN ('close','open_fee')) AS balanced FROM demo_accounts WHERE id=$1`, [a.account])
+    assert.equal(row.margin_matches, true)
+    assert.equal(row.balanced, true)
+  }
+})

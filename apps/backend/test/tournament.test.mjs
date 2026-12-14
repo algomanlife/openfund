@@ -14,7 +14,7 @@ import express from 'express'
 import pg from 'pg'
 import { Engine } from '../engine.js'
 import { createEmailSender } from '../email.js'
-import { tournamentRoutes, tournamentAdminRoutes, ensureTournamentSeed, provisionAtStart, sampleEquity, tradingEnd, rankRows, DEFAULT_TOURNAMENT, TOURNAMENT_PLAN_SLUG } from '../tournament.js'
+import { tournamentRoutes, tournamentAdminRoutes, ensureTournamentSeed, provisionAtStart, sampleEquity, tradingEnd, accountReport, rankRows, DEFAULT_TOURNAMENT, TOURNAMENT_PLAN_SLUG } from '../tournament.js'
 import { syncCertificates } from '../certificates.js'
 import { PLAN_SEEDS } from '../plan-catalog.js'
 
@@ -221,4 +221,26 @@ test('the e-mail adapter never pretends to send', async () => {
   assert.equal(createEmailSender({ EMAIL_PROVIDER: 'log', NODE_ENV: 'production' }).configured, false, 'the log provider is refused in production')
   assert.equal(createEmailSender({ EMAIL_PROVIDER: 'resend', EMAIL_API_KEY: 'short', EMAIL_FROM: 'x@y.co' }).configured, false)
   assert.equal(createEmailSender({ EMAIL_PROVIDER: 'resend', EMAIL_API_KEY: 'k'.repeat(24), EMAIL_FROM: 'Openfund <no-reply@openfi.cloud>' }).configured, true)
+})
+
+test('exact ties produce the same winner in either query order', () => {
+  const row = { ranked: true, finalEquity: '10100', maxDrawdown: '5', reachedAt: '2026-01-02T12:00:00Z' }
+  for (const ids of [['a', 'b'], ['b', 'a']]) {
+    const result = rankRows(ids.map(registrationId => ({ ...row, registrationId })))
+    assert.equal(result.find(r => r.rank === 1).registrationId, 'a')
+  }
+})
+
+test('net closing days include allocated fees at the 35% boundary', async () => {
+  const rows = [[{ demo_account_id: 'acct', balance: '10100', account_status: 'closed' }],
+    [{ realized_pnl: '18', open_fee: '0.5', closed_at: '2026-01-01T20:58Z' },
+      { realized_pnl: '18', open_fee: '0.5', closed_at: '2026-01-01T20:59Z' },
+      { realized_pnl: '34', open_fee: '1', closed_at: '2026-01-01T21:00Z' },
+      { realized_pnl: '33', open_fee: '1', closed_at: '2026-01-02T21:00Z' }],
+    [{ n: 0 }], []]
+  const report = await accountReport({ query: async () => ({ rows: rows.shift() }) },
+    { account_size_usd: 10000, consistency_pct: 35 }, { id: 'r', challenge_id: 'c' })
+  assert.equal(report.bestDay, '35.00')
+  assert.equal(report.bestDayShare, 0.35)
+  assert.equal(report.consistencyOk, true)
 })
