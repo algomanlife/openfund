@@ -198,7 +198,7 @@ jobs:
     # A job skipped by `if` reports as passing to required status checks; it is
     # skipped ONLY for documentation-only pull requests (see scripts/ci/changes.mjs).
     if: needs.changes.outputs.run_gates == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -722,7 +722,7 @@ jobs:
     # Skipped (and reported as passing) only when no web or CMS input changed
     # under the affected tier, or for documentation-only pull requests.
     if: needs.changes.outputs.run_presentation_matrices == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -772,7 +772,7 @@ jobs:
     name: Campaigns and announcements (Directus + browser)
     needs: changes
     if: needs.changes.outputs.run_gates == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
       postgres:

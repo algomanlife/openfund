@@ -9,6 +9,8 @@
   - Challenges plan picker redesigned: the account card on one side; on the other the account size, a 2 × 2 grid of the four figures that change with it, the leverage, daily loss and time limit as chips, then the price with one primary action. The rules sit in two even columns with the selection summary as a bar under them, and its button is secondary. Percentages and leverage in the rules use Persian digits in Persian, the leverage range reads "2× to 100×" in Persian words and digits, and an empty "required profitable days" says "None" instead of a dash.
   - Hero background: the solar scene behind the challenges hero (and the new pages) now also runs in the light theme, in its pale palette, and is a little clearer in both themes while the middle stays masked behind the headline.
   - New copy is registered in fa and en, with dictionary translations in ar, ru, zh-CN, es, fr and de for the owner's translator to review. Server SEO texts and link-preview banners were generated for the three pages.
+- CI browser jobs use Ubuntu 24.04 to keep Playwright system dependency installation reproducible.
+
 - Prop market orders validate collateral, fees and protection against their execution quote. Triggered stops and targets settle before automatic challenge drawdown decisions.
 - New checkout orders preserve the purchased rules through partial and delayed settlement. Solana payment discovery persists every page and retries unavailable transactions after restart. Refund confirmation records immutable chain evidence, including finalized SPL transfers on Solana.
 
