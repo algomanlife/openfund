@@ -196,3 +196,70 @@ test('market orders recheck margin and protection against the fill quote', async
   const { rows: [positions] } = await pool.query('SELECT count(*)::int AS n FROM trading_positions WHERE account_id=$1', [account.id])
   assert.equal(positions.n, 0)
 })
+
+async function trial(engine) {
+  const { rows: [user] } = await pool.query('INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id',
+    ['0x' + crypto.randomBytes(20).toString('hex')])
+  const account = await engine.ensureDemoAccount(user.id)
+  await pool.query('UPDATE demo_accounts SET balance=1000 WHERE id=$1', [account.id])
+  return { user: user.id, account: account.id }
+}
+
+test('trial protection precedes zero equity and competing full or partial close requests', async () => {
+  for (const [riskBatch, manualFirst, side, level] of [
+    [1, false, 'long', 'sl'], [100, false, 'short', 'sl'],
+    [100, true, 'long', 'sl'], [1, true, 'short', 'tp'],
+  ]) {
+    const md = new Market()
+    const engine = new Engine(pool, md, { loopPool, riskBatch })
+    const { user, account } = await trial(engine)
+    const market = 'SOL/USD'
+    md.set(market, 100)
+    const up = (level === 'tp') === (side === 'long')
+    const target = up ? 105 : 95
+    const opened = await engine.submitOrder(user, { market, side, margin: '500', leverage: 10, [level]: String(target) }, crypto.randomUUID())
+    assert.ok(opened.ok, opened.reason)
+    const id = opened.position.id
+    const request = { fraction: riskBatch === 100 ? 0.5 : 1, idempotencyKey: crypto.randomUUID() }
+    md.set(market, up ? 125 : 75)
+    if (manualFirst) await engine.closePosition(user, id, request)
+    engine.running = true
+    try { await engine.pass() } finally { engine.running = false }
+    assert.ok((await engine.closePosition(user, id, request)).duplicate)
+    const { rows } = await pool.query('SELECT exit_reason,exit_price FROM trading_positions WHERE account_id=$1', [account])
+    assert.equal(rows.length, 1)
+    assert.equal(rows[0].exit_reason, level)
+    assert.equal(Number(rows[0].exit_price), target)
+    const saved = (await pool.query('SELECT status,used_margin FROM demo_accounts WHERE id=$1', [account])).rows[0]
+    assert.equal(saved.status, 'active')
+    assert.equal(Number(saved.used_margin), 0)
+    assert.equal((await pool.query("SELECT id FROM trading_ledger WHERE position_id=$1 AND event='close'", [id])).rowCount, 1)
+  }
+})
+
+test('stale portfolio valuation defers a pending order and rechecks the trigger on recovery', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool })
+  const { user } = await trial(engine)
+  md.set('SOL/USD', 100)
+  md.set('AVAX/USD', 100)
+  assert.ok((await engine.submitOrder(user, { market: 'SOL/USD', side: 'long', margin: '100', leverage: 2 }, crypto.randomUUID())).ok)
+  const pending = await engine.submitOrder(user, { market: 'AVAX/USD', side: 'long', margin: '50', leverage: 2,
+    order_type: 'limit', target_price: '95' }, crypto.randomUUID())
+  assert.equal(pending.pending, true)
+  const status = async () => (await pool.query('SELECT status FROM trading_orders WHERE id=$1', [pending.order.id])).rows[0].status
+  engine.running = true
+  try {
+    md.prices.delete('SOL/USD')
+    md.set('AVAX/USD', 90)
+    await engine.pass()
+    assert.equal(await status(), 'pending')
+    md.set('SOL/USD', 100)
+    md.set('AVAX/USD', 100)
+    await engine.pass()
+    assert.equal(await status(), 'pending')
+    md.set('AVAX/USD', 94)
+    await engine.pass()
+    assert.equal(await status(), 'filled')
+  } finally { engine.running = false }
+})

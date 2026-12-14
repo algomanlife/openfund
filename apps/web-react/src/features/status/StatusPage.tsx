@@ -62,6 +62,8 @@ export default function StatusPage() {
   const [query, setQuery] = useState('')
   const [problems, setProblems] = useState(false)
   const statusRequest = useRef(0)
+  const [oracleFailed, setOracleFailed] = useState(false)
+  const [oracleAt, setOracleAt] = useState(0)
   const [refreshFailed, setRefreshFailed] = useState(false)
   const [auto, setAuto] = useState(true)
   const [now, setNow] = useState(() => Date.now())
@@ -86,11 +88,19 @@ export default function StatusPage() {
       setRefreshFailed(true)
       setData(prev => keep(prev))
     })
-    void Promise.all([apiFetch('/api/oracle/status'), apiFetch('/api/oracle/prices')]).then(([s, p]) => {
+    const signal = AbortSignal.timeout(20000)
+    void Promise.all([apiFetch('/api/oracle/status', { signal }), apiFetch('/api/oracle/prices', { signal })]).then(([s, p]) => {
+      if (request !== statusRequest.current) return
       const prices = (p.data as { data?: OraclePrice[] } | null)?.data
-      setOracle(prev => (s.ok && p.ok && s.data && Array.isArray(prices)
-        ? { status: s.data as OracleStatus, prices: prices.filter(x => KEY_MARKETS.includes(x.market)) } : keep(prev)))
-    }).catch(() => setOracle(prev => keep(prev)))
+      if (!s.ok || !p.ok || !s.data || !Array.isArray(prices)) throw new Error('oracle_unavailable')
+      setOracle({ status: s.data as OracleStatus, prices: prices.filter(x => KEY_MARKETS.includes(x.market)) })
+      setOracleAt(Date.now())
+      setOracleFailed(false)
+    }).catch(() => {
+      if (request !== statusRequest.current) return
+      setOracleFailed(true)
+      setOracle(prev => keep(prev))
+    })
   }, [])
   useEffect(() => { load() }, [load])
   useEffect(() => {
@@ -262,9 +272,12 @@ export default function StatusPage() {
   const oraclePanel = () => {
     if (!oracle || oracle === 'error') return null
     const s = oracle.status
+    const stale = oracleFailed || now - oracleAt >= 2 * REFRESH_MS ||
+      (s.lastEvaluation != null && now - s.lastEvaluation >= 2 * REFRESH_MS)
     const modes = s.modes ?? {}
     const total = MODES.reduce((a, m) => a + (modes[m] ?? 0), 0) || 1
     const sourceState = (v: OracleSource): { state: State; label: L } => {
+      if (stale) return { state: 'unknown', label: c.outdated }
       if (v.enabled === false) return { state: 'unknown', label: c.oracle.sourceOff }
       const fresh = v.lastPollAt === undefined ? (v.prices ?? 0) > 0 : !!v.lastPollAt && now - v.lastPollAt < 60_000
       return fresh ? { state: 'up', label: c.oracle.sourceOk } : { state: 'degraded', label: c.oracle.sourceLate }
@@ -272,13 +285,14 @@ export default function StatusPage() {
     const price = (p: OraclePrice) => { const n = Number(p.price); return Number.isFinite(n) ? nf(n, n >= 1000 ? 2 : n >= 1 ? 4 : 6) : '—' }
     const modeLabel = (m: string) => (m in c.oracle.mode ? t(c.oracle.mode[m as Mode]) : m)
     return <div className="of-status-oracle">
+      {stale && <p role="status">{t(oracleFailed ? c.cached : c.outdated)}</p>}
       <div className="uk-card uk-card-default uk-card-body of-status-summary">
         <div className="of-stat"><span>{t(c.oracle.markets)}</span><strong className="of-num">{nf(s.markets ?? 0)}</strong>
           <small className="uk-text-meta">{t(c.oracle.joined)}: {nf(s.joinedMarkets ?? 0)}</small></div>
         <div className="of-stat"><span>{t(c.oracle.evaluated)}</span><strong>{s.lastEvaluation ? ago(s.lastEvaluation) : '—'}</strong>
           <small className="uk-text-meta">{s.lastEvaluation ? clock(s.lastEvaluation) : ''}</small></div>
         <div className="of-stat"><span>{t(c.oracle.algorithm)}</span><strong dir="ltr">{s.algorithmVersion ?? '—'}</strong>
-          <small className="uk-text-meta"><span className={`of-status-dot${s.running ? ' is-live' : ''}`} data-state={s.running ? 'up' : 'down'} aria-hidden="true" /> {s.running ? t(c.up) : t(c.down)}</small></div>
+          <small className="uk-text-meta"><span className={`of-status-dot${auto && !stale && s.running ? ' is-live' : ''}`} data-state={stale ? 'unknown' : s.running ? 'up' : 'down'} aria-hidden="true" /> {stale ? t(c.outdated) : s.running ? t(c.up) : t(c.down)}</small></div>
       </div>
       <div className="uk-card uk-card-default uk-card-body">
         <h3>{t(c.oracle.modes)}</h3>
@@ -313,7 +327,7 @@ export default function StatusPage() {
             <tbody>{KEY_MARKETS.map(m => oracle.prices.find(p => p.market === m)).filter((p): p is OraclePrice => !!p).map(p => <tr key={p.market}>
               <td dir="ltr"><b>{p.market}</b></td>
               <td className="of-num">{price(p)}</td>
-              <td><span className="uk-label of-status-label" data-state={p.stale ? 'degraded' : MODE_STATE[p.mode] ?? 'unknown'}>{modeLabel(p.mode)}</span></td>
+              <td><span className="uk-label of-status-label" data-state={stale || p.stale ? 'degraded' : MODE_STATE[p.mode] ?? 'unknown'}>{stale || p.stale ? t(c.outdated) : modeLabel(p.mode)}</span></td>
               <td className="of-num">{nf(p.eligible)} / {nf(p.configured)} · {nf(p.confidence, 0)}%</td>
               <td>{ago(p.at)}</td>
             </tr>)}</tbody>
@@ -374,7 +388,7 @@ export default function StatusPage() {
         <label className="of-status-check"><input className="uk-checkbox" type="checkbox" checked={problems} onChange={e => setProblems(e.target.checked)} />{t(c.onlyProblems)}</label>
         <span className="of-status-spacer" />
         <button type="button" className="uk-button uk-button-default uk-button-small" aria-pressed={auto} onClick={() => setAuto(v => !v)}>
-          <span className={`of-status-dot${auto ? ' is-live' : ''}`} data-state={auto ? 'up' : 'unknown'} aria-hidden="true" />{t(c.autoRefresh)}</button>
+          <span className={`of-status-dot${auto && !notice ? ' is-live' : ''}`} data-state={auto && !notice ? 'up' : 'unknown'} aria-hidden="true" />{t(c.autoRefresh)}</button>
         <button type="button" className="uk-button uk-button-default uk-button-small" onClick={() => { load(); setNow(Date.now()) }}>{t(c.refreshNow)}</button>
         <a className="uk-button uk-button-text" href="/api/status" target="_blank" rel="noopener" dir="ltr">{t(c.json)}</a>
       </div>}
@@ -405,7 +419,7 @@ export default function StatusPage() {
               onClick={e => { if (!(e.target as HTMLElement).closest('button, a, [role="img"]')) showOpen(x.id) }}>
               <div className="of-status-head">
                 <div className="of-status-name">
-                  <h3><span className={`of-status-dot${st === 'up' ? ' is-live' : ''}`} aria-hidden="true" />{name(x.id)}</h3>
+                  <h3><span className={`of-status-dot${auto && !notice && st === 'up' ? ' is-live' : ''}`} aria-hidden="true" />{name(x.id)}</h3>
                   <p>{components[x.id] ? t(components[x.id].body) : null}</p>
                 </div>
                 <div className="of-status-state">

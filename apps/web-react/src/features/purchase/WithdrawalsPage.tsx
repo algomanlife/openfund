@@ -1,6 +1,6 @@
 import { planDisplayName } from '../../data/planNames'
 import { dirOf, intlLocale, normalizeLocale, pick } from '../../i18n/locales'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { apiFetch, useSession } from '../../session/useOpenfundSession'
 import './purchase.css'
@@ -31,6 +31,11 @@ const STATUS_CLASS: Record<string, string> = {
 }
 
 export default function WithdrawalsPage() {
+  const session = useSession()
+  return <UserWithdrawals key={session.user?.id ?? session.status} />
+}
+
+function UserWithdrawals() {
   const { locale: routeLocale } = useParams()
   const locale = normalizeLocale(routeLocale, 'fa')
   const t = (fa: string, en: string) => pick(locale, fa, en)
@@ -42,6 +47,9 @@ export default function WithdrawalsPage() {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [needsRefresh, setNeedsRefresh] = useState(false)
+  const latest = useRef(0)
+  const unknown = t('وضعیت', 'Status') + ' · ' + t('نامشخص', 'Unknown')
 
   const statusLabel: Record<string, string> = {
     requested: t('در حال بررسی', 'Under review'), approved: t('تأییدشده — در انتظار پرداخت', 'Approved — payout pending'),
@@ -71,10 +79,15 @@ export default function WithdrawalsPage() {
     : t(`بدون انتظار؛ ثبات ${c.consistencyPct}٪، ${c.profitableDays} روز سودده (هر روز ≥ ${c.profitableDayPct}٪) و سامانهٔ اخطار`, `No waiting period; ${c.consistencyPct}% consistency, ${c.profitableDays} profitable days (each ≥ ${c.profitableDayPct}%) and the strike system`)
 
   const load = async () => {
-    const [w, s] = await Promise.all([apiFetch('/withdrawals').catch(() => null), apiFetch('/rewards/status').catch(() => null)])
-    if (w?.ok) setRows(w.data?.withdrawals || [])
-    if (s?.ok) setStatus(s.data)
-    if (!w?.ok || !s?.ok) setError(t('دریافت اطلاعات پاداش ناموفق بود.', 'Could not load reward information.'))
+    const requestId = ++latest.current
+    const signal = AbortSignal.timeout(20000)
+    const [w, s] = await Promise.all([apiFetch('/withdrawals', { signal }).catch(() => null), apiFetch('/rewards/status', { signal }).catch(() => null)])
+    if (requestId !== latest.current) return
+    const complete = w?.ok && Array.isArray(w.data?.withdrawals) && s?.ok && Array.isArray(s.data?.funded) && Array.isArray(s.data?.reviews)
+    setNeedsRefresh(!complete)
+    if (w?.ok && Array.isArray(w.data?.withdrawals)) setRows(w.data.withdrawals)
+    if (s?.ok && Array.isArray(s.data?.funded) && Array.isArray(s.data?.reviews)) setStatus(s.data)
+    if (!complete) setError(prev => prev ?? t('دریافت اطلاعات پاداش ناموفق بود.', 'Could not load reward information.'))
   }
 
   useEffect(() => {
@@ -83,41 +96,47 @@ export default function WithdrawalsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.status])
 
-  const request = async (challengeId: string, cycle: string) => {
+  const mutate = async (action: () => Promise<void>) => {
+    if (busy || needsRefresh) return
+    latest.current++
     setBusy(true); setError(null); setNotice(null)
     try {
-      const r = await apiFetch('/withdrawals', { method: 'POST', body: JSON.stringify({ challengeId, cycle }) })
-      if (!r.ok) {
-        setError(r.data?.error === 'not_eligible' ? t('شرایط درخواست هنوز کامل نیست.', 'The request conditions are not met yet.')
-          : r.data?.error === 'reward_request_open' ? t('برای این حساب یک درخواست باز وجود دارد.', 'This account already has an open request.')
-            : t('ثبت درخواست ناموفق بود.', 'Could not submit request.'))
-      } else {
-        setNotice(r.data?.testMode ? t('درخواست پرداخت آزمایشی در صف بررسی است.', 'Simulated payout request queued for review.') : t('درخواست پاداش ثبت شد و در صف بررسی است. پرداخت دستی انجام می‌شود و تا ثبت مرجع پرداخت، «پرداخت‌شده» نمایش داده نمی‌شود.',
-          'Reward request recorded and queued for review. Payouts are made manually and are never shown as paid before a payout reference is recorded.'))
-      }
+      await action()
+    } catch {
+      setError(unknown)
+    } finally {
       await load()
-    } finally { setBusy(false) }
+      setBusy(false)
+    }
   }
 
-  const selectCycle = async (id: string) => {
+  const request = (challengeId: string, cycle: string) => mutate(async () => {
+    const r = await apiFetch('/withdrawals', { method: 'POST', signal: AbortSignal.timeout(20000), body: JSON.stringify({ challengeId, cycle }) })
+    if (r.status >= 500 || r.status === 408) setError(unknown)
+    else if (!r.ok) {
+      setError(r.data?.error === 'not_eligible' ? t('شرایط درخواست هنوز کامل نیست.', 'The request conditions are not met yet.')
+        : r.data?.error === 'reward_request_open' ? t('برای این حساب یک درخواست باز وجود دارد.', 'This account already has an open request.')
+          : t('ثبت درخواست ناموفق بود.', 'Could not submit request.'))
+    } else {
+      setNotice(r.data?.testMode ? t('درخواست پرداخت آزمایشی در صف بررسی است.', 'Simulated payout request queued for review.') : t('درخواست پاداش ثبت شد و در صف بررسی است. پرداخت دستی انجام می‌شود و تا ثبت مرجع پرداخت، «پرداخت‌شده» نمایش داده نمی‌شود.',
+        'Reward request recorded and queued for review. Payouts are made manually and are never shown as paid before a payout reference is recorded.'))
+    }
+  })
+
+  const selectCycle = (id: string) => mutate(async () => {
     const cycle = choice[id]
     if (!cycle) return
-    setBusy(true); setError(null); setNotice(null)
-    try {
-      const r = await apiFetch(`/rewards/accounts/${id}/cycle`, { method: 'POST', body: JSON.stringify({ cycle }) })
-      if (!r.ok) setError(t('ثبت چرخهٔ پاداش ناموفق بود.', 'Could not save the reward cycle.'))
-      else setNotice(t('چرخهٔ پاداش ثبت شد و حساب فاندشدهٔ شبیه‌سازی‌شده فعال است. این انتخاب دیگر تغییر نمی‌کند.', 'Reward cycle saved and the funded simulated account is active. This choice cannot be changed.'))
-      await load()
-    } finally { setBusy(false) }
-  }
+    const r = await apiFetch(`/rewards/accounts/${id}/cycle`, { method: 'POST', signal: AbortSignal.timeout(20000), body: JSON.stringify({ cycle }) })
+    if (r.status >= 500 || r.status === 408) setError(unknown)
+    else if (!r.ok) setError(t('ثبت چرخهٔ پاداش ناموفق بود.', 'Could not save the reward cycle.'))
+    else setNotice(t('چرخهٔ پاداش ثبت شد و حساب فاندشدهٔ شبیه‌سازی‌شده فعال است. این انتخاب دیگر تغییر نمی‌کند.', 'Reward cycle saved and the funded simulated account is active. This choice cannot be changed.'))
+  })
 
-  const cancel = async (id: string) => {
-    setBusy(true)
-    try {
-      await apiFetch(`/withdrawals/${id}/cancel`, { method: 'POST', body: '{}' })
-      await load()
-    } finally { setBusy(false) }
-  }
+  const cancel = (id: string) => mutate(async () => {
+    const r = await apiFetch(`/withdrawals/${id}/cancel`, { method: 'POST', signal: AbortSignal.timeout(20000), body: '{}' })
+    if (r.status === 409) setError(t('لغو', 'Cancel') + ' · ' + t('در دسترس نیست', 'Not available'))
+    else if (!r.ok) setError(t('لغو', 'Cancel') + ' · ' + (r.status >= 500 || r.status === 408 ? unknown : t('خطا', 'Error')))
+  })
 
   const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString(intlLocale(locale)) : '—')
   const fmtMoney = (v: string | number) => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -153,6 +172,7 @@ export default function WithdrawalsPage() {
         {' '}<Link to={`/${locale}/rulebook`}>{t('قوانین', 'Rulebook')}</Link> · <Link to={`/${locale}/contact`}>{t('پشتیبانی', 'Support')}</Link>
       </p>
       {error && <p className="of-profile-error" role="alert">{error}</p>}
+      {needsRefresh && <button type="button" className="uk-button uk-button-default" disabled={busy} onClick={() => { setError(null); void load() }}>{t('به‌روزرسانی', 'Refresh')}</button>}
       {notice && <p className="uk-text-meta of-page-note" role="status">{notice}</p>}
 
       {status && status.reviews.length > 0 && <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block">
@@ -182,7 +202,7 @@ export default function WithdrawalsPage() {
             <strong>{cycleLabel(c.key)} · {c.splitPct}%</strong> <small>{cycleTerms(a.testMode ? { ...c, intervalDays: null, firstAfterDays: null, everyDays: null } : c)}</small>
           </label>)}
         </fieldset>
-        <button type="button" className="uk-button uk-button-primary button" disabled={busy || !choice[a.id]} onClick={() => selectCycle(a.id)}>{t('ثبت قطعی چرخه و فعال‌سازی', 'Confirm cycle and activate')}</button>
+        <button type="button" className="uk-button uk-button-primary button" disabled={busy || needsRefresh || !choice[a.id]} onClick={() => selectCycle(a.id)}>{t('ثبت قطعی چرخه و فعال‌سازی', 'Confirm cycle and activate')}</button>
       </section>)}
 
       {status && status.funded.map(f => <section className="uk-card uk-card-default uk-card-body uk-card-small of-reward-block" key={f.id}>
@@ -200,7 +220,7 @@ export default function WithdrawalsPage() {
           <div className="of-reward-head">
             <strong>{cycleLabel(e.cycle)} · {e.splitPct}%</strong>
             <span dir="ltr">{fmtMoney(e.reward)}{Number(e.deducted || 0) > 0 ? ` (−${fmtMoney(e.deducted!)} ${t('کسر', 'deducted')})` : ''}</span>
-            <button type="button" className="uk-button uk-button-primary button" disabled={busy || !e.eligible} onClick={() => request(f.id, e.cycle)}>
+            <button type="button" className="uk-button uk-button-primary button" disabled={busy || needsRefresh || !e.eligible} onClick={() => request(f.id, e.cycle)}>
               {e.eligible ? (f.testMode ? t('درخواست پرداخت آزمایشی', 'Request simulated payout') : t('درخواست پاداش', 'Request reward')) : t('هنوز واجد شرایط نیست', 'Not eligible yet')}
             </button>
           </div>
@@ -245,7 +265,7 @@ export default function WithdrawalsPage() {
                   <td>{fmtDate(w.reviewed_at)}</td>
                   <td dir="ltr">{w.status === 'paid' ? (w.payout_ref || '—') : '—'}</td>
                   <td>{w.status === 'requested' && (
-                    <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy} onClick={() => cancel(w.id)}>{t('لغو', 'Cancel')}</button>
+                    <button className="uk-button uk-button-text of-profile-plainbtn" disabled={busy || needsRefresh} onClick={() => cancel(w.id)}>{t('لغو', 'Cancel')}</button>
                   )}{w.kind === 'reward' && <button className="uk-button uk-button-text of-profile-plainbtn" onClick={() => setThread(w.id)}>
                     {t('پیام‌ها', 'Messages')}{w.unread_messages ? ` (${w.unread_messages})` : ''}
                   </button>}</td>

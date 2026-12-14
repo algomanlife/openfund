@@ -53,7 +53,7 @@ import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support
 import { notificationRoutes, startNotificationRelay } from './notifications.js'
 import { operationsAdminRoutes } from './admin-operations.js'
 import { requestContext, log, errorFields, poolHealth, checkDatabase } from './logger.js'
-import { recordFailure, recordSuccess } from './observability.js'
+import { recordFailure, recordSuccess, finishWatcherPass } from './observability.js'
 import { rewardRoutes, rewardAdminRoutes } from './rewards.js'
 import { certificateRoutes, certificateAdminRoutes } from './certificates.js'
 import { trialRoutes } from './trials.js'
@@ -1149,34 +1149,47 @@ purchaseExpiryTimer?.unref()
 /* interval / minimum age are operator-tunable only to shorten test runs */
 const recoveryEvery = Math.max(Number(process.env.PAYMENT_RECOVERY_INTERVAL_MS) || 60_000, 1000)
 const recoveryMinAge = Math.max(Number(process.env.PAYMENT_RECOVERY_MIN_AGE_S) || 45, 1)
-const paymentRecoveryTimer = hasRole(region, 'payment-recovery') ? setInterval(() => {
-  recoverPendingPayments({ pool, minAgeSeconds: recoveryMinAge, log: (order, err) => {
-    console.log('[payments] recovery', order, err)
-    recordFailure('payment_recovery_failure', { action: 'reverify_order', error: { code: String(err || 'error').slice(0, 40) } })
-  } })
-    .then(r => { recordSuccess('payment_recovery'); if (r.recovered) console.log('[payments] recovered ' + r.recovered + ' order(s)') })
-    .catch(e => { recordFailure('payment_recovery_failure', { action: 'sweep', error: e }); console.error('[payments] recovery sweep failed', e.message) })
-  /* v0.7.0 underpayments and retryables past the 24-hour window (incident
-     2026-11-18): re-verified once into the ledger, never force-confirmed */
-  reconcileStrandedPayments({ pool, log: (order, err) => console.log('[payments] reconcile', order, err) })
-    .then(r => { if (r.reconciled) console.log('[payments] reconciled ' + r.reconciled + ' stranded payment(s)') })
-    .catch(e => recordFailure('payment_recovery_failure', { action: 'reconcile_stranded', error: e }))
-  /* the 15/20-minute status promise and partial-balance deadlines */
-  escalatePendingPayments(pool)
-    .then(r => { if (r.escalated) console.log('[payments] ' + r.escalated + ' payment(s) escalated to review after 20 minutes') })
-    .catch(e => recordFailure('payment_escalation_failure', { action: 'escalate', error: e }))
-  reviewOverduePartialOrders(pool).catch(e => recordFailure('payment_escalation_failure', { action: 'partial_deadline', error: e }))
+let recoveryRunning = false
+const paymentRecoveryTimer = hasRole(region, 'payment-recovery') ? setInterval(async () => {
+  if (recoveryRunning) return
+  recoveryRunning = true
+  let recoveryFailed = false
+  try {
+    const results = await Promise.allSettled([
+      recoverPendingPayments({ pool, minAgeSeconds: recoveryMinAge, log: (order, err) => {
+        recoveryFailed = true
+        console.log('[payments] recovery', order, err)
+        recordFailure('payment_recovery_failure', { action: 'reverify_order', error: { code: String(err || 'error').slice(0, 40) } })
+      } }).then(r => { if (r.recovered) console.log('[payments] recovered ' + r.recovered + ' order(s)') }),
+      reconcileStrandedPayments({ pool, log: (order, err) => {
+        recoveryFailed = true
+        recordFailure('payment_recovery_failure', { action: 'reconcile_stranded', error: err })
+        console.log('[payments] reconcile', order, err)
+      } }).then(r => { if (r.reconciled) console.log('[payments] reconciled ' + r.reconciled + ' stranded payment(s)') }),
+      escalatePendingPayments(pool).then(r => { if (r.escalated) console.log('[payments] ' + r.escalated + ' payment(s) escalated to review after 20 minutes') }),
+      reviewOverduePartialOrders(pool),
+    ])
+    const actions = ['sweep', 'reconcile_stranded', 'escalate', 'partial_deadline']
+    results.forEach((result, index) => {
+      if (result.status === 'rejected') recordFailure(index < 2 ? 'payment_recovery_failure' : 'payment_escalation_failure',
+        { action: actions[index], error: result.reason })
+    })
+    if (!recoveryFailed && results.slice(0, 2).every(r => r.status === 'fulfilled')) recordSuccess('payment_recovery')
+    if (results.slice(2).every(r => r.status === 'fulfilled')) recordSuccess('payment_escalation')
+  } finally { recoveryRunning = false }
 }, recoveryEvery) : null
 paymentRecoveryTimer?.unref()
 /* Openfund Pay treasury watcher: discovers inbound settlement-token
    transfers without a customer-submitted hash (ADR 0046). Leased per chain,
    so a second instance never scans the same cursor concurrently. */
+let watcherScanFailed = false
 const watcherConfig = watcherSettings()
 const paymentWatcher = hasRole(region, 'payment-recovery') && watcherConfig.enabled
   ? createPaymentWatcher({ pool, chains: () => paymentChains().filter(chainReady), settle: watcherSettle({ pool }), settings: watcherConfig,
       lateGraceMinutes: Number(process.env.PURCHASE_LATE_GRACE_MINUTES ?? 60) || 0,
       log: (level, ...a) => {
         if (level !== 'error') return console.log('[payments] watcher', level, ...a)
+        watcherScanFailed = true
         recordFailure('payment_watcher_failure', { action: 'scan', error: { code: `chain ${a[0]}` } })
         /* the whole cause, secret-free (rpcErrorDetail): HTTP status, RPC code and the provider's message */
         log('error', 'payment_watcher_scan_failed', { chainId: a[0], detail: String(a[1] || 'error') })
@@ -1186,7 +1199,8 @@ let watcherRunning = false
 const paymentWatcherTimer = paymentWatcher ? setInterval(() => {
   if (watcherRunning) return
   watcherRunning = true
-  paymentWatcher.runOnce().then(r => { recordSuccess('payment_watcher'); const m = r.reduce((n, x) => n + (x.matched || 0), 0); if (m) console.log('[payments] watcher matched ' + m + ' transaction(s)') })
+  watcherScanFailed = false
+  paymentWatcher.runOnce().then(r => { finishWatcherPass(r, watcherScanFailed); const m = r.reduce((n, x) => n + (x.matched || 0), 0); if (m) console.log('[payments] watcher matched ' + m + ' transaction(s)') })
     .catch(e => recordFailure('payment_watcher_failure', { action: 'run', error: e }))
     .finally(() => { watcherRunning = false })
 }, Math.max(Number(process.env.PAYMENT_WATCHER_INTERVAL_MS) || 30_000, 1000)) : null
