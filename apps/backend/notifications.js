@@ -14,9 +14,10 @@
  *    it never calls, samples or mutates the engine or evaluation state.
  *
  * Outbound delivery is an abstraction: the built-in adapter is this in-app
- * store. External channels (email/SMS) are owner-configured infrastructure
- * that does not exist in this repository; an adapter receives the same
- * payload and MUST tolerate being absent (no-op default).
+ * store. An external adapter receives the same row and the caller's `db`
+ * (pool or open transaction) and MUST tolerate being absent (no-op default).
+ * The Telegram adapter (telegram.js, ADR 0088) queues challenge results for
+ * a linked chat inside the same transaction; it never sends from here.
  */
 import { Router } from 'express'
 
@@ -39,13 +40,13 @@ export async function notify(db, { userId, kind, payload = {}, dedupeKey = null,
      ON CONFLICT (dedupe_key) DO NOTHING RETURNING *`,
     [userId, kind, JSON.stringify(payload), dedupeKey])
   if (row) for (const adapter of adapters) {
-    try { await adapter.deliver(row) } catch { /* outbound adapters must never break the operation */ }
+    try { await adapter.deliver(row, db) } catch { /* outbound adapters must never break the operation */ }
   }
   return row ?? null
 }
 
 /** Local/no-op outbound adapter: in-app rows ARE the delivery. External
- * providers implement { name, deliver(row) } and are owner-configured. */
+ * providers implement { name, deliver(row, db) } and are owner-configured. */
 export const localNotificationAdapter = { name: 'in-app', deliver: async () => {} }
 
 const EVENT_KINDS = {

@@ -11,13 +11,15 @@
  * Limits are several of the worker's own intervals, so one slow pass does not
  * alarm: payment watcher 30 s (limit 15 min), notification relay 30 s
  * (5 min), Forex Factory calendar 15 min (45 min), chain records ~1 s
- * (10 min without a confirmation while records are due). */
+ * (10 min without a confirmation while records are due), Telegram outbox
+ * ~1 s (10 min without a sent message while messages are due). */
 
 export const WORKER_LIMITS = Object.freeze({
   paymentWatcherMs: 15 * 60_000,
   notificationRelayMs: 5 * 60_000,
   calendarMs: 45 * 60_000,
   chainRecordsMs: 10 * 60_000,
+  telegramMs: 10 * 60_000,
 })
 
 const ageAt = now => v => (v == null ? null : Math.max(0, now - new Date(v).getTime()))
@@ -71,10 +73,26 @@ export async function chainRecordsHealth(q, { now = Date.now(), limitMs = WORKER
   return { worker: 'chain_records', state, due: r.due, oldestDueAgeMs, lastConfirmedAgeMs, waitingForContract: r.waiting_for_contract, failed: r.failed }
 }
 
-/** All four, each independent: one unreadable source makes only its worker unknown. */
+/** Telegram outbox (ADR 0088): due messages must keep sending. Idle when the
+ *  channel is off or nothing is due; failed/dropped rows are counted only. */
+export async function telegramOutboxHealth(q, { now = Date.now(), limitMs = WORKER_LIMITS.telegramMs } = {}) {
+  const { rows: [r] } = await q.query(`SELECT
+      count(*) FILTER (WHERE status IN ('pending','sending') AND next_attempt_at <= now())::int AS due,
+      min(created_at) FILTER (WHERE status IN ('pending','sending') AND next_attempt_at <= now()) AS oldest_due,
+      count(*) FILTER (WHERE status = 'failed')::int AS failed,
+      max(sent_at) AS last_sent
+    FROM telegram_outbox`)
+  const age = ageAt(now)
+  const oldestDueAgeMs = age(r.oldest_due), lastSentAgeMs = age(r.last_sent)
+  const state = r.due === 0 ? 'idle'
+    : oldestDueAgeMs > limitMs && (lastSentAgeMs === null || lastSentAgeMs > limitMs) ? 'stalled' : 'running'
+  return { worker: 'telegram', state, due: r.due, oldestDueAgeMs, lastSentAgeMs, failed: r.failed }
+}
+
+/** All five, each independent: one unreadable source makes only its worker unknown. */
 export async function workerHealth(q, options = {}) {
-  const checks = [paymentWatcherHealth, notificationRelayHealth, calendarHealth, chainRecordsHealth]
-  const names = ['payment_watcher', 'notification_relay', 'calendar', 'chain_records']
+  const checks = [paymentWatcherHealth, notificationRelayHealth, calendarHealth, chainRecordsHealth, telegramOutboxHealth]
+  const names = ['payment_watcher', 'notification_relay', 'calendar', 'chain_records', 'telegram']
   const results = []
   for (const [i, check] of checks.entries()) {
     try { results.push(await check(q, options)) } catch { results.push({ worker: names[i], state: 'unknown', error: 'read_failed' }) }

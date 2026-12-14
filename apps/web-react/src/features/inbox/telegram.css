@@ -1,0 +1,25 @@
+/* Telegram notification settings and the terminal header shortcut (ADR 0088).
+   Telegram brand blue is used only for the Telegram mark and its shortcut;
+   the connect button keeps the site's .button look. */
+:root { --of-telegram: #229ed9; }
+.of-telegram-badge { display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--of-telegram); color: #fff; vertical-align: -5px; }
+.of-telegram-connect { display: inline-flex; align-items: center; gap: 8px; }
+.of-telegram-connect svg { color: var(--of-telegram); }
+.of-telegram-wait { margin-top: 10px; }
+.of-telegram-prefs { border: 0; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
+.of-telegram-prefs legend { font-weight: 600; margin-bottom: 8px; }
+.of-telegram-prefs label { display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.of-telegram-prefs .uk-checkbox { flex: none; margin-top: 3px; }
+.of-telegram-language { display: flex; align-items: center; gap: 8px; max-inline-size: 360px; margin-bottom: 12px; }
+.of-telegram-language .uk-select { flex: 1; }
+.of-telegram-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* terminal header shortcut: same footprint as the header chips, Telegram blue */
+.of-telegram-shortcut { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; box-sizing: border-box;
+  border-radius: 8px; border: 1px solid color-mix(in srgb, var(--of-telegram) 70%, transparent); background: var(--of-telegram); color: #fff;
+  margin-inline-start: 6px; transition: filter .15s ease, transform .15s ease, box-shadow .15s ease; }
+.of-telegram-shortcut:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--of-telegram) 35%, transparent); color: #fff; }
+.of-telegram-shortcut:focus-visible { outline: 2px solid var(--of-mint, var(--of-telegram)); outline-offset: 2px; }
+.of-telegram-shortcut[data-linked="true"]::after { content: ""; position: absolute; inset-block-start: -3px; inset-inline-end: -3px; inline-size: 9px; block-size: 9px;
+  border-radius: 50%; background: var(--of-mint, #3ddc97); border: 2px solid var(--of-panel, #fff); }
+@media (prefers-reduced-motion: reduce) { .of-telegram-shortcut { transition: none; } .of-telegram-shortcut:hover { transform: none; } }

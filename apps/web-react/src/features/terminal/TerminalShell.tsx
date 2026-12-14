@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import ReleaseStatus from "./ReleaseStatus";
 import { HeaderAccountSwitch, useAccounts } from "./Accounts";
+import TelegramShortcut from "../inbox/TelegramShortcut";
 import { TradingBridge } from "../../trading/TradingBridge";
 import { RainbowConnect } from "../../wallet/RainbowConnect";
 import { useSession } from "../../session/useOpenfundSession";
@@ -324,6 +325,7 @@ export default function TerminalShell({ product }: { product: Product }) {
                 query.delete("trade"); query.delete("transaction");
                 return pathname + "?" + query;
               }} />
+            {product === "prop" && <TelegramShortcut locale={locale} signedIn={session.status === "authenticated"} />}
             <div className="of-terminal-actions">
               {version}
               <SearchTrigger locale={locale} />
