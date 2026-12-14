@@ -336,6 +336,7 @@ function App() {
     return () => { active = false; clearInterval(timer); };
   }, [account, explore]);
   const chartActions = useRef<ChartActions>(null as unknown as ChartActions);
+  const connectionRevision = useRef(0);
   const scope = useRef(""),
     provider = useRef<any>(null),
     operation = useRef(false),
@@ -570,6 +571,7 @@ function App() {
     if (!id) return;
     const result = await request("/trading/state", undefined, id);
     if (scope.current !== id) return;
+    connectionRevision.current++;
     if (result.ok) {
       setState((old: any) =>
         acceptSnapshot(old, result.data) ? result.data : old,
@@ -586,12 +588,14 @@ function App() {
   useEffect(() => {
     const id = product === "prop" ? account?.id || "" : "";
     scope.current = id;
+    connectionRevision.current++;
     setState(null);
     setConnection("loading");
     setPreview(null);
     setPending(id ? read(pendingKey(id), null) : null);
     const off = bridge.onState((v: any) => {
       if (v.account !== scope.current) return;
+      connectionRevision.current++;
       setConnection(v.status);
       if (v.snapshot)
         setState((old: any) =>
@@ -887,6 +891,7 @@ function App() {
   }
   async function reconcile() {
     if (!pending || busy) return;
+    const revision = connectionRevision.current;
     const id = scope.current;
     setBusy(true);
     try {
@@ -941,6 +946,8 @@ function App() {
         confirmed = next.history.some((p: any) => pending.path.includes(p.id));
       if (scope.current !== id) return;
       setState((old: any) => acceptSnapshot(old, next) ? next : old);
+      // A newer stream or refresh result owns connection status, even without a snapshot.
+      if (revision === connectionRevision.current && acceptSnapshot(state, next)) setConnection("ready");
       if (confirmed) {
         localStorage.removeItem(pendingKey(id));
         setPending(null);

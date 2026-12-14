@@ -40,6 +40,9 @@ export const wrongNetwork = (connected: boolean, walletChain: number | undefined
 const copyText = (value: string) => { void navigator.clipboard?.writeText(value).catch(() => {}) }
 
 const WALLET_ERR: Record<string, [string, string]> = {
+  broadcast_unconfirmed: ['کیف پول تراکنش را ارسال کرد اما سرور هنوز ثبت آن را تأیید نکرده است. دوباره پرداخت نکن. هش را نگه دار و ثبت همین تراکنش را دوباره بررسی کن.', 'Your wallet sent the transaction. The server has not confirmed receipt yet. Do not pay again. Keep the hash and retry registration of this transaction.'],
+  intent_changed: ['درخواست پرداخت به‌روز شد. پیش از امضا، مبلغ و مشخصات انتقال را دوباره بررسی کن.', 'The payment request changed. Review the amount and transfer details again before signing.'],
+  intent_refresh_failed: ['امکان تأیید مبلغ فعلی نبود. صفحه را تازه کن و دوباره تلاش کن. تراکنشی ارسال نشد.', 'Could not confirm the current amount. Refresh and try again. No transfer was sent.'],
   wallet_mismatch: ['کیف پول متصل با کیف پولی که با آن وارد شده‌ای یکی نیست. به همان کیف پول برگرد.', 'The connected wallet is not the wallet you signed in with. Switch back to that wallet.'],
   method_disabled: ['پرداخت با کیف پول موقتاً غیرفعال است؛ از پرداخت دستی استفاده کن.', 'Wallet payment is temporarily disabled — use Manual Transfer.'],
   unsupported_chain: ['این شبکه برای پرداخت پیکربندی نشده است.', 'This network is not configured for payment.'],
@@ -49,8 +52,8 @@ const WALLET_ERR: Record<string, [string, string]> = {
   intent_already_submitted: ['برای این درخواست پرداخت قبلاً تراکنشی ثبت شده است.', 'A transaction was already submitted for this payment request.'],
 }
 
-export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, reviewLabel, retryLabel, onSubmitted }: {
-  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, reviewLabel: string, retryLabel: string, onSubmitted: () => void
+export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, retryLabel, onSubmitted }: {
+  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, retryLabel: string, onSubmitted: () => void
 }) {
   const { address, chainId: walletChain, isConnected } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
@@ -131,7 +134,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     if (!current.current || active.current !== context) return null
     if (!r?.ok || !r.data?.intent || !matchesIntent(r.data.intent, orderId, address, chain!.chainId, remainingUsd)) {
       setIntent(null)
-      setError(r?.data?.error ? errText(r.data.error) : t(...PAYMENT_STATUS_TEXT.requires_review))
+      setError(r?.data?.error ? errText(r.data.error) : errText('intent_refresh_failed'))
       return null
     }
     return r.data.intent
@@ -158,7 +161,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       if (!fresh) return
       if (!matchesIntent(intent, orderId, address, chain.chainId, remainingUsd) || !sameTransfer(intent, fresh)) {
         setIntent(fresh)
-        setError(reviewLabel)
+        setError(errText('intent_changed'))
         return
       }
       const hash = await writeContractAsync({ chainId: intent.chainId as PayChainId, address: intent.token, abi: erc20Abi, functionName: 'transfer', args: [intent.receiver, BigInt(intent.amountUnits)], account: address as `0x${string}`, chain: undefined })
@@ -219,7 +222,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       )}
       {sent && (
         <p className="of-checkout-status" role="status">{recorded ? t('تراکنش ارسال و ثبت شد؛ سرور اوپن‌فاند آن را مستقیماً روی بلاک‌چین بررسی می‌کند.', 'Transaction submitted and recorded — Openfund’s server is verifying it on-chain.')
-          : t(...PAYMENT_STATUS_TEXT.verification_pending)}{' '}
+          : errText('broadcast_unconfirmed')}{' '}
           {txExplorerUrl(intent?.chainId, sent) ? <a dir="ltr" href={txExplorerUrl(intent?.chainId, sent)!} target="_blank" rel="noreferrer">{recorded ? short(sent) : sent}</a> : <bdi dir="ltr">{recorded ? short(sent) : sent}</bdi>}</p>
       )}
       {sent && !recorded && <button type="button" className="uk-button uk-button-text" disabled={busy} onClick={async () => {
