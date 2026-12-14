@@ -139,7 +139,11 @@ async function whiteCanvas(page,selector,theme){
   if(bottom-top<32)return [];
   // The fixed Persian Bitpin price strip is not main paint: skip samples that land on it.
   const strip=document.querySelector('.bitpin-ticker')?.getBoundingClientRect();
-  return [top+16,(top+bottom)/2,bottom-16].filter(y=>!strip||y<strip.top||y>strip.bottom).flatMap(y=>[4,innerWidth-5].map(x=>({x:Math.round(x),y:Math.round(y)})));
+  // The hero solar scene also runs in the light theme (owner request 2026-12-13):
+  // it is decorative art over the white canvas, so samples inside it are skipped.
+  const scenes=[...document.querySelectorAll('canvas.hero-solar')].map(c=>c.getBoundingClientRect());
+  const inScene=(x,y)=>scenes.some(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);
+  return [top+16,(top+bottom)/2,bottom-16].filter(y=>!strip||y<strip.top||y>strip.bottom).flatMap(y=>[4,innerWidth-5].map(x=>({x:Math.round(x),y:Math.round(y)}))).filter(p=>!inScene(p.x,p.y));
  }));
  if(points.length){
   const png=(await page.screenshot({animations:'disabled',scale:'css'})).toString('base64');
