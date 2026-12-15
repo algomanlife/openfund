@@ -109,11 +109,11 @@
   },
   "devDependencies": {
     "axe-core": "4.14.1",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.3",
     "jsdom": "27.4.0",
     "markdownlint-cli2": "0.24.2",
     "mermaid": "12.4.1",
-    "playwright": "^1.65.2"
+    "playwright": "^1.66.0"
   },
   "overrides": {
     "markdownlint": {
