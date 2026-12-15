@@ -1,7 +1,7 @@
 # UIkit on Openfund: the page standard
 
 Openfund's website, Backstage and terminal are built on [UIkit](https://getuikit.com)
-3.25.32 (MIT, pinned in `apps/web-react/package.json`). UIkit supplies the
+3.25.33 (MIT, pinned in `apps/web-react/package.json`). UIkit supplies the
 component structure. The Openfund theme supplies every colour, radius, font and
 motion value through the existing `--ds-*` tokens, so the site keeps its look.
 Decision record: [ADR 0081](../decisions/0081-uikit-component-framework.md).
