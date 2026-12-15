@@ -78,3 +78,58 @@ test('a late paid order cannot change a partial checkout after navigation or wal
     for (const key of ['window','document','checkoutFixture','IS_REACT_ACT_ENVIRONMENT']) delete globalThis[key]
   }
 })
+
+test('wallet signs only the full current remainder after a fresh balance check', async () => {
+  const component = readFileSync(new URL('../src/features/purchase/OpenfundPay.tsx', import.meta.url), 'utf8')
+  const mocks = `
+    import {useEffect,useMemo,useRef,useState} from 'react'
+    const env = globalThis.walletFixture, chainLabel = String, DirArrow = () => null
+    const useAccount = () => ({ address:'payer', isConnected:true, chainId:1 })
+    const useSwitchChain = () => ({ switchChainAsync: async () => env.switched++ })
+    const useWriteContract = () => ({ writeContractAsync: async args => { env.writes.push(args); return 'hash' } })
+    const useReadContract = () => ({ data:env.balance, refetch: async () => ({ data:env.fresh }) })
+    const usePublicClient = () => null, formatUnits = String, erc20Abi = [], txExplorerUrl = () => null
+    const apiFetch = async () => ({ok:true,data:{intent:env.intent,orderId:'A',txHash:'hash'}})
+  `
+  const compiled = transformSync([mocks, guards, component.replace(/^import .*$/gm, '')].join('\n'), {loader:'tsx', jsx:'automatic', format:'esm'})
+  const text = compiled.code.replace(/from "(react(?:\/jsx-runtime)?)"/g, (_, name) => 'from "' + import.meta.resolve(name) + '"')
+  const dom = new JSDOM('<div id="root"></div>', {url:'https://example.test/'})
+  const env = { balance:4000000n, switched:0, writes:[], intent:{orderId:'A',id:'i',payer:'payer',chainId:2,token:'coin',receiver:'treasury',
+    amountUnits:'10000000', amount:'10', amountUsd:'10', tokenDecimals:6, expiresAt:new Date(Date.now()+60000).toISOString()} }
+  Object.assign(globalThis, { window:dom.window, document:dom.window.document, walletFixture:env, IS_REACT_ACT_ENVIRONMENT:true })
+  const root = createRoot(document.querySelector('#root'))
+  try {
+    const { WalletPayment } = await import('data:text/javascript;base64,' + Buffer.from(text).toString('base64'))
+    const render = (due='10', fa=false) => act(async () => root.render(createElement(WalletPayment, {
+      orderId:'A', remainingUsd:due, chains:[{chainId:2}], sessionWallet:'payer', t:(p,e) => fa?p:e, onSubmitted() {},
+    })))
+    const button = () => document.querySelector('.of-co-pay')
+    const click = () => act(async () => button().click())
+    await render(); await click()
+    assert.match(document.body.textContent, /full remaining amount/)
+    assert.ok(button().disabled)
+    await render('10', true)
+    assert.match(document.body.textContent, /کل مانده/)
+    for (const amount of [undefined, 10000000n, 11000000n]) {
+      env.balance = amount
+      env.fresh = amount && 4000000n
+      await render()
+      assert.equal(button().disabled, false)
+      await click()
+      assert.equal(env.writes.length, 0)
+    }
+    await render('0')
+    assert.ok(button().disabled)
+    env.intent = {...env.intent, amount:'6', amountUsd:'6', amountUnits:'6000000'}
+    env.balance = env.fresh = 6000000n
+    await render('6'); await click(); await click()
+    assert.ok(env.switched)
+    assert.deepEqual(env.writes.map(w => [w.chainId, w.address, ...w.args]), [[2,'coin','treasury',6000000n]])
+  } finally {
+    await act(async () => root.unmount())
+    dom.window.close()
+    delete globalThis.walletFixture
+    delete globalThis.document
+    delete globalThis.window
+  }
+})

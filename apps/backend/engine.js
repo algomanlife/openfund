@@ -577,7 +577,7 @@ export class Engine {
             `SELECT a.* FROM demo_accounts a
                JOIN openfund_challenges ch ON ch.demo_account_id = a.id
               WHERE a.id = $1 AND ch.user_id = $2`, [accountId, userId])).rows[0]
-        : (await c.query("SELECT * FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'", [userId])).rows[0]
+        : (await c.query("SELECT *, xmin::text AS version FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'", [userId])).rows[0]
       if (!account) { await c.query('COMMIT'); return { account: null, positions: [], orders: [], history: [] } }
       const challenge = account.account_type === 'challenge' ? await this.#challengeOfAccount(c, account.id) : null
       const positions = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open' ORDER BY opened_at DESC", [account.id])).rows
@@ -624,7 +624,7 @@ export class Engine {
           rules_version: rules.rulesVersion,
         }
       } else {
-        view.risk = await this.#sampleRisk(account.id, view.equity, c, { idle: positions.length === 0 })
+        view.risk = await this.#sampleRisk(account.id, view.equity, c, { idle: positions.length === 0, version: account.version })
       }
       return { as_of, account: view, positions: positions.map(p => this.#positionView(p)), orders, history: history.map(p => this.#positionView(p)) }
     } catch (e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
@@ -639,11 +639,11 @@ export class Engine {
     const c = await this.db.connect()
     try {
       await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY')
-      const account = (await c.query("SELECT * FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'", [userId])).rows[0]
+      const account = (await c.query("SELECT *, xmin::text AS version FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'", [userId])).rows[0]
       if (!account) { await c.query('COMMIT'); return }
       const positions = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open' ORDER BY opened_at DESC", [account.id])).rows
       await c.query('COMMIT')
-      await this.#sampleRisk(account.id, this.#accountView(account, positions, null).equity, c, { idle: positions.length === 0 })
+      await this.#sampleRisk(account.id, this.#accountView(account, positions, null).equity, c, { idle: positions.length === 0, version: account.version })
     } catch (e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
   }
 
@@ -658,7 +658,7 @@ export class Engine {
      serialized in-process so the last-write record follows commit order;
      it is only used for idle accounts and expires with the database minute
      (estimated from the database's own clock, with a safety margin). */
-  async #sampleRisk(accountId, equity, c = this.db, { idle = false } = {}) {
+  async #sampleRisk(accountId, equity, c = this.db, { idle = false, version } = {}) {
     if (equity === null) return null
     return withSampleOrder(accountId, async () => {
       const last = this.#lastSample.get(accountId)
@@ -666,7 +666,7 @@ export class Engine {
       // Lock the FK parent before the risk/sample triggers lock ownership.
       // A concurrent account deletion takes these locks in the same order.
       const {rows} = await c.query(`WITH account AS MATERIALIZED (
-        SELECT id,balance FROM demo_accounts WHERE id=$1 FOR KEY SHARE
+        SELECT id,balance FROM demo_accounts WHERE id=$1 AND xmin::text=$3 FOR SHARE
       ), r AS (INSERT INTO account_equity_risk
       (account_id,day,day_start_equity,peak_equity,last_equity)
       SELECT id,(now() AT TIME ZONE 'UTC')::date,$2,$2,$2 FROM account WHERE true
@@ -679,7 +679,7 @@ export class Engine {
         last_equity=excluded.last_equity,updated_at=now()
       RETURNING *),
       s AS (INSERT INTO account_equity_samples(account_id,sampled_at,equity,balance) SELECT id,date_trunc('minute',now()),$2,balance FROM account WHERE true ON CONFLICT DO NOTHING)
-      SELECT * FROM r`,[accountId,equity])
+      SELECT * FROM r`,[accountId,equity,version])
       const r = rows[0]
       if (!r) {
         this.#lastSample.delete(accountId)
@@ -1479,10 +1479,11 @@ export class Engine {
   async #trialBatch(ids) {
     /* one statement = one snapshot of each account with its positions */
     const read = new Map()
-    for (const { acc_id, acc_balance, acc_used, ...p } of (await this.db.query(`SELECT a.id AS acc_id, a.balance AS acc_balance, a.used_margin AS acc_used, p.*
-        FROM demo_accounts a LEFT JOIN trading_positions p ON p.account_id=a.id AND p.status='open'
+    for (const { acc_id, acc_balance, acc_used, acc_version, risk_version, ...p } of (await this.db.query(`SELECT a.id AS acc_id, a.balance AS acc_balance, a.used_margin AS acc_used, a.xmin::text AS acc_version, r.xmin::text AS risk_version, p.*
+        FROM demo_accounts a LEFT JOIN account_equity_risk r ON r.account_id=a.id
+        LEFT JOIN trading_positions p ON p.account_id=a.id AND p.status='open'
        WHERE a.id = ANY($1) AND a.account_type='free_demo'`, [ids])).rows) {
-      if (!read.has(acc_id)) read.set(acc_id, { acc: { id: acc_id, balance: acc_balance, used_margin: acc_used }, positions: [] })
+      if (!read.has(acc_id)) read.set(acc_id, { acc: { id: acc_id, acc_version, risk_version, balance: acc_balance, used_margin: acc_used }, positions: [] })
       if (p.id) read.get(acc_id).positions.push(p)
     }
     return [...read.values()].map(({ acc, positions }) => {
@@ -1499,8 +1500,13 @@ export class Engine {
     const ids = items.map(i => i.account.id)
     /* take every account's place in the sample order, then write them together */
     const before = Promise.all(ids.map(id => sampleOrder.get(id)))
-    const run = before.then(async () => (await this.db.query(`WITH v AS (SELECT * FROM unnest($1::uuid[], $2::numeric[]) AS t(id, equity)),
-      account AS MATERIALIZED (SELECT a.id, a.balance, v.equity FROM demo_accounts a JOIN v ON v.id=a.id ORDER BY a.id FOR KEY SHARE OF a SKIP LOCKED),
+    const run = before.then(async () => (await this.db.query(`WITH v AS (SELECT * FROM unnest($1::uuid[], $2::numeric[], $3::numeric[], $4::text[], $5::text[])
+        AS t(id, equity, balance, acc_version, risk_version)),
+      account AS MATERIALIZED (
+        SELECT a.id, v.balance, v.equity FROM demo_accounts a JOIN v ON v.id=a.id
+        LEFT JOIN account_equity_risk r ON r.account_id=a.id
+        WHERE a.xmin::text=v.acc_version AND r.xmin::text IS NOT DISTINCT FROM v.risk_version
+        ORDER BY a.id FOR SHARE OF a SKIP LOCKED),
       r AS (INSERT INTO account_equity_risk (account_id,day,day_start_equity,peak_equity,last_equity)
         SELECT id,(now() AT TIME ZONE 'UTC')::date,equity,equity,equity FROM account ORDER BY id
         ON CONFLICT (account_id) DO UPDATE SET
@@ -1512,7 +1518,8 @@ export class Engine {
           last_equity=excluded.last_equity,updated_at=now()
         RETURNING account_id),
       s AS (INSERT INTO account_equity_samples(account_id,sampled_at,equity,balance) SELECT id,date_trunc('minute',now()),equity,balance FROM account ORDER BY id ON CONFLICT DO NOTHING)
-      SELECT account_id FROM r`, [ids, items.map(i => i.equity)])).rows.map(r => r.account_id))
+      SELECT account_id FROM r`, [ids, items.map(i => i.equity), items.map(i => i.account.balance),
+        items.map(i => i.account.acc_version), items.map(i => i.account.risk_version)])).rows.map(r => r.account_id))
     const tail = run.then(() => {}, () => {})
     for (const id of ids) { sampleOrder.set(id, tail); this.#lastSample.delete(id) }
     try { return await run } finally { for (const id of ids) if (sampleOrder.get(id) === tail) sampleOrder.delete(id) }

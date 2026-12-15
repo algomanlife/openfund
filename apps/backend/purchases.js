@@ -175,6 +175,9 @@ export const cfg = () => {
     allowNative: !isProd() && !primary.token,
   }
 }
+export const monitoredPaymentChains = () => paymentChains().filter(c =>
+  chainReady(c) && c.token && c.rpcUrl && (!c.solana || c.receiverTokenAccount))
+
 export const chainConfig = chainId => paymentChains().find(c => c.chainId === Number(chainId) && chainReady(c)) || null
 
 /** payments are offered when at least one chain is completely configured;
@@ -678,6 +681,14 @@ export function signDepayConfiguration(json, privateKeyPem) {
 function pem(v) { return String(v || '').replace(/\\n/g, '\n') }
 
 /** background recovery: re-verify attempts stuck on a retryable condition, on their own chain */
+const recoverableEvidence = `AND a.review_status <> 'resolved'
+        AND NOT EXISTS (SELECT 1 FROM payment_transactions t WHERE t.chain_id=a.chain_id AND t.tx_hash=a.tx_hash
+          AND NOT (a.status='pending' AND t.source='watcher' AND t.status='observed'
+            AND t.match_status='unmatched' AND t.review_status='none' AND t.purchase_order_id IS NULL
+            AND NOT EXISTS (SELECT 1 FROM payment_allocations x WHERE x.transaction_id=t.id)
+            AND NOT EXISTS (SELECT 1 FROM payment_attempts b WHERE b.chain_id=a.chain_id AND b.tx_hash=a.tx_hash AND b.purchase_order_id<>a.purchase_order_id)
+            AND NOT EXISTS (SELECT 1 FROM payment_intents i WHERE i.chain_id=a.chain_id AND i.tx_hash=a.tx_hash AND i.purchase_order_id<>a.purchase_order_id)))`
+
 export async function recoverPendingPayments({ pool, verifier = defaultPaymentVerifier(), limit = 20, minAgeSeconds = 45, log = () => {} }) {
   // Repair pre-atomic handoffs. Only submitted evidence enters verification,
   // never a credit. Terminal attempts and operator decisions stay untouched.
@@ -697,6 +708,7 @@ export async function recoverPendingPayments({ pool, verifier = defaultPaymentVe
        JOIN purchase_orders o ON o.id = a.purchase_order_id
        JOIN openfund_users u ON u.id = a.user_id
       WHERE a.status='pending' AND a.retryable
+        ${recoverableEvidence}
         AND a.first_seen_at > now() - interval '24 hours'
         AND a.last_attempt_at < now() - make_interval(secs => $2 * LEAST(8, GREATEST(1, a.attempts)))
         AND o.status IN ('pending','expired') AND o.payment_required
@@ -732,7 +744,7 @@ export async function recoverPendingPayments({ pool, verifier = defaultPaymentVe
  * operator's "Reverify": a short payment is recorded as a partial payment, a
  * payment for an expired order as reviewable late evidence, and anything else
  * keeps the precise reason an operator acts on. Nothing is force-confirmed,
- * and a transaction already in the ledger is never touched again.
+ * and only unallocated, unclaimed watcher observations can re-enter verification.
  */
 export async function reconcileStrandedPayments({ pool, verifier = defaultPaymentVerifier(), limit = 20, log = () => {} }) {
   const { rows } = await pool.query(
@@ -743,7 +755,7 @@ export async function reconcileStrandedPayments({ pool, verifier = defaultPaymen
       WHERE ((a.status='rejected' AND a.error_code='insufficient_amount')
           OR (a.status='pending' AND a.retryable AND a.first_seen_at <= now() - interval '24 hours'))
         AND o.status IN ('pending','expired') AND o.payment_required
-        AND NOT EXISTS (SELECT 1 FROM payment_transactions t WHERE t.chain_id=a.chain_id AND t.tx_hash=a.tx_hash)
+        ${recoverableEvidence}
         AND a.last_attempt_at < now() - interval '5 minutes'
         AND NOT (a.detail ? 'reconciledStranded')
       ORDER BY a.last_attempt_at, a.id LIMIT $1 FOR UPDATE OF a SKIP LOCKED

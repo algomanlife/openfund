@@ -23,7 +23,7 @@
  * the original Gains-only one (MARKET_PRICE_SOURCE=gains).
  */
 import WebSocket from 'ws'
-import { isUsable } from '../../packages/open-oracle/src/service.mjs'
+import { gainsInventory, isUsable } from '../../packages/open-oracle/src/service.mjs'
 
 const API = 'https://api.gains.trade/v1/arbitrum'
 const WSS = 'wss://api.gains.trade/v1/arbitrum/ws'
@@ -92,12 +92,8 @@ export class MarketData {
     if (!Array.isArray(j.data) || !j.data.length) throw new Error('invalid_market_schema')
     if (this.stopped) return
     // /markets is an unpaginated snapshot. Never commit a partial page or malformed row.
-    const next = new Map()
-    for (const m of j.data) {
-      if (!m || typeof m.symbol !== 'string' || !m.symbol.trim() || next.has(m.symbol) ||
-          typeof m.isOpen !== 'boolean') throw new Error('invalid_market_schema')
-      next.set(m.symbol, m)
-    }
+    const next = gainsInventory(j.data)
+    if (!next) throw new Error('invalid_market_schema')
     if (j.partial || j.hasMore || j.nextCursor || j.meta?.hasMore ||
         Number(j.total ?? j.meta?.total ?? next.size) !== next.size) throw new Error('incomplete_market_catalog')
     // Existing positions wait for a relisting and a fresh quote. Never synthesize an exit.

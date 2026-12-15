@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createSiweMessage } from "viem/siwe";
 import { getAddress, stringToHex } from "viem";
-import { acceptSnapshot, retryDelay, cancellationOutcome, instrumentPrice } from "../electron/policy.mjs";
+import { acceptSnapshot, retryDelay, cancellationOutcome, closedProtectionTarget, instrumentPrice } from "../electron/policy.mjs";
 import {
   canSimulateTrade,
   perpetualAccount,
@@ -897,6 +897,7 @@ function App() {
     try {
       const cancelId = /^\/trading\/orders\/([a-f0-9-]{36})\/cancel$/.exec(pending.path)?.[1];
       let outcome = null;
+      let exitReason = null;
       if (pending.account !== id || account?.id !== id ||
           (pending.tradingAccountId && pending.tradingAccountId !== (account.tradingAccountId ?? id))) return;
       if (cancelId) {
@@ -936,7 +937,10 @@ function App() {
           }
         }
       } else if (pending.path.endsWith("/protection")) {
-        const p = next.positions.find((p: any) => pending.path.includes(p.id));
+        const positionId = /^\/trading\/positions\/([a-f0-9-]{36})\/protection$/.exec(pending.path)?.[1];
+        const tradingId = account.type === "challenge" ? account.tradingAccountId : id;
+        if (!positionId || !tradingId || next.account?.id !== tradingId || !acceptSnapshot(state, next)) return;
+        const p = next.positions.find((p: any) => p.id === positionId);
         confirmed =
           !!p &&
           ["sl", "tp"].every((k) =>
@@ -944,6 +948,12 @@ function App() {
               ? pending.body[k] == null
               : Number(p[k + "_price"]) === Number(pending.body[k]),
           );
+        if (!p) {
+          const detail = await request("/products/prop/trades/" + positionId, undefined, id);
+          if (detail.ok) exitReason = closedProtectionTarget(detail.data?.trade, positionId, tradingId);
+          confirmed = !!exitReason;
+        }
+        if (revision !== connectionRevision.current || read<any>(pendingKey(id), null)?.key !== pending.key) return;
       } else if (pending.path.endsWith("/close"))
         confirmed = next.history.some((p: any) => pending.path.includes(p.id));
       if (scope.current !== id) return;
@@ -953,6 +963,10 @@ function App() {
       if (confirmed) {
         localStorage.removeItem(pendingKey(id));
         setPending(null);
+        if (exitReason) {
+          setNotice(t("Position closed. Exit reason", "موقعیت بسته شد. دلیل خروج") + " · " + exitReason);
+          return;
+        }
         if (outcome === "filled") {
           setNotice(t("Order filled before cancellation.", "سفارش پیش از لغو اجرا شد."));
           return;

@@ -3,6 +3,7 @@
  "_note": "Machine-drafted by an AI agent for Open Trade 0.0.3. Not loaded at runtime. A fluent reviewer moves approved entries into ../reviewed/zh-CN.json (AGENTS.md: no machine translations are published).",
  "strings": {
   "Cannot save operation. Nothing was sent.": "无法保存操作。未发送任何请求。",
+  "Position closed. Exit reason": "仓位已关闭。平仓原因",
   "Order filled before cancellation.": "订单在取消前已成交。",
   "Order rejected.": "订单已被拒绝。",
   "The workspace could not render. Restart the application to recover.": "工作区无法显示。请重新启动应用程序以恢复。",

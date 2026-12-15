@@ -56,6 +56,17 @@ export function isUsable(record, now = Date.now(), maxAgeMs = 5000) {
 const lean = ({ raw, ...observation }) => observation;
 const positiveString = value => { if (value === null || value === undefined) return null; const s = String(value); try { return decimal(s) > 0n ? s : null; } catch { return null; } };
 
+export function gainsInventory(markets) {
+  if (!Array.isArray(markets) || !markets.length) return null;
+  const rows = new Map();
+  for (const m of markets) {
+    if (typeof m?.symbol !== 'string' || !m.symbol.trim() || rows.has(m.symbol) ||
+        typeof m.base !== 'string' || !m.base.trim() || typeof m.isOpen !== 'boolean') return null;
+    rows.set(m.symbol, { ...m, base: m.base.trim() });
+  }
+  return rows;
+}
+
 export class OpenOracleService {
   constructor({ adapters = {}, config = SERVICE_CONFIG, now = Date.now, evaluateMs = 1000, minEvaluateGapMs = 200,
     pollMs = { gains: 2000, hyperliquid: 3000, gmx: 2000, dydx: 3000, lighter: 6000 }, rediscoverMs = 600000, gmxNetwork = 'arbitrum',
@@ -76,9 +87,10 @@ export class OpenOracleService {
   /* ---------------- Gains input ---------------- */
   /** Accepts raw Gains catalog rows ({symbol, base, quote, group, isOpen}). */
   setGainsCatalog(markets) {
+    const inventory = gainsInventory(markets);
+    if (!inventory) return;
     const next = new Map();
-    for (const m of markets) {
-      if (!m || typeof m.symbol !== 'string' || !m.symbol || typeof m.base !== 'string') continue;
+    for (const m of inventory.values()) {
       next.set(m.symbol, { sourceMarketId: m.symbol, symbol: m.symbol, baseAsset: m.base, unit: m.base,
         quoteAsset: m.quote ?? (m.symbol.includes('/') ? m.symbol.split('/')[1] : null), assetClass: m.group ?? m.category ?? 'UNKNOWN',
         instrumentType: 'REFERENCE', priceDecimals: 24, marketHours: null,
@@ -86,7 +98,6 @@ export class OpenOracleService {
         semantics: 'UNDERLYING_REFERENCE', identityEvidence: 'Gains market catalog base/quote; source-scoped identity only' });
     }
     const changed = next.size !== this.catalog.size || [...next.keys()].some(k => !this.catalog.has(k));
-    if (next.size !== markets.length || !next.size) return;
     const removed = [...this.catalog.keys()].filter(symbol => !next.has(symbol));
     for (const symbol of next.keys()) {
       if (this.retired.get(symbol) === Infinity) this.retired.set(symbol, this.now());

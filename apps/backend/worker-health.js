@@ -25,15 +25,18 @@ export const WORKER_LIMITS = Object.freeze({
 const ageAt = now => v => (v == null ? null : Math.max(0, now - new Date(v).getTime()))
 
 /** Payment watcher: every cursor must have a recent success and no newer error. */
-export async function paymentWatcherHealth(q, { now = Date.now(), limitMs = WORKER_LIMITS.paymentWatcherMs } = {}) {
+export async function paymentWatcherHealth(q, { chains, now = Date.now(), limitMs = WORKER_LIMITS.paymentWatcherMs } = {}) {
   const age = ageAt(now)
-  const { rows } = await q.query(`SELECT chain_id, last_success_at, last_error_at FROM payment_monitor_cursors`)
+  const { rows: recorded } = await q.query(`SELECT chain_id, receiver, token_address, last_success_at, last_error_at FROM payment_monitor_cursors`)
+  const rows = chains ? chains.map(c => recorded.find(r => Number(r.chain_id) === c.chainId &&
+    r.receiver === c.receiver && r.token_address === c.token) ?? {}) : recorded
+  if (chains && !rows.length) return { worker: 'payment_watcher', state: 'idle', cursors: 0, oldestSuccessAgeMs: null }
   if (!rows.length) return { worker: 'payment_watcher', state: 'unknown', cursors: 0, oldestSuccessAgeMs: null }
   const ages = rows.map(r => age(r.last_success_at))
   const failing = rows.some(r => r.last_error_at && (!r.last_success_at || new Date(r.last_error_at) > new Date(r.last_success_at)))
   const oldest = ages.some(a => a === null) ? null : Math.max(...ages)
   return { worker: 'payment_watcher', cursors: rows.length, oldestSuccessAgeMs: oldest, failing,
-    state: oldest === null ? 'unknown' : oldest > limitMs || failing ? 'stale' : 'running' }
+    state: failing || (chains && oldest === null) ? 'stale' : oldest === null ? 'unknown' : oldest > limitMs ? 'stale' : 'running' }
 }
 
 /** Notification relay: it writes its cursor row on every pass, with or without new events. */

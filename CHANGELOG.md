@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reject malformed payment logs, report missing watcher coverage, preserve scan ranges on RPC denials and recover eligible unallocated observations after 24 hours.
+- Check the full wallet remainder before signing and reconcile desktop protection replies against closed trades.
+- Validate the market inventory before retiring prices and resample trial accounts changed during valuation.
+
 - Resolve crossed protections before edits and forced exits. Bind order retries and scoped writes to the selected trading account. Surface failed settlement passes.
 - Keep wallet verification recoverable across a server restart, preserve confirmed attempts and isolate checkout state during order changes.
 - Reconcile desktop cancellations with the mapped trading ID. Retire removed Oracle prices across streams and sample tournament equity from one database snapshot.

@@ -74,7 +74,7 @@ function fakeChain(chainId, { token, treasury, decimals }) {
       const out = []
       for (const t of txs.values()) {
         if (t.block < BigInt(fromBlock) || t.block > BigInt(toBlock) || t.block > head) continue
-        for (const l of t.logs) if (lc(l.address) === lc(address) && lc(l.topics[2]) === lc(topics[2])) out.push({ ...l, blockHash: blockHash(t.block) })
+        for (const l of t.logs) if (lc(l.address) === lc(address) && lc(l.topics[2]) === lc(topics[2])) out.push({ ...l, blockNumber: '0x' + t.block.toString(16), data: '0x' + l.data.slice(2).padStart(64, '0'), blockHash: blockHash(t.block) })
       }
       return out
     },
@@ -869,4 +869,71 @@ test('a verifier process exiting before its RPC response leaves durable work for
   assert.equal(await challenges(o.id), 1)
   assert.equal(await invoices(o.id), 1)
   assert.equal(await n('SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1', [o.id]), 1)
+})
+
+test('watcher fails closed on denials and malformed segments and retries the original range', async () => {
+  const chain = { chainId: 8453, receiver: addr(), token: addr(), rpcUrl: 'fake', watchFromBlock: 1 }
+  let result, calls = [], offline = true
+  const client = {
+    getBlockNumber: async () => { if (offline) throw new Error('offline'); return 500n },
+    request: async ({ params }) => { calls.push(params[0]); return result() },
+  }
+  const w = watcher({ chains: () => [chain], clientFactory: () => client })
+  const cursor = () => one('SELECT * FROM payment_monitor_cursors WHERE receiver=$1', [chain.receiver])
+  await w.runOnce()
+  assert.ok((await cursor())?.last_error_at)
+  assert.equal((await cursor()).last_block, null)
+  offline = false
+  for (const cause of [{ status: 429, message: 'Monthly capacity limit exceeded' }, { code: -32600, message: 'network is not enabled' }]) {
+    calls = []
+    result = () => { throw Object.assign(new Error('block range'), { cause }) }
+    await w.runOnce()
+    assert.equal(calls.length, 1)
+    assert.equal(calls[0].toBlock, '0x1f3')
+    assert.equal((await w.runOnce({ scheduled: true }))[0].skipped, 'backoff')
+    assert.equal(calls.length, 1)
+  }
+  const known = hash()
+  await pool.query(`INSERT INTO payment_transactions(chain_id,tx_hash,token_address,to_address,block_number,status,source)
+    VALUES(8453,$1,$2,$3,1,'observed','watcher')`, [known,chain.token,chain.receiver])
+  const observed = async () => (await one('SELECT status FROM payment_transactions WHERE tx_hash=$1', [known])).status
+  for (const bad of [null, {}, [null], [{ removed: true }]]) {
+    calls = []
+    result = () => calls.length === 1 ? [] : bad
+    assert.match((await w.runOnce())[0].error, /invalid_getLogs/)
+    assert.equal((await cursor()).last_block, '0')
+    assert.equal(await observed(), 'observed')
+  }
+  result = () => []
+  await w.runOnce()
+  assert.equal(await observed(), 'reorged')
+  assert.equal((await cursor()).last_block, '500')
+  assert.equal((await cursor()).last_error, null)
+})
+
+test('competing sweeps recover a day-old unallocated watcher observation once', async () => {
+  const c = await customer(), o = await order(c)
+  const tx = BASE.transfer({ from: c.wallet, units: u6(10.8) })
+  await pool.query(`INSERT INTO payment_attempts (purchase_order_id,user_id,chain_id,tx_hash,retryable,first_seen_at,last_attempt_at)
+    VALUES ($1,$2,8453,$3,true,now()-interval '24 hours',now()-interval '10 minutes')`, [o.id,c.userId,tx])
+  await pool.query(`INSERT INTO payment_transactions(chain_id,tx_hash,status,source) VALUES (8453,$1,'observed','watcher')`, [tx])
+  await Promise.all([1,2].map(() => reconcileStrandedPayments({ pool, verifier })))
+  assert.equal(await challenges(o.id), 1)
+  assert.equal(await n('SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1', [o.id]), 1)
+})
+
+test('neither recovery sweep credits held, reorged or ignored watcher evidence', async () => {
+  for (const [status, match, review] of [['observed','ambiguous','open'], ['reorged','unmatched','none'], ['observed','ignored','resolved']]) {
+    const c = await customer(), o = await order(c)
+    const tx = BASE.transfer({ from: c.wallet, units: u6(10.8) })
+    await pool.query(`INSERT INTO payment_attempts (purchase_order_id,user_id,chain_id,tx_hash,retryable,first_seen_at,last_attempt_at)
+      VALUES ($1,$2,8453,$3,true,now()-interval '23 hours',now()-interval '10 minutes')`, [o.id,c.userId,tx])
+    await pool.query(`INSERT INTO payment_transactions(chain_id,tx_hash,status,source,match_status,review_status)
+      VALUES (8453,$1,$2,'watcher',$3,$4)`, [tx,status,match,review])
+    await recoverPendingPayments({ pool, verifier })
+    await pool.query("UPDATE payment_attempts SET first_seen_at=now()-interval '25 hours' WHERE tx_hash=$1", [tx])
+    await reconcileStrandedPayments({ pool, verifier })
+    assert.equal(await challenges(o.id), 0)
+    assert.equal(await n('SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1', [o.id]), 0)
+  }
 })

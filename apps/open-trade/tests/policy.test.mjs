@@ -87,3 +87,13 @@ test("challenge recovery distinguishes selection and trading IDs across restart"
   assert.equal(cancellationOutcome(row, "o", { ...selection, tradingAccountId: null }), null);
   assert.equal(cancellationOutcome(row, "o", { type: "free_trial", id: "demo" }), "cancelled");
 });
+
+test("a protection reply can be resolved by an exact closed trade only", async () => {
+  const { closedProtectionTarget } = await import("../electron/policy.mjs");
+  for (const ofExitReason of ["sl", "tp", "manual"]) {
+    const trade = { ofExitReason, ofClosedAt: new Date().toISOString(), ofPositionId: "p", accountId: "a", ofStatus: "closed" };
+    assert.equal(closedProtectionTarget(trade, "p", "a"), ofExitReason);
+    for (const invalid of [null, { ...trade, accountId: "b" }, { ...trade, ofPositionId: "q" }, { ...trade, ofStatus: "open" }])
+      assert.equal(closedProtectionTarget(invalid, "p", "a"), null);
+  }
+});

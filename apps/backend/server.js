@@ -34,7 +34,7 @@ import { Engine } from './engine.js'
 import { Portfolio } from './portfolio.js'
 import { productRoutes } from './products.js'
 import { accountDirectory } from './accounts.js'
-import { purchaseRoutes, cfg as purchaseConfig, confirmPurchase, defaultPaymentVerifier, recoverPendingPayments, reconcileStrandedPayments, paymentReadinessReport, paymentChains, chainReady, watcherSettle, DEPAY_SIGNED_PATHS } from './purchases.js'
+import { purchaseRoutes, cfg as purchaseConfig, confirmPurchase, defaultPaymentVerifier, recoverPendingPayments, reconcileStrandedPayments, paymentReadinessReport, paymentChains, monitoredPaymentChains, watcherSettle, DEPAY_SIGNED_PATHS } from './purchases.js'
 import { createPaymentWatcher, escalatePendingPayments, reviewOverduePartialOrders, watcherSettings } from './payment-watcher.js'
 import { backstageReads } from './backstage-reads.js'
 import { adminRoutes } from './admin.js'
@@ -1206,7 +1206,7 @@ paymentRecoveryTimer?.unref()
 let watcherScanFailed = false
 const watcherConfig = watcherSettings()
 const paymentWatcher = hasRole(region, 'payment-recovery') && watcherConfig.enabled
-  ? createPaymentWatcher({ pool, chains: () => paymentChains().filter(chainReady), settle: watcherSettle({ pool }), settings: watcherConfig,
+  ? createPaymentWatcher({ pool, chains: monitoredPaymentChains, settle: watcherSettle({ pool }), settings: watcherConfig,
       lateGraceMinutes: Number(process.env.PURCHASE_LATE_GRACE_MINUTES ?? 60) || 0,
       log: (level, ...a) => {
         if (level !== 'error') return console.log('[payments] watcher', level, ...a)
@@ -1221,7 +1221,7 @@ const paymentWatcherTimer = paymentWatcher ? setInterval(() => {
   if (watcherRunning) return
   watcherRunning = true
   watcherScanFailed = false
-  paymentWatcher.runOnce().then(r => { finishWatcherPass(r, watcherScanFailed); const m = r.reduce((n, x) => n + (x.matched || 0), 0); if (m) console.log('[payments] watcher matched ' + m + ' transaction(s)') })
+  paymentWatcher.runOnce({ scheduled: true }).then(r => { finishWatcherPass(r, watcherScanFailed); const m = r.reduce((n, x) => n + (x.matched || 0), 0); if (m) console.log('[payments] watcher matched ' + m + ' transaction(s)') })
     .catch(e => recordFailure('payment_watcher_failure', { action: 'run', error: e }))
     .finally(() => { watcherRunning = false })
 }, Math.max(Number(process.env.PAYMENT_WATCHER_INTERVAL_MS) || 30_000, 1000)) : null
@@ -1304,8 +1304,8 @@ const statusProbes = {}
   }
   if (paymentWatcher) statusProbes['payment-monitor'] = async () => {
     if (!warm()) return null
-    const h = await paymentWatcherHealth(pool)
-    return h.state === 'running' ? { state: 'up' } : h.state === 'unknown' ? null : { state: 'down', reason: h.failing ? 'failing' : 'stale' }
+    const h = await paymentWatcherHealth(pool, { chains: monitoredPaymentChains() })
+    return h.state === 'running' ? { state: 'up' } : h.state === 'idle' ? null : { state: 'down', reason: h.failing ? 'failing' : 'stale' }
   }
 }
 /* outside checks: Backstage (Frankfurt) and the status probe service (Ohio, ADR 0086) */

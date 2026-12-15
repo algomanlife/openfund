@@ -16,9 +16,9 @@ import { Router } from 'express'
 import { adminAuth, adminActor } from './admin.js'
 import { requireStepUp } from './admin-auth.js'
 import { financialAudit } from './financial-audit.js'
-import { verifyAndConfirm, chainConfig } from './purchases.js'
+import { verifyAndConfirm, chainConfig, monitoredPaymentChains } from './purchases.js'
 import { orderLedger, paymentMethodSettings, setPaymentMethod, formatMicros, formatUnits, paymentEvent, unitsToMicros } from './payment-ledger.js'
-import { paymentMetrics } from './payment-watcher.js'
+import { paymentMetrics, watcherSettings } from './payment-watcher.js'
 import { workerHealth, workerAlerts } from './worker-health.js'
 import { chainRecordsConfig } from './chain-records.js'
 import { normalizeTxId, SOLANA_CHAIN_ID } from './payment-verification.js'
@@ -84,11 +84,12 @@ export function paymentAdminRoutes({ pool, verifier, refundVerifier = defaultRef
   const txView = t => ({ ...t, amount: formatUnits(t.amount_units, t.token_decimals), usd: t.usd_micros == null ? null : formatMicros(t.usd_micros) })
 
   router.get('/overview', wrap(async (req, res) => {
-    const metrics = await paymentMetrics(pool)
+    const chains = watcherSettings().enabled ? monitoredPaymentChains() : []
+    const metrics = await paymentMetrics(pool, chains)
     const { rows: [rej] } = await pool.query(`SELECT count(*)::int AS rejected FROM payment_attempts WHERE status='rejected'`)
     /* OPS N4: stopped workers and queues that do not drain, as in-app alerts */
     const cfg = chainRecordsConfig()
-    const workers = await workerHealth(pool, { kinds: ['certificate', 'certificate_status', 'trade',
+    const workers = await workerHealth(pool, { chains, kinds: ['certificate', 'certificate_status', 'trade',
       ...(cfg.imageAddress ? ['certificate_image'] : []), ...(cfg.accountAddress ? ['account'] : [])] })
     res.json({ ...metrics, alerts: [...metrics.alerts, ...workerAlerts(workers)], workers, rejectedAttempts: rej.rejected, methods: await paymentMethodSettings(pool) })
   }))

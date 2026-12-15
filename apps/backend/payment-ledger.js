@@ -187,6 +187,17 @@ export async function settleVerifiedPaymentTx(client, { orderId, userId = null, 
       invoiceNumber: inv?.number ?? null, challengeId: ch?.id ?? null, ...summarize(order, totals) }
   }
 
+  // A hold or conflicting claim may have arrived while the recovery RPC was in flight.
+  if (source === 'recovery' && tx.source === 'watcher') {
+    if (tx.status !== 'observed' || tx.match_status !== 'unmatched' || tx.review_status !== 'none' || tx.purchase_order_id)
+      throw fail(409, 'payment_review_required')
+    const conflict = await client.query(`SELECT 1 FROM payment_attempts WHERE chain_id=$1 AND tx_hash=$2
+        AND (purchase_order_id<>$3 OR review_status='resolved' OR status<>'pending')
+      UNION ALL SELECT 1 FROM payment_intents WHERE chain_id=$1 AND tx_hash=$2 AND purchase_order_id<>$3 LIMIT 1`,
+      [chainId, txHash, orderId])
+    if (conflict.rowCount) throw fail(409, 'payment_review_required')
+  }
+
   tx = (await client.query(
     `UPDATE payment_transactions SET token_address=$2, token_decimals=$3, from_address=$4, to_address=$5, amount_units=$6, usd_micros=$7,
             block_number=$8, block_hash=$9, block_time=$10, confirmations=$11, status='verified', verification_code=NULL,
