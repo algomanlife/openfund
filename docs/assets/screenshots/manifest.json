@@ -7662,6 +7662,90 @@
       "capturedAt": "2026-12-02T11:26:59.424763+00:00",
       "state": "Persian Smart contracts hero, light theme (RTL), with the OPS S1 state badge \"Arbitrum Sepolia\" and its note; local chain recording disabled. Local production build of branch agent/claude/ops-s1 (based on 1baefe20) served by the Openfund backend with a disposable PostgreSQL database; colour scheme light.",
       "sha256": "95de00b168b6de9512629a734948f4ac959a19d8fe3d31a89df065ac63b54749"
+    },
+    {
+      "file": "telegram-header-before-fa-dark-1920.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. Before: 32 px solid Telegram-blue icon button beside the account switch. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "23898123e092796c18c8644942fe1ba05c0771222a170defd643a356975fb125"
+    },
+    {
+      "file": "telegram-header-after-fa-dark-1920.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. After: account-switch chip in Telegram blue with the label; full tabs still fit. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "1c0ad797a2b3a98de9562092218d919de6d129a16281b63c9d88bd735e397e56"
+    },
+    {
+      "file": "telegram-header-before-fa-light-1920.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. Before, light theme. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "859cd7dc0ef4f327a400955bd58e84efbbe6c73be13bcafce456d02ad59f13b6"
+    },
+    {
+      "file": "telegram-header-after-fa-light-1920.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. After, light theme. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "e45d8c581e0a507986cc041ec031bc95f349bbdeea669928ca51a4162bb80b46"
+    },
+    {
+      "file": "telegram-header-after-fa-dark-1440.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. After: label folds to the icon chip so the Persian tabs keep their row. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "517a111ae8f1cfcb393aa4219dcf1fb85b8227113e1520cd263875d517dbf549"
+    },
+    {
+      "file": "telegram-header-after-en-1440.png",
+      "route": "/en/prop/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. After, English: tabs collapse into Menu as before, so the label has room. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "f63d7307462f728a9c39e7418eb955250c12d093a830f6c7a3ba99a34aff06c2"
+    },
+    {
+      "file": "telegram-header-after-fa-dark-390.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "Disposable generated wallet; real local SIWE against a disposable PostgreSQL database; fake Telegram bot settings (no Telegram call)",
+      "capturedAt": "2026-12-15T15:13:41.909459+00:00",
+      "state": "Terminal header strip. After, mobile: icon chip at the account switch height. Synthetic free-trial account, not a personal wallet.",
+      "sha256": "4a0e40abd7c82096bfec518b8ce437dad19b1a1ef43a72b65a6dc6e6066cd0ad"
     }
   ],
   "finalIntegration": {

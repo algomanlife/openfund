@@ -14,12 +14,24 @@
 .of-telegram-language .uk-select { flex: 1; }
 .of-telegram-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* terminal header shortcut: same footprint as the header chips, Telegram blue */
-.of-telegram-shortcut { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; box-sizing: border-box;
-  border-radius: 8px; border: 1px solid color-mix(in srgb, var(--of-telegram) 70%, transparent); background: var(--of-telegram); color: #fff;
-  margin-inline-start: 6px; transition: filter .15s ease, transform .15s ease, box-shadow .15s ease; }
-.of-telegram-shortcut:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--of-telegram) 35%, transparent); color: #fff; }
-.of-telegram-shortcut:focus-visible { outline: 2px solid var(--of-mint, var(--of-telegram)); outline-offset: 2px; }
-.of-telegram-shortcut[data-linked="true"]::after { content: ""; position: absolute; inset-block-start: -3px; inset-inline-end: -3px; inline-size: 9px; block-size: 9px;
-  border-radius: 50%; background: var(--of-mint, #3ddc97); border: 2px solid var(--of-panel, #fff); }
-@media (prefers-reduced-motion: reduce) { .of-telegram-shortcut { transition: none; } .of-telegram-shortcut:hover { transform: none; } }
+/* Header shortcut: reuses the account switch chip (.of-account-switch-trigger,
+   .of-account-glyph); only the tint changes from mint to Telegram blue. */
+.of-terminal-compact .of-account-switch-trigger.of-telegram-shortcut { position: relative; inline-size: auto; flex: none; margin-inline-start: 6px;
+  background: color-mix(in srgb, var(--of-telegram) 8%, transparent); border-color: color-mix(in srgb, var(--of-telegram) 45%, var(--of-line));
+  color: var(--of-ink, inherit); text-decoration: none; }
+.of-terminal-compact .of-account-switch-trigger.of-telegram-shortcut:hover { border-color: var(--of-telegram); background: color-mix(in srgb, var(--of-telegram) 14%, transparent); color: var(--of-ink, inherit); text-decoration: none; }
+.of-terminal-compact .of-account-switch-trigger.of-telegram-shortcut:focus-visible { outline-color: var(--of-telegram); }
+.of-terminal-compact .of-telegram-shortcut .of-telegram-glyph { color: var(--of-telegram); background: color-mix(in srgb, var(--of-telegram) 14%, transparent);
+  border-color: color-mix(in srgb, var(--of-telegram) 35%, transparent); }
+.of-terminal-compact .of-telegram-shortcut .of-telegram-glyph svg { inline-size: 14px; block-size: 14px; fill: currentColor; stroke: none; }
+.of-terminal-compact .of-telegram-shortcut .of-telegram-shortcut-text { font-weight: 600; }
+.of-telegram-shortcut[data-linked="true"]::after { content: ""; position: absolute; inset-block-start: -3px; inset-inline-end: -3px; inline-size: 8px; block-size: 8px;
+  border-radius: 50%; background: var(--of-mint, #3ddc97); border: 2px solid var(--of-bg, var(--of-panel, #fff)); }
+/* Icon only when the header row has no room for the label (TerminalShell adds
+   .of-header-chips-folded before it collapses the tabs) and on narrow headers. */
+.of-terminal-compact.of-header-chips-folded a.of-account-switch-trigger.of-telegram-shortcut { inline-size: 32px; padding: 0; justify-content: center; }
+.of-terminal-compact.of-header-chips-folded .of-telegram-shortcut .of-telegram-shortcut-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .of-terminal-compact a.of-account-switch-trigger.of-telegram-shortcut { inline-size: 32px; padding: 0; justify-content: center; }
+  .of-terminal-compact .of-telegram-shortcut .of-telegram-shortcut-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
