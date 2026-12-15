@@ -149,6 +149,32 @@ const pendingKey = id => `of.checkout.pending.${id}`
     addEventListener('eip6963:requestProvider', announce); announce()
   }, wallet.address)
   await context.route('http://localhost:8055/**', route => route.abort())
+  // Wagmi reads balances through the public transport, independently of the injected signer.
+  const { encodeFunctionData, encodeFunctionResult, decodeFunctionData, erc20Abi, multicall3Abi, toHex } = req('viem')
+  const balanceCall = encodeFunctionData({ abi: erc20Abi, functionName: 'balanceOf', args: [wallet.address] })
+  const funded = toHex(10000n * 1000000n, { size: 32 })
+  let reads = 0
+  const balanceOf = (token, data) => {
+    if (token?.toLowerCase() !== TOKEN || data !== balanceCall) return null
+    reads++
+    return funded
+  }
+  const { arbitrum } = req('viem/chains')
+  await context.route(arbitrum.rpcUrls.default.http[0], async route => {
+    const { method, params, id } = route.request().postDataJSON()
+    const call = params?.[0]
+    let result = method === 'eth_estimateGas' ? '0x10000' : '0x1'
+    if (method === 'eth_call') {
+      if (call.data.startsWith('0x82ad56cb')) {
+        const { args: [calls] } = decodeFunctionData({ abi: multicall3Abi, data: call.data })
+        result = encodeFunctionResult({ abi: multicall3Abi, functionName: 'aggregate3', result: calls.map(c => {
+          const value = balanceOf(c.target, c.callData)
+          return { success: !!value, returnData: value || '0x' }
+        }) })
+      } else result = balanceOf(call.to, call.data) || '0x'
+    }
+    await route.fulfill({ json: { jsonrpc: '2.0', id, result } })
+  })
 
   try {
     const plans = await (await fetch(API + '/purchases/plans')).json()
@@ -179,6 +205,7 @@ const pendingKey = id => `of.checkout.pending.${id}`
     await context.route('**/purchases/intents/*/submit', route => blockSubmit ? route.abort('internetdisconnected') : route.continue())
     await payButton.click()
     await page.waitForFunction(k => !!localStorage.getItem(k), pendingKey(orderId), { timeout: 15000 })
+    check('the wallet balance was verified before signing', reads > 0)
     const saved = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), pendingKey(orderId))
     check('the wallet hash is saved before the server is told', /^0x[0-9a-f]{64}$/.test(saved?.txHash || ''), JSON.stringify(saved))
     const attempts = async () => ((await call(page, `/purchases/orders/${orderId}/attempts`)).data?.attempts || [])

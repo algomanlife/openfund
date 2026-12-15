@@ -212,3 +212,10 @@ export function instrumentPrice(value, precision) {
     return n.toLocaleString("en-US", { maximumSignificantDigits: 15 });
   return n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
+
+export function closedProtectionTarget(trade, positionId, tradingId) {
+  if (!tradingId || trade?.accountId !== tradingId || trade.ofPositionId !== positionId ||
+      !["closed", "liquidated"].includes(trade.ofStatus) ||
+      !Number.isFinite(Date.parse(trade.ofClosedAt)) || !trade.ofExitReason) return null;
+  return trade.ofExitReason;
+}

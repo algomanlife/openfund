@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5794,
-    "mappedCalls": 2486,
+    "uniqueRecords": 5795,
+    "mappedCalls": 2487,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 58
@@ -4351,6 +4351,26 @@
           "line": 70,
           "page": "governance",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.059c3c60f7e868f2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برای پرداخت با کیف پول باید کل ماندهٔ سفارش را یکجا بپردازی. موجودی این توکن کافی نیست.",
+      "en": "Wallet payments require the full remaining amount. Your token balance is too low.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 222,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]
@@ -97658,6 +97678,26 @@
       ]
     },
     {
+      "key": "react.c89a12ae94b3d11a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موجودی کیف پول مشخص نیست. دوباره تلاش کن.",
+      "en": "Could not verify your wallet balance. Try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 171,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.c8a4956129945581",
       "namespace": "react",
       "area": "Global Content",
@@ -123548,26 +123588,6 @@
           "line": 97,
           "page": "partners",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.fd098b63259b5017",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "موجودی این توکن در کیف پول کافی نیست. می‌توانی بخشی را بپردازی؛ مانده در سفارش باقی می‌ماند.",
-      "en": "Your token balance is below the amount. You may pay part of it; the remaining balance stays on the order.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 168,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         }
       ]

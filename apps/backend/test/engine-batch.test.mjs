@@ -325,3 +325,37 @@ test('one user cannot replay or mutate a demo trade in a challenge context', asy
   assert.equal(state.orders[0].id, pending.order.id)
   assert.ok((await engine.cancelOrder(user, pending.order.id, demo.id)).ok)
 })
+
+test('a trade committed between trial valuation and sampling forces fresh equity', async () => {
+  for (const fraction of [0, 0.5, 1]) {
+    const md = new Market(), market = 'SOL/USD'
+    md.set(market, 100)
+    let intercepted = false
+    const barrier = Object.create(loopPool)
+    barrier.connect = loopPool.connect.bind(loopPool)
+    barrier.query = async (sql, args) => {
+      const result = await loopPool.query(sql, args)
+      if (!intercepted && sql.includes('AS acc_balance') && args[0].includes(account)) {
+        intercepted = true
+        md.set(market, 90)
+        if (fraction) await writer.closePosition(user, position.id, { fraction, idempotencyKey: crypto.randomUUID() })
+        else await writer.submitOrder(user, order, crypto.randomUUID())
+      }
+      return result
+    }
+    const writer = new Engine(pool, md)
+    const engine = new Engine(pool, md, { loopPool: barrier, riskBatch: 100 })
+    const { user, account } = await trial(writer)
+    const order = { market, side: 'long', margin: '100', leverage: 2 }
+    const { position } = await writer.submitOrder(user, order, crypto.randomUUID())
+    md.set(market, 110)
+    engine.running = true
+    try { await engine.pass() } finally { engine.running = false }
+    assert.ok(intercepted)
+    const { rows: [sample] } = await pool.query('SELECT s.balance,s.equity,r.last_equity FROM account_equity_samples s JOIN account_equity_risk r USING(account_id) WHERE s.account_id=$1 ORDER BY sampled_at DESC LIMIT 1', [account])
+    const current = (await writer.state(user)).account
+    assert.equal(Number(sample.balance), Number(current.balance))
+    assert.equal(Number(sample.equity), Number(current.equity))
+    assert.equal(Number(sample.last_equity), Number(current.equity))
+  }
+})

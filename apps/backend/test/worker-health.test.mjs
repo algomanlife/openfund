@@ -95,3 +95,18 @@ test('failed engine passes preserve the last success and prune expired idle time
   assert.ok(engine.lastPassAt > 123)
   assert.equal(engine.consecutivePassFailures, 0)
 })
+
+test('configured watcher coverage excludes retired keys and requires every first success', async () => {
+  const { paymentWatcherHealth } = await import('../worker-health.js')
+  const rows = [{ chain_id: 1, receiver: 'r', token_address: 't', last_success_at: new Date() }]
+  const chains = ['r', 'new'].map(receiver => ({ chainId: 1, receiver, token: 't' }))
+  const health = () => paymentWatcherHealth({ query: async () => ({ rows }) }, { chains })
+  assert.equal((await health()).state, 'stale')
+  rows.push({ chain_id: 1, receiver: 'new', token_address: 't', last_error_at: new Date(1) })
+  assert.equal((await health()).failing, true)
+  chains.pop()
+  assert.equal((await health()).state, 'running')
+  chains.push({ chainId: 1, receiver: 'new', token: 't' })
+  rows[1].last_success_at = new Date()
+  assert.equal((await health()).state, 'running')
+})

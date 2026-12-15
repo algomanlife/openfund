@@ -203,6 +203,12 @@ test('catalog refresh rejects partial responses and retires delisted symbols unt
     catalog = { data: [...data, null] }
     await refresh()
     assert.ok(md.marketMeta('BTC/USD'))
+    for (const base of [undefined, " ", 42]) {
+      catalog = { data: [{ symbol: "EUR/USD", isOpen: true, base }] }
+      await refresh()
+      assert.ok(md.marketMeta("BTC/USD"))
+      assert.ok(md.mark("BTC/USD"))
+    }
     catalog = { data }
     await refresh()
     socket().push({ channel: 'prices', snapshot: true, data: prices.data })

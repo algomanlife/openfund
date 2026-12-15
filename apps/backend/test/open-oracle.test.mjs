@@ -339,6 +339,14 @@ test('delisting invalidates queued prices and replaces the live mirror before re
     }
     applyLatest()
     assert.ok(mirror.get('BTC/USD'))
+    const version = service.version, count = client.frames.length
+    for (const base of [undefined, ' ', 42]) {
+      service.setGainsCatalog([{ symbol: 'EUR/USD', base, isOpen: true }])
+      assert.equal(service.version, version)
+      assert.equal(client.frames.length, count)
+      assert.ok(mirror.get('BTC/USD'))
+      assert.ok(md.mark('BTC/USD'))
+    }
     service.setGainsCatalog(catalog.data.slice(1))
     applyLatest()
     assert.equal(mirror.get('BTC/USD'), null)

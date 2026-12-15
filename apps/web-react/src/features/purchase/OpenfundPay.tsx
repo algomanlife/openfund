@@ -106,10 +106,11 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId])
 
-  const { data: balance } = useReadContract({
+  const { data: balance, refetch: checkBalance } = useReadContract({
     address: intent?.token, abi: erc20Abi, functionName: 'balanceOf', chainId: intent?.chainId as PayChainId,
-    args: address ? [address] : undefined, query: { enabled: !!intent && !!address },
+    args: address ? [address] : undefined, query: { enabled: !!intent && !!address, refetchInterval: 15000 },
   })
+  const noAmount = !(Number(remainingUsd) > 0)
   const insufficient = intent && typeof balance === 'bigint' ? balance < BigInt(intent.amountUnits) : false
 
   /* network fee estimate for the transfer (native coin of the network) */
@@ -141,7 +142,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   }
 
   const prepare = async () => {
-    if (busy || !chain) return
+    if (busy || !chain || noAmount || disabled) return
     setBusy(true); setError(null)
     try {
       const prepared = await requestIntent()
@@ -150,7 +151,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   }
 
   const pay = async () => {
-    if (!intent || !chain || !isConnected || disabled || busy || signing || sent) return
+    if (insufficient || noAmount || !intent || !chain || !isConnected || disabled || busy || signing || sent) return
     if (wrongAccount) { setError(errText('wallet_mismatch')); return }
     setBusy(true); setError(null)
     try {
@@ -164,6 +165,13 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         setError(errText('intent_changed'))
         return
       }
+      const latest = await checkBalance()
+      if (!current.current || active.current !== context) return
+      if (latest.isError || typeof latest.data !== 'bigint') {
+        setError(t('موجودی کیف پول مشخص نیست. دوباره تلاش کن.', 'Could not verify your wallet balance. Try again.'))
+        return
+      }
+      if (latest.data < BigInt(intent.amountUnits)) return
       const hash = await writeContractAsync({ chainId: intent.chainId as PayChainId, address: intent.token, abi: erc20Abi, functionName: 'transfer', args: [intent.receiver, BigInt(intent.amountUnits)], account: address as `0x${string}`, chain: undefined })
       /* persist FIRST (browser may close), then tell the server */
       savePending(orderId, { intentId: fresh.id, txHash: hash })
@@ -194,7 +202,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
         {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> <DirArrow kind="forward" /> <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
         {t('پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.', 'Confirm the network switch in your wallet before paying.')}</p>}
       {!intent && !sent && (
-        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
+        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={noAmount || disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
           {busy ? '…' : <>{t('آماده‌سازی پرداخت', 'Prepare payment')} <bdi dir="ltr">{'$' + remainingUsd}</bdi></>}
         </button>
       )}
@@ -211,9 +219,9 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
           <div><span>{t('اعتبار درخواست تا', 'Request valid until')}</span><b dir="ltr">{new Date(intent.expiresAt).toLocaleTimeString()}</b></div>
         </div>
       )}
-      {insufficient && <p className="of-profile-error" role="alert">{t('موجودی این توکن در کیف پول کافی نیست. می‌توانی بخشی را بپردازی؛ مانده در سفارش باقی می‌ماند.', 'Your token balance is below the amount. You may pay part of it; the remaining balance stays on the order.')}</p>}
+      {insufficient && <p className="of-profile-error" role="alert">{t('برای پرداخت با کیف پول باید کل ماندهٔ سفارش را یکجا بپردازی. موجودی این توکن کافی نیست.', 'Wallet payments require the full remaining amount. Your token balance is too low.')}</p>}
       {intent && !sent && (
-        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={disabled || busy || signing || switching || wrongAccount || !isConnected} onClick={() => { void pay() }}>
+        <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={insufficient || noAmount || disabled || busy || signing || switching || wrongAccount || !isConnected} onClick={() => { void pay() }}>
           {switching ? t('تغییر شبکه را در کیف پول تأیید کن…', 'Confirm the network switch in your wallet…')
             : busy || signing ? t('در انتظار امضای کیف پول…', 'Awaiting wallet signature…')
             : walletChain !== intent.chainId ? <>{t('تغییر شبکه و پرداخت', 'Switch network and pay')} · <bdi dir="ltr">{chainLabel(intent.chainId)}</bdi></>

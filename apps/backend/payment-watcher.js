@@ -80,13 +80,27 @@ export function rpcErrorDetail(e) {
 
 /** an RPC answer that rejects the eth_getLogs block range (provider caps) */
 export function rangeRejected(e) {
-  const codes = new Set([-32600, -32602, -32005, -32000, -32011, 400, 413])
-  for (let x = e, depth = 0; x && depth < 5; x = x.cause, depth++) {
-    if (codes.has(Number(x.code)) || codes.has(Number(x.status))) return true
+  let capped = false
+  for (let x = e, depth = 0; x && depth < 12; x = x.cause, depth++) {
     const text = [x.shortMessage, x.details, x.message].filter(Boolean).join(' ')
-    if (/block range|range (?:is )?too|exceed|limit|too (?:many|large)|not a valid request|10 block/i.test(text)) return true
+    if ([x.status, x.code, x.response?.status].some(n => [401, 402, 403, 429].includes(Number(n))) ||
+        /quota|capacity|rate.?limit|too many requests|throttl|not enabled|disabled|unauthor|forbidden|api.?key|credits|requests per|access denied/i.test(text)) return false
+    if (/block range|range (?:is )?too|\d+ blocks?\b|too many (logs|results)|response size|query returned more|json is not a valid request object/i.test(text) ||
+        Number(x.status) === 413) capped = true
   }
-  return false
+  return capped
+}
+
+function validTransfer(l, c, start, end) {
+  const word = x => typeof x === 'string' && /^0x[\da-f]{64}$/i.test(x)
+  return l && (l.removed === false || l.removed === undefined) &&
+    typeof l.address === 'string' && lc(l.address) === lc(c.token) &&
+    word(l.transactionHash) && word(l.blockHash) && word(l.data) &&
+    typeof l.blockNumber === 'string' && /^0x[\da-f]+$/i.test(l.blockNumber) &&
+    BigInt(l.blockNumber) >= start && BigInt(l.blockNumber) <= end &&
+    Array.isArray(l.topics) && l.topics.length === 3 && l.topics.every(word) &&
+    lc(l.topics[0]) === lc(TRANSFER_TOPIC) && /^0x0{24}/.test(l.topics[1]) &&
+    lc(l.topics[2]) === lc(padAddress(c.receiver))
 }
 
 export function createPaymentWatcher({ pool, chains, settle, clientFactory = null, solanaRpc = null, owner = `${os.hostname()}:${process.pid}:${crypto.randomUUID().slice(0, 8)}`, settings = watcherSettings(), lateGraceMinutes = 60, log = () => {} }) {
@@ -115,13 +129,15 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
       `INSERT INTO payment_monitor_cursors (chain_id, receiver, token_address, last_block, last_signature) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
       [...key, initial.block ?? null, initial.signature ?? null])
     const { rows: [row] } = await pool.query(
-      `UPDATE payment_monitor_cursors SET lease_owner=$4, lease_until=now() + make_interval(secs => $5), updated_at=now()
+      `UPDATE payment_monitor_cursors SET last_block=coalesce(last_block,$6), lease_owner=$4, lease_until=now() + make_interval(secs => $5), updated_at=now()
         WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND (lease_owner IS NULL OR lease_owner=$4 OR lease_until < now())
-        RETURNING *`, [...key, owner, settings.leaseSeconds])
+        RETURNING *`, [...key, owner, settings.leaseSeconds, initial.block ?? null])
     return row || null
   }
   const cursorError = (key, e) => pool.query(
-    `UPDATE payment_monitor_cursors SET last_error=$4, last_error_at=now(), updated_at=now() WHERE chain_id=$1 AND receiver=$2 AND token_address=$3`,
+    `INSERT INTO payment_monitor_cursors (chain_id, receiver, token_address, last_error, last_error_at)
+     VALUES ($1,$2,$3,$4,now()) ON CONFLICT (chain_id, receiver, token_address)
+     DO UPDATE SET last_error=$4, last_error_at=now(), updated_at=now()`,
     [...key, rpcErrorDetail(e).slice(0, 200)]).catch(() => {})
 
   /** record (or refresh) one observed inbound transaction; returns { row, inserted } */
@@ -207,7 +223,8 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
       try {
         const logs = await client.request({ method: 'eth_getLogs', params: [{ address: c.token, fromBlock: hex(start), toBlock: hex(end),
           topics: [TRANSFER_TOPIC, null, padAddress(c.receiver)] }] })
-        out.push(...(logs || []))
+        if (!Array.isArray(logs) || !logs.every(l => validTransfer(l, c, start, end))) throw new Error('invalid_getLogs_response')
+        for (const entry of logs) out.push(entry)
         start = end + 1n
       } catch (e) {
         if (end > start && rangeRejected(e)) { spans.set(c.chainId, { span: (end - start + 1n) / 2n || 1n, at: Date.now() }); continue }
@@ -233,8 +250,7 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
       const to = last + width < head ? last + width : head
       const logs = await getLogs(client, c, from, to)
       const byTx = new Map()
-      for (const l of logs || []) {
-        if (l.removed || lc(l.address) !== lc(c.token)) continue
+      for (const l of logs) {
         const h = lc(l.transactionHash), e = byTx.get(h) || { units: 0n, from: topicAddress(l.topics[1]), blockNumber: BigInt(l.blockNumber), blockHash: lc(l.blockHash) }
         e.units += BigInt(l.data)
         byTx.set(h, e)
@@ -273,6 +289,9 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
         `UPDATE payment_monitor_cursors SET last_block=$4, head_block=$5, last_success_at=now(), last_error=NULL, updated_at=now()
           WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$6`, [...key, last.toString(), head.toString(), owner])
     }
+    if (!scanned && last === head) await pool.query(
+      `UPDATE payment_monitor_cursors SET last_success_at=now(), last_error=NULL, head_block=$4, last_block=$4
+        WHERE chain_id=$1 AND receiver=$2 AND token_address=$3 AND lease_owner=$5`, [...key, head.toString(), owner])
     return { chainId: c.chainId, head: head.toString(), cursor: last.toString(), scanned, observed, matched }
   }
 
@@ -360,12 +379,25 @@ export function createPaymentWatcher({ pool, chains, settle, clientFactory = nul
     return { chainId: c.chainId, observed, matched, deferred }
   }
 
-  async function runOnce() {
+  // A scheduled pass backs off each failing key independently. Explicit scans retry immediately.
+  const failures = new Map()
+  async function runOnce({ scheduled = false } = {}) {
     const results = []
     for (const c of chains()) {
       if (!c.receiver || !c.token || (!c.rpcUrl && !clientFactory && !solanaRpc)) continue
       const key = [c.chainId, c.receiver, c.token]
-      try { results.push(await (c.solana ? scanSolana(c) : scanEvm(c))) } catch (e) {
+      const id = JSON.stringify(key), failure = failures.get(id)
+      if (scheduled && failure?.until > Date.now()) {
+        results.push({ chainId: c.chainId, skipped: 'backoff' })
+        continue
+      }
+      try {
+        const result = await (c.solana ? scanSolana(c) : scanEvm(c))
+        if (!result.skipped) failures.delete(id)
+        results.push(result)
+      } catch (e) {
+        const delay = Math.min(300_000, (failure?.delay ?? 15_000) * 2)
+        failures.set(id, { delay, until: Date.now() + delay })
         await cursorError(key, e)
         log('error', c.chainId, rpcErrorDetail(e))
         results.push({ chainId: c.chainId, error: rpcErrorDetail(e).slice(0, 120) })
@@ -417,7 +449,7 @@ export async function reviewOverduePartialOrders(pool) {
 }
 
 /** operational payment metrics (counts and ages only — no wallets, no hashes) */
-export async function paymentMetrics(q) {
+export async function paymentMetrics(q, chains) {
   const one = async (sql, p = []) => (await q.query(sql, p)).rows[0]
   const [orders, tx, refunds, attempts, cursors, unprovisioned] = await Promise.all([
     one(`SELECT count(*) FILTER (WHERE payment_required)::int AS intents_total,
@@ -446,7 +478,7 @@ export async function paymentMetrics(q) {
                 percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM last_attempt_at - first_seen_at))
                   FILTER (WHERE status='confirmed' AND last_attempt_at > now() - interval '7 days') AS confirm_latency_p50_s
            FROM payment_attempts`),
-    q.query(`SELECT c.chain_id, c.last_block::text, c.head_block::text,
+    q.query(`SELECT c.chain_id, c.receiver, c.token_address, c.last_block::text, c.head_block::text,
                     c.last_success_at, c.last_error IS NOT NULL AS failing,
                     extract(epoch FROM now() - c.last_success_at)::int AS seconds_since_success,
                     coalesce(q.depth, 0) AS depth, q.oldest_seconds
@@ -461,14 +493,16 @@ export async function paymentMetrics(q) {
           WHERE o.status = 'paid' AND o.paid_at < now() - interval '15 minutes'
             AND NOT EXISTS (SELECT 1 FROM openfund_challenges c WHERE c.purchase_order_id = o.id)`),
   ])
-  const watcher = cursors.map(c => ({ chainId: c.chain_id, lagBlocks: c.head_block && c.last_block ? Number(BigInt(c.head_block) - BigInt(c.last_block)) : null,
+  const active = cursors.filter(r => !chains || chains.some(c => c.chainId === Number(r.chain_id) &&
+    c.token === r.token_address && c.receiver === r.receiver))
+  const watcher = active.map(c => ({ chainId: c.chain_id, lagBlocks: c.head_block && c.last_block ? Number(BigInt(c.head_block) - BigInt(c.last_block)) : null,
     queueDepth: c.depth, oldestPendingSeconds: c.oldest_seconds,
     secondsSinceSuccess: c.seconds_since_success, failing: c.failing }))
   const alerts = []
   if (attempts.pending_over_20m > 0) alerts.push('payments_pending_over_20m')
   if (attempts.provisioning_failures > 0) alerts.push('provisioning_failed_after_settlement')
   if (attempts.rpc_failures > 2) alerts.push('payment_rpc_unavailable')
-  if (watcher.some(w => w.failing || (w.secondsSinceSuccess ?? 0) > 900 || (w.lagBlocks ?? 0) > 5000)) alerts.push('payment_watcher_behind')
+  if ((chains && active.length < chains.length) || watcher.some(w => w.failing || (w.secondsSinceSuccess ?? 0) > 900 || (w.lagBlocks ?? 0) > 5000)) alerts.push('payment_watcher_behind')
   if (watcher.some(w => w.oldestPendingSeconds >= 900)) alerts.push('payment_solana_backlog')
   if (tx.reorged > 0) alerts.push('payment_reorg_observed')
   if (tx.unmatched + tx.ambiguous > 0) alerts.push('unattributed_deposits')
