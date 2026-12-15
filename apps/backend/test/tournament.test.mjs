@@ -152,7 +152,18 @@ test('accounts are provisioned at the start; a breach leaves the ranking but not
   assert.match(delta.out_of_ranking_rule, /loss/)
   assert.equal(delta.account, 'active', 'the account stays open for practice')
   market.price = '50000'
+  // Hold one registration in another session while the worker progresses on the rest.
+  const guard = await pool.connect()
+  try {
+    await guard.query('BEGIN')
+    await guard.query('SELECT id FROM tournament_registrations WHERE id=$1 FOR UPDATE', [regs[0].id])
+    const before = await pool.query('SELECT id FROM tournament_snapshots WHERE registration_id=$1', [regs[0].id])
+    assert.ok(await sampleEquity(pool, market) >= 2)
+    assert.equal((await pool.query('SELECT id FROM tournament_snapshots WHERE registration_id=$1', [regs[0].id])).rowCount, before.rowCount)
+  } finally { await guard.query('ROLLBACK'); guard.release() }
   assert.ok(await sampleEquity(pool, market) >= 3)
+  const last = (await pool.query('SELECT equity, balance FROM tournament_snapshots WHERE registration_id=$1 ORDER BY id DESC LIMIT 1', [regs[0].id])).rows[0]
+  assert.equal(last.equity, last.balance)
   const live = await call('GET', `/tournaments/${slug}`)
   assert.equal(live.data.leaderboard.find(r => r.outOfRanking).position, null)
   assert.ok(live.data.leaderboard.every(r => !/^0x[0-9a-f]{40}$/.test(r.name)), 'wallets are masked')

@@ -297,6 +297,7 @@ export async function settleVerifiedPayment(pool, args) {
   try {
     await client.query('BEGIN')
     const out = await settleVerifiedPaymentTx(client, args)
+    await args.beforeCommit?.(client, out)
     await client.query('COMMIT')
     return out
   } catch (e) {

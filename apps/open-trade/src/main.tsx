@@ -845,7 +845,7 @@ function App() {
     if (operation.current || !scope.current || pending) return;
     const id = scope.current,
       key = crypto.randomUUID(),
-      intent = { path, body, key, account: id, time: Date.now() };
+      intent = { path, body, key, account: id, tradingAccountId: account?.tradingAccountId ?? id, time: Date.now() };
     operation.current = true;
     setBusy(true);
     try {
@@ -859,7 +859,7 @@ function App() {
       setNotice(t("Pending confirmation…", "در انتظار تأیید…"));
       const result = await request(path, body, id, key);
       if (scope.current !== id) return;
-      if (!result.ok && (result.status === 0 || result.status >= 500)) {
+      if (!result.ok && (result.status === 0 || result.status >= 500 || (result.status >= 200 && result.status < 300))) {
         setNotice(
           t(
             "Outcome unknown. Review account state before any further trading. No automatic retry.",
@@ -897,10 +897,12 @@ function App() {
     try {
       const cancelId = /^\/trading\/orders\/([a-f0-9-]{36})\/cancel$/.exec(pending.path)?.[1];
       let outcome = null;
-      if (cancelId && pending.account === id) {
+      if (pending.account !== id || account?.id !== id ||
+          (pending.tradingAccountId && pending.tradingAccountId !== (account.tradingAccountId ?? id))) return;
+      if (cancelId) {
         const detail = await request("/trading/orders/" + cancelId, undefined, id);
         if (scope.current !== id) return;
-        if (detail.ok) outcome = cancellationOutcome(detail.data, cancelId, id);
+        if (detail.ok) outcome = cancellationOutcome(detail.data, cancelId, account, pending.tradingAccountId);
       }
       const result = await request("/trading/state", undefined, id);
       if (scope.current !== id) return;

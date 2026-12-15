@@ -13,11 +13,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
+import { spawnSync } from 'node:child_process'
 import express from 'express'
 import pg from 'pg'
 import { createRpcVerifier, TRANSFER_TOPIC, SOLANA_CHAIN_ID } from '../payment-verification.js'
 import { createSolanaVerifier, createSolanaRefundVerifier } from '../solana-verification.js'
-import { verifyAndConfirm, purchaseRoutes, watcherSettle, confirmPurchase, reconcileStrandedPayments } from '../purchases.js'
+import { verifyAndConfirm, purchaseRoutes, watcherSettle, confirmPurchase, recoverPendingPayments, reconcileStrandedPayments } from '../purchases.js'
 import { BUILT_IN_TERMS_VERSION } from '../terms.js'
 import { paymentAdminRoutes } from '../payments-admin.js'
 import { createPaymentWatcher, escalatePendingPayments, reviewOverduePartialOrders, paymentMetrics } from '../payment-watcher.js'
@@ -811,4 +812,61 @@ test('a full batch of Solana retries cannot starve an unattempted deposit', asyn
   await pool.query("UPDATE payment_solana_scan_queue SET retry_at=now() WHERE chain_id=501")
   await watcher.runOnce()
   assert.equal(await challenges(o.id), 1)
+})
+
+test('a restart before wallet verification recovers intent-only and pending-only handoffs', async () => {
+  for (const oldAttempt of [false, true]) {
+    const c = await customer(), o = await order(c)
+    const tx = BASE.transfer({ from: c.wallet, units: u6(10.8) })
+    // Recreate persisted state at the interruption boundary, without a browser or watcher.
+    await pool.query(`INSERT INTO payment_intents
+      (purchase_order_id,user_id,chain_id,token_address,token_decimals,receiver,amount_units,usd_micros,payer_address,expires_at,status,tx_hash,submitted_at)
+      VALUES ($1,$2,8453,$3,6,$4,10800000,10800000,$5,now()+interval '1 hour','submitted',$6,now())`,
+      [o.id,c.userId,BASE_TOKEN,BASE_TREASURY,c.wallet,tx])
+    if (oldAttempt) await pool.query(`INSERT INTO payment_attempts
+      (purchase_order_id,user_id,chain_id,tx_hash) VALUES ($1,$2,8453,$3)`, [o.id,c.userId,tx])
+    await recoverPendingPayments({ pool, verifier, limit: 500, minAgeSeconds: 0 })
+    await recoverPendingPayments({ pool, verifier, limit: 500, minAgeSeconds: 0 })
+    assert.equal(await challenges(o.id), 1)
+    assert.equal(await invoices(o.id), 1)
+    assert.equal((await one('SELECT status FROM payment_attempts WHERE purchase_order_id=$1', [o.id])).status, 'confirmed')
+  }
+})
+
+test('a late verifier cannot undo a successful attempt or reopen review', async () => {
+  for (const retryable of [true, false]) {
+    const c = await customer(), o = await order(c)
+    const tx = BASE.transfer({ from: c.wallet, units: u6(10.8) })
+    const entered = Promise.withResolvers(), release = Promise.withResolvers()
+    const late = code(pay(c, o, tx, 8453, { verifier: async () => {
+      entered.resolve()
+      await release.promise
+      throw Object.assign(new Error(retryable ? 'rpc_unavailable' : 'wrong_sender'), { retryable })
+    } }))
+    await entered.promise
+    try { await pay(c, o, tx, 8453) } finally { release.resolve() }
+    assert.equal(await late, 'verification_superseded')
+    const a = await one('SELECT status,error_code,retryable,review_status FROM payment_attempts WHERE purchase_order_id=$1', [o.id])
+    assert.deepEqual(a, { status: 'confirmed', error_code: null, retryable: false, review_status: 'none' })
+    assert.equal(await challenges(o.id), 1)
+  }
+})
+
+test('a verifier process exiting before its RPC response leaves durable work for another session', async () => {
+  const c = await customer(), o = await order(c)
+  const tx = BASE.transfer({ from: c.wallet, units: u6(10.8) })
+  const worker = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    import pg from 'pg'
+    import { verifyAndConfirm } from './purchases.js'
+    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
+    await verifyAndConfirm({ ...JSON.parse(process.argv[1]), pool, verifier: async () => process.exit(42) })
+  `, JSON.stringify({order:o,userId:c.userId,walletAddress:c.wallet,txHash:tx,source:'manual',chainId:8453})],
+  { cwd: new URL('../', import.meta.url), timeout:15000, encoding:'utf8' })
+  assert.equal(worker.status, 42, worker.stderr)
+  assert.equal((await one('SELECT retryable FROM payment_attempts WHERE purchase_order_id=$1', [o.id])).retryable, true)
+  await pool.query("UPDATE payment_attempts SET last_attempt_at=now()-interval '1 hour' WHERE purchase_order_id=$1", [o.id])
+  await Promise.all([1,2].map(() => recoverPendingPayments({ pool, verifier, limit:500 })))
+  assert.equal(await challenges(o.id), 1)
+  assert.equal(await invoices(o.id), 1)
+  assert.equal(await n('SELECT count(*) n FROM payment_allocations WHERE purchase_order_id=$1', [o.id]), 1)
 })

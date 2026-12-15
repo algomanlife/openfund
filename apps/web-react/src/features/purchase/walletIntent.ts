@@ -14,3 +14,15 @@ export function sameTransfer(a: Intent, b: Intent) {
 export function acknowledged(response: { ok: boolean, data?: { orderId?: string, txHash?: string } | null } | null, orderId: string, hash: string) {
   return response?.ok && response.data?.orderId === orderId && response.data.txHash?.toLowerCase() === hash.toLowerCase()
 }
+
+/** Only the latest request of a mounted checkout may publish its response. */
+export function checkoutReads() {
+  let generation = 0
+  return {
+    invalidate() { generation++ },
+    begin(order: string) {
+      const ticket = ++generation
+      return (returnedOrder: string) => ticket === generation && order === returnedOrder
+    },
+  }
+}

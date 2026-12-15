@@ -50,6 +50,7 @@ export class MarketData {
     this.gainsMarks = new Map() /* symbol → raw Gains quote (equals `marks` without an oracle) */
     this.oracle = null
     this.injected = new Map()  /* test overrides */
+    this.relistedAfter = new Map()
     this.priceSeq = null
     this.ws = null
     this.subscribers = new Set()   /* (symbol, mark) => void — engine ticks */
@@ -102,8 +103,12 @@ export class MarketData {
     // Existing positions wait for a relisting and a fresh quote. Never synthesize an exit.
     for (const symbol of this.markets.keys()) {
       if (next.has(symbol)) continue
+      this.relistedAfter.set(symbol, Infinity)
       this.gainsMarks.delete(symbol)
       this.marks.delete(symbol)
+    }
+    for (const symbol of next.keys()) {
+      if (this.relistedAfter.get(symbol) === Infinity) this.relistedAfter.set(symbol, this.now())
     }
     this.markets = next
     this.oracle?.setGainsCatalog([...this.markets.values()])
@@ -194,6 +199,7 @@ export class MarketData {
 
   /* One Gains quote: the execution mark without an oracle, an oracle input with one. */
   #quote(symbol, quote, live) {
+    if (quote.at < (this.relistedAfter.get(symbol) ?? 0)) return
     this.gainsMarks.set(symbol, quote)
     if (this.oracle) {
       /* the Gains mark is the comparable price; live evidence shows the Gains index field 2–7 % away from Hyperliquid and GMX */
@@ -214,7 +220,13 @@ export class MarketData {
     this.marks.clear()
     if (this.markets.size) service.setGainsCatalog([...this.markets.values()])
     for (const [symbol, quote] of this.gainsMarks) this.#quote(symbol, quote, false)
-    this.detachOracle = service.onUpdate((changed, time) => this.#applyComposites(changed, time))
+    this.detachOracle = service.onUpdate((changed, time, replace) => {
+      if (replace) {
+        const active = new Set(service.snapshot().map(r => r.market))
+        for (const symbol of this.marks.keys()) if (!active.has(symbol)) this.marks.delete(symbol)
+      }
+      this.#applyComposites(changed, time)
+    })
     return service
   }
   #applyComposites(changed, time) {

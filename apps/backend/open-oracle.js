@@ -123,7 +123,7 @@ export class OracleMirror {
       this.records.set(c.market, record); changed.push(record)
     }
     this.lastEventAt = this.now(); this.failures = 0; this.lastError = null; this.version++
-    for (const fn of this.listeners) try { fn(changed, this.now()) } catch {}
+    for (const fn of this.listeners) try { fn(changed, this.now(), event === 'snapshot') } catch {}
   }
   onUpdate(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn) }
   get(symbol) { return this.records.get(symbol) ?? null }
@@ -205,7 +205,7 @@ export function oracleMarketData({ markets, oracle, upstream = null, fetchImpl =
         if (upstream) return cached('overview', 30_000, () => remote('/overview'))
         throw Object.assign(new Error('catalog_unavailable'), { status: 503 })
       }
-      return cached('overview-local', 15_000, async () => {
+      return cached('overview-local:' + rows.map(m => m.symbol).join(','), 15_000, async () => {
         const o = oracle(), stats = typeof o?.marketStats === 'function' ? o.marketStats() : new Map()
         const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null }
         const data = rows.map(m => {
@@ -374,7 +374,12 @@ export function streamHub({ now = () => Date.now(), minIntervalMs = 1000, heartb
     pending = new Map()
     for (const client of clients) send(client, frame)
   }
-  const onUpdate = (changed, time) => {
+  const onUpdate = (changed, time, replace = false) => {
+    if (replace) {
+      clearTimeout(timer); timer = null; pending.clear()
+      for (const client of clients) send(client, snapshotFrame())
+      return
+    }
     if (!changed.length) return
     for (const record of changed) pending.set(record.market, record)
     at = time

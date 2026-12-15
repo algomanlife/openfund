@@ -175,6 +175,9 @@ async function api(r: any) {
   if (generation !== authGeneration)
     return { ok: false, status: 409, error: "Session changed; response discarded" };
   const parsed = parseBody(text);
+  if (r.method === "POST" && response.ok && r.path.startsWith("/trading/") &&
+      r.path !== "/trading/preview" && (!parsed.ok || !(parsed.value as any)?.ok && !(parsed.value as any)?.duplicate))
+    return { ok: false, status: 0, error: "Unconfirmed trading response" };
   const data: any = parsed.ok ? parsed.value : { error: parsed.error };
   return { ok: response.ok && parsed.ok, status: response.status, data, error: data.error };
 }

@@ -1,5 +1,6 @@
+import { checkoutReads } from './walletIntent'
 import { planDisplayName } from '../../data/planNames'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { dirOf, pick, pickFormat } from '../../i18n/locales'
@@ -145,6 +146,30 @@ const readCustomer = () => { try { return JSON.parse(localStorage.getItem(custom
 /** `embedded`: the same checkout inside the Prop dashboard (ADR 0062), without
  *  the public page shell (header, navigation and footer). */
 export default function CheckoutPage({ embedded = false }: { embedded?: boolean } = {}) {
+  const session = useSession()
+  const [params] = useSearchParams()
+  const id = params.get('order')
+  const wallet = session.status + '/' + (session.user?.walletAddress ?? '')
+  const [scope, setScope] = useState({ id, wallet, generation: 0 })
+  const created = useRef<string | null>(null)
+  // Preserve an in-progress widget only when this checkout creates its own order.
+  // External navigation, reset and wallet switches get completely fresh state.
+  if (scope.id !== id || scope.wallet !== wallet) {
+    const own = scope.wallet === wallet && !scope.id && id && id === created.current
+    setScope({ id, wallet, generation: scope.generation + (own ? 0 : 1) })
+  }
+  useLayoutEffect(() => { created.current = null }, [id, wallet])
+  return <CheckoutSession key={scope.generation} embedded={embedded} created={created} />
+}
+
+function CheckoutSession({ embedded, created }: { embedded: boolean, created: { current: string | null } }) {
+  const alive = useRef(false)
+  const statusSeq = useMemo(checkoutReads, [])
+  const receiptSeq = useMemo(checkoutReads, [])
+  useLayoutEffect(() => {
+    alive.current = true
+    return () => { alive.current = false; statusSeq.invalidate(); receiptSeq.invalidate() }
+  }, [])
   const locale = useInformationLocale()
   const t = (fa: string, en: string) => pick(locale, fa, en)
   const errText = (code: string) => { const e = ERR[code]; return e ? t(e[0], e[1]) : code }
@@ -313,16 +338,20 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const [manualAck, setManualAck] = useState(false)
   const [payView, setPayView] = useState<PaymentStatusView | null>(null)
   const loadPaymentStatus = useCallback(async (id: string) => {
+    if (!alive.current) return null
+    const accepts = statusSeq.begin(id)
     const r = await apiFetch(`/purchases/orders/${id}/payment-status`).catch(() => null)
-    if (r?.ok) { setPayView({ status: r.data.status, ledger: r.data.ledger, timeline: r.data.timeline || [] }); return r.data }
+    if (alive.current && r?.ok && accepts(r.data?.order?.id)) { setPayView({ status: r.data.status, ledger: r.data.ledger, timeline: r.data.timeline || [] }); return r.data }
     return null
   }, [])
   const [manualChainId, setManualChainId] = useState<number | null>(null)
   const [latestAttempt, setLatestAttempt] = useState<StatusAttempt | null>(null)
 
   const loadReceipt = useCallback(async (id: string) => {
+    if (!alive.current) return null
+    const accepts = receiptSeq.begin(id)
     const r = await apiFetch(`/purchases/orders/${id}/receipt`).catch(() => null)
-    if (r?.ok && r.data?.receipt) { setReceipt(r.data.receipt); return r.data.receipt as Receipt }
+    if (alive.current && r?.ok && accepts(r.data?.receipt?.orderId) && r.data?.receipt) { setReceipt(r.data.receipt); return r.data.receipt as Receipt }
     return null
   }, [])
 
@@ -330,13 +359,16 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   useEffect(() => {
     if (!authenticated || !orderParam) return
     if (order?.id === orderParam) return
+    let obsolete = false
     void (async () => {
       const r = await apiFetch(`/purchases/orders/${orderParam}`).catch(() => null)
-      if (!r?.ok) { setError(errText(r?.data?.error || 'order_not_found')); return }
+      if (obsolete || !alive.current) return
+      if (!r?.ok || r.data?.order?.id !== orderParam) { setError(errText(r?.data?.error || 'order_not_found')); return }
       setOrder(r.data.order); setPayment(r.data.payment || null)
       await loadPaymentStatus(orderParam)
       if (r.data.order.status !== 'pending') await loadReceipt(orderParam)
     })()
+    return () => { obsolete = true }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authenticated, orderParam])
 
@@ -347,13 +379,20 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   useEffect(() => {
     if (!order || !following) return
     let stop = false
-    const tick = async () => {
+    const poll = async () => {
       const r = await apiFetch(`/purchases/orders/${order.id}`).catch(() => null)
-      if (stop) return
+      if (stop || !alive.current || (r?.ok && r.data?.order?.id !== order.id)) return
       if (r?.ok && r.data?.order && (r.data.order.status === 'paid' || r.data.order.status === 'cancelled' || (r.data.order.status !== order.status))) {
         setOrder(r.data.order); setWaiting(null); setAttemptError(null)
-        await loadPaymentStatus(order.id)
-        if (r.data.order.status === 'paid') { closeDePayPayment(); await loadReceipt(order.id); await session.reload?.() }
+        // Publishing 'paid' stops this poll. The receipt belongs to the mounted
+        // checkout, so start it independently of the final status refresh.
+        const refresh = loadPaymentStatus(order.id)
+        if (r.data.order.status === 'paid') {
+          closeDePayPayment()
+          const paid = await loadReceipt(order.id)
+          if (paid && alive.current) await session.reload?.()
+        }
+        await refresh
         return
       }
       if (r?.ok && r.data?.payment) setPayment(r.data.payment)
@@ -366,6 +405,12 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
       if (!latest) return
       if (latest.status === 'pending') { setWaiting(latest.error_code ? errText(latest.error_code) : t('پرداخت دریافت شد؛ در حال تأیید روی زنجیره…', 'Payment received — confirming on-chain…')); setAttemptError(null) }
       else if (latest.status === 'rejected') { setWaiting(null); setAttemptError(errText(latest.error_code || 'verify_failed')) }
+    }
+    let polling = false
+    const tick = async () => {
+      if (polling || stop) return
+      polling = true
+      try { await poll() } finally { polling = false }
     }
     void tick()
     const timer = setInterval(() => { void tick() }, 3000)
@@ -383,8 +428,10 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
       customer: { name: name.trim() || undefined, email: email.trim() },
       acceptTerms: accepted, termsVersion,
     }) })
+    if (!alive.current) return null
     if (!r.ok) { setError(errText(r.data?.error || 'order_failed')); return null }
     setOrder(r.data.order); setPayment(r.data.payment || null)
+    created.current = r.data.order.id
     const next = new URLSearchParams(params); next.set('order', r.data.order.id)
     setParams(next, { replace: true })
     if (r.data.result?.challengeId) { await loadReceipt(r.data.order.id); await session.reload?.() }
@@ -437,11 +484,13 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
     try {
       /* the server re-checks everything on-chain; the id is only a pointer */
       const r = await apiFetch('/purchases/verify', { method: 'POST', body: JSON.stringify({ orderId: order.id, chainId: manualChain.chainId, txHash: txHash.trim() }) })
+      if (!alive.current) return
       if (r.ok) {
         await loadPaymentStatus(order.id)
+        if (!alive.current) return
         /* a verified partial payment leaves the order open with its remaining balance */
-        if (r.data?.outcome === 'partially_paid') { setTxHash(''); const o = await apiFetch(`/purchases/orders/${order.id}`).catch(() => null); if (o?.ok) { setOrder(o.data.order); setPayment(o.data.payment) } return }
-        await loadReceipt(order.id); setOrder(o => o && { ...o, status: 'paid', lifecycle_state: 'provisioned' }); await session.reload?.(); return
+        if (r.data?.outcome === 'partially_paid') { setTxHash(''); const o = await apiFetch(`/purchases/orders/${order.id}`).catch(() => null); if (alive.current && o?.ok && o.data?.order?.id === order.id) { setOrder(o.data.order); setPayment(o.data.payment) } return }
+        await loadReceipt(order.id); setOrder(o => o && { ...o, status: 'paid', lifecycle_state: 'provisioned' }); if (alive.current) await session.reload?.(); return
       }
       const code = r.data?.error || 'verify_failed'
       if (r.data?.retryable || RETRYABLE.has(code)) {
@@ -452,18 +501,20 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   }
   const copy = (v: string) => { void navigator.clipboard?.writeText(v).catch(() => {}) }
   const status = checkoutStatus(order, latestAttempt, !!receipt?.challenge)
-  const remainingUsd = payView?.ledger?.remainingUsd ?? payment?.remainingUsd ?? order?.price_usd ?? '0'
+  const due = payView?.ledger?.remainingUsd ?? payment?.remainingUsd
+  const remainingUsd = due ?? '0'
   const partiallyPaid = order?.lifecycle_state === 'partially_paid' || (payView?.ledger && payView.ledger.receivedUsd !== '0' && payView.ledger.remainingUsd !== '0')
   const methodsRef = useRef<HTMLDivElement | null>(null)
   const cancelOrder = async () => {
     if (!order) return
     const r = await apiFetch(`/purchases/orders/${order.id}/cancel`, { method: 'POST', body: '{}' })
+    if (!alive.current) return
     if (!r.ok) { setError(t('این سفارش دیگر قابل لغو نیست؛ پرداختی برای آن در حال بررسی است.', 'This order can no longer be cancelled — a payment for it is being checked.')); return }
-    closeDePayPayment(); setOrder(null); setPayment(null); setWidget('idle'); attemptKey.current = newKey()
+    setPayView(null); closeDePayPayment(); setOrder(null); setPayment(null); setWidget('idle'); attemptKey.current = newKey()
     const next = new URLSearchParams(params); next.delete('order'); setParams(next, { replace: true })
   }
   const startOver = () => {
-    setOrder(null); setReceipt(null); setPayment(null); setWidget('idle'); setSentTx(null); setWaiting(null); setAttemptError(null); setError(null); setLatestAttempt(null); setTxHash('')
+    setPayView(null); setOrder(null); setReceipt(null); setPayment(null); setWidget('idle'); setSentTx(null); setWaiting(null); setAttemptError(null); setError(null); setLatestAttempt(null); setTxHash('')
     attemptKey.current = newKey()
     const next = new URLSearchParams(params); next.delete('order'); setParams(next, { replace: true })
   }
@@ -488,6 +539,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
         {loadError && <p className="of-profile-error" role="alert">{loadError}</p>}
 
         {/* 1 — wallet */}
+        {orderParam && session.status === 'anonymous' && <p className="of-profile-error" role="alert">{t('کیف پول متصل نیست؛ دوباره وصل کن.', 'Your wallet is not connected — reconnect it.')}</p>}
         <div className="uk-card uk-card-default uk-card-body of-co-card">
           <h2>{t('۱. اتصال کیف پول', '1. Connect wallet')}</h2>
           {authenticated ? (
@@ -648,7 +700,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               <div><span>{t('اندازهٔ حساب', 'Account size')}</span><b dir="ltr">{money(order.account_size_usd)}</b></div>
               <div><span>{t('مبلغ سفارش', 'Order total')}</span><b dir="ltr">{money(order.price_usd)}</b></div>
               {order.coupon_code && <div><span>{t('کد تخفیف', 'Coupon')}</span><b dir="ltr">{order.coupon_code} (−{money(order.discount_usd)})</b></div>}
-              <div className="of-co-total"><span>{partiallyPaid ? t('مانده قابل پرداخت', 'Remaining due') : t('مبلغ قابل پرداخت', 'Amount due')}</span><b dir="ltr">{money(remainingUsd)}</b></div>
+              <div className="of-co-total"><span>{partiallyPaid ? t('مانده قابل پرداخت', 'Remaining due') : t('مبلغ قابل پرداخت', 'Amount due')}</span><b dir="ltr">{due == null ? '…' : money(remainingUsd)}</b></div>
               {!partiallyPaid && <div><span>{t('اعتبار سفارش تا', 'Order valid until')}</span><b>{dateTime(order.expires_at)}</b></div>}
             </div>
             {payView?.status ? (
@@ -660,6 +712,8 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
               </p>
             )}
             <div ref={methodsRef} />
+            {due == null && <p role="status" aria-busy="true">…</p>}
+            {due != null && Number(due) > 0 && <>
             {[useWallet, manualChains.length > 0, useDePay].filter(Boolean).length > 1 && (
               <div className="of-tabs of-tabs-segmented of-co-tabs" role="tablist" aria-label={t('روش پرداخت', 'Payment method')}>
                 {useWallet && <button type="button" role="tab" aria-selected={method === 'wallet'} className={method === 'wallet' ? 'active' : ''} onClick={() => { closeDePayPayment(); setMethod('wallet') }}>{t('پرداخت با کیف پول', 'Pay with Wallet')}</button>}
@@ -732,6 +786,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
             {!useDePay && !useWallet && !manualChain && (
               <p className="uk-alert of-co-note">{t('اطلاعات پرداخت دستی در دسترس نیست.', 'Manual payment details are not available.')}</p>
             )}
+            </>}
             {widgetNote && <p className="of-checkout-status" role="status">{widgetNote}</p>}
             {waiting && <p className="of-checkout-status" role="status">{waiting}</p>}
             {attemptError && <p className="of-profile-error" role="alert">{attemptError}</p>}

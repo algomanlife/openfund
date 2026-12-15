@@ -1,7 +1,7 @@
 /* Checkout: DePay + Manual Payment on one order, statuses derived only from
    server records (checkoutStatus.ts), and the source contract of the page. */
 import test from 'node:test'
-import { acknowledged, matchesIntent, sameTransfer } from '../src/features/purchase/walletIntent.ts'
+import { checkoutReads, acknowledged, matchesIntent, sameTransfer } from '../src/features/purchase/walletIntent.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { checkoutStatus, STATUS_TEXT, txIdValid, PAYMENT_STATUS_TEXT, statusTone } from '../src/features/purchase/checkoutStatus.ts'
@@ -115,4 +115,17 @@ test('only a matching server receipt acknowledges a wallet broadcast', () => {
   assert.ok(!acknowledged({ ok: true, data }, 'b', '0xabc'))
   assert.ok(!acknowledged({ ok: true, data }, 'a', '0xdef'))
   assert.ok(!acknowledged(null, 'a', '0xabc'))
+})
+
+test('checkout ignores stale responses on navigation, overlapping polls and reset', async () => {
+  const reads = checkoutReads()
+  const first = reads.begin('A')
+  const pending = reads.begin('B')
+  const last = reads.begin('B')
+  assert.equal(first('A'), false)
+  assert.equal(pending('B'), false)
+  assert.equal(last('A'), false)
+  assert.equal(last('B'), true)
+  reads.invalidate()
+  assert.equal(last('B'), false)
 })

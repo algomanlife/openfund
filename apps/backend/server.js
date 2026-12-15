@@ -642,7 +642,9 @@ const tradingAuth = async (req, res, next) => {
     if (!user) return res.status(401).json({ error: 'unauthenticated' })
     if (user.status === 'suspended') return res.status(403).json({ error: 'account_suspended' })
     if(req.path.startsWith('/trading')) {
-      const accountRef=req.query.account || req.body?.accountId || req.body?.account_id;
+      const refs = [req.query.account, req.body?.accountId, req.body?.account_id].filter(x => x != null)
+      if (refs.some(x => typeof x !== 'string' || !x || x !== refs[0])) return res.status(400).json({error:'invalid_account'})
+      const accountRef = refs[0]
       if(req.body?.product && req.body.product!=='prop')return res.status(403).json({error:'wrong_product_context'});
       /* a malformed account reference is not found (never a uuid cast error / 500) */
       if(accountRef && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(accountRef))) return res.status(404).json({error:'account_not_found'})
@@ -662,6 +664,8 @@ const tradingAuth = async (req, res, next) => {
           else return res.status(404).json({error:'account_not_found'})
         }
       }
+      // Explicit default demo references must also constrain object writes.
+      req.expectedAccount = req.accountId ?? accountRef ?? null
     }
     req.user = user
     next()
@@ -725,7 +729,7 @@ app.post('/trading/order', limit(30), tradingAuth, async (req, res) => {
 
 app.post('/trading/positions/:id/close', objectRouteLimit, tradingAuth, uuidParam, async (req, res) => {
   try {
-    const out = await engine.closePosition(req.user.user_id, req.params.id, { fraction:req.body?.fraction ?? 1, idempotencyKey:req.headers['idempotency-key'] || null })
+    const out = await engine.closePosition(req.user.user_id, req.params.id, { fraction:req.body?.fraction ?? 1, expectedAccount:req.expectedAccount, idempotencyKey:req.headers['idempotency-key'] || null })
     res.json(out)
   } catch (e) {
     if (e.status) return res.status(e.status).json({ error: e.message })
@@ -736,7 +740,7 @@ app.post('/trading/positions/:id/close', objectRouteLimit, tradingAuth, uuidPara
 app.post('/trading/positions/:id/protection', objectRouteLimit, tradingAuth, uuidParam, async (req, res) => {
   try {
     const { sl, tp } = req.body || {}
-    res.json(await engine.updateProtection(req.user.user_id, req.params.id, { sl, tp }))
+    res.json(await engine.updateProtection(req.user.user_id, req.params.id, { sl, tp }, req.expectedAccount))
   } catch (e) {
     if (e.status) return res.status(e.status).json({ error: e.message })
     res.status(500).json({ error: 'internal' })
@@ -755,7 +759,7 @@ app.get('/trading/orders/:id', objectRouteLimit, tradingAuth, uuidParam, asyncRo
 
 app.post('/trading/orders/:id/cancel', objectRouteLimit, tradingAuth, uuidParam, async (req, res) => {
   try {
-    res.json(await engine.cancelOrder(req.user.user_id, req.params.id))
+    res.json(await engine.cancelOrder(req.user.user_id, req.params.id, req.expectedAccount))
   } catch (e) {
     if (e.status) return res.status(e.status).json({ error: e.message })
     res.status(500).json({ error: 'internal' })
@@ -1279,7 +1283,7 @@ const statusProbes = {}
     statusProbes['trading-engine'] = async () => {
       const age = engine.lastPassAt ? Date.now() - engine.lastPassAt : null
       return !engine.running ? { state: 'down', reason: 'stopped' } : age === null || age > 60_000 ? { state: 'down', reason: 'stalled' }
-        : age > 10_000 ? { state: 'degraded', reason: 'slow' } : { state: 'up' }
+        : engine.consecutivePassFailures > 0 || age > 10_000 ? { state: 'degraded', reason: 'slow' } : { state: 'up' }
     }
     statusProbes.notifications = async () => {
       if (!warm()) return null

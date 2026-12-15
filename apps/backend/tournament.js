@@ -211,15 +211,33 @@ export async function sampleEquity(pool, marketData, { now = Date.now() } = {}) 
       JOIN tournaments t ON t.id=r.tournament_id JOIN openfund_challenges c ON c.id=r.challenge_id
      WHERE t.status='live' AND r.status IN ('active','out_of_ranking') AND t.ends_at > to_timestamp($1 / 1000.0)`, [now])).rows
   let sampled = 0
+  // Serialize competing samples per registration. A shared tournament lock
+  // orders the last sample before the finished transition and finalization.
   for (const r of regs) {
-    const acc = (await pool.query('SELECT * FROM demo_accounts WHERE id=$1', [r.demo_account_id])).rows[0]
-    if (!acc) continue
-    const positions = (await pool.query(`SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'`, [acc.id])).rows
-    const view = accountMetrics(acc, positions, marketData)
-    if (view.equity === null) continue /* stale marks: never record an estimate */
-    await pool.query(`INSERT INTO tournament_snapshots (tournament_id, registration_id, equity, balance) VALUES ($1,$2,$3,$4)`,
-      [r.tournament_id, r.id, D(view.equity).toFixed(2), D(acc.balance).toFixed(2)])
-    sampled++
+    const client = await pool.connect()
+    try {
+      await client.query('BEGIN')
+      const live = await client.query(`SELECT r.id FROM tournament_registrations r JOIN tournaments t ON t.id=r.tournament_id
+        WHERE r.id=$1 AND r.status IN ('active','out_of_ranking') AND t.status='live'
+        FOR SHARE OF t FOR UPDATE OF r SKIP LOCKED`, [r.id])
+      if (!live.rowCount) { await client.query('ROLLBACK'); continue }
+      // One MVCC statement for both sides of the equity equation. Preserve numeric strings.
+      const { rows } = await client.query(`SELECT a.balance AS account_balance, a.used_margin AS account_margin, p.*
+        FROM demo_accounts a LEFT JOIN trading_positions p ON p.account_id=a.id AND p.status='open'
+        WHERE a.id=$1 ORDER BY p.id`, [r.demo_account_id])
+      if (rows.length) {
+        const acc = { balance: rows[0].account_balance, used_margin: rows[0].account_margin }
+        const view = accountMetrics(acc, rows.filter(p => p.id != null), marketData)
+        if (view.equity !== null) {
+          const result = await client.query(`INSERT INTO tournament_snapshots (tournament_id, registration_id, equity, balance, observed_at)
+            SELECT id,$2,$3,$4,clock_timestamp() FROM tournaments
+            WHERE id=$1 AND status='live' AND ends_at > clock_timestamp()`,
+            [r.tournament_id, r.id, D(view.equity).toFixed(2), D(acc.balance).toFixed(2)])
+          sampled += result.rowCount
+        }
+      }
+      await client.query('COMMIT')
+    } catch (error) { await client.query('ROLLBACK'); throw error } finally { client.release() }
   }
   /* finished once the end has passed and every account is settled */
   await pool.query(`UPDATE tournaments t SET status='finished', updated_at=now() WHERE t.status='live' AND t.ends_at <= to_timestamp($1 / 1000.0)

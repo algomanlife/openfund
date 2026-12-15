@@ -196,8 +196,11 @@ export function newerRelease(releases, current, channel) {
   return best;
 }
 
-export function cancellationOutcome(order, id, account) {
-  if (order?.id !== id || order.account_id !== account) return null;
+export function cancellationOutcome(order, id, account, savedTradingId = null) {
+  const expected = typeof account === "string" ? account :
+    account?.type === "challenge" ? account.tradingAccountId : account?.id;
+  if (!expected || (savedTradingId && savedTradingId !== expected) ||
+      order?.id !== id || order.account_id !== expected) return null;
   return ["cancelled", "filled", "rejected"].includes(order.status) ? order.status : null;
 }
 
