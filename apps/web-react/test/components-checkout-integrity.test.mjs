@@ -67,6 +67,11 @@ test('a late paid order cannot change a partial checkout after navigation or wal
     await render()
     await act(async () => slow.resolve({ok:true,data:{order:{id:'D'}}}))
     assert.match(document.body.textContent, /Payment successful/)
+    env.session = {status:'anonymous', user:null}
+    await render()
+    assert.match(document.body.textContent, /Your wallet is not connected — reconnect it\./)
+    assert.doesNotMatch(document.body.textContent, /Payment successful/)
+    assert.equal(document.querySelector('[data-order]'), null)
   } finally {
     await act(async () => root.unmount())
     dom.window.close()

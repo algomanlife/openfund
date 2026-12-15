@@ -539,6 +539,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
         {loadError && <p className="of-profile-error" role="alert">{loadError}</p>}
 
         {/* 1 — wallet */}
+        {orderParam && session.status === 'anonymous' && <p className="of-profile-error" role="alert">{t('کیف پول متصل نیست؛ دوباره وصل کن.', 'Your wallet is not connected — reconnect it.')}</p>}
         <div className="uk-card uk-card-default uk-card-body of-co-card">
           <h2>{t('۱. اتصال کیف پول', '1. Connect wallet')}</h2>
           {authenticated ? (
