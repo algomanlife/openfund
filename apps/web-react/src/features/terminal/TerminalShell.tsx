@@ -143,9 +143,7 @@ export default function TerminalShell({ product }: { product: Product }) {
     /* true when content spills out of its box: the direct signal that tabs
        would overlap the account box, independent of the width sum above */
     const spills = (el: HTMLElement | null) => !!el && el.scrollWidth > el.clientWidth + 1;
-    const measure = () => {
-      frame = 0;
-      root.classList.remove("of-nav-collapsed");
+    const overflows = () => {
       const style = getComputedStyle(top);
       const pad = (parseFloat(style.paddingInlineStart) || 0) + (parseFloat(style.paddingInlineEnd) || 0);
       const gap = parseFloat(style.columnGap) || 0;
@@ -159,7 +157,20 @@ export default function TerminalShell({ product }: { product: Product }) {
         const box = el.getBoundingClientRect();
         return box.height > 0 && (box.top < band.top - 1 || box.bottom > band.bottom + 1);
       });
-      if (needed > top.clientWidth - pad + 1 || spills(nav) || spills(top) || offRow) root.classList.add("of-nav-collapsed");
+      return needed > top.clientWidth - pad + 1 || spills(nav) || spills(top) || offRow;
+    };
+    /* First fold the labelled header chips (the Telegram shortcut) to their
+       icons; collapse the tabs only if the row still does not fit, and then
+       give the chips their labels back when the collapsed row has room. */
+    const measure = () => {
+      frame = 0;
+      root.classList.remove("of-nav-collapsed", "of-header-chips-folded");
+      if (!overflows()) return;
+      root.classList.add("of-header-chips-folded");
+      if (!overflows()) return;
+      root.classList.add("of-nav-collapsed");
+      root.classList.remove("of-header-chips-folded");
+      if (overflows()) root.classList.add("of-header-chips-folded");
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
     /* Re-measure whenever any header item changes width, not only the row:

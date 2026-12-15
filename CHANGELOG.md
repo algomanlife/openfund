@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Terminal header Telegram button now matches the account switch: the same chip, height and radius, tinted Telegram blue, with the Telegram logo tile and the label "Get notifications in Telegram". When the header row is short of room the label folds to the logo before the tabs collapse into the menu (owner request 2026-12-15).
 - Reject malformed payment logs, report missing watcher coverage, preserve scan ranges on RPC denials and recover eligible unallocated observations after 24 hours.
 - Check the full wallet remainder before signing and reconcile desktop protection replies against closed trades.
 - Validate the market inventory before retiring prices and resample trial accounts changed during valuation.
