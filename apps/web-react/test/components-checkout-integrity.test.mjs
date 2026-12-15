@@ -51,6 +51,22 @@ test('a late paid order cannot change a partial checkout after navigation or wal
     assert.equal(document.querySelector('.of-co-total b').textContent, '$0')
     assert.equal(document.querySelector('[data-order]'), null)
     assert.equal(document.querySelector('section').dir, 'rtl')
+
+    // Ending the pending poll must not cancel the receipt for the same order.
+    const slow = Promise.withResolvers()
+    const previous = env.fetch
+    let reads = 0
+    env.id = 'D'
+    env.locale = 'en'
+    env.fetch = async url => {
+      if (url.endsWith('/D')) return {ok:true, data:{order:{id:'D', status:++reads === 1 ? 'pending' : 'paid',plan_name:'Example'}}}
+      if (url.endsWith('/payment-status')) return slow.promise
+      if (url.endsWith('/receipt')) return {ok:true, data:{receipt:{orderId:'D',status:'paid',plan:{name:'Example'}}}}
+      return previous(url)
+    }
+    await render()
+    await act(async () => slow.resolve({ok:true,data:{order:{id:'D'}}}))
+    assert.match(document.body.textContent, /Payment successful/)
   } finally {
     await act(async () => root.unmount())
     dom.window.close()

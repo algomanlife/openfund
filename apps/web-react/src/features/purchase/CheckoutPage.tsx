@@ -384,8 +384,15 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
       if (stop || !alive.current || (r?.ok && r.data?.order?.id !== order.id)) return
       if (r?.ok && r.data?.order && (r.data.order.status === 'paid' || r.data.order.status === 'cancelled' || (r.data.order.status !== order.status))) {
         setOrder(r.data.order); setWaiting(null); setAttemptError(null)
-        await loadPaymentStatus(order.id)
-        if (!stop && alive.current && r.data.order.status === 'paid') { closeDePayPayment(); await loadReceipt(order.id); await session.reload?.() }
+        // Publishing 'paid' stops this poll. The receipt belongs to the mounted
+        // checkout, so start it independently of the final status refresh.
+        const refresh = loadPaymentStatus(order.id)
+        if (r.data.order.status === 'paid') {
+          closeDePayPayment()
+          const paid = await loadReceipt(order.id)
+          if (paid && alive.current) await session.reload?.()
+        }
+        await refresh
         return
       }
       if (r?.ok && r.data?.payment) setPayment(r.data.payment)
@@ -477,11 +484,13 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
     try {
       /* the server re-checks everything on-chain; the id is only a pointer */
       const r = await apiFetch('/purchases/verify', { method: 'POST', body: JSON.stringify({ orderId: order.id, chainId: manualChain.chainId, txHash: txHash.trim() }) })
+      if (!alive.current) return
       if (r.ok) {
         await loadPaymentStatus(order.id)
+        if (!alive.current) return
         /* a verified partial payment leaves the order open with its remaining balance */
-        if (r.data?.outcome === 'partially_paid') { setTxHash(''); const o = await apiFetch(`/purchases/orders/${order.id}`).catch(() => null); if (o?.ok) { setOrder(o.data.order); setPayment(o.data.payment) } return }
-        await loadReceipt(order.id); setOrder(o => o && { ...o, status: 'paid', lifecycle_state: 'provisioned' }); await session.reload?.(); return
+        if (r.data?.outcome === 'partially_paid') { setTxHash(''); const o = await apiFetch(`/purchases/orders/${order.id}`).catch(() => null); if (alive.current && o?.ok && o.data?.order?.id === order.id) { setOrder(o.data.order); setPayment(o.data.payment) } return }
+        await loadReceipt(order.id); setOrder(o => o && { ...o, status: 'paid', lifecycle_state: 'provisioned' }); if (alive.current) await session.reload?.(); return
       }
       const code = r.data?.error || 'verify_failed'
       if (r.data?.retryable || RETRYABLE.has(code)) {
