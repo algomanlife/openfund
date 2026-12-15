@@ -321,3 +321,38 @@ test('the price list is serialized once per evaluation', async () => {
   o.emit([rec('BTC/USD', '101')], T0 + 1)
   assert.equal(get().data[0].price, '101'); assert.equal(snapshots, 2)
 })
+
+test('delisting invalidates queued prices and replaces the live mirror before relisting', async () => {
+  const { streamHub } = await import('../open-oracle.js')
+  const { md, service, clock } = setup()
+  await md.bootstrap(); md.stop()
+  clock.t += 100; service.tick()
+  const mirror = new OracleMirror({ now: () => clock.t })
+  const hub = streamHub({ now: () => clock.t, minIntervalMs: 1000 })
+  const client = socket()
+  const leave = hub.join(service, client)
+  try {
+    const applyLatest = () => {
+      const frame = client.frames.at(-1)
+      assert.match(frame, /^event: snapshot/)
+      mirror.apply('snapshot', JSON.parse(frame.split('data: ')[1]))
+    }
+    applyLatest()
+    assert.ok(mirror.get('BTC/USD'))
+    service.setGainsCatalog(catalog.data.slice(1))
+    applyLatest()
+    assert.equal(mirror.get('BTC/USD'), null)
+    assert.equal(service.status().markets, 1)
+    assert.equal(service.gainsLatest.has('BTC/USD'), false)
+    assert.equal(md.mark('BTC/USD'), null)
+    clock.t += 100
+    service.setGainsCatalog(catalog.data)
+    assert.equal(service.ingestGains('BTC/USD', { price: '99', updatedAt: T0 }), false)
+    service.tick()
+    assert.equal(service.get('BTC/USD'), null)
+    clock.t += 6000
+    service.ingestGains('BTC/USD', { price: '101', updatedAt: clock.t })
+    service.tick()
+    assert.equal(service.get('BTC/USD').price, '101')
+  } finally { leave() }
+})

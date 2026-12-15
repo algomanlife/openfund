@@ -416,10 +416,11 @@ export function defaultPaymentVerifier() {
 
 async function startAttempt(pool, { orderId, userId, chainId, txHash, attested = false, reported = null }) {
   const { rows: [a] } = await pool.query(
-    `INSERT INTO payment_attempts (purchase_order_id, user_id, chain_id, tx_hash, attested, reported)
-     VALUES ($1,$2,$3,$4,$5,$6)
+    `INSERT INTO payment_attempts (purchase_order_id, user_id, chain_id, tx_hash, attested, reported, retryable)
+     VALUES ($1,$2,$3,$4,$5,$6,true)
      ON CONFLICT (purchase_order_id, chain_id, tx_hash)
      DO UPDATE SET attempts = payment_attempts.attempts + 1, last_attempt_at = now(),
+                   retryable = payment_attempts.status='pending' OR payment_attempts.retryable,
                    attested = payment_attempts.attested OR EXCLUDED.attested,
                    reported = coalesce(payment_attempts.reported, EXCLUDED.reported)
        WHERE payment_attempts.status <> 'confirmed'
@@ -432,7 +433,7 @@ async function finishAttempt(pool, id, { status, code = null, retryable = false,
     `UPDATE payment_attempts SET status=$2, error_code=$3, retryable=$4, classification=$5, detail=$6,
             last_attempt_at=now(),
             review_status = CASE WHEN review_status='none' AND $7 THEN 'open' ELSE review_status END
-      WHERE id=$1`,
+      WHERE id=$1 AND status <> 'confirmed' AND (status <> 'rejected' OR $2 <> 'pending')`,
     [id, status, code, retryable, classification, JSON.stringify(detail), reviewRequired || (classification ? NEEDS_REVIEW.has(classification) : false)])
 }
 
@@ -672,6 +673,18 @@ function pem(v) { return String(v || '').replace(/\\n/g, '\n') }
 
 /** background recovery: re-verify attempts stuck on a retryable condition, on their own chain */
 export async function recoverPendingPayments({ pool, verifier = defaultPaymentVerifier(), limit = 20, minAgeSeconds = 45, log = () => {} }) {
+  // Repair pre-atomic handoffs. Only submitted evidence enters verification,
+  // never a credit. Terminal attempts and operator decisions stay untouched.
+  await pool.query(`INSERT INTO payment_attempts (purchase_order_id,user_id,chain_id,tx_hash,retryable)
+    SELECT i.purchase_order_id,i.user_id,i.chain_id,i.tx_hash,true FROM payment_intents i
+    JOIN purchase_orders o ON o.id=i.purchase_order_id AND o.user_id=i.user_id
+    LEFT JOIN payment_attempts a ON a.purchase_order_id=i.purchase_order_id AND a.chain_id=i.chain_id AND a.tx_hash=i.tx_hash
+    WHERE i.status='submitted' AND i.tx_hash IS NOT NULL AND o.status IN ('pending','expired') AND o.payment_required
+      AND (a.id IS NULL OR (a.status='pending' AND NOT a.retryable AND a.error_code IS NULL AND a.review_status='none'))
+    ORDER BY i.submitted_at,i.id LIMIT $1
+    ON CONFLICT (purchase_order_id,chain_id,tx_hash) DO UPDATE SET retryable=true
+      WHERE payment_attempts.status='pending' AND NOT payment_attempts.retryable
+        AND payment_attempts.error_code IS NULL AND payment_attempts.review_status='none'`, [limit])
   const { rows } = await pool.query(
     `SELECT a.tx_hash, a.chain_id, a.attested, a.reported, o.id AS order_id, o.price_usd, o.created_at, o.user_id, u.wallet_address
        FROM payment_attempts a
@@ -719,7 +732,7 @@ export async function reconcileStrandedPayments({ pool, verifier = defaultPaymen
         AND NOT EXISTS (SELECT 1 FROM payment_transactions t WHERE t.chain_id=a.chain_id AND t.tx_hash=a.tx_hash)
         AND a.last_attempt_at < now() - interval '5 minutes'
         AND NOT (a.detail ? 'reconciledStranded')
-      ORDER BY a.first_seen_at LIMIT $1`, [limit])
+      ORDER BY a.last_attempt_at, a.id LIMIT $1`, [limit])
   /* a final outcome (recorded, or a non-retryable reason) is marked so the
      attempt is re-verified once; a retryable failure (RPC down, not final)
      is tried again on a later sweep */
@@ -1202,25 +1215,30 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
      and the watcher continue from these records. */
   router.post('/purchases/intents/:id/submit', intentLimiter, limit(20), requireAuth, wrap(async (req, res) => {
     if (!uuid.test(req.params.id)) throw fail(404, 'intent_not_found')
-    const intent = (await pool.query(`SELECT * FROM payment_intents WHERE id=$1 AND user_id=$2`, [req.params.id, req.user.user_id])).rows[0]
-    if (!intent) throw fail(404, 'intent_not_found')
-    const txId = normalizeTxId(intent.chain_id, req.body?.txHash)
-    if (!txId) throw fail(400, 'invalid_request')
-    if (intent.status === 'submitted' && intent.tx_hash !== txId) throw fail(409, 'intent_already_submitted')
-    if (intent.status !== 'submitted') {
-      try {
-        const { rowCount } = await pool.query(
-          `UPDATE payment_intents SET status='submitted', tx_hash=$2, submitted_at=now() WHERE id=$1 AND status IN ('open','superseded','expired')`, [intent.id, txId])
-        if (!rowCount) throw fail(409, 'intent_already_submitted')
-      } catch (e) {
-        if (e.code === '23505') throw fail(409, 'tx_already_used')
-        throw e
+    const client = await pool.connect()
+    let intent, txId
+    try {
+      await client.query('BEGIN')
+      intent = (await client.query(`SELECT * FROM payment_intents WHERE id=$1 AND user_id=$2 FOR UPDATE`, [req.params.id, req.user.user_id])).rows[0]
+      if (!intent) throw fail(404, 'intent_not_found')
+      txId = normalizeTxId(intent.chain_id, req.body?.txHash)
+      if (!txId) throw fail(400, 'invalid_request')
+      if (intent.status === 'submitted') {
+        if (intent.tx_hash !== txId) throw fail(409, 'intent_already_submitted')
+      } else {
+        await client.query(`UPDATE payment_intents SET status='submitted', tx_hash=$2, submitted_at=now() WHERE id=$1`, [intent.id, txId])
+        await client.query(`INSERT INTO payment_events (purchase_order_id, kind, actor, detail) VALUES ($1,'transaction_submitted',$2,$3)`,
+          [intent.purchase_order_id, `user:${req.user.user_id}`, JSON.stringify({ intentId: intent.id, chainId: intent.chain_id, txHash: txId })])
       }
-    }
-    await startAttempt(pool, { orderId: intent.purchase_order_id, userId: req.user.user_id, chainId: intent.chain_id, txHash: txId })
+      // Acknowledgement must survive loss of the entire web process before setImmediate.
+      await startAttempt(client, { orderId: intent.purchase_order_id, userId: req.user.user_id, chainId: intent.chain_id, txHash: txId })
+      await client.query('COMMIT')
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {})
+      if (error.code === '23505' && error.constraint === 'uq_payment_intents_tx') throw fail(409, 'tx_already_used')
+      throw error
+    } finally { client.release() }
     await markPaymentDetected(pool, intent.purchase_order_id, `wallet:${intent.chain_id}:${txId}`).catch(() => {})
-    await pool.query(`INSERT INTO payment_events (purchase_order_id, kind, actor, detail) VALUES ($1,'transaction_submitted',$2,$3)`,
-      [intent.purchase_order_id, `user:${req.user.user_id}`, JSON.stringify({ intentId: intent.id, chainId: intent.chain_id, txHash: txId })])
     await audit('purchase_wallet_payment_submitted', req.user.user_id, req, { orderId: intent.purchase_order_id, chainId: intent.chain_id, txHash: txId })
     res.status(202).json({ ok: true, orderId: intent.purchase_order_id, txHash: txId })
     setImmediate(async () => {

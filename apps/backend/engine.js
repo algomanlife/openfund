@@ -64,7 +64,11 @@ function requestedSize(req, meta, market, precision, rules = null) {
 }
 /** collateral that carries `quantity` at `price` and `leverage`, rounded up so the position is never under-margined */
 const marginFor = (quantity, price, leverage) => D(quantity).times(price).div(leverage).toDecimalPlaces(10, Decimal.ROUND_UP)
-const duplicate = (row, req, position) => {
+const requireScope = (expected, actual) => {
+  if (expected != null && expected !== actual) throw Object.assign(new Error('not_found'), { status: 404 })
+}
+const duplicate = (accountId, row, req, position) => {
+  if (!row || row.account_id !== accountId) throw Object.assign(new Error('idempotency_conflict'), { status: 409 })
   if (intent(row.request_meta.requested) !== intent(req)) throw Object.assign(new Error('idempotency_conflict'), {status:409})
   return {ok: row.status !== 'rejected',reason:row.reject_reason,duplicate:true,pending:row.status === 'pending',order:row,position}
 }
@@ -373,7 +377,7 @@ export class Engine {
             AND c.rules_snapshot->'conduct'->'holding'->>'mode' = 'auto_close_daily'`,
       )
     ).rows) {
-      if (this.conduct.autoCloseDue(rules_snapshot)) await withAccountLock(id, () => this.#holdingAutoClose(id)).catch(console.error)
+      if (this.conduct.autoCloseDue(rules_snapshot)) await withAccountLock(id, () => this.#holdingAutoClose(id)).catch(this.#recordFailure)
     }
   }
 
@@ -785,8 +789,8 @@ export class Engine {
   }
 
   async submitOrder(userId, req, idempotencyKey, accountId = null) {
-    await this.enforceTrialRisk(userId);
-    if (accountId) await this.enforceChallengeRisk(accountId).catch(e => { if (e.status) throw e })
+    let account = await this.getAccount(userId, accountId)
+    if (!account) throw Object.assign(new Error("account_not_found"), { status: 404 })
     if (
       idempotencyKey &&
       (typeof idempotencyKey !== "string" || idempotencyKey.length > 160)
@@ -798,11 +802,12 @@ export class Engine {
     idempotencyKey = idempotencyKey ? `${userId}:${idempotencyKey}` : null;
     if (idempotencyKey) {
       const { rows } = await this.db.query(
-        "SELECT * FROM trading_orders WHERE user_id=$1 AND idempotency_key IN ($2,$3)",
+        "SELECT * FROM trading_orders WHERE user_id=$1 AND idempotency_key IN ($2,$3) ORDER BY (idempotency_key=$2) DESC",
         [userId, idempotencyKey, legacyKey],
       );
+      if (rows.length > 1) throw Object.assign(new Error('idempotency_conflict'), {status:409})
       if (rows[0]) {
-        return duplicate(
+        return duplicate(account.id,
           rows[0],
           req,
           rows[0].position_id
@@ -811,9 +816,10 @@ export class Engine {
         );
       }
     }
-    const account = await this.getAccount(userId, accountId);
-    if (!account)
-      throw Object.assign(new Error("account_not_found"), { status: 404 });
+    if (accountId) await this.enforceChallengeRisk(accountId)
+    else await this.enforceTrialRisk(userId)
+    account = await this.getAccount(userId, accountId)
+    if (!account) throw Object.assign(new Error('account_not_found'), { status: 404 })
     /* challenge status is reported first — a finished evaluation reads
        clearer than the generic account-status error */
     const challenge = account.account_type === 'challenge'
@@ -899,7 +905,7 @@ export class Engine {
             [userId, idempotencyKey],
           )
         ).rows[0];
-        return duplicate(
+        return duplicate(account.id,
           winner,
           req,
           winner.position_id
@@ -982,7 +988,7 @@ export class Engine {
           ).rows[0];
           if (winner) {
             await c.query("COMMIT");
-            return duplicate(
+            return duplicate(account.id,
               winner,
               req,
               winner.position_id
@@ -1122,11 +1128,11 @@ export class Engine {
         /* unique idempotency race → return the winner */
         if (String(e.code) === "23505" && idempotencyKey) {
           const { rows } = await this.db.query(
-            "SELECT * FROM trading_orders WHERE user_id=$1 AND idempotency_key IN ($2,$3)",
+            "SELECT * FROM trading_orders WHERE user_id=$1 AND idempotency_key IN ($2,$3) ORDER BY (idempotency_key=$2) DESC",
             [userId, idempotencyKey, legacyKey],
           );
-          if (rows[0])
-            return duplicate(
+          if (rows.length > 1) throw Object.assign(new Error('idempotency_conflict'), {status:409})
+          if (rows[0]) return duplicate(account.id,
               rows[0],
               req,
               rows[0].position_id
@@ -1215,7 +1221,7 @@ export class Engine {
    * POSITION MANAGEMENT
    * ======================================================= */
 
-  async closePosition(userId, positionId, { fraction = 1, idempotencyKey = null } = {}) {
+  async closePosition(userId, positionId, { fraction = 1, idempotencyKey = null, expectedAccount = null } = {}) {
     let f
     try { f = D(fraction) } catch {}
     if (!f?.isFinite() || f.lte(0) || f.gt(1)) throw Object.assign(new Error('invalid_fraction'), { status: 400 })
@@ -1226,6 +1232,7 @@ export class Engine {
     const owned = (await this.db.query(
       'SELECT account_id FROM trading_positions WHERE id=$1 AND user_id=$2', [positionId, userId])).rows[0]
     if (!owned) throw Object.assign(new Error('not_found'), { status: 404 })
+    requireScope(expectedAccount, owned.account_id)
     return withAccountLock(owned.account_id, async () => {
       const c = await this.db.connect()
       try {
@@ -1240,6 +1247,7 @@ export class Engine {
           }
         }
         let pos = (await c.query('SELECT * FROM trading_positions WHERE id=$1 FOR UPDATE', [positionId])).rows[0]
+        requireScope(locked.id, pos?.account_id)
         if (!pos || pos.user_id !== userId) { await c.query('ROLLBACK'); throw Object.assign(new Error('not_found'), { status: 404 }) }
         if (pos.status !== 'open') { await c.query('ROLLBACK'); return { duplicate: true, position: this.#positionView(pos) } }
         const t = this.md.tradeable(pos.market)
@@ -1275,16 +1283,25 @@ export class Engine {
     })
   }
 
-  async updateProtection(userId, positionId, { sl, tp }) {
+  async updateProtection(userId, positionId, { sl, tp }, expectedAccount = null) {
     const owned = (await this.db.query(
       'SELECT account_id FROM trading_positions WHERE id=$1 AND user_id=$2', [positionId, userId])).rows[0]
     if (!owned) throw Object.assign(new Error('not_found'), { status: 404 })
+    requireScope(expectedAccount, owned.account_id)
     return this.#mutateOwned(userId, owned.account_id, async (c, account) => {
       const pos = (await c.query('SELECT * FROM trading_positions WHERE id=$1 AND user_id=$2 FOR UPDATE', [positionId, userId])).rows[0]
-      if (!pos) throw Object.assign(new Error('not_found'), { status: 404 })
+      requireScope(account.id, pos?.account_id)
       if (pos.status !== 'open') throw Object.assign(new Error('position_not_open'), { status: 409 })
-      const m = freshMark(this.md, pos.market)
-      if (!m) throw Object.assign(new Error('stale_price'), { status: 409 })
+      const m = this.md.tradeable(pos.market)
+      if (!m.ok) throw Object.assign(new Error(m.reason), { status: 409 })
+      const reason = this.#protectionReason(pos, D(m.mark))
+      if (reason) {
+        const result = await this.#closeTx(c, pos, m.mark, reason)
+        const current = (await c.query('SELECT * FROM demo_accounts WHERE id=$1', [account.id])).rows[0]
+        await this.#trialRiskTx(c, current)
+        await this.#challengeRiskTx(c, current)
+        return { ...result, protectionTriggered: reason }
+      }
       let slD, tpD
       try { slD = sl != null ? D(sl) : null; tpD = tp != null ? D(tp) : null } catch { throw Object.assign(new Error('invalid_numeric_input'), { status: 400 }) }
       for (const v of [slD,tpD]) if (v && (!v.isFinite() || v.lte(0) || v.gt('1000000000000'))) throw Object.assign(new Error('invalid_numeric_input'), { status: 400 })
@@ -1297,13 +1314,15 @@ export class Engine {
     })
   }
 
-  async cancelOrder(userId, orderId) {
+  async cancelOrder(userId, orderId, expectedAccount = null) {
     const owned = (await this.db.query(
       'SELECT account_id FROM trading_orders WHERE id=$1 AND user_id=$2', [orderId, userId])).rows[0]
     if (!owned) throw Object.assign(new Error('not_found'), { status: 404 })
+    requireScope(expectedAccount, owned.account_id)
     return this.#mutateOwned(userId, owned.account_id, async (c, account) => {
       const order = (await c.query('SELECT * FROM trading_orders WHERE id=$1 AND user_id=$2 FOR UPDATE', [orderId,userId])).rows[0]
       if (!order) throw Object.assign(new Error('not_found'), { status: 404 })
+      requireScope(account.id, order?.account_id)
       if (order.status === 'cancelled') return { ok: true, duplicate: true, order }
       if (order.status !== 'pending') throw Object.assign(new Error('order_not_pending'), { status: 409 })
       const {rows} = await c.query("UPDATE trading_orders SET status='cancelled', updated_at=now() WHERE id=$1 RETURNING *", [orderId])
@@ -1334,9 +1353,15 @@ export class Engine {
      may write (openfund_account_writable): foreign-owned, fenced, transferred
      and quarantined accounts are never processed. The database fence rejects
      any write that slips through. Trading rules are unchanged. */
+  #recordFailure = error => {
+    this.passErrors++
+    console.error(error)
+  }
+
   async loop() {
     if (!this.running || this.loopBusy) return;
     this.loopBusy = true;
+    this.passErrors = 0
     let done; this.loopPass = new Promise(r => { done = r });
     try {
       /* openfund_account_writable() as one set: the accounts this region may NOT
@@ -1374,7 +1399,7 @@ export class Engine {
       for (const id of idle) this.idleChecked.set(id, nowMs)
       await this.#challengePass(idle);
       /* D8 funded daily holding window (isolated: an error elsewhere never skips it) */
-      await this.holdingSweep().catch(console.error)
+      await this.holdingSweep().catch(this.#recordFailure)
       /* terminal challenge accounts whose breach settlement could not close
          a position (market closed / no tradeable quote at that moment):
          finish the settlement as soon as the market is tradeable again */
@@ -1385,7 +1410,7 @@ export class Engine {
             WHERE a.account_type = 'challenge' AND a.status = 'closed'`,
         )
       ).rows.filter(r => !fenced.has(r.id))) {
-        await withAccountLock(id, () => this.#settleOrphans(id)).catch(console.error);
+        await withAccountLock(id, () => this.#settleOrphans(id)).catch(this.#recordFailure);
       }
       const pending = await this.db.query(
         `SELECT o.*, a.balance, a.used_margin FROM trading_orders o
@@ -1396,7 +1421,7 @@ export class Engine {
       const perAccount = rows => [...rows.reduce((m, r) => m.set(r.account_id, [...(m.get(r.account_id) ?? []), r]), new Map()).values()]
       await each(perAccount(writable(pending.rows).filter(o => this.#shouldTrigger(o))), this.loopWidth, async list => {
         for (const o of list) await withAccountLock(o.account_id, () =>
-          this.#triggerPending(o).catch(console.error),
+          this.#triggerPending(o).catch(this.#recordFailure),
         );
       });
       const open = await this.db.query(
@@ -1413,9 +1438,10 @@ export class Engine {
       }
       await each(perAccount(exits), this.loopWidth, async list => {
         for (const p of list) await withAccountLock(p.account_id, () =>
-          this.#autoExit(p).catch(console.error),
+          this.#autoExit(p).catch(this.#recordFailure),
         );
       });
+      if (this.passErrors) throw new Error('engine_partial_failure:' + this.passErrors)
       this.lastPassAt = Date.now();
       this.consecutivePassFailures = 0;
     } catch (error) {
@@ -1444,10 +1470,10 @@ export class Engine {
       const read = await this.#trialBatch(chunk.map(r => r.id))
       const users = new Map(chunk.map(r => [r.id, r.user_id]))
       const alone = new Set(read.filter(r => r.stop).map(r => r.account.id))
-      for (const id of alone) await this.enforceTrialRisk(users.get(id)).catch(console.error)
+      for (const id of alone) await this.enforceTrialRisk(users.get(id)).catch(this.#recordFailure)
       const batch = read.filter(r => !alone.has(r.account.id) && r.equity !== null)
       const sampled = new Set(await this.#sampleRiskBatch(batch))
-      for (const id of [...alone, ...batch.map(r => r.account.id).filter(id => !sampled.has(id))]) await this.#sampleTrialEquity(users.get(id)).catch(console.error)
+      for (const id of [...alone, ...batch.map(r => r.account.id).filter(id => !sampled.has(id))]) await this.#sampleTrialEquity(users.get(id)).catch(this.#recordFailure)
     })
   }
   async #trialBatch(ids) {
@@ -1499,7 +1525,7 @@ export class Engine {
      (breach, pass, expiry, strike, note), is busy, or whose batch failed goes
      through enforceChallengeRisk, which re-reads everything under its lock. */
   async #challengePass(ids) {
-    if (this.riskBatch <= 1) { for (const id of ids) await this.enforceChallengeRisk(id).catch(console.error); return }
+    if (this.riskBatch <= 1) { for (const id of ids) await this.enforceChallengeRisk(id).catch(this.#recordFailure); return }
     const alone = []
     await each(chunks(ids, this.riskBatch), this.loopWidth, async chunk => {
       let settled = []
@@ -1507,7 +1533,7 @@ export class Engine {
       const done = new Set(settled)
       for (const id of chunk) if (!done.has(id)) alone.push(id)
     })
-    await each(alone, this.loopWidth, id => this.enforceChallengeRisk(id))
+    await each(alone, this.loopWidth, id => this.enforceChallengeRisk(id).catch(this.#recordFailure))
   }
   /** @returns the account ids that need nothing more in this pass */
   async #challengeBatch(ids) {
@@ -1692,6 +1718,10 @@ export class Engine {
      mark, short closes buying above mark). */
   async #closeTx(c, pos, price, reason) {
     const meta = this.md.marketMeta(pos.market)
+    // All exits use the same locked levels and the quote sampled by their caller.
+    if (reason !== 'sl' && reason !== 'tp') reason = this.#protectionReason(pos, D(price)) ?? reason
+    if (reason === 'sl') price = pos.sl_price
+    if (reason === 'tp') price = pos.tp_price
     const execPrice = withSpread(price, pos.side, 'close', meta, pos.market)
     const qty = D(pos.quantity), entry = D(pos.entry_price), margin = D(pos.margin)
     const closeFee = closingFee(pos, this.md)

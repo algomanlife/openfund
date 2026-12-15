@@ -77,3 +77,13 @@ test("quotes and protection levels preserve market precision", () => {
   assert.equal(instrumentPrice("0.000018", undefined), "0.000018");
   assert.equal(instrumentPrice(null, 5), "—");
 });
+
+test("challenge recovery distinguishes selection and trading IDs across restart", () => {
+  const selection = { type: "challenge", id: "challenge", tradingAccountId: "demo" };
+  const row = { id: "o", account_id: "demo", status: "cancelled" };
+  assert.equal(cancellationOutcome(row, "o", selection), "cancelled");
+  assert.equal(cancellationOutcome(row, "o", selection, "demo"), "cancelled");
+  assert.equal(cancellationOutcome(row, "o", selection, "previous"), null);
+  assert.equal(cancellationOutcome(row, "o", { ...selection, tradingAccountId: null }), null);
+  assert.equal(cancellationOutcome(row, "o", { type: "free_trial", id: "demo" }), "cancelled");
+});

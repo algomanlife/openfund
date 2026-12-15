@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Resolve crossed protections before edits and forced exits. Bind order retries and scoped writes to the selected trading account. Surface failed settlement passes.
+- Keep wallet verification recoverable across a server restart, preserve confirmed attempts and isolate checkout state during order changes.
+- Reconcile desktop cancellations with the mapped trading ID. Retire removed Oracle prices across streams and sample tournament equity from one database snapshot.
+
 - Web dependency updates: Vite 8.4.2, UIkit 3.25.33, viem 2.58.13, TanStack Query 5.108.7, PostCSS 8.5.35 and sass-embedded 1.109.0 (#469); the upstream registries record the new versions.
 
 ## v0.15.4 — 2026-12-15

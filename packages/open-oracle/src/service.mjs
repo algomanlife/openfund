@@ -62,6 +62,7 @@ export class OpenOracleService {
     maxDeviation = '0.1', maxEventsPerSource = 8, logger = console } = {}) {
     validateConfig(config);
     Object.assign(this, { adapters, config, now, evaluateMs, minEvaluateGapMs, pollMs, rediscoverMs, gmxNetwork, maxDeviation, maxEventsPerSource, logger });
+    this.retired = new Map();
     this.catalog = new Map();        // Gains symbol → adapter-shaped inventory metadata
     this.gainsLatest = new Map();    // Gains symbol → last observation
     this.external = Object.fromEntries(EXTERNAL_SOURCES.map(source => [source, externalState()]));
@@ -85,12 +86,32 @@ export class OpenOracleService {
         semantics: 'UNDERLYING_REFERENCE', identityEvidence: 'Gains market catalog base/quote; source-scoped identity only' });
     }
     const changed = next.size !== this.catalog.size || [...next.keys()].some(k => !this.catalog.has(k));
+    if (next.size !== markets.length || !next.size) return;
+    const removed = [...this.catalog.keys()].filter(symbol => !next.has(symbol));
+    for (const symbol of next.keys()) {
+      if (this.retired.get(symbol) === Infinity) this.retired.set(symbol, this.now());
+    }
     this.catalog = next;
+    if (removed.length) {
+      for (const symbol of removed) {
+        this.retired.set(symbol, Infinity);
+        this.gainsLatest.delete(symbol);
+        this.records.delete(symbol);
+      }
+      // A retired registry must not replay its price during a rapid relisting.
+      this.rebuild();
+      this.version++;
+      const time = this.now();
+      for (const fn of this.listeners) try { fn([], time, true); } catch (error) { this.logger.warn?.('[open-oracle] reset', error.message); }
+      return;
+    }
     if (changed) this.rebuildPending = true;
     else if (this.registry) for (const m of next.values()) this.registry.register('gains', m); // session updates in place
   }
   /** One Gains price (the service uses the Gains `mark`; `field` records it). */
   ingestGains(symbol, { price, updatedAt, receivedAt = this.now(), field = 'mark' }) {
+    if (this.catalog.size && !this.catalog.has(symbol)) return false;
+    if (Math.min(updatedAt, receivedAt) < (this.retired.get(symbol) ?? 0)) return false;
     const p = positiveString(price);
     if (!p || !Number.isSafeInteger(updatedAt) || updatedAt <= 0) return false;
     const o = { source: 'gains', sourceMarketId: symbol, price: p, timestamp: Math.min(updatedAt, receivedAt), receivedAt,

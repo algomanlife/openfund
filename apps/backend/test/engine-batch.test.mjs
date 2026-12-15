@@ -281,3 +281,47 @@ test('a challenge fill uses the balance and collateral released by a concurrent 
     assert.equal(row.balanced, true)
   }
 })
+
+test('crossed protection wins a removal or replacement under the account lock', async () => {
+  for (const side of ['long', 'short']) for (const level of ['sl', 'tp']) {
+    const md = new Market()
+    const engine = new Engine(pool, md, { loopPool })
+    const { user, account } = await trial(engine)
+    const market = 'SOL/USD'
+    md.set(market, 100)
+    const up = (side === 'long') === (level === 'tp')
+    const target = up ? 105 : 95
+    const { position } = await engine.submitOrder(user, { market, side, margin: '500', leverage: 2 }, crypto.randomUUID())
+    await engine.updateProtection(user, position.id, { [level]: target }, account)
+    md.set(market, up ? 110 : 90)
+    const result = await engine.updateProtection(user, position.id, side === 'long' ? {} : { sl: 120 }, account)
+    assert.equal(result.protectionTriggered, level)
+    assert.equal(Number(result.position.exit_price), target)
+    assert.equal((await engine.closePosition(user, position.id)).duplicate, true)
+    assert.equal((await pool.query("SELECT id FROM trading_ledger WHERE position_id=$1 AND event='close'", [position.id])).rowCount, 1)
+    assert.equal(Number((await pool.query('SELECT used_margin FROM demo_accounts WHERE id=$1', [account])).rows[0].used_margin), 0)
+  }
+})
+
+test('one user cannot replay or mutate a demo trade in a challenge context', async () => {
+  const md = new Market()
+  const engine = new Engine(pool, md, { loopPool, conduct })
+  const [challenge] = await group(engine, md, 'Scope')
+  const { user, account: other } = challenge
+  const demo = await engine.ensureDemoAccount(user)
+  md.set('SOL/USD', 100)
+  const req = { market: 'SOL/USD', side: 'long', margin: '100', leverage: 2 }
+  const key = crypto.randomUUID()
+  const { position } = await engine.submitOrder(user, req, key)
+  assert.ok((await engine.submitOrder(user, req, key)).duplicate)
+  await assert.rejects(engine.submitOrder(user, req, key, other), /idempotency_conflict/)
+  await assert.rejects(engine.closePosition(user, position.id, { expectedAccount: other }), /not_found/)
+  await assert.rejects(engine.updateProtection(user, position.id, { sl: 91 }, other), /not_found/)
+  const pending = await engine.submitOrder(user, { ...req, order_type: 'limit', target_price: '95' }, crypto.randomUUID())
+  await assert.rejects(engine.cancelOrder(user, pending.order.id, other), /not_found/)
+  const state = await engine.state(user)
+  assert.equal(state.positions[0].id, position.id)
+  assert.equal(state.positions[0].sl_price, null)
+  assert.equal(state.orders[0].id, pending.order.id)
+  assert.ok((await engine.cancelOrder(user, pending.order.id, demo.id)).ok)
+})
