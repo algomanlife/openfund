@@ -316,12 +316,12 @@
       "category": "ui",
       "upstream": "https://github.com/uikit/uikit",
       "license": "MIT (YOOtheme GmbH)",
-      "version": "3.25.32",
+      "version": "3.25.33",
       "commit": null,
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"uikit\": \"3\\.25\\.32\""
+          "pattern": "\"uikit\": \"3\\.25\\.33\""
         }
       ],
       "locations": [
