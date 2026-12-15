@@ -428,13 +428,14 @@ async function startAttempt(pool, { orderId, userId, chainId, txHash, attested =
   return a?.id ?? null
 }
 async function finishAttempt(pool, id, { status, code = null, retryable = false, classification = null, detail = {}, reviewRequired = false }) {
-  if (!id) return
-  await pool.query(
+  if (!id) return false
+  const changed = await pool.query(
     `UPDATE payment_attempts SET status=$2, error_code=$3, retryable=$4, classification=$5, detail=$6,
             last_attempt_at=now(),
             review_status = CASE WHEN review_status='none' AND $7 THEN 'open' ELSE review_status END
       WHERE id=$1 AND status <> 'confirmed' AND (status <> 'rejected' OR $2 <> 'pending')`,
     [id, status, code, retryable, classification, JSON.stringify(detail), reviewRequired || (classification ? NEEDS_REVIEW.has(classification) : false)])
+  return changed.rowCount > 0
 }
 
 /**
@@ -502,6 +503,17 @@ export async function verifyAndConfirm({ pool, verifier, order, userId, walletAd
         matchMethod: matchMethod || (operator ? 'operator' : attested ? 'depay_attested' : manualSolana ? 'memo' : 'customer'),
         actor: operator || null, lateGraceMinutes: cfg().lateGraceMinutes,
         provision: (client, args) => provisionOrderTx(client, { ...args, userId }),
+        // Commit the successful attempt with the allocation, even if the worker dies immediately after COMMIT.
+        beforeCommit: async (client, result) => {
+          if (['order_expired', 'coupon_unavailable', 'dust', ...PROVISION_REVIEW_CODES].includes(result.outcome)) return
+          const over = result.excessUsd && result.excessUsd !== '0'
+          await finishAttempt(client, attemptId, {
+            status: 'confirmed',
+            classification: result.outcome === 'excess_only' ? 'duplicate' : over ? 'overpayment' : result.outcome === 'partially_paid' ? 'partial' : null,
+            detail: { route: evidence.route, amount: evidence.amount, confirmations: evidence.confirmations, outcome: result.outcome,
+              receivedUsd: result.receivedUsd, remainingUsd: result.remainingUsd, excessUsd: result.excessUsd, source },
+          })
+        },
       })
     } catch (e) {
       /* The payment is proven on-chain but recording/provisioning failed for
@@ -518,23 +530,17 @@ export async function verifyAndConfirm({ pool, verifier, order, userId, walletAd
        transaction is in the ledger; report it as a reviewable rejection */
     if (['order_expired', 'coupon_unavailable', 'dust', ...PROVISION_REVIEW_CODES].includes(result.outcome))
       throw Object.assign(fail(409, result.outcome), { ledger: result })
-    const over = result.excessUsd && result.excessUsd !== '0'
-    await finishAttempt(pool, attemptId, {
-      status: 'confirmed',
-      classification: result.outcome === 'excess_only' ? 'duplicate' : over ? 'overpayment' : result.outcome === 'partially_paid' ? 'partial' : null,
-      detail: { route: evidence.route, amount: evidence.amount, confirmations: evidence.confirmations, outcome: result.outcome,
-        receivedUsd: result.receivedUsd, remainingUsd: result.remainingUsd, excessUsd: result.excessUsd, source },
-    })
     return result
   } catch (e) {
     const code = e.message
     const retryable = !!e.retryable || RETRYABLE.has(code)
-    await finishAttempt(pool, attemptId, {
+    const applied = await finishAttempt(pool, attemptId, {
       status: retryable ? 'pending' : 'rejected', code, retryable,
       classification: retryable ? null : (CLASSIFY[code] || 'other'),
       reviewRequired: PROVISION_REVIEW_CODES.includes(code),
       detail: { source, ...(e.received ? { received: e.received } : {}), ...(e.confirmations != null ? { confirmations: e.confirmations, required: e.required } : {}), ...(e.detail ? { detail: e.detail } : {}) },
-    }).catch(() => {})
+    }).catch(() => null)
+    if (applied === false) throw fail(409, 'verification_superseded')
     throw e
   }
 }
@@ -686,15 +692,23 @@ export async function recoverPendingPayments({ pool, verifier = defaultPaymentVe
       WHERE payment_attempts.status='pending' AND NOT payment_attempts.retryable
         AND payment_attempts.error_code IS NULL AND payment_attempts.review_status='none'`, [limit])
   const { rows } = await pool.query(
-    `SELECT a.tx_hash, a.chain_id, a.attested, a.reported, o.id AS order_id, o.price_usd, o.created_at, o.user_id, u.wallet_address
-       FROM payment_attempts a
+    `WITH due AS (
+      SELECT a.id FROM payment_attempts a
        JOIN purchase_orders o ON o.id = a.purchase_order_id
        JOIN openfund_users u ON u.id = a.user_id
       WHERE a.status='pending' AND a.retryable
         AND a.first_seen_at > now() - interval '24 hours'
-        AND a.last_attempt_at < now() - make_interval(secs => $2)
+        AND a.last_attempt_at < now() - make_interval(secs => $2 * LEAST(8, GREATEST(1, a.attempts)))
         AND o.status IN ('pending','expired') AND o.payment_required
-      ORDER BY a.last_attempt_at LIMIT $1`, [limit, minAgeSeconds])
+      ORDER BY a.last_attempt_at, a.id LIMIT $1 FOR UPDATE OF a SKIP LOCKED
+    ), claimed AS (
+      UPDATE payment_attempts p SET last_attempt_at=clock_timestamp() FROM due
+       WHERE p.id=due.id RETURNING p.*
+    )
+    SELECT a.tx_hash, a.chain_id, a.attested, a.reported, o.id AS order_id, o.price_usd, o.created_at, o.user_id, u.wallet_address
+       FROM claimed a
+       JOIN purchase_orders o ON o.id = a.purchase_order_id
+       JOIN openfund_users u ON u.id = a.user_id`, [limit, minAgeSeconds])
   let recovered = 0
   for (const r of rows) {
     try {
@@ -722,8 +736,8 @@ export async function recoverPendingPayments({ pool, verifier = defaultPaymentVe
  */
 export async function reconcileStrandedPayments({ pool, verifier = defaultPaymentVerifier(), limit = 20, log = () => {} }) {
   const { rows } = await pool.query(
-    `SELECT a.tx_hash, a.chain_id, a.attested, a.reported, o.id AS order_id, o.price_usd, o.created_at, o.user_id, u.wallet_address
-       FROM payment_attempts a
+    `WITH due AS (
+      SELECT a.id FROM payment_attempts a
        JOIN purchase_orders o ON o.id = a.purchase_order_id
        JOIN openfund_users u ON u.id = a.user_id
       WHERE ((a.status='rejected' AND a.error_code='insufficient_amount')
@@ -732,7 +746,15 @@ export async function reconcileStrandedPayments({ pool, verifier = defaultPaymen
         AND NOT EXISTS (SELECT 1 FROM payment_transactions t WHERE t.chain_id=a.chain_id AND t.tx_hash=a.tx_hash)
         AND a.last_attempt_at < now() - interval '5 minutes'
         AND NOT (a.detail ? 'reconciledStranded')
-      ORDER BY a.last_attempt_at, a.id LIMIT $1`, [limit])
+      ORDER BY a.last_attempt_at, a.id LIMIT $1 FOR UPDATE OF a SKIP LOCKED
+    ), claimed AS (
+      UPDATE payment_attempts p SET last_attempt_at=clock_timestamp() FROM due
+       WHERE p.id=due.id RETURNING p.*
+    )
+    SELECT a.tx_hash, a.chain_id, a.attested, a.reported, o.id AS order_id, o.price_usd, o.created_at, o.user_id, u.wallet_address
+       FROM claimed a
+       JOIN purchase_orders o ON o.id = a.purchase_order_id
+       JOIN openfund_users u ON u.id = a.user_id`, [limit])
   /* a final outcome (recorded, or a non-retryable reason) is marked so the
      attempt is re-verified once; a retryable failure (RPC down, not final)
      is tried again on a later sweep */

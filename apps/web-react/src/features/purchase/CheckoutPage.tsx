@@ -149,7 +149,7 @@ export default function CheckoutPage({ embedded = false }: { embedded?: boolean 
   const session = useSession()
   const [params] = useSearchParams()
   const id = params.get('order')
-  const wallet = session.user?.walletAddress ?? ''
+  const wallet = session.status + '/' + (session.user?.walletAddress ?? '')
   const [scope, setScope] = useState({ id, wallet, generation: 0 })
   const created = useRef<string | null>(null)
   // Preserve an in-progress widget only when this checkout creates its own order.
@@ -351,7 +351,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
     if (!alive.current) return null
     const accepts = receiptSeq.begin(id)
     const r = await apiFetch(`/purchases/orders/${id}/receipt`).catch(() => null)
-    if (alive.current && accepts(id) && r?.ok && r.data?.receipt) { setReceipt(r.data.receipt); return r.data.receipt as Receipt }
+    if (alive.current && r?.ok && accepts(r.data?.receipt?.orderId) && r.data?.receipt) { setReceipt(r.data.receipt); return r.data.receipt as Receipt }
     return null
   }, [])
 
@@ -492,7 +492,8 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   }
   const copy = (v: string) => { void navigator.clipboard?.writeText(v).catch(() => {}) }
   const status = checkoutStatus(order, latestAttempt, !!receipt?.challenge)
-  const remainingUsd = payView?.ledger?.remainingUsd ?? payment?.remainingUsd ?? order?.price_usd ?? '0'
+  const due = payView?.ledger?.remainingUsd ?? payment?.remainingUsd
+  const remainingUsd = due ?? '0'
   const partiallyPaid = order?.lifecycle_state === 'partially_paid' || (payView?.ledger && payView.ledger.receivedUsd !== '0' && payView.ledger.remainingUsd !== '0')
   const methodsRef = useRef<HTMLDivElement | null>(null)
   const cancelOrder = async () => {
@@ -689,7 +690,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
               <div><span>{t('اندازهٔ حساب', 'Account size')}</span><b dir="ltr">{money(order.account_size_usd)}</b></div>
               <div><span>{t('مبلغ سفارش', 'Order total')}</span><b dir="ltr">{money(order.price_usd)}</b></div>
               {order.coupon_code && <div><span>{t('کد تخفیف', 'Coupon')}</span><b dir="ltr">{order.coupon_code} (−{money(order.discount_usd)})</b></div>}
-              <div className="of-co-total"><span>{partiallyPaid ? t('مانده قابل پرداخت', 'Remaining due') : t('مبلغ قابل پرداخت', 'Amount due')}</span><b dir="ltr">{money(remainingUsd)}</b></div>
+              <div className="of-co-total"><span>{partiallyPaid ? t('مانده قابل پرداخت', 'Remaining due') : t('مبلغ قابل پرداخت', 'Amount due')}</span><b dir="ltr">{due == null ? '…' : money(remainingUsd)}</b></div>
               {!partiallyPaid && <div><span>{t('اعتبار سفارش تا', 'Order valid until')}</span><b>{dateTime(order.expires_at)}</b></div>}
             </div>
             {payView?.status ? (
@@ -701,6 +702,8 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
               </p>
             )}
             <div ref={methodsRef} />
+            {due == null && <p role="status" aria-busy="true">…</p>}
+            {due != null && Number(due) > 0 && <>
             {[useWallet, manualChains.length > 0, useDePay].filter(Boolean).length > 1 && (
               <div className="of-tabs of-tabs-segmented of-co-tabs" role="tablist" aria-label={t('روش پرداخت', 'Payment method')}>
                 {useWallet && <button type="button" role="tab" aria-selected={method === 'wallet'} className={method === 'wallet' ? 'active' : ''} onClick={() => { closeDePayPayment(); setMethod('wallet') }}>{t('پرداخت با کیف پول', 'Pay with Wallet')}</button>}
@@ -773,6 +776,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
             {!useDePay && !useWallet && !manualChain && (
               <p className="uk-alert of-co-note">{t('اطلاعات پرداخت دستی در دسترس نیست.', 'Manual payment details are not available.')}</p>
             )}
+            </>}
             {widgetNote && <p className="of-checkout-status" role="status">{widgetNote}</p>}
             {waiting && <p className="of-checkout-status" role="status">{waiting}</p>}
             {attemptError && <p className="of-profile-error" role="alert">{attemptError}</p>}
