@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Web dependency updates: Vite 8.4.2, UIkit 3.25.33, viem 2.58.13, TanStack Query 5.108.7, PostCSS 8.5.35 and sass-embedded 1.109.0 (#469); the upstream registries record the new versions.
+
+## v0.15.4 — 2026-12-15
+
+- **Release summary.** Telegram notifications for Prop traders and the fixes merged since v0.15.3. Published at `929410f` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.4).
 - Telegram notifications for Prop traders (owner request 2026-12-14, [ADR 0088](docs/decisions/0088-telegram-notification-channel.md)).
   - The inbox has a Telegram panel: **Connect Telegram** opens the Openfund bot with a one-time link (10 minutes); after **Start** the chat is linked. Traders choose which events to receive and the message language, and can disconnect at any time. A Telegram-blue button beside the account switch in the terminal header opens the panel and shows a dot once Telegram is linked.
   - Messages: position opened (market, side, size, entry, leverage, margin, SL/TP); position closed, stop loss hit, take profit hit or closed by the system (exit and net PnL with balance, equity and the daily and maximum loss room left); near-fail warnings at 70% and 90% of the daily or maximum loss limit; challenge results; an optional daily summary; `/status` and `/stop` in the bot. All eight interface languages.
