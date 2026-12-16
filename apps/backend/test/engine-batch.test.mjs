@@ -241,24 +241,26 @@ test('stale portfolio valuation defers a pending order and rechecks the trigger 
   const md = new Market()
   const engine = new Engine(pool, md, { loopPool })
   const { user } = await trial(engine)
-  md.set('SOL/USD', 100)
-  md.set('AVAX/USD', 100)
-  assert.ok((await engine.submitOrder(user, { market: 'SOL/USD', side: 'long', margin: '100', leverage: 2 }, crypto.randomUUID())).ok)
-  const pending = await engine.submitOrder(user, { market: 'AVAX/USD', side: 'long', margin: '50', leverage: 2,
+  // The integration server shares this database. Only the fixture may price these markets.
+  const heldMarket = 'XBATCHHELD/USD', pendingMarket = 'XBATCHLIMIT/USD'
+  md.set(heldMarket, 100)
+  md.set(pendingMarket, 100)
+  assert.ok((await engine.submitOrder(user, { market: heldMarket, side: 'long', margin: '100', leverage: 2 }, crypto.randomUUID())).ok)
+  const pending = await engine.submitOrder(user, { market: pendingMarket, side: 'long', margin: '50', leverage: 2,
     order_type: 'limit', target_price: '95' }, crypto.randomUUID())
   assert.equal(pending.pending, true)
   const status = async () => (await pool.query('SELECT status FROM trading_orders WHERE id=$1', [pending.order.id])).rows[0].status
   engine.running = true
   try {
-    md.prices.delete('SOL/USD')
-    md.set('AVAX/USD', 90)
+    md.prices.delete(heldMarket)
+    md.set(pendingMarket, 90)
     await engine.pass()
     assert.equal(await status(), 'pending')
-    md.set('SOL/USD', 100)
-    md.set('AVAX/USD', 100)
+    md.set(heldMarket, 100)
+    md.set(pendingMarket, 100)
     await engine.pass()
     assert.equal(await status(), 'pending')
-    md.set('AVAX/USD', 94)
+    md.set(pendingMarket, 94)
     await engine.pass()
     assert.equal(await status(), 'filled')
   } finally { engine.running = false }
@@ -328,7 +330,7 @@ test('one user cannot replay or mutate a demo trade in a challenge context', asy
 
 test('a trade committed between trial valuation and sampling forces fresh equity', async () => {
   for (const fraction of [0, 0.5, 1]) {
-    const md = new Market(), market = 'SOL/USD'
+    const md = new Market(), market = 'XBATCHSAMPLE/USD'
     md.set(market, 100)
     let intercepted = false
     const barrier = Object.create(loopPool)
