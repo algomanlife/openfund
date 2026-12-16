@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Telegram sends everything the inbox shows and an account dashboard (owner-approved 2026-12-16, [ADR 0088](docs/decisions/0088-telegram-notification-channel.md)).
+  - A stop loss or take profit set or changed on an open position is sent with its new levels.
+  - Every in-app notification reaches Telegram: challenge results, purchase confirmations, withdrawals and rewards, support replies and tournaments. Each group has its own switch in the Telegram panel (on by default); support subjects and payout notes are never forwarded.
+  - `/status` and the daily summary show balance, equity, floating PnL, open positions, daily and maximum loss used and left, profit-target progress, trading days and status, read from the same state as the terminal. The new `/positions` command lists the open positions with their floating PnL.
+  - Trade messages arrive in about 3–4 seconds instead of 15–21: the relay runs every second, waits 3 seconds instead of 15 for a trade to commit, and wakes the sender as soon as it queues a message.
 - Telegram replies arrive faster: the webhook sends a reply right after queuing it, requests reuse one keep-alive connection, and a first failed attempt is retried after about one second instead of five. Every failed attempt is now logged (without the token) and kept in `telegram_outbox.last_failure` (owner report 2026-12-16: the first production reply took 7.2 s).
 - Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
 - Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown.

@@ -5392,5 +5392,11 @@
   "Telegram settings could not be loaded or saved.": "Не удалось загрузить или сохранить настройки Telegram.",
   "The bot was blocked in Telegram, so sending stopped. Connect again to continue.": "Бот был заблокирован в Telegram, поэтому отправка остановлена. Подключите снова, чтобы продолжить.",
   "Warning near the daily and maximum loss limits (70% and 90%)": "Предупреждение у дневного и максимального лимитов убытка (70% и 90%)",
-  "What to send": "Что отправлять"
+  "What to send": "Что отправлять",
+  "Stop loss or take profit set or changed": "Установка или изменение стоп-лосса и тейк-профита",
+  "Challenge purchase confirmed": "Покупка челленджа подтверждена",
+  "Withdrawals and rewards": "Выводы и вознаграждения",
+  "Support replies": "Ответы поддержки",
+  "Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.": "Получайте в Telegram сделки, стоп-лосс и тейк-профит, предупреждения о приближении к провалу челленджа, все уведомления счёта и панель счёта (командами /status и /positions).",
+  "Tournaments": "Турниры"
 }

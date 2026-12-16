@@ -10,9 +10,11 @@ import pg from 'pg'
 import {
   telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
   telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES, retryDelaySeconds,
+  NOTIFICATION_FORWARD, renderNotice, RELAY_SETTLE_MS,
 } from '../telegram.js'
-import { notify } from '../notifications.js'
-import { normalizeRules, challengeDay } from '../evaluation.js'
+import { notify, NOTIFICATION_KINDS, registerNotificationAdapter } from '../notifications.js'
+import { normalizeRules, challengeDay, ChallengeService } from '../evaluation.js'
+import { Engine } from '../engine.js'
 import { telegramOutboxHealth } from '../worker-health.js'
 
 const runDb = /test|_ci|audit/.test(process.env.DATABASE_URL || '')
@@ -438,7 +440,20 @@ test('bot commands: /status summarises accounts, /stop and a kicked bot end deli
   assert.equal((await pool.query(`SELECT status FROM telegram_links WHERE user_id=$1`, [v.id])).rows[0].status, 'blocked')
 })
 
-test('challenge results reach Telegram inside the notification transaction', { skip }, async () => {
+test('every in-app notification kind has a Telegram preference group and message in every locale', () => {
+  assert.deepEqual(Object.keys(NOTIFICATION_FORWARD).sort(), [...NOTIFICATION_KINDS].sort())
+  for (const spec of Object.values(NOTIFICATION_FORWARD)) {
+    assert.ok(spec.pref in TELEGRAM_PREFERENCES, spec.pref)
+    assert.equal(TELEGRAM_PREFERENCES[spec.pref], true, 'new groups default on')
+    for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) {
+      const body = renderNotice(locale, spec, { amountUsd: '250', reference: 'SUP-1A2B' })
+      assert.ok(!/\{\w+\}/.test(body) && !body.includes('undefined'), `${locale} ${spec.key}`)
+    }
+  }
+  assert.equal(RELAY_SETTLE_MS, 3_000)
+})
+
+test('in-app notifications reach Telegram inside the notification transaction, by preference group', { skip }, async () => {
   const u = await user()
   const chatId = await link(u.id, { locale: 'ar' })
   const client = await pool.connect()
@@ -449,12 +464,88 @@ test('challenge results reach Telegram inside the notification transaction', { s
     assert.equal((await outbox(chatId)).length, 0, 'a rolled-back notification queues nothing')
     await client.query('BEGIN')
     await notify(client, { userId: u.id, kind: 'challenge_failed', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
-    await notify(client, { userId: u.id, kind: 'support_reply', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
+    await notify(client, { userId: u.id, kind: 'support_reply', payload: { reference: 'SUP-77AA', subject: '<secret subject>' }, dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
     await client.query('COMMIT')
   } finally { client.release() }
   const rows = await outbox(chatId)
-  assert.deepEqual(rows.map(r => r.kind), ['challenge'])
+  assert.deepEqual(rows.map(r => r.kind), ['challenge', 'support'])
   assert.match(rows[0].body, /انتهى تحديك/)
+  assert.match(rows[1].body, /SUP-77AA/)
+  assert.ok(!rows[1].body.includes('secret subject'), 'user-written text is not forwarded')
+
+  /* a registered default adapter reaches callers that pass no adapters (payouts, tournaments …) */
+  registerNotificationAdapter(telegramNotificationAdapter)
+  const v = await user()
+  const vChat = await link(v.id, { locale: 'fa', preferences: { tournaments: false } })
+  await notify(pool, { userId: v.id, kind: 'payout_paid', payload: { amountUsd: '1250.5', note: 'private note' }, dedupeKey: `tg-test:${hex(6)}` })
+  await notify(pool, { userId: v.id, kind: 'tournament_started', dedupeKey: `tg-test:${hex(6)}` })
+  const vRows = await outbox(vChat)
+  assert.deepEqual(vRows.map(r => r.kind), ['payouts'], 'a group turned off is not sent')
+  assert.match(vRows[0].body, /برداشت ۱٬۲۵۰٫۵۰ USD شما پرداخت شد/)
+  assert.ok(!vRows[0].body.includes('private note'))
+})
+
+/** Deterministic market feed with the MarketData surface the engine uses. */
+class FakeMarket {
+  constructor() { this.prices = new Map() }
+  set(symbol, price) { this.prices.set(symbol, String(price)) }
+  marketMeta(symbol) { return symbol === 'XSOL/USD' ? { symbol, group: 'crypto', base: 'SOL', quote: 'USD', maxLeverage: 100, isOpen: true } : null }
+  mark(symbol) { const p = this.prices.get(symbol); return p == null ? null : { mark: p, at: Date.now(), injected: true } }
+  tradeable(symbol) {
+    const meta = this.marketMeta(symbol), m = this.mark(symbol)
+    if (!meta) return { ok: false, reason: 'unknown_market' }
+    return m ? { ok: true, meta, mark: m.mark } : { ok: false, reason: 'stale_price' }
+  }
+}
+async function engineChallenge(userId, size = 5000) {
+  const configuration = { accountSizesUsd: [size], phases: 2, phase1TargetPct: 8, phase2TargetPct: 5, dailyLossPct: 5, maxTotalLossPct: 10,
+    drawdownMode: 'static', minTradingDays: 4, referenceLeverageX: 10, timeLimitDays: null }
+  const { rows: [plan] } = await pool.query(`INSERT INTO challenge_plans (slug, name, configuration) VALUES ($1,'Telegram engine plan',$2) RETURNING id`,
+    [`tg-engine-${hex(4)}`, JSON.stringify(configuration)])
+  const { rows: [ch] } = await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd) VALUES ($1,$2,'created',$3) RETURNING *`, [userId, plan.id, size])
+  const svc = new ChallengeService(pool), c = await pool.connect()
+  try {
+    await c.query('BEGIN'); await svc.provisionTx(c, { ...ch, plan_configuration: configuration }); await svc.startTx(c, ch); await c.query('COMMIT')
+  } catch (e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
+  return (await pool.query(`SELECT demo_account_id FROM openfund_challenges WHERE id=$1`, [ch.id])).rows[0].demo_account_id
+}
+
+test('engine: an SL/TP change becomes a message with the committed levels; /status and /positions show the terminal state', { skip }, async () => {
+  const md = new FakeMarket(), engine = new Engine(pool, md)
+  const u = await user()
+  const chatId = await link(u.id)
+  const accountId = await engineChallenge(u.id)
+  md.set('XSOL/USD', 100)
+  const r = await engine.submitOrder(u.id, { order_type: 'market', market: 'XSOL/USD', side: 'long', margin: '1000', leverage: 5 }, crypto.randomUUID(), accountId)
+  assert.equal(r.ok, true)
+  const { rows: [p] } = await pool.query(`SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'`, [accountId])
+  await engine.updateProtection(u.id, p.id, { sl: '95', tp: '120' }, accountId)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  const rows = await outbox(chatId)
+  assert.deepEqual(rows.map(x => x.kind), ['opened', 'protection'])
+  for (const fact of ['Stop loss / take profit updated', 'XSOL/USD', 'Long', 'Stop loss: 95', 'Take profit: 120', 'Entry: 100']) assert.ok(rows[1].body.includes(fact), fact)
+
+  /* a disabled group stays quiet */
+  await pool.query(`UPDATE telegram_links SET preferences = preferences || '{"protection":false}' WHERE user_id=$1`, [u.id])
+  await engine.updateProtection(u.id, p.id, { sl: '96', tp: '120' }, accountId)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  assert.equal((await outbox(chatId)).length, 2)
+
+  md.set('XSOL/USD', 110)
+  const dashboard = (userId, id) => engine.state(userId, id)
+  const state = await engine.state(u.id, accountId)
+  assert.equal(await handleUpdate(pool, { update_id: U + 300, message: { chat: { id: chatId, type: 'private' }, text: '/status' } }, { dashboard }), 'status')
+  assert.equal(await handleUpdate(pool, { update_id: U + 301, message: { chat: { id: chatId, type: 'private' }, text: '/positions' } }, { dashboard }), 'positions')
+  const [status, positions] = (await outbox(chatId)).slice(2).map(x => x.body)
+  const usd = v => `${Number(v).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`
+  for (const fact of [`Balance: ${usd(state.account.balance)}`, `Equity: ${usd(state.account.equity)}`, 'Floating PnL: +500.00 USD', 'Open positions: 1',
+    'Trading days: 1 / 4', 'Status: Active', 'Profit target:', 'Daily loss used:', 'Maximum loss used:', 'Prices as of']) assert.ok(status.includes(fact), fact)
+  for (const fact of ['XSOL/USD', 'Long', 'Entry 100', 'Stop loss 96', 'Take profit 120', 'Floating PnL: +500.00 USD']) assert.ok(positions.includes(fact), fact)
+
+  /* a failing state source falls back to the stored summary rather than failing the reply */
+  assert.equal(await handleUpdate(pool, { update_id: U + 302, message: { chat: { id: chatId, type: 'private' }, text: '/status' } },
+    { dashboard: async () => { throw new Error('boom') } }), 'status')
+  assert.match((await outbox(chatId)).at(-1).body, /Balance:/)
 })
 
 test('daily summary is opt-in and queued once per UTC+3 day in its first hour', { skip }, async () => {

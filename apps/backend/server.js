@@ -50,7 +50,7 @@ import { tournamentRoutes, tournamentAdminRoutes, ensureTournamentSeed, provisio
 import { createPayoutClaimClient } from './payout-claims.js'
 import { chartWorkspaceRoutes } from './chart-workspaces.js'
 import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support.js'
-import { notificationRoutes, startNotificationRelay } from './notifications.js'
+import { notificationRoutes, registerNotificationAdapter, startNotificationRelay } from './notifications.js'
 import { createTelegramApi, telegramConfig, telegramRoutes, startTelegram, telegramNotificationAdapter } from './telegram.js'
 import { operationsAdminRoutes } from './admin-operations.js'
 import { requestContext, log, errorFields, poolHealth, checkDatabase } from './logger.js'
@@ -900,7 +900,12 @@ app.use(supportInboxRoutes({ pool, requireAuth, limit }))
 app.use(notificationRoutes({ pool, requireAuth, limit }))
 /* Telegram channel (ADR 0088): link/unlink/preferences + the bot webhook; off without a token */
 const telegram = telegramConfig(process.env)
-app.use(telegramRoutes({ pool, requireAuth, limit, config: telegram, api: telegram.configured ? createTelegramApi({ token: telegram.token }) : null }))
+/* every in-app notification (payouts, support, purchases, tournaments,
+   challenge results) is also queued for a linked Telegram chat */
+if (telegram.configured) registerNotificationAdapter(telegramNotificationAdapter)
+/* /status, /positions and the daily summary read the same server state as the terminal */
+const telegramDashboard = (userId, accountId) => engine.state(userId, accountId)
+app.use(telegramRoutes({ pool, requireAuth, limit, config: telegram, dashboard: telegramDashboard, api: telegram.configured ? createTelegramApi({ token: telegram.token }) : null }))
 /* Footprint (Hyperliquid order-flow analytics for the chart only). Read-only,
    isolated from the engine/accounts/payments; inert unless FOOTPRINT_ENABLED=1. */
 const footprint = createFootprintService({ mainPool: pool })
@@ -1146,9 +1151,9 @@ if (hasRole(region, 'engine')) engine.start(1000)
 /* the chain-records worker sends this region's queued records (one operator key per region) */
 if (hasRole(region, 'engine')) chainRecorder.start()
 /* challenge-event → notification relay: reads recorded events only */
-if (hasRole(region, 'engine')) startNotificationRelay(pool, { adapters: telegram.configured ? [telegramNotificationAdapter] : [] })
+if (hasRole(region, 'engine')) startNotificationRelay(pool)
 /* Telegram relay, near-fail scan and rate-limited sender: committed rows only, never the trade transaction */
-if (hasRole(region, 'engine')) startTelegram(pool, { config: telegram })
+if (hasRole(region, 'engine')) startTelegram(pool, { config: telegram, dashboard: telegramDashboard })
 console.log(`[telegram] ${telegram.configured ? `configured (${telegram.mode})` : 'not configured: TELEGRAM_BOT_TOKEN and TELEGRAM_BOT_USERNAME unset'}`)
 if (hasRole(region, 'footprint')) footprint.start().catch(e => console.error('[footprint] start failed', e.message))
 /* pending purchase orders past their expiry are swept to 'expired'

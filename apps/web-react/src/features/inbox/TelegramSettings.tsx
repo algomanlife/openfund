@@ -12,7 +12,8 @@ import './telegram.css'
  * confirms the chat. Nothing here touches trading or financial records.
  */
 type Preferences = Record<PreferenceKey, boolean>
-type PreferenceKey = 'opened' | 'closed' | 'sl' | 'tp' | 'auto_close' | 'near_fail' | 'challenge' | 'daily_summary'
+type PreferenceKey = 'opened' | 'closed' | 'sl' | 'tp' | 'auto_close' | 'protection' | 'near_fail' | 'challenge'
+  | 'purchases' | 'payouts' | 'support' | 'tournaments' | 'daily_summary'
 interface TelegramState {
   available: boolean; botUsername: string | null; status: 'none' | 'pending' | 'active' | 'unlinked' | 'blocked'
   locale: AppLocale | null; preferences: Preferences; linkedAt: string | null; linkExpiresAt: string | null
@@ -77,8 +78,13 @@ export default function TelegramSettings({ locale, focus = false }: { locale: Ap
     ['sl', t('فعال شدن حد ضرر', 'Stop loss hit')],
     ['tp', t('فعال شدن حد سود', 'Take profit hit')],
     ['auto_close', t('بسته شدن توسط سیستم (لیکوئید، پایان چالش، مهلت نگهداری)', 'Closed by the system (liquidation, challenge end, holding limit)')],
+    ['protection', t('ثبت یا تغییر حد ضرر و حد سود', 'Stop loss or take profit set or changed')],
     ['near_fail', t('هشدار نزدیک شدن به حد ضرر روزانه و کل (۷۰٪ و ۹۰٪)', 'Warning near the daily and maximum loss limits (70% and 90%)')],
     ['challenge', t('نتیجهٔ چالش', 'Challenge result')],
+    ['purchases', t('تأیید خرید چالش', 'Challenge purchase confirmed')],
+    ['payouts', t('برداشت و پاداش', 'Withdrawals and rewards')],
+    ['support', t('پاسخ پشتیبانی', 'Support replies')],
+    ['tournaments', t('مسابقه‌ها', 'Tournaments')],
     ['daily_summary', t('خلاصهٔ روزانهٔ حساب', 'Daily account summary')],
   ]
   const expires = state?.linkExpiresAt
@@ -90,8 +96,8 @@ export default function TelegramSettings({ locale, focus = false }: { locale: Ap
       <h3><span className="of-telegram-mark"><TelegramIcon size={14} /></span> {t('اعلان‌های تلگرام', 'Telegram notifications')}</h3>
       {active && <span className="of-status">{t('متصل', 'Connected')}</span>}
     </div>
-    <p>{t('وضعیت معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش و خلاصهٔ حساب را در تلگرام دریافت کنید.',
-      'Get your trades, stop loss and take profit hits, challenge near-fail warnings and account summaries in Telegram.')}</p>
+    <p>{t('معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش، همهٔ اعلان‌های حساب و داشبورد حساب (با /status و /positions) را در تلگرام دریافت کنید.',
+      'Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.')}</p>
     {failed && <p role="alert">{t('تنظیمات تلگرام بارگذاری یا ذخیره نشد.', 'Telegram settings could not be loaded or saved.')}</p>}
     {state && !state.available && <p>{t('اعلان‌های تلگرام به‌زودی فعال می‌شود.', 'Telegram notifications open soon.')}</p>}
     {state?.available && !active && <>

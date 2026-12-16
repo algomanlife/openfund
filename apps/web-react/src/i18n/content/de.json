@@ -5712,5 +5712,11 @@
   "Telegram settings could not be loaded or saved.": "Die Telegram-Einstellungen konnten nicht geladen oder gespeichert werden.",
   "The bot was blocked in Telegram, so sending stopped. Connect again to continue.": "Der Bot wurde in Telegram blockiert, daher wurde der Versand gestoppt. Verbinden Sie ihn erneut, um fortzufahren.",
   "Warning near the daily and maximum loss limits (70% and 90%)": "Warnung nahe dem Tages- und Maximalverlustlimit (70 % und 90 %)",
-  "What to send": "Was gesendet wird"
+  "What to send": "Was gesendet wird",
+  "Stop loss or take profit set or changed": "Stop-Loss oder Take-Profit gesetzt oder geändert",
+  "Challenge purchase confirmed": "Challenge-Kauf bestätigt",
+  "Withdrawals and rewards": "Auszahlungen und Prämien",
+  "Support replies": "Antworten des Supports",
+  "Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.": "Erhalten Sie in Telegram Ihre Trades, Stop-Loss und Take-Profit, Warnungen vor dem Scheitern der Challenge, alle Kontobenachrichtigungen und Ihr Konto-Dashboard (mit /status und /positions).",
+  "Tournaments": "Turniere"
 }
