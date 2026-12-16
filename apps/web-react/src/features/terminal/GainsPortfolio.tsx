@@ -362,9 +362,11 @@ export default function GainsPortfolio() {
           >
             {t("قبلی", "Previous")}
           </button>
+          {s?.pagination.warning && <span role="status">{t("صفحه بعد در دسترس نیست", "Next page unavailable")}</span>}
           <span>{cursors.length + 1}</span>
           <button className="uk-button uk-button-default"
-            disabled={!s?.pagination.hasMore}
+            disabled={!s?.pagination.hasMore || !/^\d+$/.test(String(s.pagination.nextCursor)) ||
+              [cursor, ...cursors].includes(String(s.pagination.nextCursor))}
             onClick={() => {
               setCursors((x) => [...x, cursor]);
               setCursor(String(s.pagination.nextCursor));
@@ -379,6 +381,17 @@ export default function GainsPortfolio() {
 }
 
 /** Per-collateral event analytics over the retrieved history page. */
+function historyDay(value: unknown) {
+  // Older servers can still send epoch milliseconds or offset timestamps.
+  if (typeof value === "string" && /^\d{4}-\d\d-\d\d(?:T.*(?:Z|[+-]\d\d:\d\d))?$/.test(value)) {
+    const date = new Date(value.slice(0, 10));
+    if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== value.slice(0, 10)) return null;
+    value = Date.parse(value);
+  }
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1e12 || value > 253402300799999) return null;
+  return new Date(value).toISOString().slice(0, 10);
+}
+
 export function GainsAnalytics() {
   const { locale, t } = useTerminal(),
     [selectedDate, setSelectedDate] = useState(""),
@@ -394,15 +407,19 @@ export function GainsAnalytics() {
         e.pnl !== null &&
         Number.isFinite(e.pnl),
     );
-  const days = new Map<string, number>();
+  const days = new Map<string, { netPnl: number; trades: number }>();
   for (const e of closed) {
-    const day = e.date.slice(0, 10);
-    days.set(day, (days.get(day) || 0) + Number(e.pnl || 0));
+    const day = historyDay(e.date);
+    if (!day) continue;
+    const totals = days.get(day) ?? { netPnl: 0, trades: 0 };
+    totals.netPnl += e.pnl;
+    totals.trades++;
+    days.set(day, totals);
   }
   let cumulative = 0;
   const points = [...days]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, pnl]) => ({ t: date, cumNetPnl: (cumulative += pnl) }));
+    .map(([date, { netPnl: pnl }]) => ({ t: date, cumNetPnl: (cumulative += pnl) }));
   return (
     <section className="uk-card uk-card-default uk-card-body of-panel">
       <h2>
@@ -431,11 +448,7 @@ export function GainsAnalytics() {
       </p>
       <Curve points={points} unit={selected} format={nativeAmount} />
       <PnlCalendar
-        days={[...days].map(([date, netPnl]) => ({
-          date,
-          netPnl,
-          trades: closed.filter((e: any) => e.date.startsWith(date)).length,
-        }))}
+        days={[...days].map(([date, totals]) => ({ date, ...totals }))}
         onDate={setSelectedDate}
         countLabel={["رویداد خروج", "closing events"]}
         format={nativeAmount}
@@ -459,7 +472,7 @@ export function GainsAnalytics() {
       {[...days]
         .filter(([date]) => !selectedDate || date === selectedDate)
         .sort(([a], [b]) => a.localeCompare(b))
-        .map(([date, pnl]) => (
+        .map(([date, { netPnl: pnl }]) => (
           <p key={date}>
             <time>
               {new Date(date + "T00:00:00Z").toLocaleDateString(
@@ -473,7 +486,7 @@ export function GainsAnalytics() {
             </bdi>
           </p>
         ))}
-      {!closed.length && !data.loading && !data.error && (
+      {!days.size && !data.loading && !data.error && (
         <p>
           {t(
             "رویداد خروجی در این ارز یافت نشد.",

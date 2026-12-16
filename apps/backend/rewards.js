@@ -1,3 +1,4 @@
+import { validCycleTiming } from '../../packages/plan-validation/index.mjs'
 import { issuedCycleBoundary } from './issued-cycle.js'
 /**
  * Openfund — reward lifecycle after an evaluation (simulated accounts only).
@@ -137,7 +138,9 @@ export function cycleEligibility({ rules, cycleKey, startingBalance, balance, op
   const minimum = starting.times(D(rules.minPayoutPct || 0)).div(100)
   const reserved = rules.fpParityVersion >= 1 && rules.model === 'instant' ? starting.times('0.03') : D(0)
   add('minimum_request', profit.minus(reserved).gte(minimum) && profit.gt(0), { minimum: minimum.toFixed(2) })
-  if (rules.controlledTest && cycle) {
+  if (cycle && rules.fundedPayoutVersion !== 'funded-v1' && !validCycleTiming(cycle)) {
+    add('waiting_period', false, { reason: 'invalid_cycle_timing' })
+  } else if (rules.controlledTest && cycle) {
     add('waiting_period', true, { from: 'controlled_test' })
   } else if (rules.fundedPayoutVersion === 'funded-v1' && cycle) {
     const opensAt = issuedCycleBoundary(activatedAt, cycle, lastRequestAt)

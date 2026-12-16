@@ -765,63 +765,74 @@ const CODE = /^[A-Za-z0-9_-]{16,64}$/
 
 /** Handle one Telegram update. Replies are queued in the outbox. */
 export async function handleUpdate(pool, update, { dashboard = null } = {}) {
-  const member = update?.my_chat_member
-  if (member?.chat?.type === 'private' && ['kicked', 'left'].includes(member.new_chat_member?.status)) {
-    await stopChat(pool, member.chat.id)
-    return 'blocked'
-  }
-  const message = update?.message
-  if (!message || message.chat?.type !== 'private' || typeof message.text !== 'string') return 'ignored'
-  const chatId = message.chat.id
+  if (!Number.isSafeInteger(update?.update_id) || update.update_id < 0) return 'ignored'
+  const member = update.my_chat_member
+  const blocked = member?.chat?.type === 'private' && ['kicked', 'left'].includes(member.new_chat_member?.status)
+  const message = blocked ? member : update.message
+  const chatId = message?.chat?.id
+  if (message?.chat?.type !== 'private' || !Number.isSafeInteger(chatId) ||
+      !Number.isSafeInteger(message.date ?? 0) || (!blocked && typeof message.text !== 'string')) return 'ignored'
+  const replyKey = `update:${update.update_id}:${chatId}:${message.date ?? 0}`
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    // Serialize redelivery before touching a link. The outbox entry commits with the command.
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [replyKey])
+    const seen = await client.query('SELECT 1 FROM telegram_outbox WHERE dedupe_key=$1', [replyKey])
+    let result = 'duplicate'
+    if (!seen.rowCount) {
+      if (blocked) {
+        await stopChat(client, chatId)
+        // Record a non-deliverable receipt for membership updates that have no reply.
+        await client.query(`INSERT INTO telegram_outbox (chat_id, kind, body, dedupe_key, status)
+          VALUES ($1, 'reply', 'blocked', $2, 'dropped')`, [chatId, replyKey])
+        result = 'blocked'
+      } else result = await handleCommand(client, message, chatId, replyKey, dashboard)
+    }
+    await client.query('COMMIT')
+    return result
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {})
+    throw error
+  } finally { client.release() }
+}
+
+async function handleCommand(client, message, chatId, replyKey, dashboard) {
   const [command, arg] = message.text.trim().split(/\s+/, 2)
   const name = command.toLowerCase().replace(/@\w+$/, '')
-  const { rows: [linked] } = await pool.query(`SELECT user_id, locale FROM telegram_links WHERE chat_id=$1 AND status='active'`, [chatId])
+  const { rows: [linked] } = await client.query(`SELECT user_id, locale FROM telegram_links WHERE chat_id=$1 AND status='active'`, [chatId])
   const locale = linked?.locale ?? localeFromTelegram(message.from?.language_code)
-  /* a redelivered update is answered once; update ids restart with a new bot, so the chat and message time are part of the key */
-  const replyKey = `update:${update.update_id}:${chatId}:${message.date ?? 0}`
-  const reply = (body, kind = 'reply') => enqueue(pool, { userId: linked?.user_id ?? null, chatId, kind, body, dedupeKey: replyKey })
+  const reply = (body, kind = 'reply') => enqueue(client, { userId: linked?.user_id ?? null, chatId, kind, body, dedupeKey: replyKey })
 
   if (name === '/start' && arg) {
     if (!CODE.test(arg)) { await reply(renderText(locale, 'invalidCode')); return 'invalid_code' }
-    const client = await pool.connect()
-    try {
-      await client.query('BEGIN')
-      const { rows: [link] } = await client.query(
-        `SELECT user_id, locale FROM telegram_links WHERE link_code_hash=$1 AND link_code_expires_at > now() FOR UPDATE`, [hashLinkCode(arg)])
-      if (!link) {
-        await client.query('COMMIT')
-        await reply(renderText(locale, 'invalidCode'))
-        return 'invalid_code'
-      }
-      /* one chat belongs to one Openfund user: a previous binding of this chat ends */
-      await client.query(`UPDATE telegram_links SET status='unlinked', chat_id=NULL, unlinked_at=now(), updated_at=now() WHERE chat_id=$1 AND user_id<>$2`, [chatId, link.user_id])
-      await client.query(`UPDATE telegram_links SET chat_id=$2, status='active', link_code_hash=NULL, link_code_expires_at=NULL,
-          linked_at=now(), unlinked_at=NULL, updated_at=now() WHERE user_id=$1`, [link.user_id, chatId])
-      await enqueue(client, { userId: link.user_id, chatId, kind: 'reply', body: renderText(link.locale, 'linked'), dedupeKey: replyKey })
-      await client.query('COMMIT')
-      return 'linked'
-    } catch (error) {
-      await client.query('ROLLBACK').catch(() => {})
-      throw error
-    } finally { client.release() }
+    const { rows: [link] } = await client.query(
+      `SELECT user_id, locale FROM telegram_links WHERE link_code_hash=$1 AND link_code_expires_at > now() FOR UPDATE`, [hashLinkCode(arg)])
+    if (!link) { await reply(renderText(locale, 'invalidCode')); return 'invalid_code' }
+    /* one chat belongs to one Openfund user: a previous binding of this chat ends */
+    await client.query(`UPDATE telegram_links SET status='unlinked', chat_id=NULL, unlinked_at=now(), updated_at=now() WHERE chat_id=$1 AND user_id<>$2`, [chatId, link.user_id])
+    await client.query(`UPDATE telegram_links SET chat_id=$2, status='active', link_code_hash=NULL, link_code_expires_at=NULL,
+        linked_at=now(), unlinked_at=NULL, updated_at=now() WHERE user_id=$1`, [link.user_id, chatId])
+    await enqueue(client, { userId: link.user_id, chatId, kind: 'reply', body: renderText(link.locale, 'linked'), dedupeKey: replyKey })
+    return 'linked'
   }
   if (name === '/stop') {
     if (linked) {
-      await pool.query(`UPDATE telegram_links SET status='unlinked', chat_id=NULL, unlinked_at=now(), updated_at=now() WHERE user_id=$1`, [linked.user_id])
-      await pool.query(`UPDATE telegram_outbox SET status='dropped' WHERE chat_id=$1 AND status='pending'`, [chatId])
+      await client.query(`UPDATE telegram_links SET status='unlinked', chat_id=NULL, unlinked_at=now(), updated_at=now() WHERE user_id=$1`, [linked.user_id])
+      await client.query(`UPDATE telegram_outbox SET status='dropped' WHERE chat_id=$1 AND status='pending'`, [chatId])
     }
     await reply(renderText(locale, 'stopped'))
     return 'stopped'
   }
   if (name === '/status') {
     if (!linked) { await reply(renderText(locale, 'notLinked')); return 'not_linked' }
-    const summaries = await accountSummaries(pool, linked.user_id)
+    const summaries = await accountSummaries(client, linked.user_id)
     await reply(renderDashboard(locale, summaries, await dashboardStates(dashboard, linked.user_id, summaries)), 'status')
     return 'status'
   }
   if (name === '/positions') {
     if (!linked) { await reply(renderText(locale, 'notLinked')); return 'not_linked' }
-    const summaries = await accountSummaries(pool, linked.user_id)
+    const summaries = await accountSummaries(client, linked.user_id)
     await reply(renderPositions(locale, summaries, await dashboardStates(dashboard, linked.user_id, summaries)), 'positions')
     return 'positions'
   }
@@ -845,8 +856,12 @@ export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, nex
   router.post('/telegram/webhook', wrap(async (req, res) => {
     if (!config.configured || config.mode !== 'webhook') throw fail(404, 'not_found')
     if (!safeEqual(req.get('x-telegram-bot-api-secret-token') || '', config.secret)) throw fail(401, 'unauthorized')
-    try { await handleUpdate(pool, req.body, { dashboard }) } catch (error) { log.error?.('[telegram] update failed', error.message) }
-    /* always 200 once authenticated: Telegram must not retry a malformed update forever */
+    try {
+      if (await handleUpdate(pool, req.body, { dashboard }) === 'ignored') return res.json({ ok: true })
+    } catch {
+      log.error?.('[telegram] update failed')
+      return res.status(503).json({ ok: false })
+    }
     res.json({ ok: true })
     /* send the reply now rather than on the sender's next pass; the regular
        sender still delivers it if this attempt fails or this process stops */
@@ -938,8 +953,15 @@ export function startTelegram(pool, { config = telegramConfig(), api = createTel
       const r = await api.call('getUpdates', { offset, timeout: 25, allowed_updates: ['message', 'my_chat_member'] }, { timeout: 35_000 })
       if (!r.ok) { log.error?.('[telegram] getUpdates failed', r.status, r.description); await new Promise(done => setTimeout(done, 5_000).unref?.()); continue }
       for (const update of r.result || []) {
-        offset = Math.max(offset, update.update_id + 1)
-        try { await handleUpdate(pool, update, { dashboard }) } catch (error) { log.error?.('[telegram] update failed', error.message) }
+        if (!Number.isSafeInteger(update?.update_id)) continue
+        try {
+          await handleUpdate(pool, update, { dashboard })
+          offset = Math.max(offset, update.update_id + 1)
+        } catch {
+          log.error?.('[telegram] update failed')
+          await new Promise(done => setTimeout(done, 1_000).unref?.())
+          break
+        }
       }
       if (r.result?.length) wake()
     }

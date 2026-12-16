@@ -18,6 +18,7 @@ import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { rewardRoutes, rewardAdminRoutes, cycleEligibility, legacyEligibility, payoutTerms, isFundedAccount, effectiveCycle } from '../rewards.js'
 import { adminRoutes } from '../admin.js'
 import { normalizeRules, evaluateRules, ChallengeService } from '../evaluation.js'
+import { configurationProblems, planFromConfiguration, planProblems } from '../../../packages/plan-validation/index.mjs'
 import { PLAN_SEEDS } from '../plan-catalog.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
@@ -494,4 +495,24 @@ test('funded IB entitlement becomes independently payable after verified trader 
   assert.equal(paid.status, 200, JSON.stringify(paid.data))
   assert.equal(paid.data.settlement.status, 'paid')
   assert.equal((await settle('paid', hash(43))).data.settlement.status, 'paid')
+})
+
+test('published and saved timed cycles reject invalid waits without rewriting terms', () => {
+  for (const field of ['everyDays', 'firstAfterDays']) {
+    for (const value of [null, undefined, 0, -1, 1.5, Number.MAX_SAFE_INTEGER]) {
+      const rules = structuredClone(seed('instant'))
+      const cycle = rules.rewardCycles[0]
+      if (value === undefined) delete cycle[field]
+      else cycle[field] = value
+      assert.ok(planProblems(planFromConfiguration('instant', 'Instant', rules)).includes('plan instant: biweekly timing mismatch'))
+      assert.ok(configurationProblems('instant', rules).includes('plan instant: biweekly timing mismatch'))
+      const result = cycleEligibility({ rules, cycleKey: cycle.key, startingBalance: 1000, balance: 1200, lastRequestAt: '2025-01-01' })
+      assert.equal(result.eligible, false)
+      assert.equal(result.checks.find(c => c.key === 'waiting_period').reason, 'invalid_cycle_timing')
+      assert.equal(cycle[field], value)
+    }
+  }
+  const rules = structuredClone(seed('standard'))
+  rules.rewardCycles.find(c => c.key === 'on_demand').everyDays = 7
+  assert.ok(planProblems(planFromConfiguration('standard', 'Standard', rules)).includes('plan standard: on_demand timing mismatch'))
 })

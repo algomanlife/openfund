@@ -13,7 +13,7 @@
         "Market, limit and stop orders with risk preview",
         "Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks",
         "Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market",
-        "Funding and Details tabs with our own hourly funding history",
+        "Funding and Details tabs with hourly funding history and 400-day retention",
         "Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events",
         "Terminal guide with recorded walkthroughs",
         "FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)",

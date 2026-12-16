@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5802,
-    "mappedCalls": 2493,
+    "uniqueRecords": 5803,
+    "mappedCalls": 2494,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 58
@@ -58983,7 +58983,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 429,
+          "line": 446,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84586,7 +84586,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 373,
+          "line": 375,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87212,6 +87212,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.afdcf7f209a53ee0",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "صفحه بعد در دسترس نیست",
+      "en": "Next page unavailable",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 365,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -93534,7 +93554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 409,
+          "line": 426,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106701,7 +106721,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 449,
+          "line": 462,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -110024,7 +110044,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 453,
+          "line": 466,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111547,7 +111567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 445,
+          "line": 458,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -122682,7 +122702,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 478,
+          "line": 491,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"

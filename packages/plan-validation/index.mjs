@@ -1,3 +1,10 @@
+// Keep arithmetic inside the JS Date range for contemporary account dates.
+const positiveDays = days => Number.isSafeInteger(days) && days > 0 && days < 99_000_000
+export function validCycleTiming(cycle) {
+  if (cycle?.key === 'on_demand') return cycle.firstAfterDays == null && cycle.everyDays == null
+  return ['weekly', 'biweekly'].includes(cycle?.key) && positiveDays(cycle.firstAfterDays) && positiveDays(cycle.everyDays)
+}
+
 /* Challenge plan validation shared by the website catalog
  * (apps/web-react/src/data/challengePlans.ts assertPlansValid), the backend
  * plan administration (apps/backend/admin-console.js) and Backstage.
@@ -40,7 +47,7 @@ export function planProblems(p) {
   for (const c of cycles) {
     if (!['weekly', 'biweekly', 'on_demand'].includes(c?.key)) add(`unknown reward cycle ${c?.key}`)
     if (!(c?.splitPct > 0 && c.splitPct <= 100)) add(`invalid ${c?.key} split`)
-    if ((c?.firstAfterDays == null) !== (c?.key === 'on_demand')) add(`${c?.key} timing mismatch`)
+    if (!validCycleTiming(c)) add(`${c?.key} timing mismatch`)
   }
   if (p.dailyLossVariantPriceUsd) for (const size of sizes) {
     if (!(p.dailyLossVariantPriceUsd[size] > 0)) add(`variant price missing for ${size}`)
@@ -107,6 +114,8 @@ export function configurationProblems(slug, c = {}) {
   for (const [key, label] of Object.entries(UNENFORCED_RULES))
     if (c?.[key] !== undefined && c[key] !== null) add(`${label} (${key}) is not enforced by the evaluation engine; remove it`)
   if (c?.drawdownMode != null && !DRAWDOWN_MODES.includes(c.drawdownMode)) add(`drawdown mode ${c.drawdownMode} is not enforced by the evaluation engine`)
+  for (const cycle of Array.isArray(c?.rewardCycles) ? c.rewardCycles : [])
+    if (!validCycleTiming(cycle)) add(`${cycle?.key} timing mismatch`)
   if (c?.lab == null) return out
   const lab = c.lab
   if (typeof lab !== 'object' || Array.isArray(lab)) { add('lab must be an object'); return out }

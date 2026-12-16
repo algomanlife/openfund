@@ -79,8 +79,8 @@ test('FP9: commissions use independent per-lot constants and the official crypto
   }
 })
 test('FP4–5: Instant cushion and largest-loss condition block rewards without breaching the account', () => {
-  const r={...rules('instant'),minPayoutPct:1,rewardCycles:[{key:'biweekly',splitPct:95}]}
-  const decide=(balance,tradeNets)=>cycleEligibility({rules:r,cycleKey:'biweekly',startingBalance:10000,balance,tradeNets})
+  const r={...rules('instant'),minPayoutPct:1,rewardCycles:[{key:'biweekly',splitPct:95,firstAfterDays:14,everyDays:14}]}
+  const decide=(balance,tradeNets)=>cycleEligibility({rules:r,cycleKey:'biweekly',startingBalance:10000,balance,tradeNets,firstFillAt:'2026-01-01T00:00:00Z',now:Date.parse('2026-01-16T00:00:00Z')})
   assert.equal(decide(10300,[100,-50]).eligible,false)
   assert.equal(decide(10400,[100,-101]).eligible,false)
   const pass=decide(10400,[100,-100])

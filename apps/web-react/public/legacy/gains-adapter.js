@@ -177,15 +177,12 @@ async function fetchCandles(symbol, interval, fromMs, toMs){
   const data = await get('/markets/' + encodeURIComponent(dashSymbol(symbol)) +
     '/candles?interval=' + encodeURIComponent(interval) +
     '&from=' + Math.floor(fromMs) + '&to=' + Math.floor(toMs == null ? Date.now() : toMs));
-  const out = [];
-  let prevTime = -1;
+  const byTime = new Map(); // Last valid correction wins, regardless of input order.
   for (const c of data){
     const time = Number(c.time), open = Number(c.open), high = Number(c.high),
           low = Number(c.low), close = Number(c.close);
     if (!Number.isFinite(time) || !Number.isFinite(close) || close <= 0) continue;
-    if (time === prevTime) continue;            /* de-dupe by open time */
-    prevTime = time;
-    out.push({
+    byTime.set(time, {
       time,
       open: Number.isFinite(open) ? open : close,
       high: Number.isFinite(high) ? high : close,
@@ -196,8 +193,7 @@ async function fetchCandles(symbol, interval, fromMs, toMs){
       ...(Number.isFinite(Number(c.volume)) && c.volume != null ? { volume: Number(c.volume) } : {})
     });
   }
-  out.sort((a, b) => a.time - b.time);
-  return out;
+  return [...byTime.values()].sort((a, b) => a.time - b.time);
 }
 
 /* 24h stats derived from real 1h candles (no volume/OI — not provided) */
@@ -247,21 +243,27 @@ function handlePriceData(items){
    changed in each evaluation. EventSource reconnects by itself after a
    dropped connection; a refused stream (closed state) is retried with
    backoff, and the watchdog replaces a silent one. */
+let esStartedAt = 0, esLastPriceAt = null;
 let es = null, esRetry = 0, esTimer = null, esEverLive = false;
 function connectOracle(){
   if (typeof EventSource !== 'function'){ source = 'gains'; connectWS(); return; }
   if (es) { try { es.close(); } catch(e){} }
+  esStartedAt = Date.now(); esLastPriceAt = null;
   const mine = es = new EventSource(ORACLE + '/stream');
   const onEvent = ev => {
     if (mine !== es) return;
     let body; try { body = JSON.parse(ev.data); } catch(e){ return; }
     if (!body || !Array.isArray(body.data)) return;
+    const prices = body.data.map(oracleRecord).filter(r => r && r.market.trim() &&
+      ['string', 'number'].includes(typeof r.mark) && Number.isFinite(Number(r.mark)) && Number(r.mark) > 0);
+    if (!prices.length) return;
+    esLastPriceAt = Date.now();
     wsLive = true; esRetry = 0; esEverLive = true;
-    handlePriceData(body.data.map(oracleRecord).filter(Boolean));
+    handlePriceData(prices);
   };
   mine.addEventListener('snapshot', onEvent);
   mine.addEventListener('prices', onEvent);
-  mine.onopen = () => { if (mine === es) { lastMsgAt = Date.now(); notifyStatus(); } };
+  mine.onopen = () => { if (mine === es) notifyStatus(); };
   mine.onerror = () => {
     if (mine !== es) return;
     wsLive = false; notifyStatus();
@@ -333,10 +335,10 @@ let watchdog = null;
 function startWatchdog(){
   if (watchdog || typeof setInterval !== 'function') return;   /* sandboxed hosts have no timers */
   watchdog = setInterval(() => {
-    if (es && lastMsgAt && Date.now() - lastMsgAt > WS_SILENCE_MS){
+    if (es && Date.now() - (esLastPriceAt ?? esStartedAt) > WS_SILENCE_MS){
       const dead = es; es = null; wsLive = false;
       try { dead.close(); } catch(e){}
-      notifyStatus(); esRetry = 0; scheduleOracleReconnect();
+      notifyStatus(); scheduleOracleReconnect();
     } else if (ws && lastMsgAt && Date.now() - lastMsgAt > WS_SILENCE_MS){
       const dead = ws; ws = null; wsLive = false; priceSeq = null; wsGen++;
       try { dead.close(); } catch(e){}
@@ -351,7 +353,7 @@ function reconnectNow(){
   if (source === 'open-oracle'){
     if (!priceHandlers.size || es) return;
     if (esTimer){ clearTimeout(esTimer); esTimer = null; }
-    esRetry = 0; connectOracle(); return;
+    connectOracle(); return;
   }
   if (!priceHandlers.size || (ws && ws.readyState <= 1)) return;
   if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }

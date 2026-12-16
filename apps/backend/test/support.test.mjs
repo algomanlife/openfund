@@ -254,3 +254,22 @@ test('SP database failures produce static errors without logging or forwarding s
     assert.deepEqual(logs, [])
   } finally { console.error = oldError; await new Promise(resolve => probe.close(resolve)) }
 })
+
+test('operator cursor survives equal timestamps and a newer insertion', async () => {
+  const add = async suffix => {
+    const reference = 'OF-991231-AAAAA' + suffix
+    await pool.query(`INSERT INTO support_messages
+      (reference,full_name,email,department,subject,message,locale,privacy_consent_at,created_at)
+      VALUES ($1,'Test',$2,'technical','Example','Test message for operators','en',now(),'2099-12-31')`,
+    [reference, form().email])
+    return reference
+  }
+  const expected = []
+  for (const suffix of 'ABCDE') expected.unshift(await add(suffix))
+  const page = async before => (await call('GET', '/admin/support/messages?limit=2' + (before ? '&before=' + before : ''), { admin: true })).data
+  const first = await page()
+  await add('F')
+  const second = await page(first.nextBefore)
+  const third = await page(second.nextBefore)
+  assert.deepEqual([first, second, third].flatMap(p => p.messages.map(m => m.reference)).slice(0, 5), expected)
+})

@@ -93,3 +93,11 @@ test('uploads: MP4, WebM, images and WebVTT by signature and size only', async (
   await assert.rejects(up('text/html', vtt, 'x.html'), /invalid_media/)
   await assert.rejects(up('video/mp4', mp4, '../a.mp4'), /invalid_media/)
 })
+
+test('blank translated titles cannot be saved or published from old drafts', () => {
+  for (const key of ['title_fa', 'title_en']) {
+    const guide = base({ steps: [step({ [key]: ' \t\u00a0' })] })
+    assert.throws(() => normalizeGuide(guide), /missing_copy/)
+    assert.deepEqual(publishProblems(guide), ['missing_' + key + ':1'])
+  }
+})
