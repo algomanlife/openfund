@@ -22,13 +22,17 @@
  *  - Delivery: every message is persisted in `telegram_outbox` first. The
  *    sender claims at most one due message per chat per pass and at most
  *    25 per pass (Telegram: about 30 messages/s overall, 1/s per chat),
- *    honours 429 retry_after, backs off exponentially on 5xx and network
- *    errors, and stops a chat on 403 / chat-not-found.
+ *    honours 429 retry_after, retries a first 5xx or network failure after
+ *    about a second and then backs off exponentially, and stops a chat on
+ *    403 / chat-not-found. Every failed attempt is logged (token scrubbed).
+ *    Requests share one keep-alive HTTPS connection; a webhook reply is sent
+ *    straight after it is queued instead of waiting for the next pass.
  *  - Content: market, side, size, prices, PnL and limits of the user's own
  *    simulated account. No wallet, e-mail, token or full account id; the bot
  *    token never appears in a log line.
  */
 import crypto from 'node:crypto'
+import https from 'node:https'
 import { Router } from 'express'
 import { D } from './trading-math.js'
 import { evaluateRules, challengeDay } from './evaluation.js'
@@ -70,8 +74,39 @@ export function telegramConfig(env = process.env) {
 export const hashLinkCode = code => crypto.createHash('sha256').update(String(code)).digest('hex')
 const scrub = (text, token) => String(text ?? '').split(token || '\u0000').join('[token]').replace(/bot\d+:[A-Za-z0-9_-]+/g, 'bot[token]').slice(0, 200)
 
-/** Bot API client. Returns { ok, status, result, retryAfter, description }; never throws. */
-export function createTelegramApi({ token, fetchImpl = fetch, timeoutMs = 10_000 } = {}) {
+/* One keep-alive connection pool to api.telegram.org, so a message does not
+   open a cold TLS connection. Idle sockets close after 25 s, before the
+   server's own idle timeout, which avoids reusing a socket the server closed. */
+const telegramAgent = new https.Agent({ keepAlive: true, keepAliveMsecs: 10_000, maxSockets: 8, maxFreeSockets: 4, timeout: 25_000, scheduling: 'lifo' })
+
+/** Minimal fetch over the keep-alive agent: POST JSON, no redirects. */
+function keepAliveFetch(url, { method = 'POST', headers = {}, body = '', signal } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = https.request(url, { method, agent: telegramAgent, headers: { ...headers, 'content-length': Buffer.byteLength(body) }, signal }, res => {
+      const chunks = []
+      res.on('data', chunk => chunks.push(chunk))
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8')
+        const status = res.statusCode || 0
+        resolve({ ok: status >= 200 && status < 300, status, json: async () => JSON.parse(text) })
+      })
+      res.on('error', reject)
+    })
+    req.on('error', reject)
+    req.end(body)
+  })
+}
+
+/** Network failure class without its message: the code (ECONNRESET, ETIMEDOUT…) or the error name. */
+const networkClass = error => {
+  if (error?.name === 'TimeoutError' || error?.name === 'AbortError') return 'timeout'
+  const code = error?.code || error?.cause?.code
+  return /^[A-Z0-9_]{2,40}$/.test(code || '') ? code : (error?.name || 'network_error')
+}
+
+/** Bot API client. Returns { ok, status, result, retryAfter, description }; never throws.
+ *  A network failure has status 0 and description `network:<class>`. */
+export function createTelegramApi({ token, fetchImpl = keepAliveFetch, timeoutMs = 10_000 } = {}) {
   async function call(method, body = {}, { timeout = timeoutMs } = {}) {
     try {
       const res = await fetchImpl(`https://api.telegram.org/bot${token}/${method}`, {
@@ -83,7 +118,7 @@ export function createTelegramApi({ token, fetchImpl = fetch, timeoutMs = 10_000
       return { ok: Boolean(res.ok && json?.ok), status: res.status, result: json?.result,
         retryAfter: Number(json?.parameters?.retry_after) || null, description: scrub(json?.description, token) }
     } catch (error) {
-      return { ok: false, status: 0, description: scrub(error?.name === 'TimeoutError' ? 'timeout' : error?.message || 'network_error', token) }
+      return { ok: false, status: 0, description: scrub(`network:${networkClass(error)}`, token) }
     }
   }
   return { call, sendMessage: (chatId, text) => call('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }) }
@@ -397,7 +432,10 @@ export async function queueDailySummaries(pool, { now = Date.now() } = {}) {
 /* sender                                                               */
 /* ------------------------------------------------------------------ */
 
-const backoffSeconds = attempts => Math.min(5 * 2 ** Math.max(0, attempts - 1), 900)
+/* A first failure is often a dropped or cold connection: retry after a
+   second, then 5, 10, 20 … s up to 15 minutes. */
+export const retryDelaySeconds = attempts => attempts <= 1 ? 1 : Math.min(5 * 2 ** (attempts - 2), 900)
+const failureText = r => (r.status ? `http_${r.status}${r.description ? `: ${r.description}` : ''}` : r.description || 'network:network_error').slice(0, 200)
 const isGone = r => r.status === 403 || (r.status === 400 && /chat not found|user is deactivated|bot was blocked|bot was kicked/i.test(r.description || ''))
 
 /** Stop delivery to a chat that blocked the bot or no longer exists. */
@@ -408,24 +446,33 @@ export async function stopChat(db, chatId, status = 'blocked') {
 }
 
 /** One send pass: at most one due message per chat (and none to a chat sent
- *  to within the last second), at most `batch` in all. */
-export async function sendDue(pool, api, { batch = 25 } = {}) {
+ *  to within the last second), at most `batch` in all. `chatId` limits the
+ *  pass to one chat (the webhook's immediate reply). Claiming is a single
+ *  UPDATE on pending rows, so concurrent passes never send a row twice. */
+export async function sendDue(pool, api, { batch = 25, chatId = null, log = console } = {}) {
   await pool.query(`UPDATE telegram_outbox SET status='pending', lease_until=NULL WHERE status='sending' AND lease_until < now()`)
   const { rows } = await pool.query(
     `UPDATE telegram_outbox o SET status='sending', lease_until=now() + interval '60 seconds', attempts=o.attempts + 1
       WHERE o.id IN (
         SELECT id FROM (
           SELECT DISTINCT ON (p.chat_id) p.id, p.chat_id FROM telegram_outbox p
-           WHERE p.status='pending' AND p.next_attempt_at <= now()
+           WHERE p.status='pending' AND p.next_attempt_at <= now() AND ($2::bigint IS NULL OR p.chat_id = $2)
            ORDER BY p.chat_id, p.id) s
          WHERE NOT EXISTS (SELECT 1 FROM telegram_outbox x WHERE x.chat_id = s.chat_id
                              AND (x.status = 'sending' OR (x.status = 'sent' AND x.sent_at > now() - interval '1 second')))
          ORDER BY id LIMIT $1)
         AND o.status='pending'
-      RETURNING o.id, o.chat_id, o.body, o.attempts`, [batch])
+      RETURNING o.id, o.chat_id, o.kind, o.body, o.attempts`, [batch, chatId])
   const results = { sent: 0, retried: 0, failed: 0, dropped: 0 }
   for (const row of rows) {
     const r = await api.sendMessage(Number(row.chat_id), row.body)
+    if (!r.ok) {
+      /* every failed attempt is visible in the log and kept in last_failure,
+         which a later success does not clear (the token is already scrubbed) */
+      const failure = failureText(r)
+      log.error?.(`[telegram] send failed method=sendMessage outbox=${row.id} kind=${row.kind} attempt=${row.attempts} ${failure}`)
+      await pool.query(`UPDATE telegram_outbox SET last_failure=$2, last_failure_at=now() WHERE id=$1`, [row.id, failure])
+    }
     if (r.ok) {
       await pool.query(`UPDATE telegram_outbox SET status='sent', sent_at=now(), lease_until=NULL, last_error=NULL WHERE id=$1`, [row.id])
       results.sent++
@@ -438,12 +485,12 @@ export async function sendDue(pool, api, { batch = 25 } = {}) {
       await stopChat(pool, row.chat_id)
       results.dropped++
     } else if (r.status >= 400 && r.status < 500) {
-      await pool.query(`UPDATE telegram_outbox SET status='failed', lease_until=NULL, last_error=$2 WHERE id=$1`, [row.id, `http_${r.status}: ${r.description || ''}`.slice(0, 200)])
+      await pool.query(`UPDATE telegram_outbox SET status='failed', lease_until=NULL, last_error=$2 WHERE id=$1`, [row.id, failureText(r)])
       results.failed++
     } else {
       const final = row.attempts >= MAX_ATTEMPTS
       await pool.query(`UPDATE telegram_outbox SET status=$2, lease_until=NULL, next_attempt_at=now() + make_interval(secs => $3), last_error=$4 WHERE id=$1`,
-        [row.id, final ? 'failed' : 'pending', backoffSeconds(row.attempts), (r.status ? `http_${r.status}` : r.description || 'network_error').slice(0, 200)])
+        [row.id, final ? 'failed' : 'pending', retryDelaySeconds(row.attempts), failureText(r)])
       results[final ? 'failed' : 'retried']++
     }
   }
@@ -524,7 +571,7 @@ const safeEqual = (a, b) => {
 /* HTTP routes                                                          */
 /* ------------------------------------------------------------------ */
 
-export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, next) => next(), config = telegramConfig(), log = console }) {
+export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, next) => next(), config = telegramConfig(), api = null, log = console }) {
   const router = Router()
 
   /* Telegram → Openfund. Authenticated by the webhook secret header only. */
@@ -534,6 +581,11 @@ export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, nex
     try { await handleUpdate(pool, req.body) } catch (error) { log.error?.('[telegram] update failed', error.message) }
     /* always 200 once authenticated: Telegram must not retry a malformed update forever */
     res.json({ ok: true })
+    /* send the reply now rather than on the sender's next pass; the regular
+       sender still delivers it if this attempt fails or this process stops */
+    const chatId = Number(req.body?.message?.chat?.id)
+    if (api && req.body?.message?.chat?.type === 'private' && Number.isSafeInteger(chatId))
+      sendDue(pool, api, { batch: 1, chatId, log }).catch(error => log.error?.('[telegram] immediate send failed', scrub(error?.message, config.token)))
   }))
 
   const view = async userId => {
@@ -606,7 +658,7 @@ export function startTelegram(pool, { config = telegramConfig(), api = createTel
   }
   loop('relay', relayMs, () => relayTradingEvents(pool))
   loop('risk', riskMs, async () => { await scanRiskWarnings(pool); await queueDailySummaries(pool) })
-  loop('send', sendMs, () => sendDue(pool, api))
+  loop('send', sendMs, () => sendDue(pool, api, { log }))
   let stopped = false
   if (config.mode === 'polling') (async () => {
     let offset = 0
