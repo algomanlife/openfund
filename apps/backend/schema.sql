@@ -3834,6 +3834,10 @@ CREATE TABLE IF NOT EXISTS telegram_outbox (
 );
 CREATE INDEX IF NOT EXISTS idx_telegram_outbox_due ON telegram_outbox (next_attempt_at, id) WHERE status = 'pending';
 CREATE INDEX IF NOT EXISTS idx_telegram_outbox_chat ON telegram_outbox (chat_id, status);
+-- The last failed attempt, kept after a later success (last_error is cleared
+-- on success), so a slow delivery can be explained afterwards.
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS last_failure text CHECK (last_failure IS NULL OR length(last_failure) <= 200);
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS last_failure_at timestamptz;
 
 -- Near-fail warning state per challenge and limit: the highest level already
 -- sent in the current period (the UTC+3 day for daily loss, 'all' for the

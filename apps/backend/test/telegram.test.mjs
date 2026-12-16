@@ -9,7 +9,7 @@ import express from 'express'
 import pg from 'pg'
 import {
   telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
-  telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES,
+  telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES, retryDelaySeconds,
 } from '../telegram.js'
 import { notify } from '../notifications.js'
 import { normalizeRules, challengeDay } from '../evaluation.js'
@@ -298,8 +298,14 @@ test('sender: delivers once per chat per pass, honours 429, backs off on 5xx and
     : chatId === chats.broken ? { ok: false, status: 502 }
     : chatId === chats.blocked ? { ok: false, status: 403, description: 'Forbidden: bot was blocked by the user' } : { ok: true })
   /* other suites' rows are not ours: only count calls to this test's chats */
-  await sendDue(pool, fake, { batch: 1000 })
+  const logged = []
+  await sendDue(pool, fake, { batch: 1000, log: { error: line => logged.push(line) } })
   const ours = fake.calls.filter(c => mine.has(c.chatId))
+  for (const chat of [chats.limited, chats.broken, chats.blocked]) {
+    const [row] = await outbox(chat)
+    assert.ok(logged.some(line => line.includes(`outbox=${row.id} `) && line.includes('attempt=1')), `failure of outbox ${row.id} is logged`)
+  }
+  assert.ok(logged.some(line => line.includes('http_429')) && logged.some(line => line.includes('http_502')) && logged.some(line => line.includes('http_403')))
   assert.equal(ours.length, 4, 'one message per chat per pass')
   assert.ok(ours.every(c => c.text === 'first'), 'oldest first')
 
@@ -310,6 +316,8 @@ test('sender: delivers once per chat per pass, honours 429, backs off on 5xx and
   assert.ok(new Date(limitedRow.next_attempt_at) > new Date(Date.now() + 5000), 'retry_after is honoured')
   assert.deepEqual(await state(chats.broken), ['pending:1', 'pending:0'])
   assert.equal((await outbox(chats.broken))[0].last_error, 'http_502')
+  const delay = (new Date((await outbox(chats.broken))[0].next_attempt_at) - Date.now()) / 1000
+  assert.ok(delay > 0 && delay < 1.6, `a first 5xx is retried after about a second (${delay.toFixed(2)} s)`)
   assert.deepEqual(await state(chats.blocked), ['dropped:1', 'dropped:0'])
   const { rows: [b] } = await pool.query(`SELECT status, chat_id FROM telegram_links WHERE user_id=$1`, [blocked.id])
   assert.deepEqual(b, { status: 'blocked', chat_id: null })
@@ -326,6 +334,84 @@ test('sender: delivers once per chat per pass, honours 429, backs off on 5xx and
   await pool.query(`UPDATE telegram_outbox SET attempts=7, next_attempt_at=now() WHERE chat_id=$1 AND status='pending'`, [chats.broken])
   await sendDue(pool, fake, { batch: 1000 })
   assert.equal((await outbox(chats.broken))[0].status, 'failed')
+})
+
+test('retry delay: one second after a first failure, then exponential up to 15 minutes', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(retryDelaySeconds), [1, 5, 10, 20, 40])
+  assert.equal(retryDelaySeconds(30), 900)
+})
+
+/** A fetch whose first call fails like a dropped connection, with the token in the message. */
+function flakyFetch(token) {
+  let calls = 0
+  const fetchImpl = async url => {
+    calls++
+    if (calls === 1) throw Object.assign(new Error(`read ECONNRESET ${url} bot${token}`), { code: 'ECONNRESET' })
+    return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: calls } }) }
+  }
+  return { fetchImpl, calls: () => calls }
+}
+
+test('sender: a first network failure is logged without the token and retried within about a second', { skip }, async () => {
+  const token = FAKE_ENV.TELEGRAM_BOT_TOKEN
+  const u = await user()
+  const chatId = await link(u.id)
+  await pool.query(`INSERT INTO telegram_outbox (user_id, chat_id, kind, body) VALUES ($1,$2,'reply','hello')`, [u.id, chatId])
+  const flaky = flakyFetch(token)
+  const client = createTelegramApi({ token, fetchImpl: flaky.fetchImpl })
+  const logged = []
+  const log = { error: line => logged.push(line) }
+  const started = Date.now()
+  await sendDue(pool, client, { chatId, log })
+  let [row] = await outbox(chatId)
+  assert.equal(row.status, 'pending')
+  assert.equal(row.attempts, 1)
+  assert.equal(row.last_error, 'network:ECONNRESET')
+  assert.equal(row.last_failure, 'network:ECONNRESET')
+  const delay = (new Date(row.next_attempt_at) - Date.now()) / 1000
+  assert.ok(delay > 0 && delay < 1.6, `retried after about a second, not five (${delay.toFixed(2)} s)`)
+  assert.equal(logged.length, 1)
+  assert.match(logged[0], /^\[telegram\] send failed method=sendMessage outbox=\d+ kind=reply attempt=1 network:ECONNRESET$/)
+  assert.ok(logged.every(line => !line.includes(token) && !line.includes(token.split(':')[1])), 'no token in the log')
+
+  /* the sender's next passes deliver it once due */
+  while (Date.now() - started < 3000 && row.status !== 'sent') {
+    await new Promise(done => setTimeout(done, 200))
+    await sendDue(pool, client, { chatId, log });
+    [row] = await outbox(chatId)
+  }
+  assert.equal(row.status, 'sent')
+  assert.equal(row.attempts, 2)
+  assert.ok(Date.now() - started < 2500, `delivered within about a second of the failure (${Date.now() - started} ms)`)
+  assert.equal(row.last_error, null, 'success clears last_error')
+  assert.equal(row.last_failure, 'network:ECONNRESET', 'last_failure survives the success')
+  assert.ok(row.last_failure_at)
+  assert.equal(flaky.calls(), 2)
+})
+
+test('webhook: a reply is sent straight away instead of waiting for the sender pass', { skip }, async () => {
+  const fake = fakeApi()
+  const app = express()
+  app.use(express.json())
+  app.use(telegramRoutes({ pool, requireAuth: (req, res, next) => next(), config, api: fake, log: { error() {} } }))
+  const local = app.listen(0)
+  try {
+    const chatId = newChat()
+    const res = await fetch(`http://127.0.0.1:${local.address().port}/telegram/webhook`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-telegram-bot-api-secret-token': config.secret },
+      body: JSON.stringify({ update_id: U + 900, message: { message_id: 1, date: Math.floor(Date.now() / 1000), text: '/help', chat: { id: chatId, type: 'private' }, from: { language_code: 'en' } } }),
+    })
+    assert.equal(res.status, 200)
+    const started = Date.now()
+    while (Date.now() - started < 2000 && !fake.calls.some(c => c.chatId === chatId)) await new Promise(done => setTimeout(done, 20))
+    assert.equal(fake.calls.filter(c => c.chatId === chatId).length, 1, 'sent without a sender pass')
+    let rows = await outbox(chatId)
+    for (let i = 0; i < 50 && rows[0]?.status !== 'sent'; i++) { await new Promise(done => setTimeout(done, 20)); rows = await outbox(chatId) }
+    assert.deepEqual(rows.map(r => `${r.kind}:${r.status}:${r.attempts}`), ['reply:sent:1'])
+    /* a later sender pass does not send it again */
+    await sendDue(pool, fake, { chatId })
+    assert.equal(fake.calls.filter(c => c.chatId === chatId).length, 1)
+  } finally { local.close() }
 })
 
 test('bot commands: /status summarises accounts, /stop and a kicked bot end delivery', { skip }, async () => {

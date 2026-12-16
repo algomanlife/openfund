@@ -59,8 +59,12 @@ limits (about 30 messages per second overall, about one per second per chat,
    `telegram_outbox` first (dedupe key per source event). The sender claims
    with a lease, at most one due message per chat and none to a chat sent to
    in the last second, at most 25 per pass (about one pass per second). 429
-   waits `retry_after`; 5xx and network errors back off 5 s × 2ⁿ up to 15
-   minutes for 8 attempts; other 4xx fail; 403 stops the chat.
+   waits `retry_after`; a first 5xx or network error is retried after one
+   second, later ones back off 5 s × 2ⁿ up to 15 minutes for 8 attempts;
+   other 4xx fail; 403 stops the chat. Requests share one keep-alive HTTPS
+   connection, the webhook sends its reply right after queuing it, and every
+   failed attempt is logged (token scrubbed) and kept in `last_failure`
+   (amended 2026-12-16 after a first production reply took 7.2 s).
 5. **Content and language.** Messages carry market, side, size, entry, exit,
    leverage, margin, SL/TP, net PnL, balance, equity and the loss room left.
    Accounts are labelled by kind, size, phase and the last four hex digits of

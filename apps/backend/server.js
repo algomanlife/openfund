@@ -51,7 +51,7 @@ import { createPayoutClaimClient } from './payout-claims.js'
 import { chartWorkspaceRoutes } from './chart-workspaces.js'
 import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support.js'
 import { notificationRoutes, startNotificationRelay } from './notifications.js'
-import { telegramConfig, telegramRoutes, startTelegram, telegramNotificationAdapter } from './telegram.js'
+import { createTelegramApi, telegramConfig, telegramRoutes, startTelegram, telegramNotificationAdapter } from './telegram.js'
 import { operationsAdminRoutes } from './admin-operations.js'
 import { requestContext, log, errorFields, poolHealth, checkDatabase } from './logger.js'
 import { recordFailure, recordSuccess, finishWatcherPass } from './observability.js'
@@ -900,7 +900,7 @@ app.use(supportInboxRoutes({ pool, requireAuth, limit }))
 app.use(notificationRoutes({ pool, requireAuth, limit }))
 /* Telegram channel (ADR 0088): link/unlink/preferences + the bot webhook; off without a token */
 const telegram = telegramConfig(process.env)
-app.use(telegramRoutes({ pool, requireAuth, limit, config: telegram }))
+app.use(telegramRoutes({ pool, requireAuth, limit, config: telegram, api: telegram.configured ? createTelegramApi({ token: telegram.token }) : null }))
 /* Footprint (Hyperliquid order-flow analytics for the chart only). Read-only,
    isolated from the engine/accounts/payments; inert unless FOOTPRINT_ENABLED=1. */
 const footprint = createFootprintService({ mainPool: pool })

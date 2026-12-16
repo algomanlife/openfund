@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Telegram replies arrive faster: the webhook sends a reply right after queuing it, requests reuse one keep-alive connection, and a first failed attempt is retried after about one second instead of five. Every failed attempt is now logged (without the token) and kept in `telegram_outbox.last_failure` (owner report 2026-12-16: the first production reply took 7.2 s).
 - Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
 - Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown.
 
