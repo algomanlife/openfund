@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5797,
-    "mappedCalls": 2488,
+    "uniqueRecords": 5802,
+    "mappedCalls": 2493,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 58
@@ -2320,7 +2320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 581,
+          "line": 633,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2701,7 +2701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 740,
+          "line": 795,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2881,7 +2881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 360,
+          "line": 371,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3389,7 +3389,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 404,
+          "line": 451,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -4996,6 +4996,26 @@
       ]
     },
     {
+      "key": "react.072f9a4b0f4d664d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مسابقه‌ها",
+      "en": "Tournaments",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 87,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.073e8f96a224848a",
       "namespace": "react",
       "area": "Website",
@@ -5545,7 +5565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 511,
+          "line": 563,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5880,7 +5900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 568,
+          "line": 620,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5900,7 +5920,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 525,
+          "line": 577,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6407,7 +6427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 677,
+          "line": 731,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6527,7 +6547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 261,
+          "line": 322,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6774,7 +6794,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 769,
+          "line": 824,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7008,7 +7028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 110,
+          "line": 116,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7108,7 +7128,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 159,
+          "line": 213,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7797,7 +7817,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 269,
+          "line": 330,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8682,14 +8702,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 612,
+          "line": 664,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 665,
+          "line": 719,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8870,7 +8890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 152,
+          "line": 206,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9070,9 +9090,29 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 172,
+          "line": 226,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.0fb3ca13ccaf7b19",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پاسخ پشتیبانی",
+      "en": "Support replies",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 86,
+          "page": "inbox",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -9170,7 +9210,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 149,
+          "line": 203,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9618,7 +9658,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 266,
+          "line": 327,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -10937,7 +10977,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 787,
+          "line": 842,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -11444,7 +11484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 171,
+          "line": 225,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -12402,7 +12442,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 770,
+          "line": 825,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -12616,7 +12656,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 239,
+          "line": 250,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -13776,6 +13816,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.19a696ecacf2269e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برداشت و پاداش",
+      "en": "Withdrawals and rewards",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 85,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -15418,7 +15478,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 75,
+          "line": 76,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15980,7 +16040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 403,
+          "line": 450,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -16888,7 +16948,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 406,
+          "line": 453,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -17996,7 +18056,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 821,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18343,7 +18403,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 560,
+          "line": 612,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18643,7 +18703,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 359,
+          "line": 370,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18903,7 +18963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 80,
+          "line": 82,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20447,7 +20507,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 255,
+          "line": 266,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -20627,7 +20687,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 405,
+          "line": 452,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21414,7 +21474,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 720,
+          "line": 774,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21674,7 +21734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 606,
+          "line": 658,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23166,21 +23226,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 584,
+          "line": 636,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 647,
+          "line": 699,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 763,
+          "line": 818,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24890,7 +24950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 275,
+          "line": 336,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25437,7 +25497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 100,
+          "line": 106,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25457,7 +25517,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 626,
+          "line": 678,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25818,7 +25878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 497,
+          "line": 549,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26395,7 +26455,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 81,
+          "line": 83,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26529,7 +26589,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 793,
+          "line": 848,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27500,7 +27560,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 291,
+          "line": 352,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -27835,7 +27895,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 733,
+          "line": 787,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28255,7 +28315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 785,
+          "line": 840,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28375,7 +28435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 632,
+          "line": 684,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29221,7 +29281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 415,
+          "line": 462,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29401,7 +29461,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 589,
+          "line": 641,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29441,7 +29501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 644,
+          "line": 696,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31202,7 +31262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 482,
+          "line": 533,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31248,8 +31308,15 @@
       "validation": "mapped",
       "locations": [
         {
+          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
+          "line": 542,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 145,
+          "line": 199,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31603,7 +31670,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 481,
+          "line": 532,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -32860,7 +32927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 597,
+          "line": 649,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -32962,6 +33029,26 @@
           "component": "apps/web-react/src/features/partners/shared.tsx",
           "line": 48,
           "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.4006c022cf802c90",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ثبت یا تغییر حد ضرر و حد سود",
+      "en": "Stop loss or take profit set or changed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 81,
+          "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -33828,7 +33915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 78,
+          "line": 79,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35744,7 +35831,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 336,
+          "line": 347,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35804,14 +35891,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 174,
+          "line": 199,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 183,
+          "line": 208,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -36052,7 +36139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 76,
+          "line": 77,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38224,7 +38311,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 297,
+          "line": 308,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38980,7 +39067,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 650,
+          "line": 702,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39020,7 +39107,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 287,
+          "line": 348,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -40620,7 +40707,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 651,
+          "line": 703,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -41603,14 +41690,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 251,
+          "line": 262,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 262,
+          "line": 273,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42260,7 +42347,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 161,
+          "line": 215,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42427,7 +42514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 586,
+          "line": 638,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -42607,7 +42694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 98,
+          "line": 104,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43016,7 +43103,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 646,
+          "line": 698,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43863,7 +43950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 157,
+          "line": 211,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44023,7 +44110,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 198,
+          "line": 259,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -45953,14 +46040,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 695,
+          "line": 749,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 158,
+          "line": 212,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47223,7 +47310,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramShortcut.tsx",
-          "line": 20,
+          "line": 21,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48112,14 +48199,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 649,
+          "line": 701,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 258,
+          "line": 319,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50215,7 +50302,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 262,
+          "line": 323,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -50275,7 +50362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 148,
+          "line": 202,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -52321,7 +52408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 634,
+          "line": 686,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53122,7 +53209,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 699,
+          "line": 753,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53617,14 +53704,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 702,
+          "line": 756,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 162,
+          "line": 216,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -54508,14 +54595,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 241,
+          "line": 252,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 260,
+          "line": 271,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -55949,6 +56036,26 @@
       ]
     },
     {
+      "key": "react.6f7f948ab7fa67ca",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش، همهٔ اعلان‌های حساب و داشبورد حساب (با /status و /positions) را در تلگرام دریافت کنید.",
+      "en": "Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 99,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6fa7980a7386dc5c",
       "namespace": "react",
       "area": "Website",
@@ -56208,7 +56315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 507,
+          "line": 559,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -56228,7 +56335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 77,
+          "line": 78,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56691,6 +56798,26 @@
       ]
     },
     {
+      "key": "react.7126384978770eff",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تأیید خرید چالش",
+      "en": "Challenge purchase confirmed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
+          "line": 84,
+          "page": "inbox",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.7149273927487473",
       "namespace": "react",
       "area": "User Dashboard",
@@ -56743,7 +56870,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 79,
+          "line": 80,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56997,7 +57124,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 765,
+          "line": 820,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58180,7 +58307,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 461,
+          "line": 512,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58876,7 +59003,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 275,
+          "line": 336,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -59184,14 +59311,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 88,
+          "line": 94,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 90,
+          "line": 96,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59271,7 +59398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 779,
+          "line": 834,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -59332,7 +59459,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 597,
+          "line": 649,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60600,7 +60727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 716,
+          "line": 770,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -61321,7 +61448,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 103,
+          "line": 109,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62337,7 +62464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 821,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62724,7 +62851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 753,
+          "line": 808,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62744,14 +62871,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 588,
+          "line": 640,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 651,
+          "line": 703,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63606,14 +63733,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 617,
+          "line": 669,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 666,
+          "line": 720,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63820,7 +63947,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 368,
+          "line": 379,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -64316,14 +64443,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 768,
+          "line": 823,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 138,
+          "line": 192,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65667,7 +65794,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 738,
+          "line": 793,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -67417,7 +67544,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 96,
+          "line": 102,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68169,7 +68296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 410,
+          "line": 457,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -68373,26 +68500,6 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.8af29b9507e2d63f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "وضعیت معاملات، حد ضرر و حد سود، هشدار نزدیک شدن به رد شدن چالش و خلاصهٔ حساب را در تلگرام دریافت کنید.",
-      "en": "Get your trades, stop loss and take profit hits, challenge near-fail warnings and account summaries in Telegram.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 93,
-          "page": "inbox",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -68745,14 +68852,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 609,
+          "line": 661,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 664,
+          "line": 718,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69341,7 +69448,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 165,
+          "line": 219,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69729,7 +69836,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 115,
+          "line": 121,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70156,7 +70263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 95,
+          "line": 101,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70457,7 +70564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 726,
+          "line": 780,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70671,7 +70778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 677,
+          "line": 731,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72181,7 +72288,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 195,
+          "line": 256,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72261,7 +72368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 703,
+          "line": 757,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72555,7 +72662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 366,
+          "line": 377,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -72735,14 +72842,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 104,
+          "line": 110,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 121,
+          "line": 127,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72782,7 +72889,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 706,
+          "line": 760,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73031,7 +73138,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 778,
+          "line": 833,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73718,7 +73825,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 546,
+          "line": 598,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73878,7 +73985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 567,
+          "line": 619,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74298,21 +74405,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 622,
+          "line": 674,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 667,
+          "line": 721,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 677,
+          "line": 731,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74699,7 +74806,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 726,
+          "line": 725,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
+          "line": 780,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76597,7 +76711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 596,
+          "line": 648,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77111,7 +77225,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 245,
+          "line": 256,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77198,7 +77312,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 596,
+          "line": 648,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79085,7 +79199,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 409,
+          "line": 456,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79179,7 +79293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 784,
+          "line": 839,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -79702,14 +79816,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 821,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 252,
+          "line": 313,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -81558,14 +81672,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 694,
+          "line": 748,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 160,
+          "line": 214,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -81585,7 +81699,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 512,
+          "line": 564,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82249,7 +82363,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 510,
+          "line": 562,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82443,7 +82557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 91,
+          "line": 97,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83079,7 +83193,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 652,
+          "line": 704,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84265,7 +84379,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 728,
+          "line": 782,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84613,7 +84727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 747,
+          "line": 802,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84753,7 +84867,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 693,
+          "line": 747,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84773,7 +84887,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 524,
+          "line": 576,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84813,7 +84927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 706,
+          "line": 760,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84933,7 +85047,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 282,
+          "line": 343,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85235,7 +85349,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 518,
+          "line": 570,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85358,7 +85472,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 557,
+          "line": 609,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86764,14 +86878,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 249,
+          "line": 260,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 261,
+          "line": 272,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87154,7 +87268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 679,
+          "line": 733,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -87748,7 +87862,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 509,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -88088,7 +88202,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 760,
+          "line": 815,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -88376,7 +88490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 190,
+          "line": 251,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90556,7 +90670,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 275,
+          "line": 336,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -90616,7 +90730,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 122,
+          "line": 128,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90643,7 +90757,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 266,
+          "line": 277,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91038,7 +91152,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 174,
+          "line": 228,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91648,7 +91762,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 260,
+          "line": 321,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -91715,7 +91829,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 130,
+          "line": 184,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94054,7 +94168,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 191,
+          "line": 252,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94154,7 +94268,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 561,
+          "line": 613,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -94909,7 +95023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 752,
+          "line": 807,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -97163,7 +97277,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 178,
+          "line": 232,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -97223,7 +97337,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 552,
+          "line": 604,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98246,7 +98360,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 163,
+          "line": 217,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98568,7 +98682,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 499,
+          "line": 551,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100369,7 +100483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 774,
+          "line": 829,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100983,7 +101097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 587,
+          "line": 639,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101157,7 +101271,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 529,
+          "line": 581,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101331,7 +101445,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 718,
+          "line": 772,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102107,7 +102221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 82,
+          "line": 88,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102294,7 +102408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 284,
+          "line": 345,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103268,7 +103382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 253,
+          "line": 314,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103435,7 +103549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 492,
+          "line": 544,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104204,7 +104318,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 482,
+          "line": 533,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104340,14 +104454,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 775,
+          "line": 830,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 259,
+          "line": 320,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104521,7 +104635,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 712,
+          "line": 766,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104648,7 +104762,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-          "line": 105,
+          "line": 111,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104708,7 +104822,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 367,
+          "line": 406,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105097,7 +105211,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 780,
+          "line": 835,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105962,35 +106076,35 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 534,
+          "line": 586,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 583,
+          "line": 635,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 585,
+          "line": 637,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 648,
+          "line": 700,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 764,
+          "line": 819,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106427,7 +106541,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 441,
+          "line": 452,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -107188,7 +107302,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 602,
+          "line": 654,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107642,21 +107756,21 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 480,
+          "line": 531,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 480,
+          "line": 531,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 797,
+          "line": 852,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109830,7 +109944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 193,
+          "line": 254,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109890,7 +110004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 571,
+          "line": 623,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -110979,7 +111093,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 709,
+          "line": 763,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -111299,7 +111413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 428,
+          "line": 439,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111747,7 +111861,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 719,
+          "line": 773,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -112027,7 +112141,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 777,
+          "line": 832,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -112187,7 +112301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 357,
+          "line": 368,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -112467,7 +112581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 143,
+          "line": 197,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -113897,7 +114011,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 635,
+          "line": 687,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -114860,7 +114974,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 164,
+          "line": 218,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -115247,7 +115361,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 356,
+          "line": 367,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115274,7 +115388,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 771,
+          "line": 826,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116062,7 +116176,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 254,
+          "line": 315,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116223,7 +116337,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 135,
+          "line": 189,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116397,7 +116511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 131,
+          "line": 185,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116500,7 +116614,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 659,
+          "line": 711,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -117543,7 +117657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/inbox/TelegramShortcut.tsx",
-          "line": 21,
+          "line": 20,
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117583,7 +117697,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 717,
+          "line": 771,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -118712,7 +118826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 762,
+          "line": 817,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -118772,7 +118886,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 776,
+          "line": 831,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -119635,7 +119749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 693,
+          "line": 747,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -120129,7 +120243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 482,
+          "line": 533,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -120857,7 +120971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 633,
+          "line": 685,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121391,7 +121505,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 798,
+          "line": 853,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121551,7 +121665,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 717,
+          "line": 771,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121571,7 +121685,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 482,
+          "line": 533,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121825,7 +121939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 513,
+          "line": 565,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -122528,7 +122642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 786,
+          "line": 841,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -122668,7 +122782,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 687,
+          "line": 741,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -124447,7 +124561,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 173,
+          "line": 227,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -125519,7 +125633,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 150,
+      "line": 175,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -125807,7 +125921,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 245,
+      "line": 256,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125815,7 +125929,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 259,
+      "line": 270,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125823,7 +125937,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 414,
+      "line": 425,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125994,7 +126108,7 @@
     },
     {
       "component": "apps/web-react/src/features/inbox/TelegramSettings.tsx",
-      "line": 24,
+      "line": 25,
       "page": "inbox",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
@@ -126098,7 +126212,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 149,
+      "line": 174,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
@@ -126194,7 +126308,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 315,
+      "line": 326,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -126202,7 +126316,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 410,
+      "line": 421,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -126218,7 +126332,7 @@
     },
     {
       "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-      "line": 53,
+      "line": 83,
       "page": "tools",
       "route": "/:locale/tools",
       "reason": "language-neutral-brand-or-identifier",

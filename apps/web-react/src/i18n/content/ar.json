@@ -5392,5 +5392,11 @@
   "Telegram settings could not be loaded or saved.": "تعذّر تحميل إعدادات تيليجرام أو حفظها.",
   "The bot was blocked in Telegram, so sending stopped. Connect again to continue.": "تم حظر البوت في تيليجرام فتوقف الإرسال. اربط مجددًا للمتابعة.",
   "Warning near the daily and maximum loss limits (70% and 90%)": "تحذير عند الاقتراب من حد الخسارة اليومية والقصوى (70% و90%)",
-  "What to send": "ما الذي يُرسل"
+  "What to send": "ما الذي يُرسل",
+  "Stop loss or take profit set or changed": "تعيين أو تغيير وقف الخسارة وجني الربح",
+  "Challenge purchase confirmed": "تأكيد شراء التحدي",
+  "Withdrawals and rewards": "السحوبات والمكافآت",
+  "Support replies": "ردود الدعم",
+  "Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.": "احصل في تيليجرام على صفقاتك ووقف الخسارة وجني الربح وتحذيرات الاقتراب من فشل التحدي وجميع إشعارات الحساب ولوحة الحساب (باستخدام /status و/positions).",
+  "Tournaments": "البطولات"
 }

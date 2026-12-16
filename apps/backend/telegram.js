@@ -43,20 +43,36 @@ const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
 
 /** Per-event preferences: every key defaults on except the daily summary. */
 export const TELEGRAM_PREFERENCES = Object.freeze({
-  opened: true, closed: true, sl: true, tp: true, auto_close: true,
-  near_fail: true, challenge: true, daily_summary: false,
+  opened: true, closed: true, sl: true, tp: true, auto_close: true, protection: true,
+  near_fail: true, challenge: true, purchases: true, payouts: true, support: true, tournaments: true,
+  daily_summary: false,
 })
 /** Near-fail warning levels (share of a loss limit used) and the re-arm ratio. */
 export const RISK_LEVELS = Object.freeze([0.7, 0.9])
 export const RISK_REARM = 0.5
 export const LINK_CODE_TTL_MS = 10 * 60_000
-/* events younger than this are left for the next pass, so a transaction that
-   took a lower id but committed later is not skipped by the cursor */
-export const RELAY_SETTLE_MS = 15_000
+/* events whose transaction started less than this ago are left for the next
+   pass, so a transaction that took a lower id but committed later is not
+   skipped by the cursor (engine trade transactions take milliseconds) */
+export const RELAY_SETTLE_MS = 3_000
 const MAX_ATTEMPTS = 8
 const RELAY = 'telegram_trading_events'
-const NOTIFICATION_KINDS = { challenge_passed: 'challengePassed', challenge_failed: 'challengeFailed',
-  challenge_expired: 'challengeExpired', challenge_stage_passed: 'challengeStagePassed' }
+/** Every in-app notification kind → preference group, message key and icon.
+ *  A test keeps this in step with notifications.js NOTIFICATION_KINDS. */
+export const NOTIFICATION_FORWARD = Object.freeze({
+  challenge_passed: { pref: 'challenge', key: 'challengePassed', icon: '🏁' },
+  challenge_failed: { pref: 'challenge', key: 'challengeFailed', icon: '🏁' },
+  challenge_expired: { pref: 'challenge', key: 'challengeExpired', icon: '🏁' },
+  challenge_stage_passed: { pref: 'challenge', key: 'challengeStagePassed', icon: '🏁' },
+  purchase_paid: { pref: 'purchases', key: 'purchasePaid', icon: '🧾' },
+  payout_approved: { pref: 'payouts', key: 'payoutApproved', icon: '💸' },
+  payout_rejected: { pref: 'payouts', key: 'payoutRejected', icon: '💸' },
+  payout_paid: { pref: 'payouts', key: 'payoutPaid', icon: '💸' },
+  payout_simulated: { pref: 'payouts', key: 'payoutSimulated', icon: '💸' },
+  support_reply: { pref: 'support', key: 'supportReply', icon: '💬' },
+  tournament_registered: { pref: 'tournaments', key: 'tournamentRegistered', icon: '🏆' },
+  tournament_started: { pref: 'tournaments', key: 'tournamentStarted', icon: '🏆' },
+})
 
 export function telegramConfig(env = process.env) {
   const token = String(env.TELEGRAM_BOT_TOKEN || '').trim()
@@ -211,6 +227,87 @@ export function renderSummaries(locale, summaries, { daily = false } = {}) {
 
 export const renderText = (locale, key) => escapeHtml(dict(locale)[key])
 
+/** One in-app notification. Only a reference code and an amount are filled
+ *  in; user-written text (a support subject, a note) is never forwarded. */
+export function renderNotice(locale, spec, payload = {}) {
+  const m = dict(locale), n = numbers(locale)
+  const ref = /^[A-Za-z0-9-]{1,40}$/.test(String(payload?.reference ?? '')) ? payload.reference : ''
+  return `<b>${spec.icon} ${fill(m[spec.key], { amount: n.usd(payload?.amountUsd), ref }).replace(/\s{2,}/g, ' ')}</b>`
+}
+
+/** SL/TP set or changed, from the committed protection_updated event. */
+export function renderProtection(locale, { account, position, sl, tp }) {
+  const m = dict(locale), n = numbers(locale)
+  return [`<b>🛡 ${escapeHtml(m.protectionUpdated)}</b>`, line(m.account, escapeHtml(accountLabel(m, account))),
+    line(m.market, escapeHtml(position.market)), line(m.side, position.side === 'short' ? m.short : m.long),
+    line(m.size, n.price(position.quantity)), line(m.entry, n.price(position.entry_price)),
+    line(m.stopLoss, sl ? n.price(sl) : m.none), line(m.takeProfit, tp ? n.price(tp) : m.none)].join('\n')
+}
+
+const usedLeft = (n, used, left) => `${n.usd(used)} / ${n.usd(left)}`
+const clock = ms => new Date(ms).toISOString().slice(11, 16)
+
+/** Dashboard of one account, from the same server state the terminal shows
+ *  (engine.state): balance, equity, floating PnL, loss limits used / left,
+ *  target progress, trading days, phase and status. */
+function dashboardLines(m, n, account, state) {
+  const view = state?.account, risk = view?.risk
+  if (!view) return null
+  const floating = (state.positions || []).reduce((sum, p) => (p.unrealized_pnl == null ? sum : sum.plus(D(p.unrealized_pnl))), D(0))
+  const out = [line(m.balance, n.usd(view.balance)), line(m.equity, n.usd(view.equity)),
+    line(m.floatingPnl, n.signed(floating.toFixed(2))), line(m.openPositions, n.price((state.positions || []).length))]
+  if (risk?.challenge_id) {
+    const equity = D(view.equity ?? 0)
+    if (risk.daily_threshold != null && risk.daily_limit != null) {
+      const left = Decimal_max0(equity.minus(D(risk.daily_threshold)))
+      out.push(line(m.dailyUsed, usedLeft(n, Decimal_max0(D(risk.daily_limit).minus(left)).toFixed(2), left.toFixed(2))))
+    }
+    if (risk.maximum_threshold != null && risk.maximum_limit != null) {
+      const left = Decimal_max0(equity.minus(D(risk.maximum_threshold)))
+      out.push(line(m.maxUsed, usedLeft(n, Decimal_max0(D(risk.maximum_limit).minus(left)).toFixed(2), left.toFixed(2))))
+    }
+    if (risk.target?.amount != null && D(risk.target.amount).gt(0)) {
+      const pct = Decimal_max0(D(risk.realized_profit ?? 0)).div(D(risk.target.amount)).times(100)
+      out.push(line(m.target, `${n.usd(risk.realized_profit)} / ${n.usd(risk.target.amount)} (${n.pct(Math.min(100, Number(pct)))}%)`))
+    }
+    out.push(line(m.tradingDays, `${n.price(risk.trading_days ?? 0)} / ${n.price(risk.min_trading_days ?? 0)}`))
+    out.push(line(m.state, escapeHtml(risk.challenge_status === 'started' ? m.active : String(risk.challenge_status ?? ''))))
+  }
+  return out
+}
+
+/** /status and the daily summary. `states` maps an account id to its
+ *  engine.state view; an account without one falls back to the stored summary. */
+export function renderDashboard(locale, summaries, states = new Map(), { daily = false, now = Date.now() } = {}) {
+  const m = dict(locale), n = numbers(locale)
+  const title = escapeHtml(daily ? m.dailySummary : m.summary)
+  if (!summaries.length) return `<b>${title}</b>\n${escapeHtml(m.noAccounts)}`
+  const blocks = summaries.flatMap(s => ['', `<b>${escapeHtml(accountLabel(m, s.account))}</b>`,
+    ...(dashboardLines(m, n, s.account, states.get(s.account.id)) ?? summaryLines(m, n, s))])
+  const asOf = [...states.values()].map(st => Number(st?.as_of)).find(Number.isFinite)
+  return [`<b>📊 ${title}</b>`, ...blocks, ...(asOf ? ['', `<i>${escapeHtml(fill(m.pricesAt, { time: clock(asOf ?? now) }))}</i>`] : [])].join('\n')
+}
+
+/** /positions: open positions of every active account, floating PnL at the
+ *  terminal's live mark, with the time of that state. */
+export function renderPositions(locale, summaries, states = new Map()) {
+  const m = dict(locale), n = numbers(locale)
+  const blocks = []
+  for (const s of summaries) {
+    const positions = states.get(s.account.id)?.positions || []
+    if (!positions.length) continue
+    blocks.push('', `<b>${escapeHtml(accountLabel(m, s.account))}</b>`)
+    for (const p of positions) {
+      blocks.push(`${p.side === 'short' ? '🔴' : '🟢'} <b>${escapeHtml(p.market)}</b> ${escapeHtml(p.side === 'short' ? m.short : m.long)} ${n.price(p.quantity)} · ${escapeHtml(m.leverage)} ${n.price(p.leverage)}×`,
+        `${escapeHtml(m.entry)} ${n.price(p.entry_price)} · ${escapeHtml(m.stopLoss)} ${p.sl_price ? n.price(p.sl_price) : escapeHtml(m.none)} · ${escapeHtml(m.takeProfit)} ${p.tp_price ? n.price(p.tp_price) : escapeHtml(m.none)}`,
+        `${escapeHtml(m.floatingPnl)}: ${p.unrealized_pnl == null ? escapeHtml(m.noPrice) : n.signed(p.unrealized_pnl)}`)
+    }
+  }
+  if (!blocks.length) return `<b>${escapeHtml(m.openPositions)}</b>\n${escapeHtml(m.noPositions)}`
+  const asOf = [...states.values()].map(st => Number(st?.as_of)).find(Number.isFinite)
+  return [`<b>📈 ${escapeHtml(m.openPositions)}</b>`, ...blocks, ...(asOf ? ['', `<i>${escapeHtml(fill(m.pricesAt, { time: clock(asOf) }))}</i>`] : [])].join('\n')
+}
+
 /* ------------------------------------------------------------------ */
 /* account figures (read-only)                                          */
 /* ------------------------------------------------------------------ */
@@ -279,20 +376,20 @@ export async function enqueue(db, { userId = null, chatId, kind, body, dedupeKey
 
 const prefsOf = link => ({ ...TELEGRAM_PREFERENCES, ...(link?.preferences || {}) })
 
-/** Adapter for notifications.notify(): forwards challenge results to a linked
- *  chat inside the caller's transaction (savepoint, so a failure here never
- *  aborts the in-app notification). */
+/** Adapter for notifications.notify(): forwards every in-app notification to a
+ *  linked chat inside the caller's transaction (savepoint, so a failure here
+ *  never aborts the in-app notification), subject to its preference group. */
 export const telegramNotificationAdapter = {
   name: 'telegram',
   async deliver(row, db) {
-    const key = NOTIFICATION_KINDS[row.kind]
-    if (!key || !db) return
+    const spec = NOTIFICATION_FORWARD[row.kind]
+    if (!spec || !db) return
     const savepoint = typeof db.release === 'function' || db.constructor?.name === 'Client'
     if (savepoint) await db.query('SAVEPOINT telegram_adapter')
     try {
       const { rows: [link] } = await db.query(`SELECT chat_id, locale, preferences FROM telegram_links WHERE user_id=$1 AND status='active'`, [row.user_id])
-      if (link && prefsOf(link).challenge)
-        await enqueue(db, { userId: row.user_id, chatId: link.chat_id, kind: 'challenge', body: `<b>🏁 ${renderText(link.locale, key)}</b>`, dedupeKey: `notification:${row.id}` })
+      if (link && prefsOf(link)[spec.pref])
+        await enqueue(db, { userId: row.user_id, chatId: link.chat_id, kind: spec.pref, body: renderNotice(link.locale, spec, row.payload), dedupeKey: `notification:${row.id}` })
       if (savepoint) await db.query('RELEASE SAVEPOINT telegram_adapter')
     } catch (error) {
       if (savepoint) await db.query('ROLLBACK TO SAVEPOINT telegram_adapter').catch(() => {})
@@ -306,7 +403,7 @@ export const telegramNotificationAdapter = {
 /* ------------------------------------------------------------------ */
 
 /** One pass over committed trading events. Returns the number of events read. */
-export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, limit = 500 } = {}) {
+export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, limit = 500, onQueued = null } = {}) {
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -320,9 +417,9 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
          FROM trading_events e
          LEFT JOIN demo_accounts a ON a.id = e.account_id
          LEFT JOIN telegram_links l ON l.user_id = a.user_id AND l.status = 'active'
-        WHERE e.id > $1 AND e.kind IN ('order_filled','position_closed')
+        WHERE e.id > $1 AND e.kind IN ('order_filled','position_closed','protection_updated')
         ORDER BY e.id LIMIT $2`, [cursor.last_event, limit, settleMs / 1000])
-    let last = Number(cursor.last_event), read = 0
+    let last = Number(cursor.last_event), read = 0, queuedNow = 0
     for (const event of events) {
       if (!event.settled) break
       last = Number(event.id); read++
@@ -335,6 +432,10 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
       let body = null, kind = null
       if (event.kind === 'order_filled' && prefs.opened) {
         kind = 'opened'; body = renderOpened(event.locale, { account, position })
+      } else if (event.kind === 'protection_updated') {
+        /* an SL/TP edit on a position that is already closed again is stale */
+        if (!prefs.protection || position.status !== 'open') continue
+        kind = 'protection'; body = renderProtection(event.locale, { account, position, sl: event.detail?.sl ?? null, tp: event.detail?.tp ?? null })
       } else if (event.kind === 'position_closed') {
         const reason = event.detail?.reason
         const category = closeCategory(reason)
@@ -346,10 +447,11 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
         body = renderClosed(event.locale, { account, position, reason, exit: event.detail?.exit ?? position.exit_price,
           net: event.detail?.net ?? position.realized_pnl, summary })
       }
-      if (body) await enqueue(client, { userId: event.user_id, chatId: event.chat_id, kind, body, dedupeKey: `trading_event:${event.id}` })
+      if (body && await enqueue(client, { userId: event.user_id, chatId: event.chat_id, kind, body, dedupeKey: `trading_event:${event.id}` })) queuedNow++
     }
     await client.query(`UPDATE notification_relay_state SET last_event=$1, updated_at=now() WHERE relay=$2`, [last, RELAY])
     await client.query('COMMIT')
+    if (queuedNow) onQueued?.()
     return read
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {})
@@ -411,8 +513,22 @@ export async function scanRiskWarnings(pool, { today = challengeDay() } = {}) {
   } finally { client.release() }
 }
 
+/** engine.state views of the given accounts, keyed by account id. A failure
+ *  leaves that account to its stored summary; it never fails the reply. */
+export async function dashboardStates(dashboard, userId, summaries, log = console) {
+  const states = new Map()
+  if (typeof dashboard !== 'function') return states
+  for (const s of summaries) {
+    try {
+      const state = await dashboard(userId, s.account.account_type === 'challenge' ? s.account.id : null)
+      if (state?.account?.id === s.account.id) states.set(s.account.id, state)
+    } catch (error) { log.error?.('[telegram] dashboard state failed', error?.message) }
+  }
+  return states
+}
+
 /** Daily summary for opted-in users, once per UTC+3 day, in the first hour of the day. */
-export async function queueDailySummaries(pool, { now = Date.now() } = {}) {
+export async function queueDailySummaries(pool, { now = Date.now(), dashboard = null } = {}) {
   const hour = new Date(now + 3 * 3_600_000).getUTCHours()
   if (hour !== 0) return 0
   const day = challengeDay(now)
@@ -423,7 +539,8 @@ export async function queueDailySummaries(pool, { now = Date.now() } = {}) {
     const summaries = await accountSummaries(pool, link.user_id)
     if (!summaries.length) continue
     if (await enqueue(pool, { userId: link.user_id, chatId: link.chat_id, kind: 'daily_summary',
-      body: renderSummaries(link.locale, summaries, { daily: true }), dedupeKey: `daily_summary:${link.user_id}:${day}` })) queued++
+      body: renderDashboard(link.locale, summaries, await dashboardStates(dashboard, link.user_id, summaries), { daily: true }),
+      dedupeKey: `daily_summary:${link.user_id}:${day}` })) queued++
   }
   return queued
 }
@@ -504,7 +621,7 @@ export async function sendDue(pool, api, { batch = 25, chatId = null, log = cons
 const CODE = /^[A-Za-z0-9_-]{16,64}$/
 
 /** Handle one Telegram update. Replies are queued in the outbox. */
-export async function handleUpdate(pool, update) {
+export async function handleUpdate(pool, update, { dashboard = null } = {}) {
   const member = update?.my_chat_member
   if (member?.chat?.type === 'private' && ['kicked', 'left'].includes(member.new_chat_member?.status)) {
     await stopChat(pool, member.chat.id)
@@ -555,8 +672,15 @@ export async function handleUpdate(pool, update) {
   }
   if (name === '/status') {
     if (!linked) { await reply(renderText(locale, 'notLinked')); return 'not_linked' }
-    await reply(renderSummaries(locale, await accountSummaries(pool, linked.user_id)), 'status')
+    const summaries = await accountSummaries(pool, linked.user_id)
+    await reply(renderDashboard(locale, summaries, await dashboardStates(dashboard, linked.user_id, summaries)), 'status')
     return 'status'
+  }
+  if (name === '/positions') {
+    if (!linked) { await reply(renderText(locale, 'notLinked')); return 'not_linked' }
+    const summaries = await accountSummaries(pool, linked.user_id)
+    await reply(renderPositions(locale, summaries, await dashboardStates(dashboard, linked.user_id, summaries)), 'positions')
+    return 'positions'
   }
   await reply(renderText(locale, 'help'))
   return 'help'
@@ -571,14 +695,14 @@ const safeEqual = (a, b) => {
 /* HTTP routes                                                          */
 /* ------------------------------------------------------------------ */
 
-export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, next) => next(), config = telegramConfig(), api = null, log = console }) {
+export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, next) => next(), config = telegramConfig(), api = null, dashboard = null, log = console }) {
   const router = Router()
 
   /* Telegram → Openfund. Authenticated by the webhook secret header only. */
   router.post('/telegram/webhook', wrap(async (req, res) => {
     if (!config.configured || config.mode !== 'webhook') throw fail(404, 'not_found')
     if (!safeEqual(req.get('x-telegram-bot-api-secret-token') || '', config.secret)) throw fail(401, 'unauthorized')
-    try { await handleUpdate(pool, req.body) } catch (error) { log.error?.('[telegram] update failed', error.message) }
+    try { await handleUpdate(pool, req.body, { dashboard }) } catch (error) { log.error?.('[telegram] update failed', error.message) }
     /* always 200 once authenticated: Telegram must not retry a malformed update forever */
     res.json({ ok: true })
     /* send the reply now rather than on the sender's next pass; the regular
@@ -643,7 +767,7 @@ export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, nex
 /** Start the relay, risk scan, sender and (polling mode) update loop.
  *  Each loop logs and continues on error; none touches the engine. */
 export function startTelegram(pool, { config = telegramConfig(), api = createTelegramApi({ token: config.token }),
-  relayMs = 5_000, riskMs = 30_000, sendMs = 1_100, log = console } = {}) {
+  relayMs = 1_000, riskMs = 30_000, sendMs = 1_100, dashboard = null, log = console } = {}) {
   if (!config.configured) return () => {}
   const timers = []
   const loop = (name, ms, fn) => {
@@ -656,8 +780,12 @@ export function startTelegram(pool, { config = telegramConfig(), api = createTel
     timer.unref?.()
     timers.push(timer)
   }
-  loop('relay', relayMs, () => relayTradingEvents(pool))
-  loop('risk', riskMs, async () => { await scanRiskWarnings(pool); await queueDailySummaries(pool) })
+  /* send at once when something was queued, rather than on the next pass;
+     one wake-up at a time, and the regular pass still delivers anything left */
+  let sending = null
+  const wake = () => { sending ??= sendDue(pool, api, { log }).catch(error => log.error?.('[telegram] send failed', scrub(error?.message, config.token))).finally(() => { sending = null }) }
+  loop('relay', relayMs, () => relayTradingEvents(pool, { onQueued: wake }))
+  loop('risk', riskMs, async () => { if (await scanRiskWarnings(pool)) wake(); if (await queueDailySummaries(pool, { dashboard })) wake() })
   loop('send', sendMs, () => sendDue(pool, api, { log }))
   let stopped = false
   if (config.mode === 'polling') (async () => {
@@ -667,8 +795,9 @@ export function startTelegram(pool, { config = telegramConfig(), api = createTel
       if (!r.ok) { log.error?.('[telegram] getUpdates failed', r.status, r.description); await new Promise(done => setTimeout(done, 5_000).unref?.()); continue }
       for (const update of r.result || []) {
         offset = Math.max(offset, update.update_id + 1)
-        try { await handleUpdate(pool, update) } catch (error) { log.error?.('[telegram] update failed', error.message) }
+        try { await handleUpdate(pool, update, { dashboard }) } catch (error) { log.error?.('[telegram] update failed', error.message) }
       }
+      if (r.result?.length) wake()
     }
   })()
   log.log?.(`[telegram] channel started (${config.mode})`)

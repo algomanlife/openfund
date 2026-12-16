@@ -16,8 +16,9 @@
  * Outbound delivery is an abstraction: the built-in adapter is this in-app
  * store. An external adapter receives the same row and the caller's `db`
  * (pool or open transaction) and MUST tolerate being absent (no-op default).
- * The Telegram adapter (telegram.js, ADR 0088) queues challenge results for
- * a linked chat inside the same transaction; it never sends from here.
+ * The Telegram adapter (telegram.js, ADR 0088) is registered as a default
+ * adapter, so every kind reaches a linked chat; it queues inside the same
+ * transaction (committed with the notification) and never sends from here.
  */
 import { Router } from 'express'
 
@@ -33,7 +34,14 @@ export const NOTIFICATION_KINDS = [
 
 /** Idempotent insert; `db` may be a pool or an open transaction client.
  * Returns the row, or null when the dedupe key already delivered it. */
-export async function notify(db, { userId, kind, payload = {}, dedupeKey = null, adapters = [] }) {
+/* Outbound adapters every notify() call delivers to unless the caller passes
+   its own list; server.js registers the Telegram adapter when it is configured. */
+const DEFAULT_ADAPTERS = []
+export function registerNotificationAdapter(adapter) {
+  if (adapter && !DEFAULT_ADAPTERS.includes(adapter)) DEFAULT_ADAPTERS.push(adapter)
+}
+
+export async function notify(db, { userId, kind, payload = {}, dedupeKey = null, adapters = DEFAULT_ADAPTERS }) {
   if (!NOTIFICATION_KINDS.includes(kind)) throw Error(`unknown notification kind: ${kind}`)
   const { rows: [row] } = await db.query(
     `INSERT INTO notifications (user_id, kind, payload, dedupe_key) VALUES ($1,$2,$3,$4)
@@ -102,7 +110,7 @@ export async function relayChallengeEvents(pool, { adapters = [] } = {}) {
   } finally { client.release() }
 }
 
-export function startNotificationRelay(pool, { intervalMs = 30_000, adapters = [] } = {}) {
+export function startNotificationRelay(pool, { intervalMs = 30_000, adapters = DEFAULT_ADAPTERS } = {}) {
   const timer = setInterval(() => relayChallengeEvents(pool, { adapters }).catch(error => console.error('[notifications]', error.message)), intervalMs)
   timer.unref?.()
   return () => clearInterval(timer)

@@ -5392,5 +5392,11 @@
   "Telegram settings could not be loaded or saved.": "无法加载或保存 Telegram 设置。",
   "The bot was blocked in Telegram, so sending stopped. Connect again to continue.": "机器人已在 Telegram 中被屏蔽，发送已停止。请重新连接以继续。",
   "Warning near the daily and maximum loss limits (70% and 90%)": "接近每日和最大亏损限额时警告（70% 和 90%）",
-  "What to send": "发送哪些通知"
+  "What to send": "发送哪些通知",
+  "Stop loss or take profit set or changed": "设置或修改止损和止盈",
+  "Challenge purchase confirmed": "挑战购买已确认",
+  "Withdrawals and rewards": "提现和奖励",
+  "Support replies": "客服回复",
+  "Get your trades, stop loss and take profit, challenge near-fail warnings, every account notification and your account dashboard (with /status and /positions) in Telegram.": "在 Telegram 中接收交易、止损和止盈、挑战接近失败警告、所有账户通知以及账户仪表板（使用 /status 和 /positions）。",
+  "Tournaments": "比赛"
 }
