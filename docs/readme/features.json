@@ -17,7 +17,7 @@
         "Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events",
         "Terminal guide with recorded walkthroughs",
         "FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)",
-        "Telegram notifications from the inbox or the header button: trades, SL/TP set, changed and hit, near-fail warnings, every inbox notification and an account dashboard (/status, /positions) in eight languages (ADR 0088; in progress, off until the bot is configured)"
+        "Telegram notifications from the inbox or the header button: trade cards with the Arbiscan link of the on-chain record, SL/TP set, changed and hit, near-fail warnings, every inbox notification and an account dashboard (/status, /positions) in eight languages (ADR 0088; in progress, off until the bot is configured)"
       ]
     },
     {

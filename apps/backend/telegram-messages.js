@@ -77,6 +77,9 @@ const en = {
   pricesAt: 'Prices as of {time} UTC.',
   noPositions: 'No open positions.',
   noPrice: 'no live price',
+  simulated: 'Simulated trading account',
+  arbiscan: 'View on Arbiscan',
+  openTerminal: 'Open in terminal',
 }
 
 const fa = {
@@ -146,6 +149,9 @@ const fa = {
   pricesAt: 'قیمت‌ها در ساعت {time} به وقت UTC.',
   noPositions: 'پوزیشن بازی ندارید.',
   noPrice: 'بدون قیمت لحظه‌ای',
+  simulated: 'حساب معاملاتی شبیه‌سازی‌شده',
+  arbiscan: 'مشاهده روی Arbiscan',
+  openTerminal: 'باز کردن در ترمینال',
 }
 
 const ar = {
@@ -215,6 +221,9 @@ const ar = {
   pricesAt: 'الأسعار حتى {time} بتوقيت UTC.',
   noPositions: 'لا توجد مراكز مفتوحة.',
   noPrice: 'لا يوجد سعر لحظي',
+  simulated: 'حساب تداول محاكى',
+  arbiscan: 'عرض على Arbiscan',
+  openTerminal: 'فتح في المنصة',
 }
 
 const ru = {
@@ -284,6 +293,9 @@ const ru = {
   pricesAt: 'Цены на {time} UTC.',
   noPositions: 'Нет открытых позиций.',
   noPrice: 'нет текущей цены',
+  simulated: 'Симулированный торговый счёт',
+  arbiscan: 'Открыть в Arbiscan',
+  openTerminal: 'Открыть в терминале',
 }
 
 const zh = {
@@ -353,6 +365,9 @@ const zh = {
   pricesAt: '价格截至 UTC {time}。',
   noPositions: '没有持仓。',
   noPrice: '无实时价格',
+  simulated: '模拟交易账户',
+  arbiscan: '在 Arbiscan 查看',
+  openTerminal: '在终端中打开',
 }
 
 const es = {
@@ -422,6 +437,9 @@ const es = {
   pricesAt: 'Precios a las {time} UTC.',
   noPositions: 'No hay posiciones abiertas.',
   noPrice: 'sin precio en vivo',
+  simulated: 'Cuenta de trading simulada',
+  arbiscan: 'Ver en Arbiscan',
+  openTerminal: 'Abrir en el terminal',
 }
 
 const fr = {
@@ -491,6 +509,9 @@ const fr = {
   pricesAt: 'Prix à {time} UTC.',
   noPositions: 'Aucune position ouverte.',
   noPrice: 'pas de prix en direct',
+  simulated: 'Compte de trading simulé',
+  arbiscan: 'Voir sur Arbiscan',
+  openTerminal: 'Ouvrir dans le terminal',
 }
 
 const de = {
@@ -560,6 +581,9 @@ const de = {
   pricesAt: 'Preise um {time} UTC.',
   noPositions: 'Keine offenen Positionen.',
   noPrice: 'kein Live-Preis',
+  simulated: 'Simuliertes Handelskonto',
+  arbiscan: 'Auf Arbiscan ansehen',
+  openTerminal: 'Im Terminal öffnen',
 }
 
 export const TELEGRAM_MESSAGES = { en, fa, ar, ru, 'zh-CN': zh, es, fr, de }

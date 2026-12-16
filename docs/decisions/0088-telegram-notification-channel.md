@@ -8,9 +8,8 @@
   `agent/claude/telegram-notifications`. Not merged, released or deployed.
 - Amended 2026-12-16 (owner-approved second stage): stop loss / take profit
   changes, every in-app notification kind, an account dashboard in `/status`,
-  `/positions` and the daily summary, and a faster relay (items 3, 5, 6).
-  Trade images with the Arbiscan link of the on-chain trade record follow in
-  a separate change.
+  `/positions` and the daily summary, and a faster relay (items 3, 5, 6);
+  trade cards with the Arbiscan link of the on-chain trade record (item 8).
 - Extends: the in-app notifications of `apps/backend/notifications.js`
   (outbound adapters). Trading, evaluation and challenge rules are unchanged;
   `apps/backend/engine.js` is not modified.
@@ -100,6 +99,29 @@ limits (about 30 messages per second overall, about one per second per chat,
    queue as the `telegram` worker (stalled after 10 minutes without a send
    while messages are due).
 
+8. **Trade cards and the on-chain record.** "Position opened" and "stop loss /
+   take profit updated" are sent as a picture (`sendPhoto`, multipart upload)
+   with the message as its caption (Telegram allows 1024 characters; a longer
+   text goes out as a message). The outbox row stores the committed facts in
+   `payload` (`payload_kind = 'photo'`); `apps/backend/trade-image.js` draws
+   the 1200×675 PNG at send time on the certificate renderer
+   (`@napi-rs/canvas`), with only Ubuntu and Dastkhat, the official mark at its
+   own proportions and right-to-left layout for Persian and Arabic; a Chinese
+   chat gets an English card because no CJK face is allowed. No image bytes
+   are stored. If drawing fails, or Telegram refuses the photo with 400, the
+   same text is sent as a message. A button opens the terminal
+   (`/<locale>/prop/trade`, https origins only). For challenge accounts the
+   card waits (`chain_link = 'waiting'`) for the on-chain trade record that
+   `openfund_chain_trade` queues in the same transaction (`open`, or `modify`
+   with the same levels). Once `chain-records.js` confirms it with a tx hash,
+   an `edit_markup` row adds "View on Arbiscan"
+   (`<CHAIN_RECORDS_EXPLORER_URL>/tx/<hash>`) to the sent message
+   (`editMessageReplyMarkup`, using the stored `message_id`); each record is
+   used once. A record that fails or is not confirmed within 24 hours leaves
+   the card without the link. Free trials and controlled-test challenges have
+   no on-chain record, so no link is shown or invented (owner decision
+   2026-12-16).
+
 ## Consequences
 
 - A Telegram outage or a blocked bot only fills or drops outbox rows; trading
@@ -109,6 +131,9 @@ limits (about 30 messages per second overall, about one per second per chat,
   could be missed by the cursor; trade transactions are short and locked per
   account, so this is accepted.
 - Messages are queued in the user's language at the time of the event.
+- The Arbiscan link arrives seconds to minutes after the card, when the
+  testnet record confirms; it points to Arbitrum Sepolia records of a
+  simulated account, not to a real trade.
 - Perpetual (wallet) trading is out of scope; only Prop accounts are covered.
 - Translations other than Persian and English are dictionary drafts for the
   owner's translator to review.
