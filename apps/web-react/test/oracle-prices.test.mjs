@@ -11,7 +11,7 @@ import vm from 'node:vm'
 const source = readFileSync(new URL('../public/legacy/gains-adapter.js', import.meta.url), 'utf8')
 const record = (market, price, extra = {}) => ({ market, price, mode: 'TRIPLE_SOURCE', confidence: 92, stale: false, at: 1000, eligible: 3, configured: 3, ...extra })
 
-function load({ oracle = 'ok', gains = [{ market: 'BTC/USD', mark: '100', index: '99', updatedAt: 1000 }], immediateTimers = false } = {}) {
+function load({ script = source, clock, oracle = 'ok', gains = [{ market: 'BTC/USD', mark: '100', index: '99', updatedAt: 1000 }], immediateTimers = false } = {}) {
   const timer = immediateTimers ? (fn => { queueMicrotask(fn); return 0 }) : setTimeout
   const streams = [], sockets = [], fetched = []
   class FakeEventSource {
@@ -32,7 +32,7 @@ function load({ oracle = 'ok', gains = [{ market: 'BTC/USD', mark: '100', index:
   }
   const window = { fetch, EventSource: FakeEventSource, WebSocket: FakeSocket, AbortSignal, setTimeout, clearTimeout, setInterval: undefined }
   window.window = window
-  vm.runInNewContext(source, { window, fetch, EventSource: FakeEventSource, WebSocket: FakeSocket, AbortSignal, setTimeout: timer, clearTimeout, console })
+  vm.runInNewContext(script, { ...clock, window, fetch, EventSource: FakeEventSource, WebSocket: FakeSocket, AbortSignal, setTimeout: timer, clearTimeout, console })
   return { G: window.OpenfundGains, streams, sockets, fetched }
 }
 const flush = () => new Promise(resolve => setTimeout(resolve, 0))
@@ -129,4 +129,41 @@ test('an origin without the Open Oracle routes (404) reads the venue for the ses
   await G.rest('/markets')
   assert.equal((await G.fetchCandles('BTC/USD', '1h', 0, 10))[0].close, 1)
   assert.equal(fetched.filter(u => u.startsWith('/api/oracle/')).length, 1, 'Open Oracle is not asked again')
+})
+
+const bridge = readFileSync(new URL('../../../packages/openfund-gains-adapter/src/gains-adapter.js', import.meta.url), 'utf8')
+for (const [client, script] of Object.entries({ web: source, desktop: bridge })) {
+  for (const mode of ['connecting', 'silent', 'recovered']) test(client + ' Oracle watchdog: ' + mode, async () => {
+    let tick, now = 1000
+    const clock = { Date: { now: () => now }, setInterval: fn => { tick = fn; return 1 } }
+    const { G, streams, sockets } = load({ script, clock, immediateTimers: true })
+    await G.priceSnapshot()
+    const seen = []
+    G.subscribePrices(p => seen.push(p))
+    await flush()
+    for (let i = 0; i < 6 && !sockets.length; i++) {
+      const s = streams.at(-1)
+      if (mode !== 'connecting') s.onopen()
+      s.emit('prices', { data: [record('BTC/USD', 'invalid')] })
+      if (mode === 'recovered' && i === 2) s.emit('prices', { data: [record('BTC/USD', '105')] })
+      now += 35000
+      tick()
+      await flush()
+      assert.equal(s.readyState, 2)
+      s.emit('prices', { data: [record('BTC/USD', '999')] })
+    }
+    const recovered = mode === 'recovered'
+    assert.equal(seen.length, recovered ? 1 : 0)
+    assert.equal(streams.length, recovered ? 7 : 5)
+    assert.equal(sockets.length, recovered ? 0 : 1)
+    assert.equal(G.priceSource(), recovered ? 'open-oracle' : 'gains')
+  })
+}
+
+test('overlapping reversed candles use the last valid correction before aggregation', async () => {
+  const bar = (time, close, volume) => ({ time, open: close, high: close + 1, low: close - 1, close, volume })
+  const data = [bar(60000, 4, 10), bar(0, 2, 5), bar(60000, 6, 8), bar(0, -1, 99)]
+  const { G } = loadRest(() => ({ ok: true, json: async () => ({ data }) }))
+  const bars = await G.createVelaProvider().getBars('BTC/USD', '2m', { from: 0, to: 120000 })
+  assert.deepEqual(JSON.parse(JSON.stringify(bars)), [{ time: 0, open: 2, high: 7, low: 1, close: 6, volume: 13 }])
 })

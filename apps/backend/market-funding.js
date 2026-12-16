@@ -135,6 +135,10 @@ export async function sampleFunding(pool, marketData, now = Date.now()) {
     if (!f || typeof m.symbol !== 'string' || !SYMBOL.test(m.symbol)) continue
     rows.push([m.symbol, f.fundingRateLongHourly, f.fundingRateShortHourly, f.borrowingRateHourly, f.openInterestLongUsd, f.openInterestShortUsd])
   }
+  await pool.query(`DELETE FROM market_funding_samples WHERE (market, sampled_at) IN (
+    SELECT market, sampled_at FROM market_funding_samples
+    WHERE sampled_at < now() - make_interval(days => $1) ORDER BY sampled_at LIMIT 5000
+  )`, [RETENTION_DAYS])
   if (!rows.length) return 0
   const { rowCount } = await pool.query(`
     INSERT INTO market_funding_samples (market, sampled_at, funding_long_hourly, funding_short_hourly, borrowing_hourly, oi_long_usd, oi_short_usd)
@@ -142,6 +146,5 @@ export async function sampleFunding(pool, marketData, now = Date.now()) {
       FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[]) AS x(m, l, s, b, ol, os)
     ON CONFLICT (market, sampled_at) DO NOTHING`,
     [hour, rows.map(r => r[0]), rows.map(r => r[1]), rows.map(r => r[2]), rows.map(r => r[3]), rows.map(r => r[4]), rows.map(r => r[5])])
-  await pool.query(`DELETE FROM market_funding_samples WHERE sampled_at < now() - make_interval(days => $1)`, [RETENTION_DAYS])
   return rowCount
 }

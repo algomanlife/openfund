@@ -48,7 +48,8 @@ export function createGainsReader({ fetch: doFetch = fetch, now = Date.now, time
       let body;
       try {
         body = await r.json();
-      } catch {
+      } catch (e) {
+        if (e?.name === "TimeoutError" || e?.name === "AbortError") throw fail(504, "gains_timeout");
         throw schema();
       }
       return { body, fetchedAt: at };
@@ -82,6 +83,29 @@ const timestamp = (v) => {
   const t = typeof v === "number" ? v : typeof v === "string" ? Date.parse(v) : NaN;
   return Number.isFinite(t) ? t : null;
 };
+
+// History uses epoch milliseconds or an ISO calendar date with explicit UTC/offset time.
+function historyDate(value) {
+  if (typeof value === "string") {
+    if (!/^\d{4}-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d))?$/.test(value)) throw schema();
+    const day = value.slice(0, 10);
+    if (new Date(day).toISOString().slice(0, 10) !== day) throw schema();
+    value = Date.parse(value);
+  }
+  if (!Number.isSafeInteger(value) || value < 1e12 || value > 253402300799999) throw schema();
+  return new Date(value).toISOString();
+}
+
+function historyPagination({ hasMore, nextCursor }, current) {
+  if (typeof hasMore !== "boolean") throw schema();
+  if (!hasMore) return { hasMore: false, nextCursor: null };
+  const valid = typeof nextCursor === "string" || Number.isSafeInteger(nextCursor);
+  const cursor = String(nextCursor);
+  // Preserve the current rows if only the continuation is broken.
+  if (!valid || !/^\d+$/.test(cursor) || (current != null && BigInt(cursor) === BigInt(current)))
+    return { hasMore: false, nextCursor: null, warning: "invalid_cursor" };
+  return { hasMore, nextCursor: cursor };
+}
 
 export const gainsKey = (e) => `42161:${e.tx}:${e.tradeIndex}:${e.action}`;
 
@@ -197,14 +221,15 @@ export async function gainsPortfolio(address, query = {}, read = defaultRead, { 
     const historyRows = events.data
       .filter((e) => typeof e?.address === "string" && e.address.toLowerCase() === wallet)
       .map((e) => {
-        if (typeof e.action !== "string" || timestamp(e.date) === null) throw schema();
+        if (typeof e.action !== "string") throw schema();
+        if (![true, false, 1, 0, "1", "0"].includes(e.long)) throw schema();
         const tx = typeof e.tx === "string" && TX.test(e.tx) ? e.tx : null;
         return {
           key: gainsKey({ ...e, tx }),
-          date: e.date,
+          date: historyDate(e.date),
           market: typeof e.pair === "string" ? e.pair : null,
           action: e.action,
-          side: e.long ? "long" : "short",
+          side: [true, 1, "1"].includes(e.long) ? "long" : "short",
           price: number(e.price),
           margin: number(e.size),
           leverage: number(e.leverage),
@@ -236,7 +261,7 @@ export async function gainsPortfolio(address, query = {}, read = defaultRead, { 
       positions: trades.filter((t) => t.type === 0),
       orders: trades.filter((t) => t.type !== 0),
       history: historyRows,
-      pagination: events.pagination,
+      pagination: historyPagination(events.pagination, query.cursor),
       stats,
       collaterals,
     };

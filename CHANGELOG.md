@@ -8,6 +8,10 @@
   - `/status` and the daily summary show balance, equity, floating PnL, open positions, daily and maximum loss used and left, profit-target progress, trading days and status, read from the same state as the terminal. The new `/positions` command lists the open positions with their floating PnL.
   - Position opened and SL/TP changes come as a picture of the trade (market, side, leverage, size, margin, entry, SL, TP), drawn on the server in the trader's language, with a button to the terminal. For challenge accounts a "View on Arbiscan" button is added to the same message once the trade's on-chain record (Arbitrum Sepolia) is confirmed; free trials have no on-chain record and get no link.
   - Trade messages arrive in about 3–4 seconds instead of 15–21: the relay runs every second, waits 3 seconds instead of 15 for a trade to commit, and wakes the sender as soon as it queues a message.
+- Validate reward waits and localized guide titles. Use UTC for Gains history, validate direction and pagination, and distinguish body timeouts from invalid data.
+- Recover silent Oracle streams, apply candle corrections once, and expire funding history during feed gaps.
+- Preserve newer treasury reconciliations, retry uncommitted Telegram commands and stabilize support queue pagination.
+
 - Telegram replies arrive faster: the webhook sends a reply right after queuing it, requests reuse one keep-alive connection, and a first failed attempt is retried after about one second instead of five. Every failed attempt is now logged (without the token) and kept in `telegram_outbox.last_failure` (owner report 2026-12-16: the first production reply took 7.2 s).
 - Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
 - Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown.

@@ -1,5 +1,11 @@
 # Shared Trading Terminal
 
+## History and price continuity
+
+Gains history accepts epoch milliseconds or ISO dates with explicit offsets for times. The API returns UTC timestamps. The calendar uses the same UTC day for totals and counts. Unknown trade directions fail the read. An invalid continuation disables Next while the current rows stay visible. A timeout reading the response body returns 504.
+
+The shared price adapter retries a silent Oracle connection four times before using the labelled Gains fallback. Once the stream delivers prices, the adapter keeps reconnecting to Oracle. The last valid candle for an open time wins before volume aggregation. Funding cleanup removes up to 5,000 expired samples per five-minute pass, including passes without usable quotes.
+
 One `SharedTradingTerminal` and `TerminalShell` serve both Prop and Perpetual routes. Presentation is reused; balances, positions, orders and business state are isolated. Public content does not wrap the full-space trade workspace.
 
 ## Composition

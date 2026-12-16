@@ -310,10 +310,18 @@ export function supportAdminRoutes({ pool }) {
     }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : ''
     const total = (await pool.query(`SELECT count(*)::int c FROM support_messages ${clause}`, params)).rows[0].c
-    params.push(limit, offset)
+    if (req.query.before !== undefined) {
+      if (offset || typeof req.query.before !== 'string' || !REF_RE.test(req.query.before)) throw fail(400, 'invalid_cursor')
+      params.push(req.query.before)
+      where.push(`(created_at, reference) < (SELECT created_at, reference FROM support_messages WHERE reference=$${params.length})`)
+    }
+    const page = where.length ? `WHERE ${where.join(' AND ')}` : ''
+    params.push(limit + 1, offset)
     const { rows } = await pool.query(
-      `SELECT * FROM support_messages ${clause} ORDER BY created_at DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params)
-    res.set('Cache-Control', 'no-store').json({ total, messages: rows.map(view) })
+      `SELECT * FROM support_messages ${page} ORDER BY created_at DESC, reference DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params)
+    res.set('Cache-Control', 'no-store').json({
+      total, messages: rows.slice(0, limit).map(view), nextBefore: limit && rows.length > limit ? rows[limit - 1].reference : null,
+    })
   }))
   router.get('/messages/:ref', wrap(async (req, res) => {
     if (!REF_RE.test(req.params.ref)) throw fail(404, 'message_not_found')

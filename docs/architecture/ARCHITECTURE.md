@@ -1,5 +1,9 @@
 # System architecture
 
+## Read and delivery guarantees
+
+A treasury scan writes against the PostgreSQL row version observed before its RPC calls. An outdated result cannot overwrite a newer scan. Telegram command effects and the outbox receipt commit together before webhook acknowledgement or polling advancement. Operator support pages use descending creation time and reference. The optional `before` reference resumes after a row while `nextBefore` identifies the next boundary. Offset pagination remains available separately.
+
 ## Current infrastructure contract
 
 [ADR 0071](../decisions/0071-single-global-region.md) defines one global

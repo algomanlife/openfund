@@ -1,5 +1,9 @@
 # Milestones and acceptance gates
 
+## Review 510 regression coverage
+
+Verify malformed reward schedules, UTC history, cursor continuity, provider timeouts, silent price streams, corrected candles, treasury concurrency, Telegram retries, guide localization and funding expiry against isolated fixtures.
+
 ## v0.9.4 architecture consolidation
 
 **In Progress:** finish ADR 0071 stage C incrementally. The first routing

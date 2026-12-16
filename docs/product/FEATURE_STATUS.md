@@ -1,5 +1,9 @@
 # Feature status
 
+## Review 510
+
+The terminal groups Gains closing events by UTC day. Corrected candles replace earlier values at the same open time. Publishing requires valid cycle waits and both guide titles. Telegram retries failed writes and support lists can resume from a reference.
+
 ## v0.9.4 single-region routing preparation
 
 **Completed (released in v0.9.4; historical section kept for its record).** The canonical origin

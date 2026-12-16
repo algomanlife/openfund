@@ -33,7 +33,7 @@ export const UPLOAD_KINDS = {
 }
 
 const text = (value, max, required) => {
-  if (value == null || value === '') { if (required) throw fail(400, 'missing_copy'); return null }
+  if (value == null || (typeof value === 'string' && !value.trim())) { if (required) throw fail(400, 'missing_copy'); return null }
   if (typeof value !== 'string' || value.length > max || MARKUP.test(value)) throw fail(400, 'invalid_copy')
   return value.trim()
 }
@@ -82,6 +82,9 @@ export function publishProblems(guide) {
   if (!guide.steps.length) problems.push('no_steps')
   guide.steps.forEach((s, i) => {
     const n = i + 1
+    for (const key of ['title_fa', 'title_en']) {
+      if (typeof s[key] !== 'string' || !s[key].trim()) problems.push(`missing_${key}:${n}`)
+    }
     if (s.media_kind === 'video' && !s.video_mp4 && !s.video_webm) problems.push(`missing_video:${n}`)
     if (s.media_kind === 'video' && !s.poster) problems.push(`missing_poster:${n}`)
     if (s.media_kind === 'image' && !s.image) problems.push(`missing_image:${n}`)

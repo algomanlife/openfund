@@ -8,7 +8,7 @@ import crypto from 'node:crypto'
 import express from 'express'
 import pg from 'pg'
 import {
-  telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
+  startTelegram, telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
   telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES, retryDelaySeconds,
   NOTIFICATION_FORWARD, renderNotice, RELAY_SETTLE_MS, relayChainLinks, tradeMarkup, CAPTION_LIMIT,
 } from '../telegram.js'
@@ -704,4 +704,51 @@ test('rendering escapes HTML from market names', () => {
     position: { market: '<b>X</b>&Y', side: 'long', quantity: '1', entry_price: '2', leverage: 5, margin: '10' } })
   assert.ok(body.includes('&lt;b&gt;X&lt;/b&gt;&amp;Y'))
   assert.ok(body.includes('#abcd'))
+})
+
+for (const mode of ['webhook', 'polling']) test(mode + ' retries a failed transaction once and deduplicates replay', { skip }, async () => {
+  const chatId = newChat()
+  const update = { update_id: U + 1200, message: { chat: { type: 'private', id: chatId }, text: '/help' } }
+  let failOnce = true
+  const db = { connect: async () => {
+    const client = await pool.connect()
+    return {
+      release: () => client.release(),
+      query: async (sql, args) => {
+        if (failOnce && sql.includes('INSERT INTO telegram_outbox')) {
+          failOnce = false
+          throw new Error('temporary write failure')
+        }
+        return client.query(sql, args)
+      },
+    }
+  } }
+  const log = { error() {} }
+  if (mode === 'webhook') {
+    const app = express()
+    app.use(express.json(), telegramRoutes({ pool: db, requireAuth: (_, __, next) => next(), config, log }))
+    const local = app.listen(0)
+    try {
+      const post = body => fetch(`http://127.0.0.1:${local.address().port}/telegram/webhook`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-telegram-bot-api-secret-token': config.secret },
+        body: JSON.stringify(body),
+      }).then(r => r.status)
+      assert.equal(await post({ message: {} }), 200)
+      assert.equal(await post(update), 503)
+      assert.deepEqual(await Promise.all([post(update), post(update)]), [200, 200])
+    } finally { local.close() }
+  } else {
+    const offsets = []
+    const api = { call: async (_, { offset }) => {
+      offsets.push(offset)
+      if (offsets.length > 2) return new Promise(() => {})
+      return { ok: true, result: [update, update] }
+    } }
+    const stop = startTelegram(db, { api, config: { ...config, mode }, log, sendMs: 60000 })
+    try {
+      for (let i = 0; i < 150 && offsets.length < 3; i++) await new Promise(done => setTimeout(done, 20))
+      assert.deepEqual(offsets, [0, 0, update.update_id + 1])
+    } finally { stop() }
+  }
+  assert.equal((await outbox(chatId)).length, 1)
 })

@@ -15,17 +15,21 @@ export function movement(log, treasury, knownAddresses) {
 }
 
 export async function reconcileTreasuryTransfers(pool, config, rpc, receivers) {
-  const rows = (await pool.query(`SELECT * FROM treasury_transfer_cursors
+  const rows = (await pool.query(`SELECT *, xmin::text AS generation FROM treasury_transfer_cursors
     WHERE chain_id=$1 AND treasury_address=$2 ORDER BY token_address`, [config.chainId, config.address])).rows
   if (!rows.length) return
+  // xmin identifies the row version even when a reconciliation kept next_block unchanged.
+  const markFailed = row => pool.query(
+    `UPDATE treasury_transfer_cursors SET status='error'
+      WHERE chain_id=$1 AND treasury_address=$2 AND token_address=$3 AND xmin::text=$4`,
+    [config.chainId, config.address, row.token_address, row.generation])
   const known = new Set([config.address, ...receivers.map(address => address.toLowerCase())])
   let finalized
   try {
     if (await rpc.getChainId() !== config.chainId) throw new Error('wrong_chain')
     finalized = (await rpc.getBlock({ blockTag: 'finalized' })).number
   } catch {
-    await pool.query("UPDATE treasury_transfer_cursors SET status='error' WHERE chain_id=$1 AND treasury_address=$2",
-      [config.chainId, config.address])
+    for (const row of rows) await markFailed(row)
     return
   }
 
@@ -55,9 +59,9 @@ export async function reconcileTreasuryTransfers(pool, config, rpc, receivers) {
           const updated = await client.query(`UPDATE treasury_transfer_cursors
             SET next_block=$4, reconciled_block=$5, balance_units=$6, difference_units=$7,
                 last_sync_at=now(), status=$8
-            WHERE chain_id=$1 AND treasury_address=$2 AND token_address=$3 AND next_block=$9`,
+            WHERE chain_id=$1 AND treasury_address=$2 AND token_address=$3 AND next_block=$9 AND xmin::text=$10 RETURNING xmin::text AS generation`,
           [...key, (difference === 0n ? through + 1n : next).toString(), through.toString(), closing.toString(), difference.toString(),
-            difference !== 0n ? 'unreconciled' : through === finalized ? 'current' : 'catching_up', next.toString()])
+            difference !== 0n ? 'unreconciled' : through === finalized ? 'current' : 'catching_up', next.toString(), row.generation])
           if (!updated.rowCount) { await client.query('ROLLBACK'); break }
           if (difference === 0n && events.length) {
             await client.query(`INSERT INTO treasury_token_movements
@@ -68,6 +72,7 @@ export async function reconcileTreasuryTransfers(pool, config, rpc, receivers) {
               ON CONFLICT DO NOTHING`, [...key, JSON.stringify(events.map(({ net, ...event }) => event))])
           }
           await client.query('COMMIT')
+          row.generation = updated.rows[0].generation
         } catch (error) {
           await client.query('ROLLBACK')
           throw error
@@ -76,7 +81,7 @@ export async function reconcileTreasuryTransfers(pool, config, rpc, receivers) {
         next = through + 1n
       }
     } catch {
-      await pool.query("UPDATE treasury_transfer_cursors SET status='error' WHERE chain_id=$1 AND treasury_address=$2 AND token_address=$3", key)
+      await markFailed(row)
     }
   }
 }

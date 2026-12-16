@@ -42,7 +42,10 @@ export function validatePlanDraft(body) {
   for (const name of [nameFa, nameEn]) if (typeof name !== 'string' || !name.trim() || name.length > 80 || name.includes('—')) throw fail(400, 'invalid_name')
   if (!configuration || typeof configuration !== 'object' || Array.isArray(configuration) || JSON.stringify(configuration).length > 20000) throw fail(400, 'invalid_configuration')
   const name = `${nameFa.trim()} — ${nameEn.trim()}`
-  const problems = [...planProblems(planFromConfiguration(slug, name, configuration)), ...configurationProblems(slug, configuration)]
+  const problems = [...new Set([
+    ...planProblems(planFromConfiguration(slug, name, configuration)),
+    ...configurationProblems(slug, configuration),
+  ])]
   const rules = normalizeRules(configuration)
   if (!rules.evaluationCapable) problems.push(`plan ${slug}: the engine cannot evaluate these loss limits`)
   return { slug, name, configuration, problems, rules }

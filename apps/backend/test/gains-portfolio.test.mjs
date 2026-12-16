@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gainsPortfolio } from "../gains-portfolio.js";
+import { gainsPortfolio, createGainsReader } from "../gains-portfolio.js";
 const wallet = "0x0000000000000000000000000000000000000001",
   other = "0x0000000000000000000000000000000000000002";
 const position = (user = wallet, type = "0") => ({
@@ -107,4 +107,41 @@ test("position-based keys do not collide at the same timestamp", () => {
     toRoundTrip(p).key,
     toRoundTrip({ ...p, id: "position-two" }).key,
   );
+});
+
+const historyFixture = (event, pagination, cursor) => gainsPortfolio(wallet, { cursor }, async url => {
+  const body = await raw(url);
+  if (body.pagination) {
+    Object.assign(body.data[0], event);
+    if (pagination) body.pagination = pagination;
+  }
+  return { fetchedAt: Date.now(), body };
+});
+
+test("history dates, sides and continuation are unambiguous", async () => {
+  for (const date of [1793577600000, "2026-11-02T00:00:00Z", "2026-11-01T20:00:00-04:00"]) {
+    assert.equal((await historyFixture({ date })).history[0].date, "2026-11-02T00:00:00.000Z");
+  }
+  for (const date of [null, 1793577600, 1e18, "invalid", "2026-02-30", "2026-01-01T00:00:00"])
+    await assert.rejects(historyFixture({ date }), { status: 502 });
+  for (const long of [true, false, 1, 0, "1", "0"])
+    assert.equal((await historyFixture({ long })).history[0].side, Number(long) ? "long" : "short");
+  for (const long of [null, undefined, "false", 2])
+    await assert.rejects(historyFixture({ long }), { status: 502 });
+  for (const nextCursor of [null, undefined, "01", 1, -1, "null"]) {
+    const page = await historyFixture({}, { hasMore: true, nextCursor }, "1");
+    assert.equal(page.history.length, 1);
+    assert.equal(page.pagination.hasMore, false);
+    assert.equal(page.pagination.warning, "invalid_cursor");
+  }
+  for (const nextCursor of [0, "1"])
+    assert.equal((await historyFixture({}, { hasMore: true, nextCursor })).pagination.nextCursor, String(nextCursor));
+});
+
+test("body timeouts stay distinct from invalid JSON", async () => {
+  for (const name of ["TimeoutError", "AbortError", "SyntaxError"]) {
+    const reader = createGainsReader({ fetch: async () => ({ ok: true, json: async () => { throw Object.assign(new Error(), { name }); } }) });
+    await assert.rejects(reader("fixture"), name === "SyntaxError"
+      ? { status: 502, message: "gains_schema_changed" } : { status: 504, message: "gains_timeout" });
+  }
 });
