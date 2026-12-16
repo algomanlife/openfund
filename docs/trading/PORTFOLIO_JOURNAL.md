@@ -10,11 +10,15 @@ Perpetual views use official Gains positions, pending orders, history and statis
 
 Analytics reuse the attributed journal-core package for suitable derived metrics. Display calculations may use JavaScript numbers; they do not settle financial balances. See [provenance](../../third_party/luxalgo-trade-journal/PROVENANCE.md) and [product API](../architecture/PRODUCT_TERMINALS.md).
 
+Prop trade history, overview metrics and buckets share position status and literal, case-insensitive market filters. Account balances and ledger curves retain their account scope. Time bounds compare UTC instants even when only one bound includes milliseconds.
+
 ## Private notebook
 
 Journal supports daily entries, notes, tags, classification, date/search filters, calendar/statistics views and optional trade references. Writes verify ownership and current integer version; stale edits/deletes return conflict. Prop references must belong to an actual owned trade. Perpetual references retain Gains provenance without creating a simulated trade.
 
 `openfund-journal-v1` JSON export/restore is metadata only. Restore checks product/account identity and batches at most 50 entries atomically, within a 2 MiB request limit. Existing IDs are skipped rather than overwritten. Earlier batches remain committed if a later batch fails; retry can resume safely. Imports cannot create orders, positions, balances, funding or ledger events.
+
+Large exports offer numbered JSON files, each at most 2 MiB including UTF-8 metadata. Download all parts and import each into the original account. Each part uses the same v1 format.
 
 ## Privacy and reporting
 

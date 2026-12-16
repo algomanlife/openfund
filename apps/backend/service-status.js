@@ -111,14 +111,17 @@ export async function recordSample(pool, component, minute, sample, { source = '
         degraded_minutes = service_status_daily.degraded_minutes + EXCLUDED.degraded_minutes,
         down_minutes = service_status_daily.down_minutes + EXCLUDED.down_minutes`,
       [component, minute, +(s.state === 'up'), +(s.state === 'degraded'), +(s.state === 'down')])
-    const open = (await client.query(`SELECT id, state, started_at, last_seen_at FROM service_status_incidents
+    let open = (await client.query(`SELECT id, state, started_at, last_seen_at FROM service_status_incidents
       WHERE component = $1 AND ended_at IS NULL FOR UPDATE`, [component])).rows[0]
     const end = new Date(minute.getTime() + MINUTE)
+    if (open && minute - open.last_seen_at > 30 * MINUTE) {
+      await client.query('UPDATE service_status_incidents SET ended_at = last_seen_at WHERE id = $1', [open.id])
+      open = null
+    }
     if (s.state === 'up') {
       /* an imported minute older than the incident does not end it */
-      /* after more than 30 minutes without data it ended at its last observed minute */
-      if (open && minute >= open.started_at) await client.query(`UPDATE service_status_incidents SET ended_at = CASE
-        WHEN $2::timestamptz - last_seen_at > interval '30 minutes' THEN last_seen_at ELSE GREATEST($2, last_seen_at) END WHERE id = $1`, [open.id, minute])
+      if (open && minute >= open.started_at) await client.query(
+        'UPDATE service_status_incidents SET ended_at = GREATEST($2::timestamptz, last_seen_at) WHERE id = $1', [open.id, minute])
     } else if (open) {
       await client.query(`UPDATE service_status_incidents SET last_seen_at = GREATEST(last_seen_at, $2), started_at = LEAST(started_at, $3),
         state = CASE WHEN $4 = 'down' THEN 'down' ELSE state END, reason = COALESCE($5, reason) WHERE id = $1`, [open.id, end, minute, s.state, s.reason])
@@ -149,7 +152,7 @@ export async function pruneStatus(pool, { now = Date.now() } = {}) {
  *  returns its results [{ component, minute, state, latencyMs, reason }]; a
  *  checker may only report the components it owns. */
 export function createStatusMonitor({ pool, probes, external = null, now = Date.now, intervalMs = MINUTE, log = console }) {
-  let timer = null, running = null, lastPassAt = null, lastPruneAt = 0
+  let timer = null, startup = null, running = null, lastPassAt = null, lastPruneAt = 0
   async function pass() {
     const t = now(), minute = minuteOf(t)
     const samples = {}
@@ -164,11 +167,12 @@ export function createStatusMonitor({ pool, probes, external = null, now = Date.
     for (const [from, read] of Object.entries(external ?? {})) {
       if (typeof read !== 'function') continue
       try {
-        for (const r of (await read()) ?? []) {
-          const at = Date.parse(r?.minute)
+        const records = ((await read()) ?? []).map(r => ({ r, at: Date.parse(r?.minute) }))
+          .filter(({ at }) => Number.isFinite(at) && at <= t + MINUTE && at >= t - SAMPLE_RETENTION_HOURS * HOUR)
+          .sort((a, b) => a.at - b.at)
+        for (const { r, at } of records) {
           const def = KNOWN.has(r?.component) ? STATUS_COMPONENTS.find(c => c.id === r.component) : null
           if (def?.source !== 'external' || def.from !== from) continue
-          if (!Number.isFinite(at) || at > t + MINUTE || at < t - SAMPLE_RETENTION_HOURS * 3600_000) continue
           await recordSample(pool, r.component, minuteOf(at), r, { source: 'external' })
         }
       } catch (e) { log.warn?.(`[status] ${from} results not imported`, e?.message) }
@@ -184,10 +188,11 @@ export function createStatusMonitor({ pool, probes, external = null, now = Date.
       if (timer) return
       /* first pass shortly after start, then on each minute boundary */
       const align = () => { timer = setTimeout(() => { void runPass(); align() }, intervalMs - (now() % intervalMs) + 2000); timer.unref?.() }
-      setTimeout(() => void runPass(), 5000).unref?.()
+      startup = setTimeout(() => void runPass(), 5000)
+      startup.unref?.()
       align()
     },
-    stop() { clearTimeout(timer); timer = null; return running ?? Promise.resolve() },
+    stop() { clearTimeout(startup); clearTimeout(timer); timer = null; return running ?? Promise.resolve() },
     get lastPassAt() { return lastPassAt },
   }
 }

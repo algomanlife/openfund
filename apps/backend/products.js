@@ -35,7 +35,7 @@ export function filters(q) {
           ? q[key] + (key === "to" ? "T23:59:59.999Z" : "T00:00:00.000Z")
           : q[key];
     }
-  if (out.from && out.to && out.from > out.to)
+  if (out.from && out.to && Date.parse(out.from) > Date.parse(out.to))
     throw fail(400, "invalid_date_range");
   for (const [k, allowed] of Object.entries({
     side: ["long", "short"],
@@ -239,8 +239,8 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
       const params = [req.scope.userId, req.scope.tradingAccountId];
       let where = "user_id=$1 AND account_id=$2";
       if (f.market) {
-        params.push(`%${f.market}%`);
-        where += ` AND market ILIKE $${params.length}`;
+        params.push(f.market);
+        where += ` AND strpos(lower(market), lower($${params.length})) > 0`;
       }
       for (const [key, op] of [
         ["from", ">="],

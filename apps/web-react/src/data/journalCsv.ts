@@ -63,8 +63,14 @@ export type JournalReport =
 
 /** detect the delimiter from the header line, ignoring quoted content */
 export function detectDelimiter(sample: string): string {
-  const line = sample.split(/\r?\n/).find(l => l.trim().length) || ''
-  const counts: Array<[string, number]> = [',', ';', '\t', '|'].map(d => [d, line.split(d).length - 1])
+  const counts: Array<[string, number]> = [',', ';', '\t', '|'].map(d => [d, 0])
+  let quoted = false
+  for (const ch of sample.trimStart()) {
+    if (ch === '"') quoted = !quoted
+    if (quoted) continue
+    if (ch === '\n' || ch === '\r') break
+    for (const pair of counts) if (pair[0] === ch) pair[1]++
+  }
   counts.sort((a, b) => b[1] - a[1])
   return counts[0][1] > 0 ? counts[0][0] : ','
 }
@@ -111,13 +117,22 @@ const normalizeHeader = (value: string) => value.trim().toLowerCase().replace(/[
 
 export function mapColumns(header: string[]): Record<string, number> {
   const map: Record<string, number> = {}
-  header.forEach((cell, index) => {
-    const key = normalizeHeader(cell)
+  const keys = header.map(normalizeHeader)
+  const used = new Set<number>()
+  for (const exact of [true, false]) {
     for (const [field, synonyms] of Object.entries(SYNOMS)) {
       if (map[field] !== undefined) continue
-      if (synonyms.some(syn => syn === key || key.includes(syn))) { map[field] = index; break }
+      const index = keys.findIndex((key, i) => {
+        if (used.has(i)) return false
+        if (field === 'pnl' && /take *profit|profit target|target profit|stop loss/.test(key)) return false
+        return synonyms.some(word => {
+          const alias = normalizeHeader(word)
+          return exact ? key === alias : (' ' + key + ' ').includes(' ' + alias + ' ')
+        })
+      })
+      if (index >= 0) { map[field] = index; used.add(index) }
     }
-  })
+  }
   return map
 }
 
@@ -132,11 +147,19 @@ function parseSignedNumber(raw: string | undefined): number | null {
   if (!value) return null
   /* parentheses and a trailing minus are common accounting notations */
   const parenthesised = /^\((.*)\)$/.exec(value)
-  const n = parseUserNumber(parenthesised ? parenthesised[1] : value)
-  if (n === null) return null
-  if (parenthesised) return -n
-  if (/[-−]\s*$/.test(value)) return -n
-  return n
+  const trailing = /[-−]$/.test(value)
+  let amount = (parenthesised?.[1] ?? value).replace(/[-−]$/, '').replace(/^−/, '-')
+    .replace(/[$%\s]/g, '').replace(/،/g, ',')
+  if ((parenthesised || trailing) && /^[+-]/.test(amount)) return null
+  if (amount.includes(',')) {
+    if (/^[+-]?\p{Nd}{1,3}(,\p{Nd}{3})+([.٫]\p{Nd}+)?$/u.test(amount)) {
+      amount = amount.replace(/,/g, '')
+    } else if (/^[+-]?\p{Nd}+,\p{Nd}+$/u.test(amount)) {
+      amount = amount.replace(',', '.')
+    } else return null
+  }
+  const n = parseUserNumber(amount)
+  return n !== null && (parenthesised || trailing) ? -n : n
 }
 
 /* ------------------------------- analysis -------------------------------- */
@@ -152,7 +175,7 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   let columns = mapColumns(rows[0])
   let start = 1
   /* a file without a header row still parses when the first line is numeric */
-  if (!Object.keys(columns).length || !columns.pnl && !columns.exit) {
+  if (columns.pnl === undefined && columns.exit === undefined) {
     const firstLineLooksNumeric = rows[0].some(cell => parseSignedNumber(cell) !== null)
     if (firstLineLooksNumeric) {
       columns = { pnl: rows[0].length - 1 }
@@ -177,11 +200,12 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
     const exit = parseSignedNumber(cells[columns.exit])
     const qty = parseSignedNumber(cells[columns.qty])
     const fees = parseSignedNumber(cells[columns.fees])
-    const side = SIDE_WORDS[normalizeHeader(cells[columns.side] || '')] || null
+    const direction = normalizeHeader(cells[columns.side] || '')
+    const side = Object.hasOwn(SIDE_WORDS, direction) ? SIDE_WORDS[direction] : null
     let pnl: number | null = rawPnl
     let derived = false
 
-    if (pnl === null && entry !== null && exit !== null && qty !== null) {
+    if (pnl === null && side && entry !== null && exit !== null && qty !== null) {
       pnl = (side === 'short' ? entry - exit : exit - entry) * qty
       derived = true
       if (fees !== null) pnl -= Math.abs(fees)
@@ -239,9 +263,11 @@ export function summarize(rows: JournalRow[], startingCapital: number): JournalM
   let running = startingCapital
   let highest = startingCapital
   let maxDrawdown = 0
+  let maxDrawdownPct: number | null = null
   for (const value of pnls) {
     running += value
     highest = Math.max(highest, running)
+    if (highest > 0) maxDrawdownPct = Math.max(maxDrawdownPct ?? 0, (highest - running) / highest * 100)
     maxDrawdown = Math.max(maxDrawdown, highest - running)
   }
 
@@ -259,7 +285,7 @@ export function summarize(rows: JournalRow[], startingCapital: number): JournalM
   const timestamps = datedRows.map(r => Date.parse(String(r.date)))
   const validStamps = timestamps.filter(t => Number.isFinite(t))
   const holdingDays = validStamps.length > 1
-    ? (Math.max(...validStamps) - Math.min(...validStamps)) / 86_400_000
+    ? (maximum(validStamps) - minimum(validStamps)) / 86_400_000
     : null
 
   const avgWin = wins.length ? grossProfit / wins.length : null
@@ -280,10 +306,10 @@ export function summarize(rows: JournalRow[], startingCapital: number): JournalM
     expectancy: pnls.length ? net / pnls.length : null,
     avgWin, avgLoss,
     payoff: avgWin !== null && avgLoss ? avgWin / avgLoss : null,
-    bestTrade: pnls.length ? Math.max(...pnls) : null,
-    worstTrade: pnls.length ? Math.min(...pnls) : null,
+    bestTrade: pnls.length ? maximum(pnls) : null,
+    worstTrade: pnls.length ? minimum(pnls) : null,
     maxDrawdown,
-    maxDrawdownPct: peakEquity(startingCapital, pnls) > 0 ? maxDrawdown / peakEquity(startingCapital, pnls) * 100 : null,
+    maxDrawdownPct,
     longestWinStreak: longestWin,
     longestLossStreak: longestLoss,
     largestDayProfit,
@@ -292,10 +318,5 @@ export function summarize(rows: JournalRow[], startingCapital: number): JournalM
   }
 }
 
-/** the highest equity point reached, needed to express drawdown as a percent */
-function peakEquity(startingCapital: number, pnls: number[]): number {
-  let running = startingCapital
-  let highest = startingCapital
-  for (const value of pnls) { running += value; highest = Math.max(highest, running) }
-  return highest
-}
+const maximum = (values: number[]) => values.reduce((a, b) => Math.max(a, b))
+const minimum = (values: number[]) => values.reduce((a, b) => Math.min(a, b))

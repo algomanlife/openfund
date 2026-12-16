@@ -29,7 +29,7 @@
         "Daily journal, notebook, playbooks and missed trades",
         "Net PnL, win rate, profit factor, drawdown",
         "Edge Score v2 and calendar performance",
-        "Account-scoped notes with safe import",
+        "Account-scoped notes with multipart JSON backups",
         "Errors in plain Persian or English sentences, never raw API codes",
         "Account cards with the balance path, win rate, drawdown, trading days and days left from each account's own record"
       ]

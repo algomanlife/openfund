@@ -286,3 +286,33 @@ test('the public view names where each outside check runs', async () => {
   assert.equal(all.find(c => c.id === 'public-access-us').checkedFrom, 'ohio')
   assert.equal(all.find(c => c.id === 'website').checkedFrom, 'openfund')
 })
+
+test('external replay splits silent intervals and remains idempotent', async () => {
+  await clean()
+  const monitor = createStatusMonitor({ pool, probes: {}, now: () => BASE, external: {
+    backstage: async () => [0, 60].map(age => ({
+      component: 'public-access', state: 'down', minute: new Date(BASE - age * MIN).toISOString(),
+    })),
+  } })
+  await monitor.pass()
+  await monitor.pass()
+  const { rows } = await pool.query('SELECT started_at, ended_at FROM service_status_incidents ORDER BY started_at')
+  assert.deepEqual(rows, [
+    { started_at: new Date(BASE - 60 * MIN), ended_at: new Date(BASE - 59 * MIN) },
+    { started_at: new Date(BASE), ended_at: null },
+  ])
+})
+
+test('stop cancels startup and aligned probes, including across a restart', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let passes = 0
+  const monitor = createStatusMonitor({ pool, probes: {}, now: () => { passes++; return BASE } })
+  monitor.start()
+  await monitor.stop()
+  t.mock.timers.tick(65000)
+  assert.equal(passes, 1) // only the initial alignment read the clock
+  monitor.start()
+  t.mock.timers.tick(5000)
+  await monitor.stop()
+  assert.equal(passes, 3)
+})

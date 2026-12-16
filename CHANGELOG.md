@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
+- Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown.
+
 ## v0.15.5 — 2026-12-15
 
 - **Release summary.** The Telegram header button becomes a labelled account-switch chip, with hardened protection execution, payment recovery, account scope, market integrity and desktop reconciliation. Published at `0c23914` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.5).
@@ -1728,7 +1731,10 @@ The v0.4.1 tag is published and deployed.
 - Replace the Persian Home cartoon and previous Perpetual machine with original decorative SVG trading interfaces, add pointer-reactive networks, a compact proposed Perpetual feature strip and a Made by Humans badge.
 - Retain existing CMS, header/wallet interfaces and English Prop challenge entry; add responsive, keyboard, touch and motion acceptance checks. See [landing evidence](docs/reviews/landing-motion/DELIVERY.md).
 
-## Unreleased — integration recovery and unified releases
+## Unreleased
+
+- Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
+- Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown. — integration recovery and unified releases
 
 - Bind manual batch publication to the required successful secret check on the exact main commit, with explicit repository scan configuration.
 
@@ -1807,6 +1813,9 @@ Historical entries describe their original changes, including past UI copy. They
 Notable changes are recorded here. Dates should use ISO 8601.
 
 ## Unreleased
+
+- Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
+- Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown.
 
 - **Isolated engine measurement:** a dedicated PostgreSQL 17 CI profile creates only simulated accounts at 50/200/1000/2000 scale, verifies actual position counts and fingerprints of all classified financial tables, and records environment, loop and sequential state-view timings. Empty-database and explicit opt-in guards prevent accidental shared-database use; no production capacity is inferred.
 
@@ -1995,7 +2004,10 @@ Notable changes are recorded here. Dates should use ISO 8601.
 
 > This document describes the known baseline and scaffold; it is not a claim of implemented trading capabilities.
 
-## Unreleased — UI polish batch
+## Unreleased
+
+- Correct journal CSV interpretation, percentage drawdown, localized capital and calculator edge cases. Split large notebook exports into restorable files.
+- Align analytical filters with Prop history and handle timestamp precision consistently. Split status incidents after silent periods and cancel pending startup probes on shutdown. — UI polish batch
 
 - Keep connected wallet actions in a compact accessible header disclosure.
 - Restore FA-only two-product Home and Perpetual terminal availability; EN Home uses the existing Prop landing and unsupported product routes redirect.

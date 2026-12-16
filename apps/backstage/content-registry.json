@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5795,
-    "mappedCalls": 2487,
+    "uniqueRecords": 5797,
+    "mappedCalls": 2488,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 58
@@ -1684,7 +1684,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 89,
+          "line": 120,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -3021,7 +3021,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 45,
+          "line": 75,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -4372,26 +4372,6 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.059e33c031502b90",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سطر سرستون توصیه می‌شود. ستون‌های شناخته‌شده (بدون حساسیت به بزرگی حروف): date، symbol، side، qty، entry، exit، fees و یک ستون سود (pnl / profit / net pnl / gross pnl). اگر ستون سود نباشد، سود از entry و exit و qty ساخته می‌شود. ستونی که «gross pnl» نام دارد کارمزدش کسر می‌شود؛ بقیهٔ ستون‌های سود خالص فرض می‌شوند. سطرهای بدون سود قابل‌استفاده گزارش می‌شوند، نه حذف. عددها می‌توانند لاتین، فارسی یا عربی باشند.",
-      "en": "A header row is recommended. Recognised columns (case-insensitive): date, symbol, side, qty, entry, exit, fees and a profit column (pnl / profit / net pnl / gross pnl). If no profit column exists, profit is derived from entry, exit and qty. A column named “gross pnl” has fees subtracted; other profit columns are treated as already net. Rows without a usable profit value are reported, not dropped. Numbers may use Latin, Persian or Arabic-Indic digits.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 122,
-          "page": "tools",
-          "route": "/:locale/tools",
-          "method": "bilingual-record"
         }
       ]
     },
@@ -8998,6 +8978,26 @@
       ]
     },
     {
+      "key": "react.0f9613d1b57f4a95",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "همهٔ بخش‌ها را دانلود کنید و برای بازیابی، هر بخش را جداگانه وارد کنید.",
+      "en": "Download all parts. To restore, import each file separately.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 190,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.0fa00c5d10e55309",
       "namespace": "react",
       "area": "Website",
@@ -9745,7 +9745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 144,
+          "line": 136,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9799,7 +9799,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 82,
+          "line": 113,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -14368,6 +14368,26 @@
       ]
     },
     {
+      "key": "react.1aa7a59037cf1354",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سطر سرستون توصیه می‌شود. ستون‌های شناخته‌شده (بدون حساسیت به بزرگی حروف): date، symbol، side، qty، entry، exit، fees و یک ستون سود (pnl / profit / net pnl / gross pnl). اگر ستون سود نباشد، سود از side و entry و exit و qty ساخته می‌شود. ستونی که «gross pnl» نام دارد کارمزدش کسر می‌شود؛ بقیهٔ ستون‌های سود خالص فرض می‌شوند. سطرهای بدون سود قابل‌استفاده گزارش می‌شوند، نه حذف. عددها می‌توانند لاتین، فارسی یا عربی باشند.",
+      "en": "A header row is recommended. Recognised columns (case-insensitive): date, symbol, side, qty, entry, exit, fees and a profit column (pnl / profit / net pnl / gross pnl). If no profit column exists, profit is derived from side, entry, exit and qty. A column named “gross pnl” has fees subtracted; other profit columns are treated as already net. Rows without a usable profit value are reported, not dropped. Numbers may use Latin, Persian or Arabic-Indic digits.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
+          "line": 153,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.1abf151ab8fcc25a",
       "namespace": "react",
       "area": "Global Content",
@@ -17189,7 +17209,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 64,
+          "line": 95,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -17709,7 +17729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 153,
+          "line": 145,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18143,7 +18163,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 83,
+          "line": 114,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -21897,6 +21917,26 @@
       ]
     },
     {
+      "key": "react.2a5e5c3813b66ad2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرمایهٔ آغازین را به صورت عدد نامنفی وارد کنید.",
+      "en": "Enter a valid nonnegative starting capital.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
+          "line": 90,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2a641db8ab0e81a2",
       "namespace": "react",
       "area": "Global Content",
@@ -24405,7 +24445,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 191,
+          "line": 183,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -29281,7 +29321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 32,
+          "line": 60,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"
@@ -31463,7 +31503,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 71,
+          "line": 102,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -36715,7 +36755,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 58,
+          "line": 88,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -38224,7 +38264,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 156,
+          "line": 148,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41222,7 +41262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 102,
+          "line": 133,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -41617,7 +41657,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 106,
+          "line": 137,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -43563,7 +43603,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 63,
+          "line": 94,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -51820,7 +51860,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 81,
+          "line": 112,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -55204,7 +55244,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 88,
+          "line": 119,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -56663,7 +56703,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 100,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57344,7 +57384,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 55,
+          "line": 85,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -69609,7 +69649,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 191,
+          "line": 183,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71694,7 +71734,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 87,
+          "line": 118,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -74332,7 +74372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 73,
+          "line": 104,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -74419,7 +74459,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 107,
+          "line": 138,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -78083,7 +78123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 43,
+          "line": 73,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -82510,7 +82550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 85,
+          "line": 116,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -82872,7 +82912,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 415,
+          "line": 426,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98273,7 +98313,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 84,
+          "line": 115,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -105104,7 +105144,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 105,
+          "line": 136,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -105399,7 +105439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 121,
+          "line": 152,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -106427,7 +106467,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 147,
+          "line": 139,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111627,7 +111667,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 53,
+          "line": 83,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -112047,7 +112087,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 92,
+          "line": 123,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -114840,7 +114880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 97,
+          "line": 128,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -117864,7 +117904,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 76,
+          "line": 107,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -120109,7 +120149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 86,
+          "line": 117,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -121738,7 +121778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 48,
+          "line": 78,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -122669,21 +122709,21 @@
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 77,
+          "line": 108,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 87,
+          "line": 118,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
-          "line": 89,
+          "line": 120,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"

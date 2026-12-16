@@ -6,6 +6,8 @@ documents what was reused and why. Persian is the default locale (`fa`), English
 mirrors every string, and all pages render through the shared
 `InformationShell`/`Chrome` so no second visual system exists.
 
+The CSV analyzer uses realized profit when available. Derived profit requires a recognized direction, quantity, entry and exit. Percentage drawdown uses each loss against its preceding peak. The consistency tool treats a planned day as a separate observation. An all-win sequence has zero modeled ruin for a lower stop-out.
+
 ## Routes
 
 | Route | Page |

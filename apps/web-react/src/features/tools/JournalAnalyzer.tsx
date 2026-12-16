@@ -1,5 +1,6 @@
 import { pick } from '../../i18n/locales'
-import { useMemo, useRef, useState } from 'react'
+import { parseUserNumber } from '../../data/calculators'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { text, number, type Locale } from '../information/content'
 import type { ToolSpec } from '../../cms/contentTypes'
 import type { SiteLibrary } from '../../cms/siteContent'
@@ -18,18 +19,47 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
   const fileRef = useRef<HTMLInputElement>(null)
   void library
 
+  const active = useRef<FileReader | null>(null)
+  function cancelRead() {
+    const reader = active.current
+    active.current = null
+    reader?.abort()
+  }
+  useEffect(() => cancelRead, [])
+  const capital = startingCapital.trim() ? parseUserNumber(startingCapital) : 0
   const report: JournalReport = useMemo(() => {
     if (!csv.trim()) return { ok: false, errors: [{ field: 'csv', code: 'required' }] }
-    const capital = Number(startingCapital.replace(/[^\d.-]/g, '')) || 0
+    if (capital === null || capital < 0) return { ok: false, errors: [{ field: 'capital', code: 'invalid' }] }
     return analyzeJournal(csv, capital)
-  }, [csv, startingCapital])
+  }, [csv, capital])
+
+  const replaceCsv = (value: string) => {
+    cancelRead()
+    setParseError(null)
+    setCsv(value)
+    setFileName('')
+    if (fileRef.current) fileRef.current.value = ''
+  }
 
   const onFile = (file: File | undefined) => {
     if (!file) return
+    cancelRead()
+    setCsv('')
+    setParseError(null)
     setFileName(file.name)
     const reader = new FileReader()
-    reader.onload = () => setCsv(String(reader.result || ''))
-    reader.onerror = () => setParseError(pick(locale, 'خواندن فایل ممکن نشد.', 'The file could not be read.'))
+    active.current = reader
+    reader.onload = () => {
+      if (active.current !== reader) return
+      active.current = null
+      setCsv(String(reader.result || ''))
+    }
+    reader.onerror = () => {
+      if (active.current !== reader) return
+      active.current = null
+      setParseError(pick(locale, 'خواندن فایل ممکن نشد.', 'The file could not be read.'))
+      if (fileRef.current) fileRef.current.value = ''
+    }
     reader.readAsText(file)
   }
 
@@ -47,16 +77,17 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
       <div className="tool-field">
         <label htmlFor="journal-paste"><span>{text('Or paste rows', 'یا سطرها را بچسبان')[locale]}</span></label>
         <textarea className="uk-textarea" id="journal-paste" rows={6} value={csv} placeholder={'date,symbol,side,qty,entry,exit,pnl\n2026-10-03,BTCUSD,long,0.05,60000,63000,148'}
-          onChange={e => { setCsv(e.target.value); setFileName('') }} />
+          onChange={e => replaceCsv(e.target.value)} />
       </div>
       <div className="tool-field">
         <label htmlFor="journal-capital"><span>{text('Starting capital', 'سرمایهٔ آغازین')[locale]}</span><small dir="ltr">USD</small></label>
         <input className="uk-input" id="journal-capital" type="text" inputMode="decimal" value={startingCapital} onChange={e => setStartingCapital(e.target.value)} />
         <p className="tool-field-help">{text('Used only to express drawdown as a percentage.', 'فقط برای نمایش افت به‌صورت درصدی استفاده می‌شود.')[locale]}</p>
       </div>
-      {(fileName || csv) && <button type="button" className="uk-button uk-button-text text-link tool-reset" onClick={() => { setCsv(''); setFileName(''); if (fileRef.current) fileRef.current.value = '' }}>
+      {(fileName || csv) && <button type="button" className="uk-button uk-button-text text-link tool-reset" onClick={() => replaceCsv('')}>
         {text('Clear', 'پاک کردن')[locale]}
       </button>}
+      {(capital === null || capital < 0) && <p role="alert">{text('Enter a valid nonnegative starting capital.', 'سرمایهٔ آغازین را به صورت عدد نامنفی وارد کنید.')[locale]}</p>}
       {parseError && <p className="tool-field-error" role="alert">{parseError}</p>}
       {('errors' in report) && report.errors.some(e => e.field === 'csv') && csv.trim() && !parseError && (
         <p className="tool-field-error" role="alert">{report.errors[0].code === 'empty'
@@ -120,8 +151,8 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
       <details className="info-explanation">
         <summary>{text('Expected columns', 'ستون‌های مورد انتظار')[locale]}</summary>
         <p>{text(
-          'A header row is recommended. Recognised columns (case-insensitive): date, symbol, side, qty, entry, exit, fees and a profit column (pnl / profit / net pnl / gross pnl). If no profit column exists, profit is derived from entry, exit and qty. A column named “gross pnl” has fees subtracted; other profit columns are treated as already net. Rows without a usable profit value are reported, not dropped. Numbers may use Latin, Persian or Arabic-Indic digits.',
-          'سطر سرستون توصیه می‌شود. ستون‌های شناخته‌شده (بدون حساسیت به بزرگی حروف): date، symbol، side، qty، entry، exit، fees و یک ستون سود (pnl / profit / net pnl / gross pnl). اگر ستون سود نباشد، سود از entry و exit و qty ساخته می‌شود. ستونی که «gross pnl» نام دارد کارمزدش کسر می‌شود؛ بقیهٔ ستون‌های سود خالص فرض می‌شوند. سطرهای بدون سود قابل‌استفاده گزارش می‌شوند، نه حذف. عددها می‌توانند لاتین، فارسی یا عربی باشند.')[locale]}</p>
+          'A header row is recommended. Recognised columns (case-insensitive): date, symbol, side, qty, entry, exit, fees and a profit column (pnl / profit / net pnl / gross pnl). If no profit column exists, profit is derived from side, entry, exit and qty. A column named “gross pnl” has fees subtracted; other profit columns are treated as already net. Rows without a usable profit value are reported, not dropped. Numbers may use Latin, Persian or Arabic-Indic digits.',
+          'سطر سرستون توصیه می‌شود. ستون‌های شناخته‌شده (بدون حساسیت به بزرگی حروف): date، symbol، side، qty، entry، exit، fees و یک ستون سود (pnl / profit / net pnl / gross pnl). اگر ستون سود نباشد، سود از side و entry و exit و qty ساخته می‌شود. ستونی که «gross pnl» نام دارد کارمزدش کسر می‌شود؛ بقیهٔ ستون‌های سود خالص فرض می‌شوند. سطرهای بدون سود قابل‌استفاده گزارش می‌شوند، نه حذف. عددها می‌توانند لاتین، فارسی یا عربی باشند.')[locale]}</p>
       </details>
     </section>
   </div>
