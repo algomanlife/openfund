@@ -10,8 +10,9 @@ import pg from 'pg'
 import {
   telegramConfig, telegramRoutes, relayTradingEvents, scanRiskWarnings, sendDue, handleUpdate, hashLinkCode,
   telegramNotificationAdapter, renderOpened, createTelegramApi, queueDailySummaries, TELEGRAM_PREFERENCES, retryDelaySeconds,
-  NOTIFICATION_FORWARD, renderNotice, RELAY_SETTLE_MS,
+  NOTIFICATION_FORWARD, renderNotice, RELAY_SETTLE_MS, relayChainLinks, tradeMarkup, CAPTION_LIMIT,
 } from '../telegram.js'
+import { renderTradeImage, imageLocale, TRADE_IMAGE_WIDTH, TRADE_IMAGE_HEIGHT } from '../trade-image.js'
 import { notify, NOTIFICATION_KINDS, registerNotificationAdapter } from '../notifications.js'
 import { normalizeRules, challengeDay, ChallengeService } from '../evaluation.js'
 import { Engine } from '../engine.js'
@@ -546,6 +547,129 @@ test('engine: an SL/TP change becomes a message with the committed levels; /stat
   assert.equal(await handleUpdate(pool, { update_id: U + 302, message: { chat: { id: chatId, type: 'private' }, text: '/status' } },
     { dashboard: async () => { throw new Error('boom') } }), 'status')
   assert.match((await outbox(chatId)).at(-1).body, /Balance:/)
+})
+
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+const ORIGIN = 'https://openfund.example'
+/** A fake Bot API with photos and edits; message ids count up from 500. */
+function cardApi({ photo = () => ({ ok: true }) } = {}) {
+  const calls = []
+  let next = 500
+  const ok = extra => ({ status: 200, ok: true, result: { message_id: next++ }, ...extra })
+  return { calls,
+    sendMessage: async (chatId, text, markup) => { calls.push({ method: 'sendMessage', chatId, text, markup }); return ok() },
+    sendPhoto: async (chatId, png, caption, markup) => { calls.push({ method: 'sendPhoto', chatId, png, caption, markup }); const r = photo(); return r.ok ? ok() : { ok: false, ...r } },
+    editMarkup: async (chatId, messageId, markup) => { calls.push({ method: 'editMarkup', chatId, messageId, markup }); return { status: 200, ok: true, result: true } } }
+}
+
+test('trade image: a PNG card in every locale, English for Chinese (no CJK face is allowed)', async () => {
+  const trade = { kind: 'opened', account: 'Challenge · $10,000 · Phase 1 · #9c1e', market: 'BTC/USD', side: 'long', leverage: 10,
+    quantity: '0.15', entry: '96432.5', margin: '1446.49', sl: '94000', tp: null, at: '2026-12-16T15:04:00Z' }
+  for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) {
+    const png = await renderTradeImage({ ...trade, locale })
+    assert.ok(png.subarray(0, 8).equals(PNG), locale)
+    assert.equal(png.readUInt32BE(16), TRADE_IMAGE_WIDTH)
+    assert.equal(png.readUInt32BE(20), TRADE_IMAGE_HEIGHT)
+  }
+  assert.equal(imageLocale('zh-CN'), 'en')
+  assert.equal(imageLocale('fa'), 'fa')
+})
+
+test('Bot API sendPhoto uploads multipart with caption and buttons and never returns the token', async () => {
+  const token = FAKE_ENV.TELEGRAM_BOT_TOKEN
+  let seen
+  const client = createTelegramApi({ token, fetchImpl: async (url, init) => { seen = { url, init }; return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 7 } }) } } })
+  const r = await client.sendPhoto(42, PNG, '<b>Position opened</b>', tradeMarkup('en', { origin: ORIGIN }))
+  assert.equal(r.ok, true)
+  assert.equal(r.result.message_id, 7)
+  assert.ok(seen.url.endsWith('/sendPhoto'))
+  assert.match(seen.init.headers['content-type'], /^multipart\/form-data; boundary=openfund[0-9a-f]{24}$/)
+  const body = seen.init.body.toString('latin1')
+  for (const part of ['name="chat_id"\r\n\r\n42', 'name="parse_mode"\r\n\r\nHTML', 'filename="trade.png"', 'Open in terminal', `${ORIGIN}/en/prop/trade`]) assert.ok(body.includes(part), part)
+  const failing = createTelegramApi({ token, fetchImpl: async url => { throw new Error(`connect failed ${url}`) } })
+  const f = await failing.sendPhoto(1, PNG, 'x')
+  assert.ok(!f.description.includes(token.split(':')[1]))
+  assert.equal(tradeMarkup('en', { origin: 'http://localhost:8080' }), null, 'Telegram buttons need https')
+  assert.equal(CAPTION_LIMIT, 1024)
+})
+
+test('trade cards: sent as a photo with the message as caption; a refused photo falls back to text', { skip }, async () => {
+  const u = await user()
+  const chatId = await link(u.id)
+  const account = await freeAccount(u.id)
+  const p = await position(account, { sl: '59000', tp: '63000' })
+  await event(account.id, 'order_filled', { position: p.id })
+  await relayTradingEvents(pool, { settleMs: 0 })
+  const [row] = await outbox(chatId)
+  assert.equal(row.payload_kind, 'photo')
+  assert.equal(row.chain_link, null, 'free trials have no on-chain record')
+  assert.equal(row.payload.market, 'BTC/USD')
+  assert.deepEqual([row.payload.entry, row.payload.sl, row.payload.tp].map(Number), [60000, 59000, 63000], 'the committed position levels')
+  const fake = cardApi()
+  await sendDue(pool, fake, { chatId, origin: ORIGIN, log: { error() {} } })
+  assert.equal(fake.calls[0].method, 'sendPhoto')
+  assert.ok(fake.calls[0].png.subarray(0, 8).equals(PNG))
+  assert.equal(fake.calls[0].caption, row.body)
+  assert.deepEqual(fake.calls[0].markup, { inline_keyboard: [[{ text: 'Open in terminal', url: `${ORIGIN}/en/prop/trade` }]] })
+  const [sent] = await outbox(chatId)
+  assert.equal(sent.status, 'sent')
+  assert.equal(Number(sent.message_id), 500)
+
+  const q = await position(account, { market: 'ETH/USD' })
+  await event(account.id, 'order_filled', { position: q.id })
+  await relayTradingEvents(pool, { settleMs: 0 })
+  const refusing = cardApi({ photo: () => ({ ok: false, status: 400, description: 'Bad Request: IMAGE_PROCESS_FAILED' }) })
+  await new Promise(done => setTimeout(done, 1100)) /* one message per chat per second */
+  await sendDue(pool, refusing, { chatId, origin: ORIGIN, log: { error() {} } })
+  assert.deepEqual(refusing.calls.map(c => c.method), ['sendPhoto', 'sendMessage'])
+  assert.equal((await outbox(chatId))[1].status, 'sent')
+})
+
+test('Arbiscan link: added to the sent card once its on-chain trade record is confirmed, each record once', { skip }, async () => {
+  const md = new FakeMarket(), engine = new Engine(pool, md)
+  const u = await user()
+  const chatId = await link(u.id, { locale: 'fa' })
+  const accountId = await engineChallenge(u.id)
+  md.set('XSOL/USD', 100)
+  assert.equal((await engine.submitOrder(u.id, { order_type: 'market', market: 'XSOL/USD', side: 'long', margin: '1000', leverage: 5 }, crypto.randomUUID(), accountId)).ok, true)
+  const { rows: [p] } = await pool.query(`SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'`, [accountId])
+  await engine.updateProtection(u.id, p.id, { sl: '95', tp: '120' }, accountId)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  let rows = await outbox(chatId)
+  assert.deepEqual(rows.map(r => [r.kind, r.chain_link]), [['opened', 'waiting'], ['protection', 'waiting']])
+
+  const chain = { explorerUrl: 'https://sepolia.arbiscan.io' }
+  assert.equal(await relayChainLinks(pool, { chain }), 0, 'nothing before the record is confirmed')
+  const { rows: records } = await pool.query(`SELECT id, payload->>'action' AS action FROM chain_records WHERE kind='trade' AND position_id=$1 ORDER BY id`, [p.id])
+  assert.deepEqual(records.map(r => r.action), ['open', 'modify'])
+  const hash = action => '0x' + crypto.createHash('sha256').update(`${p.id}:${action}`).digest('hex')
+  for (const r of records) await pool.query(`UPDATE chain_records SET status='confirmed', tx_hash=$2, confirmed_at=now() WHERE id=$1`, [r.id, hash(r.action)])
+  assert.equal(await relayChainLinks(pool, { chain }), 2)
+  assert.equal(await relayChainLinks(pool, { chain }), 0, 'a second pass adds nothing')
+  rows = await outbox(chatId)
+  assert.deepEqual(rows.map(r => [r.kind, r.chain_link ?? r.payload_kind]), [['opened', 'queued'], ['protection', 'queued'], ['chain_link', 'edit_markup'], ['chain_link', 'edit_markup']])
+
+  const fake = cardApi()
+  for (let i = 0; i < 4; i++) {
+    await sendDue(pool, fake, { chatId, origin: ORIGIN, log: { error() {} } })
+    await pool.query(`UPDATE telegram_outbox SET sent_at = sent_at - interval '2 seconds', next_attempt_at = now() WHERE chat_id=$1`, [chatId])
+  }
+  assert.deepEqual(fake.calls.map(c => c.method), ['sendPhoto', 'sendPhoto', 'editMarkup', 'editMarkup'])
+  const [opened, protection, edit1, edit2] = fake.calls
+  assert.match(protection.caption, /حد ضرر \/ حد سود به‌روز شد/)
+  assert.equal(edit1.messageId, 500)
+  assert.equal(edit2.messageId, 501)
+  assert.deepEqual(edit1.markup.inline_keyboard[0], [{ text: 'مشاهده روی Arbiscan', url: `https://sepolia.arbiscan.io/tx/${hash('open')}` }])
+  assert.equal(edit2.markup.inline_keyboard[0][0].url, `https://sepolia.arbiscan.io/tx/${hash('modify')}`)
+  assert.equal(edit1.markup.inline_keyboard[1][0].url, `${ORIGIN}/fa/prop/trade`)
+  assert.ok(opened.png.length > 1000)
+
+  /* a record that never confirms leaves the card as it is after a day */
+  await engine.updateProtection(u.id, p.id, { sl: '96', tp: '120' }, accountId)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  await pool.query(`UPDATE telegram_outbox SET created_at = now() - interval '25 hours' WHERE chat_id=$1 AND chain_link='waiting'`, [chatId])
+  await relayChainLinks(pool, { chain })
+  assert.equal((await outbox(chatId)).at(-1).chain_link, 'expired')
 })
 
 test('daily summary is opt-in and queued once per UTC+3 day in its first hour', { skip }, async () => {

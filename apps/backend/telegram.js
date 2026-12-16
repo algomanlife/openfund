@@ -36,6 +36,9 @@ import https from 'node:https'
 import { Router } from 'express'
 import { D } from './trading-math.js'
 import { evaluateRules, challengeDay } from './evaluation.js'
+import { chainRecordsConfig, txUrl } from './chain-records.js'
+import { publicOrigin } from './public-origin.js'
+import { renderTradeImage } from './trade-image.js'
 import { TELEGRAM_LOCALES, TELEGRAM_MESSAGES, localeFromTelegram } from './telegram-messages.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
@@ -137,7 +140,33 @@ export function createTelegramApi({ token, fetchImpl = keepAliveFetch, timeoutMs
       return { ok: false, status: 0, description: scrub(`network:${networkClass(error)}`, token) }
     }
   }
-  return { call, sendMessage: (chatId, text) => call('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }) }
+  /* sendPhoto uploads the PNG as multipart/form-data over the same connection */
+  async function sendPhoto(chatId, png, caption, replyMarkup = null, { timeout = 20_000 } = {}) {
+    const boundary = `openfund${crypto.randomBytes(12).toString('hex')}`
+    const field = (name, value) => Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`)
+    const body = Buffer.concat([field('chat_id', String(chatId)), field('caption', caption), field('parse_mode', 'HTML'),
+      ...(replyMarkup ? [field('reply_markup', JSON.stringify(replyMarkup))] : []),
+      Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="photo"; filename="trade.png"\r\nContent-Type: image/png\r\n\r\n`),
+      Buffer.from(png), Buffer.from(`\r\n--${boundary}--\r\n`)])
+    try {
+      const res = await fetchImpl(`https://api.telegram.org/bot${token}/sendPhoto`, {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeout),
+        headers: { 'content-type': `multipart/form-data; boundary=${boundary}` }, body,
+      })
+      let json = null
+      try { json = await res.json() } catch { /* non-JSON gateway error */ }
+      return { ok: Boolean(res.ok && json?.ok), status: res.status, result: json?.result,
+        retryAfter: Number(json?.parameters?.retry_after) || null, description: scrub(json?.description, token) }
+    } catch (error) {
+      return { ok: false, status: 0, description: scrub(`network:${networkClass(error)}`, token) }
+    }
+  }
+  return {
+    call, sendPhoto,
+    sendMessage: (chatId, text, replyMarkup = null) => call('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML',
+      link_preview_options: { is_disabled: true }, ...(replyMarkup ? { reply_markup: replyMarkup } : {}) }),
+    editMarkup: (chatId, messageId, replyMarkup) => call('editMessageReplyMarkup', { chat_id: chatId, message_id: messageId, reply_markup: replyMarkup }),
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -163,7 +192,7 @@ function numbers(locale) {
 }
 
 /** Short account label: kind, size and phase, plus the last 4 hex digits of the id. */
-function accountLabel(m, account) {
+export function accountLabel(m, account) {
   const tail = `#${String(account.id).replace(/-/g, '').slice(-4)}`
   if (account.account_type !== 'challenge') return `${m.freeTrial} · ${tail}`
   const n = numbers('en')
@@ -366,13 +395,24 @@ export async function accountSummaries(db, userId) {
 /* outbox                                                               */
 /* ------------------------------------------------------------------ */
 
-export async function enqueue(db, { userId = null, chatId, kind, body, dedupeKey = null }) {
+export async function enqueue(db, { userId = null, chatId, kind, body, dedupeKey = null, payloadKind = 'text', payload = null, positionId = null, chainLink = null }) {
   const { rows: [row] } = await db.query(
-    `INSERT INTO telegram_outbox (user_id, chat_id, kind, body, dedupe_key) VALUES ($1,$2,$3,$4,$5)
+    `INSERT INTO telegram_outbox (user_id, chat_id, kind, body, dedupe_key, payload_kind, payload, position_id, chain_link) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
      ON CONFLICT (dedupe_key) DO NOTHING RETURNING id`,
-    [userId, chatId, kind, String(body).slice(0, 4096), dedupeKey])
+    [userId, chatId, kind, String(body).slice(0, 4096), dedupeKey, payloadKind, payload == null ? null : JSON.stringify(payload), positionId, chainLink])
   return row?.id ?? null
 }
+
+/** Facts of a trade card, all from the committed event and position row. */
+function tradeCard(kind, locale, account, position, { sl, tp, at }) {
+  return { card: kind, locale, account: accountLabel(dict(locale), account), market: position.market, side: position.side,
+    leverage: position.leverage, quantity: String(position.quantity), entry: String(position.entry_price),
+    margin: kind === 'opened' ? String(position.margin) : null, sl: sl == null ? null : String(sl), tp: tp == null ? null : String(tp),
+    at: new Date(at).toISOString() }
+}
+
+/** On-chain trade records exist only for challenge accounts outside controlled tests (openfund_chain_trade). */
+const hasChainRecord = account => account.account_type === 'challenge' && Boolean(account.challenge_id) && !account.rules_snapshot?.controlledTest
 
 const prefsOf = link => ({ ...TELEGRAM_PREFERENCES, ...(link?.preferences || {}) })
 
@@ -412,7 +452,7 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
       `INSERT INTO notification_relay_state (relay, last_event) VALUES ($1, (SELECT coalesce(max(id),0) FROM trading_events))
        ON CONFLICT (relay) DO UPDATE SET relay=EXCLUDED.relay RETURNING last_event`, [RELAY])
     const { rows: events } = await client.query(
-      `SELECT e.id, e.kind, e.detail, e.account_id, (e.ts < now() - make_interval(secs => $3)) AS settled,
+      `SELECT e.id, e.kind, e.detail, e.account_id, e.ts, (e.ts < now() - make_interval(secs => $3)) AS settled,
               l.chat_id, l.locale, l.preferences, l.user_id
          FROM trading_events e
          LEFT JOIN demo_accounts a ON a.id = e.account_id
@@ -429,13 +469,16 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
       if (!account || account.rules_snapshot?.controlledTest) continue
       const { rows: [position] } = await client.query(`SELECT * FROM trading_positions WHERE id=$1`, [event.detail?.position])
       if (!position) continue
-      let body = null, kind = null
+      let body = null, kind = null, card = null
       if (event.kind === 'order_filled' && prefs.opened) {
         kind = 'opened'; body = renderOpened(event.locale, { account, position })
+        card = tradeCard('opened', event.locale, account, position, { sl: position.sl_price, tp: position.tp_price, at: position.opened_at ?? event.ts })
       } else if (event.kind === 'protection_updated') {
         /* an SL/TP edit on a position that is already closed again is stale */
         if (!prefs.protection || position.status !== 'open') continue
-        kind = 'protection'; body = renderProtection(event.locale, { account, position, sl: event.detail?.sl ?? null, tp: event.detail?.tp ?? null })
+        const sl = event.detail?.sl ?? null, tp = event.detail?.tp ?? null
+        kind = 'protection'; body = renderProtection(event.locale, { account, position, sl, tp })
+        card = tradeCard('protection', event.locale, account, position, { sl, tp, at: event.ts })
       } else if (event.kind === 'position_closed') {
         const reason = event.detail?.reason
         const category = closeCategory(reason)
@@ -447,7 +490,8 @@ export async function relayTradingEvents(pool, { settleMs = RELAY_SETTLE_MS, lim
         body = renderClosed(event.locale, { account, position, reason, exit: event.detail?.exit ?? position.exit_price,
           net: event.detail?.net ?? position.realized_pnl, summary })
       }
-      if (body && await enqueue(client, { userId: event.user_id, chatId: event.chat_id, kind, body, dedupeKey: `trading_event:${event.id}` })) queuedNow++
+      if (body && await enqueue(client, { userId: event.user_id, chatId: event.chat_id, kind, body, dedupeKey: `trading_event:${event.id}`,
+        ...(card ? { payloadKind: 'photo', payload: card, positionId: position.id, chainLink: hasChainRecord(account) ? 'waiting' : null } : {}) })) queuedNow++
     }
     await client.query(`UPDATE notification_relay_state SET last_event=$1, updated_at=now() WHERE relay=$2`, [last, RELAY])
     await client.query('COMMIT')
@@ -546,6 +590,59 @@ export async function queueDailySummaries(pool, { now = Date.now(), dashboard = 
 }
 
 /* ------------------------------------------------------------------ */
+/* on-chain trade record links                                          */
+/* ------------------------------------------------------------------ */
+
+const sameLevel = (a, b) => (a == null || a === '' ? b == null || b === '' : b != null && b !== '' && D(a).eq(D(b)))
+export const CHAIN_LINK_TTL_HOURS = 24
+
+/** Once the on-chain record of a sent trade card is confirmed, queue an edit
+ *  that adds its Arbiscan link. Opened cards match the position's `open`
+ *  record; SL/TP cards match a `modify` record with the same levels, each
+ *  record used once. Nothing is linked before the record has a tx hash. */
+export async function relayChainLinks(pool, { chain = chainRecordsConfig(), limit = 100 } = {}) {
+  const { rows } = await pool.query(
+    `SELECT id, user_id, chat_id, kind, position_id, payload, created_at < now() - make_interval(hours => $2) AS stale
+       FROM telegram_outbox WHERE chain_link = 'waiting' ORDER BY id LIMIT $1`, [limit, CHAIN_LINK_TTL_HOURS])
+  let queued = 0
+  for (const row of rows) {
+    const { rows: records } = await pool.query(
+      `SELECT id, status, tx_hash, payload FROM chain_records
+        WHERE kind = 'trade' AND position_id = $1 AND payload->>'action' = $2
+          AND NOT EXISTS (SELECT 1 FROM telegram_outbox t WHERE t.dedupe_key = 'chain_link:' || chain_records.id)
+        ORDER BY id`, [row.position_id, row.kind === 'opened' ? 'open' : 'modify'])
+    const record = row.kind === 'opened' ? records[0]
+      : records.find(r => sameLevel(r.payload?.stopLoss, row.payload?.sl) && sameLevel(r.payload?.takeProfit, row.payload?.tp))
+    if (record?.status === 'confirmed' && record.tx_hash) {
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        const id = await enqueue(client, { userId: row.user_id, chatId: row.chat_id, kind: 'chain_link', body: 'chain_link',
+          dedupeKey: `chain_link:${record.id}`, payloadKind: 'edit_markup', payload: { of: Number(row.id), url: txUrl(chain, record.tx_hash) } })
+        await client.query(`UPDATE telegram_outbox SET chain_link = 'queued' WHERE id = $1`, [row.id])
+        await client.query('COMMIT')
+        if (id) queued++
+      } catch (error) {
+        await client.query('ROLLBACK').catch(() => {})
+        throw error
+      } finally { client.release() }
+    } else if (row.stale || record?.status === 'failed') {
+      await pool.query(`UPDATE telegram_outbox SET chain_link = 'expired' WHERE id = $1`, [row.id])
+    }
+  }
+  return queued
+}
+
+/** Buttons under a trade card: the Arbiscan record (once confirmed) and the
+ *  terminal. Telegram accepts only https button links. */
+export function tradeMarkup(locale, { arbiscan = null, origin = publicOrigin() } = {}) {
+  const m = dict(locale), rows = []
+  if (arbiscan && /^https:\/\//.test(arbiscan)) rows.push([{ text: m.arbiscan, url: arbiscan }])
+  if (/^https:\/\//.test(origin)) rows.push([{ text: m.openTerminal, url: `${origin}/${TELEGRAM_LOCALES.includes(locale) ? locale : 'en'}/prop/trade` }])
+  return rows.length ? { inline_keyboard: rows } : null
+}
+
+/* ------------------------------------------------------------------ */
 /* sender                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -566,7 +663,39 @@ export async function stopChat(db, chatId, status = 'blocked') {
  *  to within the last second), at most `batch` in all. `chatId` limits the
  *  pass to one chat (the webhook's immediate reply). Claiming is a single
  *  UPDATE on pending rows, so concurrent passes never send a row twice. */
-export async function sendDue(pool, api, { batch = 25, chatId = null, log = console } = {}) {
+/* Telegram caption limit; a longer card text is sent as a message instead */
+export const CAPTION_LIMIT = 1024
+
+/** One outbox row → one Bot API call. A photo card is drawn now from its
+ *  stored facts; if drawing fails the same text goes out as a message. */
+async function deliver(pool, api, row, { origin, log }) {
+  if (row.payload_kind === 'edit_markup') {
+    const { rows: [original] } = await pool.query(`SELECT status, message_id, payload FROM telegram_outbox WHERE id=$1`, [row.payload?.of])
+    if (original?.status === 'pending' || original?.status === 'sending') return { wait: 2 }
+    if (original?.status !== 'sent' || !original.message_id) return { skip: true }
+    return api.editMarkup(Number(row.chat_id), Number(original.message_id),
+      tradeMarkup(original.payload?.locale, { arbiscan: row.payload?.url, origin }) ?? { inline_keyboard: [] })
+  }
+  if (row.payload_kind === 'photo' && row.payload && typeof api.sendPhoto === 'function') {
+    const markup = tradeMarkup(row.payload.locale, { origin })
+    if (row.body.length <= CAPTION_LIMIT) {
+      let png = null
+      try { png = await renderTradeImage({ ...row.payload, kind: row.payload.card }) } catch (error) {
+        log.error?.(`[telegram] trade image failed outbox=${row.id}`, error?.message)
+      }
+      if (png) {
+        const r = await api.sendPhoto(Number(row.chat_id), png, row.body, markup)
+        /* a photo Telegram refuses (bad request, not a blocked chat) still goes out as text */
+        if (r.ok || r.status !== 400 || isGone(r)) return r
+        log.error?.(`[telegram] sendPhoto refused outbox=${row.id} ${failureText(r)}; sending text`)
+      }
+    }
+    return api.sendMessage(Number(row.chat_id), row.body, markup)
+  }
+  return api.sendMessage(Number(row.chat_id), row.body)
+}
+
+export async function sendDue(pool, api, { batch = 25, chatId = null, log = console, origin = publicOrigin() } = {}) {
   await pool.query(`UPDATE telegram_outbox SET status='pending', lease_until=NULL WHERE status='sending' AND lease_until < now()`)
   const { rows } = await pool.query(
     `UPDATE telegram_outbox o SET status='sending', lease_until=now() + interval '60 seconds', attempts=o.attempts + 1
@@ -579,19 +708,33 @@ export async function sendDue(pool, api, { batch = 25, chatId = null, log = cons
                              AND (x.status = 'sending' OR (x.status = 'sent' AND x.sent_at > now() - interval '1 second')))
          ORDER BY id LIMIT $1)
         AND o.status='pending'
-      RETURNING o.id, o.chat_id, o.kind, o.body, o.attempts`, [batch, chatId])
+      RETURNING o.id, o.chat_id, o.kind, o.body, o.attempts, o.payload_kind, o.payload`, [batch, chatId])
   const results = { sent: 0, retried: 0, failed: 0, dropped: 0 }
   for (const row of rows) {
-    const r = await api.sendMessage(Number(row.chat_id), row.body)
+    const r = await deliver(pool, api, row, { origin, log })
+    if (r.wait) {
+      /* an edit waits for its message without spending an attempt */
+      await pool.query(`UPDATE telegram_outbox SET status='pending', lease_until=NULL, attempts=attempts - 1,
+          next_attempt_at=now() + make_interval(secs => $2) WHERE id=$1`, [row.id, r.wait])
+      continue
+    }
+    if (r.skip) {
+      await pool.query(`UPDATE telegram_outbox SET status='dropped', lease_until=NULL WHERE id=$1`, [row.id])
+      results.dropped++
+      continue
+    }
     if (!r.ok) {
       /* every failed attempt is visible in the log and kept in last_failure,
          which a later success does not clear (the token is already scrubbed) */
       const failure = failureText(r)
-      log.error?.(`[telegram] send failed method=sendMessage outbox=${row.id} kind=${row.kind} attempt=${row.attempts} ${failure}`)
+      const method = row.payload_kind === 'edit_markup' ? 'editMessageReplyMarkup' : row.payload_kind === 'photo' ? 'sendPhoto' : 'sendMessage'
+      log.error?.(`[telegram] send failed method=${method} outbox=${row.id} kind=${row.kind} attempt=${row.attempts} ${failure}`)
       await pool.query(`UPDATE telegram_outbox SET last_failure=$2, last_failure_at=now() WHERE id=$1`, [row.id, failure])
     }
     if (r.ok) {
-      await pool.query(`UPDATE telegram_outbox SET status='sent', sent_at=now(), lease_until=NULL, last_error=NULL WHERE id=$1`, [row.id])
+      const messageId = Number(r.result?.message_id)
+      await pool.query(`UPDATE telegram_outbox SET status='sent', sent_at=now(), lease_until=NULL, last_error=NULL,
+          message_id=coalesce($2, message_id) WHERE id=$1`, [row.id, Number.isSafeInteger(messageId) ? messageId : null])
       results.sent++
     } else if (r.status === 429) {
       const wait = Math.min(Math.max(r.retryAfter || 5, 1), 3600)
@@ -767,7 +910,7 @@ export function telegramRoutes({ pool, requireAuth, limit = () => (req, res, nex
 /** Start the relay, risk scan, sender and (polling mode) update loop.
  *  Each loop logs and continues on error; none touches the engine. */
 export function startTelegram(pool, { config = telegramConfig(), api = createTelegramApi({ token: config.token }),
-  relayMs = 1_000, riskMs = 30_000, sendMs = 1_100, dashboard = null, log = console } = {}) {
+  relayMs = 1_000, riskMs = 30_000, sendMs = 1_100, chainMs = 5_000, dashboard = null, log = console } = {}) {
   if (!config.configured) return () => {}
   const timers = []
   const loop = (name, ms, fn) => {
@@ -785,6 +928,7 @@ export function startTelegram(pool, { config = telegramConfig(), api = createTel
   let sending = null
   const wake = () => { sending ??= sendDue(pool, api, { log }).catch(error => log.error?.('[telegram] send failed', scrub(error?.message, config.token))).finally(() => { sending = null }) }
   loop('relay', relayMs, () => relayTradingEvents(pool, { onQueued: wake }))
+  loop('chain', chainMs, async () => { if (await relayChainLinks(pool)) wake() })
   loop('risk', riskMs, async () => { if (await scanRiskWarnings(pool)) wake(); if (await queueDailySummaries(pool, { dashboard })) wake() })
   loop('send', sendMs, () => sendDue(pool, api, { log }))
   let stopped = false

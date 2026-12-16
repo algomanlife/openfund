@@ -7746,6 +7746,42 @@
       "capturedAt": "2026-12-15T15:13:41.909459+00:00",
       "state": "Terminal header strip. After, mobile: icon chip at the account switch height. Synthetic free-trial account, not a personal wallet.",
       "sha256": "4a0e40abd7c82096bfec518b8ce437dad19b1a1ef43a72b65a6dc6e6066cd0ad"
+    },
+    {
+      "file": "telegram-trade-card-en.png",
+      "route": "Telegram sendPhoto (apps/backend/trade-image.js)",
+      "viewport": {
+        "width": 1200,
+        "height": 675
+      },
+      "session": "Rendered by renderTradeImage from synthetic test values (no account, wallet or Telegram call); fonts Ubuntu and Dastkhat, official mark",
+      "capturedAt": "2026-12-16T15:58:16.497811+00:00",
+      "state": "Position opened card (English, left to right): long BTC/USD 10×, size, margin, entry, stop loss, take profit. Synthetic figures, not a real trade.",
+      "sha256": "87f0160ce5afd9faef84dc7a1bec892765fa2c625817cf4296b8523d3937a1dc"
+    },
+    {
+      "file": "telegram-trade-card-fa.png",
+      "route": "Telegram sendPhoto (apps/backend/trade-image.js)",
+      "viewport": {
+        "width": 1200,
+        "height": 675
+      },
+      "session": "Rendered by renderTradeImage from synthetic test values (no account, wallet or Telegram call); fonts Ubuntu and Dastkhat, official mark",
+      "capturedAt": "2026-12-16T15:58:16.497811+00:00",
+      "state": "Stop loss / take profit updated card (Persian, right to left, Dastkhat): short BTC/USD 10×, size, entry, stop loss, take profit. Synthetic figures, not a real trade.",
+      "sha256": "75bb7ea8c0c36f176b8a76af7c2863e9ff9fa3908483dea2aa61eb505b7a5919"
+    },
+    {
+      "file": "telegram-trade-card-ar.png",
+      "route": "Telegram sendPhoto (apps/backend/trade-image.js)",
+      "viewport": {
+        "width": 1200,
+        "height": 675
+      },
+      "session": "Rendered by renderTradeImage from synthetic test values (no account, wallet or Telegram call); fonts Ubuntu and Dastkhat, official mark",
+      "capturedAt": "2026-12-16T15:58:16.497811+00:00",
+      "state": "Position opened card (Arabic, right to left): long EUR/USD on a free trial, no stop loss (shown as none). Synthetic figures, not a real trade.",
+      "sha256": "c5e16f5c6e436e0af5dd93b01bafe504b7530f03ef90f15e73f7a3aba9e91083"
     }
   ],
   "finalIntegration": {

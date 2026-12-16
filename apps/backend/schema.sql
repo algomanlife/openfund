@@ -3838,6 +3838,26 @@ CREATE INDEX IF NOT EXISTS idx_telegram_outbox_chat ON telegram_outbox (chat_id,
 -- on success), so a slow delivery can be explained afterwards.
 ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS last_failure text CHECK (last_failure IS NULL OR length(last_failure) <= 200);
 ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS last_failure_at timestamptz;
+-- Trade cards (ADR 0088, second stage): a photo row keeps the committed facts
+-- of its event in `payload` and its image is drawn at send time (no image
+-- bytes are stored); `message_id` is Telegram's id of the sent message, so a
+-- later `edit_markup` row can add the Arbiscan link once the on-chain trade
+-- record of `position_id` is confirmed (`chain_link` waiting → queued, or
+-- expired after a day or a failed record).
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS payload_kind text NOT NULL DEFAULT 'text';
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS payload jsonb;
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS position_id uuid;
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS message_id bigint;
+ALTER TABLE telegram_outbox ADD COLUMN IF NOT EXISTS chain_link text;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'telegram_outbox_payload_kind_check') THEN
+    ALTER TABLE telegram_outbox ADD CONSTRAINT telegram_outbox_payload_kind_check CHECK (payload_kind IN ('text', 'photo', 'edit_markup'));
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'telegram_outbox_chain_link_check') THEN
+    ALTER TABLE telegram_outbox ADD CONSTRAINT telegram_outbox_chain_link_check CHECK (chain_link IS NULL OR chain_link IN ('waiting', 'queued', 'expired'));
+  END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS idx_telegram_outbox_chain_waiting ON telegram_outbox (id) WHERE chain_link = 'waiting';
 
 -- Near-fail warning state per challenge and limit: the highest level already
 -- sent in the current period (the UTC+3 day for daily loss, 'all' for the
