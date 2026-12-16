@@ -1,3 +1,4 @@
+import { journalParts, journalFileLimit } from "../../data/journalBackup";
 import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
@@ -63,6 +64,8 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         ? `/trades/${encodeURIComponent(draft.tradeId)}`
         : null,
     );
+  const [backup, setBackup] = useState<{ scope: string; parts: string[] } | null>(null);
+  const scope = JSON.stringify([product, context?.accountRef, query, session.status, context?.wallet]);
   const changeFilter = (k: string, v: string) => {
     setFilter((x) => ({ ...x, [k]: v }));
     setPage(0);
@@ -101,6 +104,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
     });
   const exportAll = () =>
     work(async () => {
+      setBackup(null);
       const entries: any[] = [];
       let offset = 0,
         total = 0;
@@ -113,21 +117,9 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         offset += 100;
         total = r.total;
       } while (offset < total);
-      download(
-        `${product}-journal.json`,
-        JSON.stringify(
-          {
-            format: "openfund-journal-v1",
-            product,
-            accountRef: context.accountRef,
-            exportedAt: new Date().toISOString(),
-            entries,
-          },
-          null,
-          2,
-        ),
-        "application/json",
-      );
+      const parts = journalParts({ product, accountRef: context.accountRef, exportedAt: new Date().toISOString() }, entries);
+      if (parts.length === 1) download(`${product}-journal.json`, parts[0], "application/json");
+      else setBackup({ scope, parts });
     });
   return (
     <>
@@ -165,7 +157,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
             e.target.value = "";
             if (!f) return;
             void work(async () => {
-              if (f.size > 2 * 1024 * 1024) throw new Error("import_too_large");
+              if (f.size > journalFileLimit) throw new Error("import_too_large");
               const data = JSON.parse(await f.text());
               if (
                 data.format !== "openfund-journal-v1" ||
@@ -194,6 +186,14 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           }}
         />
       </div>
+      {backup?.scope === scope && <div role="group">
+        <p>{t("همهٔ بخش‌ها را دانلود کنید و برای بازیابی، هر بخش را جداگانه وارد کنید.", "Download all parts. To restore, import each file separately.")}</p>
+        {backup.parts.map((part, i) => {
+          const name = `${product}-journal-${i + 1}-of-${backup.parts.length}.json`;
+          return <button key={name} type="button" className="uk-button uk-button-default"
+            onClick={() => download(name, part, "application/json")}>{name}</button>;
+        })}
+      </div>}
       <p>{message("journalImport")}</p>
       <div className="of-filters">
         <label>

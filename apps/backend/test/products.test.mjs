@@ -111,6 +111,19 @@ await call("/internal/inject-price", "POST", {
   price: "51000",
 });
 await call(`/trading/positions/${tradeId}/close`, "POST", {}, a.cookie);
+const instant = "2026-01-01T12:00:00";
+assert.equal((await get(`/products/prop/trades?from=${instant}Z&to=${instant}.500Z`)).status, 200);
+assert.equal((await get(`/products/prop/trades?from=${instant}.500Z&to=${instant}Z`)).status, 400);
+for (const [query, expected] of [
+  ["status=closed", 1], ["status=liquidated", 0], ["market=bTc", 1],
+  ["market=B_C", 0], ["market=%25", 0], ["market=%5C", 0],
+]) {
+  const read = async (path) => (await get(`/products/prop/${path}?${query}`)).data;
+  assert.equal((await read("trades")).total, expected, query);
+  assert.equal((await read("overview")).metrics.closedTrades, expected, query);
+  assert.equal((await read("buckets")).bySymbol.length, expected, query);
+  assert.equal((await read("orders")).orders.length, query.startsWith("market") ? expected : 1, query);
+}
 const overview = (await get("/products/prop/overview")).data;
 ok(
   "finite authoritative realized PnL",

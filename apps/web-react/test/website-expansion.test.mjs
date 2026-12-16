@@ -209,7 +209,7 @@ test('consistency share, verdict and future headroom', () => {
   close(out.values.sharePct, 100 / 350 * 100, 1e-9)
   assert.equal(out.values.verdict, 'compliant')
   close(out.values.maxAllowedDay, 122.5)
-  close(out.values.futureRoom, 22.5 / 0.65, 1e-9)
+  close(out.values.futureRoom, 122.5 / 0.65, 1e-9)
 })
 test('a dominant day is exceeded, and a planned day can flip the verdict', () => {
   const out = consistencyRule({ consistencyPct: 35, dailyProfits: '120, -40, 260, 90', plannedDay: 0 })
@@ -556,4 +556,59 @@ test('Resources is a disclosure rather than a route, with arrow navigation and E
   assert.equal(trigger.getAttribute('aria-expanded'), 'false')
   assert.ok(!trigger.parentElement.classList.contains('resources-open'))
   dom.window.close()
+})
+
+test('journal selects realized columns and respects quoted headers and localized amounts', () => {
+  const net = csv => analyzeJournal(csv).metrics.netPnl
+  assert.equal(net('pnl,date\n5,2026-01-01'), 5)
+  assert.equal(net('symbol,take profit,pnl\nBTC,120,-5'), -5)
+  assert.equal(net('exit,side,qty,entry\n10,short,1,15'), 5)
+  assert.equal(net('5\n-3'), 2)
+  assert.equal(net('"notes,a,b";pnl\nabc;5'), 5)
+  assert.equal(net('"notes,""a\n,b""";pnl\nabc;5'), 5)
+  assert.equal(net('date;profit\na;12,50'), 12.5)
+  assert.equal(net('date,pnl\na,10-\nb,20'), 10)
+  assert.equal(net('pnl\n"1,234.50"\n(۵٫۵)'), 1229)
+  assert.equal(analyzeJournal('side,entry,exit,qty\nunknown,10,20,2').ok, false)
+  assert.equal(net('side,pnl\nunknown,-20'), -20)
+})
+
+test('drawdown uses the local peak and handles large files', () => {
+  for (const capital of ['100', '۱۰۰', '١٠٠']) {
+    const { metrics } = analyzeJournal('pnl\n-50\n150\n-60', parseUserNumber(capital))
+    assert.equal(metrics.maxDrawdownPct, 50)
+    assert.equal(metrics.maxDrawdown, 60)
+  }
+  for (const date of ['2026-01-01', '']) {
+    const { metrics } = analyzeJournal('date,pnl\n' + (date + ',1\n').repeat(200000))
+    assert.equal(metrics.trades, 200000)
+    assert.equal(metrics.bestTrade, 1)
+    assert.equal(metrics.worstTrade, 1)
+    assert.equal(metrics.holdingDays, date ? 0 : null)
+  }
+})
+
+test('deterministic ruin and one-day consistency boundaries', () => {
+  const ruin = winRatePct => riskOfRuin({ capital: 1000, stopOut: 500, riskPct: 1, avgWin: 1, avgLoss: 1, winRatePct }).values.ruinPct
+  assert.equal(ruin(100), 0)
+  assert.equal(ruin(0), 100)
+  const plan = (plannedDay, dailyProfits = '50,50') => consistencyRule({ dailyProfits, consistencyPct: 50, plannedDay }).values
+  assert.equal(plan(0).futureRoom, 100)
+  assert.equal(plan(100).verdict, 'compliant')
+  assert.equal(plan(101).verdict, 'exceeded')
+  assert.equal(plan(80, '90,10').verdict, 'compliant')
+})
+
+test('multipart v1 backups preserve every entry and fit the byte limit', () => {
+  const { journalParts, journalFileLimit } = load('../src/data/journalBackup.ts')
+  const metadata = { product: 'prop', accountRef: 'sample', exportedAt: new Date().toISOString() }
+  const entries = Array.from({ length: 220 }, (_, id) => ({ id, body: 'ا'.repeat(10000) }))
+  const parts = journalParts(metadata, entries)
+  assert.ok(parts.length > 1)
+  assert.deepEqual(parts.flatMap(part => {
+    assert.ok(Buffer.byteLength(part) <= journalFileLimit)
+    const { entries, ...scope } = JSON.parse(part)
+    assert.deepEqual(scope, { ...metadata, format: 'openfund-journal-v1' })
+    return entries
+  }), entries)
 })

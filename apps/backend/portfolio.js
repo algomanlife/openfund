@@ -86,6 +86,19 @@ const GROUP_CLASS = {
   commodities: "other",
 };
 
+function positionFilter(range) {
+  const from = range.from && new Date(range.from);
+  const to = range.to && new Date(range.to);
+  const market = range.market?.toLowerCase();
+  return (p) => {
+    const time = p.closed_at || p.opened_at;
+    return (!from || time >= from) && (!to || time <= to) &&
+      (!market || p.market.toLowerCase().includes(market)) &&
+      (!range.side || p.side === range.side) &&
+      (!range.status || p.status === range.status);
+  };
+}
+
 export class Portfolio {
   constructor(pool, marketData) {
     this.pool = pool;
@@ -146,13 +159,7 @@ export class Portfolio {
     if (!account) return null;
     const initialBalance = this.#initialBalance(account);
     const trades = positions
-      .filter(
-        (p) =>
-          (!range.from || (p.closed_at || p.opened_at) >= new Date(range.from)) &&
-          (!range.to || (p.closed_at || p.opened_at) <= new Date(range.to)) &&
-          (!range.market || p.market.toLowerCase().includes(range.market.toLowerCase())) &&
-          (!range.side || p.side === range.side),
-      )
+      .filter(positionFilter(range))
       .map((p) => ({
         ...toRoundTrip(p),
         assetClass:
@@ -217,13 +224,7 @@ export class Portfolio {
   async buckets(userId, range = {}, accountId = null) {
     const positions = await this.allPositions(userId, this.pool, accountId);
     const trades = positions
-      .filter(
-        (p) =>
-          (!range.from || (p.closed_at || p.opened_at) >= new Date(range.from)) &&
-          (!range.to || (p.closed_at || p.opened_at) <= new Date(range.to)) &&
-          (!range.market || p.market.toLowerCase().includes(range.market.toLowerCase())) &&
-          (!range.side || p.side === range.side),
-      )
+      .filter(positionFilter(range))
       .map((p) => ({
         ...toRoundTrip(p),
         assetClass:
@@ -290,8 +291,8 @@ export class Portfolio {
       where.push(`p.side = $${params.length}`);
     }
     if (market) {
-      params.push(`%${market}%`);
-      where.push(`p.market ILIKE $${params.length}`);
+      params.push(market);
+      where.push(`strpos(lower(p.market), lower($${params.length})) > 0`);
     }
     if (status) {
       params.push(status);

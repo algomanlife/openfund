@@ -383,10 +383,10 @@ export function riskOfRuin(values: ToolInput): ToolOutcome {
   const logDistance = Math.log((capital as number) / (stopOut as number))
   const kelly = p - q / b
 
-  const ruinPct = mean <= 0 || variance <= 0
+  const ruinPct = p === 1 ? 0 : mean <= 0 || variance <= 0
     ? PCT
     : Math.exp(-2 * mean * logDistance / (f * variance)) * PCT
-  const maxRiskForFive = mean <= 0 || variance <= 0
+  const maxRiskForFive = p === 1 ? 100 : mean <= 0 || variance <= 0
     ? 0
     : -2 * mean * logDistance / (variance * Math.log(0.05)) * PCT
 
@@ -470,13 +470,9 @@ export function consistencyRule(values: ToolInput): ToolOutcome {
   const sharePct = largest / total * PCT
   const c = (limit as number) / PCT
   const maxAllowedDay = c * total
-  /* the biggest single day x that can still be added while
-     max(largest, x) / (total + x) <= c, i.e. x <= (c·total − largest) / (1 − c) */
-  const alreadyCompliant = sharePct <= (limit as number)
-  let futureRoom: number | null = null
-  if (c >= 1) futureRoom = null /* a 100% limit imposes no constraint */
-  else if (!alreadyCompliant) futureRoom = 0
-  else futureRoom = Math.max(0, (c * total - largest) / (1 - c))
+  // A new day must dilute the existing maximum and stay below its own cap.
+  const upper = c < 1 ? maxAllowedDay / (1 - c) : null
+  const futureRoom = upper === null || largest <= c * (total + upper) ? upper : 0
 
   const plannedTotal = total + plannedDay
   const plannedShare = plannedDay > 0 ? Math.max(largest, plannedDay) / plannedTotal * PCT : sharePct
