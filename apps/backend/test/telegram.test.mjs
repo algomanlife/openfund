@@ -464,14 +464,14 @@ test('in-app notifications reach Telegram inside the notification transaction, b
     assert.equal((await outbox(chatId)).length, 0, 'a rolled-back notification queues nothing')
     await client.query('BEGIN')
     await notify(client, { userId: u.id, kind: 'challenge_failed', dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
-    await notify(client, { userId: u.id, kind: 'support_reply', payload: { reference: 'SUP-77AA', subject: '<secret subject>' }, dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
+    await notify(client, { userId: u.id, kind: 'support_reply', payload: { reference: 'SUP-77AA', subject: '<private subject>' }, dedupeKey: `tg-test:${hex(6)}`, adapters: [telegramNotificationAdapter] })
     await client.query('COMMIT')
   } finally { client.release() }
   const rows = await outbox(chatId)
   assert.deepEqual(rows.map(r => r.kind), ['challenge', 'support'])
   assert.match(rows[0].body, /انتهى تحديك/)
   assert.match(rows[1].body, /SUP-77AA/)
-  assert.ok(!rows[1].body.includes('secret subject'), 'user-written text is not forwarded')
+  assert.ok(!rows[1].body.includes('private subject'), 'user-written text is not forwarded')
 
   /* a registered default adapter reaches callers that pass no adapters (payouts, tournaments …) */
   registerNotificationAdapter(telegramNotificationAdapter)

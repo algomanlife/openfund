@@ -27,7 +27,8 @@ function component(apiFetch, page) {
   return mod.exports.default
 }
 
-const PREFS = { opened: true, closed: true, sl: true, tp: true, auto_close: true, near_fail: true, challenge: true, daily_summary: false }
+const PREFS = { opened: true, closed: true, sl: true, tp: true, auto_close: true, protection: true, near_fail: true, challenge: true,
+  purchases: true, payouts: true, support: true, tournaments: true, daily_summary: false }
 
 async function withDom(run) {
   const dom = new JSDOM('<div id="root"></div>', { pretendToBeVisual: true })
@@ -81,8 +82,8 @@ test('connect shows the one-time bot link, then preferences and disconnect once 
     await act(async () => { await new Promise(r => setTimeout(r, 3_200)) })
     assert.match(document.body.textContent, /Connected/)
     const boxes = [...document.querySelectorAll('input[type=checkbox]')]
-    assert.equal(boxes.length, 8)
-    assert.equal(boxes.filter(b => b.checked).length, 7, 'daily summary is off by default')
+    assert.equal(boxes.length, 13)
+    assert.equal(boxes.filter(b => b.checked).length, 12, 'daily summary is off by default')
     await act(async () => boxes[0].click())
     assert.deepEqual(JSON.parse(calls.findLast(c => c[0] === 'PATCH')[2]), { preferences: { opened: false } })
     assert.equal(document.querySelectorAll('input[type=checkbox]')[0].checked, false)
