@@ -71,6 +71,8 @@ const ADVISORY = 'https://github.com/algomanlife/openfund/security/advisories/ne
     /* Resources → Security in the desktop mega menu */
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     await page.goto(`${BASE}/en/rulebook`, { waitUntil: "load" })
+    await page.evaluate(() => document.fonts?.ready); await page.waitForTimeout(300)
+    check('1440: the header keeps the desktop row, so the Resources trigger is visible', !(await page.evaluate(() => document.querySelector('.openfund-header')?.classList.contains('nav-overflow'))))
     await page.locator('.openfund-header .resources-toggle[aria-controls="website-resources"]').click()
     await page.waitForTimeout(400)
     const menu = await page.evaluate(() => ({
