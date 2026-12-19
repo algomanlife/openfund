@@ -54,3 +54,14 @@ test('titles first seen in the 2026-12-06 Forex Factory week are covered in ever
   assert.match(calendarTitleTranslations('ECB President-Designate Hernandez de Cos Speaks').fa, /Hernandez de Cos/)
   assert.doesNotMatch(calendarTitleTranslations('ECB President Lagarde Speaks').de, /Designiert/)
 })
+
+test('titles first seen in the 2026-12-16 Forex Factory week are covered in every locale', () => {
+  for (const title of ['G20 Meetings', 'EU Economic Summit', 'BOE Inflation Letter']) {
+    const translations = calendarTitleTranslations(title)
+    assert.deepEqual(Object.keys(translations).sort(), ['ar', 'de', 'es', 'fa', 'fr', 'ru', 'zh-CN'], title)
+    assert.ok(Object.values(translations).every(v => v.trim() && v !== title), title)
+  }
+  assert.equal(calendarTitleTranslations('G20 Meetings').de, 'G20 · Sitzungen')
+  assert.equal(calendarTitleTranslations('EU Economic Summit').fr, 'EU · Sommet économique')
+  assert.equal(calendarTitleTranslations('BOE Inflation Letter').fa, 'BOE · نامه تورمی')
+})
