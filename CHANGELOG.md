@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Translate three new Forex Factory titles (`G20 Meetings`, `EU Economic Summit`, `BOE Inflation Letter`) in every added locale, so the scheduled real-calendar retrieval passes again ([#515](https://github.com/algomanlife/openfund/issues/515)).
+
+## v0.15.6 — 2026-12-16
+
+- **Release summary.** Telegram forwards every inbox notification, SL/TP changes and an account dashboard, sends trades as picture cards with the Arbiscan link of the on-chain record and replies faster; review fixes cover rewards, market data, treasury, journal analytics and status replay. Published at `3e38a2f` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.6).
 - Telegram sends everything the inbox shows and an account dashboard (owner-approved 2026-12-16, [ADR 0088](docs/decisions/0088-telegram-notification-channel.md)).
   - A stop loss or take profit set or changed on an open position is sent with its new levels.
   - Every in-app notification reaches Telegram: challenge results, purchase confirmations, withdrawals and rewards, support replies and tournaments. Each group has its own switch in the Telegram panel (on by default); support subjects and payout notes are never forwarded.

@@ -1,21 +1,21 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-19",
   "release": {
     "latestOfficial": {
-      "version": "0.15.5",
-      "tag": "v0.15.5",
-      "commit": "0c23914499b0efffe2c9cc3eca5eed229d6efdec",
-      "publishedAt": "2026-12-15",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.15.5"
+      "version": "0.15.6",
+      "tag": "v0.15.6",
+      "commit": "3e38a2fc5fbcc4a7a744f7219a8b90efe7ba3e98",
+      "publishedAt": "2026-12-16",
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.15.6"
     },
     "next": {
       "version": null,
       "candidateCommit": null,
       "state": "in_development",
-      "note": "The official v0.15.5 tag records publication. The environment records below retain their last verified runtime observations.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.15.5...main"
+      "note": "The official v0.15.6 tag records publication. The environment records below retain their last verified runtime observations.",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.15.6...main"
     }
   },
   "environments": {
@@ -27,23 +27,23 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.15.5",
-          "commit": "0c23914499b0efffe2c9cc3eca5eed229d6efdec",
+          "version": "0.15.6",
+          "commit": "3e38a2fc5fbcc4a7a744f7219a8b90efe7ba3e98",
           "official": true,
-          "verifiedAt": "2026-12-15T17:29:00Z",
+          "verifiedAt": "2026-12-19T11:52:00Z",
           "evidence": "https://openfi.cloud/version",
-          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/49577943302 (publish, image and deploy succeeded), /version on https://openfi.cloud and https://openfund.cloud reports 0.15.5 at 0c23914 (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, release 0c23914). POST /telegram/webhook without the secret answers 401, so the Telegram channel is configured in webhook mode; webhook registration with Telegram is not verified here."
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/49861574647 (publish, image and deploy succeeded), /version on https://openfi.cloud and https://openfund.cloud reports 0.15.6 at 3e38a2f (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, release 3e38a2f). POST /telegram/webhook without the secret answers 401, so the Telegram channel is configured in webhook mode; webhook registration with Telegram is not verified here."
         },
         {
           "id": "openfund-backstage",
           "role": "Backstage",
           "provider": "render",
           "resource": "srv-dbsum1u7bikc73chqlfg",
-          "version": "0.15.5",
-          "commit": "0c23914499b0efffe2c9cc3eca5eed229d6efdec",
+          "version": "0.15.6",
+          "commit": "3e38a2fc5fbcc4a7a744f7219a8b90efe7ba3e98",
           "official": true,
-          "note": "https://backstage.openfi.cloud/health reports commit 0c23914, the v0.15.5 release commit (no skew with the web/API service).",
-          "verifiedAt": "2026-12-15T17:29:00Z",
+          "note": "https://backstage.openfi.cloud/health reports commit 3e38a2f, the v0.15.6 release commit (no skew with the web/API service).",
+          "verifiedAt": "2026-12-19T11:52:00Z",
           "evidence": "https://backstage.openfi.cloud/health"
         },
         {
@@ -54,8 +54,8 @@
           "version": "directus/directus:12.7.0",
           "commit": null,
           "official": null,
-          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong after the v0.15.5 deploy (2026-12-15).",
-          "verifiedAt": "2026-12-15T17:29:00Z",
+          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong after the v0.15.6 deploy (2026-12-19).",
+          "verifiedAt": "2026-12-19T11:52:00Z",
           "evidence": "https://cms.openfi.cloud/server/health"
         }
       ]
