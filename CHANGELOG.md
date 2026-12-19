@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The desktop header tries a snug row (tighter spacing, narrower day/night switch) before the menu drawer: English keeps the full navigation at 1366 px and German and Spanish at 1440 px, and a few pixels of font metrics no longer hide it ([#516](https://github.com/algomanlife/openfund/issues/516)).
+- Keep Telegram test positions off the live server feed so trade-card tests stop failing intermittently in CI ([#517](https://github.com/algomanlife/openfund/issues/517)).
+- Move CI's core GitHub Actions to their Node 24 majors ([#519](https://github.com/algomanlife/openfund/issues/519)) and override vulnerable `semver` and `css-what` in the web app; `npm audit` reports no advisories ([#520](https://github.com/algomanlife/openfund/issues/520)).
 - Translate three new Forex Factory titles (`G20 Meetings`, `EU Economic Summit`, `BOE Inflation Letter`) in every added locale, so the scheduled real-calendar retrieval passes again ([#515](https://github.com/algomanlife/openfund/issues/515)).
 
 ## v0.15.6 — 2026-12-16
