@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Override vulnerable `semver` in Open Trade desktop; `npm audit` reports no advisories there either (Dependabot alert #255).
+
+## v0.15.7 — 2026-12-19
+
+- **Release summary.** The desktop header keeps its full navigation at common laptop widths, new Forex Factory titles are translated, CI runs on Node 24 actions and the web app's dependency advisories are cleared. Published at `d40a453` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.7).
 - The desktop header tries a snug row (tighter spacing, narrower day/night switch) before the menu drawer: English keeps the full navigation at 1366 px and German and Spanish at 1440 px, and a few pixels of font metrics no longer hide it ([#516](https://github.com/algomanlife/openfund/issues/516)).
 - Keep Telegram test positions off the live server feed so trade-card tests stop failing intermittently in CI ([#517](https://github.com/algomanlife/openfund/issues/517)).
 - Move CI's core GitHub Actions to their Node 24 majors ([#519](https://github.com/algomanlife/openfund/issues/519)) and override vulnerable `semver` and `css-what` in the web app; `npm audit` reports no advisories ([#520](https://github.com/algomanlife/openfund/issues/520)).
