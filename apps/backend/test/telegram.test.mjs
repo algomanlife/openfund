@@ -76,7 +76,9 @@ async function equityDay(challengeId, { basis = 100000, equity }) {
   await pool.query(`INSERT INTO challenge_equity_days (challenge_id, day, day_start_balance, day_start_equity, basis, peak_equity, last_equity)
     VALUES ($1,$2,$3,$3,$3,$3,$4) ON CONFLICT (challenge_id, day) DO UPDATE SET last_equity=EXCLUDED.last_equity`, [challengeId, challengeDay(), basis, equity])
 }
-async function position(account, { market = 'BTC/USD', side = 'long', qty = '0.5', entry = '60000', sl = null, tp = null } = {}) {
+/* The integration server shares this database and runs the live engine: only fixture markets the
+   feed never prices keep its SL/TP and liquidation passes away from these positions (#517). */
+async function position(account, { market = 'XTGBTC/USD', side = 'long', qty = '0.5', entry = '60000', sl = null, tp = null } = {}) {
   const { rows: [o] } = await pool.query(`INSERT INTO trading_orders (account_id, user_id, market, side, order_type, margin, leverage, status, filled_price)
     VALUES ($1,$2,$3,$4,'market',3000,10,'filled',$5) RETURNING id`, [account.id, account.user_id, market, side, entry])
   const { rows: [p] } = await pool.query(`INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, sl_price, tp_price)
@@ -194,21 +196,21 @@ test('relay: committed fills and closes become trade messages with key details a
   const u = await user()
   const chatId = await link(u.id)
   const account = await freeAccount(u.id)
-  const p = await position(account, { market: 'BTC/USD', side: 'long', qty: '0.5', entry: '60000', sl: '59000', tp: '63000' })
+  const p = await position(account, { market: 'XTGBTC/USD', side: 'long', qty: '0.5', entry: '60000', sl: '59000', tp: '63000' })
   await event(account.id, 'order_filled', { position: p.id, market: p.market, entry: '60000', qty: '0.5' })
   await pool.query(`UPDATE trading_positions SET status='closed', exit_price=63000, exit_reason='tp', realized_pnl=1490 WHERE id=$1`, [p.id])
   await pool.query(`INSERT INTO trading_ledger (account_id, user_id, event, position_id, amount, balance_after, meta) VALUES ($1,$2,'close',$3,1490,101490,$4)`,
     [account.id, u.id, p.id, JSON.stringify({ equity: '101490.00' })])
   await event(account.id, 'position_closed', { position: p.id, market: p.market, reason: 'tp', entry: '60000', exit: '63000', net: '1490' })
   /* a fresh event is left for the next pass (commit-order safety) */
-  const recent = await position(account, { market: 'ETH/USD' })
+  const recent = await position(account, { market: 'XTGETH/USD' })
   await event(account.id, 'order_filled', { position: recent.id }, 0)
 
   await relayTradingEvents(pool)
   const rows = await outbox(chatId)
   assert.deepEqual(rows.map(r => r.kind), ['opened', 'tp'])
   const [opened, closed] = rows.map(r => r.body)
-  for (const fact of ['Position opened', 'BTC/USD', 'Long', '0.5', '60,000', '10×', '59,000', '63,000']) assert.ok(opened.includes(fact), fact)
+  for (const fact of ['Position opened', 'XTGBTC/USD', 'Long', '0.5', '60,000', '10×', '59,000', '63,000']) assert.ok(opened.includes(fact), fact)
   for (const fact of ['Take profit hit', 'Exit: 63,000', '+1,490.00 USD', 'Balance: 101,490.00 USD', 'Equity: 101,490.00 USD']) assert.ok(closed.includes(fact), fact)
   for (const body of [opened, closed]) {
     assert.ok(!body.includes(u.wallet_address) && !body.includes(account.id), 'no wallet or full account id')
@@ -603,11 +605,14 @@ test('trade cards: sent as a photo with the message as caption; a refused photo 
   const [row] = await outbox(chatId)
   assert.equal(row.payload_kind, 'photo')
   assert.equal(row.chain_link, null, 'free trials have no on-chain record')
-  assert.equal(row.payload.market, 'BTC/USD')
+  assert.equal(row.payload.market, 'XTGBTC/USD')
   assert.deepEqual([row.payload.entry, row.payload.sl, row.payload.tp].map(Number), [60000, 59000, 63000], 'the committed position levels')
+  /* keep what the sender logs: a swallowed render error made a CI failure unexplainable (#517) */
+  const errors = [], log = { error: (...args) => errors.push(args.join(' ')) }
   const fake = cardApi()
-  await sendDue(pool, fake, { chatId, origin: ORIGIN, log: { error() {} } })
-  assert.equal(fake.calls[0].method, 'sendPhoto')
+  await sendDue(pool, fake, { chatId, origin: ORIGIN, log })
+  assert.deepEqual(errors, [], 'the first card renders and sends without errors')
+  assert.equal(fake.calls[0].method, 'sendPhoto', errors.join(' | '))
   assert.ok(fake.calls[0].png.subarray(0, 8).equals(PNG))
   assert.equal(fake.calls[0].caption, row.body)
   assert.deepEqual(fake.calls[0].markup, { inline_keyboard: [[{ text: 'Open in terminal', url: `${ORIGIN}/en/prop/trade` }]] })
@@ -615,13 +620,16 @@ test('trade cards: sent as a photo with the message as caption; a refused photo 
   assert.equal(sent.status, 'sent')
   assert.equal(Number(sent.message_id), 500)
 
-  const q = await position(account, { market: 'ETH/USD' })
+  const q = await position(account, { market: 'XTGETH/USD' })
   await event(account.id, 'order_filled', { position: q.id })
   await relayTradingEvents(pool, { settleMs: 0 })
   const refusing = cardApi({ photo: () => ({ ok: false, status: 400, description: 'Bad Request: IMAGE_PROCESS_FAILED' }) })
-  await new Promise(done => setTimeout(done, 1100)) /* one message per chat per second */
-  await sendDue(pool, refusing, { chatId, origin: ORIGIN, log: { error() {} } })
-  assert.deepEqual(refusing.calls.map(c => c.method), ['sendPhoto', 'sendMessage'])
+  /* one message per chat per second: age the sent card in the database instead of sleeping on the wall clock */
+  await pool.query(`UPDATE telegram_outbox SET sent_at = sent_at - interval '5 seconds' WHERE chat_id=$1 AND status='sent'`, [chatId])
+  errors.length = 0
+  await sendDue(pool, refusing, { chatId, origin: ORIGIN, log })
+  assert.deepEqual(refusing.calls.map(c => c.method), ['sendPhoto', 'sendMessage'], errors.join(' | '))
+  assert.ok(errors.length === 1 && errors[0].includes('sendPhoto refused'), errors.join(' | '))
   assert.equal((await outbox(chatId))[1].status, 'sent')
 })
 
