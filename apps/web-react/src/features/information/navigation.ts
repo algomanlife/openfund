@@ -585,7 +585,7 @@ export function fitNavigation(root: ParentNode): () => void {
   let frame = 0
   const measure = () => {
     frame = 0
-    header.classList.remove('nav-overflow', 'nav-tight', 'nav-products-off', 'nav-tighter')
+    header.classList.remove('nav-snug', 'nav-overflow', 'nav-tight', 'nav-products-off', 'nav-tighter')
     /* Sum the in-flow items (scrollWidth would also count the hidden,
        absolutely positioned dropdown panels and report false overflow). */
     const needed = (row: HTMLElement) => {
@@ -601,11 +601,17 @@ export function fitNavigation(root: ParentNode): () => void {
     const rowFits = () => needed(nav) <= nav.clientWidth - parseFloat(getComputedStyle(nav).paddingInlineStart) - parseFloat(getComputedStyle(nav).paddingInlineEnd) + 1
     /* links hidden by a narrow-screen stylesheet count as compact too, so
        there is one compact mode instead of breakpoint and measured variants */
-    const fits = getComputedStyle(links).display !== 'none'
+    const fits = () => getComputedStyle(links).display !== 'none'
       && needed(links) <= links.getBoundingClientRect().width + 1
       && needed(actions) <= actions.getBoundingClientRect().width + 1
       && rowFits()
-    if (fits) return
+    if (fits()) return
+    /* snug: one notch tighter spacing and a narrower day/night switch keep the
+       full desktop row at 1366-1440 px and for longer locales, so a few pixels
+       of font metrics do not decide between the row and the drawer (#516) */
+    header.classList.add('nav-snug')
+    if (fits()) return
+    header.classList.remove('nav-snug')
     /* compact: links move to the drawer; if the single row still does not
        fit, the drawer also takes the terminal entry, then language/theme */
     header.classList.add('nav-overflow')

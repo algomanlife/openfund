@@ -60,6 +60,8 @@ const dictionary = {
   'Inflation Expectations': ['انتظارات تورمی','توقعات التضخم','Инфляционные ожидания','通胀预期','Expectativas de inflación','Anticipations d’inflation','Inflationserwartungen'],
   'PMI': ['شاخص مدیران خرید','مؤشر مديري المشتريات','Индекс деловой активности','采购经理指数','Índice de gestores de compras','Indice des directeurs d’achat','Einkaufsmanagerindex'],
   'Meetings': ['نشست‌ها','اجتماعات','Заседания','会议','Reuniones','Réunions','Sitzungen'],
+  'Economic Summit': ['نشست اقتصادی','القمة الاقتصادية','Экономический саммит','经济峰会','Cumbre económica','Sommet économique','Wirtschaftsgipfel'],
+  'Inflation Letter': ['نامه تورمی','رسالة التضخم','Письмо об инфляции','通胀公开信','Carta sobre la inflación','Lettre sur l’inflation','Inflationsbrief'],
   'Bank Holiday': ['تعطیلی بانکی','عطلة مصرفية','Банковский выходной','银行假日','Festivo bancario','Jour férié bancaire','Bankfeiertag'],
 }
 const modifiers = {
@@ -115,7 +117,7 @@ export function calendarTitleTranslations(title) {
   const maturity = value.match(/^(\d+-y) (Bond Auction|Loan Prime Rate)$/)
   if (maturity) { prefix = maturity[1]; value = maturity[2] }
   if (!dictionary[value] && !speech) {
-    const brand = value.match(/^(S&P\/CS Composite-20|Cleveland Fed|Empire State|BusinessNZ|Richmond|Westpac|Rightmove|Sentix|Philly Fed|OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM|CBI|ifo|GfK|UBS|CB|RBNZ|BOC|BOJ|RBA|FOMC|ECB|BOE|SNB|MPC|Lloyds|SECO|NAB|NFIB|RICS|HMRC|EU|ZEW|NAHB|TIC|Buba|NBB|NBS|FPC|BSI|Tankan|Eurogroup|ECOFIN) (.+)$/)
+    const brand = value.match(/^(S&P\/CS Composite-20|Cleveland Fed|Empire State|BusinessNZ|Richmond|Westpac|Rightmove|Sentix|Philly Fed|OPEC-JMMC|OPEC|MI|ANZ|KOF|BRC|RatingDog|Nationwide|Chicago|ISM|JOLTS|RCM\/TIPP|Omdia|GDT|API|ADP|Challenger|Ivey|UoM|CBI|ifo|GfK|UBS|CB|RBNZ|BOC|BOJ|RBA|FOMC|ECB|BOE|SNB|MPC|Lloyds|SECO|NAB|NFIB|RICS|HMRC|EU|ZEW|NAHB|TIC|Buba|NBB|NBS|FPC|BSI|Tankan|Eurogroup|ECOFIN|G20|G7) (.+)$/)
     if (brand) { prefix = brand[1]; value = brand[2] }
   }
   while (!dictionary[value] && !speech) {

@@ -30,6 +30,14 @@ const ok = (name, value, info = '') => { assert.ok(value, `${name} ${info}`); re
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } }); page.on('pageerror', e => errors.push(String(e)))
       await page.goto(`${BASE}/en/rulebook`, { waitUntil: 'load' })
+      /* the desktop row (full or snug) must hold at 1440 and 1366 px; a drawer here fails clearly instead of timing out (#516) */
+      const headerMode = async () => { await page.evaluate(() => document.fonts?.ready); await page.waitForTimeout(300); return page.evaluate(() => { const h = document.querySelector('.openfund-header'); return h?.classList.contains('nav-overflow') ? 'drawer' : h?.classList.contains('nav-snug') ? 'snug' : 'full' }) }
+      const wide = await headerMode()
+      ok('en 1440: the header keeps the desktop row (full or snug), not the drawer', wide !== 'drawer', wide)
+      await page.setViewportSize({ width: 1366, height: 900 })
+      const laptop = await headerMode()
+      ok('en 1366: the header keeps the desktop row (full or snug), not the drawer', laptop !== 'drawer', laptop)
+      await page.setViewportSize({ width: 1440, height: 900 })
       const trigger = page.locator('.openfund-header .resources-toggle[aria-controls="website-resources"]')
       await trigger.waitFor(); await page.waitForTimeout(1200)
       const box = await trigger.boundingBox()
