@@ -333,6 +333,10 @@ export function SharedTradingTerminal() {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || !e.data) return;
       if (e.data.type === "openfund-set-theme" && (e.data.theme === "light" || e.data.theme === "dark")) chooseTheme(e.data.theme);
+      else if (e.data.type === "openfund-palette") {
+        if (["black", "retro", "terminal", "cvd"].includes(e.data.palette)) document.documentElement.dataset.terminalPalette = e.data.palette;
+        else delete document.documentElement.dataset.terminalPalette;
+      }
       else if (e.data.type === "openfund-set-locale" && isLocale(e.data.locale) && e.data.locale !== locale) {
         saveLocaleChoice(e.data.locale);
         navigate(switchLocalePath(pathname, e.data.locale) + search);
@@ -341,6 +345,8 @@ export function SharedTradingTerminal() {
     addEventListener("message", onMessage);
     return () => removeEventListener("message", onMessage);
   }, [locale, pathname, search, navigate]);
+  /* the palette belongs to the trading workspace: drop it when leaving */
+  useEffect(() => () => { delete document.documentElement.dataset.terminalPalette; }, []);
   useEffect(() => {
     let active = true;
     fetchCmsTranslations().then((x) => {

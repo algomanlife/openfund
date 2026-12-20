@@ -242,6 +242,8 @@
   function apply() {
     const root = doc.documentElement, body = doc.body;
     if (CFG.palette === 'dark') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', CFG.palette);
+    /* the shell header follows the palette too */
+    ask({ type: 'openfund-palette', palette: CFG.palette });
     try { B.chart && B.chart.setTheme(chartThemeName()); } catch (e) { /* chart not ready */ }
     body.dataset.tradeSide = CFG.tradeSide;
     body.toggleAttribute('data-hide-quick-trade', !CFG.quickTrade);
@@ -347,6 +349,7 @@
     sounds: '<path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     play: '<path d="M8 5v14l11-7L8 5Z" fill="currentColor"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
   };
   const svg = (name, size = 16) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
   const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -411,7 +414,7 @@
     if (!nav) main = `<p class="cfg-none">${e(t('cfg.none'))}</p>`;
     const focusSearch = doc.activeElement && doc.activeElement.matches && doc.activeElement.matches('[data-cfg-search]');
     dlg.innerHTML = `<div class="cfg-shell"><aside class="cfg-nav"><label class="cfg-search">${svg('search', 14)}<input class="uk-input uk-form-small" type="search" data-cfg-search placeholder="${e(t('cfg.search'))}" aria-label="${e(t('cfg.search'))}" value="${e(query)}"></label><nav aria-label="${e(t('cfg.title'))}">${nav}</nav></aside>`
-      + `<section class="cfg-main"><header><h2 id="cfg-heading">${e(q ? t('cfg.title') : t(label(current)))}</h2><button type="button" class="uk-icon-button cfg-close" data-cfg-close aria-label="${e(t('cfg.close'))}">×</button></header><div class="cfg-body">${main}</div></section></div>`;
+      + `<section class="cfg-main"><header><h2 id="cfg-heading">${e(q ? t('cfg.title') : t(label(current)))}</h2><button type="button" class="uk-icon-button cfg-close" data-cfg-close aria-label="${e(t('cfg.close'))}">${svg('close', 16)}</button></header><div class="cfg-body">${main}</div></section></div>`;
     if (focusSearch) { const s = dlg.querySelector('[data-cfg-search]'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
   }
   function open() { query = ''; dlg.showModal(); paint(); dlg.querySelector('[data-cfg-section][aria-current="page"]')?.focus(); }

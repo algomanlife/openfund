@@ -1414,3 +1414,20 @@ html[data-theme="light"] .of-account-status[data-tone="neg"], html[data-theme="l
 [dir="rtl"] .of-account-hero b, [dir="rtl"] .of-account-hero em, [dir="rtl"] .of-account-card dd { text-align: right; }
 .of-account-card > small { display: block; margin-top: 12px; color: var(--of-muted); }
 .of-account-card .of-card-action { display: flex; margin-top: 14px; }
+
+/* Terminal Settings → Appearance palettes (legacy/terminal-settings.js):
+   the trading workspace reports its dark palette to the shell, which sets
+   html[data-terminal-palette] while the workspace is mounted, so the
+   header follows the same colours. Light theme always wins. */
+[data-theme="dark"][data-terminal-palette="black"] .of-terminal {
+  --of-bg: #000; --of-panel: #0b0b0b; --of-line: #ffffff1a; --ds-bg: #000; --ds-surface: #0b0b0b;
+}
+[data-theme="dark"][data-terminal-palette="retro"] .of-terminal {
+  --of-bg: #120b26; --of-panel: #1f1540; --of-line: #c26bff2e; --of-text: #f4eeff; --of-muted: #a08dc8; --of-mint: #c26bff;
+  --of-negative: #ff5c8a; --ds-bg: #120b26; --ds-surface: #1f1540; --ds-text: #f4eeff; --ds-text-muted: #a08dc8; --ds-line: #c26bff2e;
+}
+[data-theme="dark"][data-terminal-palette="terminal"] .of-terminal {
+  --of-bg: #020d07; --of-panel: #072012; --of-line: #33ff9926; --of-text: #d6ffe6; --of-muted: #6bae86; --of-mint: #33ff99;
+  --of-negative: #ff6b6b; --ds-bg: #020d07; --ds-surface: #072012; --ds-text: #d6ffe6; --ds-text-muted: #6bae86; --ds-line: #33ff9926;
+}
+[data-theme="dark"][data-terminal-palette="cvd"] .of-terminal { --of-mint: #4c9aff; --of-negative: #ff9f1c; }
