@@ -98,7 +98,7 @@ const I18N = {
     'of.size': 'اندازه', 'of.notional': 'نوشنال',
     'sz.collateral': 'کولترال / وثیقه', 'sz.collateralShort': 'کولترال / وثیقه', 'sz.quantity': 'اندازه نماد', 'sz.lots': 'لاتیج',
     'sz.qtyLabel': 'اندازه نماد', 'sz.lotsLabel': 'لاتیج', 'pos.entry': 'نقطه ورود',
-    'ctab.funding': 'فاندینگ', 'ctab.details': 'جزئیات', 'fund.loading': 'در حال بارگذاری دادهٔ بازار…', 'fund.unavailable': 'دادهٔ بازار در دسترس نیست.', 'fund.retry': 'تلاش دوباره', 'fund.long': 'لانگ', 'fund.short': 'شورت', 'fund.borrowing': 'نرخ قرض', 'fund.perHour': 'در ساعت', 'fund.perYear': 'سالانه', 'fund.oi': 'موقعیت‌های باز', 'fund.skew': 'عدم توازن', 'fund.longs': 'لانگ‌ها', 'fund.shorts': 'شورت‌ها', 'fund.range': 'بازهٔ زمانی', 'fund.interval': 'فاصلهٔ نمونه', 'fund.series': 'سمت', 'fund.annualized': 'سالانه‌شده', 'fund.r1d': '۱ روز', 'fund.r1w': '۱ هفته', 'fund.r1m': '۱ ماه', 'fund.r3m': '۳ ماه', 'fund.availableFrom': 'داده از این تاریخ موجود است:', 'fund.noSamples': 'هنوز نمونه‌ای ثبت نشده است؛ تاریخچه با نخستین نمونهٔ ساعتی آغاز می‌شود.', 'fund.source': 'دادهٔ بازار از Open Oracle', 'fund.sampled': 'تاریخچه هر ساعت توسط اوپن‌فاند نمونه‌برداری می‌شود', 'fund.chart': 'نمودار نرخ فاندینگ', 'det.spec': 'مشخصات بازار در Open Oracle', 'det.limits': 'محدودیت‌های حساب اوپن‌فاند شما', 'det.market': 'بازار', 'det.status': 'وضعیت', 'det.open': 'باز', 'det.closed': 'بسته', 'det.minLev': 'کمترین اهرم', 'det.maxLev': 'بیشترین اهرم', 'det.minCollateral': 'کمترین وثیقه', 'det.minPosition': 'کمترین اندازهٔ پوزیشن', 'det.openFee': 'کارمزد باز کردن', 'det.closeFee': 'کارمزد بستن', 'det.spread': 'اسپرد', 'det.collaterals': 'وثیقه‌های پذیرفته', 'det.margin': 'حالت مارجین', 'det.isolated': 'ایزوله', 'det.cross': 'کراس', 'det.propMax': 'سقف اهرم سیاست پراپ', 'det.effective': 'بیشترین اهرم مجاز', 'det.ofSpread': 'اسپرد اوپن‌فاند', 'det.ofSlippage': 'لغزش قیمت (اسلیپیج)', 'det.ofStops': 'حد ضرر و حد سود', 'det.ofStopsValue': 'اجرا دقیقاً در سطح شما', 'det.guarantee': 'تضمین اجرا در همهٔ حساب‌های اوپن‌فاند، حتی هنگام انتشار اخبار.', 'det.planNote': 'پلن چلنج شما می‌تواند سقف پایین‌تری داشته باشد؛ همیشه سخت‌گیرانه‌ترین محدودیت اعمال می‌شود.', 'det.perpNote': 'حساب‌های پرپچوال از محدودیت‌های بازار اعلام‌شده در Open Oracle پیروی می‌کنند.',
+    'ctab.funding': 'فاندینگ', 'ctab.details': 'جزئیات', 'fund.loading': 'در حال بارگذاری دادهٔ بازار…', 'fund.unavailable': 'دادهٔ بازار در دسترس نیست.', 'fund.retry': 'تلاش دوباره', 'fund.long': 'لانگ', 'fund.short': 'شورت', 'fund.borrowing': 'نرخ قرض', 'fund.perHour': 'در ساعت', 'fund.perYear': 'سالانه', 'fund.oi': 'موقعیت‌های باز', 'fund.skew': 'عدم توازن', 'fund.longs': 'لانگ‌ها', 'fund.shorts': 'شورت‌ها', 'fund.range': 'بازهٔ زمانی', 'fund.interval': 'فاصلهٔ نمونه', 'fund.series': 'سمت', 'fund.annualized': 'سالانه‌شده', 'fund.r1d': '۱ روز', 'fund.r1w': '۱ هفته', 'fund.r1m': '۱ ماه', 'fund.r3m': '۳ ماه', 'fund.availableFrom': 'داده از این تاریخ موجود است:', 'fund.noSamples': 'هنوز نمونه‌ای ثبت نشده است؛ تاریخچه با نخستین نمونهٔ ساعتی آغاز می‌شود.', 'fund.source': 'دادهٔ بازار از Open Oracle', 'fund.sampled': 'تاریخچه هر ساعت توسط اوپن‌فاند نمونه‌برداری می‌شود', 'fund.chart': 'نمودار نرخ فاندینگ', 'det.spec': 'مشخصات بازار در Open Oracle', 'det.limits': 'محدودیت‌های حساب اوپن‌فاند شما', 'det.market': 'بازار', 'det.status': 'وضعیت', 'det.open': 'باز', 'det.closed': 'بسته', 'det.minLev': 'کمترین اهرم', 'det.maxLev': 'بیشترین اهرم', 'det.minCollateral': 'کمترین وثیقه', 'det.minPosition': 'کمترین اندازهٔ پوزیشن', 'det.openFee': 'کارمزد باز کردن', 'det.closeFee': 'کارمزد بستن', 'det.spread': 'اسپرد', 'det.collaterals': 'وثیقه‌های پذیرفته', 'det.margin': 'حالت مارجین', 'det.isolated': 'ایزوله', 'det.cross': 'کراس', 'det.propMax': 'سقف اهرم سیاست پراپ', 'det.effective': 'بیشترین اهرم مجاز', 'det.ofSpread': 'اسپرد اوپن‌فاند', 'det.ofSlippage': 'لغزش قیمت (اسلیپیج)', 'det.ofStops': 'حد ضرر و حد سود', 'det.ofStopsValue': 'اجرا دقیقاً در سطح شما', 'det.guarantee': 'تضمین اجرا در همهٔ حساب‌های اوپن‌فاند، حتی هنگام انتشار اخبار.', 'det.planNote': 'پلن چلنج شما می‌تواند سقف پایین‌تری داشته باشد؛ همیشه سخت‌گیرانه‌ترین محدودیت اعمال می‌شود.', 'det.perpNote': 'حساب‌های پرپچوال از محدودیت‌های بازار اعلام‌شده در Open Oracle پیروی می‌کنند.', 'fav.strip': 'علاقه‌مندی‌ها', 'fav.empty': 'با ☆ نمادها را به علاقه‌مندی‌ها اضافه کنید',
     'ctab.chart': 'نمودار', 'ctab.news': 'اخبار و اطلاعات',
     'mtab.label': 'تب‌های نمودار', 'mtab.new': 'تب نمودار جدید', 'mtab.close': 'بستن',
     'of.sl': 'استاپ‌لاس <em>USD · اختیاری</em>', 'of.tp': 'تیک‌پرافیت <em>USD · اختیاری</em>',
@@ -226,7 +226,7 @@ const EN = {
   'of.size': 'Size', 'of.notional': 'Notional',
   'sz.collateral': 'Collateral', 'sz.collateralShort': 'Collateral', 'sz.quantity': 'Quantity', 'sz.lots': 'Lotage',
   'sz.qtyLabel': 'Quantity', 'sz.lotsLabel': 'Lotage', 'pos.entry': 'Entry Price',
-  'ctab.funding': 'Funding', 'ctab.details': 'Details', 'fund.loading': 'Loading market data…', 'fund.unavailable': 'Market data is unavailable.', 'fund.retry': 'Try again', 'fund.long': 'Long', 'fund.short': 'Short', 'fund.borrowing': 'Borrowing', 'fund.perHour': 'per hour', 'fund.perYear': 'per year', 'fund.oi': 'Open interest', 'fund.skew': 'Skew', 'fund.longs': 'Longs', 'fund.shorts': 'Shorts', 'fund.range': 'Range', 'fund.interval': 'Interval', 'fund.series': 'Side', 'fund.annualized': 'Annualized', 'fund.r1d': '1D', 'fund.r1w': '1W', 'fund.r1m': '1M', 'fund.r3m': '3M', 'fund.availableFrom': 'Data available from', 'fund.noSamples': 'No samples yet: the history starts with the first hourly sample.', 'fund.source': 'Market data from Open Oracle', 'fund.sampled': 'history sampled hourly by Openfund', 'fund.chart': 'Funding rate chart', 'det.spec': 'Open Oracle market specification', 'det.limits': 'Your Openfund account limits', 'det.market': 'Market', 'det.status': 'Status', 'det.open': 'Open', 'det.closed': 'Closed', 'det.minLev': 'Minimum leverage', 'det.maxLev': 'Maximum leverage', 'det.minCollateral': 'Minimum collateral', 'det.minPosition': 'Minimum position size', 'det.openFee': 'Opening fee', 'det.closeFee': 'Closing fee', 'det.spread': 'Spread', 'det.collaterals': 'Accepted collateral', 'det.margin': 'Margin mode', 'det.isolated': 'Isolated', 'det.cross': 'Cross', 'det.propMax': 'Prop policy leverage cap', 'det.effective': 'Maximum allowed leverage', 'det.ofSpread': 'Openfund spread', 'det.ofSlippage': 'Slippage', 'det.ofStops': 'Stop-loss and take-profit', 'det.ofStopsValue': 'Filled at your level', 'det.guarantee': 'Execution guarantee on every Openfund account, also during news.', 'det.planNote': 'Your challenge plan can set a lower limit; the strictest limit always applies.', 'det.perpNote': 'Perpetual accounts follow the market limits published by Open Oracle.',
+  'ctab.funding': 'Funding', 'ctab.details': 'Details', 'fund.loading': 'Loading market data…', 'fund.unavailable': 'Market data is unavailable.', 'fund.retry': 'Try again', 'fund.long': 'Long', 'fund.short': 'Short', 'fund.borrowing': 'Borrowing', 'fund.perHour': 'per hour', 'fund.perYear': 'per year', 'fund.oi': 'Open interest', 'fund.skew': 'Skew', 'fund.longs': 'Longs', 'fund.shorts': 'Shorts', 'fund.range': 'Range', 'fund.interval': 'Interval', 'fund.series': 'Side', 'fund.annualized': 'Annualized', 'fund.r1d': '1D', 'fund.r1w': '1W', 'fund.r1m': '1M', 'fund.r3m': '3M', 'fund.availableFrom': 'Data available from', 'fund.noSamples': 'No samples yet: the history starts with the first hourly sample.', 'fund.source': 'Market data from Open Oracle', 'fund.sampled': 'history sampled hourly by Openfund', 'fund.chart': 'Funding rate chart', 'det.spec': 'Open Oracle market specification', 'det.limits': 'Your Openfund account limits', 'det.market': 'Market', 'det.status': 'Status', 'det.open': 'Open', 'det.closed': 'Closed', 'det.minLev': 'Minimum leverage', 'det.maxLev': 'Maximum leverage', 'det.minCollateral': 'Minimum collateral', 'det.minPosition': 'Minimum position size', 'det.openFee': 'Opening fee', 'det.closeFee': 'Closing fee', 'det.spread': 'Spread', 'det.collaterals': 'Accepted collateral', 'det.margin': 'Margin mode', 'det.isolated': 'Isolated', 'det.cross': 'Cross', 'det.propMax': 'Prop policy leverage cap', 'det.effective': 'Maximum allowed leverage', 'det.ofSpread': 'Openfund spread', 'det.ofSlippage': 'Slippage', 'det.ofStops': 'Stop-loss and take-profit', 'det.ofStopsValue': 'Filled at your level', 'det.guarantee': 'Execution guarantee on every Openfund account, also during news.', 'det.planNote': 'Your challenge plan can set a lower limit; the strictest limit always applies.', 'det.perpNote': 'Perpetual accounts follow the market limits published by Open Oracle.', 'fav.strip': 'Favorites', 'fav.empty': 'Star a market (☆) to pin it here',
   'ctab.chart': 'Chart', 'ctab.news': 'News & info',
   'mtab.label': 'Chart tabs', 'mtab.new': 'New chart tab', 'mtab.close': 'Close',
   'of.sl': 'Stop Loss <em>USD · optional</em>', 'of.tp': 'Take Profit <em>USD · optional</em>',
@@ -448,6 +448,7 @@ function setLang(lang){
   renderCats();
   renderDropdown(ddOpen ? $('market-search').value : '');
   renderMarketStats();
+  renderFavStrip();
   renderBook(); renderTrades();
   computeForm(); renderAccount(); renderBottom();
   renderStatus();
@@ -783,8 +784,7 @@ function paintDropdown(rebuild){
     [...list.querySelectorAll('[data-star]')].forEach(el => {
       el.addEventListener('click', e => {
         e.stopPropagation();
-        const id = el.dataset.star;
-        S.favorites.has(id) ? S.favorites.delete(id) : S.favorites.add(id);
+        toggleFavorite(el.dataset.star);
         paintDropdown(true);
       });
     });
@@ -870,7 +870,7 @@ $('market-search').addEventListener('keydown', e => {
   else if (e.key === 'Enter'){ pickDdFocus(); e.preventDefault(); }
   else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's'){
     const m = (S.ddItems || [])[S.ddFocus];
-    if (m){ S.favorites.has(m.symbol) ? S.favorites.delete(m.symbol) : S.favorites.add(m.symbol); paintDropdown(true); }
+    if (m){ toggleFavorite(m.symbol); paintDropdown(true); }
     e.preventDefault();
   }
 });
@@ -914,6 +914,7 @@ function selectMarket(id){
   $('cur-icon').outerHTML = `<span id="cur-icon" class="cur-ic">${iconHTML(id)}</span>`;
   $('cur-pair').textContent = id;
   updateStarBtn();
+  renderFavStrip();
   /* leverage clamp to the market's real max (and, for Prop, the Prop policy) */
   if (meta()) applyLeverageCap(true);
   /* a quantity is in the previous market's base units — never carry it over */
@@ -941,9 +942,74 @@ function updateStarBtn(){
   b.classList.toggle('on', S.favorites.has(S.marketId));
   b.title = S.favorites.has(S.marketId) ? 'Remove from watchlist' : 'Add to watchlist';
 }
-$('cur-star').addEventListener('click', () => {
-  S.favorites.has(S.marketId) ? S.favorites.delete(S.marketId) : S.favorites.add(S.marketId);
+$('cur-star').addEventListener('click', () => toggleFavorite(S.marketId));
+
+/* ============================================================
+   FAVORITES — starred markets, pinned with their live price in the
+   market bar. A signed-in wallet's list is saved through the chart
+   workspace sync (legacy/chart-workspace.js, scope doc:terminal-favorites)
+   so it follows the wallet to every browser; a guest keeps it in this
+   browser's localStorage.
+   ============================================================ */
+const FAV_DOC = 'terminal-favorites', FAV_KEY = 'of-terminal-favorites', FAV_MAX = 50;
+const favSync = () => { const W = window.OpenfundChartWorkspace; return W && W.identity ? W : null; };
+function loadFavorites(){
+  let list = null;
+  const W = favSync();
+  if (W) { const d = W.getDoc(FAV_DOC); list = d && d.symbols; }
+  else { try { list = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); } catch(e){ list = null; } }
+  S.favorites = new Set(Array.isArray(list) ? list.filter(x => typeof x === 'string' && board.meta.has(x)).slice(0, FAV_MAX) : []);
+}
+function saveFavorites(){
+  const symbols = [...S.favorites].slice(0, FAV_MAX);
+  const W = favSync();
+  if (W) W.saveDoc(FAV_DOC, { symbols });
+  else { try { localStorage.setItem(FAV_KEY, JSON.stringify(symbols)); } catch(e){ /* storage full / private mode */ } }
+}
+function toggleFavorite(id){
+  if (!id) return;
+  if (S.favorites.has(id)) S.favorites.delete(id);
+  else if (S.favorites.size < FAV_MAX) S.favorites.add(id);
+  saveFavorites();
   updateStarBtn();
+  renderFavStrip();
+}
+function favPriceText(sym){
+  const m = board.getMeta(sym);
+  if (m && m.isOpen === false) return t('dd.closed');
+  const p = board.getMark(sym);
+  return p ? fmt.price(p, m ? Number(m.pricePrecision) : 2) : '—';
+}
+function renderFavStrip(){
+  const host = $('fav-strip');
+  if (!host) return;
+  const syms = [...S.favorites].filter(sym => board.meta.has(sym));
+  host.setAttribute('aria-label', t('fav.strip'));
+  host.innerHTML = `<span class="fav-ic" aria-hidden="true">★</span>` + (syms.length
+    ? syms.map(sym => {
+        const closed = board.getMeta(sym).isOpen === false;
+        return `<button type="button" class="uk-button uk-button-text fav-item${sym === S.marketId ? ' on' : ''}${closed ? ' closed' : ''}" data-fav="${esc(sym)}" title="${esc(sym)}" aria-pressed="${sym === S.marketId}">`
+          + `<span class="cur-ic">${iconHTML(sym)}</span><b>${esc(sym)}</b><span class="num" data-fav-price>${favPriceText(sym)}</span></button>`;
+      }).join('')
+    : `<span class="fav-empty">${esc(t('fav.empty'))}</span>`);
+}
+/* live ticks patch the price text in place (no rebuild under the pointer) */
+function paintFavPrices(){
+  const host = $('fav-strip');
+  if (!host) return;
+  for (const b of host.querySelectorAll('[data-fav]')){
+    const cell = b.querySelector('[data-fav-price]');
+    const txt = favPriceText(b.dataset.fav);
+    if (cell && cell.textContent !== txt) cell.textContent = txt;
+  }
+}
+$('fav-strip')?.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-fav]');
+  if (b && b.dataset.fav !== S.marketId) selectMarket(b.dataset.fav);
+});
+/* another tab of the same wallet saved a newer list */
+window.addEventListener('of-chart-workspace-remote', e => {
+  if (e.detail && e.detail.scope === 'doc:' + FAV_DOC){ loadFavorites(); updateStarBtn(); renderFavStrip(); }
 });
 
 async function loadStats24(){
@@ -3008,6 +3074,7 @@ function boot(){
           const g = board.meta.get(want).group;
           if (g) S.ddCategory = g; } }
     } catch(e){}
+    loadFavorites(); updateStarBtn(); renderFavStrip();
     tp = window.__ofProductAdapter || window.__ofServerTP || new TradingProvider(board);
     /* server trading bridge (authenticated users): swap provider + live updates */
     window.addEventListener('of-trading-ready', () => {
@@ -3044,6 +3111,7 @@ function boot(){
            detached the row under the pointer, so a click was lost or read
            as an outside click that closed the menu */
         if (ddOpen) paintDropdown(false);
+        paintFavPrices();
         if (now - lastBook > 1500){ lastBook = now; renderBook(); noteTrade(board.marks.get(S.marketId)); renderTrades(); }
         if (now - lastTrig > 1500){ lastTrig = now; tp.checkTriggers(); renderAccount(); velaPositionsSync(); if (S.btTab === 'positions' && tp.state.positions.length) renderBottom(); else window.OpenfundShareCard?.refresh(); }
       });

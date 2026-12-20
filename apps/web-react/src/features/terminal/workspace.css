@@ -591,6 +591,27 @@ html[dir="rtl"] .market-bar { direction: rtl; }
 .stat dt, .stat dd { white-space: nowrap; }
 html[dir="rtl"] .market-details-content .stat dd { text-align: left; }
 
+/* Favorites strip: starred markets with their live price fill the free
+   space of the market bar, between the stats and More stats. It scrolls
+   sideways (hidden scrollbar) when more markets are starred than fit. */
+/* beats the earlier `html[dir="rtl"] .market-stats { flex: 1 }` so the stats
+   keep their natural width in both directions and the strip takes the rest */
+.market-bar > .market-stats, html[dir="rtl"] .market-bar > .market-stats { flex: 0 1 auto; }
+.fav-strip { flex: 1 1 0; min-width: 0; height: 22px; display: flex; align-items: center; gap: 2px; padding-inline: 10px 6px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; white-space: nowrap; }
+.fav-strip::-webkit-scrollbar { display: none; }
+.fav-ic { flex: 0 0 auto; display: inline-grid; place-items: center; width: 16px; height: 16px; color: var(--muted); font-size: 12px; line-height: 1; margin-inline-end: 4px; }
+.fav-item { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: 0;
+  border-radius: 4px; background: transparent; color: var(--body); font: inherit; font-size: 12px; line-height: 1; text-transform: none; cursor: pointer; direction: ltr; }
+.fav-item:hover, .fav-item:focus-visible { background: var(--surface-2); outline: none; }
+.fav-item.on { background: var(--surface-2); }
+.fav-item b { font-weight: 600; color: var(--white); }
+.fav-item .num { font-variant-numeric: tabular-nums; color: var(--muted); }
+.fav-item.closed .num { font-size: 11px; letter-spacing: .02em; }
+.fav-item .cur-ic, .fav-item .cur-ic svg, .fav-item .mkt-logo { width: 16px; height: 16px; }
+.fav-empty { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 800px) { .fav-strip { display: none; } }
+
 /* Stop Loss / Take Profit dialog: compact identity line (symbol · side ·
    shortened id with the full id in the title and a copy action), two
    equal-width price fields with the unit inside the field, LTR-isolated
@@ -836,6 +857,11 @@ html[dir="rtl"] .mkt-tab { direction: ltr; }
 .det-row:last-child { border-bottom: 0; }
 .det-row dt { color: var(--muted); } .det-row dd { margin: 0; color: var(--body); font-variant-numeric: tabular-nums; text-align: end; overflow-wrap: anywhere; }
 .det-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+/* The Details tab sits inside the LTR-pinned workspace; its cards are prose
+   with label/value rows, so they follow the interface direction (labels at
+   the start, values at the end). Values that are technical stay <bdi dir="ltr">. */
+html[dir="rtl"] #details-panel { direction: rtl; }
+.det-row dd bdi { unicode-bidi: isolate; }
 @media (max-width: 560px) { .fund-cards { grid-template-columns: 1fr; } }
 @media (pointer: coarse) { .fund-chip, .fund-toggle { min-height: 44px; min-width: 44px; } }
 @media (prefers-reduced-motion: reduce) { .fund-oi-long, .fund-cursor { transition: none; } }

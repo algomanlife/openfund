@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Terminal favorites strip: starring a market (☆ in the market bar or the market search) pins it with its live price in the free space of the market bar; a click switches the chart to it. A signed-in wallet's list is saved with its chart workspace (`doc:terminal-favorites`) and follows it to other browsers; a guest's list stays in this browser.
+- Terminal Details tab follows the interface direction: in Persian and Arabic labels sit at the start and values at the end, translated values (open, isolated, filled at your level) are no longer forced left-to-right, and the notes read right-to-left.
 - Override vulnerable `semver` in Open Trade desktop; `npm audit` reports no advisories there either (Dependabot alert #255).
 
 ## v0.15.7 — 2026-12-19
