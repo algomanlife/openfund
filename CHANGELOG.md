@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Terminal settings: a gear button at the end of the market bar opens a searchable settings panel, in every terminal language. Sections: Appearance (theme and language), Layout (trade panel left or right, reset), Chart (quick trade, buy/sell markers, position information), Favorites Bar (show the bar, icon, name, price, 24h change, hide closed markets), Trade Panel (trade confirmation), Order Book & Trades (show panel, compact, row flash), Notifications (corner) and Sounds (synthesized trade sounds, volume, sound per event). A signed-in wallet's settings are saved with its chart workspace (`doc:terminal-settings`); a guest's stay in this browser.
+- Four new terminal themes on top of Light and Dark: Black, Retrowave, Terminal, and Color vision deficiency (blue/orange instead of green/red, chart candles included).
 - Terminal favorites strip: starring a market (☆ in the market bar or the market search) pins it with its live price in the free space of the market bar; a click switches the chart to it. A signed-in wallet's list is saved with its chart workspace (`doc:terminal-favorites`) and follows it to other browsers; a guest's list stays in this browser.
 - Terminal Details tab follows the interface direction: in Persian and Arabic labels sit at the start and values at the end, translated values (open, isolated, filled at your level) are no longer forced left-to-right, and the notes read right-to-left.
 - Override vulnerable `semver` in Open Trade desktop; `npm audit` reports no advisories there either (Dependabot alert #255).

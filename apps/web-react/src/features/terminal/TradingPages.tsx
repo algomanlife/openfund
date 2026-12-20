@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { versioned } from "../../config/legacyAssets";
 import { useSession } from "../../session/useOpenfundSession";
 import { useAccount } from "wagmi";
@@ -17,7 +17,8 @@ import { fetchCmsTranslations } from "../../cms/client";
 import { normalizeDictionary } from "../../i18n/terminology";
 import { useTerminal } from "./TerminalContext";
 import { api, type Product } from "./model";
-import { currentLocale, dirOf, pick, type AppLocale } from "../../i18n/locales";
+import { currentLocale, dirOf, isLocale, pick, saveLocaleChoice, switchLocalePath, type AppLocale } from "../../i18n/locales";
+import { chooseTheme } from "../../theme";
 
 /** Product adapters share one rendering/interaction surface. Never construct
  * a local TradingProvider or invent a balance while account data is absent. */
@@ -310,7 +311,9 @@ function workspaceMarkup(locale: AppLocale) {
 export function SharedTradingTerminal() {
   const { product, locale, context } = useTerminal(),
     /* Trading and Chart are the same mounted workspace; only the layout differs */
-    layout = useLocation().pathname.split("/").at(-1) === "chart" ? "chart" : "trade",
+    { pathname, search } = useLocation(),
+    navigate = useNavigate(),
+    layout = pathname.split("/").at(-1) === "chart" ? "chart" : "trade",
     bootLayout = useRef(layout),
     frame = useRef<HTMLIFrameElement>(null),
     adapter = useAccountAdapter(product, context),
@@ -323,6 +326,27 @@ export function SharedTradingTerminal() {
      workspace — one document never mixes two wallets' chart state. */
   const chartUser = session.status === "authenticated" && session.user?.id ? session.user.id : null;
   (window as any).__ofChartIdentity = { user: chartUser };
+  /* Terminal Settings → Appearance (legacy/terminal-settings.js): the
+     workspace asks the shell for the site theme and the page locale; only
+     messages from this frame, with known values, are honoured. */
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || !e.data) return;
+      if (e.data.type === "openfund-set-theme" && (e.data.theme === "light" || e.data.theme === "dark")) chooseTheme(e.data.theme);
+      else if (e.data.type === "openfund-palette") {
+        if (["black", "retro", "terminal", "cvd"].includes(e.data.palette)) document.documentElement.dataset.terminalPalette = e.data.palette;
+        else delete document.documentElement.dataset.terminalPalette;
+      }
+      else if (e.data.type === "openfund-set-locale" && isLocale(e.data.locale) && e.data.locale !== locale) {
+        saveLocaleChoice(e.data.locale);
+        navigate(switchLocalePath(pathname, e.data.locale) + search);
+      }
+    };
+    addEventListener("message", onMessage);
+    return () => removeEventListener("message", onMessage);
+  }, [locale, pathname, search, navigate]);
+  /* the palette belongs to the trading workspace: drop it when leaving */
+  useEffect(() => () => { delete document.documentElement.dataset.terminalPalette; }, []);
   useEffect(() => {
     let active = true;
     fetchCmsTranslations().then((x) => {
@@ -415,7 +439,7 @@ export function SharedTradingTerminal() {
        logic itself is the external legacy/react-boot.js so the strict
        script-src 'self' CSP holds for the whole terminal */
     const bootData = safe({ locale, product, translations, logos: symbolLogos });
-    return `<!doctype html><html lang="${locale}" dir="${dirOf(locale)}" data-brand-wordmark="${BRAND_WORDMARK}" data-theme="${document.documentElement.dataset.theme || "dark"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><style>@layer openfund-reset, base, uikit, vela;html{color-scheme:only dark}html[data-theme="light"]{color-scheme:only light}</style><base href="${base}"><link rel="stylesheet" href="${uikitHref}"><link rel="stylesheet" href="${versioned("legacy/terminal.css")}"><link rel="stylesheet" href="${versioned("legacy/chart-shared.css")}"><style>${workspaceStyles}\n${calendarStyles}\n${arrowStyles}</style></head><body data-layout="${bootLayout.current}"><script type="application/json" id="of-boot-data">${bootData}</script>${workspaceMarkup(locale)}<script src="${versioned("legacy/react-boot.js")}"></script>${["legacy/gains-adapter.js", "legacy/chart-workspace.js", "assets/vela-workspace.global.min.js", "legacy/vela-bridge.js", "legacy/timeframe-menu.js", "legacy/terminal-data.js", "legacy/market-depth.js", "legacy/share-card.js", "legacy/terminal-locales.js", "legacy/numeric-input.js", "legacy/position-overlay.js", "legacy/prop-leverage.js", "legacy/position-sizing.js", "legacy/economic-calendar.js", "legacy/terminal.js", "legacy/market-funding.js", "legacy/visual-editing.js"].map((src) => `<script src="${versioned(src)}"></script>`).join("")}</body></html>`;
+    return `<!doctype html><html lang="${locale}" dir="${dirOf(locale)}" data-brand-wordmark="${BRAND_WORDMARK}" data-theme="${document.documentElement.dataset.theme || "dark"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><style>@layer openfund-reset, base, uikit, vela;html{color-scheme:only dark}html[data-theme="light"]{color-scheme:only light}</style><base href="${base}"><link rel="stylesheet" href="${uikitHref}"><link rel="stylesheet" href="${versioned("legacy/terminal.css")}"><link rel="stylesheet" href="${versioned("legacy/chart-shared.css")}"><style>${workspaceStyles}\n${calendarStyles}\n${arrowStyles}</style></head><body data-layout="${bootLayout.current}"><script type="application/json" id="of-boot-data">${bootData}</script>${workspaceMarkup(locale)}<script src="${versioned("legacy/react-boot.js")}"></script>${["legacy/gains-adapter.js", "legacy/chart-workspace.js", "assets/vela-workspace.global.min.js", "legacy/vela-bridge.js", "legacy/timeframe-menu.js", "legacy/terminal-data.js", "legacy/market-depth.js", "legacy/share-card.js", "legacy/terminal-locales.js", "legacy/numeric-input.js", "legacy/position-overlay.js", "legacy/prop-leverage.js", "legacy/position-sizing.js", "legacy/economic-calendar.js", "legacy/terminal.js", "legacy/terminal-settings.js", "legacy/market-funding.js", "legacy/visual-editing.js"].map((src) => `<script src="${versioned(src)}"></script>`).join("")}</body></html>`;
   }, [cms, product, locale]);
   return (
     <>

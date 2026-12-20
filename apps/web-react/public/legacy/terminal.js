@@ -635,7 +635,13 @@ function setTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   $('theme-toggle').textContent = theme === 'dark' ? '◐' : '◑';
   try{ localStorage.setItem('of-theme', theme) }catch(e){}
-  window.__openfundChart?.setTheme(theme);
+  window.__openfundChart?.setTheme(chartThemeName());
+}
+/* chart palette: light, or the dark palette picked in Settings → Appearance
+   (html[data-palette], legacy/terminal-settings.js) */
+function chartThemeName(){
+  const root = document.documentElement;
+  return root.dataset.theme === 'light' ? 'light' : (root.dataset.palette || 'dark');
 }
 window.__openfundApplyTheme = setTheme;
 $('theme-toggle').addEventListener('click', () => setTheme(curTheme === 'dark' ? 'light' : 'dark'));
@@ -980,16 +986,30 @@ function favPriceText(sym){
   const p = board.getMark(sym);
   return p ? fmt.price(p, m ? Number(m.pricePrecision) : 2) : '—';
 }
+/* Settings → Favorites Bar (legacy/terminal-settings.js) */
+const favCfg = () => (window.ofTerminalSettings ? window.ofTerminalSettings.get() : {});
+function favChangeHTML(sym){
+  const st = S.statsCache && S.statsCache.get(sym);
+  if (!st) return '·';
+  return fmt.pct(st.data.changePct);
+}
 function renderFavStrip(){
   const host = $('fav-strip');
   if (!host) return;
-  const syms = [...S.favorites].filter(sym => board.meta.has(sym));
+  const cfg = favCfg();
+  host.hidden = cfg.favShow === false;
+  host.dataset.icon = cfg.favIcon === false ? 'off' : 'on';
+  host.dataset.name = cfg.favName === false ? 'off' : 'on';
+  host.dataset.price = cfg.favPrice === false ? 'off' : 'on';
+  host.dataset.change = cfg.favChange ? 'on' : 'off';
+  const syms = [...S.favorites].filter(sym => board.meta.has(sym) && !(cfg.favHideClosed && board.getMeta(sym).isOpen === false));
   host.setAttribute('aria-label', t('fav.strip'));
   host.innerHTML = `<span class="fav-ic" aria-hidden="true">★</span>` + (syms.length
     ? syms.map(sym => {
         const closed = board.getMeta(sym).isOpen === false;
         return `<button type="button" class="uk-button uk-button-text fav-item${sym === S.marketId ? ' on' : ''}${closed ? ' closed' : ''}" data-fav="${esc(sym)}" title="${esc(sym)}" aria-pressed="${sym === S.marketId}">`
-          + `<span class="cur-ic">${iconHTML(sym)}</span><b>${esc(sym)}</b><span class="num" data-fav-price>${favPriceText(sym)}</span></button>`;
+          + `<span class="cur-ic">${iconHTML(sym)}</span><b>${esc(sym)}</b><span class="num" data-fav-price>${favPriceText(sym)}</span>`
+          + `<span class="num fav-chg" data-fav-chg>${favChangeHTML(sym)}</span></button>`;
       }).join('')
     : `<span class="fav-empty">${esc(t('fav.empty'))}</span>`);
 }
@@ -1001,6 +1021,9 @@ function paintFavPrices(){
     const cell = b.querySelector('[data-fav-price]');
     const txt = favPriceText(b.dataset.fav);
     if (cell && cell.textContent !== txt) cell.textContent = txt;
+    const chg = b.querySelector('[data-fav-chg]'), st = S.statsCache && S.statsCache.get(b.dataset.fav);
+    if (chg){ const c = favChangeHTML(b.dataset.fav); if (chg.textContent !== c) chg.textContent = c;
+      chg.dataset.sign = st ? (st.data.changePct >= 0 ? 'up' : 'down') : ''; }
   }
 }
 $('fav-strip')?.addEventListener('click', e => {
@@ -2443,7 +2466,7 @@ function velaRestoreDrawings(){
     const conf = JSON.parse(chartStore.get(VELA_CONF_KEY) || 'null');
     if (conf && vc.chart.renderer.applyConfig) vc.chart.renderer.applyConfig(conf);
     // Restore user cosmetics first, then enforce the app-owned canvas palette.
-    vc.setTheme(document.documentElement.dataset.theme);
+    vc.setTheme(chartThemeName());
     const tools = JSON.parse(chartStore.get(VELA_TOOLS_KEY) || 'null');
     if (tools && vc.chart.drawings.setToolDefaults) vc.chart.drawings.setToolDefaults(tools);
   } catch(e){ /* corrupted JSON — start fresh */ }
@@ -2996,6 +3019,8 @@ function toast(text, kind){
   el.className = 'toast show ' + (kind || '');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  /* Settings → Sounds follows trade outcomes (legacy/terminal-settings.js) */
+  try { window.__ofToastHook?.(text, kind); } catch(e){}
 }
 
 /* ============================================================
@@ -3165,6 +3190,13 @@ if(__initTheme !== 'light' && __initTheme !== 'dark'){
 document.documentElement.setAttribute('data-theme', __initTheme);
 curTheme = __initTheme;
 $('theme-toggle').textContent = __initTheme === 'dark' ? '◐' : '◑';
+
+/* narrow bridge for legacy/terminal-settings.js (this file is an IIFE):
+   display state and renderers only — no trading provider or wallet access */
+window.__ofTerminalBridge = {
+  S, board, I18N, t, toast: (text, kind) => toast(text, kind), setTheme, setLang, chartThemeName,
+  renderFavStrip, paintFavPrices, tradingPrefs, setTradingPrefs, get chart(){ return vc; }
+};
 
 applyStaticI18n();
 boot();
