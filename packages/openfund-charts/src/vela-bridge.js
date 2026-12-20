@@ -42,6 +42,28 @@ const THEMES = {
     background: '#FFFFFF', textColor: '#3F4C44', gridColor: '#0A120D12',
     borderColor: '#0A120D22', upColor: '#12965D', downColor: '#C0453E',
     fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  },
+  /* dark palettes chosen in the terminal's Settings → Appearance */
+  black: {
+    background: '#000000', textColor: '#A9B3A9', gridColor: '#FFFFFF08',
+    borderColor: '#FFFFFF16', upColor: '#82E7BD', downColor: '#E89483',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  },
+  retro: {
+    background: '#120B26', textColor: '#C9B8F0', gridColor: '#C26BFF12',
+    borderColor: '#C26BFF2E', upColor: '#3DF2D0', downColor: '#FF5C8A',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  },
+  terminal: {
+    background: '#020D07', textColor: '#7FCB9E', gridColor: '#33FF990D',
+    borderColor: '#33FF9926', upColor: '#33FF99', downColor: '#FF6B6B',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
+  },
+  /* blue / orange instead of green / red */
+  cvd: {
+    background: '#060808', textColor: '#A9B3A9', gridColor: '#FFFFFF0A',
+    borderColor: '#FFFFFF18', upColor: '#4C9AFF', downColor: '#FF9F1C',
+    fontFamily: "Ubuntu, 'Dastkhat', system-ui, sans-serif"
   }
 };
 
@@ -221,7 +243,7 @@ function mount(container, opts){
       });
     },
     setTheme(theme){
-      const palette = palettes[theme === 'light' ? 'light' : 'dark'];
+      const palette = palettes[theme] || palettes[theme === 'light' ? 'light' : 'dark'];
       ws.setTheme(palette);
       // Persisted chart cosmetics can pin the previous plot palette even when
       // workspace chrome follows setTheme. The application owns these colors.
