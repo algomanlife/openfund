@@ -169,22 +169,24 @@
     const d = ST.details;
     if (!d) { host.innerHTML = ''; return; }
     const s = d.spec || {}, lim = (d.accountLimits && d.accountLimits.prop) || {};
-    const row = (k, v) => `<div class="det-row"><dt>${esc(T(k))}</dt><dd dir="ltr">${v}</dd></div>`;
+    /* technical values (pairs, leverage, fees, amounts) are isolated LTR inside
+       the cell; translated words follow the interface direction */
+    const row = (k, v, ltr = true) => `<div class="det-row"><dt>${esc(T(k))}</dt><dd>${ltr ? `<bdi dir="ltr">${v}</bdi>` : v}</dd></div>`;
     const lev = v => (v == null ? '—' : num(v, 1) + '×');
     const rate = v => (v == null ? '—' : new Intl.NumberFormat(intl(), { style: 'percent', maximumFractionDigits: 4 }).format(Number(v)));
     const finite = [lim.maxLeverage, s.maxLeverage].map(Number).filter(Number.isFinite)
     const effective = finite.length ? Math.min(...finite) : null
     host.innerHTML = `
       <section class="det-card" aria-labelledby="det-spec-h"><h3 id="det-spec-h">${esc(T('det.spec'))}</h3>
-        <dl>${row('det.market', esc(s.symbol || d.market))}${row('det.status', esc(T(s.isOpen ? 'det.open' : 'det.closed')))}
+        <dl>${row('det.market', esc(s.symbol || d.market))}${row('det.status', esc(T(s.isOpen ? 'det.open' : 'det.closed')), false)}
           ${row('det.minLev', lev(s.minLeverage))}${row('det.maxLev', lev(s.maxLeverage))}
           ${row('det.minCollateral', usd(s.minCollateralUsd))}${row('det.minPosition', usd(s.minPositionUsd))}
           ${row('det.openFee', rate(s.openFeeRate))}${row('det.closeFee', rate(s.closeFeeRate))}${row('det.spread', rate(s.spreadRate))}
-          ${row('det.collaterals', esc((s.collaterals || []).join(', ') || '—'))}${row('det.margin', esc(T(s.onlyIsolated ? 'det.isolated' : 'det.cross')))}</dl>
+          ${row('det.collaterals', esc((s.collaterals || []).join(', ') || '—'))}${row('det.margin', esc(T(s.onlyIsolated ? 'det.isolated' : 'det.cross')), false)}</dl>
         <p class="fund-source">${esc(T('fund.source'))}</p></section>
       <section class="det-card" aria-labelledby="det-lim-h"><h3 id="det-lim-h">${esc(T('det.limits'))}</h3>
         ${product === 'prop' ? `<dl>${row('det.propMax', lev(lim.maxLeverage))}${row('det.effective', lev(effective))}
-          ${row('det.ofSpread', '0')}${row('det.ofSlippage', '0')}${row('det.ofStops', esc(T('det.ofStopsValue')))}</dl>
+          ${row('det.ofSpread', '0')}${row('det.ofSlippage', '0')}${row('det.ofStops', esc(T('det.ofStopsValue')), false)}</dl>
           <p class="det-note" data-execution-guarantee>${esc(T('det.guarantee'))}</p>
           <p class="det-note">${esc(T('det.planNote'))}</p>` : `<p class="det-note">${esc(T('det.perpNote'))}</p>`}
       </section>`;
