@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Backend dependency updates: viem 2.58.14, ws 8.23.4, express-rate-limit 8.7.6 and ESLint 10.17.0 (#526); the upstream registry records the new versions.
+- Repository tooling updates: markdownlint-cli2 0.25.0 and Playwright 1.66.1 (#525).
+
+## v0.15.8 — 2026-12-20
+
+- **Release summary.** The terminal gains a searchable settings panel, four new themes and a favorites strip, and its Details tab follows the interface direction. Published at `908146a` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.8).
 - Terminal settings: a gear button at the end of the market bar opens a searchable settings panel, in every terminal language. Sections: Appearance (theme and language), Layout (trade panel left or right, reset), Chart (quick trade, buy/sell markers, position information), Favorites Bar (show the bar, icon, name, price, 24h change, hide closed markets), Trade Panel (trade confirmation), Order Book & Trades (show panel, compact, row flash), Notifications (corner) and Sounds (synthesized trade sounds, volume, sound per event). A signed-in wallet's settings are saved with its chart workspace (`doc:terminal-settings`); a guest's stay in this browser.
 - Four new terminal themes on top of Light and Dark: Black, Retrowave, Terminal, and Color vision deficiency (blue/orange instead of green/red, chart candles included).
 - Terminal favorites strip: starring a market (☆ in the market bar or the market search) pins it with its live price in the free space of the market bar; a click switches the chart to it. A signed-in wallet's list is saved with its chart workspace (`doc:terminal-favorites`) and follows it to other browsers; a guest's list stays in this browser.
