@@ -19,7 +19,7 @@
  * needs a production build and a browser (scripts/seo/extract-pages.mjs). */
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -45,7 +45,7 @@ export function plan(mode) {
   }));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mode = process.argv.includes('--check') ? 'check' : 'write';
   const failed = [];
   for (const step of plan(mode)) {

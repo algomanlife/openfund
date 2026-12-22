@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { buildSync } from 'esbuild'
 
 const out = buildSync({ entryPoints: [fileURLToPath(new URL('../src/features/radar/treemap.ts', import.meta.url))], bundle: true, write: false, platform: 'node', format: 'esm' })
-const { squarify, collapseSmall, stableOrder, colourWeight } = await import('data:text/javascript,' + encodeURIComponent(out.outputFiles[0].text))
+const { squarify, collapseSmall, stableOrder, colourWeight, fitLabel } = await import('data:text/javascript,' + encodeURIComponent(out.outputFiles[0].text))
 
 /* a realistic skew: two giants and a long tail, like Hyperliquid volume */
 const markets = [5e9, 2.2e9, 4e8, 3.1e8, 2.6e8, 1.2e8, 9e7, ...Array.from({ length: 170 }, (_, i) => 4e7 / (i + 1))].map((value, i) => ({ key: `M${i}`, value }))
@@ -62,4 +62,14 @@ test('colour weight is the real value on a symmetric scale, clamped, and null wh
   assert.equal(colourWeight(-0.3, 0.1), -1)
   assert.equal(colourWeight(null, 0.1), null)
   assert.equal(colourWeight(Number.NaN, 0.1), null)
+})
+
+test('fitLabel: long names shrink to fit a narrow tile, and hide when they cannot be read', () => {
+  assert.equal(fitLabel('BTC', 200, 16), 16, 'a short name keeps the normal size')
+  for (const name of ['USELESS', 'ARTCOIN', 'USD/JPY', 'MOODENG']) {
+    const size = fitLabel(name, 56, 16)
+    assert.ok(size >= 9 && size < 16, `${name}: ${size}`)
+    assert.ok(name.length * size * 0.76 <= 56 - 6 + 0.01, `${name} stays inside its tile`)
+  }
+  assert.equal(fitLabel('AVERYLONGNAME', 40, 11), null)
 })

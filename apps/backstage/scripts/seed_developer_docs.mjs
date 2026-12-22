@@ -15,6 +15,7 @@
  * Usage:
  *   DIRECTUS_ADMIN_EMAIL=… DIRECTUS_ADMIN_PASSWORD=… node seed_developer_docs.mjs [--url http://localhost:8055] [--dry-run]
  */
+import { pathToFileURL } from 'node:url'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -67,4 +68,4 @@ async function main() {
   console.log(`developer_docs: ${todo.createRows.length} rows and ${todo.createTranslations.length} translations created; existing values untouched`)
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error(e.message); process.exit(1) })
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch(e => { console.error(e.message); process.exit(1) })

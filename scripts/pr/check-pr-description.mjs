@@ -8,6 +8,7 @@
  * exempt because they use their own generated description.
  *
  * CLI: PR_BODY_FILE=<file> PR_AUTHOR=<login> PR_TITLE=<title> node scripts/pr/check-pr-description.mjs */
+import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 
 export const REQUIRED_SECTIONS = [
@@ -55,7 +56,7 @@ export function check(body, { author = '', title } = {}) {
   return { ok: problems.length === 0, problems };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = process.env.PR_BODY_FILE;
   const body = file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : (process.env.PR_BODY || '');
   const result = check(body, { author: process.env.PR_AUTHOR || '', title: process.env.PR_TITLE });

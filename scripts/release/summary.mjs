@@ -9,6 +9,7 @@
  * actually landed it on the base branch.
  *
  * Usage: node scripts/release/summary.mjs [--from <ref>] [--to <ref>] */
+import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const TYPES = [['feat', 'Features'], ['fix', 'Fixes'], ['perf', 'Performance'], ['security', 'Security'], ['refactor', 'Refactoring'], ['docs', 'Documentation'], ['ci', 'CI'], ['test', 'Tests'], ['build', 'Build'], ['chore', 'Chores'], ['other', 'Other changes']];
@@ -38,7 +39,7 @@ export function render(prs, { from, to }) {
   return lines.join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
   const to = arg('--to') || 'HEAD';

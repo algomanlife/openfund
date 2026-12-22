@@ -202,6 +202,40 @@ test('C8 Instant news: holding through a restricted window on the affected curre
   assert.equal(await engine.enforceChallengeRisk(jpy.accountId), null, 'unaffected currencies are not restricted')
 })
 
+/** place a resting EUR/USD order, run `between`, then one engine pass */
+async function pendingThenLoop(ch, between) {
+  const placed = await engine.submitOrder(ch.user, { market: 'EUR/USD', side: 'long', order_type: 'limit', margin: '500', leverage: 10, target_price: '1.05' }, crypto.randomUUID(), ch.accountId)
+  assert.equal(placed.ok, true, placed.reason)
+  await between()
+  engine.running = true
+  try { await engine.loop() } finally { engine.running = false }
+  return (await pool.query('SELECT status, reject_reason FROM trading_orders WHERE id=$1', [placed.order.id])).rows[0]
+}
+
+test('C9 a resting order that would fill in a blocked window is rejected, not filled into a breach', async () => {
+  clock.now = T('2026-07-08T15:00:00Z') /* Wednesday, no event near */
+  const ch = await challenge('instant', { startedAt: '2026-07-06T09:00:00Z' })
+  try {
+    const order = await pendingThenLoop(ch, () => { clock.now = T('2026-07-11T10:00:00Z'); md.prices.set('EUR/USD', '1.04') })
+    assert.deepEqual(order, { status: 'rejected', reject_reason: 'weekend_trading_prohibited' })
+    assert.equal((await pool.query('SELECT status FROM openfund_challenges WHERE id=$1', [ch.id])).rows[0].status, 'started')
+  } finally { md.prices.set('EUR/USD', '1.1') }
+})
+
+test('C9 a resting order whose contract terms no longer apply is rejected and does not fail the engine pass', async () => {
+  clock.now = T('2026-07-08T15:00:00Z')
+  const ch = await challenge('instant', { startedAt: '2026-07-06T09:00:00Z' })
+  const meta = md.marketMeta
+  try {
+    const order = await pendingThenLoop(ch, () => {
+      md.prices.set('EUR/USD', '1.04')
+      md.marketMeta = symbol => ({ ...meta.call(md, symbol), ...(symbol === 'EUR/USD' ? { quote: 'XXX' } : {}) })
+    })
+    assert.deepEqual(order, { status: 'rejected', reject_reason: 'fp_instrument_unavailable' })
+    assert.equal(engine.consecutivePassFailures, 0)
+  } finally { md.marketMeta = meta; md.prices.set('EUR/USD', '1.1') }
+})
+
 test('C9 pre-trade refusals protect the trader from an immediate breach', async () => {
   const inst = normalizeRules(plans.instant.configuration)
   assert.equal(await conduct.preTradeBlock(pool, { rules: inst, market: 'EUR/USD', now: T('2026-07-11T10:00:00Z') }), 'weekend_trading_prohibited')

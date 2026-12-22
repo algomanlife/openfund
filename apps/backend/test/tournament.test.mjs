@@ -126,7 +126,15 @@ test('a registration from before the change, with a verified e-mail, still reads
 
 test('accounts are provisioned at the start; a breach leaves the ranking but not the account; the end freezes', async () => {
   await pool.query(`UPDATE tournaments SET starts_at=now() - interval '1 minute', ends_at=now() + interval '1 hour' WHERE id=$1`, [tournament.id])
-  assert.equal(await provisionAtStart(pool), 5)
+  /* one registration that cannot be provisioned does not hold back the others */
+  const { rows: [broken] } = await pool.query(`SELECT id FROM tournament_registrations WHERE tournament_id=$1 AND status='registered' ORDER BY id LIMIT 1`, [tournament.id])
+  await pool.query(`CREATE FUNCTION test_block_registration() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.id='${broken.id}' AND NEW.status='active' THEN RAISE EXCEPTION 'blocked for the test'; END IF; RETURN NEW; END $$`)
+  await pool.query('CREATE TRIGGER test_block_registration BEFORE UPDATE ON tournament_registrations FOR EACH ROW EXECUTE FUNCTION test_block_registration()')
+  try {
+    assert.equal(await provisionAtStart(pool), 4)
+    assert.equal((await pool.query('SELECT status FROM tournaments WHERE id=$1', [tournament.id])).rows[0].status, 'live')
+  } finally { await pool.query('DROP FUNCTION test_block_registration() CASCADE') }
+  assert.equal(await provisionAtStart(pool), 1, 'the failed registration is retried while the tournament is live')
   assert.equal(await provisionAtStart(pool), 0, 'idempotent')
   const regs = (await pool.query(`SELECT r.*, c.demo_account_id, c.expires_at, c.rules_snapshot FROM tournament_registrations r JOIN openfund_challenges c ON c.id=r.challenge_id WHERE r.tournament_id=$1 ORDER BY r.created_at`, [tournament.id])).rows
   assert.equal(regs.length, 5)

@@ -12,13 +12,13 @@
    inside a group, areas compare exactly. The squarified
    layout is adapted from drkxbt/charts (MIT); tiles are DOM buttons so the map
    works with keyboard, touch and screen readers. Data: GET /api/oracle/overview. */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTerminal } from '../terminal/TerminalContext'
 import { route } from '../terminal/model'
 import { usePoll, usd, pct, price, lev, tone, chartLink, clock, overviewMarkets, type RadarMarket, type OracleOverviewRow } from './radarData'
 import { Freshness } from './RadarPage'
-import { squarify, collapseSmall, stableOrder, colourWeight, type Rect } from './treemap'
+import { squarify, collapseSmall, stableOrder, colourWeight, fitLabel, type Rect } from './treemap'
 import './radar.css'
 import DirArrow from '../../ui/DirArrow'
 
@@ -258,7 +258,7 @@ export default function HeatmapPage() {
                 {rect.w >= 46 && rect.h >= 40 ? <span dir="ltr">{usd(sum)}</span> : <span className="of-hm-sr">{usd(sum)}</span>}
               </button>
             }
-            const m = e.m, cv = colourValue(m), large = rect.w >= 92 && rect.h >= 58, labelled = rect.w >= MIN_W - 1 && rect.h >= MIN_H - 1, compact = !labelled && rect.w >= 40 && rect.h >= 22
+            const m = e.m, cv = colourValue(m), large = rect.w >= 92 && rect.h >= 58, roomy = rect.w >= MIN_W - 1 && rect.h >= MIN_H - 1, fit = fitLabel(m.coin, rect.w, roomy ? 16 : 11), labelled = roomy && fit !== null, compact = !labelled && fit !== null && rect.w >= 40 && rect.h >= 22
             return <button key={e.key} type="button" data-coin={m.coin} className={`of-hm-tile${selected === m.coin ? ' is-selected' : ''}${labelled ? '' : compact ? ' is-compact' : ' is-small'}`}
               aria-pressed={selected === m.coin}
               style={{ ...style, background: colour(colourWeight(cv, range)) }}
@@ -266,9 +266,9 @@ export default function HeatmapPage() {
               onMouseEnter={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onFocus={() => setHover({ coin: m.coin, x: style.left + g.rect.x, y: style.top + g.rect.y })} onBlur={() => setHover(null)}>
               {/* the name comes from the content (visible text plus hidden labels),
                   so what is read out always contains what is shown */}
-              {labelled || compact ? <b>{m.coin}</b> : <span className="of-hm-sr">{m.coin}</span>}
+              {labelled || compact ? <b style={{ '--hm-fit': `${fit}px` } as CSSProperties}>{m.coin}</b> : <span className="of-hm-sr">{m.coin}</span>}
               <span className="of-hm-sr">, {colourLabel} </span>
-              {labelled ? <span dir="ltr">{fmtColour(cv)}</span> : <span className="of-hm-sr">{fmtColour(cv)}</span>}
+              {labelled && fitLabel(fmtColour(cv), rect.w, 11.52, 11.52, 0.6) !== null ? <span dir="ltr">{fmtColour(cv)}</span> : <span className="of-hm-sr">{fmtColour(cv)}</span>}
               <span className="of-hm-sr">, {metricLabel} </span>
               {labelled && large ? <small dir="ltr">{usd(valueOf(m))}</small> : <span className="of-hm-sr">{usd(valueOf(m))}</span>}
             </button>

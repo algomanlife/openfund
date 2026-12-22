@@ -19,6 +19,7 @@
  * Fail-safe rule: a path that matches no rule is treated as shared, which
  * selects the full tier. Adding a new top-level directory therefore can never
  * silently reduce coverage. */
+import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 
 const RULES = [
@@ -51,7 +52,7 @@ export function classify(files, { affectedTierEnabled = false } = {}) {
   return { tier, docs_only: allDocs, ...flags, run_backend_suite, run_presentation_matrices, run_gates: tier !== 'docs' };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   // Usage: changes.mjs <file-with-one-path-per-line | ->  (empty/missing => full)
   const input = process.argv[2];
   const text = input && input !== '-' && fs.existsSync(input) ? fs.readFileSync(input, 'utf8') : '';

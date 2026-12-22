@@ -141,7 +141,10 @@ const SIDE_WORDS: Record<string, 'long' | 'short'> = {
   short: 'short', sell: 'short', s: 'short', 'فروش': 'short', 'شورت': 'short',
 }
 
-function parseSignedNumber(raw: string | undefined): number | null {
+/** 1.234,56: only European notation has dots before a decimal comma */
+const EUROPEAN = /^[+-]?\p{Nd}{1,3}(\.\p{Nd}{3})+,\p{Nd}+$/u
+
+function parseSignedNumber(raw: string | undefined, european = false): number | null {
   if (raw === undefined) return null
   const value = raw.trim()
   if (!value) return null
@@ -149,9 +152,13 @@ function parseSignedNumber(raw: string | undefined): number | null {
   const parenthesised = /^\((.*)\)$/.exec(value)
   const trailing = /[-−]$/.test(value)
   let amount = (parenthesised?.[1] ?? value).replace(/[-−]$/, '').replace(/^−/, '-')
-    .replace(/[$%\s]/g, '').replace(/،/g, ',')
+    .replace(/[$€%\s]/g, '').replace(/،/g, ',')
   if ((parenthesised || trailing) && /^[+-]/.test(amount)) return null
-  if (amount.includes(',')) {
+  if (EUROPEAN.test(amount) || (european && /^[+-]?\p{Nd}{1,3}(\.\p{Nd}{3})+$/u.test(amount))) {
+    amount = amount.replace(/\./g, '').replace(',', '.')
+  } else if (european && /^[+-]?\p{Nd}+,\p{Nd}+$/u.test(amount)) {
+    amount = amount.replace(',', '.')
+  } else if (amount.includes(',')) {
     if (/^[+-]?\p{Nd}{1,3}(,\p{Nd}{3})+([.٫]\p{Nd}+)?$/u.test(amount)) {
       amount = amount.replace(/,/g, '')
     } else if (/^[+-]?\p{Nd}+,\p{Nd}+$/u.test(amount)) {
@@ -193,13 +200,18 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   const profitHeader = header[columns.pnl] || ''
   const profitIsGross = /gross|raw|before/i.test(profitHeader)
 
+  /* one unmistakably European amount decides how 1.234 and 1,234 read in the file */
+  const numeric = [columns.pnl, columns.entry, columns.exit, columns.qty, columns.fees]
+  const european = rows.slice(start).some(cells => numeric.some(c => EUROPEAN.test((cells[c] || '').replace(/[$€%\s()]/g, '').replace(/^[-−]|[-−]$/g, ''))))
+  const number = (cell: string | undefined) => parseSignedNumber(cell, european)
+
   for (let i = start; i < rows.length; i++) {
     const cells = rows[i]
-    const rawPnl = parseSignedNumber(cells[columns.pnl])
-    const entry = parseSignedNumber(cells[columns.entry])
-    const exit = parseSignedNumber(cells[columns.exit])
-    const qty = parseSignedNumber(cells[columns.qty])
-    const fees = parseSignedNumber(cells[columns.fees])
+    const rawPnl = number(cells[columns.pnl])
+    const entry = number(cells[columns.entry])
+    const exit = number(cells[columns.exit])
+    const qty = number(cells[columns.qty])
+    const fees = number(cells[columns.fees])
     const direction = normalizeHeader(cells[columns.side] || '')
     const side = Object.hasOwn(SIDE_WORDS, direction) ? SIDE_WORDS[direction] : null
     let pnl: number | null = rawPnl
@@ -234,6 +246,7 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   }
 
   if (!parsed.length) return { ok: false, errors: [{ field: 'csv', code: 'empty' }] }
+  if (parsed.length > 1 && !chronological(parsed)) warnings.push('trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file')
   const metrics = summarize(parsed, startingCapital)
   metrics.skipped = skipped
   return { ok: true, rows: parsed, days: byDay(parsed), metrics, warnings, columns: rows[start - 1] || [] }
@@ -251,7 +264,51 @@ export function byDay(rows: JournalRow[]): JournalDay[] {
   return [...map.values()].sort((a, b) => a.date.localeCompare(b.date))
 }
 
-export function summarize(rows: JournalRow[], startingCapital: number): JournalMetrics {
+/** Time of a trade date for ordering. `dayFirst` settles 03/11/2026; null = unknown. */
+function tradeTime(raw: string | null, dayFirst: boolean | null): number | null {
+  const value = (raw || '').trim()
+  if (/^\d{10}(\d{3})?$/.test(value)) return Number(value) * (value.length === 10 ? 1000 : 1)
+  const local = /^(\d{1,2})([./-])(\d{1,2})\2(\d{4})(.*)$/.exec(value)
+  if (local && dayFirst === null) return null
+  const iso = local ? `${local[4]}-${dayFirst ? local[3] : local[1]}-${dayFirst ? local[1] : local[3]}${local[5]}` : value
+  const parts = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[T,\s]+(.*))?$/.exec(iso)
+  const time = Date.parse(parts ? `${parts[1]}-${parts[2].padStart(2, '0')}-${parts[3].padStart(2, '0')}T${clock(parts[4])}` : iso)
+  return Number.isFinite(time) ? time : null
+}
+
+/** a time of day as ISO, UTC unless it names its own offset; unreadable text stays invalid */
+function clock(raw = ''): string {
+  if (!raw.trim()) return '00:00:00Z'
+  const m = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*([ap]m)?\s*(Z|UTC|GMT|[+-]\d{2}:?\d{2})?$/i.exec(raw.trim())
+  if (!m) return 'invalid'
+  const hour = m[4] ? Number(m[1]) % 12 + (/p/i.test(m[4]) ? 12 : 0) : Number(m[1])
+  const zone = /^[+-]/.test(m[5] || '') ? m[5].replace(/^(...)(\d\d)$/, '$1:$2') : 'Z'
+  return `${String(hour).padStart(2, '0')}:${m[2]}:${m[3] || '00'}${zone}`
+}
+
+/** Rows oldest first, or null when the dates cannot say. Exports are often
+ *  newest first; trades with equal times keep that file's own direction. */
+export function chronological(rows: JournalRow[]): JournalRow[] | null {
+  let dayFirst: boolean | null = null
+  for (const row of rows) {
+    const m = /^(\d{1,2})([./-])(\d{1,2})\2\d{4}/.exec(row.date || '')
+    if (!m) continue
+    if (Number(m[1]) > 12 || m[2] === '.') { dayFirst = true; break }
+    if (Number(m[3]) > 12) { dayFirst = false; break }
+  }
+  const timed: Array<{ row: JournalRow; time: number }> = []
+  for (const row of rows) {
+    const time = tradeTime(row.date, dayFirst)
+    if (time === null) return null
+    timed.push({ row, time })
+  }
+  if (timed.length > 1 && timed[0].time > timed[timed.length - 1].time) timed.reverse()
+  return timed.sort((a, b) => a.time - b.time).map(x => x.row)
+}
+
+export function summarize(input: JournalRow[], startingCapital: number): JournalMetrics {
+  /* drawdown and streaks depend on the order of the trades */
+  const rows = chronological(input) ?? input
   const pnls = rows.map(r => r.pnl)
   const wins = pnls.filter(x => x > 0)
   const losses = pnls.filter(x => x < 0)

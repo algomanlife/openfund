@@ -1638,6 +1638,17 @@ export class Engine {
     return null
   }
 
+  /** Rules of the account's running challenge, as submitOrder derives them. */
+  async #startedRules(c, accountId) {
+    const challenge = (await c.query(
+      `SELECT ch.stage, ch.funded_from_challenge_id, ch.rules_snapshot, p.configuration AS plan_configuration
+         FROM openfund_challenges ch JOIN challenge_plans p ON p.id = ch.challenge_plan_id
+        WHERE ch.demo_account_id=$1 AND ch.status='started'`, [accountId])).rows[0]
+    if (!challenge) return null
+    const frozen = challenge.rules_snapshot ?? normalizeRules(challenge.plan_configuration ?? {})
+    return fpEnabled(frozen) ? { ...frozen, funded: challenge.stage === 0 || !!challenge.funded_from_challenge_id } : frozen
+  }
+
   async #triggerPending(o) {
     const c = await this.db.connect()
     try {
@@ -1648,19 +1659,38 @@ export class Engine {
       const acc = (await c.query('SELECT * FROM demo_accounts WHERE id=$1 FOR UPDATE', [cur.account_id])).rows[0]
       const owner = (await c.query('SELECT status FROM openfund_users WHERE id=$1', [cur.user_id])).rows[0]
       if (acc.status !== 'active' || owner?.status !== 'active') { await c.query('ROLLBACK'); return }
+      const reject = async reason => {
+        await c.query(`UPDATE trading_orders SET status='rejected', reject_reason=$2, updated_at=now() WHERE id=$1`, [cur.id, reason])
+        await c.query('COMMIT')
+        this.emit(acc.id)
+      }
+      /* The conduct rules apply when the order would fill, not only when it was
+         placed: filling now would itself be the breach. It is rejected rather
+         than kept, because a fill at its old target after the window would be
+         priced off a market that has already moved (ADR 0069 fills at target). */
+      const rules = acc.account_type === 'challenge' ? await this.#startedRules(c, acc.id) : null
+      const blocked = rules && await this.conduct.preTradeBlock(c, { rules, market: cur.market })
+      if (blocked) { await reject(blocked); return }
       const open = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open'", [acc.id])).rows
       const view = accountMetrics(acc, open, this.md)
       // A missing mark is transient. Re-evaluate the trigger and margin next pass.
       if (view.free_margin == null) { await c.query('ROLLBACK'); return }
       const free = Decimal.min(D(acc.balance).minus(acc.used_margin), D(view.free_margin))
       const sized = cur.request_meta?.size?.quantity ? cur.request_meta.size : null
-      const economics = fpEnabled(cur.request_meta?.fpRules) ? fpOrderEconomics({ meta: this.md.marketMeta(cur.market), market: cur.market, rules: cur.request_meta.fpRules, price: cur.target_price, leverage: cur.leverage, quantity: sized?.quantity, margin: cur.margin }) : null
+      let economics = null
+      try {
+        if (fpEnabled(cur.request_meta?.fpRules)) economics = fpOrderEconomics({ meta: this.md.marketMeta(cur.market), market: cur.market, rules: cur.request_meta.fpRules, price: cur.target_price, leverage: cur.leverage, quantity: sized?.quantity, margin: cur.margin })
+      } catch (error) {
+        /* status 400 = the contract terms refuse this order (for example the
+           market changed after submission); retrying gives the same answer */
+        if (error?.status !== 400) throw error
+        await reject(error.message)
+        return
+      }
       const margin = economics?.margin ?? (sized ? marginFor(sized.quantity, cur.target_price, Number(cur.leverage)) : D(cur.margin))
       const fee = economics?.fee ?? margin.times(cur.leverage).times(feePct(this.md.marketMeta(cur.market), cur.market)).div(100)
       if (margin.plus(fee).gt(free)) {
-        await c.query(`UPDATE trading_orders SET status='rejected', reject_reason='insufficient_margin', updated_at=now() WHERE id=$1`, [cur.id])
-        await c.query('COMMIT')
-        this.emit(acc.id)
+        await reject('insufficient_margin')
         return
       }
       /* Execution guarantee (ADR 0069): limit and stop orders both fill at their

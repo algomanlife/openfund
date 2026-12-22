@@ -67,7 +67,9 @@ for (const route of PUBLIC_SITE_ROUTES) {
     const info = await page.evaluate(() => {
       const main = document.querySelector('main') || document.body
       const h1s = [...document.querySelectorAll('main h1, h1')].filter((h, i, all) => all.indexOf(h) === i).filter(h => h.offsetParent !== null || getComputedStyle(h).position === 'fixed')
-      const lead = [...main.querySelectorAll('p')].map(p => p.textContent.replace(/\s+/g, ' ').trim()).find(t => t.length >= 50) || ''
+      /* textContent ignores <br>, which would join the words around it */
+      const text = el => { const copy = el.cloneNode(true); copy.querySelectorAll('br').forEach(br => br.replaceWith(' ')); return copy.textContent }
+      const lead = [...main.querySelectorAll('p')].map(p => text(p).replace(/\s+/g, ' ').trim()).find(t => t.length >= 50) || ''
       const imgs = [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.getAttribute('src'))
       const links = [...document.querySelectorAll('a[href^="/"]')].map(a => ({ href: a.getAttribute('href').split('#')[0].split('?')[0], text: a.textContent.replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || '' }))
       const headings = [...main.querySelectorAll('h1,h2,h3,h4')].map(h => +h.tagName[1])

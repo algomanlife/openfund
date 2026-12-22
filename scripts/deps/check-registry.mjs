@@ -9,7 +9,7 @@
  * No network access, no dependencies. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const registryPath = path.join(root, 'docs/integrations/upstream-registry.json');
@@ -64,7 +64,7 @@ export function render(registry) {
   ].join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
   const rendered = render(registry);
   if (process.argv.includes('--write')) { fs.writeFileSync(markdownPath, rendered); console.log('Wrote', path.relative(root, markdownPath)); }

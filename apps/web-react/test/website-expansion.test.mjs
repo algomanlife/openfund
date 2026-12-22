@@ -573,6 +573,32 @@ test('journal selects realized columns and respects quoted headers and localized
   assert.equal(net('side,pnl\nunknown,-20'), -20)
 })
 
+test('drawdown and streaks follow the trade dates, not the order of the file', () => {
+  const rows = ['2026-01-01,100', '2026-01-02,-60', '2026-01-03,-30', '2026-01-04,50']
+  const run = lines => analyzeJournal('date,pnl\n' + lines.join('\n'), 100)
+  const oldest = run(rows), newest = run([...rows].reverse())
+  assert.equal(oldest.metrics.maxDrawdownPct, 45)
+  assert.equal(newest.metrics.maxDrawdownPct, 45)
+  assert.equal(newest.metrics.longestLossStreak, 2)
+  assert.deepEqual(newest.warnings, [])
+  /* equal dates keep the direction of a newest-first file */
+  const sameDay = analyzeJournal('date,pnl\n2026-01-02,10\n2026-01-01,-60\n2026-01-01,100', 100)
+  assert.equal(sameDay.metrics.maxDrawdown, 60)
+  /* day-first dates are recognised from an unambiguous one */
+  assert.equal(run(['13/01/2026,50', '03/01/2026,-30', '02/01/2026,-60', '01/01/2026,100']).metrics.maxDrawdownPct, 45)
+  assert.equal(run(['2026.01.04 9:05,50', '2026.01.03 10:00,-30', '2026.01.02 10:00,-60', '2026.01.01 10:00,100']).metrics.maxDrawdownPct, 45)
+  /* ambiguous or missing dates keep the file order and say so */
+  assert.match(run(['01/02/2026,5', '03/04/2026,-5']).warnings.join(), /ambiguous/)
+})
+
+test('European amounts are read, and settle how 1.234 reads in the same file', () => {
+  const net = csv => analyzeJournal(csv).metrics.netPnl
+  assert.equal(net('date;pnl\n2026-01-01;1.234,56'), 1234.56)
+  assert.equal(net('date;pnl\n2026-01-01;1.234,50\n2026-01-02;-1.234\n2026-01-03;0,50'), 1)
+  assert.equal(net('date;pnl\n2026-01-01;1.234'), 1.234, 'unchanged without evidence')
+  assert.equal(net('date,pnl\n2026-01-01,"1,234.56"'), 1234.56)
+})
+
 test('drawdown uses the local peak and handles large files', () => {
   for (const capital of ['100', '۱۰۰', '١٠٠']) {
     const { metrics } = analyzeJournal('pnl\n-50\n150\n-60', parseUserNumber(capital))

@@ -94,7 +94,12 @@ jobs:
           git checkout -B "$branch"
           git add infra/upstream/registry.json
           git commit -m "chore(upstream): record observed upstream releases"
-          git push --force-with-lease origin "$branch"
+          # the lease needs the remote state: the job checks out only main
+          if git fetch --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}" 2>/dev/null; then
+            git push --force-with-lease="${branch}:$(git rev-parse "refs/remotes/origin/$branch")" origin "$branch"
+          else
+            git push origin "$branch"
+          fi
           gh label create upstream --color 1d76db --description "Upstream dependency governance" 2>/dev/null || true
           gh label create needs-human-approval --color d93f0b --description "Do not merge or deploy without a human decision" 2>/dev/null || true
           if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then

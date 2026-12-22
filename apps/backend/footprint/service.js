@@ -17,6 +17,7 @@
  */
 import { Router } from 'express'
 import pg from 'pg'
+import { guardPool } from '../pool-errors.js'
 import { readFileSync } from 'node:fs'
 import { HyperliquidTradeFeed } from './feed.js'
 import { bucketBars, timeframeMs, MINUTE_MS } from '../../../packages/openfund-footprint/src/core.mjs'
@@ -184,7 +185,7 @@ export function createFootprintService({ env = process.env, mainPool = null, fet
     return { router, enabled: false, start: async () => {}, stop: async () => {} }
   }
 
-  const ownPool = cfg.databaseUrl ? new pg.Pool({ connectionString: cfg.databaseUrl, max: 4 }) : null
+  const ownPool = cfg.databaseUrl ? guardPool(new pg.Pool({ connectionString: cfg.databaseUrl, max: 4 }), 'footprint') : null
   const store = new FootprintStore(ownPool || mainPool)
   feed = feed || new HyperliquidTradeFeed({ url: cfg.wsUrl, now, log })
   const markets = new Map()   /* gains symbol → verification record */

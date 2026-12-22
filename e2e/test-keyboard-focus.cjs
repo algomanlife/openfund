@@ -8,6 +8,7 @@
 const { chromium } = require('playwright')
 const BASE = (process.env.TEST_FRONTEND_URL || 'http://127.0.0.1:8080').replace(/\/$/, '')
 const PAGES = ['/en/checkout', '/fa/checkout', '/en/challenges', '/en/prop/dashboard', '/en/prop/purchases']
+const TICKERS = ['BTC', 'ETH', 'USDT'].map((s, i) => ({ symbol: `${s}_IRT`, price: String(1000000 * (i + 1)), daily_change_price: 1.5, timestamp: 1767225600 }))
 const STOPS = 200 /* upper bound; a pass ends when focus wraps to its first stop */
 let failures = 0
 const check = (ok, label, detail = '') => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'} ${label}${ok ? '' : ' — ' + detail}`) }
@@ -30,6 +31,10 @@ async function focusInfo(page) {
   const browser = await chromium.launch()
   for (const path of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } })
+    /* the Persian price strip becomes a Tab stop once prices arrive; fixed
+       prices make it present (and checked) in every run */
+    await page.route('https://api.bitpin.ir/**', route => route.fulfill({ status: 200, contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(TICKERS) }))
     await page.goto(BASE + path, { waitUntil: 'load' })
     await page.waitForTimeout(1500)
     const seen = new Set(), problems = []
