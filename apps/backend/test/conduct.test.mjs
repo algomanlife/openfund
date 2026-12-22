@@ -100,11 +100,13 @@ before(async () => {
     plans[seed.slug] = (await pool.query(`INSERT INTO challenge_plans (slug, name, configuration) VALUES ($1,$2,$3) RETURNING *`, [`${seed.slug}-ct-${Date.now()}`, seed.name, JSON.stringify(seed.configuration)])).rows[0]
   }
 })
+/* no FORCE: pool.end() resolves before its sessions are gone, and killing one fails the
+   file. A plain DROP DATABASE waits for them (up to 5 s). */
 after(async () => {
   await pool.end()
   const drop = new pg.Client({ connectionString: process.env.DATABASE_URL })
   await drop.connect()
-  try { await drop.query(`DROP DATABASE IF EXISTS "${isolatedDb}" WITH (FORCE)`) } finally { await drop.end() }
+  try { await drop.query(`DROP DATABASE IF EXISTS "${isolatedDb}"`) } finally { await drop.end() }
 })
 
 test('C1 news-dependent plans sell while the automatic retrieval is fresh (ADR 0079), never from an operator row', async () => {
@@ -120,11 +122,11 @@ test('C1 news-dependent plans sell while the automatic retrieval is fresh (ADR 0
   /* today's export window only (no 7-day horizon): sellable */
   await coverage(clock.now - 2 * 3_600_000, clock.now + 3 * 3_600_000)
   for (const slug of ['standard', 'one-phase', 'instant']) assert.deepEqual(await conduct.salesBlockers(plans[slug].configuration), [], slug)
-  /* the last retrieval ages past the limit (default 60 min): sales close */
-  clock.now += 61 * 60_000
+  /* the last retrieval ages past the limit (default one day, ADR 0089): sales close */
+  clock.now += 1441 * 60_000
   assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'stale feed')
   clock.now -= 2 * 60_000
-  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), [], 'within 60 minutes')
+  assert.deepEqual(await conduct.salesBlockers(plans.standard.configuration), [], 'within one day')
   const strict = new ConductService(pool, { now: () => clock.now, env: { NEWS_CALENDAR_MAX_AGE_MINUTES: '30' } })
   assert.deepEqual(await strict.salesBlockers(plans.standard.configuration), ['news_calendar_unavailable'], 'configurable limit')
 })

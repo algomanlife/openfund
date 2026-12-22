@@ -8,21 +8,41 @@
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import pg from 'pg'
 import { recordSample, readStatus, createStatusMonitor, deriveProduct, normalizeSample, httpProbe, serviceStatusRoutes,
   backstageResults, ohioProbeResults, statusOrigin, closeSilentIncidents, pruneStatus, STATUS_COMPONENTS, minuteOf } from '../service-status.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 })
+/* CI boots server.js on the same database, and its status monitor writes real
+   rows every minute: a write between the prune and its assertion failed the
+   retention test. The suite therefore runs in its own disposable database, like
+   conduct.test.mjs; no monitor can reach its rows. */
+const baseUrl = new URL(process.env.DATABASE_URL)
+const isolatedDb = `${baseUrl.pathname.slice(1)}_status_${process.pid}_${Date.now()}`.replace(/[^a-z0-9_]/gi, '_').toLowerCase()
+const isolatedUrl = new URL(baseUrl); isolatedUrl.pathname = `/${isolatedDb}`
+const withAdmin = async sql => {
+  const admin = new pg.Client({ connectionString: process.env.DATABASE_URL })
+  await admin.connect()
+  try { await admin.query(sql) } finally { await admin.end() }
+}
+await withAdmin(`CREATE DATABASE "${isolatedDb}"`)
+execFileSync(process.execPath, [fileURLToPath(new URL('../migrate.js', import.meta.url))], {
+  env: { ...process.env, DATABASE_URL: isolatedUrl.href, FOOTPRINT_DATABASE_URL: isolatedUrl.href }, stdio: ['ignore', 'ignore', 'inherit'],
+})
+const pool = new pg.Pool({ connectionString: isolatedUrl.href, max: 10 })
 const MIN = 60_000, DAY = 86_400_000
-/* a fixed day far from today, so earlier runs and the live monitor never meet these rows */
+/* a fixed day far from today */
 const BASE = Date.UTC(2031, 0, 15, 12, 0, 0)
 const clean = () => Promise.all([
   pool.query('DELETE FROM service_status_samples'), pool.query('DELETE FROM service_status_daily'), pool.query('DELETE FROM service_status_incidents')])
 
 before(clean)
-after(async () => { await clean(); await pool.end() })
+/* no FORCE: pool.end() resolves before its sessions are gone, and killing one fails the
+   file. A plain DROP DATABASE waits for them (up to 5 s). */
+after(async () => { await pool.end(); await withAdmin(`DROP DATABASE IF EXISTS "${isolatedDb}"`) })
 
 test('a sample is validated: unknown states are no data, reasons are bounded codes', () => {
   assert.equal(normalizeSample(null), null)

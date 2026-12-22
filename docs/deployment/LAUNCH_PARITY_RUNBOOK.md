@@ -297,6 +297,7 @@ log-based alerts on Render (match the service log):
 | Audit writes failing | `[obs] {"event":"audit_insert_failure"` | Audit rows are not being stored |
 | Payment recovery failing | `[obs] {"event":"payment_recovery_failure"` | A paid order may not be provisioning |
 | Payments disabled | `[payments] readiness: paymentsEnabled=false` | Settlement configuration incomplete |
+| News calendar stale | metrics `alerts` contains `news_calendar_stale` | No successful retrieval for 60 minutes; news-rule plans stop selling after `NEWS_CALENDAR_MAX_AGE_MINUTES` (one day). The reason is in the `[economic-calendar] refresh failed` log line |
 | Engine stalled | metrics `alerts` contains `engine_loop_lag` | Risk checks are late (see the load report) |
 
 ## 16. Geographic redirect gates (IRAN, ADR 0043)

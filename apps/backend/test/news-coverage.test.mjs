@@ -40,10 +40,12 @@ before(async () => {
   app.use((e, req, res, next) => { res.status(e.status || 500).json({ error: e.message, reasons: e.reasons }) })
   server = app.listen(0, '127.0.0.1'); await new Promise(r => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}`
 })
+/* no FORCE: pool.end() resolves before its sessions are gone, and killing one fails the
+   file. A plain DROP DATABASE waits for them (up to 5 s). */
 after(async () => {
   server?.closeAllConnections(); await new Promise(r => server ? server.close(r) : r()); await pool?.end()
   const drop = new pg.Client({ connectionString: baseUrl }); await drop.connect()
-  try { await drop.query(`DROP DATABASE IF EXISTS "${db}" WITH (FORCE)`) } finally { await drop.end() }
+  try { await drop.query(`DROP DATABASE IF EXISTS "${db}"`) } finally { await drop.end() }
 })
 
 const ev = (ms, impact, event, currency = 'USD', source = 'forexfactory-html') => ({ datetime_utc: at(ms), currency, event, impact, source })
@@ -192,8 +194,11 @@ test('the sales gate follows the retrieval: every paid plan before, after and af
   await applyNewsRetrieval(pool, feed([win(-7 * DAY, 3 * HOUR)], EVENTS, 60_000))
   p = await plans()
   for (const s of PAID) assert.equal(p[s].available, true, s)
-  /* the feed stops: once the last retrieval is older than 60 minutes, sales close */
-  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '61 minutes'`)
+  /* the feed stops: an outage of hours keeps selling (the week is already known), one longer than a day closes sales (ADR 0089) */
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '23 hours'`)
+  p = await plans()
+  for (const s of PAID) assert.deepEqual([p[s].available, p[s].unavailableReasons], [true, []], s)
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '25 hours'`)
   p = await plans()
   for (const s of PAID) assert.deepEqual([p[s].available, p[s].unavailableReasons], [false, ['news_calendar_unavailable']], s)
 })
@@ -221,14 +226,14 @@ test('NW5 an export-only retrieval (HTML refused) proves coverage and the three 
 test('NW6 a weekend or quiet day past the export proves no coverage, keeps sales open and enforcement conservative', async () => {
   await reset()
   await applyNewsRetrieval(pool, EXPORT_ONLY())
-  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '2 hours'`)
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '25 hours'`)
   /* a later pass whose own time lies past the export's last event (Saturday) */
   assert.equal(await applyNewsRetrieval(pool, feed([win(-6 * DAY, -DAY, 'forexfactory-export')], [ev(-2 * DAY, 'High', 'CPI', 'USD', 'forexfactory-export')])), null)
   assert.deepEqual(await span(), [[at(-2 * DAY), at(3 * DAY)]], 'coverage is never extended')
   const p = await plans()
   for (const s of PAID) assert.equal(p[s].available, true, `${s}: the retrieval time was recorded`)
   /* an empty answer records nothing */
-  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '2 hours'`)
+  await pool.query(`UPDATE economic_calendar_coverage SET imported_at = now() - interval '25 hours'`)
   assert.equal(await applyNewsRetrieval(pool, feed([win(-DAY, DAY, 'forexfactory-export')], [])), null)
   for (const s of PAID) assert.equal((await plans())[s].available, false, `${s}: an empty calendar is never proof`)
   /* outside coverage the rules stay conservative */

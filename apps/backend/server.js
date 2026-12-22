@@ -931,7 +931,10 @@ app.use(campaignRoutes({ pool, limit }))
 app.use(guideRoutes({ pool, limit }))
 app.use('/admin/payments', paymentAdminRoutes({ pool, verifier: (...a) => defaultPaymentVerifier()(...a) }))
 app.use('/admin/support', supportAdminRoutes({ pool }))
-app.use('/admin/operations', operationsAdminRoutes({ pool, engine, marketData, pools: () => ({ api: poolHealth(pool), loop: poolHealth(loopPool, 3) }) }))
+app.use('/admin/operations', operationsAdminRoutes({ pool, engine, marketData,
+  /* the refresh runs only with the market-data role and never in test mode */
+  calendar: () => (hasRole(region, 'market-data') && process.env.SIM_TEST_MODE !== '1' ? informationalCalendar.health() : null),
+  pools: () => ({ api: poolHealth(pool), loop: poolHealth(loopPool, 3) }) }))
 app.use('/admin/certificates', certificateAdminRoutes({ pool }))
 app.use('/admin/console', consoleAdminRoutes({ pool, engine, audit }))
 /* funded-trader agreement: EOA signatures by local recovery, contract wallets via the RPC client (EIP-1271) */

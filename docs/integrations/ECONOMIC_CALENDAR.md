@@ -70,7 +70,9 @@ rows with a truncation flag. Coverage is half-open. Numbers retain source string
 and units; zero survives the reference normalizer's truthiness behavior.
 
 The five-minute request cache and 15-minute schedule share one in-process
-refresh. A two-MiB body limit, 15-second HTTP timeout and 120-second child-process
+refresh. A pass runs the scraper once; a failed pass is logged with its reason
+and retried after five and a half minutes. The operations metrics raise
+`news_calendar_stale` when the last success is more than 60 minutes old. A two-MiB body limit, 15-second HTTP timeout and 120-second child-process
 ceiling bound work. Redirects and unapproved destinations are refused. Access
 denial stops the HTML provider; the independently public weekly export is not
 a challenge bypass.
@@ -101,7 +103,8 @@ This retrieval is the only rule-calendar source
 operator import, and earlier operator rows are inert. The export window alone
 proves coverage when the HTML week pages are refused. News-dependent plans sell
 while the last automatic retrieval is within `NEWS_CALENDAR_MAX_AGE_MINUTES`
-(default 60); outside proven coverage the rules stay conservative (pre-trade
+(default 1440, one day,
+[ADR 0089](../decisions/0089-news-calendar-outage-sales-limit.md)); outside proven coverage the rules stay conservative (pre-trade
 refusal, `news_unverified`, reward ineligibility). `npm run ops:news-coverage`
 reports today's coverage and the last retrieval age.
 
