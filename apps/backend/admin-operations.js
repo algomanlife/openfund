@@ -25,7 +25,7 @@ const PAGE = (v, def, max) => {
   return n
 }
 
-export function operationsAdminRoutes({ pool, engine = null, marketData = null, pools = () => null }) {
+export function operationsAdminRoutes({ pool, engine = null, marketData = null, calendar = () => null, pools = () => null }) {
   const router = Router()
   router.use(adminAuth)
   const readLimit = limiter('admin-operations.read', { windowMs: 60_000, limit: 120, standardHeaders: 'draft-8', legacyHeaders: false,
@@ -113,7 +113,7 @@ export function operationsAdminRoutes({ pool, engine = null, marketData = null, 
 
   /* ---------- operational metrics (engine lag, feed staleness, failure counters) ---------- */
   router.get('/metrics', readLimit, wrap(async (req, res) => {
-    res.set('Cache-Control', 'no-store').json(metricsSnapshot({ engine, marketData, pools: pools() }))
+    res.set('Cache-Control', 'no-store').json(metricsSnapshot({ engine, marketData, pools: pools(), calendar: calendar() }))
   }))
 
   /* ---------- live risk board (recorded state only; never runs the engine) ---------- */

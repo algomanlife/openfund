@@ -38,7 +38,7 @@ export function failureCounts() {
 }
 
 /** Health snapshot: engine-loop lag, market-feed staleness, failure counters. */
-export function metricsSnapshot({ engine = null, marketData = null, pools = null, now = Date.now(), lagLimitMs = 10_000, staleLimitMs = 60_000 } = {}) {
+export function metricsSnapshot({ engine = null, marketData = null, pools = null, calendar = null, now = Date.now(), lagLimitMs = 10_000, staleLimitMs = 60_000, calendarLimitMs = 3_600_000 } = {}) {
   const lastPassAt = engine?.lastPassAt ?? null
   const lagMs = lastPassAt ? now - lastPassAt : null
   let markets = 0, fresh = 0, newest = null
@@ -48,6 +48,9 @@ export function metricsSnapshot({ engine = null, marketData = null, pools = null
   const alerts = []
   if (engine && (lagMs === null || lagMs > lagLimitMs)) alerts.push('engine_loop_lag')
   if (marketData && (feedAgeMs === null || feedAgeMs > staleLimitMs)) alerts.push('market_feed_stale')
+  /* raised hours before the sales limit of the news-rule plans (ADR 0089) */
+  const feed = calendar?.configured ? { ageMs: calendar.ageMs, lastSuccessfulAt: calendar.lastSuccessfulAt, refreshFailed: calendar.refreshFailed, limitMs: calendarLimitMs } : null
+  if (feed && (feed.ageMs === null || feed.ageMs > calendarLimitMs)) alerts.push('news_calendar_stale')
   if (activeFailures.has('payment_recovery_failure')) alerts.push('payment_recovery_failures')
   if (activeFailures.has('payment_watcher_failure')) alerts.push('payment_watcher_failures')
   if (activeFailures.has('payment_escalation_failure')) alerts.push('payment_escalation_failures')
@@ -58,7 +61,7 @@ export function metricsSnapshot({ engine = null, marketData = null, pools = null
     engineLoop: { lastFailedPassAt: engine?.lastFailedPassAt ? new Date(engine.lastFailedPassAt).toISOString() : null,
         consecutiveFailures: engine?.consecutivePassFailures ?? 0, lastPassAt: lastPassAt ? new Date(lastPassAt).toISOString() : null, lagMs, limitMs: lagLimitMs },
     marketFeed: { markets, fresh, newestMarkAgeMs: feedAgeMs, limitMs: staleLimitMs },
-    ...(pools ? { pools } : {}), failures, alerts, ok: alerts.length === 0 }
+    ...(feed ? { newsCalendar: feed } : {}), ...(pools ? { pools } : {}), failures, alerts, ok: alerts.length === 0 }
 }
 
 export function resetForTests() { counters.clear(); lastAt.clear(); activeFailures.clear() }

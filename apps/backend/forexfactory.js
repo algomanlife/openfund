@@ -17,6 +17,8 @@ export function forexFactoryCalendar({ pool, env = process.env, execute = run, n
   const controller = new AbortController()
   const calendar = new InformationalCalendar({
     pool, url: 'https://www.forexfactory.com/calendar', production: true, now, log,
+    /* one run per pass: repeating a refused request at once only extends a rate limit */
+    attempts: 1,
     fetch: async () => {
       // First load requests history too. Subsequent passes revise the recent
       // window while persisted older observations remain available.
@@ -47,13 +49,24 @@ export function forexFactoryCalendar({ pool, env = process.env, execute = run, n
   return calendar
 }
 
+/** After a failed pass, longer than the calendar's five-minute cache time. */
+export const FAILED_RETRY_MS = 330_000
+
 /** Refresh without a visitor, bounded and single-flight through the cache.
+    A failed pass is retried before the next regular one, never at once.
     Explicit simulation servers do not contact real providers. */
-export function startForexFactoryRefresh(calendar, { enabled = true, intervalMs = 900000, setTimer = setInterval, clearTimer = clearInterval } = {}) {
+export function startForexFactoryRefresh(calendar, { enabled = true, intervalMs = 900000, setTimer = setInterval, clearTimer = clearInterval,
+  retryMs = FAILED_RETRY_MS, setRetry = setTimeout, clearRetry = clearTimeout } = {}) {
   if (!enabled) return () => {}
-  const refresh = () => calendar.events().catch(() => {})
+  let retry = null, stopped = false
+  const refresh = async () => {
+    await calendar.events().catch(() => {})
+    if (stopped || retry || !calendar.health?.().refreshFailed) return
+    retry = setRetry(() => { retry = null; void refresh() }, retryMs)
+    retry.unref?.()
+  }
   void refresh()
   const timer = setTimer(refresh, intervalMs)
   timer.unref?.()
-  return () => { clearTimer(timer); calendar.stop?.() }
+  return () => { stopped = true; clearTimer(timer); if (retry) clearRetry(retry); calendar.stop?.() }
 }

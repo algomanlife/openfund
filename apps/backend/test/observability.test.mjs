@@ -36,6 +36,15 @@ test('snapshot reports engine lag and feed staleness and raises alerts past the 
   assert.ok(metricsSnapshot({ now }).alerts.includes('payment_recovery_failures'))
 })
 
+test('a calendar feed without a success for an hour raises an alert long before sales stop', () => {
+  resetForTests()
+  const feed = ageMs => ({ configured: true, ageMs, lastSuccessfulAt: null, refreshFailed: true })
+  assert.deepEqual(metricsSnapshot({ calendar: feed(59 * 60_000) }).alerts, [])
+  assert.deepEqual(metricsSnapshot({ calendar: feed(61 * 60_000) }).alerts, ['news_calendar_stale'])
+  assert.deepEqual(metricsSnapshot({ calendar: feed(null) }).alerts, ['news_calendar_stale'], 'never retrieved')
+  assert.deepEqual(metricsSnapshot({ calendar: null }).alerts, [], 'no refresh in this process')
+})
+
 test('the metrics endpoint requires the admin token', async () => {
   process.env.ADMIN_API_TOKEN = 'observability-test-token-0123456789'
   const app = express()

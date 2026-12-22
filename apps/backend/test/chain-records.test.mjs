@@ -110,12 +110,14 @@ before(async () => {
     { env: { ...process.env, DATABASE_URL: url.href, FOOTPRINT_DATABASE_URL: url.href }, stdio: ['ignore', 'ignore', 'inherit'] })
   pool = new pg.Pool({ connectionString: url.href })
 })
+/* no FORCE: pool.end() resolves before its sessions are gone, and killing one fails the
+   file. A plain DROP DATABASE waits for them (up to 5 s). */
 after(async () => {
   if (!pool) return
   await pool.end()
   const drop = new pg.Client({ connectionString: dbUrl })
   await drop.connect()
-  try { await drop.query(`DROP DATABASE IF EXISTS "${isolatedDb}" WITH (FORCE)`) } finally { await drop.end() }
+  try { await drop.query(`DROP DATABASE IF EXISTS "${isolatedDb}"`) } finally { await drop.end() }
 })
 
 async function fixture({ free = true, controlled = false } = {}) {

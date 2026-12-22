@@ -23,8 +23,9 @@ import {
 const HOUR = 3_600_000
 /** the one rule-calendar source (ADR 0079); mirrors news-coverage.js */
 export const RULE_SOURCE = 'Forex Factory (automatic)'
-/** last automatic retrieval must be this recent for news-dependent plans to be sold (refresh runs every 15 min) */
-export const NEWS_CALENDAR_MAX_AGE_MINUTES = 60
+/** last automatic retrieval must be this recent for news-dependent plans to be sold (ADR 0089: one
+    day; a retrieval covers the whole week, and the rules check their own coverage at trade time) */
+export const NEWS_CALENDAR_MAX_AGE_MINUTES = 1440
 const maxAgeMs = env => {
   const v = Number(env?.NEWS_CALENDAR_MAX_AGE_MINUTES)
   return (Number.isFinite(v) && v >= 15 && v <= 1440 ? v : NEWS_CALENDAR_MAX_AGE_MINUTES) * 60_000

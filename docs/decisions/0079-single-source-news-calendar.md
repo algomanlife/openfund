@@ -4,6 +4,8 @@
 - Amends: [ADR 0074](0074-news-rule-calendar.md) (the operator import and the
   seven-day sales horizon are superseded; identity, revisions and High-only
   restriction stay).
+- Amended by: [ADR 0089](0089-news-calendar-outage-sales-limit.md) (default sales
+  limit one day instead of 60 minutes).
 
 ## Context
 

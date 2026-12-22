@@ -146,9 +146,10 @@ async function readJson(response) {
 }
 
 export class InformationalCalendar {
-  constructor({ pool, url = null, production = false, fetch: fetcher = globalThis.fetch, now = Date.now, log = console }) {
+  constructor({ pool, url = null, production = false, fetch: fetcher = globalThis.fetch, now = Date.now, log = console, attempts = 2 }) {
     this.pool = pool
     this.log = log
+    this.attempts = attempts /* requests per refresh pass */
     this.url = calendarProviderUrl(url, production)
     this.key = this.url ? hash(this.url) : null
     this.fetcher = fetcher
@@ -205,14 +206,14 @@ export class InformationalCalendar {
 
   async refresh() {
     this.lastAttempt = this.now()
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < this.attempts; attempt++) {
       let response
       try { response = await this.fetcher(this.url, { redirect: 'error', signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json' } }) }
-      catch (error) { if (attempt === 0) continue; throw error }
+      catch (error) { if (attempt + 1 < this.attempts) continue; throw error }
       if (!response.ok) {
         await response.body?.cancel()
         // Access restrictions stop immediately; no challenge solving or fallback scraping.
-        if (attempt === 0 && (response.status === 429 || response.status >= 500)) continue
+        if (attempt + 1 < this.attempts && (response.status === 429 || response.status >= 500)) continue
         throw fail('calendar_provider_unavailable')
       }
       const incoming = normalizeCalendarSnapshot(await readJson(response), this.now())

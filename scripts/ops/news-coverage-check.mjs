@@ -11,7 +11,7 @@
  *
  * Semantics (ADR 0079): the automatic Forex Factory retrieval is the only
  * rule-calendar source. Paid plans sell while that feed is fresh (last
- * retrieval within NEWS_CALENDAR_MAX_AGE_MINUTES, default 60); enforcement
+ * retrieval within NEWS_CALENDAR_MAX_AGE_MINUTES, default 1440, ADR 0089); enforcement
  * uses the coverage the retrieval proved. This reports today's coverage and
  * the last retrieval age (no 7-day horizon).
  *

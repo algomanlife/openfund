@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Challenge sales no longer stop when the economic calendar feed fails for a few hours ([#529](https://github.com/algomanlife/openfund/issues/529), [ADR 0089](docs/decisions/0089-news-calendar-outage-sales-limit.md)): news-rule plans sell while the last retrieval is at most one day old instead of 60 minutes. A failed refresh is retried after five and a half minutes instead of at once and then after 15, and the operations metrics raise `news_calendar_stale` after 60 minutes. Trading rules and news windows are unchanged.
+- The service status tests run in their own database, so the live status monitor of the CI server can no longer fail the retention test. Suites with a disposable database drop it without `FORCE`, which could kill a session that was still closing and fail the file.
 - Repository review fixes (issues #529 to #542, by Claude):
   - a resting order is checked against the weekend, holding and news rules again when it would fill, and is rejected instead of filling into a breach ([#530](https://github.com/algomanlife/openfund/issues/530)); an order whose contract terms no longer apply is rejected instead of failing every engine pass ([#531](https://github.com/algomanlife/openfund/issues/531));
   - failed economic calendar refreshes are logged with their reason ([#529](https://github.com/algomanlife/openfund/issues/529));
