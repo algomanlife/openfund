@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Backend dependency updates: viem 2.58.14, ws 8.23.4, express-rate-limit 8.7.6 and ESLint 10.17.0 (#526); the upstream registry records the new versions.
 - Repository tooling updates: markdownlint-cli2 0.25.0 and Playwright 1.66.1 (#525).
 
 ## v0.15.8 — 2026-12-20
