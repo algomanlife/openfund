@@ -174,11 +174,15 @@ export function rankRows(rows) {
 
 /** At the start: provision every verified registration (idempotent). */
 export async function provisionAtStart(pool, { now = Date.now() } = {}) {
-  const { rows: due } = await pool.query(`SELECT * FROM tournaments WHERE status='registration' AND starts_at <= to_timestamp($1 / 1000.0)`, [now])
+  const { rows: due } = await pool.query(`SELECT * FROM tournaments t WHERE starts_at <= to_timestamp($1 / 1000.0) AND (status='registration'
+      /* accounts that failed at the start are retried while the competition runs */
+      OR (status='live' AND ends_at > to_timestamp($1 / 1000.0) AND EXISTS (SELECT 1 FROM tournament_registrations r
+            WHERE r.tournament_id=t.id AND r.status='registered' AND r.challenge_id IS NULL)))`, [now])
   let provisioned = 0
   for (const t of due) {
     const { rows: [plan] } = await pool.query('SELECT id, configuration FROM challenge_plans WHERE slug=$1', [TOURNAMENT_PLAN_SLUG])
     const regs = (await pool.query(`SELECT * FROM tournament_registrations WHERE tournament_id=$1 AND status='registered' AND challenge_id IS NULL`, [t.id])).rows
+    let failed = 0, created = 0
     for (const reg of regs) {
       const client = await pool.connect()
       try {
@@ -197,9 +201,17 @@ export async function provisionAtStart(pool, { now = Date.now() } = {}) {
         await ChallengeService.event(client, challenge.id, 'tournament_account_provisioned', { tournament: t.slug, registrationId: reg.id })
         await notify(client, { userId: locked.user_id, kind: 'tournament_started', payload: { tournament: t.slug, challengeId: challenge.id }, dedupeKey: `tournament_started:${reg.id}` })
         await client.query('COMMIT')
-        provisioned++
-      } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
+        created++
+      } catch (e) {
+        /* one broken registration must not hold back everyone after it */
+        await client.query('ROLLBACK').catch(() => {})
+        failed++
+        console.error(`[tournament] ${t.slug}: registration ${reg.id} not provisioned:`, e.message)
+      } finally { client.release() }
     }
+    provisioned += created
+    /* nothing could be provisioned: a general fault, so stay in registration and retry */
+    if (failed && !created) continue
     await pool.query(`UPDATE tournaments SET status='live', updated_at=now() WHERE id=$1 AND status='registration'`, [t.id])
   }
   return provisioned

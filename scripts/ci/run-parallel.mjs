@@ -12,6 +12,7 @@
  * CLI:  node scripts/ci/run-parallel.mjs [--timeout-minutes N] \
  *         label cmd arg... +++ label ENV=VALUE cmd arg... +++ ...
  * Leading KEY=VALUE tokens after the label are environment overrides. */
+import { pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import readline from 'node:readline';
 
@@ -57,7 +58,7 @@ export async function runParallel(jobs, { cwd = process.cwd(), env: baseEnv = pr
   return results;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   let timeoutMinutes = 0;
   if (argv[0] === '--timeout-minutes') { timeoutMinutes = Number(argv[1]); argv.splice(0, 2); }

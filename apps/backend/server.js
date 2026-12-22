@@ -53,6 +53,7 @@ import { supportRoutes, supportAdminRoutes, supportInboxRoutes } from './support
 import { notificationRoutes, registerNotificationAdapter, startNotificationRelay } from './notifications.js'
 import { createTelegramApi, telegramConfig, telegramRoutes, startTelegram, telegramNotificationAdapter } from './telegram.js'
 import { operationsAdminRoutes } from './admin-operations.js'
+import { guardPool } from './pool-errors.js'
 import { requestContext, log, errorFields, poolHealth, checkDatabase } from './logger.js'
 import { recordFailure, recordSuccess, finishWatcherPass } from './observability.js'
 import { rewardRoutes, rewardAdminRoutes } from './rewards.js'
@@ -103,14 +104,14 @@ const testMode = !cfg.prod && process.env.SIM_TEST_MODE === '1' && testDatabase
 
 /* One global region (ADR 0071). Unset OPENFUND_ROLES = every role. */
 const region = regionConfig(process.env)
-const pool = new pg.Pool({ connectionString: cfg.dbUrl })
+const pool = guardPool(new pg.Pool({ connectionString: cfg.dbUrl }), 'api')
 /* fence: never serve a database claimed for another region */
 await assertDatabaseRegion(pool, region.region)
 const releaseCommit = () => releaseDiagnostics().commit
 /* dedicated connections for the engine monitoring loop (SL/TP, liquidation,
    pending orders, risk sweeps): the loop is serial, so 3 covers its deepest
    nesting; it keeps risk processing out of the API pool's queue */
-const loopPool = new pg.Pool({ connectionString: cfg.dbUrl, max: 3 })
+const loopPool = guardPool(new pg.Pool({ connectionString: cfg.dbUrl, max: 3 }), 'engine-loop')
 /* Conduct clock. Production keeps ConductService's default real clock, so the
    daily close, weekend and news restrictions are unchanged. Only test mode
    (SIM_TEST_MODE + test database) gets a pinnable clock, so browser suites

@@ -17,7 +17,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runParallel } from './run-parallel.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -51,7 +51,7 @@ function option(argv, name) {
   return i >= 0 ? argv[i + 1] : undefined;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   const started = Date.now();
   const step = (label, args, env = {}) => {

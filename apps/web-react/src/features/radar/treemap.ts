@@ -78,3 +78,12 @@ export function stableOrder<T>(items: T[], key: (t: T) => string, value: (t: T) 
 /** Diverging colour weight in [-1, 1] for a value on a symmetric ±range scale. */
 export const colourWeight = (v: number | null | undefined, range: number) =>
   v == null || !Number.isFinite(v) || range <= 0 ? null : Math.max(-1, Math.min(1, v / range))
+
+/** Font size at which a one-line label fits a tile, or null when even the
+ *  smallest readable size is too wide (the tile then hides its label; the
+ *  name stays in the tooltip and for screen readers). Widths are estimated
+ *  from the widest usual glyphs, so the label never touches the edge. */
+export function fitLabel(text: string, width: number, max: number, min = 9, em = 0.76): number | null {
+  const size = Math.min(max, (width - 6) / Math.max(1, text.length * em))
+  return size >= min ? Math.floor(size * 10) / 10 : null
+}

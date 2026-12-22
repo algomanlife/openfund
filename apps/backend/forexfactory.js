@@ -16,7 +16,7 @@ export function forexFactoryCalendar({ pool, env = process.env, execute = run, n
   let initialized = false, retrieved = null
   const controller = new AbortController()
   const calendar = new InformationalCalendar({
-    pool, url: 'https://www.forexfactory.com/calendar', production: true, now,
+    pool, url: 'https://www.forexfactory.com/calendar', production: true, now, log,
     fetch: async () => {
       // First load requests history too. Subsequent passes revise the recent
       // window while persisted older observations remain available.

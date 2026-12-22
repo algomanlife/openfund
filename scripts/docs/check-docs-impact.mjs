@@ -13,6 +13,7 @@
  *
  *   node scripts/docs/check-docs-impact.mjs <changed-files.txt>
  *   env: PR_BODY (description), PR_AUTHOR (login) */
+import { pathToFileURL } from 'node:url'
 import fs from 'node:fs'
 
 const TESTS = f => /(^|\/)(test|tests|__tests__|e2e|fixtures)\/|\.(test|spec)\.[cm]?[jt]sx?$/.test(f) || /^e2e\//.test(f)
@@ -67,7 +68,7 @@ export function check(files, { body = '', author = '' } = {}) {
   return { ok: problems.length === 0, problems }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const list = process.argv[2]
   if (!list || !fs.existsSync(list)) { console.log('docs-impact: no changed-file list (not a pull request); nothing to check.'); process.exit(0) }
   const files = fs.readFileSync(list, 'utf8').split('\n').map(s => s.trim()).filter(Boolean)

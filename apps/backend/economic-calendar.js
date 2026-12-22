@@ -146,8 +146,9 @@ async function readJson(response) {
 }
 
 export class InformationalCalendar {
-  constructor({ pool, url = null, production = false, fetch: fetcher = globalThis.fetch, now = Date.now }) {
+  constructor({ pool, url = null, production = false, fetch: fetcher = globalThis.fetch, now = Date.now, log = console }) {
     this.pool = pool
+    this.log = log
     this.url = calendarProviderUrl(url, production)
     this.key = this.url ? hash(this.url) : null
     this.fetcher = fetcher
@@ -221,6 +222,14 @@ export class InformationalCalendar {
     }
   }
 
+  /** One line per failed pass: the reason and how old the last success is.
+      A child process error carries its own stderr, which names the HTTP status. */
+  reportFailure(error) {
+    const reason = String(error?.stderr || error?.message || error).trim().replace(/\s+/g, ' ').slice(-600)
+    const ageMinutes = this.fetchedAt === null ? null : Math.round((this.now() - this.fetchedAt) / 60_000)
+    this.log.error(`[economic-calendar] refresh failed: ${reason} (last success ${ageMinutes === null ? 'never' : `${ageMinutes} min ago`}; plans with a news rule cannot be sold while it is too old)`)
+  }
+
   async events(query = {}) {
     const filters = calendarFilters(query, this.now())
     if (!this.url) return this.view(filters)
@@ -229,7 +238,7 @@ export class InformationalCalendar {
         try {
           await this.restore()
           if ((!this.snapshot || this.now() - this.fetchedAt >= TTL) && (this.lastAttempt === null || this.now() - this.lastAttempt >= TTL)) await this.refresh()
-        } catch { this.providerFailed = true; this.lastAttempt = this.now() }
+        } catch (error) { this.providerFailed = true; this.lastAttempt = this.now(); this.reportFailure(error) }
       })().finally(() => { this.pending = null })
     }
     await this.pending

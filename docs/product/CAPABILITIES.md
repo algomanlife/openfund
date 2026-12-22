@@ -8,7 +8,7 @@ Home offers product entry points. Markets supports discovery, search, filtering 
 
 ## Practice execution
 
-Authenticated Prop users receive one Free Trial with 100,000 virtual USD for new accounts; existing virtual-DAI ledger history is preserved. Server-side orders, positions and ledger events persist across browser restarts. Market, limit and stop workflows, protection edits, cancellation, partial closes and liquidation monitoring use the simulation's documented pricing and fee policy. See [Prop Trading](../trading/PROP.md).
+Authenticated Prop users receive one Free Trial with 100,000 virtual USD for new accounts; existing virtual-DAI ledger history is preserved. Server-side orders, positions and ledger events persist across browser restarts. Market, limit and stop workflows, protection edits, cancellation, partial closes and liquidation monitoring use the simulation's documented pricing and fee policy. See [Prop Trading](../trading/PROP.md). A resting limit or stop order is checked against the weekend, holding and news rules again when it would fill; if a rule blocks it, the order is rejected with that reason instead of filling into a breach.
 
 Challenge catalog entries and account records exist. PR #41 implements server-priced orders, gated receipt verification, atomic challenge-record provisioning, purchase/payment history and invoices. The approved receiver must be configured; DePay is optional and disabled by default. A purchased challenge remains read-only: provisioning is not evaluation or funded-capital delivery. Withdrawal create/history/cancel actions record requests, not payout settlement or an operator review interface. [Payment boundaries](../decisions/0009-challenge-purchases-and-payment-verification.md).
 

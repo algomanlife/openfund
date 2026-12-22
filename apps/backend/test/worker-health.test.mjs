@@ -110,3 +110,12 @@ test('configured watcher coverage excludes retired keys and requires every first
   rows[1].last_success_at = new Date()
   assert.equal((await health()).state, 'running')
 })
+
+test('a guarded pool survives a lost idle connection', async () => {
+  const { EventEmitter } = await import('node:events')
+  const { guardPool } = await import('../pool-errors.js')
+  const lines = []
+  const pool = guardPool(new EventEmitter(), 'api', { error: (...a) => lines.push(a.join(' ')) })
+  pool.emit('error', new Error('terminating connection')) /* throws without a listener */
+  assert.match(lines[0], /\[pg:api\].*terminating connection/)
+})

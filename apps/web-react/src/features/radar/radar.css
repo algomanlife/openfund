@@ -109,10 +109,10 @@ html[data-theme=light] .of-heatmap { --hm-up: #5fcf9a; --hm-up-deep: #b2e4ca; --
 .of-hm-tile { position: absolute; display: grid; place-content: center; gap: 1px; padding: 3px; border: 0; border-radius: 4px; color: #f4faf6; font: inherit; text-align: center; cursor: pointer; overflow: hidden;
   transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease, background-color .5s ease, transform .15s ease, box-shadow .15s ease; }
 html[data-theme=light] .of-hm-tile { color: #0e1d15; }
-.of-hm-tile b { font-size: clamp(.72rem, 1.15vw, 1rem); line-height: 1.15; letter-spacing: .2px; }
+.of-hm-tile b { font-size: min(clamp(.72rem, 1.15vw, 1rem), var(--hm-fit, 1rem)); white-space: nowrap; line-height: 1.15; letter-spacing: .2px; }
 .of-hm-tile span { font-size: .72rem; opacity: .92; font-variant-numeric: tabular-nums; }
 .of-hm-tile small { font-size: .66rem; opacity: .75; font-variant-numeric: tabular-nums; }
-.of-hm-tile.is-compact b { font-size: .68rem; }
+.of-hm-tile.is-compact b { font-size: min(.68rem, var(--hm-fit, 1rem)); }
 .of-hm-tile:hover, .of-hm-tile:focus-visible, .of-hm-tile.is-selected { transform: scale(1.015); z-index: 2; box-shadow: 0 6px 18px #0007, 0 0 0 2px var(--of-text); }
 .of-hm-more { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--of-panel) 70%, var(--of-line)) 0 6px, var(--of-panel) 6px 12px); color: var(--of-text); cursor: zoom-in; border: 1px dashed var(--of-line); }
 .of-hm-tip { position: absolute; z-index: 5; display: grid; gap: 3px; min-inline-size: 180px; padding: 9px 11px; border: 1px solid var(--of-line); border-radius: 9px; background: color-mix(in srgb, var(--of-bg) 92%, transparent); box-shadow: 0 10px 30px #0008; font-size: .78rem; color: var(--of-muted); pointer-events: none; animation: of-hm-fade .12s ease-out; }
@@ -189,7 +189,7 @@ html[data-theme=light] .of-heatmap .of-hm-tile, html[data-theme=light] .of-heatm
 html[data-theme=light] .of-heatmap .of-hm-tile :is(b, span, small) { text-shadow: none; }
 .of-heatmap .of-hm-tile { border-radius: 6px; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
 .of-heatmap .of-hm-tile:hover { filter: brightness(1.12); }
-.of-heatmap .of-hm-tile.is-compact b { font-size: .66rem; letter-spacing: 0; }
+.of-heatmap .of-hm-tile.is-compact b { font-size: min(.66rem, var(--hm-fit, 1rem)); letter-spacing: 0; }
 /* a group header never loses its title: it ellipsises, the count stays */
 .of-heatmap .of-hm-ghead { border-radius: 6px 6px 0 0; padding-inline: 10px; }
 .of-heatmap .of-hm-ghead > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }

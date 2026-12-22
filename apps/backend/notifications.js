@@ -66,6 +66,10 @@ const EVENT_KINDS = {
   account_provisioned: 'purchase_paid',
 }
 
+const RELAY_BATCH = 500
+/* longer than any transaction that records a challenge event */
+const RELAY_OVERLAP_SECONDS = 600
+
 /** One relay pass: translate new recorded challenge events into
  * notifications. Reads only `challenge_events` + the cursor row. */
 export async function relayChallengeEvents(pool, { adapters = [] } = {}) {
@@ -86,8 +90,8 @@ export async function relayChallengeEvents(pool, { adapters = [] } = {}) {
         WHERE e.id > $1
           AND (e.kind IN ('passed','violation','expired','stage_passed') OR (e.kind = 'account_provisioned' AND o.id IS NOT NULL))
           AND NOT coalesce(c.rules_snapshot ? 'controlledTest', false)
-        ORDER BY e.id LIMIT 500`, [cursor.last_event])
-    let last = cursor.last_event
+          AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.dedupe_key = 'challenge_event:' || e.id)
+        ORDER BY e.id LIMIT ${RELAY_BATCH}`, [cursor.last_event])
     for (const event of events) {
       await notify(client, {
         userId: event.user_id,
@@ -97,10 +101,16 @@ export async function relayChallengeEvents(pool, { adapters = [] } = {}) {
         dedupeKey: `challenge_event:${event.id}`,
         adapters,
       })
-      last = event.id
     }
-    const { rows: [tip] } = await client.query(`SELECT coalesce(max(id),0) AS id FROM challenge_events`)
-    last = Math.max(last, events.length ? last : Number(tip.id))
+    /* Ids are taken at insert and become visible at commit, so a lower id can
+       appear after a higher one. The cursor therefore stays behind recent
+       events; the overlap is re-read and already relayed events are excluded. */
+    const { rows: [tip] } = await client.query(
+      `SELECT coalesce(max(id),0) AS id FROM challenge_events WHERE id > $1 AND ts < now() - make_interval(secs => $2)`,
+      [cursor.last_event, RELAY_OVERLAP_SECONDS])
+    const settled = Math.max(Number(cursor.last_event), Number(tip.id))
+    /* a full batch may leave older events unread: never pass the last one read */
+    const last = events.length === RELAY_BATCH ? Math.min(settled, Number(events.at(-1).id)) : settled
     await client.query(`UPDATE notification_relay_state SET last_event=$1, updated_at=now() WHERE relay='challenge_events'`, [last])
     await client.query('COMMIT')
     return events.length

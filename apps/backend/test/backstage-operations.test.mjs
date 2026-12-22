@@ -220,6 +220,24 @@ test('N1 notifications dedupe, challenge-event relay and read receipts', async (
   assert.equal((await call('GET', '/notifications', {})).status, 401)
 })
 
+test('N1 the relay delivers an event that commits after a later one', async () => {
+  const insert = `INSERT INTO challenge_events (challenge_id, kind, detail) VALUES ($1,'expired','{}'::jsonb) RETURNING id`
+  const slow = await pool.connect()
+  let early, late
+  try {
+    await slow.query('BEGIN')
+    early = (await slow.query(insert, [challengeId])).rows[0].id
+    late = (await pool.query(insert, [challengeId])).rows[0].id
+    assert.ok(Number(early) < Number(late))
+    await relayChallengeEvents(pool)
+    await slow.query('COMMIT')
+  } finally { slow.release() }
+  await relayChallengeEvents(pool)
+  await relayChallengeEvents(pool)
+  const { rows } = await pool.query('SELECT dedupe_key FROM notifications WHERE dedupe_key = ANY($1)', [[early, late].map(id => `challenge_event:${id}`)])
+  assert.equal(rows.length, 2, 'both events are delivered, once each')
+})
+
 test('N2 notification pagination preserves timestamp ties and cursor ownership', async () => {
   const ids = Array.from({ length: 61 }, () => crypto.randomUUID())
   let foreign

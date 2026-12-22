@@ -18,6 +18,7 @@
  *
  *   node scripts/ops/cms-public-read-check.mjs [origin]      (default $CMS_CHECK_ORIGIN or https://openfi.cloud)
  * Exit 0: every read is live. Exit 1: drift, with one line per failing read. */
+import { pathToFileURL } from 'node:url'
 
 const I = (c, q) => ({ collection: c, path: `/cms/items/${c}?${q}` })
 const T = 'translations.language_code'
@@ -83,7 +84,7 @@ export async function checkPublicReads({ origin, fetchImpl = fetch, reads = PUBL
   return { origin, checked: reads.length, failures }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const origin = process.argv[2] || process.env.CMS_CHECK_ORIGIN || 'https://openfi.cloud'
   if (!/^https:\/\/[^/]+\/?$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(origin)) { console.error('origin must be an https site origin (or http on loopback)'); process.exit(2) }
   const { checked, failures } = await checkPublicReads({ origin })

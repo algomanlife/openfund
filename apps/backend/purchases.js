@@ -384,9 +384,17 @@ export async function provisionOrderTx(client, { order, userId = order.user_id, 
        VALUES ($1,$2,'OF-' || to_char(now(),'YYYY') || '-' || lpad(nextval('invoice_number_seq')::text,6,'0'),$3) RETURNING id, number`,
       [orderId, userId, order.price_usd])).rows[0]
 
+    /* informational only: the savepoint keeps a failure from aborting the
+       provisioning transaction (a swallowed error would turn COMMIT into ROLLBACK) */
+    await client.query('SAVEPOINT provisioned_event')
     await client.query(
       `INSERT INTO trading_events (account_id, kind, detail) SELECT id,'challenge_provisioned',$2 FROM demo_accounts WHERE user_id=$1 AND account_type='free_demo'`,
-      [userId, JSON.stringify({ challengeId: challenge.id, orderId, source })]).catch(() => {})
+      [userId, JSON.stringify({ challengeId: challenge.id, orderId, source })])
+      .then(() => client.query('RELEASE SAVEPOINT provisioned_event'))
+      .catch(async error => {
+        console.error('[purchases] provisioned event not recorded', error.message)
+        await client.query('ROLLBACK TO SAVEPOINT provisioned_event')
+      })
 
     return { invoiceId: invoice.id, invoiceNumber: invoice.number, challengeId: challenge.id, zeroPayment }
 }

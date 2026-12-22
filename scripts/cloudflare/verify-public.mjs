@@ -3,6 +3,7 @@
  * node scripts/cloudflare/verify-public.mjs [--retired-aliases]
  * Retired aliases require owner-applied DNS/TLS/301 changes (ADR 0071).
  * This script never changes infrastructure or follows redirects. */
+import { pathToFileURL } from 'node:url'
 import https from 'node:https'
 import tls from 'node:tls'
 
@@ -77,4 +78,4 @@ async function main() {
   console.log(failed ? `${failed} failure(s)` : 'domain policy verified')
   process.exit(failed ? 1 : 0)
 }
-if (import.meta.url === `file://${process.argv[1]}`) main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main()
