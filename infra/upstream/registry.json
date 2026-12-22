@@ -503,7 +503,7 @@
       "official_source": "https://github.com/websockets/ws",
       "license": "MIT",
       "installed": {
-        "version": "8.23.1",
+        "version": "8.23.4",
         "lockfile": "apps/backend/package-lock.json",
         "package": "ws"
       },
@@ -526,7 +526,7 @@
       },
       "compatibility": {
         "status": "current",
-        "evidence": "PR #284: ws 8.23.1 patch update; current-head market-data and backend Actions acceptance required."
+        "evidence": "PR #526 (Dependabot): ws 8.23.4 patch update; registry synchronized; current-head market-data and backend Actions acceptance required."
       },
       "last_upgrade": "see lockfile history",
       "tests": [
@@ -543,7 +543,7 @@
       "official_source": "https://github.com/wevm/viem",
       "license": "MIT",
       "installed": {
-        "version": "2.58.10",
+        "version": "2.58.14",
         "lockfile": "apps/backend/package-lock.json",
         "package": "viem"
       },
@@ -567,7 +567,7 @@
       },
       "compatibility": {
         "status": "candidate-unreviewed",
-        "evidence": "PR #275 updates the backend lockfile to 2.58.8; Codex synchronized the registry; current-head SIWE and purchase CI required before merge."
+        "evidence": "PR #526 (Dependabot) updates the backend lockfile to viem 2.58.14, a patch release; registry synchronized; current-head backend Actions acceptance required before merge."
       },
       "last_upgrade": "see lockfile history",
       "tests": [
