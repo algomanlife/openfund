@@ -38,8 +38,9 @@ can be checked. Start with the [documentation index](docs/README.md).
   evaluates every rule from a frozen snapshot.
 - **One professional terminal.** Prop accounts trade in one workspace: Vela
   charts with Openfund Pine indicators, order panel with risk preview,
-  positions, portfolio and a trade journal. Perpetual is inactive: hidden
-  from users and read-only in the code.
+  positions, portfolio and a trade journal, with a searchable settings panel,
+  six themes and a favorites strip. Perpetual is inactive: hidden from users
+  and read-only in the code.
 - **Our own prices: Open Oracle.** Openfund aggregates Gains, Hyperliquid,
   GMX, dYdX and Lighter into one composite price per market and executes the demo only on
   fresh prices whose sources agree; the website and terminal read prices,
@@ -127,7 +128,7 @@ per-capability evidence is in the feature register below.
 <!-- features -->
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/candles.svg" width="26" height="26" alt="candles icon" />&nbsp;<b><a href="docs/trading/TERMINAL.md">Trading workspace</a></b><ul><li>Dashboard, accounts, balances and challenge progress; a standing buy-challenge card and an account panel with copyable identity</li><li>Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates</li><li>Market, limit and stop orders with risk preview</li><li>Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks</li><li>Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market</li><li>Funding and Details tabs with hourly funding history and 400-day retention</li><li>Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events</li><li>Terminal guide with recorded walkthroughs</li><li>FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)</li><li>Telegram notifications from the inbox or the header button: trade cards with the Arbiscan link of the on-chain record, SL/TP set, changed and hit, near-fail warnings, every inbox notification and an account dashboard (/status, /positions) in eight languages (ADR 0088; in progress, off until the bot is configured)</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/notebook.svg" width="26" height="26" alt="notebook icon" />&nbsp;<b><a href="docs/trading/JOURNAL_METRICS.md">Journal and analytics</a></b><ul><li>Daily journal, notebook, playbooks and missed trades</li><li>Net PnL, win rate, profit factor, drawdown</li><li>Edge Score v2 and calendar performance</li><li>Account-scoped notes with multipart JSON backups</li><li>Errors in plain Persian or English sentences, never raw API codes</li><li>Account cards with the balance path, win rate, drawdown, trading days and days left from each account's own record</li></ul></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/candles.svg" width="26" height="26" alt="candles icon" />&nbsp;<b><a href="docs/trading/TERMINAL.md">Trading workspace</a></b><ul><li>Dashboard, accounts, balances and challenge progress; a standing buy-challenge card and an account panel with copyable identity</li><li>Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates</li><li>Market, limit and stop orders with risk preview</li><li>Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks</li><li>Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market</li><li>Funding and Details tabs with hourly funding history and 400-day retention</li><li>Forex Factory economic news on the website and existing terminal News tab; eight locales, persistent historical/upcoming events</li><li>Terminal guide with recorded walkthroughs</li><li>FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)</li><li>Telegram notifications from the inbox or the header button: trade cards with the Arbiscan link of the on-chain record, SL/TP set, changed and hit, near-fail warnings, every inbox notification and an account dashboard (/status, /positions) in eight languages (ADR 0088; in progress, active only where the bot is configured)</li><li>Searchable settings panel (layout, chart, order book, trade confirmation) and six themes, including Black, Retrowave, Terminal and a color-vision-deficiency palette</li><li>Favorites strip: starred markets with live prices in the market bar, saved with a signed-in wallet</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/notebook.svg" width="26" height="26" alt="notebook icon" />&nbsp;<b><a href="docs/trading/JOURNAL_METRICS.md">Journal and analytics</a></b><ul><li>Daily journal, notebook, playbooks and missed trades</li><li>Net PnL, win rate, profit factor, drawdown</li><li>Edge Score v2 and calendar performance</li><li>Account-scoped notes with multipart JSON backups</li><li>Errors in plain Persian or English sentences, never raw API codes</li><li>Account cards with the balance path, win rate, drawdown, trading days and days left from each account's own record</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/layers.svg" width="26" height="26" alt="layers icon" />&nbsp;<b><a href="docs/trading/INDICATORS.md">Charts and Pine indicators</a></b><ul><li>Vela charts with the official Pine addon</li><li>Open Algo V5, Price Action Concepts, Smart Money Concepts</li><li>Original Pine sources run in a worker</li><li>Settings scoped by product and wallet</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/footprint.svg" width="26" height="26" alt="footprint icon" />&nbsp;<b><a href="docs/integrations/FOOTPRINT.md">Hybrid Footprint</a></b><ul><li>Bid/ask ladder and profiles</li><li>Volume and delta profiles, absolute delta</li><li>POC, value area and imbalances</li><li>Open Oracle candles stay unchanged</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/radar.svg" width="26" height="26" alt="radar icon" />&nbsp;<b><a href="docs/integrations/HYPERLIQUID_RADAR.md">Trade Radar</a></b><ul><li>Live large-trade tape from $10K to $1M</li><li>Leaderboards and long/short positioning</li><li>Whale positions and wallet profiles</li><li>Stale data is marked, never hidden</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/heatmap.svg" width="26" height="26" alt="heatmap icon" />&nbsp;<b><a href="docs/integrations/OPEN_ORACLE.md">Market Heatmap</a></b><ul><li>Every Openfund market priced by Open Oracle</li><li>Area by 24h volume or open interest</li><li>Color by 24h change or hourly funding</li><li>Drill-down, search and proportional +N tiles</li><li>Jump from a tile into the chart</li></ul></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/assets/readme/icons/calculator.svg" width="26" height="26" alt="calculator icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Tools Center</a></b><ul><li>Position size, leverage/margin, liquidation</li><li>Perp PnL, funding rate, risk/reward</li><li>Risk of ruin, prop drawdown, consistency rule</li><li>Journal analyzer in the browser</li></ul></td><td width="50%" valign="top"><img src="docs/assets/readme/icons/school.svg" width="26" height="26" alt="school icon" />&nbsp;<b><a href="docs/website/WEBSITE_EXPANSION.md">Learning center</a></b><ul><li>Learning paths and lessons, each path with an animated mark</li><li>Searchable glossary</li><li>FAQ hub, rulebook and whitepaper</li><li>Tools link to the matching lessons</li></ul></td></tr>
@@ -203,31 +204,43 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Website — gateway — Persian desktop | Website — gateway — English phone |
 | --- | --- |
-| ![Persian Openfund gateway with the solar-system hero and three actions (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.15.1/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.15.1 610e5a2)" width="260" /> |
+| ![Persian Openfund gateway with the solar-system hero and the four product tiles (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/gateway/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.15.8/gateway/en-dark-390.png" alt="English Openfund gateway on a 390 px phone (v0.15.8 908146a)" width="260" /> |
 
 | Website — Arabic (Dastkhat Arabic) | Website — Persian (Dastkhat), light |
 | --- | --- |
-| ![Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/challenges/ar-dark-1440.png) | ![Persian challenges page in Dastkhat, light theme (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/challenges/fa-light-1440.png) |
+| ![Arabic challenges page over the solar scene (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/challenges/ar-dark-1440.png) | ![Persian challenges page over the solar scene, light theme (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/challenges/fa-light-1440.png) |
+
+| Prop plans — Persian plan picker | Prop plans — English plan picker, light |
+| --- | --- |
+| ![Persian challenge plan picker with account sizes, rules and the one-time fee (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/plans/fa-dark-1440.png) | ![English challenge plan picker with account sizes, rules and the one-time fee, light theme (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/plans/en-light-1440.png) |
 
 | Web Terminal — English | Web Terminal — Persian, light |
 | --- | --- |
-| ![English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/prop-terminal/fa-light-1440.png) |
+| ![English Prop trade workspace on Open Oracle prices with the settings gear and favorites strip, no account (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/prop-terminal/en-dark-1440.png) | ![Persian Prop trade workspace in Dastkhat, light theme (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/prop-terminal/fa-light-1440.png) |
 
-| Prop plans — Persian plan cards | Prop plans — English phone |
+| Open product family — Open Chart | Open product family — Open Bot page |
 | --- | --- |
-| ![Persian Prop dashboard with Standard, One-phase and Instant plan cards, Free Trial and Buy (disposable test wallet, no account) (v0.9.4 4c54371)](docs/assets/screenshots/v0.9.4/prop-dashboard/fa-dark-1440.png) | <img src="docs/assets/screenshots/v0.9.4/prop-dashboard/en-light-390.png" alt="English plan cards on a 390 px phone, light theme (disposable test wallet) (v0.9.4 4c54371)" width="260" /> |
+| ![Open Chart with a BTC/USD symbol tab on Open Oracle data, no sign-up (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/open-chart/en-dark-1440.png) | ![English Open Bot product page (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/open-bot/en-dark-1440.png) |
+
+| Open product family and tools — Open Trade page (Persian) | Open product family and tools — Tools Center, light |
+| --- | --- |
+| ![Persian Open Trade product page (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/open-trade/fa-dark-1440.png) | ![English Tools Center with ten calculators, light theme (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/tools/en-light-1440.png) |
 
 | Market intelligence — Market Heatmap | Market intelligence — Trade Radar |
 | --- | --- |
-| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/radar/fa-dark-1440.png) |
+| ![Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/heatmap/en-dark-1440.png) | ![Persian Trade Radar with live Hyperliquid trades (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/radar/fa-dark-1440.png) |
 
 | Trust and news — Smart contracts | Trust and news — Economic news (RTL) |
 | --- | --- |
-| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.15.1 610e5a2)](docs/assets/screenshots/v0.15.1/news-calendar/fa-dark-1440.png) |
+| ![Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/smart-contracts/en-dark-1440.png) | ![Persian economic news calendar from the automatic Forex Factory feed (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/news-calendar/fa-dark-1440.png) |
 
-| Backstage — English overview | Backstage — Persian sign-in |
+| Learning and Backstage — Learning Center (Persian) | Learning and Backstage — Backstage Persian sign-in |
 | --- | --- |
-| ![Backstage English overview from the local browser acceptance run (historical, recorded 2026-11-16)](docs/assets/screenshots/backstage-operations/backstage-overview-en.png) | ![Backstage Persian sign-in in Dastkhat, before authentication (historical, recorded 2026-11-20)](docs/assets/screenshots/typography/typography-backstage-fa.png) |
+| ![Persian Learning Center (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/learn/fa-dark-1440.png) | ![Backstage Persian sign-in in Dastkhat, before authentication (v0.15.8 908146a)](docs/assets/screenshots/v0.15.8/backstage-sign-in/fa-dark-1440.png) |
+
+| Backstage — English overview |
+| --- |
+| ![Backstage English overview from the local browser acceptance run (historical, recorded 2026-11-16)](docs/assets/screenshots/backstage-operations/backstage-overview-en.png) |
 
 | Desktop and order flow — Open Trade — four charts | Desktop and order flow — Hybrid Footprint |
 | --- | --- |
@@ -235,7 +248,7 @@ desktop and mobile layouts. Every image has recorded provenance.
 
 | Mobile — Persian terminal | Mobile — English Heatmap, light |
 | --- | --- |
-| <img src="docs/assets/screenshots/v0.15.1/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.15.1 610e5a2)" width="260" /> | <img src="docs/assets/screenshots/v0.15.1/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.15.1 610e5a2)" width="260" /> |
+| <img src="docs/assets/screenshots/v0.15.8/prop-terminal/fa-dark-390.png" alt="Persian mobile Prop terminal at 390 px (v0.15.8 908146a)" width="260" /> | <img src="docs/assets/screenshots/v0.15.8/heatmap/en-light-390.png" alt="English Market Heatmap on a 390 px phone, light theme (v0.15.8 908146a)" width="260" /> |
 
 Curated from [docs/assets/gallery/gallery.json](docs/assets/gallery/gallery.json); provenance per image in the
 [screenshot manifest](docs/assets/screenshots/manifest.json); older capture sets are [archived](docs/reviews/_archive/readme-galleries/README.md).

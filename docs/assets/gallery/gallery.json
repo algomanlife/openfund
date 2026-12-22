@@ -7,18 +7,16 @@
       "items": [
         {
           "label": "Persian desktop",
-          "path": "docs/assets/screenshots/v0.15.1/gateway/fa-dark-1440.png",
-          "alt": "Persian Openfund gateway with the solar-system hero and three actions (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/gateway/fa-dark-1440.png",
+          "alt": "Persian Openfund gateway with the solar-system hero and the four product tiles (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
           "label": "English phone",
-          "path": "docs/assets/screenshots/v0.15.1/gateway/en-dark-390.png",
-          "alt": "English Openfund gateway on a 390 px phone (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "width": 260,
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/gateway/en-dark-390.png",
+          "alt": "English Openfund gateway on a 390 px phone (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb",
+          "width": 260
         }
       ]
     },
@@ -27,17 +25,32 @@
       "items": [
         {
           "label": "Arabic (Dastkhat Arabic)",
-          "path": "docs/assets/screenshots/v0.15.1/challenges/ar-dark-1440.png",
-          "alt": "Arabic challenges page: Arabic in Dastkhat Arabic, digits and Latin in Ubuntu (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/challenges/ar-dark-1440.png",
+          "alt": "Arabic challenges page over the solar scene (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
           "label": "Persian (Dastkhat), light",
-          "path": "docs/assets/screenshots/v0.15.1/challenges/fa-light-1440.png",
-          "alt": "Persian challenges page in Dastkhat, light theme (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/challenges/fa-light-1440.png",
+          "alt": "Persian challenges page over the solar scene, light theme (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        }
+      ]
+    },
+    {
+      "surface": "Prop plans",
+      "items": [
+        {
+          "label": "Persian plan picker",
+          "path": "docs/assets/screenshots/v0.15.8/plans/fa-dark-1440.png",
+          "alt": "Persian challenge plan picker with account sizes, rules and the one-time fee (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        },
+        {
+          "label": "English plan picker, light",
+          "path": "docs/assets/screenshots/v0.15.8/plans/en-light-1440.png",
+          "alt": "English challenge plan picker with account sizes, rules and the one-time fee, light theme (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         }
       ]
     },
@@ -46,37 +59,49 @@
       "items": [
         {
           "label": "English",
-          "path": "docs/assets/screenshots/v0.15.1/prop-terminal/en-dark-1440.png",
-          "alt": "English Prop trade workspace on Open Oracle prices with the leverage ruler, no account (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/prop-terminal/en-dark-1440.png",
+          "alt": "English Prop trade workspace on Open Oracle prices with the settings gear and favorites strip, no account (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
           "label": "Persian, light",
-          "path": "docs/assets/screenshots/v0.15.1/prop-terminal/fa-light-1440.png",
-          "alt": "Persian Prop trade workspace in Dastkhat, light theme (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/prop-terminal/fa-light-1440.png",
+          "alt": "Persian Prop trade workspace in Dastkhat, light theme (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         }
       ]
     },
     {
-      "surface": "Prop plans",
+      "surface": "Open product family",
       "items": [
         {
-          "label": "Persian plan cards",
-          "path": "docs/assets/screenshots/v0.9.4/prop-dashboard/fa-dark-1440.png",
-          "alt": "Persian Prop dashboard with Standard, One-phase and Instant plan cards, Free Trial and Buy (disposable test wallet, no account) (v0.9.4 4c54371)",
-          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
-          "historical": "Captured from v0.9.4 (4c54371); the plan cards need a signed-in disposable test wallet, so they are kept until a wallet-session re-capture"
+          "label": "Open Chart",
+          "path": "docs/assets/screenshots/v0.15.8/open-chart/en-dark-1440.png",
+          "alt": "Open Chart with a BTC/USD symbol tab on Open Oracle data, no sign-up (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
-          "label": "English phone",
-          "path": "docs/assets/screenshots/v0.9.4/prop-dashboard/en-light-390.png",
-          "alt": "English plan cards on a 390 px phone, light theme (disposable test wallet) (v0.9.4 4c54371)",
-          "sourceSha": "4c543715916518d9a11b5a8c25da7aafa56a02c9",
-          "width": 260,
-          "historical": "Captured from v0.9.4 (4c54371); the plan cards need a signed-in disposable test wallet, so they are kept until a wallet-session re-capture"
+          "label": "Open Bot page",
+          "path": "docs/assets/screenshots/v0.15.8/open-bot/en-dark-1440.png",
+          "alt": "English Open Bot product page (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        }
+      ]
+    },
+    {
+      "surface": "Open product family and tools",
+      "items": [
+        {
+          "label": "Open Trade page (Persian)",
+          "path": "docs/assets/screenshots/v0.15.8/open-trade/fa-dark-1440.png",
+          "alt": "Persian Open Trade product page (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        },
+        {
+          "label": "Tools Center, light",
+          "path": "docs/assets/screenshots/v0.15.8/tools/en-light-1440.png",
+          "alt": "English Tools Center with ten calculators, light theme (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         }
       ]
     },
@@ -85,17 +110,15 @@
       "items": [
         {
           "label": "Market Heatmap",
-          "path": "docs/assets/screenshots/v0.15.1/heatmap/en-dark-1440.png",
-          "alt": "Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/heatmap/en-dark-1440.png",
+          "alt": "Market Heatmap on live Open Oracle data grouped by maximum leverage (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
           "label": "Trade Radar",
-          "path": "docs/assets/screenshots/v0.15.1/radar/fa-dark-1440.png",
-          "alt": "Persian Trade Radar with live Hyperliquid trades (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/radar/fa-dark-1440.png",
+          "alt": "Persian Trade Radar with live Hyperliquid trades (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         }
       ]
     },
@@ -104,17 +127,32 @@
       "items": [
         {
           "label": "Smart contracts",
-          "path": "docs/assets/screenshots/v0.15.1/smart-contracts/en-dark-1440.png",
-          "alt": "Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (production, read-only) (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/smart-contracts/en-dark-1440.png",
+          "alt": "Smart contracts page on Arbitrum Sepolia testnet with the deployed certificate and ledger addresses (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         },
         {
           "label": "Economic news (RTL)",
-          "path": "docs/assets/screenshots/v0.15.1/news-calendar/fa-dark-1440.png",
-          "alt": "Persian economic news calendar from the automatic Forex Factory feed (production, read-only) (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/news-calendar/fa-dark-1440.png",
+          "alt": "Persian economic news calendar from the automatic Forex Factory feed (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        }
+      ]
+    },
+    {
+      "surface": "Learning and Backstage",
+      "items": [
+        {
+          "label": "Learning Center (Persian)",
+          "path": "docs/assets/screenshots/v0.15.8/learn/fa-dark-1440.png",
+          "alt": "Persian Learning Center (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
+        },
+        {
+          "label": "Backstage Persian sign-in",
+          "path": "docs/assets/screenshots/v0.15.8/backstage-sign-in/fa-dark-1440.png",
+          "alt": "Backstage Persian sign-in in Dastkhat, before authentication (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb"
         }
       ]
     },
@@ -125,13 +163,7 @@
           "label": "English overview",
           "path": "docs/assets/screenshots/backstage-operations/backstage-overview-en.png",
           "alt": "Backstage English overview from the local browser acceptance run (historical, recorded 2026-11-16)",
-          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
-        },
-        {
-          "label": "Persian sign-in",
-          "path": "docs/assets/screenshots/typography/typography-backstage-fa.png",
-          "alt": "Backstage Persian sign-in in Dastkhat, before authentication (historical, recorded 2026-11-20)",
-          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+          "historical": "Needs a signed-in operator session on a disposable database; kept until it is re-captured."
         }
       ]
     },
@@ -142,13 +174,13 @@
           "label": "Open Trade — four charts",
           "path": "docs/assets/screenshots/open-trade-0.0.2/four-charts.png",
           "alt": "Open Trade 0.0.2 with four independent Vela charts (historical, macOS, recorded 2026-11-15)",
-          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+          "historical": "Desktop capture of Open Trade 0.0.2; kept until the packaged 0.0.4 build is captured."
         },
         {
           "label": "Hybrid Footprint",
           "path": "docs/assets/screenshots/footprint/style-bidAskLadder-1440.png",
           "alt": "Footprint Bid/Ask Ladder beside unchanged chart candles (historical repository capture, before Open Oracle)",
-          "historical": "Historical capture kept until a v0.9.4 re-capture exists; needs owner exemption"
+          "historical": "Kept until Footprint is re-captured with live executed-trade rows."
         }
       ]
     },
@@ -157,19 +189,17 @@
       "items": [
         {
           "label": "Persian terminal",
-          "path": "docs/assets/screenshots/v0.15.1/prop-terminal/fa-dark-390.png",
-          "alt": "Persian mobile Prop terminal at 390 px (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "width": 260,
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/prop-terminal/fa-dark-390.png",
+          "alt": "Persian mobile Prop terminal at 390 px (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb",
+          "width": 260
         },
         {
           "label": "English Heatmap, light",
-          "path": "docs/assets/screenshots/v0.15.1/heatmap/en-light-390.png",
-          "alt": "English Market Heatmap on a 390 px phone, light theme (v0.15.1 610e5a2)",
-          "sourceSha": "610e5a2ee88c048fba87cd178a392fc89775d98c",
-          "width": 260,
-          "historical": "Captured from the previous official platform release."
+          "path": "docs/assets/screenshots/v0.15.8/heatmap/en-light-390.png",
+          "alt": "English Market Heatmap on a 390 px phone, light theme (v0.15.8 908146a)",
+          "sourceSha": "908146a239d03eb0ed8cb5a758675c14f915d2cb",
+          "width": 260
         }
       ]
     }
