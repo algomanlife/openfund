@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README refresh: the gallery shows the v0.15.8 production deployment (gateway, challenges, plan picker, terminal, Open Chart, Open Bot and Open Trade pages, Tools and Learning Centers, heatmap, radar, smart contracts, economic news and Backstage sign-in), and the text covers the terminal settings, themes and favorites strip, the five Open Oracle sources and the released support lookup. The Backstage overview, the Open Trade desktop window and Footprint stay marked as historical captures.
 - Web dependency updates: TypeScript 7.1.2, Vite 8.4.4, viem 2.58.14, TanStack Query 5.108.9, React Router 7.18.8 and React types 19.3.4 (#527); the upstream registry records the new Vite version.
 - Backend dependency updates: viem 2.58.14, ws 8.23.4, express-rate-limit 8.7.6 and ESLint 10.17.0 (#526); the upstream registry records the new versions.
 - Repository tooling updates: markdownlint-cli2 0.25.0 and Playwright 1.66.1 (#525).

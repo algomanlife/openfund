@@ -13,7 +13,7 @@
         "Challenge catalog and published rulebook",
         "Learning center, glossary and FAQ",
         "Certificate verification by serial or QR",
-        "Support lookup by reference (source; unreleased)"
+        "Support lookup by reference, without a wallet"
       ],
       "where": "openfi.cloud",
       "href": "https://openfi.cloud"
@@ -28,7 +28,7 @@
       "highlights": [
         "Vela charts with Openfund Pine indicators and the Vela built-ins",
         "Order panel with a graphical leverage ruler and server risk preview",
-        "Portfolio, journal and certificates"
+        "Portfolio, journal, certificates, favorites strip and six themes"
       ],
       "where": "/:locale/prop/trade",
       "href": "docs/trading/TERMINAL.md"
@@ -161,7 +161,7 @@
       "stateNote": "GLOBAL, since v0.9.0",
       "tagline": "Openfund's own multi-source price aggregation and discovery.",
       "highlights": [
-        "One composite price per market from three independent sources",
+        "One composite price per market from up to five independent sources",
         "Catalog, candles, prices and the virtual order book for the website and terminal",
         "Execution gate: divergent or stale prices never trade",
         "Public /api/oracle REST and SSE feed"
