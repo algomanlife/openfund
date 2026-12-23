@@ -15,6 +15,7 @@ The process for changing any of these is in [Dependency governance](../developme
 | PineTS (Pine Script runtime) | 0.13.1 | AGPL-3.0-only | yes | apps/web-react node_modules/pinets |
 | Gains Network SDK (@gainsnetwork/sdk) | 1.8.10 | MIT | no | vendor/gains-sdk |
 | Gains Network public APIs (market data) | unversioned external service (path /v1) | Service terms of the provider | yes | apps/backend/market-data.js |
+| X API v2 recent search (community news) | unversioned external service (path /2) | X Developer Agreement and Policy | yes | apps/backend/community-news.js |
 | LuxAlgo Trade Journal — journal-core only | @luxalgo/journal-core (see packages-core/package.json) | MIT | yes | third_party/luxalgo-trade-journal/packages-core |
 | Directus (CMS) | 12.7.0 | BSL 1.1 for the Directus core | yes | render.yaml |
 | Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
@@ -96,6 +97,19 @@ The process for changing any of these is in [Dependency governance](../developme
 - **Tests:** apps/backend test:gains; node --test apps/backend/test/market-data-contract.test.mjs; npm run check:gains-live (optional, live); npm run test:charts
 - **Update procedure:** Contract tests on recorded fixtures (apps/backend/test/fixtures/gains) plus the optional live check; see docs/integrations/GAINS_UPGRADE.md.
 - **Risks:** Third-party availability and rate limits. Provider can change payloads without notice.
+
+### X API v2 recent search (community news)
+
+- **Upstream:** https://api.x.com/2/tweets/search/recent
+- **License:** X Developer Agreement and Policy (accepted by the account owner)
+- **Pinned version:** unversioned external service (path /2)
+- **Where:** apps/backend/community-news.js
+- **Vendoring method:** None: runtime HTTPS calls with the owner's bearer token.
+- **Local Openfund modifications:** n/a
+- **Used by the running application:** yes
+- **Tests:** npm --prefix apps/backend run test:community-news; npm run test:browser:community-news
+- **Update procedure:** Read the X API changelog, adjust the query or the normalizer, extend the synthetic fixtures, then compare one real post with the original.
+- **Risks:** Billed per post: the daily limit and the X console limit must both stay set. Terms and fields can change; the first real request is still to be verified by the owner. No X content inside an iframe, and no copy older than 24 hours.
 
 ### LuxAlgo Trade Journal — journal-core only
 

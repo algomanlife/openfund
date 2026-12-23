@@ -5442,5 +5442,15 @@
   "Take profit": "止盈",
   "Remaining": "剩余",
   "Positions, Orders & History": "持仓、订单与历史",
-  "Journal & Analytics": "日志与分析"
+  "Journal & Analytics": "日志与分析",
+  "Community news": "社区动态",
+  "Prominent posts": "热门帖子",
+  "Community news is not available right now.": "社区动态暂时不可用。",
+  "These posts are not up to date. Last received:": "这些帖子不是最新的。上次获取：",
+  "No prominent posts for this market right now.": "该市场暂无热门帖子。",
+  "Third-party views. Not official news or investment advice.": "第三方观点，非官方新闻，也不构成投资建议。",
+  "Views": "浏览",
+  "Likes": "喜欢",
+  "Reposts": "转帖",
+  "Edited": "已编辑"
 }

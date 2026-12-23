@@ -12,6 +12,7 @@ import workspaceStyles from "./workspace.css?raw";
 import calendarStyles from "../news/calendar.css?raw";
 import arrowStyles from "../../ui/dir-arrow.css?raw";
 import { setupWorkspaceLayout } from "./workspaceLayout";
+import { CommunityNews } from "./CommunityNews";
 import symbolLogos from "../open-chart/symbol-logos.json";
 import { fetchCmsTranslations } from "../../cms/client";
 import { normalizeDictionary } from "../../i18n/terminology";
@@ -318,7 +319,8 @@ export function SharedTradingTerminal() {
     frame = useRef<HTMLIFrameElement>(null),
     adapter = useAccountAdapter(product, context),
     session = useSession(),
-    [cms, setCms] = useState<any>(undefined);
+    [cms, setCms] = useState<any>(undefined),
+    [workspace, setWorkspace] = useState<Document | null>(null);
   /* Chart workspace identity (legacy/chart-workspace.js): the signed-in
      session's user id, or null for a guest. It is published BEFORE the
      terminal document renders and is part of the iframe key, so login,
@@ -454,9 +456,11 @@ export function SharedTradingTerminal() {
           w?.postMessage({type: "openfund-display", locale, theme: document.documentElement.dataset.theme || "dark"}, location.origin);
           w?.postMessage({type: "openfund-layout", layout}, location.origin);
           if (frame.current?.contentDocument) setupWorkspaceLayout(frame.current.contentDocument);
+          setWorkspace(frame.current?.contentDocument ?? null);
           if (w) w.dispatchEvent(new (w as any).Event("of-trading-ready"));
         }}
       />
+      <CommunityNews frame={frame} workspace={workspace} locale={locale} />
     </>
   );
 }

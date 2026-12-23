@@ -5756,5 +5756,15 @@
   "Stop loss": "Stop-Loss",
   "Take profit": "Take-Profit",
   "Positions, Orders & History": "Positionen, Orders und Verlauf",
-  "Journal & Analytics": "Journal und Analysen"
+  "Journal & Analytics": "Journal und Analysen",
+  "Community news": "Community-News",
+  "Prominent posts": "Beliebte Beiträge",
+  "Community news is not available right now.": "Community-News sind gerade nicht verfügbar.",
+  "These posts are not up to date. Last received:": "Diese Beiträge sind nicht aktuell. Zuletzt empfangen:",
+  "No prominent posts for this market right now.": "Derzeit keine beliebten Beiträge zu diesem Markt.",
+  "Third-party views. Not official news or investment advice.": "Meinungen Dritter. Keine offiziellen Nachrichten und keine Anlageberatung.",
+  "Views": "Aufrufe",
+  "Likes": "Likes",
+  "Reposts": "Reposts",
+  "Edited": "Bearbeitet"
 }

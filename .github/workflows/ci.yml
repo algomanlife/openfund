@@ -451,6 +451,13 @@ jobs:
           TEST_FRONTEND_URL: http://localhost:8080
           OUTPUT_DIR: output/playwright/terminal-funding
         run: npm run test:browser:terminal-funding
+      - name: Terminal community news (covered markets only, posts outside the frame, dialogs, stale, empty and unavailable states, RTL, phone)
+        if: matrix.part == 'terminal'
+        working-directory: .
+        env:
+          TEST_FRONTEND_URL: http://localhost:8080
+          OUTPUT_DIR: output/playwright/community-news
+        run: npm run test:browser:community-news
       - name: Home hero trader journey (stages, flip, funded metal, mobile, reduced motion)
         if: matrix.part == 'pages-2'
         working-directory: .

@@ -96,3 +96,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0087 — Open Oracle: reviewed symbol aliases for forex and metals](0087-open-oracle-forex-and-metal-symbol-aliases.md)
 - [0088 — Telegram notification channel](0088-telegram-notification-channel.md)
 - [0089 — A calendar outage of hours does not stop challenge sales](0089-news-calendar-outage-sales-limit.md)
+- [0090 — Community news from X in the terminal](0090-community-news-from-x.md)

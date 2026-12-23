@@ -5442,5 +5442,15 @@
   "Take profit": "Тейк-профит",
   "Remaining": "Осталось",
   "Positions, Orders & History": "Позиции, ордера и история",
-  "Journal & Analytics": "Журнал и аналитика"
+  "Journal & Analytics": "Журнал и аналитика",
+  "Community news": "Новости сообщества",
+  "Prominent posts": "Популярные посты",
+  "Community news is not available right now.": "Новости сообщества сейчас недоступны.",
+  "These posts are not up to date. Last received:": "Эти посты устарели. Последнее получение:",
+  "No prominent posts for this market right now.": "Сейчас нет популярных постов об этом рынке.",
+  "Third-party views. Not official news or investment advice.": "Мнения третьих лиц. Не официальные новости и не инвестиционная рекомендация.",
+  "Views": "Просмотры",
+  "Likes": "Лайки",
+  "Reposts": "Репосты",
+  "Edited": "Изменено"
 }

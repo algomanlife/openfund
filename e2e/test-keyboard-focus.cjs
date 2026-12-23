@@ -13,6 +13,10 @@ const STOPS = 200 /* upper bound; a pass ends when focus wraps to its first stop
 let failures = 0
 const check = (ok, label, detail = '') => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'} ${label}${ok ? '' : ' — ' + detail}`) }
 
+/* wait for the state itself, not a fixed time: a busy machine may draw the
+   dialog or return focus later, and only a state that never comes is a failure */
+const reached = (page, state, arg) => page.waitForFunction(state, arg, { timeout: 5000 }).then(() => true, () => false)
+
 async function focusInfo(page) {
   return page.evaluate(() => {
     const el = document.activeElement
@@ -65,19 +69,24 @@ async function focusInfo(page) {
     /* the site menu: opens with Enter, closes with Escape, focus returns to the trigger */
     const menu = page.locator('.openfund-header .menu').first()
     if (await menu.count() && await menu.isVisible()) {
-      await menu.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300)
+      await menu.focus(); await page.keyboard.press('Enter')
+      const trigger = await menu.elementHandle()
+      await reached(page, el => el.getAttribute('aria-expanded') === 'true', trigger)
       const opened = await menu.getAttribute('aria-expanded')
-      await page.keyboard.press('Escape'); await page.waitForTimeout(300)
+      await page.keyboard.press('Escape')
+      await reached(page, el => el.getAttribute('aria-expanded') === 'false' && el === document.activeElement, trigger)
       const closed = await menu.getAttribute('aria-expanded'), back = await menu.evaluate(el => el === document.activeElement)
       check(opened === 'true' && closed === 'false' && back, `${path}: menu opens with Enter, closes with Escape, focus returns`, `opened=${opened} closed=${closed} focusBack=${back}`)
     }
     /* site search: a dialog opened from the keyboard closes with Escape and returns focus */
     const search = page.locator('.of-search-trigger').first()
     if (await search.count() && await search.isVisible()) {
-      await search.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400)
-      const dialog = await page.evaluate(() => Boolean(document.querySelector('[role=dialog]:not([hidden]), dialog[open]')))
-      const inside = await page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog],dialog')))
-      await page.keyboard.press('Escape'); await page.waitForTimeout(400)
+      await search.focus(); await page.keyboard.press('Enter')
+      const trigger = await search.elementHandle()
+      const dialog = await reached(page, () => Boolean(document.querySelector('[role=dialog]:not([hidden]), dialog[open]')))
+      const inside = await reached(page, () => Boolean(document.activeElement?.closest('[role=dialog],dialog')))
+      await page.keyboard.press('Escape')
+      await reached(page, el => el === document.activeElement && el.getAttribute('aria-expanded') === 'false', trigger)
       const back = await search.evaluate(el => el === document.activeElement)
       const expanded = await search.getAttribute('aria-expanded')
       check(dialog && inside && back, `${path}: search dialog takes focus, closes with Escape, focus returns`, `dialog=${dialog} focusInside=${inside} focusBack=${back}`)

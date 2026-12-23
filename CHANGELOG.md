@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Community news in the terminal ([ADR 0090](docs/decisions/0090-community-news-from-x.md)): a Community tab beside Book and Trades shows prominent X posts about the selected market, for forex, commodities, stocks, BTC and ETH. Third-party views, separate from the official economic calendar. Off until the owner sets `X_BEARER_TOKEN`; `X_DAILY_POSTS` caps the daily cost.
 - Terminal favorites strip: in Persian and Arabic the starred markets sit at the left end of the market bar, beside More stats; left-to-right languages are unchanged.
 - Persian and Arabic text uses Dastkhat in every interface language. The language names in the terminal settings (English, Spanish, French, German, Russian and Chinese) and several captions on the Arabic site and the Persian contact map, apps and governance pages fell back to the system font. A test now rejects a stylesheet stack that names Ubuntu without Dastkhat.
 - Prop dashboard redesign in the terminal (`/:locale/prop/dashboard`). One account header (name, status, size, stage, short id with copy, one main action) replaces the repeated headings and links; one strip shows balance, equity, realized and unrealized PnL.

@@ -1879,6 +1879,19 @@ CREATE TABLE IF NOT EXISTS informational_calendar_cache (
   fetched_at timestamptz NOT NULL
 );
 
+-- ADR 0090: short-lived copies of public X posts per market topic, and the
+-- posts billed per UTC day. Copies are deleted before they are 24 hours old.
+CREATE TABLE IF NOT EXISTS community_news_cache (
+  topic        text PRIMARY KEY CHECK (char_length(topic) BETWEEN 3 AND 40),
+  posts        jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(posts) = 'array'),
+  fetched_at   timestamptz,
+  attempted_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS community_news_usage (
+  day   date PRIMARY KEY,
+  posts integer NOT NULL CHECK (posts >= 0)
+);
+
 CREATE TABLE IF NOT EXISTS economic_calendar_coverage (
   id           bigserial PRIMARY KEY,
   source       text NOT NULL CHECK (char_length(source) BETWEEN 2 AND 80),

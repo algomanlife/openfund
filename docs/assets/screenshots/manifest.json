@@ -7860,6 +7860,32 @@
       "capturedAt": "2026-12-23T09:03:37.039323+00:00",
       "state": "Terminal settings, Appearance: Persian and Arabic language names in Dastkhat inside the English interface",
       "sha256": "9d4d6bba0f817bcf3b7689f9dfd650d167e73aef08353cf772c0d566f56c98f7"
+    },
+    {
+      "file": "terminal-community-news/fa-light.png",
+      "route": "/fa/prop/trade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Signed-out visitor on a local SIM_TEST_MODE server; no wallet",
+      "source": "Local production build, cropped to the market-data panel at 2x. The three posts are placeholders marked SAMPLE, supplied by the browser test; no X content is shown.",
+      "capturedAt": "2026-12-23T09:16:51.129801+00:00",
+      "state": "Community tab for XAU/USD, fa, light",
+      "sha256": "0e41568ee9461e4277de0a1605ad4d456add542de3e6523140418ae7df34d6da"
+    },
+    {
+      "file": "terminal-community-news/en-dark.png",
+      "route": "/en/prop/trade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Signed-out visitor on a local SIM_TEST_MODE server; no wallet",
+      "source": "Local production build, cropped to the market-data panel at 2x. The three posts are placeholders marked SAMPLE, supplied by the browser test; no X content is shown.",
+      "capturedAt": "2026-12-23T09:16:51.129983+00:00",
+      "state": "Community tab for XAU/USD, en, dark",
+      "sha256": "5f77932254450bdff0dd4d610f8af329e28c3efe578050c857c6e7414419e698"
     }
   ],
   "finalIntegration": {
