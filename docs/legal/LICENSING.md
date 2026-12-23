@@ -21,7 +21,7 @@ The integration runner `scripts/calendar/forexfactory.py` is GPL-3.0-only and
 runs in a separate Python interpreter, exchanging JSON data with the backend.
 No scraper Python is bundled into the browser. Source, license and runner
 are included in the application payload. The interpreter dependencies are
-python-dateutil 2.8.2 (BSD-3-Clause/Apache-2.0) and six 1.17.0 (MIT).
+python-dateutil 2.9.0.post0 (BSD-3-Clause/Apache-2.0) and six 1.17.0 (MIT).
 Retain their installed license files in distributions. Provider selection is
 already authorized; no further provider-selection approval is required.
 Software licenses and Forex Factory data terms remain different obligations.
@@ -104,10 +104,10 @@ manifest or embedded font metadata, not inferred from neighbours.
 | --- | --- | --- | --- | --- | --- |
 | Openfund application and packages (`apps/`, `packages/openfund-charts`, `-footprint`, `-gains-adapter`, `cms-client`, `scripts/`, `e2e/`, `infra/`) | First party | **None selected (all rights reserved)** | — | — | Owner decision pending ([decision](LICENSE_DECISION.md)) |
 | Docs and brand (`docs/`, `brand/` logos) | First party | None selected; logo is a trademark | — | — | Owner decision pending |
-| Vela 0.10.19 (`vendor/vela`) | LuxAlgo | Apache-2.0 + NOTICE | Patched (see [registry](../integrations/UPSTREAM_REGISTRY.md)) | LICENSE, NOTICE, modified-file notices, visible "Vela" attribution with link | Met |
-| PineTS 0.13.1, Vela-pinets 0.3.5 | LuxAlgo (npm) | AGPL-3.0-only | Worker patched by `build-charts.mjs` | Corresponding Source, section 13 offer | License texts shipped; offer form and combined-work scope **open** ([PineTS](PINETS.md)) |
+| Vela 0.11.5 (`vendor/vela`) | LuxAlgo | Apache-2.0 + NOTICE | Patched (see [registry](../integrations/UPSTREAM_REGISTRY.md)) | LICENSE, NOTICE, modified-file notices, visible "Vela" attribution with link | Met |
+| PineTS 0.13.2, Vela-pinets 0.3.7 | LuxAlgo (npm) | AGPL-3.0-only | Worker patched by `build-charts.mjs` | Corresponding Source, section 13 offer | License texts shipped; offer form and combined-work scope **open** ([PineTS](PINETS.md)) |
 | MetaMask SDK 0.33.1 | ConsenSys (npm, via wagmi) | ConsenSys proprietary | None | Prominent notice; non-commercial use (≤ 10,000 MAU) | Notice shipped; commercial-use limit **open** |
-| Reown AppKit 1.8.19, WalletConnect 2.23–2.26 | Reown, Inc. (npm, via wagmi `@walletconnect/ethereum-provider` 2.26.1 override) | Reown / WalletConnect Community License (proprietary) | None | Royalty-free below 500 MAU or Reown's RPC threshold; paid commercial license above; modifications assigned to Reown; terminable | Owner accepted 2026-12-03 (OPS C1); license texts shipped; commercial license needed **above 500 MAU** |
+| Reown AppKit 1.8.19, WalletConnect 2.23–2.26 | Reown, Inc. (npm, via wagmi `@walletconnect/ethereum-provider` 2.26.2 override) | Reown / WalletConnect Community License (proprietary) | None | Royalty-free below 500 MAU or Reown's RPC threshold; paid commercial license above; modifications assigned to Reown; terminable | Owner accepted 2026-12-03 (OPS C1); license texts shipped; commercial license needed **above 500 MAU** |
 | Gains SDK (`vendor/gains-sdk`) | Ingenium Labs | MIT | None; not imported | Keep notice | Met (dormant) |
 | Journal core (`third_party/luxalgo-trade-journal`) | LuxAlgo | MIT | Built `dist/` vendored | Keep notice | Met |
 | Openfund Protocol import (`packages/openfund-protocol`) | mux-protocol | GPL-2.0 (files mostly or-later; 4 `UNLICENSED`) | Renamed | GPL only if distributed | Dormant, not shipped |
