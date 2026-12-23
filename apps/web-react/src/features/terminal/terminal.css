@@ -221,8 +221,7 @@
 .of-terminal .of-account-bar,
 .of-terminal .of-market-toolbar,
 .of-terminal .of-actions,
-.of-terminal .of-calendar-nav,
-.of-terminal .of-quick-links {
+.of-terminal .of-calendar-nav {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -236,8 +235,7 @@
 .of-terminal .of-account-bar select {
   max-width: 420px;
 }
-.of-terminal .of-account-bar a,
-.of-terminal .of-quick-links a {
+.of-terminal .of-account-bar a {
   color: var(--of-mint);
   border: 1px solid var(--of-line);
   padding: 9px 15px;
@@ -1047,7 +1045,6 @@ html[data-theme="light"] body:has(.of-terminal) {
 .of-terminal-compact .of-account-bar{margin:0 0 12px;font-size:12px;gap:10px}
 .of-terminal-compact .of-account-bar h2{margin:0}
 .of-terminal-compact :is(.of-tabs[role=tablist], .of-panel-back){margin:10px 0}
-.of-terminal-compact .of-tabs a{padding:5px 0}
 .of-terminal-compact .of-empty{padding:28px 16px;border-radius:2px}
 .of-terminal-compact .of-session-error{position:absolute;top:40px;inset-inline-end:12px;max-width:min(480px,90vw);padding:8px;background:var(--of-panel);border:1px solid var(--of-line);z-index:100;white-space:normal;pointer-events:none}
 .of-terminal-compact .of-session-dismiss{pointer-events:auto}
@@ -1070,50 +1067,30 @@ html[data-theme="light"] body:has(.of-terminal) {
 @keyframes of-skeleton{to{background-position:-200% 0}}
 .of-dashboard-loading{display:flex;align-items:center;gap:10px}
 @media (prefers-reduced-motion: reduce){.of-buy-challenge-icon,.of-dashboard-skeleton{animation:none}.of-buy-challenge{transition:none}}
-.of-dashboard-content>.of-metrics{margin:0}
 .of-dashboard-content:only-child{grid-column:1/-1}
-.of-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.of-dashboard-heading h2{margin:2px 0}
-.of-dashboard-heading bdi{font-size:11px;color:var(--of-muted);overflow-wrap:anywhere}
-.of-dashboard-heading a{white-space:nowrap;font-size:12px}
 .of-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .of-dashboard-values{margin:0;font-size:12px}
 .of-dashboard-values>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--of-line)}
 .of-dashboard-values dt{color:var(--of-muted)}
 .of-dashboard-values dd{margin:0;white-space:nowrap}
-.of-dashboard-section-title{display:flex;justify-content:space-between;align-items:start}
 .of-dashboard-content .of-table-wrap{overflow-x:auto}
 .of-dashboard-content .of-panel>p:last-child{margin-bottom:0}
-.of-account-directory.compact .of-account-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.of-account-directory.compact .of-account-card{padding:12px;transform:none}
-.of-account-directory.compact .of-account-card-heading{align-items:start;gap:8px}
-.of-account-directory.compact .of-account-card-heading h3{font-size:13px}
-.of-account-directory.compact .of-account-id{font-size:10px}
-.of-account-directory.compact .of-account-card dl{gap:8px;margin:10px 0}
-.of-account-directory.compact .of-account-card dt{font-size:10px}
-.of-account-directory.compact .of-account-card dd{font-size:13px;margin:2px 0}
-.of-account-directory.compact .of-account-card p,.of-account-directory.compact .of-account-card small{font-size:10px;line-height:1.7}
-.of-account-directory.compact .of-card-action{font-size:11px}
 .of-dashboard-content .of-analytics-grid,.of-dashboard-content .of-journal-lower{gap:12px;margin:12px 0}
 .of-terminal-compact .of-journal-analytics .of-panel{min-height:0}
 .of-terminal-compact .of-journal-analytics .of-panel>svg{max-height:170px}
 .of-terminal-compact .of-calendar-grid>button{min-height:58px}
 .of-dashboard-content .of-analytics-toolbar{padding:10px 0;border-block:1px solid var(--of-line);gap:8px;font-size:11px}
-.of-terminal-compact .of-quick-links{margin:0;font-size:12px}
 @media(max-width:1500px){.of-terminal-compact .of-brand b{position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}}
 @media(max-width:1150px){
   .of-terminal-compact .of-header-account{display:none}
   .of-dashboard-workspace{grid-template-columns:220px minmax(0,1fr)}
-  .of-dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:900px){
   .of-terminal-compact .of-editorial{flex-direction:column}
   .of-dashboard-workspace{grid-template-columns:minmax(0,1fr)}
-  .of-account-directory.compact .of-account-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .of-dashboard-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-  .of-account-directory.compact .of-account-cards{grid-template-columns:minmax(0,1fr)}
   .of-terminal-compact:not(.of-terminal-trading) .of-terminal-main{padding:12px}
   .of-terminal-compact .of-editorial .of-banner{max-width:100%}
 }
@@ -1180,16 +1157,6 @@ html[data-theme="light"]:has(.of-terminal) {
 }
 html[data-theme="light"]:has(.of-terminal) :is(#root,.of-terminal-main) { background:var(--bg); }
 html[data-theme="light"] .of-terminal :is(.of-negative,.negative) { color:#b33f35; }
-
-/* ---- Challenge evaluation panel (v0.3.1) ---- */
-.of-challenge-panel[data-status="passed"] .of-eyebrow { color: var(--pos, #82E7BD); }
-.of-challenge-panel[data-status="failed"], .of-challenge-panel[data-status="expired"] { border-color: var(--neg, #E89483); }
-.of-challenge-progress{font-size:.95em;color:var(--muted,#98A8A0);margin:6px 0}
-.of-challenge-events{margin-top:10px}
-.of-challenge-events summary{cursor:pointer;color:var(--muted,#98A8A0)}
-.of-challenge-events ul{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto}
-.of-challenge-events li{padding:3px 0;border-top:1px solid var(--line,#FFFFFF1E);font-size:.9em}
-.of-challenge-panel .of-dashboard-values div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line,#FFFFFF1E)}
 
 /* Arabic shell: Latin digits from Ubuntu, Arabic letters from Dastkhat Arabic. */
 .of-terminal:lang(ar) { font-family: var(--ds-font-arabic); }
@@ -1402,7 +1369,6 @@ a.of-activity-row:focus-visible { outline: 2px solid var(--of-mint); outline-off
 .of-account-hero em[data-tone="flat"] { color: var(--of-muted); }
 .of-account-card dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px dashed var(--of-line); }
 .of-account-card dd { font-size: 14px; font-weight: 600; }
-.of-account-directory.compact .of-account-card dl { grid-template-columns: 1fr 1fr; }
 .of-card-action { display: inline-flex; align-items: center; gap: 6px; transition: gap .3s cubic-bezier(.34,1.56,.64,1); }
 .of-account-card:hover .of-card-action { gap: 10px; }
 html[data-theme="light"] .of-account-status[data-tone="neg"], html[data-theme="light"] .of-account-hero em[data-tone="neg"] { color: #b33f35; }

@@ -8,7 +8,7 @@
       "icon": "candles",
       "href": "docs/trading/TERMINAL.md",
       "items": [
-        "Dashboard, accounts, balances and challenge progress; a standing buy-challenge card and an account panel with copyable identity",
+        "Dashboard with an equity chart, trading-objective progress, open positions and on-chain records for every account; a standing buy-challenge card and an account panel with copyable identity",
         "Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates",
         "Market, limit and stop orders with risk preview",
         "Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks",

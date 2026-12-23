@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Prop dashboard redesign in the terminal (`/:locale/prop/dashboard`). One account header (name, status, size, stage, short id with copy, one main action) replaces the repeated headings and links; one strip shows balance, equity, realized and unrealized PnL.
+  - New performance card: the recorded balance and equity on one chart, with the target and maximum-loss lines on request, a data table, win rate, profit factor and maximum drawdown.
+  - New trading-objectives card: progress towards the profit target, daily and maximum loss, trading days and the time limit, with a warning from 80% of a limit.
+  - Rule violations, events and on-chain records read as sentences in every locale instead of raw codes and JSON; records show two-decimal amounts and load eight at a time. The accounts rail is compact and swipes on phones.
+  - `.of-tabs` groups style page links as well as buttons, so the account section navigation looks like tabs. The open-terminal link no longer repeats the `account` parameter.
 - Challenge sales no longer stop when the economic calendar feed fails for a few hours ([#529](https://github.com/algomanlife/openfund/issues/529), [ADR 0089](docs/decisions/0089-news-calendar-outage-sales-limit.md)): news-rule plans sell while the last retrieval is at most one day old instead of 60 minutes. A failed refresh is retried after five and a half minutes instead of at once and then after 15, and the operations metrics raise `news_calendar_stale` after 60 minutes. Trading rules and news windows are unchanged.
 - The service status tests run in their own database, so the live status monitor of the CI server can no longer fail the retention test. Suites with a disposable database drop it without `FORCE`, which could kill a session that was still closing and fail the file.
 - Repository review fixes (issues #529 to #542, by Claude):

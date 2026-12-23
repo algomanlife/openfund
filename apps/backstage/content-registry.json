@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5803,
-    "mappedCalls": 2494,
+    "uniqueRecords": 5838,
+    "mappedCalls": 2534,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 58
@@ -1374,13 +1374,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 83,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -2360,7 +2353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 158,
+          "line": 163,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3577,14 +3570,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 62,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 49,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3698,7 +3684,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 97,
+          "line": 98,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3755,7 +3748,7 @@
     {
       "key": "react.04a17b50a3519f20",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "دریافت خلاصه ناموفق بود.",
       "en": "Summary unavailable.",
@@ -3764,8 +3757,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 76,
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 131,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4708,7 +4701,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 109,
+          "line": 90,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5450,15 +5443,8 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 71,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 99,
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5466,6 +5452,13 @@
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
           "line": 192,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 67,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5609,6 +5602,13 @@
           "line": 44,
           "page": "economy",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Accounts.tsx",
+          "line": 275,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
@@ -5764,6 +5764,26 @@
           "page": "migration",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.08325fdb937f4605",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "قیمت تازه در دسترس نیست؛ حدهای ضرر پس از دریافت قیمت به‌روز می‌شوند.",
+      "en": "A fresh price is not available; the loss limits update when it returns.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 58,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -6171,6 +6191,26 @@
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.093986b2f8b65f60",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "حد ضرر",
+      "en": "Stop loss",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 63,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -8353,22 +8393,15 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 70,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
           "line": 318,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8898,6 +8931,26 @@
       ]
     },
     {
+      "key": "react.0f43bc7d09519b69",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حساب فاندشده فعال شد",
+      "en": "Funded account activated",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 35,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.0f58a111a3e70f67",
       "namespace": "react",
       "area": "Global Content",
@@ -9070,7 +9123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 395,
+          "line": 419,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -9421,7 +9474,7 @@
     {
       "key": "react.10a040c8428c1c1a",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "حداقل روز معاملاتی",
       "en": "min trading days",
@@ -9430,8 +9483,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 94,
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 42,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10379,7 +10432,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 304,
+          "line": 326,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10406,7 +10459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 58,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10641,29 +10694,15 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 68,
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 70,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 81,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
+          "line": 67,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10671,6 +10710,13 @@
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
           "line": 189,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12209,26 +12255,6 @@
       ]
     },
     {
-      "key": "react.16033676eb0f025e",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "اکوییتی نباید به زیر",
-      "en": "equity must not fall below",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 84,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.160bc9176e3594b1",
       "namespace": "react",
       "area": "Website",
@@ -12404,6 +12430,26 @@
           "line": 36,
           "page": "economy",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.168f2e8b9a078b45",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ارزیابی ناموفق شد",
+      "en": "Evaluation failed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 32,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -13353,6 +13399,26 @@
       ]
     },
     {
+      "key": "react.18a0fa86818549d2",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "باقی‌مانده",
+      "en": "Remaining",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.18b3ce8f16988def",
       "namespace": "react",
       "area": "Global Content",
@@ -13665,7 +13731,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 387,
+          "line": 411,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -14220,7 +14286,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 91,
+          "line": 78,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14727,7 +14793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 409,
+          "line": 433,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -15518,7 +15584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 404,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -15665,7 +15731,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -16735,6 +16801,26 @@
       ]
     },
     {
+      "key": "react.1fa7d13e493d5df8",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "عملکرد",
+      "en": "Performance",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 130,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1fae2edefa64f6ca",
       "namespace": "react",
       "area": "Global Content",
@@ -17233,6 +17319,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.20a2672b3c02c87f",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ارزیابی قبول شد",
+      "en": "Evaluation passed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 31,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -18012,6 +18118,26 @@
           "line": 36,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.21ea90ccc842a09c",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "مهلت تمدید شد",
+      "en": "Time limit extended",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 35,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -19383,7 +19509,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 161,
+          "line": 166,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -19582,6 +19708,33 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.255e02f4a1af228e",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "حجم",
+      "en": "Size",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 61,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -20173,7 +20326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 62,
+          "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -21375,6 +21528,26 @@
       ]
     },
     {
+      "key": "react.29188d14492c4528",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نزدیک به حد",
+      "en": "Near the limit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.29382aa87136c630",
       "namespace": "react",
       "area": "Global Content",
@@ -21397,7 +21570,7 @@
     {
       "key": "react.2944d533b5faeed9",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "ورود به ترمینال",
       "en": "Open terminal",
@@ -21406,15 +21579,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 72,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 61,
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 40,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -21558,6 +21724,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 62,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -21614,7 +21787,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 50,
+          "line": 94,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -24237,6 +24410,26 @@
       ]
     },
     {
+      "key": "react.2ee3e6da10f42934",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "در مسیر",
+      "en": "On track",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.2ef52e14d51075f8",
       "namespace": "react",
       "area": "Website",
@@ -25778,7 +25971,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 56,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26334,7 +26527,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 106,
+          "line": 107,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26401,21 +26594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 49,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 52,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 65,
+          "line": 89,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26689,7 +26868,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 401,
+          "line": 426,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 106,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26729,7 +26915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 88,
+          "line": 75,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -29561,7 +29747,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 98,
+          "line": 99,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -32840,7 +33026,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 109,
+          "line": 90,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -33240,6 +33426,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/transparency/Transparency.tsx",
           "line": 70,
           "page": "transparency",
@@ -33501,7 +33694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 39,
+          "line": 42,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34154,8 +34347,15 @@
       "validation": "mapped",
       "locations": [
         {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 93,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 135,
+          "line": 115,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34349,7 +34549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 75,
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34844,6 +35044,26 @@
       ]
     },
     {
+      "key": "react.443947b674fd9cf8",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حد",
+      "en": "Limit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 96,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.443a5b36c1ec55d2",
       "namespace": "react",
       "area": "Website",
@@ -35083,7 +35303,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35438,6 +35658,26 @@
       ]
     },
     {
+      "key": "react.45670da7f16297a9",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حداقل روزهای سودده کامل نشد",
+      "en": "Minimum profitable days not met",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 22,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.4571010c609928c2",
       "namespace": "react",
       "area": "Website",
@@ -35734,6 +35974,26 @@
           "line": 311,
           "page": "radar",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.45fa1025f260b5d9",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "ارزش حساب باید بالاتر بماند از",
+      "en": "Equity must stay above",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -36159,7 +36419,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 47,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -37193,26 +37453,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.48aae587fd0c026d",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "فاصله تا هدف:",
-      "en": "Remaining to target:",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 93,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -39013,7 +39253,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 425,
+          "line": 442,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39090,6 +39330,26 @@
           "line": 80,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.4cb1b7485c46c7cc",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "وضعیت حساب به‌روز شد",
+      "en": "Account status updated",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 37,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -39789,7 +40049,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 70,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40279,7 +40539,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 109,
+          "line": 90,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41134,15 +41394,22 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 64,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 78,
+          "line": 99,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 80,
+          "line": 67,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41529,7 +41796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 105,
+          "line": 106,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41609,14 +41876,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 392,
+          "line": 417,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 86,
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 41,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41737,7 +42004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 389,
+          "line": 414,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42033,6 +42300,33 @@
       ]
     },
     {
+      "key": "react.527be33880ca113c",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ارزیابی شروع شد",
+      "en": "Evaluation started",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 30,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 30,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.527ce294afb7335c",
       "namespace": "react",
       "area": "Website",
@@ -42283,6 +42577,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.531792257173217d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "میانگین زیان",
+      "en": "Average loss",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 126,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -42637,6 +42951,26 @@
           "line": 106,
           "page": "economy",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.53f5d8d13fd17113",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نقض‌شده",
+      "en": "Breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -44956,7 +45290,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 53,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45076,7 +45410,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 197,
+          "line": 202,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45190,8 +45524,15 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 79,
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 54,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 22,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45641,6 +45982,33 @@
       ]
     },
     {
+      "key": "react.59c45c0738b45399",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "درخواست پاداش ثبت شد",
+      "en": "Reward requested",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 36,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 36,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.59c573d6187f8a0e",
       "namespace": "react",
       "area": "Website",
@@ -45813,7 +46181,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 51,
+          "line": 52,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -46696,7 +47064,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 329,
+          "line": 351,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -46850,7 +47218,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 78,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -46980,7 +47348,7 @@
     {
       "key": "react.5c628b4d4bc03ba3",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "هدف سود محقق شده است.",
       "en": "Profit target reached.",
@@ -46989,8 +47357,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 92,
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 24,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47438,6 +47806,33 @@
       ]
     },
     {
+      "key": "react.5d128737b6aa2fb3",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حساب ساخته شد",
+      "en": "Account created",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 29,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 29,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.5d1bb1572456149f",
       "namespace": "react",
       "area": "Global Content",
@@ -47557,7 +47952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 52,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47830,13 +48225,6 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 59,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
           "line": 73,
           "page": "terminal",
@@ -47845,10 +48233,17 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 406,
+          "line": 430,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -48748,6 +49143,26 @@
       ]
     },
     {
+      "key": "react.60056fd01e2d5018",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "تعداد اخطارها به حد مجاز رسید",
+      "en": "Strike limit reached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 21,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.601a818e7f1ac6ee",
       "namespace": "react",
       "area": "Website",
@@ -49014,7 +49429,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 395,
+          "line": 420,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49502,7 +49924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 54,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50798,7 +51220,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 136,
+          "line": 116,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -51100,6 +51522,26 @@
       ]
     },
     {
+      "key": "react.6554bde7c7b20ef1",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نمایش جدول داده",
+      "en": "Show data table",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 108,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6559278bcc2e6ca5",
       "namespace": "react",
       "area": "Website",
@@ -51277,6 +51719,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.65be9c46938d6a6c",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "قیمت مارک",
+      "en": "Mark price",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -51723,7 +52185,7 @@
     {
       "key": "react.669d63690dcd35c3",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "مهلت",
       "en": "Time limit",
@@ -51732,8 +52194,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 88,
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 48,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -51944,6 +52406,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 124,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
@@ -52161,7 +52630,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 293,
+          "line": 315,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53277,6 +53746,26 @@
       ]
     },
     {
+      "key": "react.69fca6f7bd8c00a5",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "میانگین سود",
+      "en": "Average win",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 125,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6a0f9c03bbb5f19f",
       "namespace": "react",
       "area": "Global Content",
@@ -53502,15 +53991,15 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 97,
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 261,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 261,
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53722,6 +54211,13 @@
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 37,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -53936,26 +54432,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.6b0186ead8177962",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "مبنای سقف روزانه",
-      "en": "Daily loss basis",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 82,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -54655,18 +55131,18 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 100,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 399,
+          "line": 423,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 73,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -55707,7 +56183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 59,
+          "line": 85,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -56470,26 +56946,6 @@
       ]
     },
     {
-      "key": "react.7068600ee90dce9c",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "قوانین ارزیابی",
-      "en": "Rules of record",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 87,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.707115b325ace793",
       "namespace": "react",
       "area": "Global Content",
@@ -56529,7 +56985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 56,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57192,6 +57648,26 @@
       ]
     },
     {
+      "key": "react.7253056d55981127",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "معامله در بازهٔ ممنوع اخبار",
+      "en": "Trade inside a restricted news window",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 24,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.727559edf1267799",
       "namespace": "react",
       "area": "Website",
@@ -57549,6 +58025,33 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.73a462d1f67c74ff",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "مهلت ارزیابی تمام شد",
+      "en": "The evaluation time limit ended",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -57913,7 +58416,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 101,
+          "line": 102,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57940,7 +58443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 47,
+          "line": 48,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58367,7 +58870,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 301,
+          "line": 323,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59064,7 +59567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59814,26 +60317,6 @@
       ]
     },
     {
-      "key": "react.7878252245b8ebd8",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "نوشتن در ژورنال",
-      "en": "Write in journal",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 113,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.788a3e0c56d4939a",
       "namespace": "react",
       "area": "Global Content",
@@ -60186,7 +60669,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 48,
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -60226,7 +60709,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 102,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -60707,7 +61190,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 53,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -60790,6 +61273,26 @@
           "line": 113,
           "page": "campaign",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7a303cafb07c8a31",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "یکی از قوانین حساب نقض شد",
+      "en": "An account rule was breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 26,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -61281,7 +61784,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 93,
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61324,6 +61827,26 @@
           "line": 100,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7b147dba472dd1c8",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "درخواست تست رایگان",
+      "en": "Free Trial requested",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 28,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -62004,7 +62527,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 426,
+          "line": 450,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -62344,7 +62867,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 81,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -62734,6 +63257,13 @@
           "line": 249,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 66,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -63955,6 +64485,26 @@
       ]
     },
     {
+      "key": "react.8108a3f48418932a",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "یک اخطار ثبت شد",
+      "en": "A strike was recorded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 33,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.8115724b1fb440e9",
       "namespace": "react",
       "area": "Global Content",
@@ -64651,7 +65201,21 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 145,
+          "line": 150,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 66,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 98,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -64664,8 +65228,22 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 78,
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 76,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 83,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 110,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -67303,7 +67881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 211,
+          "line": 212,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -67711,7 +68289,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 45,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -68536,7 +69114,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 153,
+          "line": 158,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -68576,7 +69154,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 386,
+          "line": 410,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -68638,7 +69216,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 63,
+          "line": 73,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69267,7 +69845,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 103,
+          "line": 104,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69428,7 +70006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 45,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71834,7 +72412,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 391,
+          "line": 416,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 127,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -72956,7 +73541,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 50,
+          "line": 51,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -73148,14 +73733,21 @@
     {
       "key": "react.94221b4d1dc2aa3b",
       "namespace": "react",
-      "area": "Website",
+      "area": "User Dashboard",
       "owner": "Content editor",
       "fa": "شروع",
       "en": "Start",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 87,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
           "line": 55,
@@ -75254,7 +75846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 388,
+          "line": 412,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -75850,6 +76442,26 @@
       ]
     },
     {
+      "key": "react.998dfcf1c0fd2577",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "نگه‌داشتن پوزیشن در آخر هفته",
+      "en": "Position held over the weekend",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 23,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.9996997859dfdac6",
       "namespace": "react",
       "area": "Website",
@@ -76012,6 +76624,13 @@
           "line": 199,
           "page": "campaign",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 29,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -76978,7 +77597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 156,
+          "line": 157,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77178,7 +77797,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 64,
+          "line": 74,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 113,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77600,7 +78226,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 384,
+          "line": 408,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -78116,7 +78742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -78210,14 +78836,21 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 394,
+          "line": 419,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 59,
+          "line": 85,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 86,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79257,6 +79890,13 @@
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -79413,7 +80053,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 89,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -80111,26 +80751,6 @@
       ]
     },
     {
-      "key": "react.a2195a1654339fb6",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "آستانهٔ سقف کل",
-      "en": "Max-loss threshold",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 84,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.a219863ef1f9c232",
       "namespace": "react",
       "area": "Website",
@@ -80807,7 +81427,7 @@
     {
       "key": "react.a369fc3143ad2331",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "مشاهدهٔ پورتفولیو",
       "en": "View portfolio",
@@ -80816,15 +81436,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 101,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 113,
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 62,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82223,7 +82836,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 50,
+          "line": 51,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82756,6 +83369,20 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 53,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 36,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/TrialActivation.tsx",
           "line": 134,
@@ -84117,7 +84744,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -86743,7 +87370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 385,
+          "line": 409,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -87932,7 +88559,7 @@
     {
       "key": "react.b17f42d9c9424c29",
       "namespace": "react",
-      "area": "User Dashboard",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "معاملات بسته",
       "en": "Closed trades",
@@ -87941,8 +88568,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 92,
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 122,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -89411,7 +90038,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 95,
+          "line": 96,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -89940,7 +90567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90179,6 +90806,20 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 106,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 57,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -90634,6 +91275,13 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 37,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -90650,7 +91298,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 58,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91152,7 +91800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 55,
+          "line": 56,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91648,7 +92296,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 76,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 110,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91969,7 +92624,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 103,
+          "line": 111,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 112,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92529,7 +93191,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 52,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92811,7 +93473,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 412,
+          "line": 436,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -93774,14 +94436,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 99,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 58,
+          "line": 59,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94488,14 +95150,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 413,
+          "line": 430,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 415,
+          "line": 432,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95617,7 +96279,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 294,
+          "line": 295,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -99140,6 +99802,26 @@
       ]
     },
     {
+      "key": "react.cb24a64e7940c774",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نمایش حدها",
+      "en": "Show limits",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 86,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.cb3ac61d859ba70f",
       "namespace": "react",
       "area": "Website",
@@ -99961,7 +100643,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 96,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -100095,7 +100777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 90,
+          "line": 77,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -100155,14 +100837,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 47,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 100,
+          "line": 50,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101197,7 +101872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 408,
+          "line": 432,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -102548,7 +103223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 51,
+          "line": 52,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102815,7 +103490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 53,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -103589,7 +104264,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104291,7 +104966,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 85,
+          "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104380,7 +105055,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 108,
+          "line": 89,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104902,7 +105577,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 57,
+          "line": 58,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105023,21 +105698,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 70,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 98,
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105318,21 +105986,35 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 96,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 98,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
+          "line": 66,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
           "line": 77,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 67,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 79,
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 84,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105867,7 +106549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 410,
+          "line": 434,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -106135,6 +106817,13 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 84,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/TrialActivation.tsx",
@@ -107195,14 +107884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 288,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 58,
+          "line": 310,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -107672,6 +108354,26 @@
           "line": 32,
           "page": "home",
           "route": "/:locale/home",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.dc53073bbe7e0103",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ریسک باز از حد مجاز گذشت",
+      "en": "Open risk limit breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 19,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -108440,7 +109142,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 312,
+          "line": 334,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108544,6 +109246,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.de22bf5cb5367dce",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نمایش بیشتر",
+      "en": "Show more",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 86,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -108827,7 +109549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 97,
+          "line": 95,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109407,6 +110129,33 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e0519b5b7e93bc5f",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حد ضرر کل نقض شد",
+      "en": "Maximum loss limit breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 16,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -110126,6 +110875,26 @@
       ]
     },
     {
+      "key": "react.e177a50e0339e924",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "پنهان کردن حدها",
+      "en": "Hide limits",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 86,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.e184791e6c5688c8",
       "namespace": "react",
       "area": "Global Content",
@@ -110492,7 +111261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 407,
+          "line": 431,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -110895,6 +111664,26 @@
           "line": 175,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.e2faa20c87ae4854",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "زیان یک ایدهٔ معاملاتی از حد مجاز گذشت",
+      "en": "Trade idea loss limit breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 20,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -111467,7 +112256,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 390,
+          "line": 415,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 123,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111654,7 +112450,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 208,
+          "line": 213,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111678,6 +112474,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e4416958d9bd3a4e",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حد ضرر روزانه نقض شد",
+      "en": "Daily loss limit breached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 15,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -112369,6 +113185,26 @@
       ]
     },
     {
+      "key": "react.e59d2b7f849d442d",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "دورهٔ عدم فعالیت از حد مجاز گذشت",
+      "en": "Inactivity limit reached",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 18,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.e5a740d54a2a7bab",
       "namespace": "react",
       "area": "Website",
@@ -112424,26 +113260,6 @@
           "line": 56,
           "page": "governance",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.e5b1bc8f3db5abff",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "تاریخچهٔ معاملات این چالش در پورتفولیو و ژورنال قابل مشاهده است.",
-      "en": "This challenge's trading history remains available in the portfolio and journal.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 107,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -112801,7 +113617,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 44,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -113390,6 +114206,26 @@
       ]
     },
     {
+      "key": "react.e7d728b3fb939335",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "سرمایهٔ اولیه",
+      "en": "Starting size",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.e7e6422a16ed4914",
       "namespace": "react",
       "area": "Website",
@@ -113763,7 +114599,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 100,
+          "line": 101,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114138,15 +114974,8 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 71,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 99,
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114154,6 +114983,13 @@
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
           "line": 191,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 67,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114787,7 +115623,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 399,
+          "line": 424,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 90,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
+          "line": 109,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115074,7 +115924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 60,
+          "line": 70,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115234,7 +116084,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 122,
+          "line": 129,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116164,26 +117014,6 @@
       ]
     },
     {
-      "key": "react.edcd16a162e4738d",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "بالاترین ارزش ثبت‌شده",
-      "en": "Recorded equity peak",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 85,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.edd25f7edfc5b57e",
       "namespace": "react",
       "area": "Website",
@@ -116216,7 +117046,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 70,
+          "line": 92,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116669,7 +117499,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 87,
+          "line": 74,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116807,6 +117637,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.eecbea8a8f3d9cd4",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ارزیابی لغو شد",
+      "en": "Evaluation cancelled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -117505,6 +118355,26 @@
       ]
     },
     {
+      "key": "react.f01f88af273c2d3d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "بازنشانی هر روز ساعت ۰۰:۰۰ (UTC+3)",
+      "en": "Resets daily at 00:00 (UTC+3)",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 31,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.f021b217a6d3e039",
       "namespace": "react",
       "area": "Website",
@@ -117577,7 +118447,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 155,
+          "line": 156,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -118233,6 +119103,26 @@
       ]
     },
     {
+      "key": "react.f16bb73233c61e54",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "حد سود",
+      "en": "Take profit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 63,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.f16e45b3c1b326dd",
       "namespace": "react",
       "area": "Global Content",
@@ -118799,7 +119689,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 66,
+          "line": 76,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -118866,7 +119756,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 411,
+          "line": 435,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -120003,7 +120893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 46,
+          "line": 47,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -120604,7 +121494,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 393,
+          "line": 417,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -120891,7 +121781,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 104,
+          "line": 105,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -121573,6 +122463,26 @@
       ]
     },
     {
+      "key": "react.f915718ac78a0f7c",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "مرحله قبول شد",
+      "en": "Stage passed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 31,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.f922a36df236145f",
       "namespace": "react",
       "area": "Website",
@@ -122039,7 +122949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-          "line": 61,
+          "line": 71,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -122420,6 +123330,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/terminal/Objectives.tsx",
+          "line": 52,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/whitepaper/blocks.tsx",
           "line": 20,
           "page": "whitepaper",
@@ -122522,7 +123439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
-          "line": 53,
+          "line": 107,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -124238,6 +125155,20 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
+          "line": 62,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
+          "line": 64,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -124481,7 +125412,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 120,
+          "line": 127,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -124612,6 +125543,13 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
+          "line": 94,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/model.ts",
@@ -125813,7 +126751,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 171,
+      "line": 176,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125821,7 +126759,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 231,
+      "line": 250,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -125829,7 +126767,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
-      "line": 79,
+      "line": 83,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "literal-jsx-review",
@@ -126280,7 +127218,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-      "line": 108,
+      "line": 89,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
