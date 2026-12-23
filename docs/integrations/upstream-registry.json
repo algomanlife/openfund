@@ -492,11 +492,11 @@
       "category": "standalone-research",
       "upstream": "https://docs.gains.trade/ ; https://hyperliquid.gitbook.io/hyperliquid-docs/ ; https://docs.gmx.io/ ; https://github.com/microsoft/TypeScript",
       "license": "Provider data and redistribution rights unverified; TypeScript Apache-2.0 (development only)",
-      "version": "GAACP v1; TypeScript 6.0.3",
+      "version": "GAACP v1; TypeScript 7.1.2",
       "pins": [
         {
           "file": "packages/open-oracle/package.json",
-          "pattern": "\"typescript\": \"6\\.0\\.3\""
+          "pattern": "\"typescript\": \"7\\.1\\.2\""
         }
       ],
       "locations": [

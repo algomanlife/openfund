@@ -26,7 +26,7 @@ The process for changing any of these is in [Dependency governance](../developme
 | Repository tooling (Playwright, markdownlint, mermaid, jsdom, js-yaml) | see package.json (playwright is range-pinned; CI caches browsers per lockfile) | MIT/Apache-2.0 family | no | package.json |
 | Open Trade desktop runtime and packager | Electron 45.8.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.2 | Electron MIT | yes | apps/open-trade/ |
 | Dastkhat font (Persian UI face) and Dastkhat Arabic | 1.210 | SIL OFL 1.1, no Reserved Font Name | yes | apps/web-react/public/assets/fonts/dastkhat |
-| Open Oracle research data providers and compiler | GAACP v1; TypeScript 6.0.3 | Provider data and redistribution rights unverified | no | packages/open-oracle/ |
+| Open Oracle research data providers and compiler | GAACP v1; TypeScript 7.1.2 | Provider data and redistribution rights unverified | no | packages/open-oracle/ |
 | Forex Factory calendar scraper | 3fefefd14307df704629b4db85e23275c36c97e3 | GPL-3.0 | yes | third_party/forexfactory-scraper/ |
 
 ## Details
@@ -249,7 +249,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://docs.gains.trade/ ; https://hyperliquid.gitbook.io/hyperliquid-docs/ ; https://docs.gmx.io/ ; https://github.com/microsoft/TypeScript
 - **License:** Provider data and redistribution rights unverified; TypeScript Apache-2.0 (development only)
-- **Pinned version:** GAACP v1; TypeScript 6.0.3
+- **Pinned version:** GAACP v1; TypeScript 7.1.2
 - **Where:** packages/open-oracle/
 - **Vendoring method:** No SDK or provider source vendored; public HTTP reads only. Package-local compiler development dependency.
 - **Local Openfund modifications:** Original isolated protocol implementation; no modifications to provider services or production integrations.
