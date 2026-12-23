@@ -74,7 +74,7 @@
     "express-rate-limit": "^8.7.6",
     "pg": "^8.13.1",
     "qrcode": "1.5.4",
-    "viem": "^2.58.14",
+    "viem": "^2.58.15",
     "ws": "^8.23.4"
   },
   "devDependencies": {

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { root, releasePayloadFiles } from '../lib.mjs';
 import { chainRecordsProblems, CHAIN_RECORDS_COMPONENT, CHAIN_RECORDS_PROMPTED } from '../../../infra/render/chain-records-gate.mjs';
 

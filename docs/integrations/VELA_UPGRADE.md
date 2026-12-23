@@ -1,6 +1,6 @@
 # Vela upgrade protection
 
-Procedure for moving the vendored LuxAlgo Vela, its Pine addon and PineTS to a newer version **without** replacing Openfund's modified chart, branding, indicators or terminal behaviour. Vela is pinned to an exact reviewed version (currently 0.10.19, candidate under review since 2026-11-28).
+Procedure for moving the vendored LuxAlgo Vela, its Pine addon and PineTS to a newer version **without** replacing Openfund's modified chart, branding, indicators or terminal behaviour. Vela is pinned to an exact reviewed version (currently 0.11.5, candidate under review since 2026-12-23).
 
 Inventory of record: [Upstream dependency registry](UPSTREAM_REGISTRY.md). Patches and rollback limits: [Upstream isolation and patch registry](UPSTREAM_DEPENDENCIES.md). Integration description: [Vela chart integration](VELA.md).
 
@@ -82,3 +82,10 @@ The upgrade needs human review before merge, as with every 0.x minor.
 6. New upstream features that Openfund does not use yet: heatmaps (`defineHeatmap`), custom drawing tools (`defineDrawing`), server-time clock correction, Long/Short Position trade progress, label placement for horizontal lines and rays, and a touch fix for Android in-app browsers.
 7. CodeQL alerts reported upstream on 2026-12-08 (docs/security/CODEQL_TRIAGE.md): #2 (`settings-visibility.ts` dash trim) and #13 (`setByPath`) are unchanged in 0.11.2 and stay open. The rgba pattern behind #3 is no longer in `DrawingPainter.ts`; CodeQL on this branch will show whether #3 closes.
 
+## Upgrade to Vela 0.11.5 (2026-12-23)
+
+1. `update-vendor --provider vela --to v0.11.5` proved the vendored tree identical to v0.11.2 plus both registered patches, then stopped on one conflict: OF-VELA-003 in `src/workspace/ChartCell.ts`. Upstream 0.11.3 passes `presetDefault: true` when a study is added from the picker, so a new copy starts from the user's saved default settings.
+2. OF-VELA-003 was ported by hand with the same intent: Openfund studies precede the natives in `libraryRows` and `addFromLibrary`, negative and non-integer indices are rejected, and studies keep their title. `presetDefault` is kept for both Openfund studies and natives. OF-VELA-002 applied unchanged. The candidate was written the way `--apply` writes it. No `LICENSE` or `NOTICE` change.
+3. npm pins: `@luxalgo/vela` 0.11.5, `@luxalgo/vela-pinets` 0.3.7 and `pinets` 0.13.2, which move together. PineTS 0.14.0 is tagged on GitHub but not published to npm; it makes versioned Pine source mandatory by default, so review the Openfund sources before adopting it.
+4. The changelog for 0.11.3 to 0.11.5 lists no breaking change. New behaviour that reaches Openfund users: indicator settings templates, drawing price labels on the scale, saving over a drawing style, a drawing toolbar that wraps on narrow charts, and drawings that no longer cover the axes. Suspend and resume, paged history and bid/ask quotes are host options that Openfund does not use yet.
+5. `verify.mjs --write-manifest` and `build-charts.mjs` rebuilt the vendor manifest, the workspace bundle and the Pine worker. OF-BUILD-001 still anchors and stays required.

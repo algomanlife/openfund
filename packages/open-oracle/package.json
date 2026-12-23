@@ -24,6 +24,6 @@
     "test:socket": "node --test tests/socket.mjs"
   },
   "devDependencies": {
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }

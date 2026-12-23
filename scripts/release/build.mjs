@@ -6,7 +6,7 @@ import { manifest } from './manifest.mjs';
 import { verify } from './verify.mjs';
 import { runParallel, parseJobs } from '../ci/run-parallel.mjs';
 import { coveredByCiOnPr } from './pr-coverage.mjs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { chainRecordsProblems } from '../../infra/render/chain-records-gate.mjs';
 import { runtimeCmsUrl } from '../../apps/backend/runtime-config.js';
 const candidate = process.argv.includes('--candidate');

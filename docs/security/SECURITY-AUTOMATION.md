@@ -11,13 +11,13 @@ repository secret, and every job has read-only `contents` permission.
 | --- | --- | --- | --- |
 | actionlint 1.7.12 | `security.yml` → `workflow-lint` | PR, `main`, weekly | **Blocking**: every finding. Reviewed exceptions live in `.github/actionlint.yaml` (SC2016 for intentional single-quoted JavaScript) |
 | zizmor 1.32.0 | `security.yml` → `workflow-lint` | PR, `main`, weekly | **Blocking** at medium severity and above. Reviewed exceptions are inline `# zizmor: ignore[...]` comments with a reason |
-| Semgrep 1.185.0 (`p/javascript`, `p/nodejsscan`, `p/github-actions`) | `security.yml` → `semgrep` | PR | **Blocking** on new ERROR findings compared with the PR base (`--baseline-commit`). `.semgrepignore` limits the scan to first-party source |
+| Semgrep 1.190.0 (`p/javascript`, `p/nodejsscan`, `p/github-actions`) | `security.yml` → `semgrep` | PR | **Blocking** on new ERROR findings compared with the PR base (`--baseline-commit`). `.semgrepignore` limits the scan to first-party source |
 | Semgrep full scan | `security.yml` → `semgrep` | `main`, weekly, dispatch | Report-only (JSON artifact and step summary) |
-| Trivy 0.76.2, filesystem | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on fixable Critical/High in the shipping lockfiles (`apps/backend`, `apps/backstage`, `apps/web-react`). Dated exceptions live in `.trivyignore` |
-| Trivy 0.76.2, configuration | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on Critical/High misconfigurations in `infra/` and `infrastructure/` |
+| Trivy 0.77.0, filesystem | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on fixable Critical/High in the shipping lockfiles (`apps/backend`, `apps/backstage`, `apps/web-react`). Dated exceptions live in `.trivyignore` |
+| Trivy 0.77.0, configuration | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on Critical/High misconfigurations in `infra/` and `infrastructure/` |
 | Trivy, built edge image | `deploy-liara-iran.yml` → `validate` | PR touching the edge, dispatch | **Blocking** on fixable Critical/High in the built image. Uploads the scan and a CycloneDX SBOM |
 | OSV-Scanner 2.7.1 | `security.yml` → `osv` | PR, `main`, weekly | Report-only (see rollout). A scanner error (exit code > 1) still fails |
-| OWASP ZAP 2.17.0 baseline | `security.yml` → `zap-baseline` | PR, `main`, weekly | **Blocking** for the 14 rules promoted to FAIL in `.zap/rules.tsv` (security headers, cookie flags, information leaks). Other alerts are reported. Runs against a local candidate only, never production |
+| OWASP ZAP 2.17.1 baseline | `security.yml` → `zap-baseline` | PR, `main`, weekly | **Blocking** for the 14 rules promoted to FAIL in `.zap/rules.tsv` (security headers, cookie flags, information leaks). Other alerts are reported. Runs against a local candidate only, never production |
 | Syft 1.57.1 SBOM | `security.yml` → `sbom` | PR, `main`, weekly | CycloneDX per app and dormant package, kept 90 days |
 | Release SBOM | `release.yml` → `package`; `publish.mjs` | Release | **Required**: a CycloneDX SBOM of the extracted release archive, checked by `sbom-check.mjs` and attached to the GitHub Release |
 | Database role isolation and Directus controls | `ci.yml` → `CMS security` | PR, `main`, nightly | **Blocking** ([database roles](DATABASE_ROLES.md)) |

@@ -16,7 +16,7 @@ Every other production package declares a common permissive license (MIT, ISC, A
 | `@ethereumjs/rlp` | 4.0.1 | MPL-2.0 |
 | `@ethereumjs/tx` | 4.2.0 | MPL-2.0 |
 | `@ethereumjs/util` | 8.1.0 | MPL-2.0 |
-| `@luxalgo/vela-pinets` | 0.3.6 | AGPL-3.0-only |
+| `@luxalgo/vela-pinets` | 0.3.7 | AGPL-3.0-only |
 | `@metamask/eth-json-rpc-provider` | 1.0.1 | UNDECLARED (no license field or file in the package) |
 | `@metamask/sdk` | 0.33.1 | LicenseRef-ConsenSys-NonCommercial (see notice) |
 | `@metamask/sdk-communication-layer` | 0.33.1 | LicenseRef-ConsenSys-NonCommercial (see notice) |
@@ -31,17 +31,17 @@ Every other production package declares a common permissive license (MIT, ISC, A
 | `@reown/appkit-utils` | 1.8.19 | SEE LICENSE IN LICENSE.md |
 | `@reown/appkit-wallet` | 1.8.19 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/core` | 2.23.7 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/core` | 2.26.1 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/ethereum-provider` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/core` | 2.26.2 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/ethereum-provider` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/sign-client` | 2.23.7 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/sign-client` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/sign-client` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/types` | 2.23.7 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/types` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/types` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/universal-provider` | 2.23.7 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/universal-provider` | 2.26.1 | SEE LICENSE IN LICENSE.md |
+| `@walletconnect/universal-provider` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/utils` | 2.23.7 | SEE LICENSE IN LICENSE.md |
-| `@walletconnect/utils` | 2.26.1 | SEE LICENSE IN LICENSE.md |
-| `pinets` | 0.13.1 | AGPL-3.0-only |
+| `@walletconnect/utils` | 2.26.2 | SEE LICENSE IN LICENSE.md |
+| `pinets` | 0.13.2 | AGPL-3.0-only |
 | `ua-parser-js` | 2.0.10 | AGPL-3.0-or-later |
 | `webextension-polyfill` | 0.10.0 | MPL-2.0 |
 

@@ -1,8 +1,8 @@
 diff --git a/src/workspace/ChartCell.ts b/src/workspace/ChartCell.ts
-index 83f90bf..0cea6bd 100644
+index 9c4a4c4..9818297 100644
 --- a/src/workspace/ChartCell.ts
 +++ b/src/workspace/ChartCell.ts
-@@ -1527,10 +1527,11 @@ export class ChartCell {
+@@ -1531,10 +1531,11 @@ export class ChartCell {
          return this.nativeCatalog.filter((n) => n.supported).sort((a, b) => collator.compare(a.title, b.title));
      }
  
@@ -16,7 +16,7 @@ index 83f90bf..0cea6bd 100644
              ...this.supportedNatives().map((n) => ({
                  name: n.title,
                  ...nativeAliases(n.type, this.inner?.i18n),
-@@ -1539,7 +1540,6 @@ export class ChartCell {
+@@ -1543,7 +1544,6 @@ export class ChartCell {
                  nativeType: n.type,
                  beta: n.beta,
              })),
@@ -24,7 +24,7 @@ index 83f90bf..0cea6bd 100644
          ];
      }
  
-@@ -1551,15 +1551,18 @@ export class ChartCell {
+@@ -1555,15 +1555,18 @@ export class ChartCell {
          ];
      }
  
@@ -34,25 +34,25 @@ index 83f90bf..0cea6bd 100644
       *  settings dialog), so the caller can close the library picker cleanly. */
      addFromLibrary(index: number): boolean {
          const natives = this.supportedNatives();
--        if (index < natives.length) return this.addNative(natives[index]!.type, { confirmInputs: true });
+-        if (index < natives.length) return this.addNative(natives[index]!.type, { confirmInputs: true, presetDefault: true });
 -        const entry = this.manifest[index - natives.length];
--        if (entry) this.addManifestInstance(entry);
+-        if (entry) this.addManifestInstance(entry, { presetDefault: true });
 -        return false;
 +        if (index < 0 || !Number.isInteger(index)) return false;
 +        if (index < this.manifest.length) {
-+            this.addManifestInstance(this.manifest[index]!);
++            this.addManifestInstance(this.manifest[index]!, { presetDefault: true });
 +            return false;
 +        }
 +        const native = natives[index - this.manifest.length];
-+        return native ? this.addNative(native.type, { confirmInputs: true }) : false;
++        return native ? this.addNative(native.type, { confirmInputs: true, presetDefault: true }) : false;
      }
  
      /** Remove by picker ON-CHART index (native instances precede script instances — mirrors onChartRows). */
-@@ -1823,6 +1826,7 @@ export class ChartCell {
+@@ -1850,6 +1853,7 @@ export class ChartCell {
          try {
              return (
                  this.inner?.addIndicator(entry.script, {
 +                    title: entry.name,
                      ...(id !== undefined ? { id } : {}),
+                     ...(presetDefault ? { presetDefault: true } : {}),
                      ...(entry.language !== undefined ? { language: entry.language } : {}),
-                     ...(values?.inputs ? { inputs: values.inputs } : {}),

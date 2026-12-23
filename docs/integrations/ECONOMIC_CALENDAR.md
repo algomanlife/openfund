@@ -150,7 +150,7 @@ requested ordinary HTML pages returned 200. This supersedes the earlier access
 observation without implying unrestricted future access. See the
 [recorded counts and implementation hashes](../reviews/v0.9.4/forexfactory-real-retrieval.json).
 The local interpreter was Python 3.14.5/dateutil 2.9; CI separately installs the
-pinned dateutil 2.8.2 and verifies actual PostgreSQL cache restart and terminal
+pinned dateutil 2.9.0.post0 and verifies actual PostgreSQL cache restart and terminal
 DOM rendering in all eight locales. No sampled event list is a production feed.
 
 The source includes untimed labels such as `18th-24th`, tentative and all-day
