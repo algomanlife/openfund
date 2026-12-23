@@ -72,6 +72,26 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     assert.ok(keys[0])
     assert.equal(keys[0],keys[1])
     assert.notEqual(keys[1],keys[2])
+    /* a recorded rejection is final: confirming the same request again is a new order */
+    const lastKey=()=>calls.filter(c=>c.url.includes('/trading/order')).at(-1).options.headers['Idempotency-Key']
+    const answer=(status,body)=>{const reply=globalThis.fetch;globalThis.fetch=async(url,options={})=>{calls.push({url,options});globalThis.fetch=reply;return {ok:status<400,status,json:async()=>body}}}
+    const retry={market:'BTC/USD',side:'long',type:'market',collateral:100,leverage:5,sl:null,tp:null}
+    answer(400,{error:'stale_price',order:{status:'rejected'}})
+    assert.deepEqual((await provider.submitAsync(retry)).errors.length,1)
+    const rejected=lastKey()
+    /* a server failure proves nothing about the order, so its key stays */
+    answer(500,{error:'internal'})
+    assert.equal((await provider.submitAsync(retry)).ok,false)
+    const unknown=lastKey();assert.notEqual(unknown,rejected)
+    assert.equal((await provider.submitAsync(retry)).ok,true)
+    assert.equal(lastKey(),unknown)
+    /* a refusal reads as a sentence in the preview too */
+    answer(400,{error:'target_below_mark'})
+    await assert.rejects(()=>provider.previewAsync({...retry,type:'stop',price:1}),e=>!e.message.includes('_'))
+    /* the Orders tab shows the quantity the server sized a tiered order at */
+    state.as_of=2;state.orders=[{id:'o1',market:'XAU/USD',side:'long',order_type:'limit',margin:'1000',leverage:20,target_price:'4000',created_at:0,request_meta:{size:{quantity:'5'}}},{id:'o2',market:'BTC/USD',side:'long',order_type:'limit',margin:'100',leverage:5,target_price:'50000',created_at:0,request_meta:{}}]
+    await provider.submitAsync(retry)
+    assert.deepEqual(provider.state.orders.map(o=>o.size),[5,0.01])
     await act(async()=>root.unmount())
     await assert.rejects(()=>provider.previewAsync(request),/Account context changed/)
   } finally {
@@ -79,6 +99,12 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     dom.window.close();for(const [key,value]of Object.entries(saved)){if(value===undefined)delete globalThis[key];else globalThis[key]=value}
   }
 })
+
+test('CSV cells keep numbers numeric and disarm text formulas',()=>{
+ const {csvCell}=load('../src/features/terminal/model.ts',{useSession:()=>null,backendUrl:()=>''});
+ assert.deepEqual([-50.25,'-50.25',120.5,0,null].map(csvCell),['"-50.25"','"-50.25"','"120.5"','"0"','""']);
+ assert.deepEqual(['=1+1','-2+3','+1','@x','-1e5','a"b'].map(csvCell),['"\'=1+1"','"\'-2+3"','"\'+1"','"\'@x"','"\'-1e5"','"a""b"']);
+});
 
 test('queued account writes preserve the captured account after route selection changes',async()=>{
  const {api}=load('../src/features/terminal/model.ts',{useSession:()=>null,backendUrl:()=> 'http://backend.test'});

@@ -325,6 +325,25 @@ test('per-day aggregation and consistency share', () => {
   close(report.metrics.consistencySharePct, 150 / 200 * 100, 1e-9)
 })
 
+test('one calendar day is one row for every accepted date format, and the consistency share follows', () => {
+  for (const [name, a, b, c, days] of [
+    ['short US dates with a time', '3/1/2026 9:05', '3/1/2026 14:30', '3/13/2026 10:00', ['2026-03-01', '2026-03-13']],
+    ['day-first dates', '1.3.2026 9:05', '01.03.2026 14:30', '13.3.2026 10:00', ['2026-03-01', '2026-03-13']],
+    ['Unix seconds', '1772355600', '1772355700', '1772500000', ['2026-03-01', '2026-03-03']],
+    ['ISO with an offset', '2026-03-01T23:30:00-05:00', '2026-03-01 08:00', '2026-03-13T00:00:00Z', ['2026-03-01', '2026-03-13']],
+    ['month names', 'Mar 1, 2026 09:05', 'Mar 1, 2026 14:30', 'Mar 13, 2026', ['2026-03-01', '2026-03-13']],
+  ]) {
+    const report = analyzeJournal(`date;pnl\n${a};100\n${b};50\n${c};50\n`, 0)
+    assert.deepEqual(report.days.map(d => [d.date, d.pnl, d.trades]), [[days[0], 150, 2], [days[1], 50, 1]], name)
+    close(report.metrics.consistencySharePct, 75)
+    assert.ok(report.metrics.holdingDays > 1, name)
+  }
+  /* 03/04/2026 can be March or April: its own text is kept, without the time */
+  const unsure = analyzeJournal('date,pnl\n03/04/2026 9:05,100\n03/04/2026 14:30,50\n', 0)
+  assert.deepEqual(unsure.days.map(d => [d.date, d.trades]), [['03/04/2026', 2]])
+  assert.equal(unsure.metrics.holdingDays, null)
+})
+
 /* ================= 12. FAQ search ================= */
 test('Persian orthography variants normalize to one form', () => {
   assert.equal(normalizeText('می‌کنی'), normalizeText('میکنی'))

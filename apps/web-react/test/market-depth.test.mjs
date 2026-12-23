@@ -83,3 +83,30 @@ test('with Open Oracle on the origin the book is read from /api/oracle and polle
   assert.ok(a.w.document.querySelector('.of-oracle-badge'));
  }finally{a.close()}
 })
+
+const rowsOf=(w,side)=>[...w.document.querySelectorAll(`#book-${side} .bk-row`)].map(r=>[...r.querySelectorAll('span')].map(x=>x.textContent))
+test('low-priced and forex levels keep the market precision, and grouping sums the levels of a price step',async()=>{
+ const a=await setup();try{
+  const level=(price,size,cumulativeUsd)=>({price,size,sizeUsd:String(Number(price)*size),cumulativeUsd:String(cumulativeUsd)})
+  const show=async(market,precision,data)=>{await a.w.OpenfundDepth.select(market,precision);const s=a.sockets.at(-1);s.onmessage({data:JSON.stringify({channel:'book',market,snapshot:true,seq:1,data:{market,timestamp:Date.now(),...data}})})}
+  const pick=v=>{const g=a.w.document.querySelector('#book-group');g.value=v;g.dispatchEvent(new a.w.Event('change'))}
+  await show('PEPE/USD',8,{markPrice:'0.00000415',asks:[level('0.00000416',1000000,4.16),level('0.00000417',2000000,12.5)],bids:[level('0.00000414',1000000,4.14),level('0.00000413',2000000,12.4)]})
+  assert.deepEqual(rowsOf(a.w,'asks').map(r=>r[0]),['0.00000417','0.00000416'])
+  assert.deepEqual(rowsOf(a.w,'bids').map(r=>r[0]),['0.00000414','0.00000413'])
+  assert.equal(a.w.document.querySelector('#book-mid-price').textContent,'0.00000415')
+  assert.ok(a.w.document.querySelector('#book-spread').textContent.endsWith('0.00000002'))
+  assert.equal(rowsOf(a.w,'asks')[0][1],'2,000,000','a size is not written with price decimals')
+  pick('10')
+  assert.deepEqual(rowsOf(a.w,'asks'),[['0.0000042','3,000,000','3,000,000']],'asks round up into one step')
+  assert.deepEqual(rowsOf(a.w,'bids'),[['0.0000041','3,000,000','3,000,000']],'bids round down into one step')
+  await show('EUR/USD',5,{markPrice:'1.17000',asks:[level('1.17004',10,11.7),level('1.17012',20,35.1),level('1.17019',5,41)],bids:[level('1.16996',10,11.7)]})
+  assert.deepEqual(rowsOf(a.w,'asks').map(r=>[r[0],r[1],r[2]]),[['1.1702','25','35'],['1.1701','10','10']])
+  pick('1')
+  assert.deepEqual(rowsOf(a.w,'asks').map(r=>r[0]),['1.17019','1.17012','1.17004'])
+  /* the details of a market can arrive after its book */
+  await show('LATE/USD',null,{markPrice:'0.1234',asks:[level('0.1235',1,1)],bids:[level('0.1233',1,1)]})
+  assert.equal(rowsOf(a.w,'asks')[0][0],'0.1235')
+  await a.w.OpenfundDepth.select('LATE/USD',5);a.w.OpenfundDepth.renderBook()
+  assert.equal(rowsOf(a.w,'asks')[0][0],'0.12350')
+ }finally{a.close()}
+})

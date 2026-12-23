@@ -254,14 +254,33 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
 
 export function byDay(rows: JournalRow[]): JournalDay[] {
   const map = new Map<string, JournalDay>()
+  const dayFirst = dayOrder(rows)
   for (const row of rows) {
-    const key = (row.date || '').slice(0, 10) || 'undated'
+    const key = tradeDay(row.date, dayFirst)
     const bucket = map.get(key) || { date: key, pnl: 0, trades: 0 }
     bucket.pnl += row.pnl
     bucket.trades++
     map.set(key, bucket)
   }
   return [...map.values()].sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/** Calendar day of a trade as YYYY-MM-DD, in the file's own clock (a Unix time
+ *  in UTC). An ambiguous or unreadable date keeps its own text. */
+function tradeDay(raw: string | null, dayFirst: boolean | null): string {
+  const value = (raw || '').trim()
+  if (!value) return 'undated'
+  const time = tradeTime(value, dayFirst)
+  const text = value.split(/[T\s,]/)[0]
+  if (time === null) return text
+  const iso = (y: string | number, m: string | number, d: string | number) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+  if (/^\d+$/.test(value)) return new Date(time).toISOString().slice(0, 10)
+  const local = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(text)
+  if (local) return dayFirst ? iso(local[3], local[2], local[1]) : iso(local[3], local[1], local[2])
+  const ymd = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(text)
+  if (ymd) return iso(ymd[1], ymd[2], ymd[3])
+  const named = new Date(time)
+  return iso(named.getFullYear(), named.getMonth() + 1, named.getDate())
 }
 
 /** Time of a trade date for ordering. `dayFirst` settles 03/11/2026; null = unknown. */
@@ -286,16 +305,21 @@ function clock(raw = ''): string {
   return `${String(hour).padStart(2, '0')}:${m[2]}:${m[3] || '00'}${zone}`
 }
 
-/** Rows oldest first, or null when the dates cannot say. Exports are often
- *  newest first; trades with equal times keep that file's own direction. */
-export function chronological(rows: JournalRow[]): JournalRow[] | null {
-  let dayFirst: boolean | null = null
+/** Does the file write the day first? null = nothing in it settles 03/11/2026. */
+function dayOrder(rows: JournalRow[]): boolean | null {
   for (const row of rows) {
     const m = /^(\d{1,2})([./-])(\d{1,2})\2\d{4}/.exec(row.date || '')
     if (!m) continue
-    if (Number(m[1]) > 12 || m[2] === '.') { dayFirst = true; break }
-    if (Number(m[3]) > 12) { dayFirst = false; break }
+    if (Number(m[1]) > 12 || m[2] === '.') return true
+    if (Number(m[3]) > 12) return false
   }
+  return null
+}
+
+/** Rows oldest first, or null when the dates cannot say. Exports are often
+ *  newest first; trades with equal times keep that file's own direction. */
+export function chronological(rows: JournalRow[]): JournalRow[] | null {
+  const dayFirst = dayOrder(rows)
   const timed: Array<{ row: JournalRow; time: number }> = []
   for (const row of rows) {
     const time = tradeTime(row.date, dayFirst)
@@ -338,9 +362,8 @@ export function summarize(input: JournalRow[], startingCapital: number): Journal
   const days = byDay(rows)
   const profitableDays = days.filter(d => d.pnl > 0)
   const largestDayProfit = profitableDays.reduce((max, d) => Math.max(max, d.pnl), 0)
-  const datedRows = rows.filter(r => r.date)
-  const timestamps = datedRows.map(r => Date.parse(String(r.date)))
-  const validStamps = timestamps.filter(t => Number.isFinite(t))
+  const dayFirst = dayOrder(rows)
+  const validStamps = rows.map(r => tradeTime(r.date, dayFirst)).filter((t): t is number => t !== null)
   const holdingDays = validStamps.length > 1
     ? (maximum(validStamps) - minimum(validStamps)) / 86_400_000
     : null

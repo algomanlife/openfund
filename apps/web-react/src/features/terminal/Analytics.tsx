@@ -5,7 +5,7 @@ import { money } from "./model";
 import DirArrow from '../../ui/DirArrow'
 export function Curve({
   points,
-  unit = "DAI",
+  unit = "USD",
   format = money,
 }: {
   points: { t: string; cumNetPnl: number }[];

@@ -12,6 +12,7 @@
   const valid = (v) =>
     v != null && Number.isFinite(Number(v)) && Number(v) >= 0;
   let symbol = "",
+    precision = null,
     book = null,
     trades = [],
     socket = null,
@@ -47,17 +48,52 @@
   note.id = "depth-feed-status";
   note.setAttribute("role", "status");
   document.querySelector(".book-panel")?.append(note);
-  const fmt = (v) =>
+  const text = (v, max, min = 0) =>
     Number(v).toLocaleString("en-US", {
-      maximumFractionDigits: Math.min(
-        10,
-        Number($("book-group")?.value) === 1
-          ? 6
-          : Number($("book-group")?.value) === 10
-            ? 3
-            : 1,
-      ),
+      minimumFractionDigits: min,
+      maximumFractionDigits: max,
     });
+  const grouping = () => Number($("book-group")?.value) || 1;
+  /* decimals of the market's price; before its details load, those of the feed */
+  function priceDecimals() {
+    if (precision != null) return precision;
+    const prices = book
+      ? [book.markPrice, ...book.asks.concat(book.bids).map((r) => r.price)]
+      : trades.map((t) => t.price);
+    return Math.min(
+      8,
+      Math.max(0, ...prices.map((p) => (String(p).split(".")[1] || "").length)),
+    );
+  }
+  const fmtPrice = (v, decimals = priceDecimals()) => text(v, decimals, decimals);
+  /* sizes keep detail when small: 0.0042 BTC, but 1,250,000 PEPE */
+  const fmtSize = (v) => {
+    const n = Math.abs(Number(v));
+    return text(v, n >= 1000 ? 0 : n >= 1 ? 3 : 6);
+  };
+  const fmtUsd = (v) => text(v, Number(v) >= 1000 ? 0 : 2);
+  /** Levels (best first) summed per price step; asks round up and bids round
+      down, so a group never shows a better price than the levels in it. */
+  function groupLevels(rows, side, step) {
+    const out = [];
+    let base = 0;
+    for (const r of rows) {
+      const n = Number(r.price) / step;
+      const tick =
+        side === "asks" ? Math.ceil(n - 1e-6) : Math.max(0, Math.floor(n + 1e-6));
+      base += Number(r.size);
+      let last = out.at(-1);
+      if (!last || last.tick !== tick) {
+        last = { tick, price: tick * step, size: 0, sizeUsd: 0 };
+        out.push(last);
+      }
+      last.size += Number(r.size);
+      last.sizeUsd += Number(r.sizeUsd);
+      last.cumulativeUsd = Number(r.cumulativeUsd);
+      last.cumulativeBase = base;
+    }
+    return out;
+  }
   function unavailable(host, text) {
     if (host) {
       host.replaceChildren();
@@ -83,13 +119,12 @@
         1,
         ...book.asks.concat(book.bids).map((r) => Number(r.cumulativeUsd)),
       );
-    const levels = (side) => {
-      let sum = 0;
-      return book[side].map((r) => ({
-        ...r,
-        cumulativeBase: (sum += Number(r.size)),
-      }));
-    };
+    const decimals = priceDecimals(),
+      group = grouping(),
+      step = group / 10 ** decimals,
+      shown = Math.max(0, decimals - Math.round(Math.log10(group)));
+    const levels = (side) => groupLevels(book[side], side, step);
+    const amount = usd ? fmtUsd : fmtSize;
     const renderSide = (host, rows, side) => {
       while (host.children.length > rows.length) host.lastElementChild.remove();
       rows.forEach((r, i) => {
@@ -111,12 +146,12 @@
         el.querySelector(".depth").style.width =
           `${(Number(r.cumulativeUsd) / max) * 100}%`;
         const values = [
-          r.price,
-          usd ? r.sizeUsd : r.size,
-          usd ? r.cumulativeUsd : r.cumulativeBase,
+          fmtPrice(r.price, shown),
+          amount(usd ? r.sizeUsd : r.size),
+          amount(usd ? r.cumulativeUsd : r.cumulativeBase),
         ];
         el.querySelectorAll("span").forEach((span, k) => {
-          const next = fmt(values[k]);
+          const next = values[k];
           if (span.textContent !== next) span.textContent = next;
         });
       });
@@ -130,13 +165,13 @@
       cols[1].textContent = `${L("اندازه", "Size")} ${usd ? "USD" : symbol.split("/")[0]}`;
       cols[2].textContent = `${L("جمع", "Total")} ${usd ? "USD" : symbol.split("/")[0]}`;
     }
-    $("book-mid-price").textContent = fmt(book.markPrice);
+    $("book-mid-price").textContent = fmtPrice(book.markPrice);
     const spread =
       book.asks.length && book.bids.length
         ? Number(book.asks[0].price) - Number(book.bids[0].price)
         : null;
     $("book-spread").textContent =
-      spread === null ? "—" : `${L("اسپرد", "Spread")} ${fmt(spread)}`;
+      spread === null ? "—" : `${L("اسپرد", "Spread")} ${fmtPrice(spread)}`;
   }
   let renderedTrades = null,
     renderedLang = null;
@@ -163,8 +198,8 @@
         row.className = "tr-row " + (t.side === "long" ? "buy" : "sell");
         row.title = `${t.side} · ${t.action} · ${t.txHash}`;
         for (const v of [
-          fmt(t.price),
-          fmt(t.sizeUsd),
+          fmtPrice(t.price),
+          fmtUsd(t.sizeUsd),
           new Date(t.timestamp).toLocaleTimeString("en-GB", { hour12: false }),
         ]) {
           const el = document.createElement("span");
@@ -338,9 +373,15 @@
     };
     ws.onerror = () => ws.close();
   }
-  async function select(next) {
-    if (next === symbol) return;
+  async function select(next, decimals = null) {
+    const known =
+      Number.isInteger(decimals) && decimals >= 0 && decimals <= 12 ? decimals : null;
+    if (next === symbol) {
+      if (known !== null) precision = known;
+      return;
+    }
     symbol = next;
+    precision = known;
     const g = ++generation;
     clearTimeout(retry);
     controller?.abort();
