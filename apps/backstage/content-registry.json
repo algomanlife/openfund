@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5838,
-    "mappedCalls": 2534,
+    "uniqueRecords": 5848,
+    "mappedCalls": 2544,
     "exceptions": 74,
     "validationFindings": 0,
-    "reviewedExclusions": 58
+    "reviewedExclusions": 60
   },
   "editorial": {
     "locales": [
@@ -9123,7 +9123,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 419,
+          "line": 421,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -13731,7 +13731,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 411,
+          "line": 413,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -14793,7 +14793,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 433,
+          "line": 435,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -15584,7 +15584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 428,
+          "line": 430,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -17078,6 +17078,13 @@
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 103,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
@@ -34624,6 +34631,26 @@
       ]
     },
     {
+      "key": "react.431a70c5361aaef3",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "پسند",
+      "en": "Likes",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 120,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.4321e7a94c231f09",
       "namespace": "react",
       "area": "Global Content",
@@ -48233,7 +48260,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 430,
+          "line": 432,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -49266,6 +49293,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.604cbf72b4d64a90",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "فعلاً پست پربازدیدی برای این نماد نیست.",
+      "en": "No prominent posts for this market right now.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 109,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -52865,6 +52912,26 @@
       ]
     },
     {
+      "key": "react.6830fa81749f508f",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "این پست‌ها به‌روز نیستند؛ آخرین دریافت:",
+      "en": "These posts are not up to date. Last received:",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 108,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.68381acd279e7b91",
       "namespace": "react",
       "area": "Website",
@@ -55132,7 +55199,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 423,
+          "line": 425,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -62527,7 +62594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 450,
+          "line": 452,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -67881,7 +67948,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 212,
+          "line": 213,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69154,7 +69221,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 410,
+          "line": 412,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -71658,6 +71725,26 @@
       ]
     },
     {
+      "key": "react.8fc2ed05f3ed957d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اخبار جامعه فعلاً در دسترس نیست.",
+      "en": "Community news is not available right now.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 105,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.8fc4fd8dc94f06af",
       "namespace": "react",
       "area": "Website",
@@ -73778,6 +73865,33 @@
       ]
     },
     {
+      "key": "react.944adafd81305d25",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "پست‌های پربازدید",
+      "en": "Prominent posts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 99,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 102,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.9451da28be6fc04a",
       "namespace": "react",
       "area": "Website",
@@ -75846,7 +75960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 412,
+          "line": 414,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -77597,7 +77711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 157,
+          "line": 158,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -78226,7 +78340,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 408,
+          "line": 410,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -85782,6 +85896,26 @@
       ]
     },
     {
+      "key": "react.ac460952986afe68",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "ویرایش‌شده",
+      "en": "Edited",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 130,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.ac4680564a67095c",
       "namespace": "react",
       "area": "Website",
@@ -87370,7 +87504,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 409,
+          "line": 411,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -93473,7 +93607,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 436,
+          "line": 438,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -96279,7 +96413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 295,
+          "line": 296,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97474,6 +97608,13 @@
           "line": 168,
           "page": "loading",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 106,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
@@ -100551,6 +100692,26 @@
       ]
     },
     {
+      "key": "react.cd2699c8cb00a114",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "اخبار جامعه",
+      "en": "Community news",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 96,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.cd2a7ddac223e16c",
       "namespace": "react",
       "area": "Global Content",
@@ -100700,6 +100861,26 @@
           "line": 65,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.cd5d35c38c97b72d",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "بازنشر",
+      "en": "Reposts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 120,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -101872,7 +102053,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 432,
+          "line": 434,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -106549,7 +106730,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 434,
+          "line": 436,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -108927,6 +109108,26 @@
       ]
     },
     {
+      "key": "react.dd5849298f5e8b7b",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "نظر دیگران است، نه خبر رسمی و نه توصیهٔ سرمایه‌گذاری.",
+      "en": "Third-party views. Not official news or investment advice.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 112,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.dd59edda0ef63d84",
       "namespace": "react",
       "area": "Global Content",
@@ -111261,7 +111462,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 431,
+          "line": 433,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -118447,7 +118648,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 156,
+          "line": 157,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -119756,7 +119957,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 435,
+          "line": 437,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -121494,7 +121695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 417,
+          "line": 419,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -122913,6 +123114,26 @@
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.f9d9f63c19fab7e0",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "بازدید",
+      "en": "Views",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+          "line": 120,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -127215,6 +127436,22 @@
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
       "text": "· UTC"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+      "line": 77,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "helper-wrapper-definition",
+      "expression": "pick(locale, fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/CommunityNews.tsx",
+      "line": 118,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "helper-wrapper-definition",
+      "expression": "pick(locale, fa, en)"
     },
     {
       "component": "apps/web-react/src/features/terminal/Dashboard.tsx",

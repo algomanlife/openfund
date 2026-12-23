@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Community news in the terminal ([ADR 0090](docs/decisions/0090-community-news-from-x.md)): a Community tab beside Book and Trades shows prominent X posts about the selected market, for forex, commodities, stocks, BTC and ETH. Third-party views, separate from the official economic calendar. Off until the owner sets `X_BEARER_TOKEN`; `X_DAILY_POSTS` caps the daily cost.
 - Prop dashboard redesign in the terminal (`/:locale/prop/dashboard`). One account header (name, status, size, stage, short id with copy, one main action) replaces the repeated headings and links; one strip shows balance, equity, realized and unrealized PnL.
   - New performance card: the recorded balance and equity on one chart, with the target and maximum-loss lines on request, a data table, win rate, profit factor and maximum drawdown.
   - New trading-objectives card: progress towards the profit target, daily and maximum loss, trading days and the time limit, with a warning from 80% of a limit.

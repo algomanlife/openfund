@@ -7847,6 +7847,32 @@
       "capturedAt": "2026-12-23T06:35:32.987099+00:00",
       "state": "Prop dashboard before the redesign, same simulated account",
       "sha256": "58d43c77c28ba95b49ab761e165784e2b5111c1edd7a7ac56b37e373076cc96f"
+    },
+    {
+      "file": "terminal-community-news/fa-light.png",
+      "route": "/fa/prop/trade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Signed-out visitor on a local SIM_TEST_MODE server; no wallet",
+      "source": "Local production build, cropped to the market-data panel at 2x. The three posts are placeholders marked SAMPLE, supplied by the browser test; no X content is shown.",
+      "capturedAt": "2026-12-23T09:16:51.129801+00:00",
+      "state": "Community tab for XAU/USD, fa, light",
+      "sha256": "0e41568ee9461e4277de0a1605ad4d456add542de3e6523140418ae7df34d6da"
+    },
+    {
+      "file": "terminal-community-news/en-dark.png",
+      "route": "/en/prop/trade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Signed-out visitor on a local SIM_TEST_MODE server; no wallet",
+      "source": "Local production build, cropped to the market-data panel at 2x. The three posts are placeholders marked SAMPLE, supplied by the browser test; no X content is shown.",
+      "capturedAt": "2026-12-23T09:16:51.129983+00:00",
+      "state": "Community tab for XAU/USD, en, dark",
+      "sha256": "5f77932254450bdff0dd4d610f8af329e28c3efe578050c857c6e7414419e698"
     }
   ],
   "finalIntegration": {

@@ -212,6 +212,10 @@ services:
           envVarKey: RENDER_EXTERNAL_HOSTNAME # runtime fallback; never baked into JS
       - key: CALENDAR_SCRAPER_PYTHON
         sync: false             # optional Python interpreter override; default python3; Forex Factory only
+      - key: X_BEARER_TOKEN
+        sync: false             # optional secret: X API bearer token for community news (ADR 0090); unset = off
+      - key: X_DAILY_POSTS
+        value: "500"            # ADR 0090: hard daily limit of posts bought from the X API
       - key: NEWS_CALENDAR_MAX_AGE_MINUTES
         value: "1440"          # ADR 0089: news-rule plans sell while the last automatic calendar retrieval is this recent (15–1440)
       - key: CMS_PUBLIC_URL

@@ -64,6 +64,7 @@ import { createRadar, radarRoutes } from './radar.js'
 import { ConductService } from './conduct.js'
 import { RULE_SOURCE } from './news-coverage.js'
 import { informationalCalendarRoutes } from './economic-calendar.js'
+import { CommunityNews, communityNewsRoutes } from './community-news.js'
 import { forexFactoryCalendar, startForexFactoryRefresh } from './forexfactory.js'
 import { createTestClock } from './test-clock.js'
 import { createFootprintService } from './footprint/service.js'
@@ -960,6 +961,9 @@ app.use('/admin/tournaments', tournamentAdminRoutes({ pool, audit }))
 app.use('/admin/rewards', rewardAdminRoutes({ pool }))
 const informationalCalendar = forexFactoryCalendar({ pool })
 app.use('/api/calendar', limit(120), informationalCalendarRoutes({ Router: express.Router, pool, service: informationalCalendar }))
+/* community news (ADR 0090): off until the owner sets X_BEARER_TOKEN */
+const communityNews = new CommunityNews({ pool, token: process.env.X_BEARER_TOKEN, dailyPosts: process.env.X_DAILY_POSTS, markets: () => marketData.markets })
+app.use('/api/community-news', limit(60), communityNewsRoutes({ Router: express.Router, service: communityNews }))
 app.use('/admin/operators', express.json({ limit: '4kb' }))
 app.use('/admin/operators', operatorAdminRoutes({ Router: express.Router, adminAuth, adminActor, audit, limiter, requireStepUp }))
 app.use('/admin/runtime', runtimeAdminRoutes({ Router: express.Router, config: region, adminAuth }))
@@ -1146,6 +1150,7 @@ try {
    GLOBAL default enables every role, so Render starts exactly what it did. */
 console.log(`[region] ${region.region}, roles: ${region.roles.join(', ') || '(none)'}`)
 if (hasRole(region, 'market-data')) marketData.bootstrap().catch(e => console.error('[market-data] bootstrap failed', e.message))
+communityNews.start()
 const stopCalendarRefresh = startForexFactoryRefresh(informationalCalendar, {
   enabled: hasRole(region, 'market-data') && process.env.SIM_TEST_MODE !== '1',
 })

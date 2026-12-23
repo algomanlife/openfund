@@ -68,7 +68,7 @@ const I18N = {
     'dd.funding': 'فاندینگ', 'dd.oil': 'OI لانگ', 'dd.ois': 'OI شورت', 'dd.hol': 'هولدینگ لانگ', 'dd.hos': 'هولدینگ شورت', 'dd.closed': 'بسته',
     'dd.foot': 'بازارها و قیمت‌ها از Open Oracle · بازارهای بسته فقط قابل مشاهده‌اند',
     'cat.crypto': 'رمزارز', 'cat.forex': 'فارکس', 'cat.stocks': 'سهام', 'cat.indices': 'شاخص', 'cat.commodity': 'کالا',
-    'book.tab': 'اوردربوک', 'book.tradesTab': 'تریدها',
+    'book.tab': 'اوردربوک', 'book.tradesTab': 'تریدها', 'book.communityTab': 'اخبار جامعه',
     'book.grouping': 'گروینگ', 'book.compact': 'فشرده', 'book.simulated': 'شبیه‌سازی‌شده',
     'book.price': 'قیمت', 'book.size': 'اندازه', 'book.total': 'جمع', 'book.time': 'زمان',
     'book.note': 'دفتر سفارش مجازی Open Oracle — نقدینگی شبیه‌سازی‌شده بر پایهٔ مخزن؛ سفارش ثابتی در دفتر نیست.',
@@ -196,7 +196,7 @@ const EN = {
   'dd.funding': 'Funding', 'dd.oil': 'OI (L)', 'dd.ois': 'OI (S)', 'dd.hol': 'Holding (L)', 'dd.hos': 'Holding (S)', 'dd.closed': 'CLOSED',
   'dd.foot': 'Markets and prices from Open Oracle · closed markets are view-only',
   'cat.crypto': 'Crypto', 'cat.forex': 'Forex', 'cat.stocks': 'Stocks', 'cat.indices': 'Indices', 'cat.commodity': 'Commodities',
-  'book.tab': 'Order Book', 'book.tradesTab': 'Trades',
+  'book.tab': 'Order Book', 'book.tradesTab': 'Trades', 'book.communityTab': 'Community',
   'book.grouping': 'Grouping', 'book.compact': 'Compact', 'book.simulated': 'simulated',
   'book.price': 'Price', 'book.size': 'Size', 'book.total': 'Total', 'book.time': 'Time',
   'book.note': 'Open Oracle virtual order book — vault-based simulated liquidity; no resting orders.',
@@ -1105,7 +1105,8 @@ document.querySelectorAll('[data-book-tab]').forEach(b => b.addEventListener('cl
   const tab = b.dataset.bookTab;
   $('book-view').hidden = tab !== 'book';
   $('trades-view').hidden = tab !== 'trades';
-  if (tab === 'book') renderBook(); else renderTrades();
+  if ($('community-view')) $('community-view').hidden = tab !== 'community';
+  if (tab === 'book') renderBook(); else if (tab === 'trades') renderTrades();
 }));
 $('book-group').addEventListener('change', e => { S.grouping = +e.target.value; renderBook(true); });
 $('book-dense').addEventListener('change', e => { S.dense = e.target.checked; $('book-view').classList.toggle('dense', S.dense); });

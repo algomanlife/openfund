@@ -287,6 +287,16 @@
    "protected": false,
    "cms": "none"
   },
+  "community_news_cache": {
+   "domain": "market-data",
+   "protected": false,
+   "cms": "none"
+  },
+  "community_news_usage": {
+   "domain": "market-data",
+   "protected": false,
+   "cms": "none"
+  },
   "informational_calendar_cache": {
    "domain": "market-data",
    "protected": false,

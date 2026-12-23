@@ -75,3 +75,12 @@ are disabled and say from when data exists; nothing is estimated. The
 annualized toggle multiplies the hourly rate by 8,760. **Details** shows the
 Gains market specification and your Openfund account limits as two cards.
 See [ADR 0053](../decisions/0053-terminal-funding-history.md).
+
+## Community news
+
+For forex, commodities, stocks, BTC and ETH the market-data panel has a third
+tab beside Book and Trades: prominent X posts about the selected market, with
+author, time, views, likes and reposts. They are third-party opinions; official
+events stay under News & info. The tab appears only where the owner has
+connected the X API. The posts are drawn by the page over the panel, not inside
+the workspace frame. See [Community news](../integrations/COMMUNITY_NEWS.md).

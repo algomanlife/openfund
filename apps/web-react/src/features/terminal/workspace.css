@@ -130,6 +130,11 @@ body, html[dir="rtl"] body {
 .book-cols span:not(:first-child), .bk-row span:not(:first-child) { text-align: right; }
 .book-view[hidden], .trades-view[hidden] { display: none !important; }
 .book-view, .trades-view { min-height: 0; overflow: hidden; }
+.community-view { flex: 1; min-height: 0; }
+.panel-tabs button[hidden], .community-view[hidden] { display: none !important; }
+/* three tabs share the 240px panel */
+.book-panel .panel-tabs { overflow-x: auto; scrollbar-width: none; }
+.book-panel .panel-tabs button { flex: 0 0 auto; padding-inline: 7px; }
 .book-side { overflow-y: auto; justify-content: flex-start; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .book-side .bk-row, html[dir="rtl"] .book-side .bk-row span {
   flex: 0 0 auto; line-height: 21px; font-size: 12.5px; padding-block: 0;

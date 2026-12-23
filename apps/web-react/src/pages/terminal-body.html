@@ -108,6 +108,7 @@
     <div class="panel-tabs" role="tablist" aria-label="Market data views">
       <button type="button" role="tab" data-book-tab="book" class="uk-button uk-button-text active" aria-selected="true" data-i18n="book.tab">Order Book</button>
       <button type="button" role="tab" data-book-tab="trades" class="uk-button uk-button-text" aria-selected="false" data-i18n="book.tradesTab">Trades</button>
+      <button type="button" role="tab" data-book-tab="community" id="book-tab-community" class="uk-button uk-button-text" aria-selected="false" data-i18n="book.communityTab" hidden>Community</button>
     </div>
     <div class="book-view" id="book-view" data-view="book">
       <div class="book-controls">
@@ -130,6 +131,9 @@
       <div class="trades-list" id="trades-list" aria-live="polite"></div>
       <p class="book-note trades-note" data-i18n="trades.note">Presentation trades derived from the Gains mark price — Gains provides no trade tape.</p>
     </div>
+    <!-- reserves the space only: the React shell draws the posts above the
+         workspace, because X forbids its content inside a frame (ADR 0090) -->
+    <div class="community-view" id="community-view" hidden></div>
   </aside>
 
   <!-- E. ORDER ENTRY + G. ACCOUNT -->

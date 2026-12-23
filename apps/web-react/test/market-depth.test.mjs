@@ -12,7 +12,7 @@ async function setup({oracle=false}={}){
  return {w,sockets,close(){w.dispatchEvent(new w.Event('pagehide'));w.close()}}
 }
 test('restores Book/Trades and ignores acknowledgement or malformed trade payloads',async()=>{
- const a=await setup();try{const s=a.sockets[0];s.onopen();assert.deepEqual(s.sent.map(x=>x.channel),['book','trades']);assert.equal(a.w.document.querySelectorAll('[data-book-tab]').length,2);
+ const a=await setup();try{const s=a.sockets[0];s.onopen();assert.deepEqual(s.sent.map(x=>x.channel),['book','trades']);assert.deepEqual([...a.w.document.querySelectorAll('[data-book-tab]:not([hidden])')].map(x=>x.dataset.bookTab),['book','trades']);assert.equal(a.w.document.querySelector('[data-book-tab="community"]').hidden,true,'community news stays hidden until the server covers the market');
  for(const data of [undefined,null,{},[null,undefined,{}]])assert.doesNotThrow(()=>s.onmessage({data:JSON.stringify({op:'subscribed',channel:'trades',data})}));
  assert.equal(a.w.document.querySelectorAll('#trades-list .tr-row').length,0);
  const envelopeBook=book();delete envelopeBook.market;envelopeBook.asks[0].price='102';s.onmessage({data:JSON.stringify({channel:'book',market:'BTC/USD',snapshot:true,seq:1,data:envelopeBook})});assert.ok(a.w.document.querySelector('#book-asks').textContent.includes('102'));

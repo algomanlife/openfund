@@ -163,6 +163,32 @@
       ]
     },
     {
+      "id": "x-api",
+      "name": "X API v2 recent search (community news)",
+      "category": "markets",
+      "upstream": "https://api.x.com/2/tweets/search/recent",
+      "license": "X Developer Agreement and Policy (accepted by the account owner)",
+      "version": "unversioned external service (path /2)",
+      "commit": null,
+      "pins": [],
+      "locations": [
+        "apps/backend/community-news.js"
+      ],
+      "vendoring": "None: runtime HTTPS calls with the owner's bearer token.",
+      "localModifications": "n/a",
+      "usedAtRuntime": true,
+      "tests": [
+        "npm --prefix apps/backend run test:community-news",
+        "npm run test:browser:community-news"
+      ],
+      "updateProcedure": "Read the X API changelog, adjust the query or the normalizer, extend the synthetic fixtures, then compare one real post with the original.",
+      "risks": [
+        "Billed per post: the daily limit and the X console limit must both stay set.",
+        "Terms and fields can change; the first real request is still to be verified by the owner.",
+        "No X content inside an iframe, and no copy older than 24 hours."
+      ]
+    },
+    {
       "id": "luxalgo-journal-core",
       "name": "LuxAlgo Trade Journal — journal-core only",
       "category": "analytics",

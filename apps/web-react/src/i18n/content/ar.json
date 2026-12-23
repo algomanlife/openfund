@@ -5442,5 +5442,15 @@
   "Take profit": "جني الأرباح",
   "Remaining": "المتبقي",
   "Positions, Orders & History": "المراكز والأوامر والسجل",
-  "Journal & Analytics": "السجل والتحليلات"
+  "Journal & Analytics": "السجل والتحليلات",
+  "Community news": "أخبار المجتمع",
+  "Prominent posts": "منشورات بارزة",
+  "Community news is not available right now.": "أخبار المجتمع غير متاحة حاليًا.",
+  "These posts are not up to date. Last received:": "هذه المنشورات ليست محدّثة. آخر استلام:",
+  "No prominent posts for this market right now.": "لا توجد منشورات بارزة لهذا السوق حاليًا.",
+  "Third-party views. Not official news or investment advice.": "آراء أطراف أخرى، وليست أخبارًا رسمية ولا نصيحة استثمارية.",
+  "Views": "المشاهدات",
+  "Likes": "الإعجابات",
+  "Reposts": "إعادات النشر",
+  "Edited": "معدّل"
 }
