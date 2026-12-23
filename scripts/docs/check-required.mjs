@@ -10,7 +10,7 @@
       every released heading names a SemVer version.
    It reports discrepancies; it does not commit or bypass review. */
 import fs from 'node:fs'
-import yaml from 'js-yaml'
+import * as yaml from 'js-yaml'
 
 const problems = []
 const read = f => fs.readFileSync(f, 'utf8')

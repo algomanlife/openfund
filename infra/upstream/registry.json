@@ -11,14 +11,14 @@
       "official_source": "https://github.com/LuxAlgo/Vela",
       "license": "Apache-2.0 with NOTICE attribution requirement",
       "installed": {
-        "version": "0.11.2",
-        "ref": "3f2e31d42d96a87a064eacecf33cca4c881669ad",
+        "version": "0.11.5",
+        "ref": "bd61707fcd94fe6c8b3b1b71a7eb39e3f9526ec7",
         "path": "vendor/vela",
         "manifest": "vendor/vela/package.json"
       },
       "latest_observed": {
-        "version": "0.10.19",
-        "date": "2026-11-28",
+        "version": "0.11.5",
+        "date": "2026-12-23",
         "reviewed": false
       },
       "integration_path": [
@@ -40,7 +40,7 @@
         "status": "candidate-unreviewed",
         "evidence": "update-vendor --apply ran; regression suite and review pending"
       },
-      "last_upgrade": "2026-12-08 (candidate 0.11.2; not yet reviewed)",
+      "last_upgrade": "2026-12-23 (candidate 0.11.5; not yet reviewed)",
       "tests": [
         "npm run test:upstream",
         "npm run test:charts",
@@ -65,13 +65,13 @@
       "official_source": "https://www.npmjs.com/package/@luxalgo/vela-pinets",
       "license": "AGPL-3.0",
       "installed": {
-        "version": "0.3.6",
+        "version": "0.3.7",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "@luxalgo/vela-pinets"
       },
       "latest_observed": {
-        "version": "0.3.6",
-        "date": "2026-12-08",
+        "version": "0.3.7",
+        "date": "2026-12-23",
         "reviewed": true
       },
       "integration_path": [
@@ -92,7 +92,7 @@
         "status": "pinned-and-verified",
         "evidence": "npm run test:charts; build-charts.mjs throws if the worker marker moves"
       },
-      "last_upgrade": "2026-11-12 (candidate 0.3.4 with Vela 0.10.6; not yet reviewed)",
+      "last_upgrade": "2026-12-23",
       "tests": [
         "npm run test:charts",
         "npm run test:browser:charts"
@@ -108,13 +108,13 @@
       "official_source": "https://www.npmjs.com/package/pinets",
       "license": "AGPL-3.0",
       "installed": {
-        "version": "0.13.1",
+        "version": "0.13.2",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "pinets"
       },
       "latest_observed": {
-        "version": "0.13.1",
-        "date": "2026-11-10",
+        "version": "0.13.2",
+        "date": "2026-12-23",
         "reviewed": true
       },
       "integration_path": [
@@ -134,7 +134,7 @@
         "status": "pinned-and-verified",
         "evidence": "npm run test:charts; indicator conformance fixtures in packages/openfund-charts/test"
       },
-      "last_upgrade": "2026-11-02",
+      "last_upgrade": "2026-12-23",
       "tests": [
         "npm run test:charts",
         "npm run test:browser:charts"
@@ -382,13 +382,13 @@
       "official_source": "https://github.com/vitejs/vite",
       "license": "MIT",
       "installed": {
-        "version": "8.4.4",
+        "version": "8.4.5",
         "lockfile": "apps/web-react/package-lock.json",
         "package": "vite"
       },
       "latest_observed": {
-        "version": "8.3.8",
-        "date": "2026-11-12",
+        "version": "8.4.5",
+        "date": "2026-12-23",
         "reviewed": true
       },
       "integration_path": [
@@ -407,7 +407,7 @@
         "status": "candidate-unreviewed",
         "evidence": "PR #527 (Dependabot) updates the web lockfile to Vite 8.4.4, a patch release; registry synchronized; current-head web build and browser CI required before merge."
       },
-      "last_upgrade": "2026-11-12 (candidate 8.3.8 with @vitejs/plugin-react 6.3.0; not yet reviewed)",
+      "last_upgrade": "2026-12-23",
       "tests": [
         "npm run build:web",
         "npm run typecheck"
@@ -543,13 +543,13 @@
       "official_source": "https://github.com/wevm/viem",
       "license": "MIT",
       "installed": {
-        "version": "2.58.14",
+        "version": "2.58.15",
         "lockfile": "apps/backend/package-lock.json",
         "package": "viem"
       },
       "latest_observed": {
-        "version": "2.57.17",
-        "date": "2026-11-10",
+        "version": "2.58.15",
+        "date": "2026-12-23",
         "reviewed": false
       },
       "integration_path": [
@@ -569,7 +569,7 @@
         "status": "candidate-unreviewed",
         "evidence": "PR #526 (Dependabot) updates the backend lockfile to viem 2.58.14, a patch release; registry synchronized; current-head backend Actions acceptance required before merge."
       },
-      "last_upgrade": "see lockfile history",
+      "last_upgrade": "2026-12-23",
       "tests": [
         "npm run test:backend"
       ],

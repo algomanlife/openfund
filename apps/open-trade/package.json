@@ -19,22 +19,22 @@
     "package": "npm run build && node scripts/package.mjs"
   },
   "dependencies": {
-    "@walletconnect/ethereum-provider": "2.26.0",
+    "@walletconnect/ethereum-provider": "2.26.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "viem": "2.57.19"
+    "viem": "2.58.15"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "@types/node": "26.0.0",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "electron": "45.3.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "playwright": "1.65.0",
-    "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
   },
   "type": "module",
   "homepage": "https://github.com/algomanlife/openfund",

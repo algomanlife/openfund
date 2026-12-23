@@ -10,16 +10,16 @@
       "category": "charting",
       "upstream": "https://github.com/LuxAlgo/Vela",
       "license": "Apache-2.0 plus a NOTICE attribution requirement (vendor/vela/NOTICE: visible Vela attribution wherever a Vela chart is displayed)",
-      "version": "0.11.2",
-      "commit": "3f2e31d42d96a87a064eacecf33cca4c881669ad (upstream tag v0.11.2). Written by the controlled update tool; byte-identical to the tag except the two registered patches",
+      "version": "0.11.5",
+      "commit": "bd61707fcd94fe6c8b3b1b71a7eb39e3f9526ec7 (upstream tag v0.11.5). Written by the controlled update tool; byte-identical to the tag except the two registered patches",
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"@luxalgo/vela\": \"(0\\.11\\.2)\""
+          "pattern": "\"@luxalgo/vela\": \"(0\\.11\\.5)\""
         },
         {
           "file": "vendor/vela/package.json",
-          "pattern": "\"version\": \"(0\\.11\\.2)\""
+          "pattern": "\"version\": \"(0\\.11\\.5)\""
         }
       ],
       "locations": [
@@ -51,12 +51,12 @@
       "category": "charting",
       "upstream": "https://github.com/LuxAlgo/Vela-pinets",
       "license": "AGPL-3.0-only (npm metadata)",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "commit": null,
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"@luxalgo/vela-pinets\": \"(0\\.3\\.6)\""
+          "pattern": "\"@luxalgo/vela-pinets\": \"(0\\.3\\.7)\""
         }
       ],
       "locations": [
@@ -82,12 +82,12 @@
       "category": "charting",
       "upstream": "https://github.com/LuxAlgo/PineTS",
       "license": "AGPL-3.0-only (npm metadata; notices in dist/assets/notices/PineTS-AGPL-3.0.txt)",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "commit": null,
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"pinets\": \"(0\\.13\\.1)\""
+          "pattern": "\"pinets\": \"(0\\.13\\.2)\""
         }
       ],
       "locations": [
@@ -265,7 +265,7 @@
       "category": "wallet",
       "upstream": "https://github.com/wevm/wagmi, https://github.com/wevm/viem, https://github.com/rainbow-me/rainbowkit",
       "license": "MIT (npm metadata)",
-      "version": "wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)",
+      "version": "wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)",
       "commit": null,
       "pins": [],
       "locations": [
@@ -317,7 +317,7 @@
       "category": "build",
       "upstream": "https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router",
       "license": "MIT (npm metadata)",
-      "version": "React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)",
+      "version": "React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)",
       "commit": null,
       "pins": [],
       "locations": [
@@ -342,12 +342,12 @@
       "category": "ui",
       "upstream": "https://github.com/uikit/uikit",
       "license": "MIT (YOOtheme GmbH)",
-      "version": "3.25.33",
+      "version": "3.25.34",
       "commit": null,
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"uikit\": \"3\\.25\\.33\""
+          "pattern": "\"uikit\": \"3\\.25\\.34\""
         }
       ],
       "locations": [
@@ -423,11 +423,11 @@
       "category": "desktop",
       "upstream": "https://github.com/electron/electron; https://github.com/electron-userland/electron-builder; https://github.com/WalletConnect/walletconnect-monorepo",
       "license": "Electron MIT; electron-builder MIT; WalletConnect Community License (review required for public distribution)",
-      "version": "Electron 45.3.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.0",
+      "version": "Electron 45.8.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.2",
       "pins": [
         {
           "file": "apps/open-trade/package.json",
-          "pattern": "\"electron\": \"45\\.3\\.2\""
+          "pattern": "\"electron\": \"45\\.8\\.2\""
         },
         {
           "file": "apps/open-trade/package.json",
@@ -435,7 +435,7 @@
         },
         {
           "file": "apps/open-trade/package.json",
-          "pattern": "\"@walletconnect/ethereum-provider\": \"2\\.26\\.0\""
+          "pattern": "\"@walletconnect/ethereum-provider\": \"2\\.26\\.2\""
         }
       ],
       "locations": [

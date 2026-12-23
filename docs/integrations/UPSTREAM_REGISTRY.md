@@ -10,21 +10,21 @@ The process for changing any of these is in [Dependency governance](../developme
 
 | Dependency | Version | License | Runtime | Primary location |
 | --- | --- | --- | --- | --- |
-| LuxAlgo Vela (charting core) | 0.11.2 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
-| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.6 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
-| PineTS (Pine Script runtime) | 0.13.1 | AGPL-3.0-only | yes | apps/web-react node_modules/pinets |
+| LuxAlgo Vela (charting core) | 0.11.5 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
+| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.7 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
+| PineTS (Pine Script runtime) | 0.13.2 | AGPL-3.0-only | yes | apps/web-react node_modules/pinets |
 | Gains Network SDK (@gainsnetwork/sdk) | 1.8.10 | MIT | no | vendor/gains-sdk |
 | Gains Network public APIs (market data) | unversioned external service (path /v1) | Service terms of the provider | yes | apps/backend/market-data.js |
 | X API v2 recent search (community news) | unversioned external service (path /2) | X Developer Agreement and Policy | yes | apps/backend/community-news.js |
 | LuxAlgo Trade Journal — journal-core only | @luxalgo/journal-core (see packages-core/package.json) | MIT | yes | third_party/luxalgo-trade-journal/packages-core |
 | Directus (CMS) | 12.7.0 | BSL 1.1 for the Directus core | yes | render.yaml |
-| Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
+| Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
 | Openfund Protocol (MUX protocol source, dormant) | revision 0f70a70b9b3410c2ae7209900e5d2521635249d1 (2025-07-14) | GPL-2.0 | no | packages/openfund-protocol |
-| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
-| UIkit (website and Backstage component framework) | 3.25.33 | MIT | yes | apps/web-react/src/styles/uikit/ |
+| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
+| UIkit (website and Backstage component framework) | 3.25.34 | MIT | yes | apps/web-react/src/styles/uikit/ |
 | Backend runtime dependencies (express, pg, ws, decimal.js) | see apps/backend/package.json and package-lock.json | MIT/ISC family | yes | apps/backend |
 | Repository tooling (Playwright, markdownlint, mermaid, jsdom, js-yaml) | see package.json (playwright is range-pinned; CI caches browsers per lockfile) | MIT/Apache-2.0 family | no | package.json |
-| Open Trade desktop runtime and packager | Electron 45.3.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.0 | Electron MIT | yes | apps/open-trade/ |
+| Open Trade desktop runtime and packager | Electron 45.8.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.2 | Electron MIT | yes | apps/open-trade/ |
 | Dastkhat font (Persian UI face) and Dastkhat Arabic | 1.210 | SIL OFL 1.1, no Reserved Font Name | yes | apps/web-react/public/assets/fonts/dastkhat |
 | Open Oracle research data providers and compiler | GAACP v1; TypeScript 6.0.3 | Provider data and redistribution rights unverified | no | packages/open-oracle/ |
 | Forex Factory calendar scraper | 3fefefd14307df704629b4db85e23275c36c97e3 | GPL-3.0 | yes | third_party/forexfactory-scraper/ |
@@ -35,8 +35,8 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela
 - **License:** Apache-2.0 plus a NOTICE attribution requirement (vendor/vela/NOTICE: visible Vela attribution wherever a Vela chart is displayed)
-- **Pinned version:** 0.11.2
-- **Source commit:** 3f2e31d42d96a87a064eacecf33cca4c881669ad (upstream tag v0.11.2). Written by the controlled update tool; byte-identical to the tag except the two registered patches
+- **Pinned version:** 0.11.5
+- **Source commit:** bd61707fcd94fe6c8b3b1b71a7eb39e3f9526ec7 (upstream tag v0.11.5). Written by the controlled update tool; byte-identical to the tag except the two registered patches
 - **Where:** vendor/vela (source, Apache-2.0); apps/web-react node_modules/@luxalgo/vela (npm 0.11.2, with @luxalgo/vela-ui 0.4.7); packages/openfund-charts (Openfund bridge); apps/web-react/public/assets/vela-workspace.global.min.js (built bundle, mirrored to dist/ and react/)
 - **Vendoring method:** Two sources: the npm package is the runtime dependency; vendor/vela is a source copy used by scripts/build-charts.mjs through an esbuild alias for `@luxalgo/vela/plugin` only. Output is bundled by `npm run build:charts`.
 - **Local Openfund modifications:** Yes, exactly two files, registered as reversible patches OF-VELA-002 (no picker badge) and OF-VELA-003 (proprietary studies first) in infra/upstream/patches.json. OF-VELA-001 (menu z-index) was retired with 0.10.6, which keeps menus above the chart upstream. Every vendored file is checksummed in infra/upstream/vendor-manifest.json.
@@ -49,7 +49,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela-pinets
 - **License:** AGPL-3.0-only (npm metadata)
-- **Pinned version:** 0.3.6
+- **Pinned version:** 0.3.7
 - **Where:** apps/web-react node_modules/@luxalgo/vela-pinets (npm); apps/web-react/public/assets/openfund-pine-worker.min.js (worker extracted and patched by scripts/build-charts.mjs)
 - **Vendoring method:** npm dependency. scripts/build-charts.mjs extracts the embedded worker from dist/index.js and inserts packages/openfund-charts/src/pine-compatibility.mjs; it locates the worker entry and the indicator class structurally (minified names change between releases) and throws unless each matches exactly once.
 - **Local Openfund modifications:** Build-time wrapper OF-BUILD-001 (Pine worker compatibility), registered in infra/upstream/patches.json. No forked source.
@@ -62,7 +62,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/PineTS
 - **License:** AGPL-3.0-only (npm metadata; notices in dist/assets/notices/PineTS-AGPL-3.0.txt)
-- **Pinned version:** 0.13.1
+- **Pinned version:** 0.13.2
 - **Where:** apps/web-react node_modules/pinets (npm); bundled into the Vela workspace and Pine worker assets
 - **Vendoring method:** npm dependency, exact pin.
 - **Local Openfund modifications:** None to the package. Openfund-original Pine sources live in indicators/ and packages/openfund-charts.
@@ -143,7 +143,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/wevm/wagmi, https://github.com/wevm/viem, https://github.com/rainbow-me/rainbowkit
 - **License:** MIT (npm metadata)
-- **Pinned version:** wagmi 2.19.5, viem 2.58.8, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)
+- **Pinned version:** wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)
 - **Where:** apps/web-react/package.json; apps/backend/package.json (viem for SIWE verification)
 - **Vendoring method:** npm dependencies with caret ranges; lockfiles pin the resolved versions.
 - **Local Openfund modifications:** None.
@@ -170,7 +170,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router
 - **License:** MIT (npm metadata)
-- **Pinned version:** React 19.3.1, Vite 8.4.0, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)
+- **Pinned version:** React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)
 - **Where:** apps/web-react
 - **Vendoring method:** npm dependencies, lockfile-pinned (`npm ci`).
 - **Local Openfund modifications:** None.
@@ -183,7 +183,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/uikit/uikit
 - **License:** MIT (YOOtheme GmbH)
-- **Pinned version:** 3.25.33
+- **Pinned version:** 3.25.34
 - **Where:** apps/web-react/src/styles/uikit/ (openfund.scss theme; uikit.css generated); apps/web-react/scripts/build-uikit.mjs; apps/web-react/src/ui/uikit.ts; apps/backstage/operations/public/vendor/uikit.css (generated, CSS only)
 - **Vendoring method:** npm dependency pinned to an exact version. Its Sass source is compiled with the Openfund theme by apps/web-react/scripts/build-uikit.mjs into one `@layer uikit` stylesheet (committed, checked by `npm run generate -- --check`); the website lazy-loads the core JavaScript build, Backstage loads the CSS only.
 - **Local Openfund modifications:** None to UIkit files. The build rewrites colour functions in UIkit's two variable files to CSS color-mix() at compile time so tokens can be CSS variables, and drops UIkit's bare-element base rules (the Openfund base owns plain elements). ADR 0081.
@@ -222,7 +222,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/electron/electron; https://github.com/electron-userland/electron-builder; https://github.com/WalletConnect/walletconnect-monorepo
 - **License:** Electron MIT; electron-builder MIT; WalletConnect Community License (review required for public distribution)
-- **Pinned version:** Electron 45.3.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.0
+- **Pinned version:** Electron 45.8.2; electron-builder 26.18.0; WalletConnect ethereum-provider 2.26.2
 - **Where:** apps/open-trade/
 - **Vendoring method:** Per-application npm package-lock.json; existing Vela bundle copied at build time
 - **Local Openfund modifications:** Desktop shell, sandboxed preload and allowlisted backend adapter; no vendored Electron changes
