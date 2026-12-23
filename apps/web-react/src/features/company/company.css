@@ -125,6 +125,7 @@ html[data-theme=light] .co-error{color:#b3132e}
 .co-map-label{fill:#9fb7aa;font:600 13px system-ui,sans-serif;letter-spacing:.04em}
 .co-map-label.muted{fill:#6b8075}
 .co-map-city{fill:var(--mint);font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+html:is([lang=fa],[lang=ar]) :is(.co-map-label,.co-map-city){font-family:var(--ds-font-persian);letter-spacing:0}
 html[data-theme=light] .co-map-bg{fill:#eef4f0}
 html[data-theme=light] .co-map-dot{fill:#087b4a;opacity:.12}
 html[data-theme=light] .co-map-minor line{stroke:#d7e2db}

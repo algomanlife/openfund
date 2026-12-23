@@ -183,7 +183,7 @@ html[data-theme='light'] .of-wallet-status-error { color: #a33a22 }
 .of-wallet-picker, .of-wallet-picker button { font-family: var(--ds-font-latin, 'Ubuntu', 'Dastkhat', system-ui, sans-serif) }
 .of-wallet-picker:is([lang=fa]), .of-wallet-picker:is([lang=fa]) button { font-family: var(--ds-font-persian, 'Dastkhat', 'Ubuntu', system-ui, sans-serif) }
 .of-wallet-picker:is([lang=ar]), .of-wallet-picker:is([lang=ar]) button { font-family: var(--ds-font-arabic, 'Ubuntu', 'Dastkhat', system-ui, sans-serif) }
-.of-wallet-picker:is([lang=zh-CN]), .of-wallet-picker:is([lang=zh-CN]) button { font-family: var(--ds-font-cjk, 'Ubuntu', system-ui, sans-serif) }
+.of-wallet-picker:is([lang=zh-CN]), .of-wallet-picker:is([lang=zh-CN]) button { font-family: var(--ds-font-cjk, 'Ubuntu', 'Dastkhat', system-ui, sans-serif) }
 .of-wallet-picker * { box-sizing: border-box }
 
 /* RainbowKit's reset left-aligns every node; in the Persian (dir=rtl) modal the

@@ -7847,6 +7847,19 @@
       "capturedAt": "2026-12-23T06:35:32.987099+00:00",
       "state": "Prop dashboard before the redesign, same simulated account",
       "sha256": "58d43c77c28ba95b49ab761e165784e2b5111c1edd7a7ac56b37e373076cc96f"
+    },
+    {
+      "file": "terminal-language/settings-en-light.png",
+      "route": "/en/prop/trade",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "Anonymous visitor on a local SIM_TEST_MODE server",
+      "source": "Local production build; dialog element only",
+      "capturedAt": "2026-12-23T09:03:37.039323+00:00",
+      "state": "Terminal settings, Appearance: Persian and Arabic language names in Dastkhat inside the English interface",
+      "sha256": "9d4d6bba0f817bcf3b7689f9dfd650d167e73aef08353cf772c0d566f56c98f7"
     }
   ],
   "finalIntegration": {

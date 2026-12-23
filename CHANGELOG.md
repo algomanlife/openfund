@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Terminal favorites strip: in Persian and Arabic the starred markets sit at the left end of the market bar, beside More stats; left-to-right languages are unchanged.
+- Persian and Arabic text uses Dastkhat in every interface language. The language names in the terminal settings (English, Spanish, French, German, Russian and Chinese) and several captions on the Arabic site and the Persian contact map, apps and governance pages fell back to the system font. A test now rejects a stylesheet stack that names Ubuntu without Dastkhat.
 - Prop dashboard redesign in the terminal (`/:locale/prop/dashboard`). One account header (name, status, size, stage, short id with copy, one main action) replaces the repeated headings and links; one strip shows balance, equity, realized and unrealized PnL.
   - New performance card: the recorded balance and equity on one chart, with the target and maximum-loss lines on request, a data table, win rate, profit factor and maximum drawdown.
   - New trading-objectives card: progress towards the profit target, daily and maximum loss, trading days and the time limit, with a warning from 80% of a limit.

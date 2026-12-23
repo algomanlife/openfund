@@ -17,7 +17,7 @@ dialog::backdrop{background:#07110db5}
 dialog form{display:grid;gap:15px}
 dialog form details{display:grid;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 dialog form details>summary{cursor:pointer;color:var(--muted);font-weight:600}}
-:root{--ds-font-persian:'Dastkhat','Ubuntu',Tahoma,system-ui,sans-serif;--ds-font-arabic:'Ubuntu','Dastkhat Arabic','Dastkhat',Tahoma,system-ui,sans-serif;--ds-font-latin:'Ubuntu','Dastkhat',system-ui,sans-serif;--ds-font-cjk:'Ubuntu',system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC','Dastkhat',sans-serif;--ds-font-numeric:'Ubuntu','Dastkhat',system-ui,sans-serif;color-scheme:dark;--bg:#060808;--panel:#0d1511;--nav:#0a100d;--line:#ffffff1c;--text:#e9f5ed;--muted:#93a29a;--accent:#82e7bd;--on-accent:#060808;--danger:#e0596a;font-family:var(--ds-font-latin)}
+:root{--ds-font-persian:'Dastkhat','Ubuntu',Tahoma,system-ui,sans-serif;--ds-font-arabic:'Ubuntu','Dastkhat Arabic','Dastkhat',Tahoma,system-ui,sans-serif;--ds-font-latin:'Ubuntu','Dastkhat',system-ui,sans-serif;--ds-font-cjk:'Ubuntu','Dastkhat',system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;--ds-font-numeric:'Ubuntu','Dastkhat',system-ui,sans-serif;color-scheme:dark;--bg:#060808;--panel:#0d1511;--nav:#0a100d;--line:#ffffff1c;--text:#e9f5ed;--muted:#93a29a;--accent:#82e7bd;--on-accent:#060808;--danger:#e0596a;font-family:var(--ds-font-latin)}
 /* Openfund design tokens (the website's src/styles/design-system.css names): the
    UIkit theme in /vendor/uikit.css reads only these, so Backstage and the site
    render the same components from the same palette (ADR 0081). */

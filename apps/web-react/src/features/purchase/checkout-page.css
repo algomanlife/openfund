@@ -156,7 +156,7 @@ html[data-theme="light"] .of-co { --of-pay-danger: #b0392f; --of-pay-danger-bg: 
 .of-co-banner { display: block; width: 100%; height: auto; margin-bottom: 4px; overflow: visible }
 .of-co-banner-track { fill: none; stroke: color-mix(in srgb, var(--co-accent, #82e7bd) 55%, transparent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
 .of-co-banner-flag path { fill: color-mix(in srgb, var(--co-accent, #82e7bd) 18%, transparent); stroke: var(--co-accent, #82e7bd); stroke-width: 1.4; stroke-linejoin: round }
-.of-co-banner-flag text { fill: var(--co-accent, #82e7bd); font: 600 11px 'Ubuntu', system-ui, sans-serif }
+.of-co-banner-flag text { fill: var(--co-accent, #82e7bd); font: 600 11px 'Ubuntu', 'Dastkhat', system-ui, sans-serif }
 .of-co-banner-funded circle { fill: color-mix(in srgb, var(--co-accent, #82e7bd) 22%, transparent); stroke: var(--co-accent, #82e7bd); stroke-width: 1.5 }
 .of-co-banner-funded path { fill: none; stroke: var(--co-accent, #82e7bd); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .of-co-banner-start { fill: none; stroke: color-mix(in srgb, var(--co-accent, #82e7bd) 60%, transparent); stroke-width: 1.5 }

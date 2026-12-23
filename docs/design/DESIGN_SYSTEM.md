@@ -144,7 +144,7 @@ the same file as the `FontFace` `'Dastkhat Certificate'`.
 | `--ds-font-persian` | Dastkhat, Ubuntu, Tahoma, system-ui | Persian interface copy (`--ds-font-sans` points here) |
 | `--ds-font-arabic` | Ubuntu, Dastkhat Arabic, Dastkhat, Tahoma, system-ui | Arabic: Ubuntu digits and Latin, Dastkhat Arabic letters, Dastkhat for Persian-only fallback copy |
 | `--ds-font-latin` | Ubuntu, Dastkhat, system-ui | English and Latin-first shells; Persian glyphs inside them still use Dastkhat |
-| `--ds-font-cjk` | Ubuntu, system-ui, PingFang SC, Microsoft YaHei, Noto Sans SC, Dastkhat | Russian and Simplified Chinese |
+| `--ds-font-cjk` | Ubuntu, Dastkhat, system-ui, PingFang SC, Microsoft YaHei, Noto Sans SC | Russian and Simplified Chinese |
 | `--ds-font-numeric` | Ubuntu, Dastkhat, system-ui | `.ds-num` technical numbers (tabular, isolated LTR) |
 
 Dastkhat's default build draws Latin digits `0-9` as Latin, tabular digits.

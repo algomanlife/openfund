@@ -15,14 +15,14 @@
 .gv-ch-card rect{fill:var(--surface,#0d1210);stroke:color-mix(in srgb,var(--mint) 55%,transparent);stroke-width:1.2}
 .gv-ch-card{animation:gv-ch-card-in .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes gv-ch-card-in{from{opacity:0;transform:translateY(10px)}}
-.gv-ch-card-tag{fill:var(--mint);font:600 9px 'Ubuntu',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.gv-ch-card-tag{fill:var(--mint);font:600 9px 'Ubuntu','Dastkhat',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .gv-ch-card-tag:lang(fa){letter-spacing:0;text-transform:none;font-family:'Dastkhat','Ubuntu',system-ui,sans-serif}
 .gv-ch-card-id{fill:var(--muted,#8a9a92);font:500 9px ui-monospace,SFMono-Regular,Menlo,monospace}
 .gv-ch-card-title{margin:0;font-size:11px;line-height:1.45;color:var(--white,#eef5f1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gv-ch-stamp{animation:gv-ch-stamp .45s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
 @keyframes gv-ch-stamp{from{opacity:0;transform:scale(1.6)}}
 .gv-ch-stamp rect{fill:color-mix(in srgb,var(--surface,#0d1210) 70%,transparent);stroke-width:2.2}
-.gv-ch-stamp text{font:700 16px 'Ubuntu',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.gv-ch-stamp text{font:700 16px 'Ubuntu','Dastkhat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .gv-ch-stamp text:lang(fa){letter-spacing:0}
 .gv-ch-stamp.is-approved rect{stroke:var(--mint)} .gv-ch-stamp.is-approved text{fill:var(--mint)}
 .gv-ch-stamp.is-rejected rect{stroke:#e89483} .gv-ch-stamp.is-rejected text{fill:#e89483}

@@ -178,6 +178,35 @@ try {
   assert.ok(await fontLoaded(frameRoot, 'Dastkhat'), 'Dastkhat loaded inside the terminal iframe')
   await capture('typography-terminal-fa')
 
+  /* the favorites of an RTL terminal sit beside More stats; LTR keeps them beside the stats */
+  const favorites = () => page.evaluate(root => {
+    const doc = new Function(`return ${root}`)(), box = selector => doc.querySelector(selector).getBoundingClientRect()
+    return { first: box('.fav-strip .fav-ic'), last: box('.fav-strip > :last-child'), stats: box('#market-stats'), more: box('.market-details') }
+  }, frameRoot)
+  const rtl = await favorites()
+  assert.ok(rtl.last.left >= rtl.more.right && rtl.last.left - rtl.more.right < 24, `RTL favorites end ${rtl.last.left - rtl.more.right}px from More stats`)
+  ok('terminal favorites sit beside More stats (fa)')
+
+  /* Persian and Arabic language names keep Dastkhat in every other language */
+  for (const locale of ['en', 'ru', 'zh-CN']) {
+    await page.goto(`${BASE}/${locale}/prop/trade`, { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(([root, locale]) => { try { const doc = new Function(`return ${root}`)(); return doc.documentElement.lang === locale && doc.querySelector('.cfg-gear') && doc.querySelector('.fav-strip .fav-ic') } catch { return false } }, [frameRoot, locale], { timeout: 30000 })
+    await page.frameLocator('iframe[srcdoc]').locator('.cfg-gear').click()
+    await page.waitForFunction(root => new Function(`return ${root}`)().fonts.load('16px Dastkhat', 'فارسی').then(() => true), frameRoot)
+    for (const name of ['fa', 'ar']) {
+      const { fonts, family } = await renderedFonts(frameRoot, `[data-cfg-lang="${name}"] span`)
+      assertDastkhatFirst(`terminal settings ${name} name (${locale})`, family)
+      assert.deepEqual(fonts, ['Dastkhat'], `terminal settings ${name} name (${locale})`)
+    }
+    ok(`terminal settings: Persian and Arabic names (${locale})`, 'rendered Dastkhat')
+    if (locale === 'en') {
+      const ltr = await favorites()
+      assert.ok(ltr.first.left - ltr.stats.right >= 0 && ltr.first.left - ltr.stats.right < 24, `LTR favorites start ${ltr.first.left - ltr.stats.right}px from the stats`)
+      ok('terminal favorites stay beside the stats (en)')
+      await capture('typography-terminal-settings-en')
+    }
+  }
+
   /* --- Backstage --------------------------------------------------------- */
   const backstageUrl = `http://127.0.0.1:${BACKSTAGE_PORT}`
   /* the language is set before the first load: a reload after a first

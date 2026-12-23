@@ -89,6 +89,17 @@ test('the design system defines the font tokens with Dastkhat for Persian and Ar
   assert.match(tokens['--ds-font-numeric'], /^'Ubuntu',/)
 })
 
+test('every Ubuntu stack names Dastkhat before a system font', () => {
+  /* Ubuntu has no Arabic script: without Dastkhat next, Persian and Arabic
+     names inside an English, Russian or Chinese page fall to the system font */
+  const roots = ['apps/web-react/src', 'apps/web-react/public/legacy', 'apps/backstage/operations/public']
+  const files = roots.flatMap(root => fs.readdirSync(path.join(repo, root), { recursive: true })
+    .filter(name => name.endsWith('.css') && !/vendor|\.min\./.test(name)).map(name => `${root}/${name}`))
+  assert.ok(files.length > 20, `${files.length} stylesheets found`)
+  for (const file of files) for (const m of read(file).matchAll(/[^;{}]*Ubuntu['"]?\s*,\s*(?:system-ui|sans-serif)[^;{}]*/g))
+    assert.match(m[0], /Dastkhat[^;{}]*Ubuntu/, `${file}: ${m[0].trim()}`)
+})
+
 test('separate documents carry identical copies of the font tokens', () => {
   const expected = tokensOf(read('apps/web-react/src/styles/design-system.css'))
   for (const file of TOKEN_COPIES) {
