@@ -18,6 +18,9 @@
    | Three purchases and a pass | 3 purchases, 1 pass | $4,000 |
    | Ten payouts | 10 payouts (and a purchase) | $5,000 |
 
+   A purchase counts when it was paid for. An order that a coupon made free
+   does not count, as for referrals.
+
 3. Progress is computed only from **valid** certificates of the account
    (`certificates`, revoked ones excluded), never from anything the trader
    types (`apps/backend/airdrop.js`).
