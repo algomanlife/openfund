@@ -105,7 +105,7 @@ the maintainer to `.github/CODEOWNERS`; enable *Prevent self-review* on the
 | Workflow-level permissions are `contents: read`, widened per job only where needed | — | Safeguard already in place |
 | Pull request title and body reach scripts through `env`, not `${{ }}` in shell | — | Safeguard already in place |
 | Production deploys run only from `main` in the protected `production` environment; the Render token is an environment secret | — | Safeguard already in place |
-| `gitleaks/gitleaks-action@v2` (third-party, receives a token with `pull-requests: write`) referenced by a movable tag | Medium | Fixed: pinned to commit `ff98106` (v2.3.9) |
+| `gitleaks/gitleaks-action@v2` (third-party, receives a token with `pull-requests: write`) referenced by a movable tag | Medium | Fixed: pinned to a commit (now `e0c47f4`, v3.0.0) |
 | `package-image.yml` interpolated the `version` dispatch input directly into a shell script | Low (needs write access) | Fixed: passed via `env` and validated as `vX.Y.Z` |
 | `release.yml` *Release secret scan* job had no timeout | Low | Fixed: 15 minutes |
 | `ci.yml` *Render Blueprint* job would download the Render CLI from `releases/latest` without a checksum. The step only runs when `RENDER_API_TOKEN` is visible to the job, and that secret exists only in the `production` environment, so today it always skips | Informational | Left unchanged; pin a version and checksum before ever exposing the token to that job |

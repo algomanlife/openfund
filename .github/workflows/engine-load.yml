@@ -32,10 +32,10 @@ jobs:
       DATABASE_URL: postgres://openfund_ci:openfund_ci@127.0.0.1:5432/openfund_engine_load_test
       OPENFUND_ALLOW_ENGINE_LOAD_FIXTURES: '1'
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
       - run: npm ci --prefix apps/backend
@@ -53,7 +53,7 @@ jobs:
       - name: Refuse reusing a database that now contains accounts
         run: |
           node --input-type=module -e "import {spawnSync} from 'node:child_process'; const r=spawnSync(process.execPath,['scripts/ops/engine-load.mjs','50'],{encoding:'utf8',env:process.env}); if(r.status!==1||!r.stderr.includes('Refuse a database with existing user/account records')) throw Error('Nonempty database guard did not refuse');"
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: isolated-engine-load-${{ matrix.kind }}
