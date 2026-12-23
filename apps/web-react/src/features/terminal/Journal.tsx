@@ -240,7 +240,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       {calendar && product === "prop" && (
         <section className="uk-card uk-card-default uk-card-body of-panel">
           <h2>
-            {t("آمار روزانهٔ معاملات · DAI", "Daily trade statistics · DAI")}
+            {t("آمار روزانهٔ معاملات", "Daily trade statistics")} · <bdi>{context?.state?.account?.currency || "USD"}</bdi>
           </h2>
           <PnlCalendar
             days={overview.data?.daily || []}

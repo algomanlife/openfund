@@ -141,7 +141,10 @@ export function download(name: string, text: string, type: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export const csvCell = (v: unknown) =>
-  `"${String(v ?? "")
-    .replace(/^[=+@\-\t\r]/, (c) => `'${c}`)
-    .replaceAll('"', '""')}"`;
+/** One CSV cell. Text that a spreadsheet could run as a formula gets a leading
+ *  apostrophe; a plain number keeps its sign, so losses stay numeric. */
+export const csvCell = (v: unknown) => {
+  const text = String(v ?? "");
+  const safe = typeof v === "number" || /^-?\d+(\.\d+)?$/.test(text) ? text : text.replace(/^[=+@\-\t\r]/, (c) => `'${c}`);
+  return `"${safe.replaceAll('"', '""')}"`;
+};

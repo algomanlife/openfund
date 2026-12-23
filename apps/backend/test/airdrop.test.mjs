@@ -12,7 +12,7 @@ import { airdropRoutes, airdropAdminRoutes, airdropProgress, postLinks, AIRDROP_
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
 const TOKEN = 'airdrop-test-token-0123456789abcdef'
-let server, base
+let server, base, planId, couponId
 
 const call = async (method, path, { body, user, admin } = {}) => {
   const headers = { 'content-type': 'application/json' }
@@ -22,13 +22,21 @@ const call = async (method, path, { body, user, admin } = {}) => {
   return { status: r.status, data: await r.json().catch(() => null) }
 }
 const user = async () => (await pool.query('INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])).rows[0].id
-const certify = (userId, kind, n = 1, status = 'valid') => Promise.all(Array.from({ length: n }, () => pool.query(
-  `INSERT INTO certificates (user_id, kind, source_id, holder, plan, amount, event_at, status, revoked_at) VALUES ($1,$2,gen_random_uuid(),'0xholder','standard',100,now(),$3,$4)`,
-  [userId, kind, status, status === 'revoked' ? new Date() : null])))
+const certify = (userId, kind, n = 1, status = 'valid', price = 80) => Promise.all(Array.from({ length: n }, async () => {
+  /* a purchase certificate names its order; a full-discount coupon makes the price zero */
+  const source = kind === 'purchase'
+    ? (await pool.query(`INSERT INTO purchase_orders (user_id, challenge_plan_id, account_size_usd, list_price_usd, discount_usd, price_usd, status, paid_at, payment_required, payment_method, coupon_id)
+        VALUES ($1,$2,10000,80,80-$3::numeric,$3,'paid',now(),$4,$5,$6) RETURNING id`, [userId, planId, price, price > 0, price > 0 ? 'crypto' : 'coupon', price > 0 ? null : couponId])).rows[0].id
+    : crypto.randomUUID()
+  await pool.query(`INSERT INTO certificates (user_id, kind, source_id, holder, plan, amount, event_at, status, revoked_at) VALUES ($1,$2,$5,'0xholder','standard',100,now(),$3,$4)`,
+    [userId, kind, status, status === 'revoked' ? new Date() : null, source])
+}))
 const links = ['https://x.com/trader/status/1', 'https://www.instagram.com/p/abc']
 
 before(async () => {
   process.env.ADMIN_API_TOKEN = TOKEN
+  planId = (await pool.query(`INSERT INTO challenge_plans (slug, name, status, configuration) VALUES ($1,'airdrop fixture','inactive','{}') RETURNING id`, [`airdrop-${Date.now()}`])).rows[0].id
+  couponId = (await pool.query(`INSERT INTO coupons (code, kind, value, status, per_user_limit) VALUES ($1,'percent',100,'active',10) RETURNING id`, [`AIRDROP${Date.now()}`])).rows[0].id
   const app = express()
   app.use(express.json())
   const requireAuth = (req, res, next) => (req.headers['x-test-user'] ? ((req.user = { user_id: req.headers['x-test-user'] }), next()) : res.status(401).json({ error: 'unauthenticated' }))
@@ -72,6 +80,18 @@ test('a buyer sees progress from valid certificates only, and claims a completed
   assert.equal((await call('POST', '/airdrop/claims', { user: id, body: { mission: 'buy-share', links } })).data.error, 'claim_exists')
   me = await call('GET', '/airdrop/me', { user: id })
   assert.equal(me.data.missions.find(m => m.id === 'buy-share').claim.status, 'submitted')
+})
+
+test('an order that a coupon made free is not a purchase for the missions', async () => {
+  const id = await user()
+  await certify(id, 'purchase', 3, 'valid', 0)
+  await certify(id, 'completion')
+  let me = await call('GET', '/airdrop/me', { user: id })
+  assert.equal(me.data.eligible, false)
+  assert.equal((await call('POST', '/airdrop/claims', { user: id, body: { mission: 'buy-share', links } })).data.error, 'purchase_required')
+  await certify(id, 'purchase')
+  me = await call('GET', '/airdrop/me', { user: id })
+  assert.deepEqual([me.data.eligible, me.data.counts.purchase], [true, 1])
 })
 
 test('review: reject lets the wallet submit again; approve then paid needs the on-chain hash', async () => {

@@ -56,7 +56,10 @@ export function postLinks(value) {
 }
 
 async function counts(q, userId) {
-  const { rows } = await q.query(`SELECT kind, count(*)::int AS n FROM certificates WHERE user_id=$1 AND status='valid' AND kind = ANY($2) GROUP BY kind`, [userId, KINDS])
+  const { rows } = await q.query(`SELECT ce.kind, count(*)::int AS n FROM certificates ce WHERE ce.user_id=$1 AND ce.status='valid' AND ce.kind = ANY($2)
+      /* a mission counts purchases that were paid for, as referrals do: not an order a coupon made free */
+      AND (ce.kind <> 'purchase' OR EXISTS (SELECT 1 FROM purchase_orders o WHERE o.id=ce.source_id AND o.payment_required AND o.price_usd > 0))
+    GROUP BY ce.kind`, [userId, KINDS])
   return Object.fromEntries(rows.map(r => [r.kind, r.n]))
 }
 

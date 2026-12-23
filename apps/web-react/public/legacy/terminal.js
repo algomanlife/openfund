@@ -1113,7 +1113,8 @@ $('book-dense').addEventListener('change', e => { S.dense = e.target.checked; $(
 
 function renderBook(force){
   if (window.__ofTerminalConfig?.syntheticMarketData === false) {
-    window.OpenfundDepth?.select(S.marketId);
+    const bookMeta = meta();
+    window.OpenfundDepth?.select(S.marketId, bookMeta ? Number(bookMeta.pricePrecision) : null);
     window.OpenfundDepth?.renderBook();
     return;
   }

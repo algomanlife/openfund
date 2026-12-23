@@ -1,4 +1,4 @@
-import { accountMetrics } from './trading-math.js'
+import { accountMetrics, rewardAdjustments } from './trading-math.js'
 /**
  * Openfund Portfolio — native analytics over the authoritative trading engine.
  *
@@ -148,11 +148,12 @@ export class Portfolio {
   /** overview + metrics + curves + calendar in one authoritative payload */
   async overview(userId, range = {}, accountId = null) {
     const c = await this.pool.connect();
-    let account, positions, ledger=[], samples=[];
+    let account, positions, ledger=[], samples=[], rewards=0;
     try {
       await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
       account = await this.accountOf(userId, c, accountId);
       positions = account ? await this.allPositions(userId, c, accountId) : [];
+      if(account?.account_type==='challenge')rewards=Number(await rewardAdjustments(c,account.id));
       if(account){ledger=(await c.query('SELECT ts,balance_after,amount,event FROM trading_ledger WHERE account_id=$1 ORDER BY id',[account.id])).rows;samples=(await c.query('SELECT sampled_at,equity,balance FROM account_equity_samples WHERE account_id=$1 ORDER BY sampled_at',[account.id])).rows;}
       await c.query('COMMIT');
     } catch(e) { await c.query('ROLLBACK'); throw e } finally { c.release() }
@@ -178,7 +179,7 @@ export class Portfolio {
     /* authoritative account numbers (NUMERIC from the engine) */
     const bal = Number(account.balance);
     const used = Number(account.used_margin);
-    const realized = bal - initialBalance;
+    const realized = bal - initialBalance - rewards; /* rewards leave the balance, not the trading result */
     const openTrades = positions.filter((p) => p.status === "open");
     const valuation = accountMetrics(account, openTrades, this.md);
     const unreal = valuation.unrealized_pnl === null ? null : Number(valuation.unrealized_pnl);
@@ -384,8 +385,8 @@ export class Portfolio {
     };
   }
 
-  async upsertNote(userId, tradeKey, notes, tags) {
-    if((await this.accountOf(userId))?.status === "permanently_disabled") throw Object.assign(new Error("account_permanently_disabled"),{status:403});
+  async upsertNote(userId, tradeKey, notes, tags, accountId = null) {
+    if((await this.accountOf(userId, this.pool, accountId))?.status === "permanently_disabled") throw Object.assign(new Error("account_permanently_disabled"),{status:403});
     if (
       typeof tradeKey !== "string" ||
       typeof notes !== "string" ||
@@ -395,7 +396,7 @@ export class Portfolio {
       tags.some((t) => typeof t !== "string" || t.length > 60)
     )
       throw Object.assign(new Error("invalid_note"), { status: 400 });
-    const positions = await this.allPositions(userId);
+    const positions = await this.allPositions(userId, this.pool, accountId);
     const owned = positions.find(
       (p) =>
         toRoundTrip(p).key === tradeKey ||

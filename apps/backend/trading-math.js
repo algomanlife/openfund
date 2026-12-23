@@ -71,3 +71,10 @@ export function accountMetrics(account, positions, md) {
     unrealized_pnl: known ? gross.toFixed(2) : null, valuation_status: known ? 'fresh' : 'stale',
     margin_ratio: equity && used.gt(0) ? equity.div(used).times(100).toFixed(4) : null }
 }
+
+/** Sum of the reward withdrawals (negative) and their reversals in the ledger of an account. */
+export async function rewardAdjustments(q, accountId) {
+  const { rows } = await q.query(
+    "SELECT coalesce(sum(amount), 0)::text AS total FROM trading_ledger WHERE account_id=$1 AND event IN ('reward_withdrawal','reward_reversal')", [accountId])
+  return rows[0].total
+}

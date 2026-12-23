@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5848,
-    "mappedCalls": 2544,
+    "uniqueRecords": 5850,
+    "mappedCalls": 2546,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -1470,7 +1470,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 248,
+          "line": 256,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12367,7 +12367,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 210,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16473,7 +16473,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 249,
+          "line": 257,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19583,7 +19583,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 204,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19623,7 +19623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 213,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32525,7 +32525,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 198,
+          "line": 111,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34442,7 +34442,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 170,
+          "line": 196,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35290,7 +35290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 203,
+          "line": 116,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38041,6 +38041,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.49e137ca4d57a178",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قیمت تریگر این سفارش باید برابر یا کمتر از قیمت مارک باشد.",
+      "en": "The trigger price of this order must be at or below the mark price.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/TradingBridge.tsx",
+          "line": 120,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -41683,7 +41703,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 199,
+          "line": 112,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59714,7 +59734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 197,
+          "line": 110,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60983,7 +61003,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 201,
+          "line": 114,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62076,6 +62096,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7b82964a6dbb97c8",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قیمت تریگر این سفارش باید برابر یا بیشتر از قیمت مارک باشد.",
+      "en": "The trigger price of this order must be at or above the mark price.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/TradingBridge.tsx",
+          "line": 121,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -67928,7 +67968,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 206,
+          "line": 119,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67988,7 +68028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 212,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71383,7 +71423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 208,
+          "line": 123,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76208,7 +76248,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 173,
+          "line": 199,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77187,6 +77227,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9b21cd9461fb1c8a",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "آمار روزانهٔ معاملات",
+      "en": "Daily trade statistics",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 243,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -83070,7 +83130,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 169,
+          "line": 195,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84537,7 +84597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 247,
+          "line": 255,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85060,7 +85120,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 175,
+          "line": 201,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86083,7 +86143,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 246,
+          "line": 254,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86407,7 +86467,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 200,
+          "line": 113,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89451,7 +89511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 214,
+          "line": 129,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90038,7 +90098,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 172,
+          "line": 198,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90473,7 +90533,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 209,
+          "line": 124,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90902,7 +90962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 207,
+          "line": 122,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92885,7 +92945,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 215,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101479,7 +101539,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 211,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105364,7 +105424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 174,
+          "line": 200,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111108,7 +111168,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 205,
+          "line": 118,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -116245,7 +116305,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 217,
+          "line": 225,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117040,7 +117100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 202,
+          "line": 115,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -118932,26 +118992,6 @@
           "page": "faq",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.f0d0ae4e441fb52a",
-      "namespace": "react",
-      "area": "User Dashboard",
-      "owner": "Content editor",
-      "fa": "آمار روزانهٔ معاملات · DAI",
-      "en": "Daily trade statistics · DAI",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 243,
-          "page": "terminal",
-          "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
         }
       ]
     },

@@ -29,7 +29,7 @@ import { propMaxLeverage, planLeverageCap } from './prop-leverage.js'
 import { contractSpec, quantityFromLots, CONTRACT_SPEC_MODEL } from './contract-specs.js'
 import Decimal from 'decimal.js'
 
-import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountEquity, accountMetrics, closingFee } from './trading-math.js'
+import { D, SIM, feePct, withSpread, pnl, freshMark, positionMetrics, accountEquity, accountMetrics, closingFee, rewardAdjustments } from './trading-math.js'
 import { ChallengeService, evaluateRules, normalizeRules, countTradingDays } from './evaluation.js'
 import { ConductService } from './conduct.js'
 import { assertAgreement } from './funded-agreement.js'
@@ -67,6 +67,15 @@ const marginFor = (quantity, price, leverage) => D(quantity).times(price).div(le
 const requireScope = (expected, actual) => {
   if (expected != null && expected !== actual) throw Object.assign(new Error('not_found'), { status: 404 })
 }
+/** A resting order fills at its target (ADR 0069), so the target must be a price
+    the market has not passed yet: limit long / stop short at or below the mark,
+    limit short / stop long at or above it. Returns a reason or null. */
+const targetError = (type, side, target, mark) => {
+  const below = (type === 'limit') === (side === 'long')
+  if (below) return D(target).gt(mark) ? 'target_above_mark' : null
+  return D(target).lt(mark) ? 'target_below_mark' : null
+}
+
 const duplicate = (accountId, row, req, position) => {
   if (!row || row.account_id !== accountId) throw Object.assign(new Error('idempotency_conflict'), { status: 409 })
   if (intent(row.request_meta.requested) !== intent(req)) throw Object.assign(new Error('idempotency_conflict'), {status:409})
@@ -583,8 +592,9 @@ export class Engine {
       const positions = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status='open' ORDER BY opened_at DESC", [account.id])).rows
       const orders = (await c.query("SELECT * FROM trading_orders WHERE account_id=$1 AND status='pending' ORDER BY created_at DESC", [account.id])).rows
       const history = (await c.query("SELECT * FROM trading_positions WHERE account_id=$1 AND status IN ('closed','liquidated') ORDER BY closed_at DESC LIMIT 100", [account.id])).rows
+      const rewards = challenge ? await rewardAdjustments(c, account.id) : 0
       await c.query('COMMIT')
-      const view = this.#accountView(account, positions, challenge)
+      const view = this.#accountView(account, positions, challenge, rewards)
       if (challenge) {
         /* read-only risk view from the challenge evaluation tables
            (sampling happens on the engine's write path / loop) */
@@ -703,7 +713,7 @@ export class Engine {
   #lastSamplePrune = 0
 
   /** equity = balance + unrealized (all open positions) */
-  #accountView(account, openPositions, challenge = null) {
+  #accountView(account, openPositions, challenge = null, rewards = 0) {
     const starting = challenge ? D(challenge.account_size_usd || 0) : D(SIM.INITIAL_BALANCE)
     return {
       id: account.id, type: account.account_type, currency: account.currency, status: account.status,
@@ -716,7 +726,8 @@ export class Engine {
             day_boundary: 'UTC+3' }
         : { version: 1, position_maintenance_pct: SIM.MAINT_PCT, trial_stop_equity_usd: '0', challenge_rules: false },
       ...accountMetrics(account, openPositions, this.md),
-      realized_pnl: D(account.balance).minus(starting).toFixed(2),
+      /* balance − starting, without the rewards taken out of the account */
+      realized_pnl: D(account.balance).minus(starting).minus(rewards).toFixed(2),
       close_settlement_pnl: D(account.realized_pnl).toFixed(2),
     }
   }
@@ -770,6 +781,8 @@ export class Engine {
     if (!leverage.isInteger() || leverage.lt(1) || leverage.gt(maxLev)) fail('leverage_exceeded')
     const pending = req.order_type && req.order_type !== 'market'
     if (pending && (!target?.isFinite() || target.lte(0))) fail('target_price_required')
+    const misplaced = pending && targetError(req.order_type, req.side, target, t.mark)
+    if (misplaced) fail(misplaced)
     const entry = pending ? target : withSpread(t.mark,req.side,'open',t.meta,req.market)
     for (const v of [sl,tp]) if (v && (!v.isFinite() || v.lte(0) || v.gt('1000000000000'))) fail('invalid_numeric_input')
     if (sl && (req.side === 'long' ? sl.gte(entry) : sl.lte(entry))) fail('invalid_sl')
@@ -967,6 +980,10 @@ export class Engine {
       }
       return null
     }
+    if (order.order_type !== 'market') {
+      const misplaced = targetError(order.order_type, order.side, order.target_price, t.mark)
+      if (misplaced) return reject(misplaced)
+    }
     const initialProtectionError = protectionError(order.order_type === 'market' ? t.mark : order.target_price)
     if (initialProtectionError) return reject(initialProtectionError)
 
@@ -1053,6 +1070,11 @@ export class Engine {
           if (!reason && execution.margin.lt(SIM.MIN_MARGIN)) reason = 'margin_too_small'
           if (!reason && (execution.margin.lt(limits.minMargin) || execution.notional.lt(limits.minNotional))) reason = 'instrument_minimum_size'
           if (!reason && execution.margin.gt('100000000')) reason = 'margin_too_large'
+        } else {
+          /* the mark can move while the order waits for the account lock */
+          const current = this.md.tradeable(order.market)
+          if (!current.ok) throw Object.assign(new Error(current.reason), { status: 409 })
+          reason = targetError(order.order_type, order.side, order.target_price, current.mark)
         }
         if (!reason && order.margin.plus(openingFee).gt(free)) reason = 'insufficient_margin'
         if (reason) {

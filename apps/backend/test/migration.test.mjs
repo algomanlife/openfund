@@ -242,6 +242,23 @@ test('rejection, withdrawal and deletion of every file after retention', async (
   assert.ok(s3Log.filter(l => l.method === 'DELETE').length >= 4)
 })
 
+test('#554 a withdrawal waits for a decision in progress and never overwrites it', async () => {
+  const { rows: [r] } = await pool.query(`INSERT INTO migration_requests (user_id, firm_id, status, claimed_max_size_usd, submitted_at) VALUES ($1,$2,'submitted',25000,now()) RETURNING id`, [users[2].id, firms[1].id])
+  const reviewer = await pool.connect()
+  try {
+    await reviewer.query('BEGIN')
+    await reviewer.query('SELECT 1 FROM migration_requests WHERE id=$1 FOR UPDATE', [r.id])
+    const pending = call('POST', `/migration/requests/${r.id}/withdraw`, { user: users[2].id })
+    await new Promise(resolve => setTimeout(resolve, 150))
+    await reviewer.query(`UPDATE migration_requests SET status='approved', approved_max_size_usd=25000, decided_at=now() WHERE id=$1`, [r.id])
+    await reviewer.query('COMMIT')
+    const answer = await pending
+    assert.deepEqual([answer.status, answer.data.error], [409, 'request_not_editable'])
+  } finally { await reviewer.query('ROLLBACK').catch(() => {}); reviewer.release() }
+  const { rows: [after] } = await pool.query('SELECT status, files_purge_after FROM migration_requests WHERE id=$1', [r.id])
+  assert.deepEqual([after.status, after.files_purge_after], ['approved', null])
+})
+
 test('the checklist counts one payout per date and amount', () => {
   const s = { minPayouts: 3, windowMonths: 12 }
   const e = (kind, d, a) => ({ kind, payout_date: d == null ? null : daysAgo(d), amount_usd: a ?? null, deleted_at: null })

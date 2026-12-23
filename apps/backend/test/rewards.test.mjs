@@ -20,6 +20,9 @@ import { adminRoutes } from '../admin.js'
 import { normalizeRules, evaluateRules, ChallengeService } from '../evaluation.js'
 import { configurationProblems, planFromConfiguration, planProblems } from '../../../packages/plan-validation/index.mjs'
 import { PLAN_SEEDS } from '../plan-catalog.js'
+import { Engine } from '../engine.js'
+import { Portfolio } from '../portfolio.js'
+import { positionNets } from '../conduct.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
@@ -515,4 +518,78 @@ test('published and saved timed cycles reject invalid waits without rewriting te
   const rules = structuredClone(seed('standard'))
   rules.rewardCycles.find(c => c.key === 'on_demand').everyDays = 7
   assert.ok(planProblems(planFromConfiguration('standard', 'Standard', rules)).includes('plan standard: on_demand timing mismatch'))
+})
+
+/** A started one-phase funded account with one closed trade of `net`. */
+async function fundedWithProfit(net = 600) {
+  const user = await newUser()
+  const { final } = await finalPass(user, 'one-phase')
+  const id = (await approve(final.id)).data.fundedChallengeId
+  assert.equal((await call('POST', `/rewards/accounts/${id}/cycle`, { user, body: { cycle: 'biweekly' } })).status, 200)
+  await pool.query(`UPDATE openfund_challenges SET started_at=now() - interval '22 days' WHERE id=$1`, [id])
+  await trade(user, id, [{ daysAgo: 16, net }])
+  const { rows: [c] } = await pool.query('SELECT * FROM openfund_challenges WHERE id=$1', [id])
+  return { user, id, account: c.demo_account_id, challenge: c }
+}
+
+test('#550 a reward taken before the first pass of the day is not read as a daily loss', async () => {
+  const { user, id, account } = await fundedWithProfit()
+  await pool.query('DELETE FROM challenge_equity_days WHERE challenge_id=$1', [id])
+  await pool.query(`INSERT INTO challenge_equity_days (challenge_id, day, day_start_balance, day_start_equity, basis, peak_equity, last_equity)
+    VALUES ($1, ((now() AT TIME ZONE 'UTC') + interval '3 hours')::date - 1, 10600, 10600, 10600, 10600, 10600)`, [id])
+  const w = await call('POST', '/withdrawals', { user, body: { challengeId: id } })
+  assert.equal(w.status, 200, JSON.stringify(w.data))
+  const today = async () => (await pool.query(`SELECT * FROM challenge_equity_days WHERE challenge_id=$1 AND day=((now() AT TIME ZONE 'UTC') + interval '3 hours')::date`, [id])).rows[0]
+  assert.equal(Number((await today()).basis), 10000)
+  /* the next engine pass observes the lower balance and keeps the basis */
+  const { rows: [c] } = await pool.query('SELECT * FROM openfund_challenges WHERE id=$1', [id])
+  const day = await new ChallengeService(pool).observeEquityTx(pool, c, '10000', '10000')
+  assert.equal(Number(day.basis), 10000)
+  const at = basis => evaluateRules({ rules: { ...c.rules_snapshot, dailyLossPct: 5 }, stage: 0, startingBalance: '10000', balance: '10000', equity: '10000', dayBasis: basis, tradingDays: 5 }).status
+  assert.notEqual(at(day.basis), 'failed')
+  assert.equal((await call('POST', `/withdrawals/${w.data.id}/cancel`, { user })).status, 200)
+  assert.equal(Number((await today()).basis), 10600)
+  assert.equal(Number((await pool.query('SELECT balance FROM demo_accounts WHERE id=$1', [account])).rows[0].balance), 10600)
+})
+
+test('#553 a reward withdrawal does not lower realized PnL in the engine state or the portfolio', async () => {
+  const { user, id, account } = await fundedWithProfit()
+  const md = { markets: new Map(), marketMeta: () => null, mark: () => null, tradeable: () => ({ ok: false, reason: 'unknown_market' }) }
+  const engine = new Engine(pool, md), portfolio = new Portfolio(pool, md)
+  const read = async () => { const s = (await engine.state(user, account)).account; return [Number(s.balance), Number(s.realized_pnl), (await portfolio.overview(user, {}, account)).account.realizedPnl] }
+  assert.deepEqual(await read(), [10600, 600, 600])
+  const w = await call('POST', '/withdrawals', { user, body: { challengeId: id } })
+  assert.equal(w.status, 200, JSON.stringify(w.data))
+  assert.deepEqual(await read(), [10000, 600, 600])
+  assert.equal((await call('POST', `/withdrawals/${w.data.id}/cancel`, { user })).status, 200)
+  assert.deepEqual(await read(), [10600, 600, 600], 'a cancelled request is not counted twice')
+})
+
+test('#551 news and strike deductions take what the trade added to the balance, after the opening fee', async () => {
+  const { user, id, account } = await fundedWithProfit(200)
+  const { rows: [root] } = await pool.query('UPDATE trading_positions SET open_fee=3 WHERE account_id=$1 RETURNING *', [account])
+  await pool.query(`INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, status, opened_at, closed_at, realized_pnl, open_fee, parent_position_id)
+    SELECT order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage, status, opened_at, closed_at, 50, 1, id FROM trading_positions WHERE id=$1`, [root.id])
+  const [p] = await positionNets(pool, account, null, null, { closedOnly: true })
+  assert.equal(Number(p.net), 250, 'the rule basis of trade ideas is unchanged')
+  assert.equal(Number(p.balanceNet), 246)
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '40 days', now() + interval '1 day', 0, 'test')`)
+  const { rows: [event] } = await pool.query(`INSERT INTO economic_events (source, external_id, title, currency, impact, kind, starts_at, restricted) VALUES ('Forex Factory (automatic)', $1, 'Test event', 'USD', 'high', 'release', $2, true) RETURNING id`, [`t-${id}`, root.opened_at])
+  try {
+    const status = (await call('GET', '/rewards/status', { user })).data.funded.find(f => f.id === id)
+    assert.equal(status.eligibility[0].deducted, '246.00', JSON.stringify(status.eligibility[0]))
+  } finally { await pool.query('DELETE FROM economic_events WHERE id=$1', [event.id]) }
+})
+
+test('#552 a trade note is saved for the challenge account that made the trade, and only for it', async () => {
+  const a = await fundedWithProfit(), b = await fundedWithProfit()
+  const portfolio = new Portfolio(pool, { marketMeta: () => null })
+  const { rows: [p] } = await pool.query('SELECT id FROM trading_positions WHERE account_id=$1', [a.account])
+  const { trade: t } = await portfolio.details(a.user, p.id, a.account)
+  /* a disabled Free Trial of the same person does not lock the notes of another account */
+  await pool.query(`INSERT INTO demo_accounts (user_id, account_type, balance, status, disabled_at, disable_reason) VALUES ($1,'free_demo',0,'permanently_disabled',now(),'test')`, [a.user])
+  assert.deepEqual(await portfolio.upsertNote(a.user, t.key, 'first', ['plan'], a.account), { ok: true })
+  assert.deepEqual((await portfolio.details(a.user, p.id, a.account)).note, { notes: 'first', tags: ['plan'] })
+  await assert.rejects(portfolio.upsertNote(b.user, t.key, 'x', [], b.account), e => e.status === 404)
+  await assert.rejects(portfolio.upsertNote(b.user, t.key, 'x', [], a.account), e => e.status === 404)
 })

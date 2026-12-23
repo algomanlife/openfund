@@ -238,7 +238,7 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
     newsVerified = await calendarCovered(client, from, now)
     if (newsVerified) {
       const events = await restrictedEvents(client, from, now)
-      for (const d of newsDeductions(positions, events, rules.conduct.news)) deductions.push({ kind: 'news', ...d })
+      for (const d of newsDeductions(positions.map(p => ({ ...p, net: p.balanceNet })), events, rules.conduct.news)) deductions.push({ kind: 'news', ...d })
     }
   }
   let strikes = 0
@@ -251,7 +251,7 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
       const inCycle = new Set(positions.map(p => p.id))
       for (const idea of tradeIdeas(all)) {
         if (!keys.has(idea.key)) continue
-        const paid = all.filter(p => idea.members.includes(p.id) && inCycle.has(p.id) && D(p.net).gt(0)).reduce((s, p) => s.plus(D(p.net)), D(0))
+        const paid = all.filter(p => idea.members.includes(p.id) && inCycle.has(p.id) && D(p.balanceNet).gt(0)).reduce((s, p) => s.plus(D(p.balanceNet)), D(0))
         if (paid.gt(0)) deductions.push({ kind: 'strike', idea: idea.key, amount: paid.toFixed(2) })
       }
     }
@@ -286,6 +286,9 @@ export async function shiftRiskBasis(client, challenge, newBalance, delta) {
 async function adjustBalance(client, challenge, acc, delta, event, meta, md) {
   const next = D(acc.balance).plus(delta)
   const open = (await client.query(`SELECT market, side, quantity, entry_price FROM trading_positions WHERE account_id=$1 AND status='open'`, [acc.id])).rows
+  /* The day's row must exist before the basis moves: without it the next pass
+     would open the day at yesterday's equity and read the reward as a loss. */
+  await new ChallengeService(client).observeEquityTx(client, challenge, acc.balance, accountEquity(D(acc.balance), open, md))
   await client.query('UPDATE demo_accounts SET balance=$2, updated_at=now() WHERE id=$1', [acc.id, next.toFixed(10)])
   await client.query(
     `INSERT INTO trading_ledger (account_id, user_id, event, amount, balance_after, meta) VALUES ($1,$2,$3,$4,$5,$6)`,

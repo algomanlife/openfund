@@ -270,11 +270,17 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
   }))
 
   router.post('/migration/requests/:id/withdraw', requireAuth, wrap(async (req, res) => {
-    const r = await ownRequest(pool, req.params.id, req.user.user_id)
-    if (!['draft', 'submitted'].includes(r.status)) throw fail(409, 'request_not_editable')
-    const settings = await migrationSettings(pool)
-    await pool.query(`UPDATE migration_requests SET status='withdrawn', files_purge_after=now() + ($2::int * interval '1 day'), updated_at=now() WHERE id=$1`, [r.id, settings.retentionDays])
-    await event(pool, r.id, `user:${req.user.user_id}`, 'withdrawn')
+    const client = await pool.connect()
+    try {
+      await client.query('BEGIN')
+      /* locked: a decision made at the same moment is never overwritten */
+      const r = await ownRequest(client, req.params.id, req.user.user_id, true)
+      if (!['draft', 'submitted'].includes(r.status)) throw fail(409, 'request_not_editable')
+      const settings = await migrationSettings(client)
+      await client.query(`UPDATE migration_requests SET status='withdrawn', files_purge_after=now() + ($2::int * interval '1 day'), updated_at=now() WHERE id=$1`, [r.id, settings.retentionDays])
+      await event(client, r.id, `user:${req.user.user_id}`, 'withdrawn')
+      await client.query('COMMIT')
+    } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
     res.json({ ok: true })
   }))
 
