@@ -162,3 +162,27 @@ test('upstream timestamps and invalid marks cannot appear fresh; startup failure
   assert.equal(source.retryTimer,null)
   assert.equal(source.refreshTimer,null)
 })
+
+test('a pending order needs a target the market has not passed yet: preview, submit and the check under the account lock',async()=>{
+  const a=await setup(), at=(side,order_type,target_price)=>({market:'BTC/USD',side,order_type,margin:1000,leverage:2,target_price})
+  for(const [side,type,bad,good,reason] of [
+    ['long','stop',25000,51000,'target_below_mark'],['short','stop',75000,49000,'target_above_mark'],
+    ['long','limit',75000,49000,'target_above_mark'],['short','limit',25000,51000,'target_below_mark'],
+  ]){
+    await assert.rejects(()=>a.engine.previewOrder(a.id,at(side,type,bad)),e=>e.message===reason&&e.status===400)
+    assert.equal((await a.engine.submitOrder(a.id,at(side,type,bad),randomUUID())).reason,reason)
+    assert.equal((await a.engine.previewOrder(a.id,at(side,type,good))).entry_price,String(good))
+    for(const target of [good,50000]){
+      const ok=await a.engine.submitOrder(a.id,at(side,type,target),randomUUID())
+      assert.equal(ok.pending,true,`${side} ${type} at ${target}`)
+      await a.engine.cancelOrder(a.id,ok.order.id)
+    }
+  }
+  /* the mark crosses the target after the first check, before the order is stored */
+  const seen=a.market.tradeable.bind(a.market);let calls=0
+  a.market.tradeable=m=>{const t=seen(m);return calls++?{...t,mark:'60000'}:t}
+  assert.equal((await a.engine.submitOrder(a.id,at('long','stop',55000),randomUUID())).reason,'target_below_mark')
+  const state=await new Engine(pool,md()).state(a.id)
+  assert.equal(state.orders.length+state.positions.length,0)
+  near(state.account.balance,100000)
+})

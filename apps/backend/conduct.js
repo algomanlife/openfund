@@ -54,12 +54,18 @@ export async function restrictedEvents(q, from, to) {
 /** Root positions (partial-close slices folded in) with their net: realized when closed, floating when open. */
 export async function positionNets(q, accountId, md, since = null, { closedOnly = false } = {}) {
   const { rows } = await q.query(
-    `SELECT r.*, coalesce((SELECT sum(ch.realized_pnl) FROM trading_positions ch WHERE ch.parent_position_id = r.id), 0) AS child_realized
+    `SELECT r.*, coalesce((SELECT sum(ch.realized_pnl) FROM trading_positions ch WHERE ch.parent_position_id = r.id), 0) AS child_realized,
+            coalesce((SELECT sum(ch.open_fee) FROM trading_positions ch WHERE ch.parent_position_id = r.id), 0) AS child_open_fee
        FROM trading_positions r
       WHERE r.account_id = $1 AND r.parent_position_id IS NULL AND ($2::timestamptz IS NULL OR r.opened_at >= $2)
         AND (NOT $3::boolean OR r.status <> 'open')
       ORDER BY r.opened_at`, [accountId, since, closedOnly])
-  return rows.map(p => netRow(p, md))
+  /* `net` feeds the trade-idea and loss rules; `balanceNet` is what the trade
+     added to the balance: the opening fee is charged apart from realized_pnl */
+  return rows.map(p => {
+    const row = netRow(p, md)
+    return { ...row, balanceNet: row.net === null ? null : D(row.net).minus(p.open_fee || 0).minus(p.child_open_fee).toString() }
+  })
 }
 /** One root row (with child_realized) as { id, market, side, times, net, open }. */
 function netRow(p, md) {

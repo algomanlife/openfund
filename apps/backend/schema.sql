@@ -319,7 +319,9 @@ BEGIN
   IF TG_OP='DELETE' AND current_setting('openfund.retire_free_demo', true) = 'on' THEN RETURN OLD; END IF;
   owner_id := CASE WHEN TG_OP='DELETE' THEN OLD.user_id ELSE NEW.user_id END;
   IF TG_TABLE_NAME='trade_notes' THEN
-    SELECT status INTO state FROM demo_accounts WHERE user_id=owner_id AND account_type='free_demo' FOR UPDATE;
+    -- the key starts with the id of the account that made the trade
+    ref := split_part(CASE WHEN TG_OP='DELETE' THEN OLD.trade_key ELSE NEW.trade_key END, '|', 1);
+    SELECT status INTO state FROM demo_accounts WHERE id::text=ref AND user_id=owner_id FOR UPDATE;
   ELSE
     IF TG_OP='DELETE' THEN ref:=OLD.account_ref; prod:=OLD.product; ELSE ref:=NEW.account_ref; prod:=NEW.product; END IF;
     IF prod='prop' THEN SELECT status INTO state FROM demo_accounts WHERE id::text=ref AND user_id=owner_id FOR UPDATE; END IF;

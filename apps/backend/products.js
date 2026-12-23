@@ -286,6 +286,7 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
           req.body.tradeKey,
           req.body.notes,
           req.body.tags,
+          req.scope.account?.account_type === 'challenge' ? req.scope.tradingAccountId : null,
         ),
       );
     }),
