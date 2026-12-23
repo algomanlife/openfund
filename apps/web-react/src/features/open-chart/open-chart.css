@@ -23,8 +23,8 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-tab.is-active{background:var(--oc-active);color:var(--oc-text)}
 .oc-tab-main{display:flex;align-items:center;gap:6px;block-size:100%;padding-inline:9px 7px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
 .oc-tab:not(:has(.oc-tab-close)) .oc-tab-main{padding-inline-end:10px}
-.oc-tab-main b{font-family:Ubuntu,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.01em}
-.oc-tab-main small{font-family:Ubuntu,system-ui,sans-serif;font-size:11.5px;color:var(--oc-muted)}
+.oc-tab-main b{font-family:Ubuntu,Dastkhat,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.01em}
+.oc-tab-main small{font-family:Ubuntu,Dastkhat,system-ui,sans-serif;font-size:11.5px;color:var(--oc-muted)}
 .oc-tab-main .oc-sym-icon{flex:none}
 .oc-tab-dot{inline-size:8px;block-size:8px;border-radius:50%;background:var(--oc-muted)}
 .oc-tab-caret{opacity:.7}
@@ -39,7 +39,7 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-search:disabled{opacity:.5;cursor:default}
 .oc-search svg{flex:none}
 .oc-search-text{flex:1;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;text-align:start}
-.oc-search kbd{flex:none;display:grid;place-items:center;min-inline-size:18px;block-size:18px;border:1px solid var(--oc-line);border-radius:4px;font:11px/1 Ubuntu,system-ui,sans-serif;color:var(--oc-muted)}
+.oc-search kbd{flex:none;display:grid;place-items:center;min-inline-size:18px;block-size:18px;border:1px solid var(--oc-line);border-radius:4px;font:11px/1 Ubuntu,Dastkhat,system-ui,sans-serif;color:var(--oc-muted)}
 .oc-workspace :is(.oc-search,.oc-tab-main,.oc-tab-close,.oc-add,.oc-bar-btn):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
 .oc-status{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-inline-size:0;padding-inline:8px;color:var(--oc-muted);font-size:12px;white-space:nowrap}
 .oc-status-text{overflow:hidden;text-overflow:ellipsis}
@@ -51,8 +51,8 @@ html[data-theme=light] .oc-workspace{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#0a120
 .oc-bar-sep{flex:none;inline-size:1px;block-size:22px;margin-inline:4px;background:var(--oc-line)}
 .oc-bar-brand{flex:none;display:flex;align-items:center;gap:8px;padding-inline:4px 6px;color:var(--oc-text);text-decoration:none}
 .oc-bar-brand img{display:block}
-.oc-bar-brand b{font-family:Ubuntu,system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap}
-.oc-product-badge{flex:none;display:inline-flex;align-items:center;gap:7px;block-size:26px;padding-inline:11px;border-radius:999px;font:600 11.5px/1 Ubuntu,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
+.oc-bar-brand b{font-family:Ubuntu,Dastkhat,system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap}
+.oc-product-badge{flex:none;display:inline-flex;align-items:center;gap:7px;block-size:26px;padding-inline:11px;border-radius:999px;font:600 11.5px/1 Ubuntu,Dastkhat,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;
   color:var(--oc-mint);background:color-mix(in srgb,var(--oc-mint) 10%,transparent);border:1px solid color-mix(in srgb,var(--oc-mint) 28%,transparent)}
 .oc-product-badge i{inline-size:6px;block-size:6px;border-radius:50%;background:var(--oc-mint)}
 .oc-bar-tools{flex:none;display:flex;align-items:center;gap:4px}
@@ -108,10 +108,10 @@ html[data-theme=light] .oc-bar-btn.is-primary,html[data-theme=light] .oc-bar-btn
 .oc-preview-seen{position:absolute;inset-block-start:8px;inset-inline-start:8px;padding:3px 7px;border-radius:5px;background:#000a;color:#e6efe9;font-size:11px}
 .oc-preview-info{display:flex;align-items:center;gap:9px;padding:10px 12px}
 .oc-preview-name{display:flex;flex-direction:column;min-inline-size:0;flex:1}
-.oc-preview-name b,.oc-preview-price b{font:700 13px/1.3 Ubuntu,system-ui,sans-serif}
+.oc-preview-name b,.oc-preview-price b{font:700 13px/1.3 Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-preview-name small{font-size:11.5px;color:var(--oc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oc-preview-price{display:flex;flex-direction:column;align-items:flex-end}
-.oc-preview-price small{font:11.5px Ubuntu,system-ui,sans-serif}
+.oc-preview-price small{font:11.5px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-preview-price .up{color:#22c58b}.oc-preview-price .down{color:#e8705f}
 html[data-theme=light] .oc-preview{box-shadow:0 12px 32px #0a120d26}
 /* tab drag and drop (OpenChartWorkspace.tsx) */
@@ -125,7 +125,7 @@ html[data-theme=light] .oc-tab.is-dragging{box-shadow:0 6px 18px #0a120d29,0 0 0
    only the app bar keeps the Openfund theme (owner request 2026-12-07). */
 .oc-body{flex:1 1 auto;display:flex;min-block-size:0;min-inline-size:0;
   --oc-bg:#151619;--oc-bar:#151619;--oc-line:#2a2b30;--oc-text:#d1d4dc;--oc-muted:#868a96;--oc-hover:#ffffff0f;--oc-active:#ffffff1a;
-  background:var(--oc-bg);color:var(--oc-text);font-family:Ubuntu,system-ui,sans-serif}
+  background:var(--oc-bg);color:var(--oc-text);font-family:Ubuntu,Dastkhat,system-ui,sans-serif}
 html[data-theme=light] .oc-body{--oc-bg:#fff;--oc-bar:#fff;--oc-line:#d4dae3;--oc-text:#1e293b;--oc-muted:#6a7186;--oc-hover:#1e293b0a;--oc-active:#1e293b14}
 /* panel width: drag the left edge (SidePanels.tsx) */
 .oc-panel{position:relative}
@@ -166,7 +166,7 @@ html[data-theme=light] .oc-btn.is-primary{color:#fff}
 html[data-theme=light] .oc-panel-note{color:#9a5a17}
 .oc-panel-empty{margin:0;padding:16px 12px;color:var(--oc-muted);font-size:12.5px;text-align:center;list-style:none}
 .oc-panel-source{margin:8px 12px 12px;color:var(--oc-muted);font-size:11px}
-.oc-workspace .num{font-family:Ubuntu,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.oc-workspace .num{font-family:Ubuntu,Dastkhat,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .oc-workspace .up{color:#22c58b}.oc-workspace .down{color:#e8705f}
 html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .oc-workspace .down{color:#c8432f}
 .oc-workspace :is(.oc-rail-btn,.oc-icon-btn,.oc-btn,.oc-chip,.oc-day,.oc-wl-open,.oc-wl-remove):focus-visible{outline:2px solid var(--oc-mint);outline-offset:-2px}
@@ -179,7 +179,7 @@ html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .o
 .oc-wl-row:hover,.oc-wl-row.is-active{background:var(--oc-hover)}
 .oc-wl-row.is-active{box-shadow:inset 2px 0 var(--oc-mint)}
 .oc-wl-open{flex:1;min-inline-size:0;block-size:34px;padding-inline:12px 4px;border:0;background:none;color:var(--oc-text);font:inherit;font-size:12.5px;text-align:end;cursor:pointer}
-.oc-wl-open>b{display:flex;align-items:center;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px Ubuntu,system-ui,sans-serif;text-align:start}
+.oc-wl-open>b{display:flex;align-items:center;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px Ubuntu,Dastkhat,system-ui,sans-serif;text-align:start}
 .oc-wl-remove{flex:none;display:grid;place-items:center;inline-size:24px;block-size:24px;margin-inline-end:4px;border:0;border-radius:5px;background:none;color:var(--oc-muted);cursor:pointer;opacity:0}
 .oc-wl-row:hover .oc-wl-remove,.oc-wl-remove:focus-visible{opacity:1}
 .oc-wl-remove:hover{background:var(--oc-active);color:var(--oc-text)}
@@ -187,12 +187,12 @@ html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .o
 .oc-detail h4{margin:14px 0 6px;color:var(--oc-muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .oc-detail-head{display:flex;align-items:center;gap:10px}
 .oc-detail-head div{display:flex;flex-direction:column;min-inline-size:0}
-.oc-detail-head b{font:700 15px Ubuntu,system-ui,sans-serif}
+.oc-detail-head b{font:700 15px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-detail-head small{color:var(--oc-muted);font-size:12px}
 .oc-detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-block-start:10px}
-.oc-detail-price b{font:700 24px Ubuntu,system-ui,sans-serif;letter-spacing:-.3px}
+.oc-detail-price b{font:700 24px Ubuntu,Dastkhat,system-ui,sans-serif;letter-spacing:-.3px}
 .oc-detail-price small{color:var(--oc-muted);font-size:11.5px}
-.oc-detail-price span{font:600 13px Ubuntu,system-ui,sans-serif}
+.oc-detail-price span{font:600 13px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-detail-state{display:flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--oc-muted);font-size:12px}
 .oc-detail-state i{inline-size:7px;block-size:7px;border-radius:50%;background:var(--oc-muted)}
 .oc-detail-state.is-open i{background:#22c58b}
@@ -200,11 +200,11 @@ html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .o
 .oc-range-label{color:var(--oc-muted);font-size:11.5px}
 .oc-range-bar{position:relative;block-size:4px;margin:8px 0 5px;border-radius:2px;background:linear-gradient(90deg,#e8705f,#e8b483 50%,#22c58b)}
 .oc-range-bar i{position:absolute;inset-block-start:-4px;inline-size:2px;block-size:12px;margin-inline-start:-1px;border-radius:1px;background:var(--oc-text)}
-.oc-range-ends{display:flex;justify-content:space-between;color:var(--oc-muted);font:11.5px Ubuntu,system-ui,sans-serif}
+.oc-range-ends{display:flex;justify-content:space-between;color:var(--oc-muted);font:11.5px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0}
 .oc-stats div{display:flex;justify-content:space-between;gap:8px;padding-block:3px;border-block-end:1px dashed var(--oc-line)}
 .oc-stats dt{color:var(--oc-muted);font-size:12px}
-.oc-stats dd{margin:0;font:600 12px Ubuntu,system-ui,sans-serif}
+.oc-stats dd{margin:0;font:600 12px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-events{margin:0;padding:0;list-style:none}
 .oc-events li{display:flex;gap:9px;padding-block:7px;border-block-end:1px solid var(--oc-line)}
 .oc-events li div{display:flex;flex-direction:column;min-inline-size:0}
@@ -225,18 +225,18 @@ html[data-theme=light] .oc-workspace .up{color:#0f8a5f}html[data-theme=light] .o
 .oc-cal-list{margin:0;padding:0;list-style:none}
 .oc-cal-list li{padding:9px 12px;border-block-start:1px solid var(--oc-line)}
 .oc-cal-list li.is-past{opacity:.78}
-.oc-cal-top{display:flex;align-items:center;gap:8px;color:var(--oc-muted);font:12px Ubuntu,system-ui,sans-serif}
+.oc-cal-top{display:flex;align-items:center;gap:8px;color:var(--oc-muted);font:12px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-cal-top .oc-impact{margin:0}
 .oc-cur{padding:1px 5px;border-radius:4px;background:var(--oc-active);color:var(--oc-text);font-weight:700;font-size:11px}
 .oc-cal-title{display:block;margin-block:4px 6px;font-size:13px;font-weight:600}
 .oc-cal-values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}
 .oc-cal-values div{display:flex;flex-direction:column}
 .oc-cal-values dt{color:var(--oc-muted);font-size:11px}
-.oc-cal-values dd{margin:0;font:600 12.5px Ubuntu,system-ui,sans-serif}
+.oc-cal-values dd{margin:0;font:600 12.5px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-cal-values dd.is-set{color:var(--oc-mint)}
 /* Pine Editor */
 .oc-pine{display:flex;flex-direction:column;block-size:100%;min-block-size:0}
-.oc-pine-version{flex:none;padding:3px 8px;border-radius:6px;background:var(--oc-active);color:var(--oc-muted);font:600 11px Ubuntu,system-ui,sans-serif}
+.oc-pine-version{flex:none;padding:3px 8px;border-radius:6px;background:var(--oc-active);color:var(--oc-muted);font:600 11px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-pine-bar,.oc-pine-actions{display:flex;align-items:center;gap:6px;padding:4px 10px}
 .oc-pine-actions{padding-block:6px}
 .oc-code{flex:1 1 260px;display:flex;min-block-size:200px;margin:4px 10px;overflow:hidden;border:1px solid var(--oc-line);border-radius:8px;background:var(--oc-bg)}
@@ -279,10 +279,10 @@ html[data-theme=light] .oc-dl-menu{box-shadow:0 14px 36px #0a120d26}
 .oc-dl-row.is-mine{background:color-mix(in srgb,var(--oc-mint) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--oc-mint) 30%,transparent)}
 .oc-dl-row.is-mine>svg{color:var(--oc-mint)}
 .oc-dl-name{flex:1;display:flex;flex-direction:column;min-inline-size:0}
-.oc-dl-name b{font:700 13px Ubuntu,system-ui,sans-serif}
+.oc-dl-name b{font:700 13px Ubuntu,Dastkhat,system-ui,sans-serif}
 .oc-dl-name small{color:var(--oc-mint);font-size:11px}
 .oc-dl-files{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
-.oc-dl-file{display:inline-flex;align-items:center;gap:4px;block-size:26px;padding-inline:9px;border:1px solid var(--oc-line);border-radius:6px;color:var(--oc-text);font:600 12px Ubuntu,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.oc-dl-file{display:inline-flex;align-items:center;gap:4px;block-size:26px;padding-inline:9px;border:1px solid var(--oc-line);border-radius:6px;color:var(--oc-text);font:600 12px Ubuntu,Dastkhat,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 .oc-dl-file small{color:var(--oc-muted);font-weight:400}
 .oc-dl-file:hover{border-color:var(--oc-mint);color:var(--oc-mint)}
 .oc-dl-soon{padding:3px 8px;border-radius:999px;background:var(--oc-active);color:var(--oc-muted);font-size:11px;white-space:nowrap}

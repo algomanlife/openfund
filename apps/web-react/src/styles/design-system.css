@@ -37,7 +37,7 @@
   --ds-font-persian: 'Dastkhat', 'Ubuntu', Tahoma, system-ui, sans-serif;
   --ds-font-arabic: 'Ubuntu', 'Dastkhat Arabic', 'Dastkhat', Tahoma, system-ui, sans-serif;
   --ds-font-latin: 'Ubuntu', 'Dastkhat', system-ui, sans-serif;
-  --ds-font-cjk: 'Ubuntu', system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Dastkhat', sans-serif;
+  --ds-font-cjk: 'Ubuntu', 'Dastkhat', system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --ds-font-sans: var(--ds-font-persian);
   /* technical numbers (prices, sizes, addresses, hashes): Latin digits,
      tabular, always isolated LTR via .ds-num. Display only: never a reason to

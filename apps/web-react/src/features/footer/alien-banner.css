@@ -21,7 +21,7 @@
 .ab-up path, .ab-down path { stroke-width: 2; }
 .ab-line { fill: none; stroke: #82e7bd; stroke-width: 3; }
 .ab-area { fill: #82e7bd; opacity: .12; }
-.ab-sym { fill: #cfe9dc; font: 600 22px var(--ds-font-latin, Ubuntu, sans-serif); letter-spacing: .04em; }
+.ab-sym { fill: #cfe9dc; font: 600 22px var(--ds-font-latin, Ubuntu, Dastkhat, sans-serif); letter-spacing: .04em; }
 .ab-mini { opacity: .7; }
 .ab-row { stroke: #82e7bd !important; stroke-opacity: .08; stroke-width: 1 !important; fill: none !important; }
 .ab-bid { fill: #2fbf86; opacity: .55; transform-box: fill-box; transform-origin: right; }
