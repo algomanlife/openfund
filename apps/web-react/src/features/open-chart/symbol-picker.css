@@ -47,7 +47,7 @@ html[data-theme=light] .oc-picker{--p-bg:#fff;--p-line:#0a120d14;--p-line2:#0a12
 .oc-picker-detail dt{color:var(--p-muted)}.oc-picker-detail dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 .oc-picker-foot{display:flex;align-items:center;gap:22px;padding:10px 16px;border-block-start:1px solid var(--p-line);color:var(--p-muted);font-size:12px}
 .oc-picker-foot span{display:flex;align-items:center;gap:6px}
-.oc-picker-foot kbd{display:inline-grid;place-items:center;min-inline-size:22px;block-size:22px;padding-inline:5px;border:1px solid var(--p-line2);border-radius:5px;background:var(--p-hover);color:var(--p-text);font:11px Ubuntu,system-ui,sans-serif}
+.oc-picker-foot kbd{display:inline-grid;place-items:center;min-inline-size:22px;block-size:22px;padding-inline:5px;border:1px solid var(--p-line2);border-radius:5px;background:var(--p-hover);color:var(--p-text);font:11px Ubuntu,Dastkhat,system-ui,sans-serif}
 /* Persian/Arabic labels keep their own direction inside the LTR dialog */
 .oc-picker [dir=rtl],.oc-picker:lang(fa) .oc-picker-tabs,.oc-picker:lang(ar) .oc-picker-tabs{font-family:Dastkhat,Ubuntu,system-ui,sans-serif}
 @media (max-width:720px){

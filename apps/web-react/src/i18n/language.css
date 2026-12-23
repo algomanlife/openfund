@@ -4,19 +4,18 @@
 .of-language-select:hover{border-color:color-mix(in srgb,var(--mint,#82e7bd) 55%,transparent)}
 .of-language-select:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:2px}
 .of-language-select[aria-expanded=true]{border-color:var(--mint,#82e7bd)}
-.of-language-code{font-family:'Ubuntu',system-ui,sans-serif;letter-spacing:.3px;white-space:nowrap}
+.of-language-code{font-family:'Ubuntu','Dastkhat',system-ui,sans-serif;letter-spacing:.3px;white-space:nowrap}
 .of-globe-icon{flex:none;fill:none;stroke:var(--mint,#82e7bd);stroke-width:1.5}
 html[data-theme=light] .of-globe-icon{stroke:#13664a}
 .of-terminal .of-language-select{min-height:28px;border-color:var(--of-line,#ffffff1e)}
 
 .of-language-panel{--lp-bg:#0b100e;--lp-fg:#eef5f1;--lp-muted:#93a69d;--lp-line:#ffffff18;--lp-mint:#82e7bd;--lp-hover:#82e7bd14;
-  position:fixed;z-index:1000;width:320px;font-family:'Ubuntu',system-ui,sans-serif}
+  position:fixed;z-index:1000;width:320px;font-family:'Ubuntu','Dastkhat',system-ui,sans-serif}
 html[data-theme=light] .of-language-panel{--lp-bg:#ffffff;--lp-fg:#0f1714;--lp-muted:#4f5f58;--lp-line:#0b2a1d1f;--lp-mint:#13664a;--lp-hover:#13664a10}
 .of-language-panel[dir=rtl]{font-family:'Dastkhat','Ubuntu',system-ui,sans-serif}
 /* the Persian and Arabic names and glyphs are always set in Dastkhat, the
-   site's only Persian/Arabic face, whatever the page language: in an LTR
-   panel the Ubuntu stack would draw them with Ubuntu's Arabic-script glyphs
-   (owner fix 2026-12-10) */
+   site's only Persian/Arabic face, whatever the page language: so they
+   never fall back to a system font (owner fix 2026-12-10) */
 .of-language-panel :is([lang=fa],[lang=ar]){font-family:'Dastkhat','Ubuntu',system-ui,sans-serif}
 /* a name in the other direction keeps its own direction but sits at the row's start, above its subtitle */
 .of-language-panel .of-language-names b{justify-self:start;max-inline-size:100%}
@@ -39,7 +38,7 @@ html[data-theme=light] .of-language-panel{--lp-bg:#ffffff;--lp-fg:#0f1714;--lp-m
 .of-language-names{display:grid;gap:1px;min-width:0}
 .of-language-names b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .of-language-names small{font-size:11.5px;color:var(--lp-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.of-language-dir{font-size:9.5px;letter-spacing:.08em;color:var(--lp-muted);border:1px solid var(--lp-line);border-radius:5px;padding:2px 5px;font-family:'Ubuntu',system-ui,sans-serif}
+.of-language-dir{font-size:9.5px;letter-spacing:.08em;color:var(--lp-muted);border:1px solid var(--lp-line);border-radius:5px;padding:2px 5px;font-family:'Ubuntu','Dastkhat',system-ui,sans-serif}
 .of-language-check{fill:none;stroke:var(--lp-mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .of-language-panel [aria-selected=true] .of-language-check{opacity:1}
 .of-language-panel [aria-selected=true] .of-language-names b{color:var(--lp-mint)}

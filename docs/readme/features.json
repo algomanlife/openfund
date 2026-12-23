@@ -20,7 +20,7 @@
         "FundingPips model/phase leverage, cumulative Master margin, lot caps and model commission for new paid snapshots (ADR 0072)",
         "Telegram notifications from the inbox or the header button: trade cards with the Arbiscan link of the on-chain record, SL/TP set, changed and hit, near-fail warnings, every inbox notification and an account dashboard (/status, /positions) in eight languages (ADR 0088; in progress, active only where the bot is configured)",
         "Searchable settings panel (layout, chart, order book, trade confirmation) and six themes, including Black, Retrowave, Terminal and a color-vision-deficiency palette",
-        "Favorites strip: starred markets with live prices in the market bar, saved with a signed-in wallet"
+        "Favorites strip: starred markets with live prices in the market bar (beside More stats in right-to-left languages), saved with a signed-in wallet"
       ]
     },
     {

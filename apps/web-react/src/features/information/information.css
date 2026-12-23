@@ -308,6 +308,8 @@ html[data-theme=light] .of-locale-fallback{background:#087b4a0d;border-color:#08
    on these locales keeps the English font and alignment. */
 html:is([lang=ru],[lang=zh-CN]) :is(body,button,input,select,summary,.numeric){font-family:var(--ds-font-cjk)}
 html[lang=ar] :is(body,button,input,select,summary,.numeric){font-family:var(--ds-font-arabic)}
+/* captions whose base rule names only the system font; Persian has its own rules in legacy/style.css */
+html[lang=ar] :is(.brand-caption,.product-caption,.intro-band>span,.account-presets small,.principle-grid article>span){font-family:var(--ds-font-arabic);letter-spacing:0}
 .info-main[lang=en],.info-main[lang=en] :is(button,input,select,summary,.numeric){font-family:var(--ds-font-latin)}
 html:is([lang=ru],[lang=zh-CN]) :is(td,th),.info-main[dir=ltr] :is(td,th){text-align:left}
 html:is([lang=ru],[lang=zh-CN]) .information-page .info-hero h1,.info-main[lang=en] .info-hero h1{font-size:58px;letter-spacing:-2px}

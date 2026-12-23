@@ -5,7 +5,7 @@
   background:color-mix(in srgb,var(--mint,#82e7bd) 9%,transparent);border:1px solid color-mix(in srgb,var(--mint,#82e7bd) 22%,transparent)}
 .mega-icon-svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* tiles carry the design-system face, so drawers that do not set one never fall back to serif */
-.mega-tile{font-family:var(--ds-font-sans,'Ubuntu',system-ui,sans-serif);display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:12px;color:var(--white,#eef5f1);text-decoration:none;
+.mega-tile{font-family:var(--ds-font-sans,'Ubuntu','Dastkhat',system-ui,sans-serif);display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:12px;color:var(--white,#eef5f1);text-decoration:none;
   background:transparent;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
 .mega-tile:hover,.mega-tile:focus-visible{background:color-mix(in srgb,var(--mint,#82e7bd) 7%,transparent);border-color:color-mix(in srgb,var(--mint,#82e7bd) 28%,transparent)}
 .mega-tile:focus-visible{outline:2px solid var(--mint,#82e7bd);outline-offset:1px}
@@ -74,7 +74,7 @@ html[data-theme=light] .mega-tile,html[data-theme=light] .openfund-header .nav-m
 .of-drawer-accordion[aria-expanded=true] .of-drawer-chevron{transform:rotate(180deg)}
 .of-drawer-subgroup h4{margin:10px 4px 4px;font-size:11px;color:var(--muted,#8a9a92);font-weight:600}
 /* a tile can be a button (the terminal guide): same look as the links, never the browser's button face */
-button.mega-tile{width:100%;font:inherit;font-family:var(--ds-font-sans,'Ubuntu',system-ui,sans-serif);text-align:start;cursor:pointer}
+button.mega-tile{width:100%;font:inherit;font-family:var(--ds-font-sans,'Ubuntu','Dastkhat',system-ui,sans-serif);text-align:start;cursor:pointer}
 /* drawer tiles: icon beside the label in two compact, even columns */
 .mega-tiles.is-drawer{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .mega-tiles.is-drawer > li{display:grid}
@@ -89,7 +89,7 @@ button.mega-tile{width:100%;font:inherit;font-family:var(--ds-font-sans,'Ubuntu'
   .openfund-header .nav-mega,.mega-tile,.of-drawer-chevron{transition:none}
   .openfund-header .nav-account.resources-open .mega-art-seat,html.mega-open::after{animation:none}
 }
-.mega-tile:lang(en),[lang=en] .mega-tile{font-family:var(--ds-font-latin,'Ubuntu',system-ui,sans-serif)}
+.mega-tile:lang(en),[lang=en] .mega-tile{font-family:var(--ds-font-latin,'Ubuntu','Dastkhat',system-ui,sans-serif)}
 
 /* ---- Trading challenges group (item C) ---- */
 .mega-badge{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;vertical-align:1px;

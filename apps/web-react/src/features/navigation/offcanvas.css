@@ -44,7 +44,7 @@
 .of-offcanvas-brand { display: flex; align-items: center; min-width: 0; }
 .of-offcanvas-brand a { display: inline-flex; align-items: center; gap: 8px; color: var(--oc-text); text-decoration: none; }
 .of-offcanvas-brand img { width: 24px; height: auto; flex: 0 0 auto; }
-.of-offcanvas-brand b, .of-offcanvas-brand span { font-family: 'Ubuntu', system-ui, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+.of-offcanvas-brand b, .of-offcanvas-brand span { font-family: 'Ubuntu', 'Dastkhat', system-ui, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
 .of-offcanvas-close {
   display: inline-grid; place-items: center; flex: 0 0 auto;
   width: 44px; height: 44px; margin-inline-end: -8px; padding: 0;
