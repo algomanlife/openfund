@@ -7782,6 +7782,71 @@
       "capturedAt": "2026-12-16T15:58:16.497811+00:00",
       "state": "Position opened card (Arabic, right to left): long EUR/USD on a free trial, no stop loss (shown as none). Synthetic figures, not a real trade.",
       "sha256": "c5e16f5c6e436e0af5dd93b01bafe504b7530f03ef90f15e73f7a3aba9e91083"
+    },
+    {
+      "file": "prop-dashboard/fa-dark-1440.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "session": "Disposable generated signer with real local SIWE, API and PostgreSQL on a local SIM_TEST_MODE server; no personal wallet, approvals or chain transactions",
+      "source": "Local production build. Prices come from the test price seam and trade times were spread over one week in the disposable database; all figures are computed by the engine from those simulated trades. Not a real trader record.",
+      "capturedAt": "2026-12-23T06:35:32.985745+00:00",
+      "state": "Redesigned Prop dashboard: Free Trial in evaluation, one open position (dark, RTL)",
+      "sha256": "4e09536b9b77dc0f58a373ee833f0d6afdc050cdb6236a6e4dd63ca632150b5a"
+    },
+    {
+      "file": "prop-dashboard/en-light-1440.png",
+      "route": "/en/prop/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "session": "Disposable generated signer with real local SIWE, API and PostgreSQL on a local SIM_TEST_MODE server; no personal wallet, approvals or chain transactions",
+      "source": "Local production build. Prices come from the test price seam and trade times were spread over one week in the disposable database; all figures are computed by the engine from those simulated trades. Not a real trader record.",
+      "capturedAt": "2026-12-23T06:35:32.986163+00:00",
+      "state": "Redesigned Prop dashboard: Free Trial in evaluation (light, LTR)",
+      "sha256": "e6aaae87b3eb013a0160d4f74571c821ffed82758c1601ad9d54889539427054"
+    },
+    {
+      "file": "prop-dashboard/fa-dark-390.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "Disposable generated signer with real local SIWE, API and PostgreSQL on a local SIM_TEST_MODE server; no personal wallet, approvals or chain transactions",
+      "source": "Local production build. Prices come from the test price seam and trade times were spread over one week in the disposable database; all figures are computed by the engine from those simulated trades. Not a real trader record.",
+      "capturedAt": "2026-12-23T06:35:32.986401+00:00",
+      "state": "Redesigned Prop dashboard on a phone (dark, RTL)",
+      "sha256": "e67e9f871cdc4234ba2eae5b48e0149e531537a14c342896750eadde5f1dba37"
+    },
+    {
+      "file": "prop-dashboard/fa-dark-1440-failed.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "session": "Disposable generated signer with real local SIWE, API and PostgreSQL on a local SIM_TEST_MODE server; no personal wallet, approvals or chain transactions",
+      "source": "Local production build. Prices come from the test price seam and trade times were spread over one week in the disposable database; all figures are computed by the engine from those simulated trades. Not a real trader record.",
+      "capturedAt": "2026-12-23T06:35:32.986619+00:00",
+      "state": "Redesigned Prop dashboard: failed one-phase challenge with its rule violations",
+      "sha256": "370dd1ec84e43470da10c202fbafba6694608ee0ee1997c459272eb99141e15d"
+    },
+    {
+      "file": "prop-dashboard/before-fa-dark-1600.png",
+      "route": "/fa/prop/dashboard",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "session": "Disposable generated signer with real local SIWE, API and PostgreSQL on a local SIM_TEST_MODE server; no personal wallet, approvals or chain transactions",
+      "source": "Local production build. Prices come from the test price seam and trade times were spread over one week in the disposable database; all figures are computed by the engine from those simulated trades. Not a real trader record.",
+      "capturedAt": "2026-12-23T06:35:32.987099+00:00",
+      "state": "Prop dashboard before the redesign, same simulated account",
+      "sha256": "58d43c77c28ba95b49ab761e165784e2b5111c1edd7a7ac56b37e373076cc96f"
     }
   ],
   "finalIntegration": {

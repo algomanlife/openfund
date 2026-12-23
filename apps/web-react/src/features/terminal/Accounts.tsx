@@ -1,4 +1,5 @@
-import { intlLocale } from '../../i18n/locales'
+import { intlLocale, type AppLocale } from '../../i18n/locales'
+import { planDisplayName } from '../../data/planNames'
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { backendUrl, useSession } from "../../session/useOpenfundSession";
@@ -113,7 +114,13 @@ export function statusTone(status: string) {
 export function AccountCards({ compact = false, selectedId }: { compact?: boolean; selectedId?: string } = {}) {
   const { locale, t } = useTerminal(),
     { accounts, error } = useAccounts(),
-    [params] = useSearchParams();
+    [params] = useSearchParams(), rail = useRef<HTMLDivElement>(null);
+  /* on a phone the rail is one swipeable row: bring the selected account in */
+  useEffect(() => {
+    const row = rail.current, card = row?.querySelector<HTMLElement>(".selected");
+    if (!compact || !row || !card || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft += card.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - card.clientWidth) / 2;
+  }, [compact, selectedId, accounts.length]);
   return (
     <section aria-label="Unified accounts" className={compact ? "of-account-directory compact" : "of-account-directory"}>
       <div className="of-account-bar">
@@ -123,23 +130,21 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
         </span>
       </div>
       {error && <p role="alert">{error}</p>}
-      <div className="of-account-cards">
+      <div className="of-account-cards" ref={rail}>
         {accounts.map((a) => (
           <Link
             data-account-id={a.id}
             className={`uk-card uk-card-default uk-card-body uk-card-hover of-panel of-account-card ${(selectedId || params.get("account")) === a.id ? "selected" : ""}`}
             key={a.id}
+            aria-current={compact && (selectedId || params.get("account")) === a.id ? "true" : undefined}
             to={`/${locale}/${a.product}/dashboard?account=${encodeURIComponent(a.id)}`}
           >
             <div className="of-account-card-heading">
-              <span className="of-account-glyph" data-kind={a.type === "free_trial" || a.freeTrial ? "trial" : "challenge"} aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d={a.type === "free_trial" || a.freeTrial
-                  ? "M2 6h12v8H2zM1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5"
-                  : "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5"} /></svg>
-              </span>
-              <h3 title={a.name}>{accountName(a.name, locale === "fa")}</h3>
+              <AccountGlyph account={a} />
+              <h3 title={a.name}>{compact ? accountTitle(a, locale, t) : accountName(a.name, locale === "fa")}</h3>
               <span className="uk-label of-tag of-account-status" data-tone={statusTone(a.status)}><i aria-hidden="true" />{statusLabel(a.status, t)}</span>
             </div>
+            {compact ? <AccountRailFigures account={a} /> : <>
             <bdi className="of-account-id" title={a.id}>{a.id.length > 14 ? `${a.id.slice(0, 8)}…${a.id.slice(-4)}` : a.id}</bdi>
             <div className="of-account-hero">
               <span>{t("موجودی", "Balance")}</span>
@@ -200,23 +205,37 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
                 )}
               </small>
             )}
-            {!compact && <AccountInsight account={a} />}
+            <AccountInsight account={a} />
             {a.unavailableReason && (
               <p className="of-muted">{a.unavailableReason}</p>
             )}
             <span className="of-card-action">
               {t("مشاهدهٔ حساب", "View account")} <DirArrow kind="external" />
             </span>
+            </>}
           </Link>
         ))}
       </div>
     </section>
   );
 }
+/* the dashboard rail lists an account in two lines (its value and the change
+   since the start, both from equity); its full record is the
+   dashboard itself (and the Accounts section of the Journal) */
+function AccountRailFigures({ account: a }: { account: any }) {
+  return (
+    <div className="of-account-rail-figures">
+      <bdi dir="ltr">{(a.equity ?? a.balance) == null ? "—" : `${money(a.equity ?? a.balance)} ${a.currency || ""}`}</bdi>
+      {a.profitPct != null && <bdi dir="ltr" data-tone={Number(a.profitPct) > 0 ? "pos" : Number(a.profitPct) < 0 ? "neg" : "flat"}>
+        {Number(a.profitPct) > 0 ? "+" : ""}{money(a.profitPct)}%
+      </bdi>}
+    </div>
+  );
+}
 export function AccountLinks() {
   const { locale, product, t } = useTerminal();
   return (
-    <nav className="of-tabs" aria-label="Account detail navigation">
+    <nav className="of-tabs of-tabs-line" aria-label="Account detail navigation">
       {[
         ["dashboard", "خلاصه", "Overview"],
         ["trade", "ترمینال", "Trading Terminal"],
@@ -227,7 +246,7 @@ export function AccountLinks() {
         ],
         ["journal", "ژورنال و تحلیل", "Journal & Analytics"],
       ].map(([id, fa, en]) => (
-        <Link key={id} to={route(locale, product, id)}>
+        <Link key={id} to={route(locale, product, id)} aria-current={id === "dashboard" ? "page" : undefined}>
           {t(fa, en)}
         </Link>
       ))}
@@ -237,7 +256,7 @@ export function AccountLinks() {
 
 const TRIAL_GLYPH = "M2 6h12v8H2zM1.5 6h13M8 6v8M8 6C6 2.5 3.5 3.5 5 5.5M8 6c2-3.5 4.5-2.5 3-.5";
 const CHALLENGE_GLYPH = "M5 2.5h6v4a3 3 0 0 1-6 0zM5 3.5H2.5c0 2 1 3 2.6 3.2M11 3.5h2.5c0 2-1 3-2.6 3.2M8 9.5v2.5M5.5 13.5h5";
-function AccountGlyph({ account }: { account: any }) {
+export function AccountGlyph({ account }: { account: any }) {
   const trial = account?.type === "free_trial" || account?.freeTrial;
   return (
     <span className="of-account-glyph" data-kind={trial ? "trial" : "challenge"} aria-hidden="true">
@@ -251,6 +270,9 @@ export const accountName = (name: string, persian: boolean) => {
   const parts = String(name || "").split(" — ").map(part => part.trim());
   return parts.length === 2 && parts[0] && parts[1] ? parts[persian ? 0 : 1] : name;
 };
+/** the account's name in the reader's own language, in every locale */
+export const accountTitle = (account: any, locale: AppLocale, t: (fa: string, en: string) => string) =>
+  account?.freeTrial || account?.type === "free_trial" ? t("تست رایگان", "Free Trial") : planDisplayName(locale, account?.name);
 export const shortId = (id: string) => id.length > 14 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;
 
 /* The header's active-account switch (owner report on 0.14.0: the native
@@ -339,18 +361,21 @@ export function HeaderAccountSwitch({ accounts, selectedRef, signedIn, hrefFor, 
    realized drawdown, trading days and, for a challenge, its stage and the
    days left. Every figure comes from the account's /overview; nothing is
    estimated, and a figure the record does not have yet shows a dash. */
-function useAccountOverview(account: any) {
+export function useAccountOverview(account: any, refreshMs = 0, revision = "") {
   const { product } = useTerminal();
   const [state, setState] = useState<{ id: string; data: any; failed: boolean }>({ id: "", data: null, failed: false });
   const id = account?.id, scoped = account?.product === "prop" && !!(account?.type === "free_trial" || account?.tradingAccountId);
   useEffect(() => {
     if (!id || !scoped) return;
     const ctrl = new AbortController();
-    api(product, "/overview", { signal: ctrl.signal }, id)
+    /* a failed refresh keeps the last record of the same account */
+    const load = () => api(product, "/overview", { signal: ctrl.signal }, id)
       .then(data => { if (!ctrl.signal.aborted) setState({ id, data, failed: false }); })
-      .catch(() => { if (!ctrl.signal.aborted) setState({ id, data: null, failed: true }); });
-    return () => ctrl.abort();
-  }, [product, id, scoped]);
+      .catch(() => { if (!ctrl.signal.aborted) setState(prev => ({ id, data: prev.id === id ? prev.data : null, failed: true })); });
+    void load();
+    const timer = refreshMs ? setInterval(load, refreshMs) : undefined;
+    return () => { ctrl.abort(); clearInterval(timer); };
+  }, [product, id, scoped, refreshMs, revision]);
   return state.id === id ? state : { id, data: null, failed: false };
 }
 

@@ -85,7 +85,8 @@ for page-specific spacing only.
 
 `.of-tabs` is the one tab and switch group, defined in the theme
 (`openfund.scss`). Its direct `button` children (any of `role=tab`,
-`role=radio` or a plain button) take the look; the selected item is the one
+`role=radio` or a plain button) and, in a `nav` of page links, its direct `a`
+children take the look; the selected item is the one
 with `aria-selected`, `aria-checked` or `aria-pressed` set to `true`,
 `aria-current="page"` or `.uk-active`. Tabs are React state (or legacy script
 state), not UIkit JS.
@@ -95,7 +96,7 @@ state), not UIkit JS.
 | (none) | Pills | Objectives |
 | `.of-tabs-small` | Dense pills | Plan sizes (trial activation, challenges builder), application steps |
 | `.of-tabs-segmented` | Segmented control | Checkout payment method, date ranges, list/chart and plans/compare switches |
-| `.of-tabs-line` | Underlined tabs (UIkit `uk-tab`) | Trade Radar, challenges market categories |
+| `.of-tabs-line` | Underlined tabs (UIkit `uk-tab`) | Trade Radar, challenges market categories, account sections on the dashboard (page links) |
 | `.of-tabs-vertical` | Side navigation (UIkit `uk-nav`) | Journal sections (a row on phones) |
 
 Feature CSS may lay a group out (gap, flex, margins) but never sets the colour,
