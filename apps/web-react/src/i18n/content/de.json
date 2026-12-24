@@ -5820,7 +5820,7 @@
   "The trader’s trade": "Der Trade des Traders",
   "There are no ads today. Formats and prices are not set.": "Heute gibt es keine Werbung. Formate und Preise stehen nicht fest.",
   "Three more ways to earn.": "Drei weitere Einnahmewege.",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "Heute ist nur der Verkauf von Challenges aktiv. Die anderen vier Quellen sind geplant und bringen noch nichts ein.",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "Heute ist nur der Verkauf von Challenges aktiv. Die anderen vier Quellen sind noch nicht aktiv und bringen nichts ein.",
   "Top traders and strategies, on our capital": "Top-Trader und -Strategien, mit unserem Kapital",
   "Trader Payouts": "Auszahlungen an Trader",
   "Trader rewards, ambassador commission and verified expenses.": "Trader-Belohnungen, Botschafterprovision und geprüfte Ausgaben.",
@@ -5836,6 +5836,6 @@
   "What we owe is paid first.": "Zuerst zahlen wir, was wir schulden.",
   "Where it stands": "Aktueller Stand",
   "Who pays": "Wer zahlt",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das geplante Kopieren der besten Trader und Strategien mit hohem Volumen. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision.",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das Kopieren der besten Trader und Strategien mit hohem Volumen, das noch nicht aktiv ist. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision.",
   "On sale": "Im Verkauf"
 }

@@ -5504,7 +5504,7 @@
   "The trader’s trade": "صفقة المتداول",
   "There are no ads today. Formats and prices are not set.": "لا توجد إعلانات اليوم. لم تُحدد الصيغ والأسعار.",
   "Three more ways to earn.": "ثلاث طرق أخرى للكسب.",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "اليوم مبيعات التحديات وحدها فعالة. المصادر الأربعة الأخرى مخطط لها ولا تدر دخلًا بعد.",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "اليوم مبيعات التحديات وحدها فعالة. المصادر الأربعة الأخرى غير فعالة بعد ولا تدر دخلًا.",
   "Top traders and strategies, on our capital": "أفضل المتداولين والاستراتيجيات، برأس مالنا",
   "Trader Payouts": "مدفوعات المتداولين",
   "Trader rewards, ambassador commission and verified expenses.": "مكافآت المتداولين وعمولة السفراء والمصروفات المتحقق منها.",
@@ -5520,6 +5520,6 @@
   "What we owe is paid first.": "ما علينا يُدفع أولًا.",
   "Where it stands": "الوضع الحالي",
   "Who pays": "من يدفع",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو مخطط له. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت.",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو غير فعال بعد. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت.",
   "On sale": "معروض للبيع"
 }

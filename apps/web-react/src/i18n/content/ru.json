@@ -5504,7 +5504,7 @@
   "The trader’s trade": "Сделка трейдера",
   "There are no ads today. Formats and prices are not set.": "Сейчас рекламы нет. Форматы и цены не определены.",
   "Three more ways to earn.": "Ещё три источника дохода.",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "Сегодня работает только продажа челленджей. Остальные четыре источника запланированы и пока не приносят дохода.",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "Сегодня работает только продажа челленджей. Остальные четыре источника пока не работают и не приносят дохода.",
   "Top traders and strategies, on our capital": "Лучшие трейдеры и стратегии, на нашем капитале",
   "Trader Payouts": "Выплаты трейдерам",
   "Trader rewards, ambassador commission and verified expenses.": "Вознаграждения трейдеров, комиссия амбассадоров и подтверждённые расходы.",
@@ -5520,6 +5520,6 @@
   "What we owe is paid first.": "Сначала платим по обязательствам.",
   "Where it stands": "Текущий статус",
   "Who pays": "Кто платит",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое запланировано. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота.",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое пока не запущено. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота.",
   "On sale": "В продаже"
 }

@@ -5820,7 +5820,7 @@
   "The trader’s trade": "Le trade du trader",
   "There are no ads today. Formats and prices are not set.": "Il n’y a pas de publicité aujourd’hui. Les formats et les prix ne sont pas fixés.",
   "Three more ways to earn.": "Trois autres façons de gagner.",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "Aujourd’hui, seule la vente de challenges est active. Les quatre autres sources sont prévues et ne rapportent encore rien.",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "Aujourd’hui, seule la vente de challenges est active. Les quatre autres sources ne sont pas encore actives et ne rapportent rien.",
   "Top traders and strategies, on our capital": "Les meilleurs traders et stratégies, avec notre capital",
   "Trader Payouts": "Paiements aux traders",
   "Trader rewards, ambassador commission and verified expenses.": "Récompenses des traders, commission des ambassadeurs et dépenses vérifiées.",
@@ -5836,6 +5836,6 @@
   "What we owe is paid first.": "Ce que nous devons est payé d’abord.",
   "Where it stands": "Où nous en sommes",
   "Who pays": "Qui paie",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui est prévue. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot.",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui n’est pas encore active. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot.",
   "On sale": "En vente"
 }

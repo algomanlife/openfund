@@ -5504,7 +5504,7 @@
   "The trader’s trade": "交易员的交易",
   "There are no ads today. Formats and prices are not set.": "目前没有广告。形式和价格尚未确定。",
   "Three more ways to earn.": "另外三种收入方式。",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "目前只有挑战销售已上线。其他四项仍在规划中，尚无收入。",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "目前只有挑战销售已上线。其他四项尚未上线，没有收入。",
   "Top traders and strategies, on our capital": "顶尖交易员和策略，使用我们的资金",
   "Trader Payouts": "交易员付款",
   "Trader rewards, ambassador commission and verified expenses.": "交易员奖励、大使佣金和已核实的支出。",
@@ -5520,6 +5520,6 @@
   "What we owe is paid first.": "先付清我们所欠的。",
   "Where it stands": "当前状态",
   "Who pays": "谁付款",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund 有两大主要收入来源：已上线的挑战销售，以及规划中的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund 有两大主要收入来源：已上线的挑战销售，以及尚未上线的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。",
   "On sale": "在售"
 }

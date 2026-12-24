@@ -4,7 +4,7 @@
    forecast belongs here unless it is approved in ECONOMY.md. */
 import { text as t } from '../information/content'
 
-export const intro = t('Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.', 'اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که در برنامه است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.')
+export const intro = t('Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.', 'اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که هنوز فعال نشده است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.')
 
 export const STATE = { live: t('On sale', 'در حال فروش'), planned: t('Planned', 'برنامه‌ریزی‌شده') } as const
 export type StreamState = keyof typeof STATE
@@ -30,7 +30,7 @@ export const FLOW = {
   main: t('Main sources', 'منابع اصلی'),
   support: t('Supporting sources', 'منابع مکمل'),
   note: t('A wider stream matters more to us. Width does not show an amount.', 'جریان پهن‌تر برای ما مهم‌تر است. پهنا مبلغ را نشان نمی‌دهد.'),
-  today: t('Today only challenge sales are live. The other four are planned and earn nothing yet.', 'امروز فقط فروش چلنج فعال است. چهار منبع دیگر برنامه‌ریزی شده‌اند و هنوز درآمدی ندارند.'),
+  today: t('Today only challenge sales are live. The other four are not live yet and earn nothing.', 'امروز فقط فروش چلنج فعال است. چهار منبع دیگر هنوز فعال نشده‌اند و درآمدی ندارند.'),
   pause: t('Pause the motion', 'توقف حرکت'),
   play: t('Play the motion', 'پخش حرکت'),
 }

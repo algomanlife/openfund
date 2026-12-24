@@ -314,51 +314,51 @@
     "revenue-model": {
       "en": {
         "title": "Revenue Model | Openfund",
-        "description": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.",
+        "description": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.",
         "h1": "Five sources of income. Two main engines.",
-        "lead": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that."
+        "lead": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that."
       },
       "es": {
         "title": "Modelo de ingresos | Openfund",
-        "description": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que está planificada. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot.",
+        "description": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que aún no está activa. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot.",
         "h1": "Cinco fuentes de ingresos. Dos motores principales.",
-        "lead": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que está planificada. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot."
+        "lead": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que aún no está activa. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot."
       },
       "fr": {
         "title": "Modèle de revenus | Openfund",
-        "description": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui est prévue. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot.",
+        "description": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui n’est pas encore active. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot.",
         "h1": "Cinq sources de revenus. Deux moteurs principaux.",
-        "lead": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui est prévue. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot."
+        "lead": "Openfund a deux sources principales de revenus : la vente de challenges, déjà active, et la copie à fort volume des meilleurs traders et stratégies, qui n’est pas encore active. S’y ajouteront la publicité sur le graphique, le copy trading de traders sélectionnés et la commission du bot."
       },
       "de": {
         "title": "Umsatzmodell | Openfund",
-        "description": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das geplante Kopieren der besten Trader und Strategien mit hohem Volumen. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision.",
+        "description": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das Kopieren der besten Trader und Strategien mit hohem Volumen, das noch nicht aktiv ist. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision.",
         "h1": "Fünf Einnahmequellen. Zwei Hauptmotoren.",
-        "lead": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das geplante Kopieren der besten Trader und Strategien mit hohem Volumen. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision."
+        "lead": "Openfund hat zwei Haupteinnahmequellen: den Verkauf von Challenges, der bereits läuft, und das Kopieren der besten Trader und Strategien mit hohem Volumen, das noch nicht aktiv ist. Dazu kommen später Werbung im Chart, Copy-Trading ausgewählter Trader und die Bot-Provision."
       },
       "ru": {
         "title": "Модель дохода | Openfund",
-        "description": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое запланировано. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота.",
+        "description": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое пока не запущено. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота.",
         "h1": "Пять источников дохода. Два главных двигателя.",
-        "lead": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое запланировано. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота."
+        "lead": "У Openfund два основных источника дохода: продажа челленджей, которая уже работает, и копирование сделок лучших трейдеров и стратегий большим объёмом, которое пока не запущено. К ним добавятся реклама на графике, копитрейдинг отобранных трейдеров и комиссия бота."
       },
       "zh-CN": {
         "title": "盈利模式 | Openfund",
-        "description": "Openfund 有两大主要收入来源：已上线的挑战销售，以及规划中的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。",
+        "description": "Openfund 有两大主要收入来源：已上线的挑战销售，以及尚未上线的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。",
         "h1": "五个收入来源。 两大引擎。",
-        "lead": "Openfund 有两大主要收入来源：已上线的挑战销售，以及规划中的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。"
+        "lead": "Openfund 有两大主要收入来源：已上线的挑战销售，以及尚未上线的大额复制顶尖交易员和策略的交易。以后还会加上图表广告、精选交易员跟单和机器人佣金。"
       },
       "ar": {
         "title": "نموذج الإيرادات | Openfund",
-        "description": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو مخطط له. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت.",
+        "description": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو غير فعال بعد. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت.",
         "h1": "خمسة مصادر للدخل. محركان رئيسيان.",
-        "lead": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو مخطط له. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت."
+        "lead": "لدى Openfund مصدران رئيسيان للدخل: مبيعات التحديات وهي فعالة اليوم، ونسخ صفقات أفضل المتداولين والاستراتيجيات بحجم كبير وهو غير فعال بعد. وستضاف إلى ذلك إعلانات الرسم البياني ونسخ تداول متداولين مختارين وعمولة الروبوت."
       },
       "fa": {
         "title": "مدل درآمدی | Openfund",
-        "description": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که در برنامه است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.",
+        "description": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که هنوز فعال نشده است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.",
         "h1": "پنج منبع درآمد، دو موتور اصلی.",
-        "lead": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که در برنامه است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد."
+        "lead": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که هنوز فعال نشده است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد."
       }
     },
     "live-market-access": {

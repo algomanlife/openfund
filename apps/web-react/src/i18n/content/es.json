@@ -5820,7 +5820,7 @@
   "The trader’s trade": "La operación del trader",
   "There are no ads today. Formats and prices are not set.": "Hoy no hay anuncios. Los formatos y precios no están fijados.",
   "Three more ways to earn.": "Tres formas más de ganar.",
-  "Today only challenge sales are live. The other four are planned and earn nothing yet.": "Hoy solo está activa la venta de desafíos. Las otras cuatro fuentes están planificadas y aún no generan ingresos.",
+  "Today only challenge sales are live. The other four are not live yet and earn nothing.": "Hoy solo está activa la venta de desafíos. Las otras cuatro fuentes aún no están activas y no generan ingresos.",
   "Top traders and strategies, on our capital": "Los mejores traders y estrategias, con nuestro capital",
   "Trader Payouts": "Pagos a traders",
   "Trader rewards, ambassador commission and verified expenses.": "Recompensas de traders, comisión de embajadores y gastos verificados.",
@@ -5836,6 +5836,6 @@
   "What we owe is paid first.": "Primero se paga lo que debemos.",
   "Where it stands": "Estado actual",
   "Who pays": "Quién paga",
-  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que está planificada. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot.",
+  "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.": "Openfund tiene dos fuentes principales de ingresos: la venta de desafíos, ya activa, y la copia con gran volumen de los mejores traders y estrategias, que aún no está activa. A eso se sumarán los anuncios en el gráfico, el copy trading de traders seleccionados y la comisión del bot.",
   "On sale": "A la venta"
 }

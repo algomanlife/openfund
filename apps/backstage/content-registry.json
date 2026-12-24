@@ -16162,6 +16162,26 @@
       ]
     },
     {
+      "key": "react.1dd9e240c155c206",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که هنوز فعال نشده است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.",
+      "en": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is not live yet. Chart ads, copy trading of selected traders and bot commission will add to that.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/revenueContent.ts",
+          "line": 7,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1de002dff5aa9bd7",
       "namespace": "react",
       "area": "Website",
@@ -21679,6 +21699,26 @@
           "page": "airdrop",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2988abe9404d22cf",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "امروز فقط فروش چلنج فعال است. چهار منبع دیگر هنوز فعال نشده‌اند و درآمدی ندارند.",
+      "en": "Today only challenge sales are live. The other four are not live yet and earn nothing.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/revenueContent.ts",
+          "line": 33,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -61934,26 +61974,6 @@
       ]
     },
     {
-      "key": "react.7abae584de13b258",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "امروز فقط فروش چلنج فعال است. چهار منبع دیگر برنامه‌ریزی شده‌اند و هنوز درآمدی ندارند.",
-      "en": "Today only challenge sales are live. The other four are planned and earn nothing yet.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/revenueContent.ts",
-          "line": 33,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.7abb0f032b008825",
       "namespace": "react",
       "area": "Website",
@@ -89589,26 +89609,6 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.b2f2498f20bac1cf",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند دو منبع اصلی درآمد دارد: فروش چلنج که امروز فعال است، و کپی معاملات بهترین معامله‌گران و استراتژی‌ها با حجم بالا که در برنامه است. تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و کمیسیون ربات هم به آن اضافه خواهند شد.",
-      "en": "Openfund has two main sources of income: challenge sales, which are live, and high-volume copying of the best traders and strategies, which is planned. Chart ads, copy trading of selected traders and bot commission will add to that.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/revenueContent.ts",
-          "line": 7,
-          "page": "economy",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },

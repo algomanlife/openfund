@@ -40,7 +40,7 @@ const REVIEWED = [
   ['You can verify the published terms', 'audit and proof of reserves do not exist'], ['Where that leaves Openfund', 'audit and proof of reserves do not exist'],
   ['Verify independently, and read', 'audit and proof of reserves do not exist'],
   ['Our roadmap moves toward', 'roadmap statement'], ['The Perpetual Trading product reads public', 'Openfund Protocol is not deployed'],
-  ['PROTOCOL RESEARCH', 'Openfund Protocol is not deployed'], ['The core business. Openfund allocates', 'Live Market Access is not enabled'],
+  ['PROTOCOL RESEARCH', 'Openfund Protocol is not deployed'],
   ['Verified strategies, signals or aggregate data', 'licensing is not offered'], ['Misleading attribution', 'forbids describing planned features as available'],
   ['Keep account accounting separate', 'definition of an account state'],
   ['Payment is not active yet', 'live payment state'], ['Your council membership is not active', 'live state'], ['Your account is not active', 'live state'],
