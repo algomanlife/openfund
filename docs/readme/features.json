@@ -31,6 +31,7 @@
       "icon": "notebook",
       "href": "docs/trading/JOURNAL_METRICS.md",
       "items": [
+        "Labelled filters, status badges and cards on phones",
         "Daily journal, notebook, playbooks and missed trades",
         "Net PnL, win rate, profit factor, drawdown",
         "Edge Score v2 and calendar performance",

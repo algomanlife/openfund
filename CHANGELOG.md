@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.16.1: release text, feature list, status and 26 gallery captures of the production deployment, with the Trade Radar bubbles and the redesigned Ambassador and Roadmap pages.
+
+## v0.16.1 — 2026-12-24
+
+- **Release summary.** Trade Radar shows the heaviest positions of Hyperliquid and Gains as moving bubbles, Portfolio and Journal have a new layout, and the Ambassador and Roadmap pages are redesigned. Published at `487200e` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.16.1).
 - Trade Radar opens on **position bubbles**: the heaviest open positions of Hyperliquid and Gains in one moving field. Each bubble is one position; a click or tap opens its value, entry, mark, liquidation, leverage and wallet. The drift can be paused and follows the reduced-motion setting. A new read-only endpoint, `GET /radar/whales`, serves both venues and names one that does not answer. The data source is now shown as two logos.
 - Portfolio and Journal layout: one toolbar with the account selector and actions on the same line, labelled filters of equal width, translated side and status badges, key figures with units and colour, performance bars, and tables that become labelled cards on phones.
 - Ambassador (IB) page redesign: animated drawings for the two partner roles, a four-step referral path, conditions as cards, and a slider that applies the 10% rule to an amount. Rules, forms and rates are unchanged.
