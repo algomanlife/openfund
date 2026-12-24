@@ -4,7 +4,7 @@ The product sequence connects discovery, practice, account review and eventual e
 
 ## 2027 by quarter
 
-Source: [`productRoadmap.ts`](../../apps/web-react/src/features/roadmap/productRoadmap.ts), which feeds the [website page](https://openfi.cloud/en/roadmap) and whitepaper chapter 17. **Owner** goals were set on 2026-12-24; **register** goals were added from open work in [Milestones](MILESTONES.md) and [Feature Status](../product/FEATURE_STATUS.md).
+Source: [`productRoadmap.ts`](../../apps/web-react/src/features/roadmap/productRoadmap.ts), which feeds the [website page](https://openfi.cloud/en/roadmap) and whitepaper chapter 17. **Owner** goals were set on 2026-12-24; **register** goals were proposed from open work in [Milestones](MILESTONES.md) and [Feature Status](../product/FEATURE_STATUS.md), and the owner confirmed them the same day.
 
 | Quarter | Goal | From | State | Depends on |
 | --- | --- | --- | --- | --- |

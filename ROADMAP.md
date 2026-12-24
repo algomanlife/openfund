@@ -17,8 +17,9 @@ from each platform's maker; Openfund claims no agreement with either. The Q4
 pilot also needs every Live Market Access gate, including at least $500,000 in
 verified free capital after relevant reserves and obligations.
 
-The owner set the goals of Q1 to Q3 on 2026-12-24. Q4 and the supporting work
-come from the open items of this register. The plan replaces the one-year plan
+The owner set the goals of Q1 to Q3 on 2026-12-24 and confirmed the Q4 goals,
+proposed from the open items of this register, the same day. The supporting work
+also comes from the register. The plan replaces the one-year plan
 of 2026-11-15 and its target of about 2,000 registered users. The
 [structured source](apps/web-react/src/features/roadmap/productRoadmap.ts) feeds
 the [website page](https://openfi.cloud/en/roadmap) and the whitepaper; details
