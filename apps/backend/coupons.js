@@ -26,7 +26,7 @@ import { Router } from 'express'
 import { limiter } from './rate-limit-store.js'
 import { adminAuth } from './admin.js'
 import { mountControlledChallenges } from './controlled-challenges.js'
-import { cents } from './economy-math.js'
+import { cents, isPlainDecimal } from './economy-math.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
@@ -156,7 +156,7 @@ export function couponAdminRoutes({ pool }) {
   }
   const validateValue = (kind, value) => {
     if (!['percent', 'fixed'].includes(kind)) throw fail(400, 'invalid_kind')
-    const d = cents(value ?? NaN)
+    const d = cents(isPlainDecimal(value) ? value : NaN)
     if (!d.isFinite() || d.lte(0) || (kind === 'percent' && d.gt(100))) throw fail(400, 'invalid_value')
     return d.toFixed(2)
   }

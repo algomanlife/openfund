@@ -148,6 +148,10 @@ test('refund appends a proportional reversal; payout cannot exceed pending', { s
   assert.equal(half.data.commissionReversal.amount, '-10.80')
   const again = await admin('POST', `/admin/economy/payments/${pid}/adjustments`, { kind: 'refund', amountUsd: '108.00', reference: 'refund-1' })
   assert.equal(again.data.duplicate, true)
+  /* parallel refunds of the rest: the order price is the limit */
+  const race = await Promise.all([1, 2, 3].map(i => admin('POST', `/admin/economy/payments/${pid}/adjustments`, { kind: 'refund', amountUsd: '108.01', reference: `race-${i}` })))
+  assert.ok(race.every(r => r.data.error === 'adjustment_exceeds_payment'), JSON.stringify(race.map(r => r.data)))
+  for (const amountUsd of ['1e1', 'abc', '10,5', null]) assert.equal((await admin('POST', `/admin/economy/payments/${pid}/adjustments`, { kind: 'refund', amountUsd, reference: 'bad' })).status, 400, String(amountUsd))
   let d = (await j('GET', '/ambassador/dashboard', null, ctx.amb.cookie)).data
   assert.equal(d.reversedUsd, '-10.80')
   assert.equal(d.pendingSettlementUsd, '15.20')

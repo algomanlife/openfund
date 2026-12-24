@@ -341,6 +341,30 @@ test('sender: delivers once per chat per pass, honours 429, backs off on 5xx and
   assert.equal((await outbox(chats.broken))[0].status, 'failed')
 })
 
+test('sender: a row is claimed when its turn comes, and a lost claim writes no result', { skip }, async () => {
+  const a = await user(), b = await user()
+  const first = await link(a.id), second = await link(b.id)
+  for (const [u, chat] of [[a, first], [b, second]]) await pool.query(`INSERT INTO telegram_outbox (user_id, chat_id, kind, body) VALUES ($1,$2,'opened','x')`, [u.id, chat])
+  const seen = {}
+  const fake = fakeApi(() => ({ ok: true }))
+  const send = fake.sendMessage
+  fake.sendMessage = async (chatId, ...rest) => {
+    if (Number(chatId) === Number(first)) {
+      seen.other = (await outbox(second))[0].status
+      /* the lease ran out and another worker took the row */
+      await pool.query(`UPDATE telegram_outbox SET attempts=attempts+1 WHERE chat_id=$1`, [first])
+      return { ok: false, status: 502 }
+    }
+    return send(chatId, ...rest)
+  }
+  await sendDue(pool, fake, { batch: 1000, log: { error() {} } })
+  assert.equal(seen.other, 'pending', 'the next row is not claimed while this one is sent')
+  const [lost] = await outbox(first)
+  assert.deepEqual([lost.status, lost.attempts], ['sending', 2], 'the other worker owns the row')
+  assert.equal((await outbox(second))[0].status, 'sent')
+  await pool.query('DELETE FROM telegram_outbox WHERE chat_id=$1', [first])
+})
+
 test('retry delay: one second after a first failure, then exponential up to 15 minutes', () => {
   assert.deepEqual([1, 2, 3, 4, 5].map(retryDelaySeconds), [1, 5, 10, 20, 40])
   assert.equal(retryDelaySeconds(30), 900)
@@ -671,6 +695,15 @@ test('Arbiscan link: added to the sent card once its on-chain trade record is co
   assert.equal(edit2.markup.inline_keyboard[0][0].url, `https://sepolia.arbiscan.io/tx/${hash('modify')}`)
   assert.equal(edit1.markup.inline_keyboard[1][0].url, `${ORIGIN}/fa/prop/trade`)
   assert.ok(opened.png.length > 1000)
+
+  /* cards that wait for the chain do not hold back a newer card with a result */
+  await pool.query(`INSERT INTO telegram_outbox (user_id, chat_id, kind, body, status, message_id, chain_link, position_id, payload)
+    SELECT $1, $2, 'opened', 'waits', 'sent', 1, 'waiting', gen_random_uuid(), '{}' FROM generate_series(1, 5)`, [u.id, chatId])
+  await engine.updateProtection(u.id, p.id, { sl: '94', tp: '120' }, accountId)
+  await relayTradingEvents(pool, { settleMs: 0 })
+  await pool.query(`UPDATE chain_records SET status='confirmed', tx_hash=$2, confirmed_at=now() WHERE kind='trade' AND position_id=$1 AND status<>'confirmed'`, [p.id, hash('late')])
+  assert.equal(await relayChainLinks(pool, { chain, limit: 2 }), 1)
+  await pool.query(`DELETE FROM telegram_outbox WHERE chat_id=$1 AND body='waits'`, [chatId])
 
   /* a record that never confirms leaves the card as it is after a day */
   await engine.updateProtection(u.id, p.id, { sl: '96', tp: '120' }, accountId)

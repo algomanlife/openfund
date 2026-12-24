@@ -6,7 +6,7 @@ import { accountName, shortId } from "./Accounts";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
-import { api, csvCell, download, money, route, routeQuery, useResource } from "./model";
+import { api, csvCell, download, money, price, profitFactor, route, routeQuery, useResource } from "./model";
 import { Metric } from "./Metric";
 import GainsPortfolio from "./GainsPortfolio";
 import DirArrow from '../../ui/DirArrow'
@@ -90,6 +90,15 @@ export default function ProductPortfolio() {
       setActionError((e as Error).message);
     }
   };
+  /* these filters apply to every figure on the page, but their fields are only
+     on some tabs: an active one is always visible and removable */
+  const chips = [
+    ["market", filter.market],
+    ["side", filter.side === "long" ? t("لانگ", "Long") : filter.side === "short" ? t("شورت", "Short") : ""],
+    ["status", filter.status === "open" ? t("پوزیشن‌های باز", "Open positions") : filter.status === "closed" ? t("پوزیشن‌های بسته", "Closed positions") : filter.status ? t("پوزیشن‌های لیکوئیدشده", "Liquidated positions") : ""],
+    ["from", filter.from && `${t("از تاریخ · UTC", "From · UTC")} ${filter.from}`],
+    ["to", filter.to && `${t("تا تاریخ · UTC", "To · UTC")} ${filter.to}`],
+  ].filter(([, label]) => label);
   const exportCsv = async () => {
     setBusy(true);
     setActionError("");
@@ -175,6 +184,17 @@ export default function ProductPortfolio() {
       )}
       {overview.loading && (
         <p role="status">{t("در حال بارگذاری…", "Loading…")}</p>
+      )}
+      {chips.length > 0 && (
+        <div className="of-actions" role="group" aria-label={t("فیلترها", "Filters")}>
+          {t("فیلترها", "Filters")}:{" "}
+          {chips.map(([key, label]) => (
+            <button key={key} type="button" className="uk-button uk-button-default" data-filter={key}
+              aria-label={`${t("حذف فیلتر", "Remove filter")}: ${label}`} onClick={() => change(key, "")}>
+              <bdi>{label}</bdi> ×
+            </button>
+          ))}
+        </div>
       )}
       <div className="of-metrics">
         <Metric
@@ -327,8 +347,8 @@ export default function ProductPortfolio() {
                         )
                       : "—"}
                   </td>
-                  <td dir="ltr">{money(r.ofEntryPrice)}</td>
-                  <td dir="ltr">{money(r.ofExitPrice)}</td>
+                  <td dir="ltr">{price(r.ofEntryPrice)}</td>
+                  <td dir="ltr">{price(r.ofExitPrice)}</td>
                   <td>{r.ofLeverage}×</td>
                   <td dir="ltr">
                     {r.status === "open" ? "—" : money(r.netPnl)}
@@ -432,7 +452,8 @@ export default function ProductPortfolio() {
             />
             <Metric
               label={t("فاکتور سود", "Profit factor")}
-              value={m?.profitFactor}
+              value={m}
+              format={(v) => profitFactor(v as any)}
             />
             <Metric
               label={t('افت سرمایه', 'Drawdown') + " · " + unit}

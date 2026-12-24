@@ -90,7 +90,7 @@ class PriceBoard{
   }
   getMark(symbol){ const m = this.marks.get(symbol); return m ? m.mark : null; }
   getIndex(symbol){ const m = this.marks.get(symbol); return m ? m.index : null; }
-  markAge(symbol){ const m = this.marks.get(symbol); return m ? Date.now() - m.updatedAt : Infinity; }
+  markAge(symbol){ const m = this.marks.get(symbol); return m ? (window.OpenfundServerClock?.now() ?? Date.now()) - m.updatedAt : Infinity; }
   stale(symbol){ return this.markAge(symbol) > 90000; }
   getMeta(symbol){ return this.meta.get(symbol) || null; }
   async stats24(symbol, force){

@@ -43,7 +43,14 @@ export function ProductDashboard() {
     </div>;
   const propAccounts = directory.accounts.filter(account => account.product === "prop");
   const running = propAccounts.some(account => !account.readOnly);
-  if (product === "prop" && directory.loaded && !directory.error && !selected) {
+  /* the first list failed: the account type is unknown, so no dashboard is chosen */
+  if (product === "prop" && directory.error && !propAccounts.length && !selected)
+    return <div className="of-dashboard-workspace"><div className="of-dashboard-content">
+      <div role="alert" className="uk-card uk-card-default uk-card-body of-panel">
+        <p>{t("سرور اوپن‌فاند در دسترس نیست. اتصالت را بررسی کن و دوباره تلاش کن.", "The Openfund server is unreachable. Check your connection and try again.")}</p>
+        <button type="button" className="uk-button uk-button-default" onClick={directory.reload}>{t("دوباره تلاش کن", "Try again")}</button>
+      </div></div></div>;
+  if (product === "prop" && directory.loaded && !selected) {
     return <div className="of-dashboard-workspace">
       {propAccounts.length > 0 && <aside className="of-dashboard-accounts"><AccountCards compact /><BuyChallengeCard /></aside>}
       <div className="of-dashboard-content">{running

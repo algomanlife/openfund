@@ -26,7 +26,7 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
     reader?.abort()
   }
   useEffect(() => cancelRead, [])
-  const capital = startingCapital.trim() ? parseUserNumber(startingCapital) : 0
+  const capital = startingCapital.trim() ? parseUserNumber(startingCapital, locale) : 0
   const report: JournalReport = useMemo(() => {
     if (!csv.trim()) return { ok: false, errors: [{ field: 'csv', code: 'required' }] }
     if (capital === null || capital < 0) return { ok: false, errors: [{ field: 'capital', code: 'invalid' }] }

@@ -4,6 +4,7 @@
  * (test:browser:routes) clicks the same links in Chromium about twenty minutes
  * into a release build; this catches a dead route or anchor in the fast web
  * job. The browser gate stays: it also proves the click behaviour. */
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -12,7 +13,7 @@ import { installDom, load } from './support/dom.mjs'
 
 installDom('http://localhost/en/home')
 const { renderNavigation } = await load('../src/features/information/navigation.ts')
-const src = new URL('../src/', import.meta.url).pathname
+const src = fileURLToPath(new URL('../src/', import.meta.url))
 const LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
 
 /* the route table: every path literal in main.tsx (nested terminal paths under /:locale/prop) */

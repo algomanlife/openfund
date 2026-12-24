@@ -232,13 +232,19 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
   const completedTrades = await positionNets(client, acc.id, md, null, { closedOnly: true })
   const positions = completedTrades.filter(p => p.closed_at && new Date(p.closed_at) > new Date(since))
   const deductions = []
+  /* a position is taken out of the reward once, whichever rule found it first */
+  const deducted = new Map()
   let newsVerified = true
   if (rules.conduct?.news?.mode === 'deduct' && isFundedStage(rules) && positions.length) {
     const from = Math.min(...positions.map(p => new Date(p.opened_at).getTime())) - 6 * 3_600_000
     newsVerified = await calendarCovered(client, from, now)
     if (newsVerified) {
       const events = await restrictedEvents(client, from, now)
-      for (const d of newsDeductions(positions.map(p => ({ ...p, net: p.balanceNet })), events, rules.conduct.news)) deductions.push({ kind: 'news', ...d })
+      for (const d of newsDeductions(positions.map(p => ({ ...p, net: p.balanceNet })), events, rules.conduct.news)) {
+        const row = { kind: 'news', ...d }
+        deductions.push(row)
+        deducted.set(d.positionId, row)
+      }
     }
   }
   let strikes = 0
@@ -251,7 +257,10 @@ export async function rewardContext(client, challenge, md, { lock = false, now =
       const inCycle = new Set(positions.map(p => p.id))
       for (const idea of tradeIdeas(all)) {
         if (!keys.has(idea.key)) continue
-        const paid = all.filter(p => idea.members.includes(p.id) && inCycle.has(p.id) && D(p.balanceNet).gt(0)).reduce((s, p) => s.plus(D(p.balanceNet)), D(0))
+        const members = all.filter(p => idea.members.includes(p.id) && inCycle.has(p.id) && D(p.balanceNet).gt(0))
+        /* the news deduction already covers these; keep the second reason on it */
+        for (const p of members) if (deducted.has(p.id)) deducted.get(p.id).strikeIdea = idea.key
+        const paid = members.filter(p => !deducted.has(p.id)).reduce((s, p) => s.plus(D(p.balanceNet)), D(0))
         if (paid.gt(0)) deductions.push({ kind: 'strike', idea: idea.key, amount: paid.toFixed(2) })
       }
     }

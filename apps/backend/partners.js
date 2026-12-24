@@ -22,7 +22,7 @@
 import { Router } from 'express'
 import crypto from 'node:crypto'
 import { adminAuth, adminActor } from './admin.js'
-import { commissionFor, commissionReversal, D, usd } from './economy-math.js'
+import { commissionFor, commissionReversal, D, usd, parseMoney } from './economy-math.js'
 import { liveEligibility } from './live-funding.js'
 import { financialAudit } from './financial-audit.js'
 
@@ -539,8 +539,7 @@ export function partnerAdminRoutes({ pool }) {
     const { ambassadorUserId, amountUsd, payoutReference } = req.body || {}
     if (!uuid.test(ambassadorUserId || '')) throw fail(400, 'invalid_ambassador')
     const ref = str(payoutReference, 200, { required: true })
-    const amount = D(amountUsd)
-    if (!amount.isFinite() || amount.lte(0) || amount.decimalPlaces() > 2) throw fail(400, 'invalid_amount')
+    const amount = parseMoney(amountUsd)
     const client = await pool.connect()
     try {
       await client.query('BEGIN')

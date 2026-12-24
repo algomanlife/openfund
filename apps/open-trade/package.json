@@ -39,6 +39,7 @@
   "type": "module",
   "homepage": "https://github.com/algomanlife/openfund",
   "overrides": {
+    "axios@>=1.0.0 <1.22.0": "1.22.0",
     "@reown/appkit-wallet": {
       "zod": "4.6.6"
     },

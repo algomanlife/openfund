@@ -910,7 +910,18 @@ $('dd-cats').addEventListener('click', e => {
   renderDropdown('');
 });
 
+/* an empty trigger price starts at the mark, also when the first mark of a
+   market arrives after the market was selected */
+let priceWaits = false;
+function fillTriggerPrice(){
+  priceWaits = false;
+  if (S.otype === 'market') return;
+  const p = mark();
+  if (p) $('of-price').value = p.toFixed(dp());
+  else priceWaits = !$('of-price').value.trim();
+}
 function selectMarket(id){
+  const changed = S.marketId !== id;
   velaSaveDrawings();     /* persist user drawings for the OLD symbol */
   velaPositionsClear();   /* symbol isolation: only the new market's overlays */
   velaClearDrawings();    /* clear user drawings too */
@@ -926,10 +937,10 @@ function selectMarket(id){
   /* a quantity is in the previous market's base units — never carry it over */
   if (SZ.mode === 'quantity' && $('of-qty')) $('of-qty').value = '';
   if ($('of-lots')) $('of-lots').value = '';
-  if (S.otype !== 'market'){
-    const p = mark();
-    if (p) $('of-price').value = p.toFixed(dp());
-  }
+  /* prices of the previous market mean nothing here: never carry them over */
+  if (changed) { $('of-sl').value = ''; $('of-tp').value = ''; $('of-price').value = ''; }
+  fillTriggerPrice();
+  if (changed) { QT.status = null; qtEdited(); }
   setChartMarket();
   if (mktTabs.list.length) mktTabsSync();
   renderMarketStats();
@@ -1240,10 +1251,7 @@ document.querySelectorAll('.ot').forEach(b => b.addEventListener('click', () => 
   const priceInput = $('of-price');
   priceInput.disabled = S.otype === 'market';
   $('price-field').style.opacity = S.otype === 'market' ? .45 : 1;
-  if (S.otype !== 'market' && !priceInput.value){
-    const p = mark();
-    if (p) priceInput.value = p.toFixed(dp());
-  }
+  if (!priceInput.value) fillTriggerPrice();
   computeForm();
 }));
 
@@ -1466,30 +1474,36 @@ function computeForm(){
     : '—';
   $('rk-maxloss').className = 'num down';
   if (!closed && tp){
-    const errs = sizingErr ? [sizingErr] : tp.validate(buildRequest());
+    const numberErr = ticketNumberError();
+    const errs = numberErr ? [numberErr] : sizingErr ? [sizingErr] : tp.validate(buildRequest());
     const errEl = $('of-err');
     if (errs.length){ errEl.textContent = errs[0]; errEl.hidden = false; }
     else errEl.hidden = true;
   }
 }
 
-/* normalize localized numeric input to canonical Western decimals:
-   Persian ۰-۹, Arabic-Indic ٠-٩, ٫/٫ decimals and Persian/Arabic/English
-   thousands separators are accepted; anything else is rejected as NaN. */
+/* one number parser for every field (legacy/numeric-input.js): blank is 0,
+   text that is not one clear number is NaN */
+function numLang(){ return document.documentElement.lang || window.ofLang; }
 function normNum(v){
-  if (typeof v !== 'string') v = String(v ?? '');
-  const FA = '۰۱۲۳۴۵۶۷۸۹', AR = '٠١٢٣٤٥٦٧٨٩';
-  let out = '';
-  for (const ch of v.trim()){
-    const fa = FA.indexOf(ch), ar = AR.indexOf(ch);
-    if (fa > -1) out += fa;
-    else if (ar > -1) out += ar;
-    else if (ch === '٫') out += '.';                                        /* Arabic decimal separator */
-    else if (ch === '،' || ch === '٬' || ch === ',' || ch === ' ') continue; /* thousands/spacing dropped */
-    else out += ch;
+  const r = window.OpenfundNumericInput.parseDecimal(v, { lang: numLang() });
+  return r.ok ? (r.empty ? 0 : r.value) : NaN;
+}
+function numberError(raw){
+  const r = window.OpenfundNumericInput.parseDecimal(raw, { lang: numLang() });
+  if (r.ok) return null;
+  return r.error === 'ambiguous_number'
+    ? L('این عدد دو معنی دارد؛ بدون جداکنندهٔ هزارگان بنویس، مثلاً 1000 یا 1.5.', 'This number can be read two ways. Write it without a thousands separator, for example 1000 or 1.5.')
+    : L('مقدار عددی نامعتبر است.', 'Enter a valid number.');
+}
+/* the first field of the ticket that is not one clear number */
+function ticketNumberError(){
+  const size = { quantity: 'of-qty', lots: 'of-lots' }[SZ.mode] || 'of-collateral';
+  for (const id of [size, ...(S.otype === 'market' ? [] : ['of-price']), 'of-sl', 'of-tp']) {
+    const problem = numberError($(id).value);
+    if (problem) return problem;
   }
-  const n = Number(out);
-  return Number.isFinite(n) ? n : NaN;
+  return null;
 }
 
 /* ============================================================
@@ -1504,9 +1518,8 @@ function normNum(v){
 function PSZ(){ return window.OpenfundPositionSizing; }
 function exactInput(id){
   const raw = $(id)?.value ?? '';
-  const NI = window.OpenfundNumericInput;
-  if (NI) { const r = NI.parseDecimal(raw, { lang: document.documentElement.lang }); return r.ok ? r.text : (r.empty ? '' : null); }
-  const n = normNum(raw); return raw.trim() === '' ? '' : Number.isFinite(n) && n >= 0 ? String(n) : null;
+  const r = window.OpenfundNumericInput.parseDecimal(raw, { lang: numLang() });
+  return r.ok ? (r.empty ? '' : r.text) : null;
 }
 function sizingPrice(){
   const p = S.otype === 'market' ? mark() : normNum($('of-price').value);
@@ -1649,9 +1662,9 @@ $('submit-order').addEventListener('click', async () => {
   /* quantity and lots first refresh the collateral estimate the request carries */
   const sizingErr = syncCollateralFromQuantity();
   const req = buildRequest();
-  const invalid = ['of-collateral', 'of-price', 'of-sl', 'of-tp'].some(id => !$(id).disabled && $(id).value.trim() && !Number.isFinite(normNum($(id).value)));
+  const invalid = ticketNumberError();
   const invalidProtection = ['of-sl', 'of-tp'].some(id => $(id).value.trim() && normNum($(id).value) <= 0);
-  const errs = sizingErr ? [sizingErr] : invalid || invalidProtection ? [L('مقدار عددی نامعتبر است.', 'Enter a valid number.')] : tp.validate(req);
+  const errs = invalid ? [invalid] : sizingErr ? [sizingErr] : invalidProtection ? [L('مقدار عددی نامعتبر است.', 'Enter a valid number.')] : tp.validate(req);
   if (errs.length){ $('of-err').textContent = errs[0]; $('of-err').hidden = false; return; }
   const m = meta();
   const d = dp();
@@ -1766,24 +1779,33 @@ function qtBlocker(){
   if (!qtPrice().ok || qtLeverage() == null) return t('qt.noPrice');
   const raw = QT.amount.trim();
   if (!raw) return null;
-  if (!(normNum(raw) > 0)) return t('qt.invalid');
+  if (!(normNum(raw) > 0)) return numberError(raw) || t('qt.invalid');
   return tp.validate(qtBuild())[0] || QT.previewErr || null;
 }
 function qtEdited(){
+  /* every edit retires the preview in flight, also one that leaves nothing to preview */
+  const seq = ++QT.seq;
   QT.previewErr = ''; QT.preview = null; QT.previewSig = '';
   clearTimeout(QT.timer);
-  if (QT.open && tp && tp.previewAsync && !qtBlocker() && normNum(QT.amount) > 0){
-    const req = qtBuild(), sig = [req.market, req.side, req.leverage, req.collateral].join('|'), seq = ++QT.seq;
-    QT.timer = setTimeout(async () => {
-      try {
-        const data = await tp.previewAsync(req);
-        if (seq === QT.seq){ QT.preview = data; QT.previewSig = sig; qtRender(); }
-      } catch (e) {
-        if (seq === QT.seq){ QT.previewErr = String(e && e.message || e); qtRender(); }
-      }
-    }, 450);
-  }
+  if (QT.open) qtPreview(seq, 450);
   qtRender();
+}
+function qtPreview(seq, delay){
+  QT.timer = setTimeout(async () => {
+    if (seq !== QT.seq || !QT.open) return;
+    if (!tp || !tp.previewAsync || qtBlocker() || !(normNum(QT.amount) > 0)) return;
+    const req = qtBuild(), sig = [req.market, req.side, req.leverage, req.collateral].join('|');
+    try {
+      const data = await tp.previewAsync(req);
+      if (seq === QT.seq){ QT.preview = data; QT.previewSig = sig; qtRender(); }
+    } catch (e) {
+      if (seq !== QT.seq) return;
+      /* a refusal of this order blocks it until an edit; an outage or an old
+         price says nothing about the order, so the preview is asked again */
+      if (e && e.temporary) qtPreview(seq, 5000);
+      else { QT.previewErr = String(e && e.message || e); qtRender(); }
+    }
+  }, delay);
 }
 function qtSetText(id, text){ const el = $(id); if (el && el.textContent !== text) el.textContent = text; }
 function qtRender(){
@@ -1862,14 +1884,16 @@ async function qtSubmit(){
   const blocker = qtBlocker();
   if (blocker || !(normNum(QT.amount) > 0)){ QT.status = { text: blocker || t('qt.invalid'), ok: false }; qtRender(); return; }
   const req = qtRequest(), provider = tp, sig = [req.market, req.side, req.leverage, req.collateral].join('|');
+  /* the answer belongs to the market it was sent for */
+  const say = text => { if (req.market === S.marketId) QT.status = { text, ok: false }; else toast(req.market + ' · ' + text, 'neg'); };
   QT.busy = true; QT.status = null; qtRender();
   try {
     if (provider.previewAsync && QT.previewSig !== sig){
       try { await provider.previewAsync(req); }
-      catch (e) { QT.status = { text: String(e && e.message || e), ok: false }; return; }
+      catch (e) { say(String(e && e.message || e)); return; }
     }
     if (provider !== tp || tp.canTrade === false){
-      QT.status = { text: L('وضعیت حساب تغییر کرده است؛ سفارش را دوباره بررسی کنید.', 'Account state changed. Review the order again.'), ok: false };
+      say(L('وضعیت حساب تغییر کرده است؛ سفارش را دوباره بررسی کنید.', 'Account state changed. Review the order again.'));
       return;
     }
     const res = provider.submitAsync ? await provider.submitAsync(req) : provider.submit(req);
@@ -1880,11 +1904,11 @@ async function qtSubmit(){
       QT.open = false; QT.status = null;
       if (QT.opener && !QT.opener.disabled) QT.opener.focus();
     } else {
-      QT.status = { text: res && res.errors ? res.errors[0] : 'error', ok: false };
+      say(res && res.errors ? res.errors[0] : t('qt.invalid'));
     }
   } catch (error) {
     /* keep QT.req: an explicit retry reuses the same idempotency key */
-    QT.status = { text: L('وضعیت درخواست تأیید نشد؛ پوزیشن‌ها را بررسی کنید یا همین سفارش را دوباره بفرستید.', 'Request status could not be confirmed. Check positions or retry this same review.'), ok: false };
+    say(L('وضعیت درخواست تأیید نشد؛ پوزیشن‌ها را بررسی کنید یا همین سفارش را دوباره بفرستید.', 'Request status could not be confirmed. Check positions or retry this same review.'));
   } finally { QT.busy = false; qtRender(); }
 }
 if ($('qt-root')){
@@ -2593,6 +2617,14 @@ function patchBody(tb, html){
     }
   }
 }
+/* a market the catalog no longer lists (or has not loaded yet) still has the
+   trader's positions and history: its name and stored numbers are enough */
+function metaOf(market, prices, size){
+  const m = board.getMeta(market);
+  if (m) return m;
+  const decimals = v => { const n = Number(v); return n > 0 ? Math.min(10, (n.toFixed(10).replace(/0+$/, '').split('.')[1] || '').length) : 0; };
+  return { symbol: market, base: String(market).split('/')[0], pricePrecision: Math.max(2, ...(prices || []).map(decimals)), sizePrecision: Math.max(2, decimals(size)), unlisted: true };
+}
 function renderBottom(){
   if (!tp || !$('bt-empty')) return;   /* teardown race guard */
   const st = tp.state;
@@ -2625,13 +2657,13 @@ function renderBottom(){
   if(!window.__ofTerminalConfig || tp.status===undefined || tp.status==='ready') $('cnt-positions').textContent = st.positions.length;
   if(!window.__ofTerminalConfig || tp.status===undefined || tp.status==='ready') $('cnt-orders').textContent = st.orders.length;
   patchBody($('tb-positions'), st.positions.map(p => {
-    const m = board.getMeta(p.market); if (!m) return '';
+    const m = metaOf(p.market, [p.entry, p.sl, p.tp], p.size);
     const d = Number(m.pricePrecision), dps = Number(m.sizePrecision) || 2;
     const mk = tp.serverMode ? p.srvMark ?? null : board.getMark(p.market) || p.entry;
     const pnl = tp.readOnly ? null : tp.serverMode ? p.srvPnl ?? null : (mk - p.entry) * p.size * (p.side === 'long' ? 1 : -1);
     const roe = tp.serverMode ? p.srvRoi ?? null : pnl == null ? null : pnl / p.margin * 100;
     return `<tr data-key="p:${esc(p.id)}">
-      <td>${iconHTML(p.market)} <b>${m.symbol}</b></td>
+      <td>${iconHTML(p.market)} <b>${esc(m.symbol)}</b></td>
       <td class="side-${p.side === 'long' ? 'l' : 's'}">${t(p.side === 'long' ? 'rv.side.long' : 'rv.side.short')}</td>
       <td class="r num">${fmt.num(p.size, dps)} ${m.base}</td>
       <td class="r num">${fmt.price(p.entry, d)}</td>
@@ -2651,10 +2683,10 @@ function renderBottom(){
       </td></tr>`;
   }).join('') || emptyRow(12, t('empty.positions')));
   patchBody($('tb-orders'), st.orders.map(o => {
-    const m = board.getMeta(o.market); if (!m) return '';
+    const m = metaOf(o.market, [o.trigger], o.size);
     const d = Number(m.pricePrecision), dps = Number(m.sizePrecision) || 2;
     return `<tr data-key="o:${esc(o.id)}">
-      <td>${iconHTML(o.market)} <b>${m.symbol}</b></td>
+      <td>${iconHTML(o.market)} <b>${esc(m.symbol)}</b></td>
       <td><span class="tag">${t('ot.' + o.type)}</span></td>
       <td class="side-${o.side === 'long' ? 'l' : 's'}">${t(o.side === 'long' ? 'rv.side.long' : 'rv.side.short')}</td>
       <td class="r num">${fmt.num(o.size, dps)} ${m.base}</td>
@@ -2665,11 +2697,11 @@ function renderBottom(){
     </tr>`;
   }).join('') || emptyRow(8, t('empty.orders')));
   patchBody($('tb-history'), st.history.map(h => {
-    const m = board.getMeta(h.market); if (!m) return '';
+    const m = metaOf(h.market, [h.price, h.entry], h.size);
     const d = Number(m.pricePrecision);
     const cls = h.result.includes('profit') ? 'pos' : h.result.includes('loss') ? 'neg' : '';
     return `<tr data-key="h:${esc(h.id)}">
-      <td>${iconHTML(h.market)} <b>${m.symbol}</b></td>
+      <td>${iconHTML(h.market)} <b>${esc(m.symbol)}</b></td>
       <td><span class="tag">${tp.readOnly ? h.type : h.type.includes('-') ? t('res.' + h.type) : t('ot.' + h.type)}</span></td>
       <td class="side-${h.side === 'long' ? 'l' : 's'}">${t(h.side === 'long' ? 'rv.side.long' : 'rv.side.short')}</td>
       <td class="r num">${fmt.num(h.size, Number(m.sizePrecision) || 2)}</td>
@@ -2680,10 +2712,10 @@ function renderBottom(){
     </tr>`;
   }).join('') || emptyRow(8, t('empty.history')));
   patchBody($('tb-fills'), st.fills.map(f => {
-    const m = board.getMeta(f.market); if (!m) return '';
+    const m = metaOf(f.market, [f.price], f.size);
     const d = Number(m.pricePrecision);
     return `<tr>
-      <td>${iconHTML(f.market)} <b>${m.symbol}</b></td>
+      <td>${iconHTML(f.market)} <b>${esc(m.symbol)}</b></td>
       <td class="side-${f.side === 'long' || f.side === 'buy' ? 'l' : 's'}">${f.side === 'buy' ? 'بای' : f.side === 'sell' ? 'سل' : t(f.side === 'long' ? 'rv.side.long' : 'rv.side.short')}</td>
       <td class="r num">${fmt.num(f.size, Number(m.sizePrecision) || 2)}</td>
       <td class="r num">${fmt.price(f.price, d)}</td>
@@ -2693,9 +2725,9 @@ function renderBottom(){
     </tr>`;
   }).join('') || emptyRow(7, t('empty.fills')));
   patchBody($('tb-funding'), st.funding.map(f => {
-    const m = board.getMeta(f.market); if (!m) return '';
+    const m = metaOf(f.market);
     return `<tr>
-      <td>${iconHTML(f.market)} <b>${m.symbol}</b></td>
+      <td>${iconHTML(f.market)} <b>${esc(m.symbol)}</b></td>
       <td class="r num">${(f.rate * 100).toFixed(4)}%</td>
       <td class="r num ${f.pay >= 0 ? 'up' : 'down'}">${fmt.usdS(f.pay)}</td>
       <td class="num">${fmt.dt(f.time / 1000)}</td>
@@ -2744,8 +2776,8 @@ function shareCategory(m){
   for (const k of ['cat.' + g, 'cat.' + g.replace(/s$/, '')]) { const v = t(k); if (v !== k) return v; }
   return '';
 }
-function shareCommon(market){
-  const m = board.getMeta(market);
+function shareCommon(market, prices, size){
+  const m = metaOf(market, prices, size);
   const product = window.__ofTerminalConfig && window.__ofTerminalConfig.product === 'perpetual' ? 'PERPETUAL' : 'PROP';
   return { m, rtl: document.documentElement.dir === 'rtl', productLabel: 'OPENFUND ' + product };
 }
@@ -2760,8 +2792,7 @@ function shareGenerated(){
 function shareOpenModel(id){
   const p = tp && tp.getPosition(id);
   if (!p) return null;
-  const { m, rtl, productLabel } = shareCommon(p.market);
-  if (!m) return null;
+  const { m, rtl, productLabel } = shareCommon(p.market, [p.entry], p.size);
   const d = Number(m.pricePrecision), dps = Number(m.sizePrecision) || 2, na = t('share.na');
   /* identical expressions to the positions table */
   const mk = tp.serverMode ? p.srvMark ?? null : board.getMark(p.market) || p.entry;
@@ -2790,8 +2821,7 @@ function shareOpenModel(id){
 function shareClosedModel(id){
   const h = tp && tp.state.history.find(x => String(x.id) === String(id));
   if (!h || h.realized == null || !Number.isFinite(h.realized)) return null;
-  const { m, rtl, productLabel } = shareCommon(h.market);
-  if (!m) return null;
+  const { m, rtl, productLabel } = shareCommon(h.market, [h.price, h.entry], h.size);
   const d = Number(m.pricePrecision), dps = Number(m.sizePrecision) || 2, na = t('share.na');
   return {
     rtl, productLabel, status: 'closed', statusLabel: t('share.closed'),
@@ -2859,7 +2889,7 @@ function wireRowActions(){
     if (b.matches('[data-detail]')) {
     const p = tp.getPosition(b.dataset.detail);
     if (!p) return;
-    const m = board.getMeta(p.market);
+    const m = metaOf(p.market, [p.entry, p.sl, p.tp], p.size);
     const d = Number(m.pricePrecision);
     const srv = p.mark_price != null ? p.mark_price : (p.srvMark != null ? p.srvMark : null);
     const mk = srv != null ? Number(srv) : (board.getMark(p.market) || p.entry);
@@ -2927,15 +2957,14 @@ $('sltp-cancel').addEventListener('click', () => { if (!sltpBusy) $('sltp-dialog
 $('sltp-dialog').addEventListener('cancel', e => { if (sltpBusy) e.preventDefault(); });
 $('sltp-save').addEventListener('click', async () => {
   if (sltpTarget == null || sltpBusy) return;
-  const NI = window.OpenfundNumericInput;
   const read = id => {
-    const r = NI ? NI.parseDecimal($(id).value, { lang: window.ofLang }) : (() => { const v = normNum($(id).value); return !$(id).value.trim() ? { ok: true, empty: true } : Number.isFinite(v) ? { ok: true, value: v } : { ok: false }; })();
+    const r = window.OpenfundNumericInput.parseDecimal($(id).value, { lang: numLang() });
     if (r.ok && !r.empty && !(r.value > 0)) return { ok: false };
     return r;
   };
   const sl = read('sltp-sl'), tpv = read('sltp-tp');
-  if (!sl.ok) { sltpError(L('قیمت حد ضرر معتبر نیست.', 'Enter a valid Stop Loss price.'), 'sltp-sl'); $('sltp-sl').focus(); return; }
-  if (!tpv.ok) { sltpError(L('قیمت حد سود معتبر نیست.', 'Enter a valid Take Profit price.'), 'sltp-tp'); $('sltp-tp').focus(); return; }
+  if (!sl.ok) { sltpError(sl.error === 'ambiguous_number' ? numberError($('sltp-sl').value) : L('قیمت حد ضرر معتبر نیست.', 'Enter a valid Stop Loss price.'), 'sltp-sl'); $('sltp-sl').focus(); return; }
+  if (!tpv.ok) { sltpError(tpv.error === 'ambiguous_number' ? numberError($('sltp-tp').value) : L('قیمت حد سود معتبر نیست.', 'Enter a valid Take Profit price.'), 'sltp-tp'); $('sltp-tp').focus(); return; }
   sltpError('');
   sltpBusy = true; $('sltp-save').disabled = true; $('sltp-save').setAttribute('aria-busy', 'true');
   const target = sltpTarget, provider = tp;
@@ -3133,7 +3162,7 @@ function boot(){
         const now = Date.now();
         /* other markets' ticks only matter to the open dropdown, positions
            and the throttled blocks below */
-        if (selectedDirty) { selectedDirty = false; renderMarketStats(); renderStatus(); computeForm(); }
+        if (selectedDirty) { selectedDirty = false; if (priceWaits && mark()) { if ($('of-price').value.trim()) priceWaits = false; else fillTriggerPrice(); } renderMarketStats(); renderStatus(); computeForm(); }
         /* live ticks patch price cells in place; rebuilding the list here
            detached the row under the pointer, so a click was lost or read
            as an outside click that closed the menu */

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { releaseEntries } from '../open-trade-releases.mjs'
 
 const builds = JSON.parse(fs.readFileSync(new URL('../../../apps/web-react/src/features/applications/builds.json', import.meta.url), 'utf8'))
 const load = () => {
-  const out = buildSync({ entryPoints: [new URL('../../../apps/web-react/src/features/applications/releases.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'cjs', write: false, loader: { '.json': 'json' } }).outputFiles[0].text
+  const out = buildSync({ entryPoints: [fileURLToPath(new URL('../../../apps/web-react/src/features/applications/releases.ts', import.meta.url))], bundle: true, platform: 'node', format: 'cjs', write: false, loader: { '.json': 'json' } }).outputFiles[0].text
   const m = { exports: {} }; new Function('module', 'exports', out)(m, m.exports); return m.exports
 }
 

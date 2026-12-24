@@ -10,6 +10,7 @@ import {
   propAccounts,
   restoreSelection,
   walletErrorCode,
+  loadCatalog,
 } from "./desktop-model.mjs";
 import {
   LOCALES,
@@ -37,6 +38,7 @@ declare global {
     desktop: any;
     OpenfundCharts: any;
     OpenfundGains: any;
+    OpenfundServerClock?: { now(): number };
     OpenfundPositionSizing: any;
     OpenfundPositionOverlay: any;
   }
@@ -283,6 +285,7 @@ function App() {
     [ticket, setTicket] = useState(true),
     [tab, setTab] = useState(read("ot-tab", "positions"));
   const [markets, setMarkets] = useState<Map<string, any>>(new Map()),
+    [catalogFailed, setCatalogFailed] = useState(false),
     [prices, setPrices] = useState<Record<string, any>>({}),
     [feed, setFeed] = useState("connecting"),
     [clock, setClock] = useState(Date.now());
@@ -337,6 +340,7 @@ function App() {
   }, [account, explore]);
   const chartActions = useRef<ChartActions>(null as unknown as ChartActions);
   const connectionRevision = useRef(0);
+  const reloadMarkets = useRef<(() => void) | null>(null);
   const scope = useRef(""),
     provider = useRef<any>(null),
     operation = useRef(false),
@@ -344,6 +348,12 @@ function App() {
   const selected = charts[active] || charts[0],
     meta = markets.get(selected.symbol),
     price = prices[selected.symbol];
+  /* a price typed for one market means nothing on the next one */
+  useEffect(() => {
+    setSl("");
+    setTp("");
+    setPreview(null);
+  }, [selected.symbol]);
   const [chartImage, setChartImage] = useState("");
   async function captureChart() {
     document.documentElement.classList.add("capturing-chart");
@@ -383,7 +393,7 @@ function App() {
     } catch (error) { setNotice(String(error)); }
     finally { document.documentElement.classList.remove("capturing-chart"); }
   }
-  const fresh = feed === "live" && price && clock - price.updatedAt < 45000;
+  const fresh = feed === "live" && price && (window.OpenfundServerClock?.now() ?? clock) - price.updatedAt < 45000;
   const ready =
     canSimulateTrade(product, account) &&
     state?.account?.status === "active" &&
@@ -483,18 +493,16 @@ function App() {
   }, []);
   useEffect(() => {
     let stopped = false;
-    window.OpenfundGains.marketList()
-      .then((m: Map<string, any>) => {
-        if (!stopped) setMarkets(m);
-      })
-      .catch(() =>
-        setNotice(
-          t(
-            "Market catalog unavailable. Retry connection.",
-            "فهرست بازارها در دسترس نیست. دوباره تلاش کنید.",
-          ),
-        ),
-      );
+    const catalog = loadCatalog({
+      load: () => window.OpenfundGains.marketList(),
+      onLoaded: (m: Map<string, any>) => {
+        setMarkets(m);
+        setCatalogFailed(false);
+      },
+      onFailed: () => setCatalogFailed(true),
+      retryDelay,
+    });
+    reloadMarkets.current = catalog.retry;
     /* Gains pushes every market's tick individually. Re-rendering the whole
        workspace per tick made the app lag, so ticks are coalesced and
        committed at most PRICE_FLUSH_MS apart (the chart canvases stream their
@@ -514,6 +522,7 @@ function App() {
     const s = window.OpenfundGains.subscribeStatus(setFeed);
     return () => {
       stopped = true;
+      catalog.stop();
       clearTimeout(flush);
       p();
       s();
@@ -1806,6 +1815,12 @@ function App() {
             )}
           </section>
         </main>
+      )}
+      {catalogFailed && (
+        <div role="alert" className="notice glass">
+          {t("Market catalog unavailable. Retry connection.", "فهرست بازارها در دسترس نیست. دوباره تلاش کنید.")}{" "}
+          <button onClick={() => reloadMarkets.current?.()}>{t("Try again", "دوباره تلاش کن")}</button>
+        </div>
       )}
       {notice && (
         <div role="status" className="notice glass">

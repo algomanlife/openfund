@@ -1,5 +1,5 @@
 import { journalParts, journalFileLimit } from "../../data/journalBackup";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
@@ -10,11 +10,14 @@ import { PnlCalendar } from "./Analytics";
 import { AccountCards, AccountPicker } from "./Accounts";
 import { JournalAnalytics, JOURNAL_CARD_LABELS } from "./JournalAnalytics";
 import ProductPortfolio from "./Portfolio";
+/* the trader's own calendar day; toISOString() would give the UTC day */
+export const localDay = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const empty = () => ({
   id: crypto.randomUUID(),
   title: "",
   body: "",
-  date: new Date().toISOString().slice(0, 10),
+  date: localDay(),
   tags: "",
   classification: "",
   tradeId: "",
@@ -66,6 +69,11 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
     );
   const [backup, setBackup] = useState<{ scope: string; parts: string[] } | null>(null);
   const scope = JSON.stringify([product, context?.accountRef, query, session.status, context?.wallet]);
+  /* a delete can empty the last page: go to the last page that exists */
+  const total = journal.data?.total;
+  useEffect(() => {
+    if (total != null) setPage((x) => Math.min(x, Math.max(0, Math.ceil(total / 20) - 1)));
+  }, [total]);
   const changeFilter = (k: string, v: string) => {
     setFilter((x) => ({ ...x, [k]: v }));
     setPage(0);
@@ -92,7 +100,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
         body: JSON.stringify({
           ...draft,
           tags: draft.tags
-            .split(",")
+            .split(/[,،]/)
             .map((x) => x.trim())
             .filter(Boolean),
           tradeId: draft.tradeId || null,
@@ -175,6 +183,15 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
                     ...data,
                     entries: data.entries.slice(i, i + 50),
                   }),
+                }).catch((e) => {
+                  /* the earlier batches are saved: say so and show them */
+                  if (imported + skipped) {
+                    setStatus(
+                      `${t("وارد شد", "Imported")}: ${imported} · ${t("تکراری", "Skipped")}: ${skipped} / ${data.entries.length}. ${t("ورود کامل نشد. همین فایل را دوباره وارد کن؛ یادداشت‌های واردشده تکرار نمی‌شوند.", "The import did not finish. Import the same file again; entries already imported are skipped.")}`,
+                    );
+                    setRevision((x) => x + 1);
+                  }
+                  throw e;
                 });
                 imported += r.imported;
                 skipped += r.skipped;
@@ -398,7 +415,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
               <button className="uk-button uk-button-default"
                 disabled={busy || readOnly}
                 onClick={() =>
-                  work(async () => {
+                  confirm(t("این یادداشت برای همیشه حذف شود؟", "Delete this entry permanently?")) && work(async () => {
                     await api(
                       product,
                       `/journal/${entry.id}?version=${entry.version}`,

@@ -42,8 +42,10 @@ async function passedAccount(userId, planId, size, withdrawals) {
   const rules = JSON.stringify({ phases: 2, dailyLossPct: 5, maxTotalLossPct: 10 })
   await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, purchase_order_id, stage, rules_snapshot, completed_at) VALUES ($1,$2,'passed',$3,$4,1,$5, now() - interval '1 day')`, [userId, planId, size, o.id, rules])
   const { rows: [s2] } = await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, created_at) VALUES ($1,$2,'passed',$3,2,$4, now() - interval '1 day' + interval '1 second') RETURNING id`, [userId, planId, size, rules])
-  for (let i = 0; i < withdrawals; i++) await pool.query(`INSERT INTO withdrawal_requests (user_id, challenge_id, amount_usd, status) VALUES ($1,$2,100,'paid')`, [userId, s2.id])
-  return s2.id
+  /* the approval of the final stage opens the funded account; rewards are paid there */
+  const { rows: [f] } = await pool.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, parent_challenge_id, funded_from_challenge_id) VALUES ($1,$2,'started',$3,0,$4,$5,$5) RETURNING id`, [userId, planId, size, rules, s2.id])
+  for (let i = 0; i < withdrawals; i++) await pool.query(`INSERT INTO withdrawal_requests (user_id, challenge_id, amount_usd, status) VALUES ($1,$2,100,'paid')`, [userId, f.id])
+  return f.id
 }
 
 const ctx = {}
@@ -111,6 +113,9 @@ test('capital gate: unknown, below threshold, then verified capacity', { skip: !
   assert.equal((await http('POST', '/admin/live/allocations', body, { admin: true })).data.error, 'capital_below_threshold')
   treasuryView = snapshot('10000000.00')
   assert.equal((await http('POST', '/admin/live/allocations', { ...body, riskLimits: { ...body.riskLimits, maxDrawdownPct: 20 } }, { admin: true })).data.error, 'max_limit_looser_than_policy')
+  /* exponents, separators and text are refused as input, never a server error */
+  for (const amountUsd of ['1e5', '100,000', 'abc', {}, null]) assert.equal((await http('POST', '/admin/live/allocations', { ...body, amountUsd }, { admin: true })).status, 400, String(amountUsd))
+  assert.equal((await http('POST', '/admin/live/allocations', { ...body, riskLimits: { ...body.riskLimits, maxExposureUsd: 'abc' } }, { admin: true })).data.error, 'invalid_max_exposure')
   const ok = await http('POST', '/admin/live/allocations', body, { admin: true })
   assert.equal(ok.status, 200, JSON.stringify(ok.data))
   assert.equal(ok.data.allocation.risk_limits.dailyDrawdownPct, 5)

@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5874,
-    "mappedCalls": 2569,
+    "uniqueRecords": 5889,
+    "mappedCalls": 2584,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -1458,26 +1458,6 @@
       ]
     },
     {
-      "key": "react.00ae1bb50eab2b4f",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "تیک‌پرافیت باید بالای قیمت مارک باشد.",
-      "en": "TP must be above the mark.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 256,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.00b43fc6424007c6",
       "namespace": "react",
       "area": "Website",
@@ -2313,7 +2293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 633,
+          "line": 663,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2353,7 +2333,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 163,
+          "line": 167,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2614,7 +2594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 523,
+          "line": 540,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2694,7 +2674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 795,
+          "line": 825,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -2794,7 +2774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 198,
+          "line": 201,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -3382,7 +3362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 451,
+          "line": 475,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -3563,21 +3543,21 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 111,
+          "line": 125,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 63,
+          "line": 67,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 139,
+          "line": 148,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3664,7 +3644,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 262,
+          "line": 98,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 282,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3684,7 +3671,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 98,
+          "line": 102,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4027,7 +4014,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 62,
+          "line": 76,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4361,7 +4348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 222,
+          "line": 248,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -4661,7 +4648,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 490,
+          "line": 511,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4701,7 +4688,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 90,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5235,14 +5222,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 247,
+          "line": 267,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 484,
+          "line": 505,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5478,7 +5465,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 67,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5578,7 +5565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 563,
+          "line": 593,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5626,7 +5613,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 275,
+          "line": 279,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5774,7 +5761,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 656,
+          "line": 673,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5954,7 +5941,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 620,
+          "line": 650,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -5974,7 +5961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 577,
+          "line": 607,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6481,7 +6468,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 55,
+          "line": 59,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6501,7 +6488,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 731,
+          "line": 761,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6621,7 +6608,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 322,
+          "line": 348,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -6848,7 +6835,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 824,
+          "line": 854,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7202,7 +7189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 213,
+          "line": 239,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7891,7 +7878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 330,
+          "line": 356,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -7978,7 +7965,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 400,
+          "line": 420,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8455,7 +8442,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8757,6 +8744,26 @@
       ]
     },
     {
+      "key": "react.0ef6974b4bde9e99",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "روزها را با نقطه‌ویرگول، فاصله یا خط جدید جدا کن. روزهای زیان‌ده منفی وارد شوند.",
+      "en": "Separate the days with a semicolon, a space or a new line. Losing days count as negative numbers.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
+          "line": 49,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.0efad008393c89d8",
       "namespace": "react",
       "area": "Website",
@@ -8769,14 +8776,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 664,
+          "line": 694,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 719,
+          "line": 749,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -8957,7 +8964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 206,
+          "line": 232,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9117,7 +9124,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 190,
+          "line": 207,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9197,7 +9204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 226,
+          "line": 252,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9317,7 +9324,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 203,
+          "line": 226,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9377,14 +9384,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 128,
+          "line": 131,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 157,
+          "line": 160,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -9765,7 +9772,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 327,
+          "line": 353,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -9892,7 +9899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 136,
+          "line": 144,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10006,7 +10013,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 73,
+          "line": 87,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10486,14 +10493,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 326,
+          "line": 330,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 153,
+          "line": 162,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10756,21 +10763,21 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 67,
+          "line": 74,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 189,
+          "line": 209,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10790,7 +10797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 50,
+          "line": 54,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10977,7 +10984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 56,
+          "line": 60,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11077,7 +11084,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 842,
+          "line": 872,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -11177,7 +11184,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 39,
+          "line": 43,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11584,7 +11591,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 225,
+          "line": 251,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -11839,7 +11846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 340,
+          "line": 360,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12427,8 +12434,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 125,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 29,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12549,7 +12556,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 825,
+          "line": 855,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -12589,7 +12596,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 396,
+          "line": 413,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -13712,7 +13719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 45,
+          "line": 46,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -14086,7 +14093,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 430,
+          "line": 450,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14307,7 +14314,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 78,
+          "line": 85,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14822,6 +14829,26 @@
       ]
     },
     {
+      "key": "react.1b75d826fa3a587e",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "این بخش برای بستن جداگانه خیلی کوچک است؛ بخش بزرگ‌تری را ببند.",
+      "en": "This part is too small to close on its own. Close a larger part.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 35,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1b87697d7918651f",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -14908,7 +14935,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 35,
+          "line": 39,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15665,7 +15692,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 50,
+          "line": 54,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16107,7 +16134,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 171,
+          "line": 174,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -16147,7 +16174,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 450,
+          "line": 474,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -16522,26 +16549,6 @@
       ]
     },
     {
-      "key": "react.1edbfe52530764cc",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "تیک‌پرافیت باید زیر قیمت مارک باشد.",
-      "en": "TP must be below the mark.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 257,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.1edf393f360ccd0b",
       "namespace": "react",
       "area": "Global Content",
@@ -16614,7 +16621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 342,
+          "line": 359,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -16654,7 +16661,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 46,
+          "line": 47,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -16874,10 +16881,37 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 10,
+          "line": 11,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.1f9d73299d2886db",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "الان در دسترس نیست. کمی بعد دوباره تلاش کن.",
+      "en": "Unavailable right now. Try again in a moment.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 40,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 44,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -17095,7 +17129,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 453,
+          "line": 477,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -17149,14 +17183,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 237,
+          "line": 254,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 177,
+          "line": 186,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17963,7 +17997,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 145,
+          "line": 153,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18250,7 +18284,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 821,
+          "line": 851,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -18585,6 +18619,26 @@
       ]
     },
     {
+      "key": "react.22d560530bd9f1c9",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "کولترال بیشتر از حداکثر است.",
+      "en": "Collateral above the maximum.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 22,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.22d991d4be74be5e",
       "namespace": "react",
       "area": "Website",
@@ -18597,7 +18651,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 612,
+          "line": 642,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -19557,7 +19611,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 166,
+          "line": 170,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -19623,8 +19677,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 117,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 17,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19663,8 +19717,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 128,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 32,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19779,7 +19833,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -20481,7 +20535,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 12,
+          "line": 13,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -20895,7 +20949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 452,
+          "line": 476,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21635,7 +21689,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 40,
+          "line": 39,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -21675,7 +21729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 53,
+          "line": 57,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21695,7 +21749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 774,
+          "line": 804,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -21982,7 +22036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 658,
+          "line": 688,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -23046,7 +23100,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 352,
+          "line": 369,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23120,7 +23174,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 265,
+          "line": 282,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23494,21 +23548,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 636,
+          "line": 666,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 699,
+          "line": 729,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 818,
+          "line": 848,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -24753,7 +24807,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 183,
+          "line": 190,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 200,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -25063,14 +25124,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 546,
+          "line": 567,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 550,
+          "line": 571,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -25198,7 +25259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 336,
+          "line": 362,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -25765,7 +25826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 678,
+          "line": 708,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26006,7 +26067,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 129,
+          "line": 132,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -26126,7 +26187,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 549,
+          "line": 577,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26368,7 +26429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 37,
+          "line": 41,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26622,7 +26683,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 107,
+          "line": 111,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26863,7 +26924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 848,
+          "line": 878,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -26963,7 +27024,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 426,
+          "line": 430,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -27010,7 +27071,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 75,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -27070,10 +27131,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 74,
+          "line": 88,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.332e0ead2b8d140f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قیمت حد ضرر معتبر نیست.",
+      "en": "Enter a valid Stop Loss price.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 19,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -27680,7 +27761,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 252,
+          "line": 97,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 272,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -27821,7 +27909,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 352,
+          "line": 378,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28156,7 +28244,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 787,
+          "line": 817,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28596,7 +28684,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 840,
+          "line": 870,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -28716,7 +28804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 684,
+          "line": 714,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29542,7 +29630,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 462,
+          "line": 486,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29722,7 +29810,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 641,
+          "line": 671,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29742,7 +29830,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 421,
+          "line": 438,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -29762,7 +29850,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 696,
+          "line": 726,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -29822,7 +29910,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 99,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -30557,7 +30645,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 278,
+          "line": 295,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -30872,7 +30960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 543,
+          "line": 564,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -31341,7 +31429,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 219,
+          "line": 99,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 239,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -31503,7 +31598,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 533,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31570,14 +31665,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 542,
+          "line": 570,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 199,
+          "line": 222,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -31931,7 +32026,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 532,
+          "line": 560,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -32273,6 +32368,26 @@
       ]
     },
     {
+      "key": "react.3e21c3a437363a2a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب‌های فوری، به‌علاوهٔ حساب‌های فاندد که بعد از تأیید ارزیابی یا مهاجرت باز شده‌اند؛ هر حساب یک بار شمرده می‌شود",
+      "en": "Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/backendCopy.ts",
+          "line": 11,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3e319ec8228774c4",
       "namespace": "react",
       "area": "Global Content",
@@ -32592,8 +32707,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 111,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 11,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33085,6 +33200,13 @@
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 34,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -33121,7 +33243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 90,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -33208,7 +33330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 649,
+          "line": 679,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -33877,6 +33999,40 @@
       ]
     },
     {
+      "key": "react.411b36ee6b70f510",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سرور اوپن‌فاند در دسترس نیست. اتصالت را بررسی کن و دوباره تلاش کن.",
+      "en": "The Openfund server is unreachable. Check your connection and try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/NewProposal.tsx",
+          "line": 61,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
+          "line": 50,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/trading/TradingBridge.tsx",
+          "line": 242,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.4126f385fc24af39",
       "namespace": "react",
       "area": "Website",
@@ -34470,7 +34626,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 115,
+          "line": 122,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34550,7 +34706,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 196,
+          "line": 178,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34664,7 +34820,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 64,
+          "line": 71,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -34711,7 +34867,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 310,
+          "line": 327,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -35417,8 +35573,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 116,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 16,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36005,7 +36161,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 49,
+          "line": 53,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36045,7 +36201,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 167,
+          "line": 170,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -36326,14 +36482,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 199,
+          "line": 206,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 208,
+          "line": 215,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -36734,7 +36890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 43,
+          "line": 47,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37096,7 +37252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 212,
+          "line": 231,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37678,7 +37834,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 200,
+          "line": 217,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38204,8 +38360,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 120,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 24,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38345,7 +38501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 572,
+          "line": 593,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38806,7 +38962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 148,
+          "line": 156,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39407,14 +39563,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 427,
+          "line": 444,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 408,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39495,14 +39651,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 227,
+          "line": 244,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 162,
+          "line": 171,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39542,7 +39698,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 702,
+          "line": 732,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39602,7 +39758,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 348,
+          "line": 374,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -39789,14 +39945,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 617,
+          "line": 634,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 618,
+          "line": 635,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39990,7 +40146,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 227,
+          "line": 100,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 247,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40571,7 +40734,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 253,
+          "line": 97,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 273,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40774,7 +40944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 90,
+          "line": 97,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41019,6 +41189,20 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 189,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 190,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -41222,7 +41406,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 703,
+          "line": 733,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -41684,14 +41868,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 67,
+          "line": 74,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 555,
+          "line": 576,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41751,7 +41935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 31,
+          "line": 32,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -41910,8 +42094,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 112,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 12,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41974,6 +42158,26 @@
           "line": 177,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.518fb8eb2d57354b",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اندازهٔ پوزیشن بیرون از بازهٔ مجاز است.",
+      "en": "The position size is outside the allowed range.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 23,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -42051,7 +42255,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 106,
+          "line": 110,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42131,7 +42335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 417,
+          "line": 421,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42259,7 +42463,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 414,
+          "line": 418,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42728,7 +42932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 211,
+          "line": 228,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42748,7 +42952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 16,
+          "line": 17,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -42916,9 +43120,29 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 215,
+          "line": 241,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.53222a72902b3b56",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درخواست‌ها زیاد است. یک دقیقه صبر کن و دوباره تلاش کن.",
+      "en": "Too many requests. Wait a minute and try again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 41,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -42936,7 +43160,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 33,
+          "line": 34,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -43063,7 +43287,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 94,
+          "line": 108,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43083,7 +43307,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 638,
+          "line": 668,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -43692,14 +43916,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 698,
+          "line": 728,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 563,
+          "line": 584,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -44539,7 +44763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 211,
+          "line": 237,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44699,7 +44923,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 259,
+          "line": 285,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -44926,7 +45150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 251,
+          "line": 271,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45133,14 +45357,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 289,
+          "line": 306,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 291,
+          "line": 308,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45672,7 +45896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 202,
+          "line": 206,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -46196,7 +46420,7 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 92,
+          "line": 106,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46243,7 +46467,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 36,
+          "line": 40,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46550,7 +46774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 129,
+          "line": 132,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -46590,29 +46814,9 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 554,
+          "line": 571,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.5a619a28369ad6e8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "حساب‌های فوری (مرحلهٔ ۰) به‌علاوهٔ حساب‌هایی که مرحلهٔ نهایی ارزیابی را گذرانده‌اند",
-      "en": "Instant (stage 0) accounts plus accounts whose final evaluation stage passed",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/backendCopy.ts",
-          "line": 11,
-          "page": "economy",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -46677,14 +46881,14 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 749,
+          "line": 779,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 212,
+          "line": 238,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -47326,7 +47530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 351,
+          "line": 355,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48368,7 +48572,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 185,
+          "line": 205,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48522,7 +48726,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 34,
+          "line": 33,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48542,7 +48746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 13,
+          "line": 14,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -48582,7 +48786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 101,
+          "line": 115,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48682,7 +48886,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 635,
+          "line": 656,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48876,14 +49080,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 701,
+          "line": 731,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 319,
+          "line": 345,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -48926,6 +49130,26 @@
           "line": 14,
           "page": "status",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5ee0bc1dbf32bd37",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این عدد دو معنی دارد؛ بدون جداکنندهٔ هزارگان بنویس، مثلاً 1000 یا 1.5.",
+      "en": "This number can be read two ways. Write it without a thousands separator, for example 1000 or 1.5.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/messages.ts",
+          "line": 9,
+          "page": "tools",
+          "route": "/:locale/tools",
           "method": "bilingual-record"
         }
       ]
@@ -49198,6 +49422,26 @@
       ]
     },
     {
+      "key": "react.5f7822197c8eefbb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قیمت تغییر کرده است. صفحه را تازه کن و مبلغ تازه را ببین.",
+      "en": "The price has changed. Refresh the page to see the new amount.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
+          "line": 140,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.5f82ac43c4802775",
       "namespace": "react",
       "area": "Global Content",
@@ -49270,7 +49514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 607,
+          "line": 624,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49317,7 +49561,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 464,
+          "line": 485,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49771,7 +50015,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 420,
+          "line": 424,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50986,7 +51230,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 110,
+          "line": 124,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51066,7 +51310,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 323,
+          "line": 349,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51126,7 +51370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 202,
+          "line": 225,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -51562,7 +51806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 116,
+          "line": 123,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -52077,7 +52321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -52677,7 +52921,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 46,
+          "line": 50,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52952,7 +53196,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 315,
+          "line": 319,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -53219,7 +53463,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 686,
+          "line": 716,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -53526,7 +53770,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 168,
+          "line": 171,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -54040,7 +54284,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 753,
+          "line": 783,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -54354,14 +54598,21 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 261,
+          "line": 98,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 281,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 61,
+          "line": 60,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -54555,28 +54806,28 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 756,
+          "line": 786,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 216,
+          "line": 242,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 40,
+          "line": 41,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 37,
+          "line": 36,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -54830,7 +55081,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 151,
+          "line": 154,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -55501,7 +55752,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 73,
+          "line": 72,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -56276,21 +56527,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 301,
+          "line": 318,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 598,
+          "line": 619,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 600,
+          "line": 621,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57153,7 +57404,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 559,
+          "line": 587,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -57648,7 +57899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 103,
+          "line": 111,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57942,7 +58193,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 820,
+          "line": 850,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -58169,7 +58420,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 58,
+          "line": 62,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58798,7 +59049,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 102,
+          "line": 106,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58925,7 +59176,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 44,
+          "line": 45,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"
@@ -59192,7 +59443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 512,
+          "line": 540,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -59252,7 +59503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 323,
+          "line": 327,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59459,7 +59710,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 143,
+          "line": 152,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59888,14 +60139,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 336,
+          "line": 362,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 203,
+          "line": 222,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60028,8 +60279,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 110,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 10,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60303,7 +60554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 834,
+          "line": 864,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60364,7 +60615,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 649,
+          "line": 679,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -60671,7 +60922,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 562,
+          "line": 579,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61111,7 +61362,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 103,
+          "line": 107,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61278,7 +61529,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 150,
+          "line": 169,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61317,8 +61568,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 114,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 14,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61632,7 +61883,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 770,
+          "line": 800,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -62186,7 +62437,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 79,
+          "line": 86,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -62426,8 +62677,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 121,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 25,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63029,7 +63280,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 355,
+          "line": 375,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63289,7 +63540,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 82,
+          "line": 86,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63409,7 +63660,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 821,
+          "line": 851,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63489,7 +63740,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 223,
+          "line": 242,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63771,6 +64022,26 @@
       ]
     },
     {
+      "key": "react.7e41119c9eb32ae0",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "این چالش فعال نیست و سفارشی نمی‌پذیرد.",
+      "en": "This challenge does not accept orders.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 38,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.7e49eb114872844f",
       "namespace": "react",
       "area": "Global Content",
@@ -63803,7 +64074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 808,
+          "line": 838,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -63823,14 +64094,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 640,
+          "line": 670,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 703,
+          "line": 733,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -64004,7 +64275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 14,
+          "line": 15,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -64665,14 +64936,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 669,
+          "line": 699,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 720,
+          "line": 750,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65108,14 +65379,14 @@
         },
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 41,
+          "line": 45,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 267,
+          "line": 284,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65395,14 +65666,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 823,
+          "line": 853,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 192,
+          "line": 215,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -65603,7 +65874,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 150,
+          "line": 154,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65624,7 +65895,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 66,
+          "line": 73,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -66794,7 +67065,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 793,
+          "line": 823,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -67068,7 +67339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 608,
+          "line": 625,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -68262,8 +68533,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 119,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 21,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68322,8 +68593,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 127,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 31,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69035,7 +69306,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 482,
+          "line": 503,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69296,7 +69567,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 457,
+          "line": 481,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -69536,7 +69807,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 158,
+          "line": 162,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69852,14 +70123,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 661,
+          "line": 691,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 718,
+          "line": 748,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70287,7 +70558,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 104,
+          "line": 108,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70348,7 +70619,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 170,
+          "line": 179,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70468,7 +70739,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 219,
+          "line": 245,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -70535,7 +70806,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 260,
+          "line": 280,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -70776,7 +71047,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 183,
+          "line": 190,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 200,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71196,7 +71474,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 443,
+          "line": 464,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71524,7 +71802,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 116,
+          "line": 119,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -71584,7 +71862,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 780,
+          "line": 810,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -71757,8 +72035,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 123,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 27,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71798,7 +72076,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 731,
+          "line": 761,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -72172,7 +72450,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 149,
+          "line": 168,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72319,7 +72597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 47,
+          "line": 48,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -72874,7 +73152,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 416,
+          "line": 420,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -73355,7 +73633,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 256,
+          "line": 282,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73415,7 +73693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 52,
+          "line": 56,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73435,7 +73713,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 757,
+          "line": 787,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -73542,7 +73820,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 61,
+          "line": 75,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73649,7 +73927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 200,
+          "line": 203,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -73956,7 +74234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 760,
+          "line": 790,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74205,7 +74483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 833,
+          "line": 863,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -74926,7 +75204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 598,
+          "line": 628,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -75086,7 +75364,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 619,
+          "line": 649,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -75246,7 +75524,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 648,
+          "line": 665,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -75486,21 +75764,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 674,
+          "line": 704,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 721,
+          "line": 751,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 731,
+          "line": 761,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -75867,7 +76145,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 44,
+          "line": 45,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -75887,14 +76165,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 725,
+          "line": 755,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 780,
+          "line": 810,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -76583,7 +76861,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 199,
+          "line": 181,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77010,7 +77288,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 650,
+          "line": 667,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77304,14 +77582,14 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 60,
+          "line": 74,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 69,
+          "line": 83,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77578,7 +77856,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 243,
+          "line": 260,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -77839,7 +78117,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 648,
+          "line": 678,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -77946,7 +78224,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 30,
+          "line": 31,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -78467,7 +78745,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 648,
+          "line": 678,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -78475,6 +78753,26 @@
         {
           "component": "apps/web-react/src/features/purchase/WithdrawalsPage.tsx",
           "line": 172,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9d8b23930ae19719",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این تراکنش روی بلاک‌چین ناموفق بود و مبلغی منتقل نشد. می‌توانی دوباره پرداخت کنی.",
+      "en": "This transaction failed on-chain and no funds were transferred. You can pay again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 228,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -78541,7 +78839,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 355,
+          "line": 372,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79291,7 +79589,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 236,
+          "line": 256,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79371,7 +79669,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 608,
+          "line": 625,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79405,7 +79703,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 419,
+          "line": 423,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -80421,7 +80719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 456,
+          "line": 480,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80522,7 +80820,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 839,
+          "line": 869,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -80642,7 +80940,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 76,
+          "line": 83,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -81045,14 +81343,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 821,
+          "line": 851,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 313,
+          "line": 339,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82006,7 +82304,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 62,
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82340,7 +82638,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 182,
+          "line": 185,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -82734,7 +83032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 411,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -82854,14 +83152,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 748,
+          "line": 778,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 214,
+          "line": 240,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -82881,7 +83179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 564,
+          "line": 594,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -83325,7 +83623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 426,
+          "line": 446,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -83505,7 +83803,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 195,
+          "line": 177,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 39,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83525,7 +83830,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 562,
+          "line": 590,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84188,14 +84493,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 494,
+          "line": 511,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 165,
+          "line": 174,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84369,7 +84674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 704,
+          "line": 734,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -84960,26 +85265,6 @@
       ]
     },
     {
-      "key": "react.a9475849a4bde8e3",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "استاپ‌لاس باید بالای قیمت مارک باشد.",
-      "en": "SL must be above the mark.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 255,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.a94aa199357e8daf",
       "namespace": "react",
       "area": "Website",
@@ -85320,7 +85605,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 263,
+          "line": 98,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 283,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85495,7 +85787,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 201,
+          "line": 183,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85555,7 +85847,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 782,
+          "line": 812,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85769,14 +86061,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 436,
+          "line": 453,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 418,
+          "line": 438,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85843,7 +86135,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 492,
+          "line": 513,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85903,7 +86195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 802,
+          "line": 832,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -85983,7 +86275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 33,
+          "line": 37,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86043,7 +86335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 747,
+          "line": 777,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86063,7 +86355,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 576,
+          "line": 606,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86103,7 +86395,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 760,
+          "line": 790,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86223,7 +86515,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 343,
+          "line": 369,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86526,26 +86818,6 @@
       ]
     },
     {
-      "key": "react.ac7d7d36519d4b60",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "استاپ‌لاس باید زیر قیمت مارک باشد.",
-      "en": "SL must be below the mark.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 254,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.ac7e4a4938df6985",
       "namespace": "react",
       "area": "Global Content",
@@ -86565,7 +86837,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 570,
+          "line": 600,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86661,7 +86933,7 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 203,
+          "line": 222,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86688,7 +86960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 609,
+          "line": 639,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -86728,7 +87000,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 34,
+          "line": 35,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -86861,8 +87133,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 113,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 13,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87525,7 +87797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 176,
+          "line": 195,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88100,7 +88372,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 345,
+          "line": 365,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -88524,7 +88796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 733,
+          "line": 763,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89098,7 +89370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 561,
+          "line": 589,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89138,7 +89410,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 266,
+          "line": 286,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -89258,7 +89530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 380,
+          "line": 397,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -89438,7 +89710,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 815,
+          "line": 845,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89726,7 +89998,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 251,
+          "line": 277,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -89905,8 +90177,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 129,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 33,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89926,7 +90198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 165,
+          "line": 184,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89966,7 +90238,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 88,
+          "line": 91,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -90126,7 +90398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 79,
+          "line": 93,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90473,7 +90745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 198,
+          "line": 180,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90607,7 +90879,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 96,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90947,8 +91219,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 124,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 28,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91048,7 +91320,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 434,
+          "line": 454,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91376,8 +91648,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 122,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 26,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91445,7 +91717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 219,
+          "line": 236,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91887,7 +92159,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 37,
+          "line": 36,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91947,7 +92219,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 336,
+          "line": 362,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92054,7 +92326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 15,
+          "line": 16,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -92214,7 +92486,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 407,
+          "line": 424,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92274,7 +92546,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 84,
+          "line": 98,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92449,7 +92721,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 228,
+          "line": 254,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -92940,6 +93212,26 @@
       ]
     },
     {
+      "key": "react.b9fa17b8ab015134",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "این یادداشت برای همیشه حذف شود؟",
+      "en": "Delete this entry permanently?",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 418,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.ba1e5409cf409bf5",
       "namespace": "react",
       "area": "Global Content",
@@ -93066,7 +93358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 321,
+          "line": 347,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -93133,7 +93425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 184,
+          "line": 207,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -93399,8 +93691,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 130,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 42,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94389,6 +94681,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/referral/Referral.tsx",
+          "line": 140,
+          "page": "referral",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
           "line": 85,
           "page": "tournament",
@@ -94697,7 +94996,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 150,
+          "line": 153,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -95045,7 +95344,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 438,
+          "line": 459,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95105,7 +95404,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 100,
+          "line": 104,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95519,7 +95818,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 252,
+          "line": 278,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -95619,7 +95918,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 613,
+          "line": 643,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -96180,7 +96479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 631,
+          "line": 652,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -96374,7 +96673,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 807,
+          "line": 837,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -96414,7 +96713,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 609,
+          "line": 626,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97015,7 +97314,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 48,
+          "line": 49,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -97733,7 +98032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 530,
+          "line": 547,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98602,7 +98901,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 232,
+          "line": 258,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -98662,7 +98961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 604,
+          "line": 634,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -99169,7 +99468,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 171,
+          "line": 194,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -99685,7 +99984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 217,
+          "line": 243,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100007,7 +100306,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 551,
+          "line": 579,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -100644,7 +100943,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 32,
+          "line": 33,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -101306,7 +101605,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 97,
+          "line": 101,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101460,7 +101759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 77,
+          "line": 84,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101483,6 +101782,26 @@
           "line": 130,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.cdafe04dd1f3c3a7",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "حذف فیلتر",
+      "en": "Remove filter",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 193,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -101520,7 +101839,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 50,
+          "line": 57,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101661,7 +101980,7 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 97,
+          "line": 111,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101861,7 +102180,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 829,
+          "line": 859,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -101980,8 +102299,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 126,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 30,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102408,7 +102727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 614,
+          "line": 631,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102475,7 +102794,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 639,
+          "line": 669,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102649,7 +102968,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 581,
+          "line": 611,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -102671,6 +102990,26 @@
           "component": "apps/web-react/src/features/transparency/TreasuryWallets.tsx",
           "line": 67,
           "page": "transparency",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.cfcbd7a168200bfb",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قیمت حد سود معتبر نیست.",
+      "en": "Enter a valid Take Profit price.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 20,
+          "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -102823,7 +103162,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 772,
+          "line": 802,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -103440,6 +103779,26 @@
       ]
     },
     {
+      "key": "react.d127462f68052ea3",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "ورود کامل نشد. همین فایل را دوباره وارد کن؛ یادداشت‌های واردشده تکرار نمی‌شوند.",
+      "en": "The import did not finish. Import the same file again; entries already imported are skipped.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Journal.tsx",
+          "line": 190,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d1305c5fc381d437",
       "namespace": "react",
       "area": "Website",
@@ -103512,7 +103871,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 181,
+          "line": 201,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -103806,7 +104165,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 345,
+          "line": 371,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104780,7 +105139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 314,
+          "line": 340,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -104947,7 +105306,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 544,
+          "line": 572,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105248,7 +105607,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 130,
+          "line": 149,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105288,7 +105647,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 42,
+          "line": 46,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105582,7 +105941,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 486,
+          "line": 507,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105662,7 +106021,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 72,
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105709,7 +106068,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 533,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105751,7 +106110,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 89,
+          "line": 96,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -105845,14 +106204,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 830,
+          "line": 860,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 320,
+          "line": 346,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -105879,7 +106238,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 200,
+          "line": 182,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106026,7 +106385,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 766,
+          "line": 796,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106213,7 +106572,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 406,
+          "line": 428,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106401,7 +106760,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106595,7 +106954,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 835,
+          "line": 865,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -106696,7 +107055,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 66,
+          "line": 73,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -107011,7 +107370,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 40,
+          "line": 41,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107474,35 +107833,35 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 586,
+          "line": 616,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 635,
+          "line": 665,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 637,
+          "line": 667,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 700,
+          "line": 730,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 819,
+          "line": 849,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -107986,7 +108345,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 139,
+          "line": 147,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108540,7 +108899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 310,
+          "line": 314,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108640,7 +108999,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 654,
+          "line": 684,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -108800,14 +109159,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 587,
+          "line": 608,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 589,
+          "line": 610,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109094,21 +109453,21 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 531,
+          "line": 559,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 531,
+          "line": 559,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 852,
+          "line": 882,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -109629,7 +109988,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 190,
+          "line": 193,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -109798,7 +110157,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 334,
+          "line": 338,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109908,14 +110267,21 @@
     {
       "key": "react.de22bf5cb5367dce",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "نمایش بیشتر",
       "en": "Show more",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/referral/Referral.tsx",
+          "line": 138,
+          "page": "referral",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
           "line": 86,
@@ -110868,7 +111234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 50,
+          "line": 54,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111215,7 +111581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 322,
+          "line": 339,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111409,7 +111775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 254,
+          "line": 280,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -111469,7 +111835,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 623,
+          "line": 653,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -111602,8 +111968,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 118,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 18,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112077,7 +112443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 54,
+          "line": 58,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112137,7 +112503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 493,
+          "line": 514,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -112397,7 +112763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 131,
+          "line": 134,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -112598,7 +112964,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 763,
+          "line": 793,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -112798,7 +113164,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 611,
+          "line": 628,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -112952,7 +113318,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 415,
+          "line": 419,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -113146,7 +113512,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 213,
+          "line": 217,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -113393,7 +113759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 773,
+          "line": 803,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -113673,7 +114039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 832,
+          "line": 862,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -114113,7 +114479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 197,
+          "line": 220,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -114695,6 +115061,26 @@
       ]
     },
     {
+      "key": "react.e76d4f122ba5a446",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "این پوزیشن دیگر باز نیست.",
+      "en": "This position is no longer open.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 36,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.e77c623da3780017",
       "namespace": "react",
       "area": "Website",
@@ -115028,7 +115414,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 35,
+          "line": 36,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -115295,7 +115681,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 101,
+          "line": 105,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115543,7 +115929,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 687,
+          "line": 717,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -115665,7 +116051,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 67,
+          "line": 66,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116319,7 +116705,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 424,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116540,7 +116926,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 218,
+          "line": 244,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -116728,26 +117114,6 @@
       ]
     },
     {
-      "key": "react.ec0bd77fd82d04fb",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "خطای سرور.",
-      "en": "Server error.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 225,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.ec0f3a5903cb2b9b",
       "namespace": "react",
       "area": "Website",
@@ -116780,7 +117146,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 129,
+          "line": 133,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116954,7 +117320,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 826,
+          "line": 856,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -117255,7 +117621,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 282,
+          "line": 302,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -117396,6 +117762,26 @@
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
           "line": 124,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.ed5662275726777f",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "وضعیت حساب تغییر کرده است؛ سفارش را دوباره بررسی کنید.",
+      "en": "Account state changed. Review the order again.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/TradingBridge.tsx",
+          "line": 239,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117554,8 +117940,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/trading/TradingBridge.tsx",
-          "line": 115,
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 15,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117742,7 +118128,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 315,
+          "line": 341,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -117903,7 +118289,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 189,
+          "line": 212,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -117923,7 +118309,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 9,
+          "line": 10,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -118077,7 +118463,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 185,
+          "line": 208,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -118180,7 +118566,7 @@
         },
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 711,
+          "line": 741,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -118208,21 +118594,21 @@
         },
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 112,
+          "line": 126,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-          "line": 74,
+          "line": 81,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 256,
+          "line": 276,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -119283,7 +119669,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 771,
+          "line": 801,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -119991,7 +120377,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 488,
+          "line": 509,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -120392,7 +120778,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 570,
+          "line": 591,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -120432,7 +120818,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 817,
+          "line": 847,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -120492,7 +120878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 831,
+          "line": 861,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -120766,7 +121152,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
-          "line": 11,
+          "line": 12,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -121215,7 +121601,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 129,
+          "line": 148,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -121375,7 +121761,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 747,
+          "line": 777,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -121889,7 +122275,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 533,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -122477,7 +122863,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 45,
+          "line": 49,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -122537,7 +122923,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 105,
+          "line": 109,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -122637,7 +123023,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 685,
+          "line": 715,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123171,7 +123557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 853,
+          "line": 883,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123279,6 +123665,26 @@
       ]
     },
     {
+      "key": "react.f93833a4c2301c76",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "این سفارش دیگر در انتظار نیست.",
+      "en": "This order is no longer pending.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/trading/orderErrors.ts",
+          "line": 37,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.f939c9c85e7b52fe",
       "namespace": "react",
       "area": "Website",
@@ -123351,7 +123757,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 771,
+          "line": 801,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123371,7 +123777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 533,
+          "line": 561,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123625,7 +124031,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 565,
+          "line": 595,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -123849,6 +124255,33 @@
           "line": 38,
           "page": "global",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.fa4274fef118dc7c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دوباره تلاش کن",
+      "en": "Try again",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
+          "line": 591,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
+          "line": 51,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -124375,7 +124808,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 841,
+          "line": 871,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -124455,7 +124888,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 643,
+          "line": 660,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -124515,7 +124948,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 741,
+          "line": 771,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -124577,7 +125010,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 24,
+          "line": 25,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "pick-pipeline"
@@ -124738,7 +125171,7 @@
         },
         {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 156,
+          "line": 159,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -125258,7 +125691,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 625,
+          "line": 642,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -125485,7 +125918,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 633,
+          "line": 650,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -125934,7 +126367,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/dashboardParts.tsx",
-          "line": 64,
+          "line": 63,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -125954,7 +126387,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-          "line": 51,
+          "line": 55,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -126141,7 +126574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 224,
+          "line": 243,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -126181,7 +126614,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-          "line": 127,
+          "line": 131,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -126281,7 +126714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
-          "line": 227,
+          "line": 253,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
@@ -126312,6 +126745,20 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
+          "line": 179,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/purchase/OpenfundPay.tsx",
+          "line": 78,
+          "page": "purchase",
+          "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/ChallengePanel.tsx",
@@ -126710,7 +127157,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 193,
+          "line": 213,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -127025,7 +127472,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/referral/Referral.tsx",
-          "line": 125,
+          "line": 144,
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -127360,7 +127807,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 175,
+      "line": 179,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
@@ -127520,7 +127967,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 176,
+      "line": 180,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127528,7 +127975,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Accounts.tsx",
-      "line": 250,
+      "line": 254,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127568,7 +128015,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 509,
+      "line": 526,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127576,7 +128023,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 516,
+      "line": 533,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127584,7 +128031,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 628,
+      "line": 645,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127592,7 +128039,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 637,
+      "line": 654,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127624,7 +128071,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-      "line": 213,
+      "line": 233,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127632,7 +128079,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-      "line": 277,
+      "line": 297,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -127811,7 +128258,7 @@
     },
     {
       "component": "apps/web-react/src/features/governance/NewProposal.tsx",
-      "line": 16,
+      "line": 18,
       "page": "governance",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",
@@ -127939,7 +128386,7 @@
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-      "line": 174,
+      "line": 178,
       "page": "purchase",
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "helper-wrapper-definition",
@@ -128003,7 +128450,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Dashboard.tsx",
-      "line": 89,
+      "line": 96,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -128019,7 +128466,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 607,
+      "line": 624,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -128131,7 +128578,7 @@
     },
     {
       "component": "apps/web-react/src/trading/TradingBridge.tsx",
-      "line": 95,
+      "line": 96,
       "page": "global",
       "route": "/:locale/*",
       "reason": "helper-wrapper-definition",

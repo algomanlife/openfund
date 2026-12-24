@@ -164,7 +164,7 @@ export interface ToolCopy {
 
 /* ------------------------------------------- calculation engine contracts -- */
 
-export type ToolErrorCode = 'required' | 'invalid' | 'positive' | 'non_negative' | 'min' | 'max' | 'range' | 'order' | 'empty' | 'unbalanced'
+export type ToolErrorCode = 'required' | 'invalid' | 'ambiguous' | 'positive' | 'non_negative' | 'min' | 'max' | 'range' | 'order' | 'empty' | 'unbalanced'
 
 export interface ToolError {
   /** input field key, or undefined for a whole-form problem */

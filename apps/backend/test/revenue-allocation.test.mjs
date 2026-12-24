@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import pg from 'pg'
+import { FUNDED_ACCOUNTS } from '../economy.js'
 
 const url = process.env.DATABASE_URL
 test('verified revenue posts balanced allocations only for a configured policy and reverses exactly', { skip: !url }, async () => {
@@ -39,6 +40,23 @@ test('verified revenue posts balanced allocations only for a configured policy a
     const { rows: [total] } = await client.query(`SELECT sum(allocation_base_usd) AS base, sum(treasury_usd) AS treasury,
       sum(operations_usd) AS operations FROM revenue_allocation_journal WHERE purchase_order_id=$1`, [active.order])
     assert.deepEqual(total, { base: '0.00', treasury: '0.00', operations: '0.00' })
+    /* a second payment of the same order does not raise what can be refunded */
+    const { rows: [second] } = await client.query(`INSERT INTO payments (purchase_order_id,user_id,chain_id,tx_hash,from_address,to_address,amount)
+      VALUES ($1,$2,42161,$3,$4,$5,80) RETURNING id`, [active.order, user.id, '0x' + randomUUID().replaceAll('-', '').padStart(64, '0'), wallet, '0x' + '12'.repeat(20)])
+    await client.query('SAVEPOINT over')
+    await assert.rejects(client.query(`INSERT INTO payment_adjustments(payment_id,purchase_order_id,kind,amount_usd,reference,recorded_by)
+      VALUES ($1,$2,'refund',0.01,'over','test')`, [second.id, active.order]), /adjustment_exceeds_payment/)
+    await client.query('ROLLBACK TO SAVEPOINT over')
+    /* a passed evaluation is not a funded account; the account it opened is, once */
+    const kinds = async () => (await client.query(`SELECT origin FROM ${FUNDED_ACCOUNTS} f WHERE user_id=$1 ORDER BY origin`, [user.id])).rows.map(r => r.origin)
+    const add = async (stage, rules, from = null) => (await client.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, funded_from_challenge_id)
+      VALUES ($1,$2,$3,10000,$4,$5,$6) RETURNING id`, [user.id, plan.id, stage ? 'passed' : 'started', stage, JSON.stringify(rules), from])).rows[0].id
+    const evaluation = await add(1, { phases: 1 })
+    assert.deepEqual(await kinds(), [])
+    await add(0, { phases: 1, funded: true }, evaluation)
+    await add(0, { phases: 0 })
+    await add(0, { phases: 0, controlledTest: true })
+    assert.deepEqual(await kinds(), ['evaluation', 'instant'])
   } finally {
     await client.query('ROLLBACK')
     client.release()
