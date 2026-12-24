@@ -32300,6 +32300,26 @@
       ]
     },
     {
+      "key": "react.3e21c3a437363a2a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب‌های فوری، به‌علاوهٔ حساب‌های فاندد که بعد از تأیید ارزیابی یا مهاجرت باز شده‌اند؛ هر حساب یک بار شمرده می‌شود",
+      "en": "Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/backendCopy.ts",
+          "line": 11,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3e319ec8228774c4",
       "namespace": "react",
       "area": "Global Content",
@@ -46575,26 +46595,6 @@
           "line": 571,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.5a619a28369ad6e8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "حساب‌های فوری (مرحلهٔ ۰) به‌علاوهٔ حساب‌هایی که مرحلهٔ نهایی ارزیابی را گذرانده‌اند",
-      "en": "Instant (stage 0) accounts plus accounts whose final evaluation stage passed",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/economy/backendCopy.ts",
-          "line": 11,
-          "page": "economy",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]

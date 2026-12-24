@@ -1055,7 +1055,7 @@
   "Instagram followers (claimed)": "متابعي Instagram (المطالبة)",
   "Installed": "مثبّتة",
   "Instant": "الفوري",
-  "Instant (stage 0) accounts plus accounts whose final evaluation stage passed": "الحسابات الفورية (المرحلة 0) إضافةً إلى الحسابات التي اجتازت مرحلة التقييم النهائية",
+  "Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once": "الحسابات الفورية، إضافةً إلى الحسابات الممولة التي فُتحت بعد تقييم أو ترحيل معتمد؛ ويُحتسب كل حساب مرة واحدة",
   "Instant challenge": "التحدي الفوري",
   "Instant challenge · no evaluation": "التحدي الفوري · بلا تقييم",
   "Instant specifics: keep ${ninstant.profitableDaysP} profitable days per rolling 30 days, the largest winning day must not exceed ${pcteninstant.consistency} of cumulative profit, floating losses are capped, and the first ${pcten3} of profit is not payout-eligible. No payout promise beyond these published conditions is made, and nothing here is active in the current release.": "خصائص الفوري: حافظ على ${ninstant.profitableDaysP} أيام رابحة لكل 30 يومًا متجددة، ويجب ألا يتجاوز أكبر يوم رابح ${pcteninstant.consistency} من الربح التراكمي، والخسائر العائمة محدودة بسقف، وأول ${pcten3} من الربح غير مؤهل للدفع. لا يُقدَّم أي وعد بالدفع يتجاوز هذه الشروط المنشورة، ولا شيء هنا مفعّل في الإصدار الحالي.",

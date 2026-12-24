@@ -1055,7 +1055,7 @@
   "Instagram followers (claimed)": "Подписчики Instagram (заявлено)",
   "Installed": "Установлен",
   "Instant": "Мгновенный",
-  "Instant (stage 0) accounts plus accounts whose final evaluation stage passed": "Мгновенные счета (этап 0) плюс счета, прошедшие финальный этап оценки",
+  "Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once": "Мгновенные счета, а также финансируемые счета, открытые после одобренной оценки или миграции; каждый счет учитывается один раз",
   "Instant challenge": "Челлендж Instant",
   "Instant challenge · no evaluation": "Челлендж Instant · без оценки",
   "Instant specifics: keep ${ninstant.profitableDaysP} profitable days per rolling 30 days, the largest winning day must not exceed ${pcteninstant.consistency} of cumulative profit, floating losses are capped, and the first ${pcten3} of profit is not payout-eligible. No payout promise beyond these published conditions is made, and nothing here is active in the current release.": "Особенности Instant: держите ${ninstant.profitableDaysP} прибыльных дней за скользящие 30 дней, крупнейший прибыльный день не должен превышать ${pcteninstant.consistency} накопленной прибыли, плавающие убытки ограничены, а первые ${pcten3} прибыли не подлежат выплате. Никаких обещаний выплат сверх этих опубликованных условий не даётся, и ничего из этого не активно в текущем выпуске.",

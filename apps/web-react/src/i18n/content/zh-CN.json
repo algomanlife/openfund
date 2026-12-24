@@ -1055,7 +1055,7 @@
   "Instagram followers (claimed)": "Instagram 粉丝（声称）",
   "Installed": "已安装",
   "Instant": "即时",
-  "Instant (stage 0) accounts plus accounts whose final evaluation stage passed": "即时账户（阶段 0）加上已通过最终评估阶段的账户",
+  "Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once": "即时账户，加上评估或迁移获批后开立的资金账户；每个账户只计算一次",
   "Instant challenge": "即时挑战",
   "Instant challenge · no evaluation": "即时挑战 · 无评估",
   "Instant specifics: keep ${ninstant.profitableDaysP} profitable days per rolling 30 days, the largest winning day must not exceed ${pcteninstant.consistency} of cumulative profit, floating losses are capped, and the first ${pcten3} of profit is not payout-eligible. No payout promise beyond these published conditions is made, and nothing here is active in the current release.": "即时模式要点：每滚动 30 天保持 ${ninstant.profitableDaysP} 个盈利日，最大盈利日不得超过累计利润的 ${pcteninstant.consistency}，浮动亏损设有上限，且利润的前 ${pcten3} 不符合支付条件。除这些已发布条件外，不作任何支付承诺，且这里的内容在当前版本中均未启用。",

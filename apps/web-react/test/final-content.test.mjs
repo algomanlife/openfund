@@ -197,3 +197,13 @@ test('pages that render from the catalog at runtime hold no figure of their own'
   for (const s of [features, app]) assert.doesNotMatch(s, /splitMonthly|ماهانه|monthly/)
   for (const f of ['src/features/rulebook/Rulebook.tsx', 'src/features/company/About.tsx', 'src/features/objectives/TradingObjectivesPage.tsx']) assert.doesNotMatch(read(f), /profitSplitMonthlyPct|\b\d+×|\d+% (?:weekly|bi-weekly|on.demand)/, f)
 })
+
+/* The transparency page looks each backend sentence up by its exact English
+   text, so a sentence reworded only in the backend would show untranslated. */
+test('every definition the transparency API returns has its translation', () => {
+  const { BACKEND_COPY } = load('src/features/economy/backendCopy.ts')
+  const api = read('../backend/economy.js')
+  const sentences = [...api.matchAll(/\b(?:source|definition|fundedDefinition|passRateDefinition|\w*Definition): '([^']+)'/g)].map(m => m[1])
+  assert.ok(sentences.length > 3)
+  assert.deepEqual(sentences.filter(s => s.includes(' ') && !BACKEND_COPY[s]), [])
+})
