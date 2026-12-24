@@ -28,7 +28,7 @@
       "highlights": [
         "Vela charts with Openfund Pine indicators and the Vela built-ins",
         "Order panel with a graphical leverage ruler and server risk preview",
-        "Portfolio, journal, certificates, favorites strip and six themes"
+        "Dashboard with an equity chart and objective progress, portfolio, journal, certificates, favorites strip and six themes"
       ],
       "where": "/:locale/prop/trade",
       "href": "docs/trading/TERMINAL.md"

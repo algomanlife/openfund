@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.15.9: release text, feature list, status and 20 new gallery captures of the production deployment.
+
+## v0.15.9 — 2026-12-23
+
+- **Release summary.** The Prop dashboard is redesigned, reward accounting and order checks are corrected, the order book keeps each market's price precision, and Persian and Arabic text uses Dastkhat everywhere. Published at `ee58bd3` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.15.9).
 - Second review round ([#550](https://github.com/algomanlife/openfund/issues/550) to [#561](https://github.com/algomanlife/openfund/issues/561), by Claude):
   - Trading: a pending limit or stop order is accepted only on the side of the mark where it can wait for its trigger; the order form names the limit in every language. After a recorded rejection, confirming the same order again sends a new order ([#561](https://github.com/algomanlife/openfund/issues/561)), and the Orders tab shows the quantity the server sized a tiered order at ([#558](https://github.com/algomanlife/openfund/issues/558)).
   - Rewards: a withdrawal records the day's equity before it changes the balance, so it is never read as a daily loss ([#550](https://github.com/algomanlife/openfund/issues/550)); news and strike deductions take the profit after the opening fee ([#551](https://github.com/algomanlife/openfund/issues/551)); realized PnL no longer falls when a reward is withdrawn ([#553](https://github.com/algomanlife/openfund/issues/553)).

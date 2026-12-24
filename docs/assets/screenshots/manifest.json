@@ -14702,5 +14702,356 @@
         "state": "Tools Center index; en, light theme, 1440 px."
       }
     ]
+  },
+  "v0159Gallery": {
+    "release": "v0.15.9",
+    "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+    "status": "Official release v0.15.9; captures of the production deployment at the release commit (/version: 0.15.9, ee58bd3, official true, matched)",
+    "capturedAt": "2026-12-24T06:00:18.367Z",
+    "source": "Production deployment of v0.15.9, read-only, anonymous",
+    "marketData": "Open Oracle composite prices; Trade Radar shows public Hyperliquid trades",
+    "wallet": "Anonymous; no wallet connected",
+    "screenshots": [
+      {
+        "file": "v0.15.9/backstage-sign-in/fa-dark-1440.png",
+        "route": "/",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://backstage.openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:28.010Z",
+        "sha256": "6065b13a35fe8e5cebe8346224d8fd10df3eb5a51e5fa4d5ce63087c276e6ca8",
+        "state": "Backstage sign-in before authentication; no credentials entered; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/challenges/ar-dark-1440.png",
+        "route": "/ar/challenges",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:47.332Z",
+        "sha256": "89a33a00ef574fe99a8e2874e57dcf67363df1d684560c1932ebcd8f66673391",
+        "state": "Challenges page hero over the solar scene; ar, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/challenges/fa-light-1440.png",
+        "route": "/fa/challenges",
+        "locale": "fa",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:42.327Z",
+        "sha256": "ac8c2e23694a94beede87f4516a333fb37e0442cce5d7553f160c71a1bcf26fe",
+        "state": "Challenges page hero over the solar scene; fa, light theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/gateway/en-dark-390.png",
+        "route": "/en/home",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:14.305Z",
+        "sha256": "ce4b80bb871856dad0fc78cd25a857dbf8b67a49270a4f0dc3d32ac1e020fe44",
+        "state": "Openfund gateway: solar-system hero and the four product tiles; en, dark theme, 390 px."
+      },
+      {
+        "file": "v0.15.9/gateway/fa-dark-1440.png",
+        "route": "/fa/home",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:38.313Z",
+        "sha256": "1b45dc3c34f375d577268045fad1a656e0c710e03093fa56bbaaefe01788192c",
+        "state": "Openfund gateway: solar-system hero and the four product tiles; fa, dark theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/heatmap/en-dark-1440.png",
+        "route": "/en/prop/heatmap",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:30.025Z",
+        "sha256": "28e947185fbb628701f0884751c6e2de8ef593a2b1e53aa1accb6d242f982035",
+        "state": "Market Heatmap on Open Oracle, grouped by maximum leverage; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/heatmap/en-light-390.png",
+        "route": "/en/prop/heatmap",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:30.626Z",
+        "sha256": "fd98e4dbd3f1c583db8cc5034684262b34abd0cb40444763bf7626e41fdf06e3",
+        "state": "Market Heatmap on Open Oracle, grouped by maximum leverage; en, light theme, 390 px."
+      },
+      {
+        "file": "v0.15.9/learn/fa-dark-1440.png",
+        "route": "/fa/learn",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:43.389Z",
+        "sha256": "55c4e182d07159e429270ace048f74857dcf889f905c6327ed307ae84015a799",
+        "state": "Learning Center index; fa, dark theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/news-calendar/fa-dark-1440.png",
+        "route": "/fa/news",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:47.820Z",
+        "sha256": "fdd3a3f67c4077361c6dbaae465bcebeadb631312bce93b2421909bc52abec81",
+        "state": "Economic news calendar with the Forex Factory source line; the page itself reported old data at capture time; fa, dark theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/open-bot/en-dark-1440.png",
+        "route": "/en/bots",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:35.022Z",
+        "sha256": "2c30bed895ce13e8e51c852c0b89b0f9c648cfeb966f51cc227b7d56fe43be28",
+        "state": "Open Bot product page; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/open-chart/en-dark-1440.png",
+        "route": "/en/openchart",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:39.432Z",
+        "sha256": "cae00aa569eaa6ab6e1e863d4464498678b2e98b2e93451180bebafe15422121",
+        "state": "Open Chart: BTC/USD on Open Oracle data, not signed in; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/open-trade/fa-dark-1440.png",
+        "route": "/fa/trade",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T05:59:53.934Z",
+        "sha256": "529e797c468d4c1598e4b28c979611d53ff37c8166202d2fa2c998b9403371c3",
+        "state": "Open Trade product page; fa, dark theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/plans/en-light-1440.png",
+        "route": "/en/challenges#accounts",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright); CSS transitions disabled so the settled state is captured",
+        "capturedAt": "2026-12-24T05:59:34.023Z",
+        "sha256": "95fe10522e548743682f5ea2e8c157df2126c09778a1b1365c6e5738518d8d9d",
+        "state": "Challenge plan picker: Standard, One phase and Instant, account sizes, rules and the one-time fee; en, light theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/plans/fa-dark-1440.png",
+        "route": "/fa/challenges#accounts",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright); CSS transitions disabled so the settled state is captured",
+        "capturedAt": "2026-12-24T05:59:33.778Z",
+        "sha256": "7e03c5c7ec58bd8308ce23a3cc142649b18acf55f1565fc96a4f083adcc2f804",
+        "state": "Challenge plan picker: Standard, One phase and Instant, account sizes, rules and the one-time fee; fa, dark theme, 1440 px. Cropped to 860 px: the Bitpin ticker bar is left out because the capture network could not reach its feed."
+      },
+      {
+        "file": "v0.15.9/prop-terminal/en-dark-1440.png",
+        "route": "/en/prop/trade",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:48.439Z",
+        "sha256": "5cd35059c8aa2ed786e23539a48ca99001b7728650b65ce07748c5163cc30c62",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/prop-terminal/fa-dark-390.png",
+        "route": "/fa/prop/trade",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:54.213Z",
+        "sha256": "b13b0057c52b4237682adaf050b8d55c3f91a584f54752e06f9e33f1cf3b40aa",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; fa, dark theme, 390 px."
+      },
+      {
+        "file": "v0.15.9/prop-terminal/fa-light-1440.png",
+        "route": "/fa/prop/trade",
+        "locale": "fa",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:56.186Z",
+        "sha256": "06c53f9d1008025d1750bdf2973416d9a9a66efab37b9bc5be6073fc74ff127b",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; fa, light theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/radar/fa-dark-1440.png",
+        "route": "/fa/prop/radar",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-24T06:00:18.367Z",
+        "sha256": "fbe370ef674c40810a4d25bccc0d59e5d3908bf101e927fd2551a8b10e06637f",
+        "state": "Trade Radar live trades; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/smart-contracts/en-dark-1440.png",
+        "route": "/en/smart-contracts",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:00:57.496Z",
+        "sha256": "1f48a85a57430ad997ccc1935d1ea1800503df0b71f3c05063a63ffb277ae976",
+        "state": "Smart contracts page with the network badge and the deployed testnet addresses; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.15.9/tools/en-light-1440.png",
+        "route": "/en/tools",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+        "runtime": "production deployment https://openfi.cloud of official v0.15.9 (ee58bd3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Chromium (Playwright)",
+        "capturedAt": "2026-12-23T15:01:03.068Z",
+        "sha256": "11c9bb73dce1286bcd35655ad34cc2925bdb488c85c38b473d228834a49a96bd",
+        "state": "Tools Center index; en, light theme, 1440 px."
+      }
+    ]
   }
 }
