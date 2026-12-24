@@ -41,7 +41,7 @@ const REVIEWED = [
   ['Verify independently, and read', 'audit and proof of reserves do not exist'],
   ['Our roadmap moves toward', 'roadmap statement'], ['The Perpetual Trading product reads public', 'Openfund Protocol is not deployed'],
   ['PROTOCOL RESEARCH', 'Openfund Protocol is not deployed'],
-  ['Verified strategies, signals or aggregate data', 'licensing is not offered'], ['Misleading attribution', 'forbids describing planned features as available'],
+  ['Misleading attribution', 'forbids describing planned features as available'],
   ['Keep account accounting separate', 'definition of an account state'],
   ['Payment is not active yet', 'live payment state'], ['Your council membership is not active', 'live state'], ['Your account is not active', 'live state'],
   ['The verdict includes the planned day', 'calculator input'], ['Risk per unit is the distance', 'calculator: planned money at risk'],
