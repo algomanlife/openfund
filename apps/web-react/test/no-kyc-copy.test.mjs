@@ -4,12 +4,13 @@
  * for an identity document, or promises an identity check before a payout,
  * contradicts the Terms of Use and fails here. Retired defaults (retiredCopy.ts)
  * and the generated dictionaries are excluded: they are replaced on display. */
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-const root = new URL('..', import.meta.url).pathname
+const root = fileURLToPath(new URL('..', import.meta.url))
 const files = dir => readdirSync(dir).flatMap(name => {
   const p = join(dir, name)
   if (statSync(p).isDirectory()) return name === 'content' && dir.endsWith('i18n') ? [] : files(p)

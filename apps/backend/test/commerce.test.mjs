@@ -244,6 +244,12 @@ test('C3 audit: Directus writes are attributed to the Directus user; deactivate,
   assert.equal((await call('GET', `/admin/coupons/${c.id}/redemptions`, { admin: true })).data.redemptions[0].purchase_order_id, o.data.order.id)
   assert.equal((await call('GET', `/admin/coupons/${c.id}/orders`, { admin: true })).data.orders[0].id, o.data.order.id)
   assert.equal((await call('GET', `/admin/coupons/${c.id}/audit`, { admin: true })).data.audit.length, 5)
+  /* an order at another price than the page showed is refused, not created */
+  const count = async () => Number((await pool.query('SELECT count(*) AS n FROM purchase_orders WHERE user_id=$1', [u.id])).rows[0].n)
+  const before = await count(), stale = await order(u, { expectedPriceUsd: '0.01' })
+  assert.deepEqual([stale.status, stale.data.error], [409, 'price_changed'])
+  assert.equal((await order(u, { expectedPriceUsd: 'abc' })).status, 409)
+  assert.equal(await count(), before)
   /* cancelling the order releases the reservation */
   assert.equal((await call('POST', `/purchases/orders/${o.data.order.id}/cancel`, { user: u, body: {} })).status, 200)
   assert.equal((await pool.query('SELECT status FROM coupon_redemptions WHERE purchase_order_id=$1', [o.data.order.id])).rows[0].status, 'released')

@@ -80,3 +80,28 @@ export function walletErrorCode(error) {
   if (/mismatch/.test(text)) return "mismatch";
   return "unknown";
 }
+
+/** Loads the market catalog and keeps trying until it answers, so an app that
+ *  started offline fills its market list when the network returns. */
+export function loadCatalog({ load, onLoaded, onFailed, retryDelay, network = globalThis }) {
+  let stopped = false, loading = false, attempt = 0, timer;
+  const run = async () => {
+    if (stopped || loading) return;
+    loading = true;
+    clearTimeout(timer);
+    try {
+      const catalog = await load();
+      if (stopped) return;
+      stop();
+      onLoaded(catalog);
+    } catch {
+      if (stopped) return;
+      timer = setTimeout(run, retryDelay(++attempt));
+      onFailed();
+    } finally { loading = false; }
+  };
+  const stop = () => { stopped = true; clearTimeout(timer); network.removeEventListener("online", run); };
+  network.addEventListener("online", run);
+  void run();
+  return { retry: run, stop };
+}

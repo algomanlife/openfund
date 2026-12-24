@@ -5768,5 +5768,21 @@
   "Views": "Vistas",
   "Likes": "Me gusta",
   "Reposts": "Reposts",
-  "Edited": "Editado"
+  "Edited": "Editado",
+  "Account state changed. Review the order again.": "El estado de la cuenta ha cambiado. Revisa la orden de nuevo.",
+  "Collateral above the maximum.": "El colateral supera el máximo.",
+  "Delete this entry permanently?": "¿Eliminar esta entrada de forma permanente?",
+  "Enter a valid Stop Loss price.": "Introduce un precio de Stop Loss válido.",
+  "Enter a valid Take Profit price.": "Introduce un precio de Take Profit válido.",
+  "Remove filter": "Quitar filtro",
+  "Separate the days with a semicolon, a space or a new line. Losing days count as negative numbers.": "Separa los días con punto y coma, un espacio o una línea nueva. Los días con pérdidas se escriben como números negativos.",
+  "The import did not finish. Import the same file again; entries already imported are skipped.": "La importación no terminó. Importa el mismo archivo otra vez; las entradas ya importadas se omiten.",
+  "The position size is outside the allowed range.": "El tamaño de la posición está fuera del rango permitido.",
+  "This challenge does not accept orders.": "Este desafío no está activo, por lo que no acepta órdenes.",
+  "This number can be read two ways. Write it without a thousands separator, for example 1000 or 1.5.": "Este número se puede leer de dos formas. Escríbelo sin separador de miles, por ejemplo 1000 o 1.5.",
+  "This order is no longer pending.": "Esta orden ya no está pendiente.",
+  "This part is too small to close on its own. Close a larger part.": "Esta parte es demasiado pequeña para cerrarse por separado. Cierra una parte mayor.",
+  "This position is no longer open.": "Esta posición ya no está abierta.",
+  "This transaction failed on-chain and no funds were transferred. You can pay again.": "Esta transacción falló en la blockchain y no se transfirieron fondos. Puedes volver a pagar.",
+  "The price has changed. Refresh the page to see the new amount.": "El precio ha cambiado. Actualiza la página para ver el nuevo importe."
 }

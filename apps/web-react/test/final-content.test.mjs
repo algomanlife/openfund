@@ -1,12 +1,13 @@
 /* Owner decision CT (2026-12-01): public content is final and published. The
  * guards fail on a draft label, on future tense for a shipped capability and on a
  * figure that does not come from the challenge catalog, in all eight locales. */
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { build, buildSync } from 'esbuild'
 
-const path = f => new URL(`../${f}`, import.meta.url).pathname
+const path = f => fileURLToPath(new URL(`../${f}`, import.meta.url))
 const read = f => fs.readFileSync(path(f), 'utf8')
 const load = f => { const { outputFiles } = buildSync({ entryPoints: [path(f)], bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'silent', define: { 'import.meta.env': '{}' }, loader: { '.html': 'text' } }); const m = { exports: {} }; new Function('module', 'exports', 'require', outputFiles[0].text)(m, m.exports, () => ({})); return m.exports }
 const { LOCALES } = load('src/i18n/locales.ts')

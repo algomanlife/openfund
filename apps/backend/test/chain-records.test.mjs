@@ -17,6 +17,7 @@ import {
   fixedPoint, uuidBytes16, recordId, tokenIdOf, certificateArgs, statusArgs, tradeArgs,
   chainRecordsConfig, ChainRecorder, chainRecordRoutes, CERTIFICATE_KINDS, TRADE_ACTIONS,
   accountArgs, imageArgs, ACCOUNT_EVENTS, CHAIN_RECORDS_DEFAULTS,
+  isRpcOutage, requeueFailedRecords,
 } from '../chain-records.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { Engine } from '../engine.js'
@@ -174,6 +175,8 @@ test('R6 controlled acceptance challenges are never recorded', { skip: !runDb &&
   assert.equal((await records(f.challenge)).length, 0)
 })
 
+const DB = { skip: !runDb && 'needs an isolated test DATABASE_URL' }
+
 function fakeChain({ failFirst = 0 } = {}) {
   const sent = []
   let failures = failFirst, n = 0
@@ -230,6 +233,37 @@ test('R8 a stale sending row is re-sent (idempotent on chain) and a hopeless one
   assert.equal((await records(g.challenge))[0].status, 'failed')
 })
 
+test('R8b a claim costs no attempt, an RPC outage charges no record and pauses the worker', DB, async () => {
+  await pool.query(`UPDATE chain_records SET status='confirmed' WHERE status <> 'confirmed'`)
+  const f = await fixture()
+  await pool.query(`INSERT INTO trading_positions (order_id, account_id, user_id, market, side, quantity, entry_price, margin, leverage) VALUES ($1,$2,$3,'ETH/USD','short',1,3000,150,20)`, [f.orderId, f.account, f.user.id])
+  const chain = fakeChain()
+  let error = new Error('execution reverted')
+  const send = chain.clients.wallet.writeContract
+  chain.clients.wallet.writeContract = async call => { if (error) throw error; return send(call) }
+  const recorder = new ChainRecorder({ pool, config: cfg, clients: chain.clients, log: { warn() {}, error() {} } })
+  await recorder.tick()
+  assert.deepEqual((await records(f.challenge)).map(r => r.attempts), [1, 0], 'only the row that was sent is charged')
+  /* outage: many passes, no attempt is used */
+  await pool.query('UPDATE chain_records SET next_attempt_at=now() WHERE challenge_id=$1', [f.challenge])
+  error = new Error('request failed', { cause: Object.assign(new Error('connect'), { code: 'ECONNREFUSED' }) })
+  for (let i = 0; i < 12; i++) { await recorder.tick(); assert.ok(recorder.pausedUntil > Date.now()); assert.equal(await recorder.tick(), 0); recorder.pausedUntil = 0 }
+  assert.deepEqual((await records(f.challenge)).map(r => [r.status, r.attempts]), [['pending', 1], ['pending', 0]])
+  error = null
+  assert.equal(await recorder.tick(), 2, 'the queue continues after the outage')
+  assert.deepEqual([isRpcOutage(new Error('execution reverted')), isRpcOutage(new TypeError('fetch failed'))], [false, true])
+})
+
+test('R8c an operator puts failed records back in the queue, on the audit record', DB, async () => {
+  const f = await fixture()
+  await pool.query(`UPDATE chain_records SET status='failed', attempts=8 WHERE challenge_id=$1`, [f.challenge])
+  const [row] = await records(f.challenge)
+  assert.equal(await requeueFailedRecords(pool, { ids: [Number(row.id)], actor: 'admin:test' }), 1)
+  const [again] = await records(f.challenge)
+  assert.deepEqual([again.status, again.attempts], ['pending', 0])
+  assert.equal(await requeueFailedRecords(pool, { ids: [Number(row.id)], actor: 'admin:test' }), 0)
+})
+
 test('R9 public chain reads share a rate limit before database work', async () => {
   let hits = 0, reads = 0
   const ratePool = { query: async () => ({ rows: [{ hits: ++hits, reset_at: new Date(Date.now() + 60_000) }] }) }
@@ -264,7 +298,6 @@ test('R9 public chain reads share a rate limit before database work', async () =
 
 /* ------------------------------------------------ account state and images (ADR 0073) */
 
-const DB = { skip: !runDb && 'needs an isolated test DATABASE_URL' }
 
 test('R10 account and image arguments', () => {
   const id = '44444444-4444-4444-4444-444444444444'

@@ -2,10 +2,11 @@ import { text } from '../information/content'
 import type { Locale } from '../information/content'
 import type { ToolError } from '../../cms/contentTypes'
 
-/** coded validation messages, localized at render time (the engine stays locale-free) */
+/** coded validation messages, localized at render time (the engine returns codes only) */
 const MESSAGES: Record<ToolError['code'], ReturnType<typeof text>> = {
   required: text('This field is required.', 'این فیلد لازم است.'),
   invalid: text('Enter a valid number.', 'یک عدد معتبر وارد کن.'),
+  ambiguous: text('This number can be read two ways. Write it without a thousands separator, for example 1000 or 1.5.', 'این عدد دو معنی دارد؛ بدون جداکنندهٔ هزارگان بنویس، مثلاً 1000 یا 1.5.'),
   positive: text('Must be greater than zero.', 'باید بزرگ‌تر از صفر باشد.'),
   non_negative: text('Cannot be negative.', 'نمی‌تواند منفی باشد.'),
   min: text('Below the allowed minimum.', 'کمتر از حد مجاز است.'),

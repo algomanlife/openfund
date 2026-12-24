@@ -15,7 +15,7 @@ import assert from 'node:assert/strict'
 import express from 'express'
 import pg from 'pg'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
-import { rewardRoutes, rewardAdminRoutes, cycleEligibility, legacyEligibility, payoutTerms, isFundedAccount, effectiveCycle } from '../rewards.js'
+import { rewardRoutes, rewardAdminRoutes, cycleEligibility, legacyEligibility, payoutTerms, isFundedAccount, effectiveCycle, rewardContext } from '../rewards.js'
 import { adminRoutes } from '../admin.js'
 import { normalizeRules, evaluateRules, ChallengeService } from '../evaluation.js'
 import { configurationProblems, planFromConfiguration, planProblems } from '../../../packages/plan-validation/index.mjs'
@@ -23,6 +23,7 @@ import { PLAN_SEEDS } from '../plan-catalog.js'
 import { Engine } from '../engine.js'
 import { Portfolio } from '../portfolio.js'
 import { positionNets } from '../conduct.js'
+import { tradeIdeas } from '../model-rules.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
@@ -592,4 +593,25 @@ test('#552 a trade note is saved for the challenge account that made the trade, 
   assert.deepEqual((await portfolio.details(a.user, p.id, a.account)).note, { notes: 'first', tags: ['plan'] })
   await assert.rejects(portfolio.upsertNote(b.user, t.key, 'x', [], b.account), e => e.status === 404)
   await assert.rejects(portfolio.upsertNote(b.user, t.key, 'x', [], a.account), e => e.status === 404)
+})
+
+test('#570 a trade under both a news event and a strike is deducted once, with both reasons', async () => {
+  const user = await newUser()
+  const { final } = await finalPass(user, 'one-phase')
+  const id = (await approve(final.id)).data.fundedChallengeId
+  assert.equal((await call('POST', `/rewards/accounts/${id}/cycle`, { user, body: { cycle: 'on_demand' } })).status, 200)
+  await pool.query(`UPDATE openfund_challenges SET started_at=now() - interval '22 days' WHERE id=$1`, [id])
+  await trade(user, id, [{ daysAgo: 16, net: 200 }, { daysAgo: 12, net: 300 }])
+  const { rows: [c] } = await pool.query('SELECT * FROM openfund_challenges WHERE id=$1', [id])
+  const { rows: [struck] } = await pool.query('SELECT * FROM trading_positions WHERE account_id=$1 ORDER BY opened_at LIMIT 1', [c.demo_account_id])
+  const [idea] = tradeIdeas(await positionNets(pool, c.demo_account_id, null, null, { closedOnly: true })).filter(i => i.members.includes(struck.id))
+  await pool.query(`INSERT INTO challenge_strikes (challenge_id, idea_key, strike_no, loss_usd) VALUES ($1,$2,1,150)`, [id, idea.key])
+  await pool.query(`INSERT INTO economic_calendar_coverage (source, covers_from, covers_to, event_count, actor) VALUES ('Forex Factory (automatic)', now() - interval '40 days', now() + interval '1 day', 0, 'test')`)
+  const { rows: [event] } = await pool.query(`INSERT INTO economic_events (source, external_id, title, currency, impact, kind, starts_at, restricted) VALUES ('Forex Factory (automatic)', $1, 'Test event', 'USD', 'high', 'release', $2, true) RETURNING id`, [`b-${id}`, struck.opened_at])
+  try {
+    const both = await rewardContext(pool, c, null)
+    assert.deepEqual(both.deductions.map(d => [d.kind, Number(d.amount), d.strikeIdea]), [['news', 200, idea.key]])
+  } finally { await pool.query('DELETE FROM economic_events WHERE id=$1', [event.id]) }
+  const strikeOnly = await rewardContext(pool, c, null)
+  assert.deepEqual(strikeOnly.deductions.map(d => [d.kind, Number(d.amount)]), [['strike', 200]])
 })

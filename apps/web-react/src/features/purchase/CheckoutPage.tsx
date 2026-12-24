@@ -8,7 +8,7 @@ import { apiFetch, backendUrl, useSession } from '../../session/useOpenfundSessi
 import { closeDePayPayment, depayConfigured, depayOpenFor, openDePayPayment } from './depay'
 import { chainLabel, txExplorerUrl } from './chains'
 import { checkoutStatus, STATUS_TEXT, txIdValid, type StatusAttempt } from './checkoutStatus'
-import { ManualWarning, PaymentStatus, WalletPayment, type Ledger, type PaymentStatusView, type WalletChain } from './OpenfundPay'
+import { ManualWarning, PaymentStatus, WalletPayment, type Ledger, type PaymentStatusView, type WalletAttempt, type WalletChain } from './OpenfundPay'
 import './purchase.css'
 import './checkout-page.css'
 import { ConditionsPanel, ModelBanner, MoreConditions, ticketStyle, type PlanRules, type VariantInfo } from './CheckoutRules'
@@ -81,6 +81,8 @@ interface Receipt {
   final?: boolean, ledger?: Ledger | null,
 }
 
+/* a pair written as a call, so the i18n source inventory picks the text up */
+const label = (fa: string, en: string): [string, string] => [fa, en]
 const ERR: Record<string, [string, string]> = {
   migration_pass_not_found: ['مجوز مهاجرت پیدا نشد.', 'Migration pass not found.'],
   migration_pass_used: ['این مجوز مهاجرت قبلاً استفاده شده است.', 'This migration pass has already been used.'],
@@ -135,6 +137,8 @@ const ERR: Record<string, [string, string]> = {
   order_already_paid: ['این سفارش قبلاً با تراکنش دیگری پرداخت شده است.', 'This order was already paid with a different transaction.'],
   invalid_request: ['شبکه یا شناسهٔ تراکنش معتبر نیست.', 'The network or transaction ID is not valid.'],
   tx_too_old: ['این تراکنش پیش از ساخت سفارش انجام شده است.', 'This transaction was made before the order was created.'],
+  price_changed: label('قیمت تغییر کرده است. صفحه را تازه کن و مبلغ تازه را ببین.', 'The price has changed. Refresh the page to see the new amount.'),
+  offline: ['سرور اوپن‌فاند در دسترس نیست. اتصالت را بررسی کن و دوباره تلاش کن.', 'The Openfund server is unreachable. Check your connection and try again.'],
   verify_failed: ['تأیید پرداخت ناموفق بود.', 'Payment verification failed.'],
 }
 const RETRYABLE = new Set(['tx_pending', 'tx_not_final', 'tx_reorged', 'rpc_unavailable', 'provisioning_retry'])
@@ -172,7 +176,10 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   }, [])
   const locale = useInformationLocale()
   const t = (fa: string, en: string) => pick(locale, fa, en)
-  const errText = (code: string) => { const e = ERR[code]; return e ? t(e[0], e[1]) : code }
+  const errText = (code: string) => { const e = ERR[code]; return e ? t(e[0], e[1]) : `${t('درخواست انجام نشد.', 'The request could not be completed.')} (${code})` }
+  /* apiFetch rejects when the network fails: null means nobody answered */
+  const call = (path: string, init?: RequestInit) => apiFetch(path, init).catch(() => null)
+  const refusal = (r: { data?: { error?: string } | null } | null) => errText(r ? r.data?.error || 'order_failed' : 'offline')
   const money = (v: string | number | null | undefined) => v == null || v === '' ? '—' : '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
   const dateTime = (d?: string | null) => d ? new Date(d).toLocaleString(locale === 'fa' ? 'fa-IR' : locale) : '—'
   const session = useSession()
@@ -215,15 +222,23 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   const migrationParam = params.get('migration')
   const [migrationPass, setMigrationPass] = useState<{ id: string, plans: string[], maxSizeUsd: string, status: string } | null>(null)
   const [migrationError, setMigrationError] = useState<string | null>(null)
+  const [migrationRetry, setMigrationRetry] = useState<number | null>(null)
+  const [migrationTry, setMigrationTry] = useState(0)
   useEffect(() => {
     if (!migrationParam || session.status !== 'authenticated') { setMigrationPass(null); return }
-    void apiFetch('/migration/me').then(r => {
+    let stop = false
+    setMigrationError(null); setMigrationRetry(null)
+    void call('/migration/me').then(r => {
+      if (stop) return
+      /* no answer says nothing about the pass */
+      if (!r || r.status >= 500 || r.status === 429) { setMigrationPass(null); setMigrationError(errText(r?.status === 429 ? 'rate_limited' : 'offline')); setMigrationRetry(migrationTry + 1); return }
       const p = r.ok ? r.data?.pass : null
       if (p && p.id === migrationParam && p.status === 'issued') { setMigrationPass(p); setMigrationError(null) }
       else { setMigrationPass(null); setMigrationError(errText(p && p.id === migrationParam ? 'migration_pass_used' : 'migration_pass_not_found')) }
     })
+    return () => { stop = true }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [migrationParam, session.status])
+  }, [migrationParam, session.status, migrationTry])
   const plans = useMemo(() => !allPlans ? allPlans : labParam ? allPlans.filter(p => p.slug === labParam) : !migrationPass ? allPlans : allPlans
     .filter(p => migrationPass.plans.includes(p.slug))
     .map(p => ({ ...p, accountSizesUsd: p.accountSizesUsd.filter(s => s <= Number(migrationPass.maxSizeUsd)) }))
@@ -257,7 +272,8 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
      re-prices it. An order is never created while the typed code differs
      from the code the current server quote priced (it used to be dropped
      silently, creating a full-price order). */
-  const couponParam = params.get('coupon') || ''
+  /* a migration order always has the normal price: a coupon in the link is ignored */
+  const couponParam = migrationParam ? '' : params.get('coupon') || ''
   const [couponInput, setCouponInput] = useState(couponParam)
   const [quote, setQuote] = useState<Quote | null>(null)
   const [couponError, setCouponError] = useState<string | null>(null)
@@ -270,17 +286,22 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
     if (code) next.set('coupon', code); else next.delete('coupon')
     if (next.toString() !== params.toString()) setParams(next, { replace: true })
   }
+  useEffect(() => {
+    if (!migrationParam) return
+    if (params.get('coupon')) setCouponParam(null)
+    setCouponInput(''); setQuote(null); setCouponError(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [migrationParam, params.toString()])
   const requestQuote = async (code: string) => {
     const seq = ++quoteSeq.current
     setCouponError(null)
     setBusy(true)
     try {
-      const r = await apiFetch('/purchases/quote', { method: 'POST', body: JSON.stringify({ planSlug, accountSize: size, couponCode: code }) })
+      const r = await call('/purchases/quote', { method: 'POST', body: JSON.stringify({ planSlug, accountSize: size, couponCode: code }) })
       if (seq !== quoteSeq.current) return
+      if (!r || r.status >= 500) { setQuote(null); setCouponError(errText('offline')); return }
       if (!r.ok) { setQuote(null); setCouponError(errText(r.data?.error || 'coupon_invalid')); return }
       setQuote({ ...(r.data as Quote), planSlug, accountSize: size }); attemptKey.current = newKey()
-    } catch {
-      if (seq === quoteSeq.current) { setQuote(null); setCouponError(errText('coupon_invalid')) }
     } finally { if (seq === quoteSeq.current) setBusy(false) }
   }
   const applyCoupon = async () => {
@@ -313,7 +334,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   const [email, setEmail] = useState(saved?.email || '')
   const [accepted, setAccepted] = useState(false)
   const emailOk = EMAIL.test(email.trim())
-  const ready = authenticated && !!plan && plan.available !== false && validSize && emailOk && accepted && !!termsVersion && !couponPending && (paymentsEnabled || zeroQuote)
+  const ready = authenticated && !!plan && plan.available !== false && validSize && (!migrationParam || !!migrationPass) && emailOk && accepted && !!termsVersion && !couponPending && (paymentsEnabled || zeroQuote)
 
   /* ---- order, payment and status ---- */
   const [order, setOrder] = useState<OrderView | null>(null)
@@ -346,6 +367,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   }, [])
   const [manualChainId, setManualChainId] = useState<number | null>(null)
   const [latestAttempt, setLatestAttempt] = useState<StatusAttempt | null>(null)
+  const [attempts, setAttempts] = useState<WalletAttempt[]>([])
 
   const loadReceipt = useCallback(async (id: string) => {
     if (!alive.current) return null
@@ -401,7 +423,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
       const a = await apiFetch(`/purchases/orders/${order.id}/attempts`).catch(() => null)
       if (stop || !a?.ok) return
       const latest = (a.data?.attempts || [])[0]
-      setLatestAttempt(latest || null)
+      setLatestAttempt(latest || null); setAttempts(a.data?.attempts || [])
       if (!latest) return
       if (latest.status === 'pending') { setWaiting(latest.error_code ? errText(latest.error_code) : t('پرداخت دریافت شد؛ در حال تأیید روی زنجیره…', 'Payment received — confirming on-chain…')); setAttemptError(null) }
       else if (latest.status === 'rejected') { setWaiting(null); setAttemptError(errText(latest.error_code || 'verify_failed')) }
@@ -421,15 +443,17 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
 
   const createOrder = async (): Promise<OrderView | null> => {
     setError(null)
+    const shownPrice = quote?.priceUsd ?? listPrice
     try { localStorage.setItem(customerKey, JSON.stringify({ name: name.trim(), email: email.trim() })) } catch { /* optional */ }
-    const r = await apiFetch('/purchases/orders', { method: 'POST', body: JSON.stringify({
+    /* attemptKey survives a lost answer, so the retry finds the same order */
+    const r = await call('/purchases/orders', { method: 'POST', body: JSON.stringify({
       planSlug, accountSize: size, couponCode: migrationPass ? undefined : quote?.couponCode || undefined, idempotencyKey: attemptKey.current,
-      migrationPassId: migrationPass?.id ?? undefined,
+      migrationPassId: migrationPass?.id ?? undefined, expectedPriceUsd: shownPrice ?? undefined,
       customer: { name: name.trim() || undefined, email: email.trim() },
       acceptTerms: accepted, termsVersion,
     }) })
     if (!alive.current) return null
-    if (!r.ok) { setError(errText(r.data?.error || 'order_failed')); return null }
+    if (!r?.ok) { setError(refusal(r)); return null }
     setOrder(r.data.order); setPayment(r.data.payment || null)
     created.current = r.data.order.id
     const next = new URLSearchParams(params); next.set('order', r.data.order.id)
@@ -483,8 +507,9 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
     setBusy(true); setError(null); setAttemptError(null)
     try {
       /* the server re-checks everything on-chain; the id is only a pointer */
-      const r = await apiFetch('/purchases/verify', { method: 'POST', body: JSON.stringify({ orderId: order.id, chainId: manualChain.chainId, txHash: txHash.trim() }) })
+      const r = await apiFetch('/purchases/verify', { method: 'POST', body: JSON.stringify({ orderId: order.id, chainId: manualChain.chainId, txHash: txHash.trim() }) }).catch(() => null)
       if (!alive.current) return
+      if (!r) { setError(errText('offline')); return }
       if (r.ok) {
         await loadPaymentStatus(order.id)
         if (!alive.current) return
@@ -506,9 +531,12 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
   const partiallyPaid = order?.lifecycle_state === 'partially_paid' || (payView?.ledger && payView.ledger.receivedUsd !== '0' && payView.ledger.remainingUsd !== '0')
   const methodsRef = useRef<HTMLDivElement | null>(null)
   const cancelOrder = async () => {
-    if (!order) return
-    const r = await apiFetch(`/purchases/orders/${order.id}/cancel`, { method: 'POST', body: '{}' })
+    if (!order || busy) return
+    setBusy(true); setError(null)
+    const r = await call(`/purchases/orders/${order.id}/cancel`, { method: 'POST', body: '{}' })
     if (!alive.current) return
+    setBusy(false)
+    if (!r || r.status >= 500) { setError(errText('offline')); return }
     if (!r.ok) { setError(t('این سفارش دیگر قابل لغو نیست؛ پرداختی برای آن در حال بررسی است.', 'This order can no longer be cancelled — a payment for it is being checked.')); return }
     setPayView(null); closeDePayPayment(); setOrder(null); setPayment(null); setWidget('idle'); attemptKey.current = newKey()
     const next = new URLSearchParams(params); next.delete('order'); setParams(next, { replace: true })
@@ -559,7 +587,9 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
             <h2>{t('۲. انتخاب چلنج', '2. Choose your challenge')}</h2>
             {migrationParam && <p className="uk-alert of-co-note" role="status">{migrationPass
               ? pickFormat(locale, 'مسیر مهاجرت: قیمت عادی، شروع از مرحلهٔ فاند، حداکثر ${size}.', 'Migration path: normal price, starts at the funded stage, up to ${size}.', { size: money(migrationPass.maxSizeUsd) })
-              : migrationError ?? t('در حال بررسی مجوز مهاجرت…', 'Checking your migration pass…')}</p>}
+              : migrationError ?? t('در حال بررسی مجوز مهاجرت…', 'Checking your migration pass…')}{' '}
+              {migrationRetry !== null && <button type="button" className="uk-button uk-button-text" onClick={() => setMigrationTry(migrationRetry)}>{t('دوباره تلاش کن', 'Try again')}</button>}</p>}
+            {migrationParam && <p className="of-co-muted">{errText('migration_no_coupon')}</p>}
             {labPlan?.lab && <p className="uk-alert of-co-note" role="status">{pickFormat(locale, 'دراپ آزمایشگاه شمارهٔ ${n}: موجودی محدود، حداکثر ${cap} حساب برای هر کیف پول. هر حساب یک سفارش جداست.', 'Labs drop #${n}: limited inventory, up to ${cap} accounts per wallet. Each account is its own order.', { n: labPlan.lab.number, cap: labPlan.lab.perWalletCap })}</p>}
             {labParam && plans && !labPlan && <p className="uk-alert of-co-note" role="status">{t('این دراپ اکنون برای خرید باز نیست.', 'This drop is not open for purchase right now.')}</p>}
             {selectionNotice && <p className="uk-alert of-co-note" role="status">{t('چلنج انتخاب‌شده در دسترس نیست؛ یکی دیگر انتخاب کن.', 'The selected challenge is not available — choose another.')}</p>}
@@ -722,7 +752,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
               </div>
             )}
             {useWallet && method === 'wallet' && (
-              <WalletPayment key={order.id} retryLabel={t('بررسی مجدد تراکنش', 'Check transaction again')} t={t} orderId={order.id} chains={walletChains} sessionWallet={session.user?.walletAddress} remainingUsd={remainingUsd}
+              <WalletPayment key={order.id} retryLabel={t('بررسی مجدد تراکنش', 'Check transaction again')} t={t} orderId={order.id} chains={walletChains} sessionWallet={session.user?.walletAddress} remainingUsd={remainingUsd} attempts={attempts}
                 disabled={remainingUsd === '0' || remainingUsd === '0.00'} onSubmitted={() => { void loadPaymentStatus(order.id) }} />
             )}
             {useDePay && method === 'depay' && (

@@ -1,11 +1,12 @@
 import type { ToolError, ToolOutcome, ToolSuccess } from '../cms/contentTypes'
 import { planBySlug, type ChallengePlan } from './challengePlans'
+import { commaDecimal, parseDecimal } from './decimalInput'
 
 /**
  * The Tools Center calculation engine.
  *
- * Pure, deterministic and locale-free: every function takes parsed numbers and
- * returns either a result map or a list of coded validation errors, so the same
+ * Pure and deterministic: every function takes numbers (or typed text, read as
+ * the given language writes decimals) and returns either a result map or a list of coded validation errors, so the same
  * maths is testable from Node, renders in Persian or English, and never depends
  * on the DOM, the network or the trading engine. Nothing here places an order.
  *
@@ -18,15 +19,15 @@ export type ToolInput = Record<string, number | string | undefined>
 
 const PCT = 100
 
-const asNumber = (raw: unknown): number | null => {
-  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null
-  if (typeof raw === 'string') return parseUserNumber(raw)
-  return null
+const asNumber = (raw: unknown, lang: string): UserNumber => {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return { value: raw }
+  if (typeof raw === 'string') return readUserNumber(raw, lang)
+  return { error: 'invalid' }
 }
 
 class Reader {
   errors: ToolError[] = []
-  constructor(private values: ToolInput) {}
+  constructor(private values: ToolInput, private lang: string) {}
 
   /** required numeric field with a validity envelope */
   number(key: string, opts: { min?: number; max?: number; positive?: boolean; integer?: boolean } = {}): number | null {
@@ -35,11 +36,12 @@ class Reader {
       this.errors.push({ field: key, code: 'required' })
       return null
     }
-    const n = asNumber(raw)
-    if (n === null) {
-      this.errors.push({ field: key, code: 'invalid' })
+    const read = asNumber(raw, this.lang)
+    if ('error' in read) {
+      this.errors.push({ field: key, code: read.error })
       return null
     }
+    const n = read.value
     if (opts.integer && !Number.isInteger(n)) {
       this.errors.push({ field: key, code: 'invalid' })
       return null
@@ -63,11 +65,12 @@ class Reader {
   optionalNumber(key: string, fallback: number, opts: { min?: number; max?: number; positive?: boolean } = {}): number {
     const raw = this.values[key]
     if (raw === undefined || raw === null || raw === '') return fallback
-    const n = asNumber(raw)
-    if (n === null) {
-      this.errors.push({ field: key, code: 'invalid' })
+    const read = asNumber(raw, this.lang)
+    if ('error' in read) {
+      this.errors.push({ field: key, code: read.error })
       return fallback
     }
+    const n = read.value
     if (opts.positive && n <= 0) {
       this.errors.push({ field: key, code: 'positive' })
       return fallback
@@ -92,7 +95,8 @@ class Reader {
     return raw === 'long' ? 1 : -1
   }
 
-  /** split a comma / space / newline separated numeric list */
+  /** split a list by comma, semicolon, space or newline; where the comma is the
+      decimal separator (ru, es, fr, de) only a comma before a space splits */
   list(key: string, minItems = 1): number[] {
     const raw = this.values[key]
     if (typeof raw !== 'string' || !raw.trim()) {
@@ -101,15 +105,15 @@ class Reader {
     }
     /* Persian comma and thousands marks become list separators first */
     const normalized = raw.replace(/[،٬]/g, ',')
-    const parts = normalized.split(/[,;\n\t ]+/).map(x => x.trim()).filter(Boolean)
+    const parts = (commaDecimal(this.lang) ? normalized.split(/,?\s+|,?;,?/).map(x => x.replace(/,$/, '')) : normalized.split(/[,;\s]+/)).filter(Boolean)
     const nums: number[] = []
     for (const part of parts) {
-      const n = parseUserNumber(part)
-      if (n === null) {
-        this.errors.push({ field: key, code: 'invalid' })
+      const n = readUserNumber(part, this.lang)
+      if ('error' in n) {
+        this.errors.push({ field: key, code: n.error })
         return []
       }
-      nums.push(n)
+      nums.push(n.value)
     }
     if (nums.length < minItems) {
       this.errors.push({ field: key, code: 'empty' })
@@ -130,27 +134,27 @@ class Reader {
   }
 }
 
-/** Persian (U+06F0–06F9) and Arabic-Indic (U+0660–0669) digits → Latin */
-export function normalizeDigits(value: string): string {
-  return value
-    .replace(/[۰-۹]/g, ch => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)))
-    .replace(/[٠-٩]/g, ch => String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)))
-    .replace(/[٫]/g, '.')
-    .replace(/[،]/g, ',')
-    .replace(/[,٬\s]/g, '')
+type UserNumber = { value: number } | { error: 'invalid' | 'ambiguous' }
+
+/** one typed number: an optional sign, `$` and `%` around the shared decimal parser */
+function readUserNumber(raw: string, lang?: string): UserNumber {
+  const m = /^([+\-−]?)\s*\$?\s*([+\-−]?)([^$%]*?)\s*%?\s*\$?$/.exec(raw.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c]/g, '').trim())
+  if (!m || (m[1] && m[2])) return { error: 'invalid' }
+  const parsed = parseDecimal(m[3], { lang })
+  if ('error' in parsed) return { error: parsed.error === 'ambiguous_number' ? 'ambiguous' : 'invalid' }
+  if (!('value' in parsed)) return { error: 'invalid' }
+  return { value: /[-−]/.test(m[1] + m[2]) ? -parsed.value : parsed.value }
 }
 
-/** parse one user-typed number in Latin, Persian or Arabic-Indic digits */
-export function parseUserNumber(raw: string): number | null {
-  const cleaned = normalizeDigits(String(raw)).replace(/[$%,]/g, '').trim()
-  if (!cleaned) return null
-  const n = Number(cleaned)
-  return Number.isFinite(n) ? n : null
+/** parse one user-typed number in Latin, Persian or Arabic-Indic digits, as the language writes decimals */
+export function parseUserNumber(raw: string, lang = 'en'): number | null {
+  const n = readUserNumber(String(raw), lang)
+  return 'value' in n ? n.value : null
 }
 
 /* 1 — position size from a fixed money risk -------------------------------- */
-export function positionSize(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function positionSize(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const equity = r.number('equity', { positive: true })
   const riskPct = r.number('riskPct', { positive: true, max: 100 })
   const entry = r.number('entry', { positive: true })
@@ -183,8 +187,8 @@ export function positionSize(values: ToolInput): ToolOutcome {
 }
 
 /* 2 — leverage and margin -------------------------------------------------- */
-export function leverageMargin(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function leverageMargin(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const notional = r.number('notional', { positive: true })
   const leverage = r.number('leverage', { min: 1, max: 1000 })
   const equity = r.number('equity', { positive: true })
@@ -209,8 +213,8 @@ export function leverageMargin(values: ToolInput): ToolOutcome {
 }
 
 /* 3 — liquidation estimate ------------------------------------------------- */
-export function liquidationPrice(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function liquidationPrice(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const entry = r.number('entry', { positive: true })
   const qty = r.number('qty', { positive: true })
   const contractSize = r.optionalNumber('contractSize', 1, { positive: true })
@@ -242,13 +246,14 @@ export function liquidationPrice(values: ToolInput): ToolOutcome {
 /* 4 — perpetual futures PnL ------------------------------------------------ */
 function netOf(exit: number, p: { sign: number, entry: number, size: number, openFeePct: number, closeFeePct: number, fundingPct: number }) {
   const gross = p.sign * (exit - p.entry) * p.size
-  const fees = (p.entry + exit) * p.size / 2 * ((p.openFeePct + p.closeFeePct) / PCT)
+  /* each fee is charged on the notional at its own price */
+  const fees = p.size * (p.entry * p.openFeePct + exit * p.closeFeePct) / PCT
   const funding = (p.entry + exit) / 2 * p.size * (p.fundingPct / PCT)
   return { gross, fees, funding, net: gross - fees - funding }
 }
 
-export function perpPnl(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function perpPnl(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const entry = r.number('entry', { positive: true })
   const exit = r.number('exit', { positive: true })
   const qty = r.number('qty', { positive: true })
@@ -293,8 +298,8 @@ export function perpPnl(values: ToolInput): ToolOutcome {
 }
 
 /* 5 — funding cost --------------------------------------------------------- */
-export function fundingRate(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function fundingRate(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const qty = r.number('qty', { positive: true })
   const markPrice = r.number('markPrice', { positive: true })
   const rate = r.number('rate', { min: -100, max: 100 })
@@ -322,8 +327,8 @@ export function fundingRate(values: ToolInput): ToolOutcome {
 }
 
 /* 6 — risk / reward -------------------------------------------------------- */
-export function riskReward(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function riskReward(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const entry = r.number('entry', { positive: true })
   const stop = r.number('stop', { positive: true })
   const target = r.number('target', { positive: true })
@@ -362,8 +367,8 @@ export function riskReward(values: ToolInput): ToolOutcome {
 }
 
 /* 7 — risk of ruin --------------------------------------------------------- */
-export function riskOfRuin(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function riskOfRuin(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const winRatePct = r.number('winRatePct', { min: 0, max: 100 })
   const avgWin = r.number('avgWin', { positive: true })
   const avgLoss = r.number('avgLoss', { positive: true })
@@ -401,8 +406,8 @@ export function riskOfRuin(values: ToolInput): ToolOutcome {
 }
 
 /* 8 — prop drawdown -------------------------------------------------------- */
-export function propDrawdown(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function propDrawdown(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const planSlug = String(values.plan || '')
   const plan = planBySlug(planSlug) as ChallengePlan | undefined
   if (!plan) return { ok: false, errors: [{ field: 'plan', code: 'invalid' }] }
@@ -425,11 +430,13 @@ export function propDrawdown(values: ToolInput): ToolOutcome {
   let floor: number
   let totalLimit: number
   if (plan.drawdownMode === 'trailing') {
-    floor = highWater * (1 - plan.maxTotalLossPct / PCT)
-    /* the published Instant rule locks the trailing floor at breakeven once the
-       account is 5% in profit */
-    if (plan.trailingLockAtProfitPct && highWater >= size * (1 + plan.trailingLockAtProfitPct / PCT)) {
-      floor = Math.max(floor, size)
+    /* as the engine (backend evaluation.js): the distance is a share of the
+       starting size, not of the peak, and the floor never rises above the
+       starting size once the lock profit is reached */
+    const distance = size * (plan.maxTotalLossPct / PCT)
+    floor = Math.max(size - distance, highWater - distance)
+    if (plan.trailingLockAtProfitPct) {
+      floor = highWater >= size * (1 + plan.trailingLockAtProfitPct / PCT) ? size : Math.min(floor, size)
     }
     totalLimit = highWater - floor
   } else {
@@ -456,8 +463,8 @@ export function propDrawdown(values: ToolInput): ToolOutcome {
 }
 
 /* 9 — consistency ---------------------------------------------------------- */
-export function consistencyRule(values: ToolInput): ToolOutcome {
-  const r = new Reader(values)
+export function consistencyRule(values: ToolInput, lang = 'en'): ToolOutcome {
+  const r = new Reader(values, lang)
   const limit = r.number('consistencyPct', { min: 1, max: 100 })
   const profits = r.list('dailyProfits', 2)
   const plannedDay = r.optionalNumber('plannedDay', 0, { min: 0 })
@@ -489,7 +496,7 @@ export function consistencyRule(values: ToolInput): ToolOutcome {
 }
 
 /* registry ---------------------------------------------------------------- */
-export const calculators: Record<string, (values: ToolInput) => ToolOutcome> = {
+export const calculators: Record<string, (values: ToolInput, lang?: string) => ToolOutcome> = {
   'position-size': positionSize,
   'leverage-margin': leverageMargin,
   'liquidation-price': liquidationPrice,

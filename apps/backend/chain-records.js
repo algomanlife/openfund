@@ -27,6 +27,8 @@ import { privateKeyToAccount } from 'viem/accounts'
 import { Router } from 'express'
 import { limiter } from './rate-limit-store.js'
 import { publicOrigin } from './public-origin.js'
+import { adminAuth, adminActor } from './admin-auth.js'
+import { financialAudit } from './financial-audit.js'
 
 export const CERTIFICATE_KINDS = Object.freeze({ purchase: 1, trial: 2, stage_pass: 3, final_pass: 4, trial_pass: 5, payout: 6 })
 export const CERTIFICATE_STATUS = Object.freeze({ active: 0, passed: 1, failed: 2, expired: 3, revoked: 4 })
@@ -191,6 +193,32 @@ export const tokenUrl = (cfg, tokenId) => (tokenId && cfg.certificateAddress ? `
 /** Certificates first, then trades, then account and image records (FIX4). */
 export const kindPriority = kind => (kind === 'certificate' || kind === 'certificate_status' ? 0 : kind === 'trade' ? 1 : 2)
 
+/** The RPC endpoint could not be reached or did not answer (viem wraps the
+ *  cause, so the whole chain is checked). A receipt timeout is not an outage. */
+export function isRpcOutage(error) {
+  for (let e = error, depth = 0; e && depth < 10; e = e.cause, depth++) {
+    if (['HttpRequestError', 'TimeoutError', 'WebSocketRequestError', 'SocketClosedError'].includes(e.name)) return true
+    if (/^(ECONN|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|UND_ERR_)/.test(String(e.code || ''))) return true
+    if (e instanceof TypeError && e.message === 'fetch failed') return true
+  }
+  return false
+}
+
+/** Operator action: put failed records back in the queue with fresh attempts. */
+export async function requeueFailedRecords(pool, { ids = null, actor }) {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const { rows } = await client.query(
+      `UPDATE chain_records SET status='pending', attempts=0, next_attempt_at=now()
+        WHERE status='failed' AND ($1::bigint[] IS NULL OR id = ANY($1)) RETURNING id`, [ids])
+    const requeued = rows.map(r => Number(r.id)).sort((a, b) => a - b)
+    if (requeued.length) await financialAudit(client, actor, 'chain_records_requeued', 'chain_records', null, { status: 'failed' }, { status: 'pending', count: requeued.length, ids: requeued.slice(0, 500) })
+    await client.query('COMMIT')
+    return requeued.length
+  } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
+}
+
 export class ChainRecorder {
   constructor({ pool, config = chainRecordsConfig(), clients = null, log = console }) {
     this.pool = pool
@@ -201,6 +229,8 @@ export class ChainRecorder {
     this.lastError = null
     this.balanceWei = null
     this.balanceCheckedAt = 0
+    this.outages = 0
+    this.pausedUntil = 0
     if (clients) {
       this.wallet = clients.wallet
       this.public = clients.public
@@ -217,14 +247,15 @@ export class ChainRecorder {
 
   get enabled() { return this.cfg.enabled && !!this.wallet }
 
-  /** Claim due rows (oldest first); stale `sending` rows are re-sent (idempotent on chain). */
+  /** Claim due rows (oldest first); stale `sending` rows are re-sent (idempotent on chain).
+   *  Claiming costs no attempt: process() counts one for the row it sends. */
   get kinds() {
     return ['certificate', 'certificate_status', 'trade', ...(this.cfg.imageAddress ? ['certificate_image'] : []), ...(this.cfg.accountAddress ? ['account'] : [])]
   }
 
   async claim(limit = this.cfg.batch) {
     const { rows } = await this.pool.query(
-      `UPDATE chain_records SET status='sending', attempts=attempts+1, sent_at=now()
+      `UPDATE chain_records SET status='sending', sent_at=now()
         WHERE id IN (SELECT id FROM chain_records
                       WHERE kind = ANY($2)
                         AND ((status='pending' AND next_attempt_at <= now())
@@ -251,6 +282,12 @@ export class ChainRecorder {
   }
 
   async process(row) {
+    /* count the attempt for this one row, directly before it is sent; a row
+       another worker has taken since the claim is left alone */
+    const { rows: [current] } = await this.pool.query(
+      `UPDATE chain_records SET attempts=attempts+1, sent_at=now() WHERE id=$1 AND status='sending' AND attempts=$2 RETURNING attempts`, [row.id, row.attempts])
+    if (!current) return true
+    row = { ...row, attempts: current.attempts }
     try {
       const hash = await this.send(row)
       const receipt = await this.public.waitForTransactionReceipt({ hash, timeout: 120_000 })
@@ -260,9 +297,20 @@ export class ChainRecorder {
            confirmed_at=now(), last_error=NULL WHERE id=$1`,
         [row.id, hash.toLowerCase(), Number(receipt.blockNumber), this.cfg.chainId,
           row.kind === 'certificate' ? tokenIdOf(row.record_key).toString() : null])
+      this.outages = 0
       return true
     } catch (e) {
       const message = String(e?.shortMessage || e?.message || e).slice(0, 500)
+      if (isRpcOutage(e)) {
+        /* the RPC did not answer: nothing is wrong with the record, so it
+           keeps its attempts and the whole worker waits */
+        this.outages += 1
+        this.pausedUntil = Date.now() + Math.min(300, 10 * 2 ** Math.min(this.outages - 1, 5)) * 1000
+        await this.pool.query(`UPDATE chain_records SET status='pending', attempts=greatest(attempts-1, 0), last_error=$2, next_attempt_at=now() WHERE id=$1`, [row.id, message])
+        this.lastError = message
+        return false
+      }
+      this.outages = 0
       const failed = row.attempts >= this.cfg.maxAttempts
       const delaySeconds = Math.min(3600, 10 * 2 ** Math.min(row.attempts, 9))
       await this.pool.query(
@@ -277,6 +325,7 @@ export class ChainRecorder {
   async tick() {
     if (!this.enabled) return 0
     this.lastTickAt = Date.now()
+    if (this.pausedUntil > Date.now()) return 0
     await this.checkBalance().catch(e => { this.lastError = String(e?.message || e) })
     let sent = 0
     const batch = await this.claim()
@@ -330,6 +379,7 @@ export class ChainRecorder {
       balanceEth: this.balanceWei == null ? null : formatEther(this.balanceWei),
       lowBalance: this.balanceWei == null ? null : this.balanceWei < this.cfg.minBalanceWei,
       queue: { pending: (counts.pending ?? 0) + (counts.sending ?? 0), confirmed: counts.confirmed ?? 0, failed: counts.failed ?? 0 },
+      rpcPausedUntil: this.pausedUntil > Date.now() ? new Date(this.pausedUntil).toISOString() : null,
       lastTickAt: this.lastTickAt ? new Date(this.lastTickAt).toISOString() : null,
     }
   }
@@ -357,6 +407,21 @@ const recordView = (cfg, r) => ({
   status: r.status, txHash: r.tx_hash, txUrl: txUrl(cfg, r.tx_hash),
   tokenId: r.token_id, tokenUrl: tokenUrl(cfg, r.token_id),
 })
+
+/** Operator route: put failed records back in the queue (audited). */
+export function chainRecordAdminRoutes({ pool }) {
+  const router = Router()
+  router.use(adminAuth)
+  const writeLimit = limiter('chain.records.admin', { windowMs: 60_000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'rate_limited' } })
+  router.post('/requeue-failed', writeLimit, async (req, res, next) => {
+    try {
+      const { ids = null } = req.body ?? {}
+      if (ids !== null && !(Array.isArray(ids) && ids.length > 0 && ids.length <= 500 && ids.every(id => Number.isSafeInteger(id) && id > 0))) return res.status(400).json({ error: 'invalid_ids' })
+      res.json({ ok: true, requeued: await requeueFailedRecords(pool, { ids, actor: adminActor(req) }) })
+    } catch (e) { next(e) }
+  })
+  return router
+}
 
 /** Public, read-only: every record is public on chain by owner decision (ADR 0063). */
 export function chainRecordRoutes({ pool, recorder }) {

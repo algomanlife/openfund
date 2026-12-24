@@ -1,4 +1,4 @@
-import { acknowledged, matchesIntent, sameTransfer, type Intent } from './walletIntent'
+import { acknowledged, broadcastState, matchesIntent, sameTransfer, type Intent, type WalletAttempt } from './walletIntent'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { erc20Abi, formatUnits, UserRejectedRequestError } from 'viem'
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWriteContract } from 'wagmi'
@@ -23,6 +23,7 @@ import DirArrow from '../../ui/DirArrow'
 
 type T = (fa: string, en: string) => string
 type PayChainId = (typeof PAYMENT_CHAINS)[number]['id']
+export type { WalletAttempt }
 export interface WalletChain { chainId: number, blockchain: string | null, network: string | null, token: string, tokenSymbol: string | null, tokenDecimals: number, receiver: string, minConfirmations: number }
 
 
@@ -33,6 +34,13 @@ const savePending = (orderId: string, v: { intentId: string, txHash: string } | 
 const readPending = (orderId: string): { intentId: string, txHash: string } | null => {
   try { return JSON.parse(localStorage.getItem(pendingKey(orderId)) || 'null') } catch { return null }
 }
+/* the hash the server has recorded, kept until there is a result, so a reload
+   cannot offer a second payment while the first is being verified */
+const recordedKey = (orderId: string) => `of.checkout.recorded.${orderId}`
+const saveRecorded = (orderId: string, hash: string | null) => {
+  try { if (hash) localStorage.setItem(recordedKey(orderId), hash); else localStorage.removeItem(recordedKey(orderId)) } catch { /* optional convenience */ }
+}
+const readRecorded = (orderId: string): string | null => { try { return localStorage.getItem(recordedKey(orderId)) } catch { return null } }
 const short = (a?: string | null) => (a ? a.slice(0, 6) + '…' + a.slice(-4) : '')
 /** OPS A6a: the wallet is connected on a different network than the one this payment uses. */
 export const wrongNetwork = (connected: boolean, walletChain: number | undefined, target: number | undefined) =>
@@ -52,8 +60,8 @@ const WALLET_ERR: Record<string, [string, string]> = {
   intent_already_submitted: ['برای این درخواست پرداخت قبلاً تراکنشی ثبت شده است.', 'A transaction was already submitted for this payment request.'],
 }
 
-export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, retryLabel, onSubmitted }: {
-  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, retryLabel: string, onSubmitted: () => void
+export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd, disabled, retryLabel, onSubmitted, attempts = [] }: {
+  t: T, orderId: string, chains: WalletChain[], sessionWallet: string | null | undefined, remainingUsd: string, disabled?: boolean, retryLabel: string, onSubmitted: () => void, attempts?: WalletAttempt[]
 }) {
   const { address, chainId: walletChain, isConnected } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
@@ -62,12 +70,12 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
   const [intent, setIntent] = useState<Intent | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sent, setSent] = useState<string | null>(() => readPending(orderId)?.txHash ?? null)
+  const [sent, setSent] = useState<string | null>(() => readPending(orderId)?.txHash ?? readRecorded(orderId))
   const broadcast = useRef(readPending(orderId))
-  const [recorded, setRecorded] = useState(false)
+  const [recorded, setRecorded] = useState(() => !readPending(orderId) && !!readRecorded(orderId))
   const current = useRef(false)
   const [fee, setFee] = useState<string | null>(null)
-  const errText = (code: string) => { const e = WALLET_ERR[code]; return e ? t(...e) : code }
+  const errText = (code: string) => { const e = WALLET_ERR[code]; return e ? t(...e) : `${t('درخواست انجام نشد.', 'The request could not be completed.')} (${code})` }
   const wrongAccount = !!address && !!sessionWallet && address.toLowerCase() !== sessionWallet.toLowerCase()
   const chain = chains.find(c => c.chainId === chainId) || chains[0]
   const publicClient = usePublicClient({ chainId: intent?.chainId as PayChainId })
@@ -86,6 +94,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
     for (let i = 0; i < 3; i++) {
       const r = await apiFetch(`/purchases/intents/${intentId}/submit`, { method: 'POST', body: JSON.stringify({ txHash: hash }) }).catch(() => null)
       if (acknowledged(r, orderId, hash)) {
+        saveRecorded(orderId, hash)
         if (readPending(orderId)?.txHash === hash) savePending(orderId, null)
         setRecorded(true)
         setError(null)
@@ -99,6 +108,20 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       if (i < 2) await new Promise(res => setTimeout(res, 1500 * (i + 1)))
     }
   }
+
+  /* a transfer that reverted on-chain is over: show it, and let the payer start again */
+  const [failed, setFailed] = useState<{ hash: string, chainId: number } | null>(null)
+  useEffect(() => {
+    const state = broadcastState(attempts, sent)
+    if (sent && state !== 'unknown') {
+      if (readPending(orderId)?.txHash === sent) savePending(orderId, null)
+      saveRecorded(orderId, null)
+      broadcast.current = null
+      /* a confirmed part payment leaves the remaining balance to pay */
+      if (state === 'failed') setFailed({ hash: sent, chainId: attempts.find(a => a.tx_hash.toLowerCase() === sent.toLowerCase())!.chain_id })
+      setSent(null); setRecorded(false); setIntent(null); setError(null)
+    }
+  }, [attempts, sent, orderId])
 
   useEffect(() => {
     const p = readPending(orderId)
@@ -176,7 +199,7 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       /* persist FIRST (browser may close), then tell the server */
       savePending(orderId, { intentId: fresh.id, txHash: hash })
       broadcast.current = { intentId: fresh.id, txHash: hash }
-      setSent(hash)
+      setSent(hash); setFailed(null)
       await submitHash(fresh.id, hash)
     } catch (e) {
       const rejected = e instanceof UserRejectedRequestError || /reject|denied|cancel/i.test(String((e as Error)?.message || ''))
@@ -201,6 +224,9 @@ export function WalletPayment({ t, orderId, chains, sessionWallet, remainingUsd,
       {!sent && wrongNetwork(isConnected, walletChain, intent?.chainId ?? chain?.chainId) && <p className="of-profile-error" role="alert" data-wrong-network="true">
         {t('کیف پول تو روی شبکهٔ دیگری است', 'Your wallet is on another network')} (<bdi dir="ltr">{chainLabel(walletChain!)}</bdi> <DirArrow kind="forward" /> <bdi dir="ltr">{chainLabel(intent?.chainId ?? chain!.chainId)}</bdi>).{' '}
         {t('پیش از پرداخت، تغییر شبکه را در کیف پول تأیید کن.', 'Confirm the network switch in your wallet before paying.')}</p>}
+      {failed && !sent && <p className="of-profile-error" role="alert">
+        {t('این تراکنش روی بلاک‌چین ناموفق بود و مبلغی منتقل نشد. می‌توانی دوباره پرداخت کنی.', 'This transaction failed on-chain and no funds were transferred. You can pay again.')}{' '}
+        {txExplorerUrl(failed.chainId, failed.hash) ? <a dir="ltr" href={txExplorerUrl(failed.chainId, failed.hash)!} target="_blank" rel="noreferrer">{short(failed.hash)}</a> : <bdi dir="ltr">{short(failed.hash)}</bdi>}</p>}
       {!intent && !sent && (
         <button className="uk-button uk-button-primary uk-width-1-1 button full of-co-pay" disabled={noAmount || disabled || busy || !isConnected || wrongAccount} onClick={() => { void prepare() }}>
           {busy ? '…' : <>{t('آماده‌سازی پرداخت', 'Prepare payment')} <bdi dir="ltr">{'$' + remainingUsd}</bdi></>}

@@ -26,6 +26,8 @@
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { invoicePdf, winAnsi } from '../invoice-pdf.js'
+import { parseMoney } from '../economy-math.js'
 import { evaluateRules, normalizeRules } from '../evaluation.js'
 import { D, SIM, pnl, withSpread, positionMetrics, accountMetrics, freshMark } from '../trading-math.js'
 
@@ -173,4 +175,24 @@ test('T4/T5: stale, future, zero and non-numeric marks are never used for valuat
   /* a stale account can never be evaluated as pass/fail */
   const rules = normalizeRules({ phases: 1, phase1TargetPct: 1, dailyLossPct: 5, maxTotalLossPct: 10 })
   assert.equal(evaluateRules({ rules, stage: 1, startingBalance: '900', balance: '1000', equity: acct.equity, dayBasis: null, tradingDays: 9 }).status, 'deferred')
+})
+
+test('invoice: text the built-in fonts cannot print is left out, never printed as other characters', () => {
+  assert.equal(winAnsi('José – €5'), 'Jos\u00e9 \u0096 \u00805')
+  assert.equal(winAnsi('Sara\u200c Example'), 'Sara Example')
+  for (const name of ['سارا', 'Иван', '王伟', 'A 🙂']) assert.equal(winAnsi(name), null)
+  const base = { number: 'OF-2026-000001', issuedAt: '2026-12-01T00:00:00Z', walletAddress: '0x' + 'ab'.repeat(20), planName: 'Standard / استاندارد', accountSizeUsd: 5000, amountUsd: '44.00', priceUsd: '44.00' }
+  const print = displayName => invoicePdf({ ...base, displayName }).toString('latin1')
+  assert.match(print('José'), /\(Jos\u00e9\)/)
+  const persian = print('سارا')
+  assert.ok(persian.includes(base.walletAddress), 'the wallet identifies the payer')
+  assert.ok(!persian.includes('(NAME'), 'no unreadable name line')
+  assert.ok(persian.includes('(Standard)'))
+  assert.ok(invoicePdf({ ...base, planName: 'استاندارد — Standard' }).toString('latin1').includes('(Standard)'))
+  assert.ok(persian.includes('(OF-2026-000001)'))
+})
+
+test('money input: plain decimals only, as a 400', () => {
+  assert.equal(parseMoney('100.50').toFixed(2), '100.50')
+  for (const v of ['1e3', '1,000', 'abc', '', null, undefined, {}, [], '-', 'NaN', 'Infinity', '0x10']) assert.throws(() => parseMoney(v), e => e.status === 400, String(v))
 })

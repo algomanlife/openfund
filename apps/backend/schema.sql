@@ -1658,6 +1658,19 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
+/* refunds and chargebacks of an order never exceed its price, whichever of its
+   payments they name and whichever code path writes them */
+CREATE OR REPLACE FUNCTION payment_adjustment_limit() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE total numeric; price numeric;
+BEGIN
+  SELECT price_usd INTO price FROM purchase_orders WHERE id = NEW.purchase_order_id FOR UPDATE;
+  SELECT coalesce(sum(amount_usd), 0) INTO total FROM payment_adjustments WHERE purchase_order_id = NEW.purchase_order_id;
+  IF total + NEW.amount_usd > price THEN RAISE EXCEPTION 'adjustment_exceeds_payment' USING ERRCODE = '23514'; END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS payment_adjustments_limit ON payment_adjustments;
+CREATE TRIGGER payment_adjustments_limit BEFORE INSERT ON payment_adjustments
+FOR EACH ROW EXECUTE FUNCTION payment_adjustment_limit();
 DROP TRIGGER IF EXISTS payment_adjustments_order_state ON payment_adjustments;
 CREATE TRIGGER payment_adjustments_order_state AFTER INSERT ON payment_adjustments
 FOR EACH ROW EXECUTE FUNCTION purchase_order_refund_state();
@@ -3885,3 +3898,22 @@ CREATE TABLE IF NOT EXISTS telegram_risk_alerts (
   updated_at   timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (challenge_id, metric)
 );
+
+-- A council seat ends with its term. Terms replaced before their end date used
+-- to leave memberships active, which blocked the same person's reappointment.
+UPDATE gov_memberships m SET status = 'ended'
+  FROM gov_seats s JOIN gov_terms t ON t.id = s.term_id
+ WHERE m.seat_id = s.id AND m.status = 'active' AND t.status = 'ended';
+
+-- The one definition of a funded account for reports: an Instant account, or
+-- the stage-0 account opened by an approved evaluation, a migration pass or a
+-- funded entitlement. A passed evaluation is not a funded account itself.
+CREATE OR REPLACE VIEW funded_accounts AS
+SELECT c.id AS challenge_id, c.user_id,
+       CASE WHEN c.funded_from_challenge_id IS NOT NULL THEN 'evaluation'
+            WHEN o.migration_pass_id IS NOT NULL THEN 'migration'
+            WHEN coalesce((c.rules_snapshot->>'funded')::boolean, false) THEN 'entitlement'
+            ELSE 'instant' END AS origin
+  FROM openfund_challenges c LEFT JOIN purchase_orders o ON o.id = c.purchase_order_id
+ WHERE c.stage = 0 AND NOT coalesce(c.rules_snapshot ? 'controlledTest', false)
+   AND NOT coalesce((c.rules_snapshot->>'free')::boolean, false);

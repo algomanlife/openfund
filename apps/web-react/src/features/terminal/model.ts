@@ -133,6 +133,19 @@ export const money = (v: unknown) =>
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       });
+/** A market price with the decimals it has (0.00001234, 1.08542, 97,250.50):
+ *  two decimals are right for money, not for prices. */
+export const price = (v: unknown) => {
+  const n = Number(v);
+  if (v == null || v === "" || !Number.isFinite(n)) return "—";
+  /* the stored decimal has the exact digits; a number may carry float noise */
+  const text = typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v) ? v : String(Number(n.toPrecision(12)));
+  const decimals = /e/i.test(text) ? 12 : (text.split(".")[1] || "").replace(/0+$/, "").length;
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: Math.min(12, Math.max(2, decimals)) });
+};
+/** Gross profit over gross loss: infinite when no trade lost. */
+export const profitFactor = (m: { profitFactor?: unknown; profitFactorIsInfinite?: boolean } | null | undefined) =>
+  m?.profitFactorIsInfinite ? "∞" : money(m?.profitFactor);
 export function download(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");

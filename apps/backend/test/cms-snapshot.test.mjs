@@ -93,7 +93,8 @@ test('unchanged content is not rewritten', { skip }, async () => {
 test('every collection the website reads through /cms is allowlisted', async () => {
   const { readdirSync, readFileSync, statSync } = await import('node:fs')
   const { join } = await import('node:path')
-  const root = new URL('../../web-react/src/', import.meta.url).pathname
+  const { fileURLToPath } = await import('node:url')
+  const root = fileURLToPath(new URL('../../web-react/src/', import.meta.url))
   const used = new Set()
   const walk = dir => {
     for (const name of readdirSync(dir)) {

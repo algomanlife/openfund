@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -64,7 +65,7 @@ export async function run({ directory = 'reports/live', durationMs = 90000 } = {
   writeFileSync(resolve(directory, 'service-summary.json'), JSON.stringify(summary, null, 2) + '\n');
   return summary;
 }
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const summary = await run({ directory: process.argv[2] ?? 'reports/live', durationMs: Number(process.argv[3] ?? 90000) });
   const last = summary.ticks.at(-1) ?? {};
   console.log(JSON.stringify({ joinedMarkets: summary.status.joinedMarkets, members: summary.status.members, last, spread: summary.spread, divergentMarkets: summary.divergentMarkets.slice(0, 10), gainsFieldVsPeers: summary.gainsFieldVsPeers, divergentDetail: summary.divergentDetail, joinedSample: summary.joinedSample, gainsInputAgeMs: summary.gainsInputAgeMs, rejectedReasons: summary.rejectedReasons, exclusions: summary.exclusions }, null, 2));

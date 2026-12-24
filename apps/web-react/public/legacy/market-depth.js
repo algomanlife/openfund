@@ -210,6 +210,10 @@
       }),
     );
   }
+  /* server time from the shared clock (gains-adapter.js): a wrong computer
+     clock must not hide a live book */
+  const now = () => window.OpenfundServerClock?.now() ?? Date.now();
+  const ahead = () => (window.OpenfundServerClock?.known() ? 2500 : 1000);
   function acceptBook(b) {
     if (
       !b ||
@@ -218,8 +222,8 @@
       Number(b.markPrice) <= 0 ||
       !Number.isFinite(b.timestamp) ||
       b.timestamp < lastBookTimestamp ||
-      b.timestamp > Date.now() + 1000 ||
-      Date.now() - b.timestamp > 15000 ||
+      b.timestamp > now() + ahead() ||
+      now() - b.timestamp > 15000 ||
       !Array.isArray(b.asks) ||
       !Array.isArray(b.bids)
     )
@@ -237,7 +241,7 @@
       return false;
     book = b;
     lastBookTimestamp = b.timestamp;
-    received = Date.now();
+    received = performance.now();
     attempts = 0;
     markStale(false);
     /* copy + the two source marks; image alts keep the sources accessible */
@@ -266,7 +270,7 @@
         valid(t.sizeUsd) &&
         ["long", "short"].includes(t.side) &&
         Number.isFinite(t.timestamp) &&
-        t.timestamp <= Date.now() + 1000 &&
+        t.timestamp <= now() + ahead() &&
         /^0x[0-9a-f]{64}$/i.test(t.txHash),
     );
     const all = snapshot ? validRows : validRows.concat(trades),
@@ -290,6 +294,7 @@
       const base = `${oracleApi}/markets/${encodeURIComponent(symbol)}`;
       try {
         const r = await fetch(base + "/book?levels=15", { signal: controller.signal });
+        window.OpenfundServerClock?.note(r);
         if (r.ok && g === generation) acceptBook(await r.json());
         if (tick % 2 === 1) {
           const t = await fetch(base + "/trades?limit=50", { signal: controller.signal });
@@ -400,6 +405,7 @@
       const base = `${root}/markets/${encodeURIComponent(symbol)}`;
       const read = (path) =>
         fetch(base + path, { signal: controller.signal }).then((r) => {
+          if (root === oracleApi) window.OpenfundServerClock?.note(r);
           if (!r.ok) throw Object.assign(Error(), { status: r.status });
           return r.json();
         });
@@ -426,7 +432,7 @@
   $("book-group")?.addEventListener("change", renderBook);
   const stale = setInterval(() => {
     if (!book) return;
-    const age = Date.now() - received;
+    const age = performance.now() - received;
     if (age > DROP_MS) {
       book = null;
       markStale(false);

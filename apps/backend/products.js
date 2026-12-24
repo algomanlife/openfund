@@ -283,9 +283,9 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
       res.json(
         await portfolio.upsertNote(
           req.scope.userId,
-          req.body.tradeKey,
-          req.body.notes,
-          req.body.tags,
+          req.body?.tradeKey,
+          req.body?.notes,
+          req.body?.tags,
           req.scope.account?.account_type === 'challenge' ? req.scope.tradingAccountId : null,
         ),
       );
@@ -388,7 +388,7 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
-        const row = await writeEntry(client, req.scope, req.body);
+        const row = await writeEntry(client, req.scope, req.body ?? {});
         await client.query("COMMIT");
         res.json(row);
       } catch (e) {
@@ -403,10 +403,10 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
     "/journal/import",
     wrap(async (req, res) => {
       if (
-        req.body.format !== "openfund-journal-v1" ||
-        req.body.product !== req.scope.product ||
-        req.body.accountRef !== req.scope.accountRef ||
-        !Array.isArray(req.body.entries) ||
+        req.body?.format !== "openfund-journal-v1" ||
+        req.body?.product !== req.scope.product ||
+        req.body?.accountRef !== req.scope.accountRef ||
+        !Array.isArray(req.body?.entries) ||
         req.body.entries.length > 50
       )
         throw fail(400, "invalid_import_scope_or_size");
@@ -449,7 +449,7 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
     res.json(row?.preferences || {range:'All',layout:'comfortable',hidden:[]});
   }));
   router.put('/preferences',wrap(async(req,res)=>{
-    const {range,layout,hidden=[]}=req.body;
+    const {range,layout,hidden=[]}=req.body??{};
     if (!['7D','30D','90D','YTD','All'].includes(range) || !['comfortable','compact'].includes(layout) || !Array.isArray(hidden) || hidden.length>20 || hidden.some(x=>typeof x!=='string' || x.length>60)) throw fail(400,'invalid_preferences');
     await pool.query(`INSERT INTO journal_preferences(user_id,product,account_ref,preferences) VALUES ($1,$2,$3,$4)
       ON CONFLICT(user_id,product,account_ref) DO UPDATE SET preferences=excluded.preferences,updated_at=now()`,[...scoped(req.scope),JSON.stringify({range,layout,hidden})]);

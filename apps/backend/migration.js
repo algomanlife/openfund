@@ -63,6 +63,16 @@ export async function migrationSettings(q) {
 }
 
 /** The live checklist the trader sees while uploading. */
+/** A payout transaction counts as used while it is live evidence of a request
+ *  that is open or approved. Removed evidence and rejected or withdrawn
+ *  requests free it again. */
+async function txInUse(q, chainId, hash) {
+  const { rowCount } = await q.query(
+    `SELECT 1 FROM migration_evidence e JOIN migration_requests r ON r.id=e.request_id
+      WHERE e.tx_hash=$1 AND e.chain_id=$2 AND e.deleted_at IS NULL AND r.status NOT IN ('withdrawn','rejected') LIMIT 1`, [hash, chainId])
+  return rowCount > 0
+}
+
 export function checklist(evidence, settings, now = Date.now()) {
   const live = evidence.filter(e => !e.deleted_at)
   const since = new Date(now); since.setUTCMonth(since.getUTCMonth() - settings.windowMonths)
@@ -207,13 +217,24 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
       if (!/^0x[0-9a-f]{64}$/.test(hash)) throw fail(400, 'invalid_tx_hash')
       if (!Number.isInteger(Number(b.chainId)) || Number(b.chainId) < 1 || Number(b.chainId) > 2_147_483_647) throw fail(400, 'invalid_chain')
       if (!payoutDate) throw fail(400, 'invalid_date')
-      const { rows: [dup] } = await pool.query('SELECT 1 FROM migration_evidence e JOIN migration_requests r ON r.id=e.request_id WHERE e.tx_hash=$1 AND r.status <> $2', [hash, 'withdrawn'])
-      if (dup) throw fail(409, 'tx_already_used')
+      if (await txInUse(pool, Number(b.chainId), hash)) throw fail(409, 'tx_already_used')
       fields = { chain_id: Number(b.chainId), tx_hash: hash, verification: JSON.stringify(await verifyTx({ chainId: Number(b.chainId), txHash: hash })) }
     } else throw fail(400, 'invalid_kind')
     const cols = { request_id: r.id, kind: b.kind, payout_date: payoutDate, amount_usd: amount, note: typeof b.note === 'string' ? b.note.slice(0, 500) : null, ...fields }
     const names = Object.keys(cols)
-    const { rows: [e] } = await pool.query(`INSERT INTO migration_evidence (${names.join(',')}) VALUES (${names.map((_, i) => '$' + (i + 1)).join(',')}) RETURNING *`, Object.values(cols))
+    const client = await pool.connect()
+    let e
+    try {
+      await client.query('BEGIN')
+      if (fields.tx_hash) {
+        /* one transaction proves one payout: parallel adds wait here, then the
+           check runs again on what the other one stored */
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`migration_tx:${fields.chain_id}:${fields.tx_hash}`])
+        if (await txInUse(client, fields.chain_id, fields.tx_hash)) throw fail(409, 'tx_already_used')
+      }
+      e = (await client.query(`INSERT INTO migration_evidence (${names.join(',')}) VALUES (${names.map((_, i) => '$' + (i + 1)).join(',')}) RETURNING *`, Object.values(cols))).rows[0]
+      await client.query('COMMIT')
+    } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error } finally { client.release() }
     await event(pool, r.id, `user:${req.user.user_id}`, 'evidence_added', { evidenceId: e.id, kind: e.kind })
     res.status(201).json({ evidence: publicEvidence(e) })
   }))
@@ -308,12 +329,16 @@ export function migrationAdminRoutes({ pool, storage, audit }) {
     const { rows: [r] } = await pool.query(`SELECT r.*, f.name AS firm, u.wallet_address FROM migration_requests r JOIN migration_firms f ON f.id=r.firm_id
       JOIN openfund_users u ON u.id=r.user_id WHERE r.id=$1`, [req.params.id])
     if (!r) throw fail(404, 'request_not_found')
-    const evidence = (await pool.query('SELECT * FROM migration_evidence WHERE request_id=$1 ORDER BY created_at', [r.id])).rows
+    const evidence = (await pool.query(`SELECT e.*, (e.tx_hash IS NOT NULL AND EXISTS (SELECT 1 FROM migration_evidence o JOIN migration_requests x ON x.id=o.request_id
+        WHERE o.tx_hash=e.tx_hash AND o.chain_id=e.chain_id AND o.request_id<>e.request_id AND x.status='rejected')) AS rejected_before
+      FROM migration_evidence e WHERE e.request_id=$1 ORDER BY e.created_at`, [r.id])).rows
     const events = (await pool.query('SELECT actor, action, detail, created_at FROM migration_events WHERE request_id=$1 ORDER BY id', [r.id])).rows
     const { rows: [pass] } = await pool.query('SELECT * FROM migration_passes WHERE request_id=$1', [r.id])
     const settings = await migrationSettings(pool)
     res.set('Cache-Control', 'no-store').json({ request: r, checklist: checklist(evidence, settings), events, pass: pass ?? null,
       evidence: evidence.filter(e => !e.deleted_at).map(e => ({ ...publicEvidence(e),
+        /* the same transaction was evidence in a request that was rejected */
+        rejectedBefore: e.rejected_before,
         /* short-lived, download-only access for the reviewer */
         download: e.object_key && storage.configured ? storage.presign(e.object_key, { seconds: 300, filename: `${e.kind}-${e.id.slice(0, 8)}` }) : null })) })
   }))
@@ -348,7 +373,7 @@ export function migrationAdminRoutes({ pool, storage, audit }) {
       }
       await event(client, r.id, actor, decision === 'approve' ? 'approved' : 'rejected', { reason, passId: pass?.id ?? null, approvedMaxSizeUsd: pass?.max_size_usd ?? null })
       await client.query('COMMIT')
-      await audit?.(`migration_${decision}d`, r.user_id, req, { actor, reason, requestId: r.id, passId: pass?.id ?? null })
+      await audit?.(decision === 'approve' ? 'migration_approved' : 'migration_rejected', r.user_id, req, { actor, reason, requestId: r.id, passId: pass?.id ?? null })
     } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
     res.json({ ok: true, pass })
   }))

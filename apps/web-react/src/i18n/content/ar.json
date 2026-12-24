@@ -5452,5 +5452,21 @@
   "Views": "المشاهدات",
   "Likes": "الإعجابات",
   "Reposts": "إعادات النشر",
-  "Edited": "معدّل"
+  "Edited": "معدّل",
+  "Account state changed. Review the order again.": "تغيّرت حالة الحساب. راجع الأمر مرة أخرى.",
+  "Collateral above the maximum.": "الضمان أعلى من الحد الأقصى.",
+  "Delete this entry permanently?": "هل تريد حذف هذا الإدخال نهائيًا؟",
+  "Enter a valid Stop Loss price.": "أدخل سعر وقف خسارة صالحًا.",
+  "Enter a valid Take Profit price.": "أدخل سعر جني أرباح صالحًا.",
+  "Remove filter": "إزالة عامل التصفية",
+  "Separate the days with a semicolon, a space or a new line. Losing days count as negative numbers.": "افصل بين الأيام بفاصلة منقوطة أو مسافة أو سطر جديد. تُكتب الأيام الخاسرة بأرقام سالبة.",
+  "The import did not finish. Import the same file again; entries already imported are skipped.": "لم يكتمل الاستيراد. استورد الملف نفسه مرة أخرى؛ يتم تخطي الإدخالات المستوردة سابقًا.",
+  "The position size is outside the allowed range.": "حجم المركز خارج النطاق المسموح.",
+  "This challenge does not accept orders.": "هذا التحدي غير نشط، لذلك لا يقبل أوامر.",
+  "This number can be read two ways. Write it without a thousands separator, for example 1000 or 1.5.": "يمكن قراءة هذا الرقم بطريقتين. اكتبه من دون فاصل الآلاف، مثل 1000 أو 1.5.",
+  "This order is no longer pending.": "هذا الأمر لم يعد معلقًا.",
+  "This part is too small to close on its own. Close a larger part.": "هذا الجزء أصغر من أن يُغلق وحده. أغلق جزءًا أكبر.",
+  "This position is no longer open.": "هذا المركز لم يعد مفتوحًا.",
+  "This transaction failed on-chain and no funds were transferred. You can pay again.": "فشلت هذه المعاملة على البلوكتشين ولم تُحوَّل أي أموال. يمكنك الدفع مرة أخرى.",
+  "The price has changed. Refresh the page to see the new amount.": "تغيّر السعر. حدّث الصفحة لرؤية المبلغ الجديد."
 }

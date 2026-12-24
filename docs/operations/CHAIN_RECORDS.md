@@ -139,10 +139,18 @@ fund the recorder and they are sent.
 
 A record that keeps failing is retried with backoff (10 s doubling up to one
 hour) and marked `failed` after `CHAIN_RECORDS_MAX_ATTEMPTS` (default 20)
-attempts. To retry failed records after fixing the cause:
+attempts. Only the record that is being sent uses an attempt. When the RPC
+endpoint does not answer, no attempt is used and the whole worker waits (10 s
+doubling up to five minutes; `rpcPausedUntil` in `/chain/status`).
 
-```sql
-UPDATE chain_records SET status = 'pending', attempts = 0, next_attempt_at = now() WHERE status = 'failed';
+To put failed records back in the queue after fixing the cause, call the
+operator route with the admin credentials and the `X-Admin-Actor` header. It
+is written to the financial audit log. Without `ids` it takes every failed
+record:
+
+```text
+POST /admin/chain-records/requeue-failed
+{ "ids": [101, 102] }
 ```
 
 ## Rotating or revoking a recorder

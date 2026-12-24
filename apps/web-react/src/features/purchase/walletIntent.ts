@@ -15,6 +15,17 @@ export function acknowledged(response: { ok: boolean, data?: { orderId?: string,
   return response?.ok && response.data?.orderId === orderId && response.data.txHash?.toLowerCase() === hash.toLowerCase()
 }
 
+export interface WalletAttempt { tx_hash: string, chain_id: number, status: string, error_code: string | null }
+
+/** What the server knows about one broadcast transfer. Only a transaction that
+ *  reverted on-chain moved no money, so only `failed` allows another payment;
+ *  every other refusal, and silence, may mean the money has arrived. */
+export function broadcastState(attempts: WalletAttempt[], hash: string | null): 'failed' | 'confirmed' | 'unknown' {
+  const a = hash && attempts.find(x => x.tx_hash.toLowerCase() === hash.toLowerCase())
+  if (!a) return 'unknown'
+  return a.status === 'rejected' && a.error_code === 'tx_not_successful' ? 'failed' : a.status === 'confirmed' ? 'confirmed' : 'unknown'
+}
+
 /** Only the latest request of a mounted checkout may publish its response. */
 export function checkoutReads() {
   let generation = 0

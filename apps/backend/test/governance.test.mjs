@@ -101,6 +101,20 @@ test('an initial appointed council is labelled appointed, never elected; names a
   const named = c.seats.filter((s) => s.displayName), hidden = c.seats.filter((s) => s.nameWithheld)
   assert.equal(named.length, 5); assert.equal(hidden.length, 5); assert.ok(hidden.every((s) => s.displayName === null))
 })
+test('a term starts on its date and its predecessor leaves with an audit entry per seat', async () => {
+  const { seated } = await seatCouncil({ members: 2 })
+  const next = await gov.createTerm(mgmt, { label: 'Next term', startsAt: new Date(T + DAY), appointmentMethod: 'appointed' })
+  await rejects(gov.activateTerm(mgmt, next.id), 'term_not_started', 409)
+  assert.equal((await gov.council()).seatedCount, 2, 'the running council is untouched')
+  advance(2 * DAY)
+  await gov.activateTerm(mgmt, next.id)
+  assert.equal((await pool.query("SELECT count(*)::int n FROM gov_memberships WHERE status='active'")).rows[0].n, 0)
+  assert.equal((await pool.query("SELECT count(*)::int n FROM gov_audit_events WHERE event_type='membership.ended'")).rows[0].n, 2)
+  /* the same person can be appointed to the new council */
+  const seat = (await pool.query('SELECT id FROM gov_seats WHERE term_id=$1 AND constituency=$2 LIMIT 1', [next.id, seated[0].seat.constituency])).rows[0]
+  await gov.appoint(mgmt, { seatId: seat.id, userId: seated[0].id })
+  assert.equal((await gov.council()).seatedCount, 1)
+})
 test('appointment requires verified eligibility for that exact constituency', async () => {
   const { seats } = await seatCouncil({ members: 0 })
   const u = await newUser()
@@ -219,6 +233,21 @@ test('lifecycle: only valid transitions by the right role, history retained, dra
   assert.equal(d.revisions.length, 1)
   await assert.rejects(pool.query('UPDATE gov_proposal_history SET note=$1', ['tampered']), /append-only/)
   await assert.rejects(pool.query('DELETE FROM gov_proposal_history'), /append-only/)
+})
+test('every publication of a proposal keeps one immutable revision per distinct text', async () => {
+  const { id } = await newUser(), actor = await gov.actorFor(id)
+  const { ofpId } = await gov.createProposal(id, { title: 'Weekly status page', summary: 'First text of the summary.', category: 'documentation' })
+  const published = async () => (await pool.query(
+    `SELECT r.revision, r.snapshot->>'summary' AS summary FROM gov_proposal_revisions r JOIN gov_proposals p ON p.id=r.proposal_id WHERE p.ofp_id=$1 ORDER BY 1`, [ofpId])).rows.map((r) => `${r.revision}: ${r.summary}`)
+  const first = '1: First text of the summary.', second = '2: Second text of the summary.'
+  const steps = [[null, [first]], [null, [first]], ['Second text of the summary.', [first, second]], [null, [first, second]]]
+  for (const [i, [summary, expected]] of steps.entries()) {
+    if (i) await gov.transition(actor, ofpId, 'draft')
+    if (summary) await gov.updateProposal(id, ofpId, { summary })
+    const out = await gov.transition(actor, ofpId, 'discussion')
+    assert.equal(out.revision, expected.length, `publication ${i + 1}`)
+    assert.deepEqual(await published(), expected, `publication ${i + 1}`)
+  }
 })
 test('incomplete proposals cannot be submitted; edits are author-only and lock after submission', async () => {
   const author = await newUser(); const other = await newUser(); const a = await gov.actorFor(author.id)
@@ -459,6 +488,18 @@ test('recusals that make quorum unreachable leave the proposal unresolved instea
   const r = await finalize(s)
   assert.equal(r.outcome, 'unresolved')
   assert.equal((await gov.getProposal(s.ofp)).status, 'under_review')
+})
+
+test('a recusal outside the voting snapshot, or of a member whose vote is recorded, does not lower the count of voters', async () => {
+  const s = await openSession()
+  await vote(s.seated[0], s.ofp, 'approve')
+  const outsider = await newUser()
+  const { rows: [p] } = await pool.query('SELECT id FROM gov_proposals WHERE ofp_id=$1', [s.ofp])
+  for (const u of [outsider, s.seated[0], s.seated[1]]) await pool.query("INSERT INTO gov_conflicts (proposal_id, seat_id, user_id, reason, status) VALUES ($1,$2,$3,'recorded for the test','recused')", [p.id, s.seated[0].seat.id, u.id])
+  for (let i = 2; i < 9; i++) await vote(s.seated[i], s.ofp, 'approve')
+  const r = await finalize(s)
+  assert.equal(r.tally.recused, 1, 'only the seated member who did not vote')
+  assert.equal(r.outcome, 'approved')
 })
 
 /* ============ signed votes ============ */

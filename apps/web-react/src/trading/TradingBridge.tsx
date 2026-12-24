@@ -1,6 +1,7 @@
 import { currentLocale, pick } from '../i18n/locales'
 import { useEffect, useRef } from 'react'
 import { useSession, backendUrl } from '../session/useOpenfundSession'
+import { isTemporary, orderErrorText } from './orderErrors'
 
 /**
  * Server trading bridge — connects the legacy terminal to the Openfund
@@ -105,29 +106,10 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
       positionCount: state.positions.length, orderCount: state.orders.length
     }
 
-    /* server refusals of an order, for the preview and the submit */
-    const reasons: Record<string, string> = {
-      insufficient_margin: L('مارجین کافی نیست.', 'Insufficient margin.'),
-      leverage_exceeded: L('اهرم بیشتر از سقف بازار است.', 'Leverage exceeds the market limit.'),
-      market_closed: L('این بازار بسته است.', 'This market is closed.'),
-      stale_price: L('قیمت به‌روز نیست — دوباره تلاش کن.', 'Stale price — try again.'),
-      unknown_market: L('بازار نامعتبر است.', 'Unknown market.'),
-      sl_above_mark: L('استاپ‌لاس باید زیر قیمت مارک باشد.', 'Stop loss must be below the mark price.'),
-      sl_below_mark: L('استاپ‌لاس باید بالای قیمت مارک باشد.', 'Stop loss must be above the mark price.'),
-      tp_below_mark: L('تیک‌پرافیت باید بالای قیمت مارک باشد.', 'Take profit must be above the mark price.'),
-      tp_above_mark: L('تیک‌پرافیت باید زیر قیمت مارک باشد.', 'Take profit must be below the mark price.'),
-      margin_too_small: L('کولترال کمتر از حداقل است.', 'Collateral below the minimum.'),
-      target_above_mark: L('قیمت تریگر این سفارش باید برابر یا کمتر از قیمت مارک باشد.', 'The trigger price of this order must be at or below the mark price.'),
-      target_below_mark: L('قیمت تریگر این سفارش باید برابر یا بیشتر از قیمت مارک باشد.', 'The trigger price of this order must be at or above the mark price.'),
-      target_price_required: L('قیمت تریگر لازم است.', 'Trigger price required.'),
-      lots_unavailable: L('برای این بازار لاتیج تعریف نشده است.', 'No lot is defined for this market.'),
-      below_lot_min: L('لاتیج کمتر از حداقل است.', 'Lotage below the minimum.'),
-      off_lot_step: L('لاتیج باید مضربی از گام لات باشد.', 'Lotage must be a multiple of the lot step.'),
-      invalid_lots: L('لاتیج نامعتبر است.', 'Enter a valid lotage.'),
-      quantity_precision: L('اندازهٔ نماد بیش از دقت مجاز رقم اعشار دارد.', 'The quantity has more decimals than this market allows.'),
-      invalid_order_size: L('اندازهٔ سفارش نامعتبر است.', 'Invalid order size.'),
-      instrument_minimum_size: L('اندازهٔ سفارش کمتر از حداقل این بازار است.', 'The order is below this market\'s minimum size.'),
-      funded_agreement_required: L('پیش از اولین معامله در حساب فاندشده، توافق‌نامهٔ معامله‌گر فاندشده را از پنل حساب کاربری با کیف پولت امضا کن.', 'Before the first trade on a funded account, sign the funded-trader agreement with your wallet in your account panel.')
+    /* a refused request as an error the terminal can show as it is */
+    const refusal = async (res: Response) => {
+      const data = await res.json().catch(() => null)
+      return Object.assign(new Error(orderErrorText(data?.error, L, res.status)), { code: data?.error ?? null, temporary: isTemporary(data?.error, res.status) })
     }
 
     /* ---------- adapter for terminal.js ---------- */
@@ -203,7 +185,8 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
       },
       async previewAsync(req: any) {
         const res=await postRaw('/trading/preview',{market:req.market,side:req.side,order_type:req.type,...orderSize(req),leverage:req.leverage,target_price:req.type==='market'?null:req.price,sl:req.sl??null,tp:req.tp??null});
-        const data=await res.json(); if(!res.ok)throw new Error(reasons[data.error] || data.error || 'Preview unavailable');return data
+        if (!res.ok) throw await refusal(res)
+        return res.json()
       },
       async submitAsync(req: any) {
         if (stopped || !provider.canTrade) return { ok:false, errors:provider.validate(req) }
@@ -222,7 +205,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
         /* a recorded rejection is final: the next confirmation is a new order. Any
            other failure keeps the key, so an unconfirmed order is never sent twice. */
         if (data?.order?.status === 'rejected') delete req.clientId
-        return { ok: false, errors: [reasons[data?.error] || data?.error || L('خطای سرور.', 'Server error.')] }
+        return { ok: false, errors: [orderErrorText(data?.error, L, res.status)] }
       },
       async closePosition(id: string, fraction = 1) {
         const intent = 'of-close:' + JSON.stringify([...closeScope, id, Number(fraction)])
@@ -239,10 +222,7 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
           pendingCloses.delete(intent)
           try { window.sessionStorage.removeItem(intent) } catch { /* storage unavailable */ }
         }
-        if (!res.ok) {
-          const data = await res.json().catch(() => null)
-          throw new Error(data?.error || `HTTP ${res.status}`)
-        }
+        if (!res.ok) throw await refusal(res)
         await refresh()
       },
       async cancelOrder(id: string) { await post(`/trading/orders/${id}/cancel`, {}); await refresh() },
@@ -250,22 +230,16 @@ export function TradingBridge({ pricing, accountId }: { pricing?: Record<string,
         const res = await postRaw(`/trading/positions/${id}/protection`, { sl, tp })
         const data = await res.json().catch(() => null)
         if (res.ok) { await refresh(); return { ok: true } }
-        const map: Record<string, string> = {
-          sl_above_mark: L('استاپ‌لاس باید زیر قیمت مارک باشد.', 'SL must be below the mark.'),
-          sl_below_mark: L('استاپ‌لاس باید بالای قیمت مارک باشد.', 'SL must be above the mark.'),
-          tp_below_mark: L('تیک‌پرافیت باید بالای قیمت مارک باشد.', 'TP must be above the mark.'),
-          tp_above_mark: L('تیک‌پرافیت باید زیر قیمت مارک باشد.', 'TP must be below the mark.')
-        }
-        return { ok: false, errors: [map[data?.error] || data?.error] }
+        return { ok: false, errors: [orderErrorText(data?.error, L, res.status)] }
       }
     }
 
-    const post = async (path: string, body: any, key?: string) => { const res = await postRaw(path, body, key); if (!res.ok) { const data = await res.json().catch(() => null); throw new Error(data?.error || `HTTP ${res.status}`) } }
+    const post = async (path: string, body: any, key?: string) => { const res = await postRaw(path, body, key); if (!res.ok) throw await refusal(res) }
     const postRaw = (path: string, body: any, key?: string) => {
-      if (stopped) throw new Error('Account context changed. Review the order again.')
+      if (stopped) throw new Error(L('وضعیت حساب تغییر کرده است؛ سفارش را دوباره بررسی کنید.', 'Account state changed. Review the order again.'))
       return fetch(BACKEND + scopedPath(path), {
         method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', ...(key ? {'Idempotency-Key':key} : {}) }, body: JSON.stringify({ ...body, product:'prop', ...(accountId ? {accountId} : {}) })
-      })
+      }).catch(() => { throw Object.assign(new Error(L('سرور اوپن‌فاند در دسترس نیست. اتصالت را بررسی کن و دوباره تلاش کن.', 'The Openfund server is unreachable. Check your connection and try again.')), { code: null, temporary: true }) })
     }
 
     async function refresh() {

@@ -13,6 +13,15 @@ export const D = v => new Dx(v ?? 0)
 export const cents = v => D(v).toDecimalPlaces(2, Dx.ROUND_HALF_UP)
 export const usd = v => cents(v).toFixed(2)
 
+/** A plain decimal: digits with an optional point. No comma, exponent, NaN or blank. */
+export const isPlainDecimal = v => (typeof v === 'string' || (typeof v === 'number' && Number.isFinite(v))) && /^\d{1,15}(\.\d{1,18})?$/.test(String(v))
+/** Positive USD amount from a request body, at most two decimals; anything else is a 400. */
+export function parseMoney(v) {
+  const d = isPlainDecimal(v) ? D(v) : null
+  if (!d || d.lte(0) || d.decimalPlaces() > 2) throw Object.assign(new Error('invalid_amount'), { status: 400 })
+  return d
+}
+
 /* ------------------------------------------------------------------ */
 /* Ambassador referral commission                                      */
 /* ------------------------------------------------------------------ */

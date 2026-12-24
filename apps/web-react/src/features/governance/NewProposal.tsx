@@ -8,13 +8,15 @@ import { CATEGORY_LABEL, DELEGATED_CATEGORIES, RESERVED_CATEGORIES, errorMessage
 import './governance.css'
 import DirArrow from '../../ui/DirArrow'
 
+const EMPTY = { title: '', summary: '', description: '', category: 'product_priority', classification: 'binding', expectedBenefits: '', risks: '', resourceRequirements: '', technicalImplications: '', githubIssue: '' }
+
 export default function NewProposal() {
   const locale = useInformationLocale()
   const ui = useUiLocale()
   const nav = useNavigate()
   const { status } = useOpenfundSession()
   const t = (en: string, fa: string) => text(en, fa)[locale]
-  const [f, setF] = useState({ title: '', summary: '', description: '', category: 'product_priority', classification: 'binding', expectedBenefits: '', risks: '', resourceRequirements: '', technicalImplications: '', githubIssue: '' })
+  const [f, setF] = useState(EMPTY)
   const [err, setErr] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const reserved = isReservedCategory(f.category)
@@ -24,8 +26,10 @@ export default function NewProposal() {
     setBusy(true); setErr(null)
     const body: Record<string, string> = { ...f, classification: reserved ? 'advisory' : f.classification }
     for (const k of Object.keys(body)) if (!body[k]) delete body[k]
-    const r = await governanceFetch<{ ofpId: string }>('/proposals', { method: 'POST', body: JSON.stringify(body) })
-    setBusy(false)
+    let r: Awaited<ReturnType<typeof governanceFetch<{ ofpId: string }>>>
+    try { r = await governanceFetch<{ ofpId: string }>('/proposals', { method: 'POST', body: JSON.stringify(body) }) }
+    catch { setErr('offline'); return }
+    finally { setBusy(false) }
     if (!r.ok) { setErr(r.data?.error ?? 'error'); return }
     nav(`/${ui}/governance/proposals/${r.data.ofpId}`)
   }
@@ -54,7 +58,7 @@ export default function NewProposal() {
             <label>{t('Technical implications', 'پیامدهای فنی')}<textarea className="uk-textarea" value={f.technicalImplications} onChange={set('technicalImplications')} rows={3} /></label>
             <label>{t('Resource requirements', 'منابع موردنیاز')}<textarea className="uk-textarea" value={f.resourceRequirements} onChange={set('resourceRequirements')} rows={3} /></label>
             <label>{t('Related GitHub issue (https)', 'ایشوی گیت‌هاب (https)')}<input className="uk-input" value={f.githubIssue} onChange={set('githubIssue')} inputMode="url" dir="ltr" /></label>
-            {err && <p className="gv-error" role="alert">{errorMessage(err, locale)}</p>}
+            {err && <p className="gv-error" role="alert">{err === 'offline' ? t('The Openfund server is unreachable. Check your connection and try again.', 'سرور اوپن‌فاند در دسترس نیست. اتصالت را بررسی کن و دوباره تلاش کن.') : errorMessage(err, locale)}</p>}
             <button className="uk-button uk-button-default gv-btn" type="submit" disabled={busy}>{t('Create draft', 'ایجاد پیش‌نویس')}</button>
           </form>}
     </div>

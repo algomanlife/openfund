@@ -601,9 +601,25 @@ export const CHAIN_LINK_TTL_HOURS = 24
  *  record; SL/TP cards match a `modify` record with the same levels, each
  *  record used once. Nothing is linked before the record has a tx hash. */
 export async function relayChainLinks(pool, { chain = chainRecordsConfig(), limit = 100 } = {}) {
+  let queued = 0
+  for (let after = '0'; ;) {
+    const page = await relayChainLinkPage(pool, { chain, limit, after })
+    queued += page.queued
+    if (page.last === null) return queued
+    after = page.last
+  }
+}
+
+/** One page of cards that have a result (or are too old). Cards that still
+ *  wait for the chain are not read, so they cannot hold back newer ones. */
+async function relayChainLinkPage(pool, { chain, limit, after }) {
   const { rows } = await pool.query(
-    `SELECT id, user_id, chat_id, kind, position_id, payload, created_at < now() - make_interval(hours => $2) AS stale
-       FROM telegram_outbox WHERE chain_link = 'waiting' ORDER BY id LIMIT $1`, [limit, CHAIN_LINK_TTL_HOURS])
+    `SELECT * FROM (
+       SELECT o.id, o.user_id, o.chat_id, o.kind, o.position_id, o.payload, o.created_at < now() - make_interval(hours => $2) AS stale
+         FROM telegram_outbox o WHERE o.chain_link = 'waiting' AND o.id > $3::bigint) w
+      WHERE w.stale OR EXISTS (SELECT 1 FROM chain_records r WHERE r.kind = 'trade' AND r.position_id = w.position_id
+              AND r.payload->>'action' = CASE WHEN w.kind = 'opened' THEN 'open' ELSE 'modify' END AND r.status IN ('confirmed', 'failed'))
+      ORDER BY w.id LIMIT $1`, [limit, CHAIN_LINK_TTL_HOURS, after])
   let queued = 0
   for (const row of rows) {
     const { rows: records } = await pool.query(
@@ -630,7 +646,7 @@ export async function relayChainLinks(pool, { chain = chainRecordsConfig(), limi
       await pool.query(`UPDATE telegram_outbox SET chain_link = 'expired' WHERE id = $1`, [row.id])
     }
   }
-  return queued
+  return { queued, last: rows.length === limit ? rows.at(-1).id : null }
 }
 
 /** Buttons under a trade card: the Arbiscan record (once confirmed) and the
@@ -697,29 +713,37 @@ async function deliver(pool, api, row, { origin, log }) {
 
 export async function sendDue(pool, api, { batch = 25, chatId = null, log = console, origin = publicOrigin() } = {}) {
   await pool.query(`UPDATE telegram_outbox SET status='pending', lease_until=NULL WHERE status='sending' AND lease_until < now()`)
-  const { rows } = await pool.query(
+  /* each row is claimed directly before it is sent, so a slow send never uses
+     up the lease of the rows behind it */
+  const served = [] /* chats of this pass: one message each */
+  const claimNext = async () => (await pool.query(
     `UPDATE telegram_outbox o SET status='sending', lease_until=now() + interval '60 seconds', attempts=o.attempts + 1
       WHERE o.id IN (
         SELECT id FROM (
           SELECT DISTINCT ON (p.chat_id) p.id, p.chat_id FROM telegram_outbox p
-           WHERE p.status='pending' AND p.next_attempt_at <= now() AND ($2::bigint IS NULL OR p.chat_id = $2)
+           WHERE p.status='pending' AND p.next_attempt_at <= now() AND ($1::bigint IS NULL OR p.chat_id = $1) AND NOT (p.chat_id = ANY($2::bigint[]))
            ORDER BY p.chat_id, p.id) s
          WHERE NOT EXISTS (SELECT 1 FROM telegram_outbox x WHERE x.chat_id = s.chat_id
                              AND (x.status = 'sending' OR (x.status = 'sent' AND x.sent_at > now() - interval '1 second')))
-         ORDER BY id LIMIT $1)
+         ORDER BY id LIMIT 1)
         AND o.status='pending'
-      RETURNING o.id, o.chat_id, o.kind, o.body, o.attempts, o.payload_kind, o.payload`, [batch, chatId])
+      RETURNING o.id, o.chat_id, o.kind, o.body, o.attempts, o.payload_kind, o.payload`, [chatId, served])).rows[0]
+  /* a result is written only while the row still belongs to this claim */
+  const own = `status='sending' AND attempts=`
   const results = { sent: 0, retried: 0, failed: 0, dropped: 0 }
-  for (const row of rows) {
+  for (let n = 0; n < batch; n++) {
+    const row = await claimNext()
+    if (!row) break
+    served.push(row.chat_id)
     const r = await deliver(pool, api, row, { origin, log })
     if (r.wait) {
       /* an edit waits for its message without spending an attempt */
       await pool.query(`UPDATE telegram_outbox SET status='pending', lease_until=NULL, attempts=attempts - 1,
-          next_attempt_at=now() + make_interval(secs => $2) WHERE id=$1`, [row.id, r.wait])
+          next_attempt_at=now() + make_interval(secs => $2) WHERE id=$1 AND ${own}$3`, [row.id, r.wait, row.attempts])
       continue
     }
     if (r.skip) {
-      await pool.query(`UPDATE telegram_outbox SET status='dropped', lease_until=NULL WHERE id=$1`, [row.id])
+      await pool.query(`UPDATE telegram_outbox SET status='dropped', lease_until=NULL WHERE id=$1 AND ${own}$2`, [row.id, row.attempts])
       results.dropped++
       continue
     }
@@ -734,23 +758,23 @@ export async function sendDue(pool, api, { batch = 25, chatId = null, log = cons
     if (r.ok) {
       const messageId = Number(r.result?.message_id)
       await pool.query(`UPDATE telegram_outbox SET status='sent', sent_at=now(), lease_until=NULL, last_error=NULL,
-          message_id=coalesce($2, message_id) WHERE id=$1`, [row.id, Number.isSafeInteger(messageId) ? messageId : null])
+          message_id=coalesce($2, message_id) WHERE id=$1 AND (status='pending' OR ${own}$3)`, [row.id, Number.isSafeInteger(messageId) ? messageId : null, row.attempts])
       results.sent++
     } else if (r.status === 429) {
       const wait = Math.min(Math.max(r.retryAfter || 5, 1), 3600)
       await pool.query(`UPDATE telegram_outbox SET status=CASE WHEN attempts >= 30 THEN 'failed' ELSE 'pending' END, lease_until=NULL,
-          next_attempt_at=now() + make_interval(secs => $2), last_error='rate_limited' WHERE id=$1`, [row.id, wait])
+          next_attempt_at=now() + make_interval(secs => $2), last_error='rate_limited' WHERE id=$1 AND ${own}$3`, [row.id, wait, row.attempts])
       results.retried++
     } else if (isGone(r)) {
       await stopChat(pool, row.chat_id)
       results.dropped++
     } else if (r.status >= 400 && r.status < 500) {
-      await pool.query(`UPDATE telegram_outbox SET status='failed', lease_until=NULL, last_error=$2 WHERE id=$1`, [row.id, failureText(r)])
+      await pool.query(`UPDATE telegram_outbox SET status='failed', lease_until=NULL, last_error=$2 WHERE id=$1 AND ${own}$3`, [row.id, failureText(r), row.attempts])
       results.failed++
     } else {
       const final = row.attempts >= MAX_ATTEMPTS
-      await pool.query(`UPDATE telegram_outbox SET status=$2, lease_until=NULL, next_attempt_at=now() + make_interval(secs => $3), last_error=$4 WHERE id=$1`,
-        [row.id, final ? 'failed' : 'pending', retryDelaySeconds(row.attempts), failureText(r)])
+      await pool.query(`UPDATE telegram_outbox SET status=$2, lease_until=NULL, next_attempt_at=now() + make_interval(secs => $3), last_error=$4 WHERE id=$1 AND ${own}$5`,
+        [row.id, final ? 'failed' : 'pending', retryDelaySeconds(row.attempts), failureText(r), row.attempts])
       results[final ? 'failed' : 'retried']++
     }
   }
