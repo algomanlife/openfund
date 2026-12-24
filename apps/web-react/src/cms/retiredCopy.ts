@@ -1,7 +1,8 @@
 /* Retired editorial defaults (ADR 0059: prices come from Open Oracle;
  * ADR 0060: Apache-2.0 license; ADR 0061: final leverage ceilings; ADR 0062: request-based Free Trial;
  * ADR 0065: no KYC; owner decision 2026-11-30: purchases open, payouts not enabled;
- * ADR 0080: dYdX and Lighter join Open Oracle as price sources).
+ * ADR 0080: dYdX and Lighter join Open Oracle as price sources;
+ * owner plan 2026-12-24: the 2027 roadmap replaces the one-year plan in the whitepaper).
  *
  * Directus rows seeded from an earlier default keep that text until an
  * editor changes it, and seeds never overwrite editor values. A published
@@ -1671,6 +1672,102 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   [
     "Open Oracle، سرویس قیمت اختصاصی اوپن‌فاند، قیمت‌های Gains، Hyperliquid و GMX را برای هر بازار به یک قیمت ترکیبی تبدیل می‌کند و از سرورهای ما پخش می‌کند؛ مشخصات بازار را Gains Network تأمین می‌کند. Vela نمودار را نمایش می‌دهد. قیمت بازار، مدرک اجرای سفارش آن‌چین نیست.",
     "Open Oracle، سرویس قیمت اختصاصی اوپن‌فاند، قیمت‌های Gains، Hyperliquid، GMX، dYdX و Lighter را برای هر بازار به یک قیمت ترکیبی تبدیل می‌کند و از سرورهای ما پخش می‌کند؛ مشخصات بازار را Gains Network تأمین می‌کند. Vela نمودار را نمایش می‌دهد. قیمت بازار، مدرک اجرای سفارش آن‌چین نیست."
+  ],
+  [
+    "One-year product roadmap",
+    "The 2027 roadmap"
+  ],
+  [
+    "نقشهٔ راه یک‌سالهٔ محصول",
+    "نقشهٔ راه ۲۰۲۷"
+  ],
+  [
+    "Four planning quarters for the prop firm, its technology and financial operations.",
+    "What we aim to deliver in each quarter of 2027."
+  ],
+  [
+    "چهار سه‌ماهه برای برنامه‌ریزی شرکت پراپ، فناوری و عملیات مالی آن.",
+    "آنچه می‌خواهیم در هر سه‌ماههٔ ۲۰۲۷ تحویل بدهیم."
+  ],
+  [
+    "Q1 · 2026-11-15 – 2027-02-14",
+    "Q1 · 2027-01-01 – 2027-03-31"
+  ],
+  [
+    "Foundation and stabilization",
+    "Finish and launch"
+  ],
+  [
+    "زیرساخت و تثبیت",
+    "تکمیل و انتشار"
+  ],
+  [
+    "Stabilize the web terminal and Open Trade. Verify funded activation, manual payouts, IB accounting, treasury reconciliation and regional recovery. Target approximately 2,000 registered users by early 2027. Design privacy-preserving commitments for funded trading records.",
+    "Complete the platform and check it with real wallets and devices. Publish the apps on Google Play and the App Store. Release the first stable version, 1.0.0, with its full source code."
+  ],
+  [
+    "ترمینال وب و Open Trade را پایدار کنیم. فعال‌سازی حساب فاندد، پرداخت‌های دستی، حسابداری IB، تطبیق خزانه و بازیابی منطقه‌ای را راستی‌آزمایی کنیم. هدف اوایل ۲۰۲۷ حدود ۲٬۰۰۰ کاربر ثبت‌نام‌شده است. برای سوابق معاملات فاندد، سازوکار ثبت تعهد رمزنگاری‌شده با حفظ حریم خصوصی طراحی کنیم.",
+    "تکمیل پلتفرم و بررسی آن با کیف پول و دستگاه واقعی. انتشار اپلیکیشن‌ها در گوگل‌پلی و اپ‌استور. انتشار اولین نسخهٔ پایدار، ۱.۰.۰، با تمام کد منبع."
+  ],
+  [
+    "Q2 · 2027-02-15 – 2027-05-14",
+    "Q2 · 2027-04-01 – 2027-06-30"
+  ],
+  [
+    "Growth and operational maturity",
+    "Grow with traders"
+  ],
+  [
+    "رشد و بلوغ عملیاتی",
+    "رشد با معامله‌گران"
+  ],
+  [
+    "Expand referral and ambassador programs, build measurable acquisition funnels and improve funded analytics, payout reconciliation and support service levels.",
+    "Reach 1,000 active traders in challenges, a target and not today’s number. Hold round two of the Openfund Premium League. Start work with ambassadors and verified coaches."
+  ],
+  [
+    "برنامه‌های معرفی و سفیران را گسترش دهیم، مراحل جذب را قابل‌اندازه‌گیری کنیم و تحلیل حساب فاندد، تطبیق پرداخت و سطح خدمات پشتیبانی را بهبود دهیم.",
+    "رسیدن به ۱۰۰۰ معامله‌گر فعال در چلنج‌ها؛ این هدف است، نه آمار امروز. برگزاری راند دوم لیگ برتر اوپن‌فاند. شروع همکاری با سفیرها و کوچ‌های تأییدشده."
+  ],
+  [
+    "Q3 · 2027-05-15 – 2027-08-14",
+    "Q3 · 2027-07-01 – 2027-09-30"
+  ],
+  [
+    "Platform expansion",
+    "Your platform, our challenge"
+  ],
+  [
+    "گسترش پلتفرم",
+    "پلتفرم خودت، چلنج ما"
+  ],
+  [
+    "Extend the professional web and desktop tools, improve treasury risk controls and investigate MetaTrader and cTrader licensing and integration requirements.",
+    "Add cTrader and MetaTrader to the supported platforms, under the same published rules. Both need a licence and technical access from the platform’s maker."
+  ],
+  [
+    "ابزارهای حرفه‌ای وب و دسکتاپ را توسعه دهیم، کنترل ریسک خزانه را تقویت کنیم و الزامات مجوز و یکپارچه‌سازی MetaTrader و cTrader را بررسی کنیم.",
+    "اضافه‌کردن سی‌تریدر و متاتریدر به پلتفرم‌ها، با همان قوانین منتشرشده. هر دو به مجوز و دسترسی فنی از سازندهٔ پلتفرم نیاز دارند."
+  ],
+  [
+    "Q4 · 2027-08-15 – 2027-11-14",
+    "Q4 · 2027-10-01 – 2027-12-31"
+  ],
+  [
+    "Scaling and ecosystem maturity",
+    "Toward the real market"
+  ],
+  [
+    "مقیاس‌پذیری و بلوغ اکوسیستم",
+    "به سوی بازار واقعی"
+  ],
+  [
+    "Scale proven acquisition channels, reserve reporting, recovery, audits and web–desktop interoperability. Third-party connectivity and real-market pilots depend on licensing, security and explicit authorization.",
+    "Pilot the copying of proven traders with Openfund’s own capital, only after the capital, risk and approval gates are passed. Have the smart contracts audited from outside. Open the new sources of income one by one."
+  ],
+  [
+    "کانال‌های جذب اعتبارسنجی‌شده، گزارش ذخایر، بازیابی، حسابرسی و هماهنگی وب و دسکتاپ را گسترش دهیم. اتصال به پلتفرم‌های بیرونی و پایلوت بازار واقعی به مجوز، امنیت و تأیید صریح وابسته‌اند.",
+    "اجرای آزمایشی کپی معامله‌گران اثبات‌شده با سرمایهٔ خود اوپن‌فاند، فقط بعد از عبور از دروازه‌های سرمایه، ریسک و تأیید. ممیزی مستقل قراردادهای هوشمند. بازکردن منابع درآمد جدید، یکی‌یکی."
   ],
 ])
 

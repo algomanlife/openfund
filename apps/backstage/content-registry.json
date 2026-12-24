@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5889,
+    "uniqueRecords": 5951,
     "mappedCalls": 2584,
     "exceptions": 74,
     "validationFindings": 0,
@@ -1430,7 +1430,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 161,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1975,26 +1975,6 @@
           "line": 196,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.0163f059e431785f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "گسترش پلتفرم",
-      "en": "Platform expansion",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 27,
-          "page": "roadmap",
-          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -4967,8 +4947,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 22,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 24,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5553,6 +5533,26 @@
       ]
     },
     {
+      "key": "react.07dfa4ed3af02df5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رابط پایدار و نسخه‌دار برای توسعه‌دهندگان",
+      "en": "A stable, versioned interface for developers",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 77,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.081b668b0cbbf50f",
       "namespace": "react",
       "area": "Website",
@@ -6092,6 +6092,26 @@
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.09038c86dfaa4214",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک داشبورد برای حساب‌های تو در همهٔ پلتفرم‌ها",
+      "en": "One dashboard for your accounts on every platform",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 75,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -7023,6 +7043,26 @@
       ]
     },
     {
+      "key": "react.0af90acd4f8c7381",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ممیزی مستقل قراردادهای هوشمند",
+      "en": "An outside audit of the smart contracts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 93,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0af914aae6c619d6",
       "namespace": "react",
       "area": "Global Content",
@@ -7129,7 +7169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 155,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7518,6 +7558,26 @@
       ]
     },
     {
+      "key": "react.0c4ed7aee18b8f28",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "راند دوم لیگ برتر اوپن‌فاند",
+      "en": "Openfund Premium League, round two",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 49,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.0c56e058dde1e3d0",
       "namespace": "react",
       "area": "Website",
@@ -7590,7 +7650,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 154,
+          "line": 153,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7720,26 +7780,6 @@
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 91,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.0cb81f720957c4dc",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "بررسی شرایط تجاری و دسترسی فنی با ارائه‌دهندهٔ هر پلتفرم.",
-      "en": "Commercial terms and technical access verified with each platform provider.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 32,
-          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -8473,6 +8513,26 @@
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.0e60d52e319b3aba",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همین انتخاب برای کسانی که با متاتریدر کار می‌کنند، با همان هدف سود و حد ضرر.",
+      "en": "The same choice for traders who work with MetaTrader, with the same targets and loss limits.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 72,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -9489,6 +9549,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.108c026493e6f84c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ژانویه تا مارس",
+      "en": "January to March",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 17,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -11112,26 +11192,6 @@
       ]
     },
     {
-      "key": "react.13b51edad99676d8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "زیرساخت و تثبیت",
-      "en": "Foundation and stabilization",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 7,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.13bfc33b8465f611",
       "namespace": "react",
       "area": "Website",
@@ -11264,7 +11324,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 153,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -11559,26 +11619,6 @@
       ]
     },
     {
-      "key": "react.1455ed49c36db80b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "کانال‌های جذب اعتبارسنجی‌شده، گزارش ذخایر، بازیابی، حسابرسی و هماهنگی وب و دسکتاپ را گسترش دهیم. اتصال به پلتفرم‌های بیرونی و پایلوت بازار واقعی به مجوز، امنیت و تأیید صریح وابسته‌اند.",
-      "en": "Scale proven acquisition channels, reserve reporting, recovery, audits and web–desktop interoperability. Third-party connectivity and real-market pilots depend on licensing, security and explicit authorization.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 38,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.14701f512cb6b49d",
       "namespace": "react",
       "area": "Website",
@@ -11711,8 +11751,8 @@
           "method": "bilingual-record"
         },
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 15,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 16,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11730,6 +11770,26 @@
           "page": "whitepaper",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.14ce26e37be98da5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تکمیل و انتشار",
+      "en": "Finish and launch",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 18,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -12216,33 +12276,6 @@
       ]
     },
     {
-      "key": "react.15c3896328df9baf",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "نقشهٔ راه یک‌سالهٔ محصول",
-      "en": "One-year product roadmap",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 103,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        },
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 20,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.15c82b77d203de1d",
       "namespace": "react",
       "area": "Website",
@@ -12397,6 +12430,26 @@
           "component": "apps/web-react/src/features/airdrop/Achievements.tsx",
           "line": 46,
           "page": "airdrop",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.1642942eff21dc4a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فصل اول لیگ برتر اوپن‌فاند ۴ ژانویه شروع می‌شود",
+      "en": "The first season of the Openfund Premium League starts on 4 January",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 32,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -14374,7 +14427,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 151,
+          "line": 150,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14456,6 +14509,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 58,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.1a8f29d12a1a6cd7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چلنج اوپن‌فاند را در سی‌تریدر انجام بده، با همان قوانین منتشرشده.",
+      "en": "Take an Openfund challenge in cTrader, under the same published rules.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 69,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -15204,7 +15277,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 146,
+          "line": 145,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16209,6 +16282,26 @@
       ]
     },
     {
+      "key": "react.1dc35ce1ef10c449",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اپلیکیشن در گوگل‌پلی و اپ‌استور",
+      "en": "Apps on Google Play and the App Store",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 25,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.1dd9e240c155c206",
       "namespace": "react",
       "area": "Website",
@@ -16589,6 +16682,26 @@
       ]
     },
     {
+      "key": "react.1ef980cc117b1e80",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "نقشهٔ راه ۲۰۲۷",
+      "en": "The 2027 roadmap",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 103,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1f062a0ae73d1aa8",
       "namespace": "react",
       "area": "Global Content",
@@ -16601,7 +16714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 147,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19359,6 +19472,26 @@
       ]
     },
     {
+      "key": "react.24236ca84763348c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کل پروژه در یک سند؛ از فصل نقشهٔ راه باز می‌شود.",
+      "en": "The whole project in one document, open at the roadmap chapter.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 23,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.242424161feb9134",
       "namespace": "react",
       "area": "Website",
@@ -19515,6 +19648,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.249b050c849ad842",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سی‌تریدر",
+      "en": "cTrader",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 68,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -20603,26 +20756,6 @@
       ]
     },
     {
-      "key": "react.26ef93a9d8717635",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سه‌ماههٔ",
-      "en": "Quarter",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 21,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.26fd2864e05690a0",
       "namespace": "react",
       "area": "Global Content",
@@ -21269,7 +21402,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 162,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21964,6 +22097,26 @@
       ]
     },
     {
+      "key": "react.29d93d85bd87020d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فصل دوم با قوانین و جدول عمومی، و با اصلاحاتی که از فصل اول یاد می‌گیریم.",
+      "en": "A second season with public rules and a public table, improved with what the first season teaches us.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 50,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.29da6bf1e0a3b737",
       "namespace": "react",
       "area": "Global Content",
@@ -22627,6 +22780,26 @@
           "component": "apps/web-react/src/features/migration/MigratePage.tsx",
           "line": 22,
           "page": "migration",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2ad98291cdd2f69f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازبینی متن سایت در هر هشت زبان توسط گویندگان بومی",
+      "en": "Native speakers review the site in all eight languages",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 55,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -23436,6 +23609,26 @@
       ]
     },
     {
+      "key": "react.2c5adf2b4d1775cd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در همین فصل",
+      "en": "Also in this quarter",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 18,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2c7900c0d837c5ce",
       "namespace": "react",
       "area": "Website",
@@ -23645,6 +23838,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 514,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2d07891196de08c5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازبین‌های مستقل قراردادهایی را که گواهی‌ها و معاملات را ثبت می‌کنند بررسی می‌کنند؛ پیش از هر تصمیمی برای خروج از شبکهٔ آزمایشی.",
+      "en": "Independent reviewers check the contracts that record certificates and trades, before any decision to leave the test network.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 94,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -23970,7 +24183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 120,
+          "line": 119,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24074,6 +24287,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2dd62d66bafdefb4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "منابع درآمد جدید",
+      "en": "New sources of income",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 96,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -27299,6 +27532,26 @@
       ]
     },
     {
+      "key": "react.33800beddf1495a9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تکمیل توسعهٔ پلتفرم",
+      "en": "Platform complete",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 22,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.338452ecbb3690ee",
       "namespace": "react",
       "area": "Website",
@@ -28524,7 +28777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 128,
+          "line": 127,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29670,7 +29923,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 155,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31840,6 +32093,26 @@
       ]
     },
     {
+      "key": "react.3d34157313da5a6d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تبلیغات روی چارت، کپی‌ترید معامله‌گران منتخب و خدمات ربات یکی‌یکی باز می‌شوند؛ هر کدام وقتی آماده باشد.",
+      "en": "Chart ads, copy trading of selected traders and bot services open one by one, each when it is ready.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 97,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3d5e4636bcc5a326",
       "namespace": "react",
       "area": "Website",
@@ -31929,6 +32202,26 @@
           "line": 102,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.3d6d252a692bfe56",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اپ در هر دو استور",
+      "en": "Apps in both stores",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 25,
+          "page": "roadmap",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -32999,6 +33292,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.3f43c778ecff840a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سه‌ماههٔ اول ۲۰۲۷",
+      "en": "Q1 2027",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 17,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -34387,26 +34700,6 @@
       ]
     },
     {
-      "key": "react.41a5ffbb81cde8d1",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مقیاس‌پذیری و بلوغ اکوسیستم",
-      "en": "Scaling and ecosystem maturity",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 37,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.41aa777ddfd14bdd",
       "namespace": "react",
       "area": "Website",
@@ -34441,26 +34734,6 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 272,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.41c31369df75095f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "سوابق مالی تطبیق‌یافته، صف عملیاتی پشتیبانی و آستانه‌های توافق‌شدهٔ پایداری.",
-      "en": "Reconciled financial records, an operational support queue and agreed reliability thresholds.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 12,
-          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -35769,6 +36042,26 @@
       ]
     },
     {
+      "key": "react.450838edb1f220f3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بعد از نسخهٔ پایدار، تمرکز ما می‌رود روی کسانی که با آن معامله می‌کنند.",
+      "en": "With the stable version out, the focus moves to the people who trade on it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 43,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.450e04a8dbc0a140",
       "namespace": "react",
       "area": "Global Content",
@@ -36103,26 +36396,6 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 54,
           "page": "company",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.459930241e1b88ae",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "ابزارهای حرفه‌ای وب و دسکتاپ را توسعه دهیم، کنترل ریسک خزانه را تقویت کنیم و الزامات مجوز و یکپارچه‌سازی MetaTrader و cTrader را بررسی کنیم.",
-      "en": "Extend the professional web and desktop tools, improve treasury risk controls and investigate MetaTrader and cTrader licensing and integration requirements.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 28,
-          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -40515,6 +40788,26 @@
       ]
     },
     {
+      "key": "react.4e33d37633f18ce6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "درآمد جدید",
+      "en": "New income",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 96,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.4e347d0a564a2066",
       "namespace": "react",
       "area": "Website",
@@ -41141,6 +41434,26 @@
           "line": 172,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.4f7b2e5cb1d8b436",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سه‌ماههٔ چهارم ۲۰۲۷",
+      "en": "Q4 2027",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 85,
+          "page": "roadmap",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -41782,6 +42095,26 @@
           "component": "apps/web-react/src/cms/seed/learning/glossary.ts",
           "line": 40,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.50a0ecf1d64fae7d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نسخهٔ ۱.۰.۰",
+      "en": "Version 1.0.0",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 28,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -43467,7 +43800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 163,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43675,6 +44008,26 @@
       ]
     },
     {
+      "key": "react.546d4ea6b66b5a60",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ممیزی قراردادها",
+      "en": "Contract audit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 93,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.546ecb79de303a0f",
       "namespace": "react",
       "area": "Website",
@@ -43729,6 +44082,26 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 199,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.5489312e7e1903b6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر چراغ، ده معامله‌گر از هدف",
+      "en": "Each light is ten traders of the target",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 20,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -44043,7 +44416,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 147,
+          "line": 146,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44245,26 +44618,6 @@
           "component": "apps/web-react/src/cms/seed/faqSiteContent.ts",
           "line": 74,
           "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.55bd7ae54f88e191",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مسیر پیش روی اوپن‌فاند",
-      "en": "Where Openfund is going",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 11,
-          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -45670,26 +46023,6 @@
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 227,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.5885072a4b3f6108",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "چهار سه‌ماهه برای برنامه‌ریزی شرکت پراپ، فناوری و عملیات مالی آن.",
-      "en": "Four planning quarters for the prop firm, its technology and financial operations.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 104,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47578,26 +47911,6 @@
       ]
     },
     {
-      "key": "react.5bf20c36ce1b0532",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "هفت فاز که بر اساس وابستگی مرتب شده‌اند، نه تاریخ. هر وضعیت در این صفحه از ثبت عمومی مخزن کد گرفته شده است؛ جایی که هر نقطهٔ عطف معیار پذیرش و شواهد دارد.",
-      "en": "Seven phases, ordered by dependency rather than by date. Each status below is copied from the public repository register, where every milestone has acceptance criteria and evidence.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 12,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.5bf9c406cf08ab0a",
       "namespace": "react",
       "area": "Website",
@@ -48600,6 +48913,26 @@
       ]
     },
     {
+      "key": "react.5e027f327f3d9674",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هفت فاز مهندسی",
+      "en": "The seven engineering phases",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 26,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5e091bfe0e8cc4c8",
       "namespace": "react",
       "area": "Global Content",
@@ -48890,6 +49223,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5e6de9cd24079625",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چهار فصل، از تکمیل پلتفرم تا اولین قدم‌ها در بازار واقعی. برای هر فصل نوشته‌ایم چه چیزی تحویل می‌دهیم و از کجا می‌فهمی تمام شده است.",
+      "en": "Four quarters, from finishing the platform to the first steps in the real market. For each one we say what we will deliver and how you can tell it is done.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 6,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -50030,6 +50383,26 @@
       ]
     },
     {
+      "key": "react.60929a24b38a38c6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پلتفرم را کامل می‌کنیم، آن را به موبایل می‌آوریم و اولین نسخهٔ پایدار را منتشر می‌کنیم.",
+      "en": "We complete the platform, bring it to phones and publish the first stable version.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 19,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.60959c1c2a51838a",
       "namespace": "react",
       "area": "Global Content",
@@ -50654,6 +51027,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.62160b0c48e8db90",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تمرین پشتیبان‌گیری و بازیابی، همراه با هشدار برای قیمت‌ها، سفارش‌ها و پرداخت‌ها",
+      "en": "Backup and recovery are rehearsed, with alerts on prices, orders and payments",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 33,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -51374,6 +51767,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.63d004665615cd00",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سه‌ماههٔ دوم ۲۰۲۷",
+      "en": "Q2 2027",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 41,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -52469,6 +52882,26 @@
       ]
     },
     {
+      "key": "react.66025c80f3900356",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هشدار تلگرام برای معاملات، حد ضرر و خبرهای حساب",
+      "en": "Telegram alerts for trades, loss limits and account news",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 54,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.66034e6b2db10ca7",
       "namespace": "react",
       "area": "Global Content",
@@ -53022,7 +53455,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 140,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53939,6 +54372,26 @@
           "component": "apps/web-react/src/features/company/aboutContent.ts",
           "line": 84,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.691b026207f7696c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رشد با معامله‌گران",
+      "en": "Grow with traders",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 42,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -56880,6 +57333,13 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 12,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -57001,6 +57461,26 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.6f2603a0c7be0990",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "موتور دوم مدل درآمدی‌مان را آماده می‌کنیم: کپی معامله‌گران اثبات‌شده با سرمایهٔ خود اوپن‌فاند.",
+      "en": "We prepare the second engine of our revenue model: copying proven traders with Openfund’s own capital.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 87,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -57813,6 +58293,26 @@
       ]
     },
     {
+      "key": "react.711957bd50b8c6f7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تکمیل پلتفرم و بررسی آن با کیف پول و دستگاه واقعی. انتشار اپلیکیشن‌ها در گوگل‌پلی و اپ‌استور. انتشار اولین نسخهٔ پایدار، ۱.۰.۰، با تمام کد منبع.",
+      "en": "Complete the platform and check it with real wallets and devices. Publish the apps on Google Play and the App Store. Release the first stable version, 1.0.0, with its full source code.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 16,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.71207f6faaa98123",
       "namespace": "react",
       "area": "Global Content",
@@ -58523,26 +59023,6 @@
           "line": 200,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.7313271051c1167e",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "پوشش پایدار ذخایر، سرمایهٔ آزاد تأییدشده برای تخصیص واقعی و کنترل‌ها و مجوزهای مصوب.",
-      "en": "Sustainable reserve coverage, verified free capital for live allocation, and approved controls and licensing.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 42,
-          "page": "roadmap",
-          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -59612,26 +60092,6 @@
           "component": "apps/web-react/src/features/tournament/TournamentPage.tsx",
           "line": 51,
           "page": "tournament",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.763655d448838b14",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فاز",
-      "en": "Phase",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 17,
-          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -61647,6 +62107,13 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 13,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -62023,7 +62490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 150,
+          "line": 149,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -62740,6 +63207,26 @@
           "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
           "line": 29,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7bb7a0e7c219ce87",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نسخهٔ پایدار ۱.۰.۰، همراه با کد",
+      "en": "Stable version 1.0.0, with its code",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 28,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -65832,8 +66319,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 23,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 25,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66520,6 +67007,26 @@
           "component": "apps/web-react/src/features/status/content.ts",
           "line": 173,
           "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8437642ed5930788",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ژورنالی که معاملات همهٔ آن‌ها را می‌خواند",
+      "en": "A trading journal that reads trades from all of them",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 76,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -67747,6 +68254,26 @@
       ]
     },
     {
+      "key": "react.8726155d03bcf4b3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ترمینال آنلاین است و چلنج‌ها فروخته می‌شوند",
+      "en": "The terminal is online and challenges are on sale",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 9,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8728a2157fc3a607",
       "namespace": "react",
       "area": "Website",
@@ -68028,6 +68555,26 @@
           "component": "apps/web-react/src/cms/seed/toolsCopy.ts",
           "line": 41,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.87e9761cbb7551fe",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نسخهٔ ۱.۰.۰ منتشر شده و هر کسی می‌تواند اپ را از هر دو استور نصب کند.",
+      "en": "Version 1.0.0 is published and anyone can install the app from both stores.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 35,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -70377,7 +70924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 139,
+          "line": 138,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70953,7 +71500,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 165,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72291,6 +72838,26 @@
       ]
     },
     {
+      "key": "react.8fa94afc49dc7604",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مسیر ۲۰۲۷",
+      "en": "The 2027 route",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 7,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.8faa49728c61ce96",
       "namespace": "react",
       "area": "Website",
@@ -72838,7 +73405,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 138,
+          "line": 137,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73214,6 +73781,26 @@
       ]
     },
     {
+      "key": "react.9148551e5616f7d2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تکمیل پلتفرم",
+      "en": "Platform complete",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 22,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9157977b1a4abdd1",
       "namespace": "react",
       "area": "Global Content",
@@ -73326,7 +73913,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 149,
+          "line": 148,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74242,6 +74829,26 @@
       ]
     },
     {
+      "key": "react.9378b6c44e62a3a8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "راند دوم لیگ",
+      "en": "League, round two",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 49,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.937ddde034b23c2e",
       "namespace": "react",
       "area": "Global Content",
@@ -74720,6 +75327,26 @@
           "line": 188,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.94a2503bc9058bd1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰۰۰ معامله‌گر فعال در چلنج‌ها",
+      "en": "1,000 active traders in challenges",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 46,
+          "page": "roadmap",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -75846,6 +76473,26 @@
       ]
     },
     {
+      "key": "react.97074ce26293ace8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "آوریل تا ژوئن",
+      "en": "April to June",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 41,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.971105c7d4f81c1b",
       "namespace": "react",
       "area": "Global Content",
@@ -75878,7 +76525,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 148,
+          "line": 147,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -75989,6 +76636,26 @@
           "page": "whitepaper",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.975701522eaa10ec",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر معامله‌گر می‌تواند با پلتفرمی که به آن عادت دارد کار کند. هر دو پلتفرم به مجوز و دسترسی فنی از سازنده‌شان نیاز دارند.",
+      "en": "Traders who already have a favourite platform will be able to keep it. Both additions need a licence and technical access from the platform’s maker.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 65,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -76247,26 +76914,6 @@
       ]
     },
     {
-      "key": "react.97e27bb6c7081476",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "ترمینال وب و Open Trade را پایدار کنیم. فعال‌سازی حساب فاندد، پرداخت‌های دستی، حسابداری IB، تطبیق خزانه و بازیابی منطقه‌ای را راستی‌آزمایی کنیم. هدف اوایل ۲۰۲۷ حدود ۲٬۰۰۰ کاربر ثبت‌نام‌شده است. برای سوابق معاملات فاندد، سازوکار ثبت تعهد رمزنگاری‌شده با حفظ حریم خصوصی طراحی کنیم.",
-      "en": "Stabilize the web terminal and Open Trade. Verify funded activation, manual payouts, IB accounting, treasury reconciliation and regional recovery. Target approximately 2,000 registered users by early 2027. Design privacy-preserving commitments for funded trading records.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 8,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.97ea1fd9e2e31241",
       "namespace": "react",
       "area": "Website",
@@ -76488,6 +77135,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 413,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.984d2bac63370466",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پلتفرم خودت، چلنج ما",
+      "en": "Your platform, our challenge",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 64,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -76789,6 +77456,26 @@
       ]
     },
     {
+      "key": "react.98ad960906d087ad",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وقتی تمام است که",
+      "en": "It is done when",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 19,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.98be264f85c56f73",
       "namespace": "react",
       "area": "Global Content",
@@ -76983,6 +77670,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathA.ts",
           "line": 249,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.99199269a8f4a031",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فصل به فصل.",
+      "en": "one quarter at a time.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 5,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -77981,6 +78688,26 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.9b6b2f7221ff4a3c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رسیدن به ۱۰۰۰ معامله‌گر فعال در چلنج‌ها؛ این هدف است، نه آمار امروز. برگزاری راند دوم لیگ برتر اوپن‌فاند. شروع همکاری با سفیرها و کوچ‌های تأییدشده.",
+      "en": "Reach 1,000 active traders in challenges, a target and not today’s number. Hold round two of the Openfund Premium League. Start work with ambassadors and verified coaches.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 40,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -79629,7 +80356,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 119,
+          "line": 118,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80772,8 +81499,8 @@
           "method": "bilingual-record"
         },
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 14,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 15,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86083,6 +86810,26 @@
       ]
     },
     {
+      "key": "react.aafdd9057f834b97",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قابلیت‌های باقی‌مانده کامل می‌شوند و اولین نسخهٔ پایدار با تمام کد منبعش، تحت مجوز Apache 2.0، در GitHub منتشر می‌شود.",
+      "en": "The remaining features are completed and the first stable version is published on GitHub, with its full source code under the Apache 2.0 licence.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 29,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ab0f7797e4c56c5b",
       "namespace": "react",
       "area": "Global Content",
@@ -86359,6 +87106,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.ab9a7f4f07de0803",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شروع همکاری با سفیرها و کوچ‌های تأییدشده",
+      "en": "Ambassadors and verified coaches start working with us",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 53,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -86677,6 +87444,26 @@
           "component": "apps/web-react/src/features/airdrop/AirdropPage.tsx",
           "line": 30,
           "page": "airdrop",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ac4f782786445b3d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سه‌ماههٔ سوم ۲۰۲۷",
+      "en": "Q3 2027",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 63,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -87665,26 +88452,6 @@
       ]
     },
     {
-      "key": "react.ae0839a064e44f66",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "هیچ تاریخ تحویلی تعهد نشده است. هر فاز فقط با شواهد استقرار یا تأییدشده پیش می‌رود.",
-      "en": "No delivery dates are committed. A phase advances only with deployed or verified evidence.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 19,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.ae097c649e10cd6c",
       "namespace": "react",
       "area": "Website",
@@ -87757,7 +88524,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 122,
+          "line": 121,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90098,7 +90865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 142,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90541,13 +91308,6 @@
           "line": 42,
           "page": "information",
           "route": "/:locale/:page",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 10,
-          "page": "roadmap",
-          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -91797,7 +92557,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 152,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91959,6 +92719,26 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 84,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b7d8b846d387d2aa",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "معاملات گروه کوچکی از معامله‌گران اثبات‌شده در بازار واقعی کپی می‌شود. شروعش فقط بعد از عبور از سه دروازهٔ سرمایه، ریسک و تأیید است.",
+      "en": "A small group of proven traders is copied in the real market. It starts only after the capital, risk and approval gates are passed.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 91,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -92314,6 +93094,26 @@
       ]
     },
     {
+      "key": "react.b863fb84f3291fb0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اولین اجرای آزمایشی کپی بهترین‌ها",
+      "en": "A first pilot of copying the best",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 90,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b8697cdf341d26c9",
       "namespace": "react",
       "area": "Website",
@@ -92641,7 +93441,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 149,
+          "line": 148,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93304,7 +94104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 129,
+          "line": 128,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93507,6 +94307,26 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 59,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.baf1dd3cfaf90442",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اجرای آزمایشی کپی معامله‌گران اثبات‌شده با سرمایهٔ خود اوپن‌فاند، فقط بعد از عبور از دروازه‌های سرمایه، ریسک و تأیید. ممیزی مستقل قراردادهای هوشمند. بازکردن منابع درآمد جدید، یکی‌یکی.",
+      "en": "Pilot the copying of proven traders with Openfund’s own capital, only after the capital, risk and approval gates are passed. Have the smart contracts audited from outside. Open the new sources of income one by one.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 84,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -94291,6 +95111,26 @@
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.bc559eca9ad3b1f4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کارهای باقی‌ماندهٔ ترمینال، حساب فاندد، پرداخت‌ها و پشتیبانی تمام می‌شود و بعد با کیف پول و دستگاه واقعی بررسی می‌شود.",
+      "en": "The open work on the terminal, funded accounts, payouts and support is finished, then checked with real wallets and real devices.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 23,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -96253,26 +97093,6 @@
       ]
     },
     {
-      "key": "react.c0dcb91580c0913f",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "رشد و بلوغ عملیاتی",
-      "en": "Growth and operational maturity",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 17,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.c0dce915693379cf",
       "namespace": "react",
       "area": "Website",
@@ -98220,26 +99040,6 @@
       ]
     },
     {
-      "key": "react.c574fcdb29b12139",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "برنامه‌های معرفی و سفیران را گسترش دهیم، مراحل جذب را قابل‌اندازه‌گیری کنیم و تحلیل حساب فاندد، تطبیق پرداخت و سطح خدمات پشتیبانی را بهبود دهیم.",
-      "en": "Expand referral and ambassador programs, build measurable acquisition funnels and improve funded analytics, payout reconciliation and support service levels.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 18,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.c5a3b71fe13a2921",
       "namespace": "react",
       "area": "Website",
@@ -98535,6 +99335,26 @@
       ]
     },
     {
+      "key": "react.c618dffa3c82b418",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "به سوی بازار واقعی",
+      "en": "Toward the real market",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 86,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c6275bff508a79db",
       "namespace": "react",
       "area": "Website",
@@ -98598,6 +99418,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c62c92ec97a3ae40",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تاریخ‌ها ممکن است جابه‌جا شوند. هر هدف فقط وقتی کامل علامت می‌خورد که بتوانی کارکردنش را ببینی.",
+      "en": "Dates can move. A goal is marked complete only when you can see it working.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 11,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -98674,7 +99514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 150,
+          "line": 149,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100629,6 +101469,26 @@
       ]
     },
     {
+      "key": "react.cae0dc7aeafb0822",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اضافه‌کردن سی‌تریدر و متاتریدر به پلتفرم‌ها، با همان قوانین منتشرشده. هر دو به مجوز و دسترسی فنی از سازندهٔ پلتفرم نیاز دارند.",
+      "en": "Add cTrader and MetaTrader to the supported platforms, under the same published rules. Both need a licence and technical access from the platform’s maker.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 62,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.caefc452c81b61e2",
       "namespace": "react",
       "area": "Website",
@@ -101819,7 +102679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 152,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102020,7 +102880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 153,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104440,6 +105300,26 @@
       ]
     },
     {
+      "key": "react.d251d8589f3ec690",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این هدف است، نه آمار امروز. کسانی را می‌شماریم که واقعاً در چلنج معامله می‌کنند، نه هر ثبت‌نامی را.",
+      "en": "This is a target, not today’s number. We count people who really trade in a challenge, not sign-ups.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 47,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d264750d1fd544d7",
       "namespace": "react",
       "area": "Website",
@@ -104839,7 +105719,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 148,
+          "line": 147,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105794,7 +106674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 127,
+          "line": 126,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106867,7 +107747,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 131,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106936,6 +107816,26 @@
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
           "line": 86,
           "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d727a344451f7c00",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اینجا هستیم",
+      "en": "We are here",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 8,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -107612,6 +108512,26 @@
       ]
     },
     {
+      "key": "react.d84859e766c2d983",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کار فنی پشت این فصل‌ها، به ترتیب وابستگی. وضعیت‌ها از ثبت عمومی در GitHub می‌آیند.",
+      "en": "The technical work behind the quarters, ordered by what depends on what. The states come from the public register on GitHub.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 27,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d85baa3debbae713",
       "namespace": "react",
       "area": "Global Content",
@@ -107931,6 +108851,26 @@
       ]
     },
     {
+      "key": "react.d907b025ca058559",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کپی آزمایشی",
+      "en": "Copying pilot",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 90,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d90f7c43c5eb00f1",
       "namespace": "react",
       "area": "Website",
@@ -108165,6 +109105,26 @@
       ]
     },
     {
+      "key": "react.d9514481ff9af947",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "متاتریدر",
+      "en": "MetaTrader",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 71,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d9571ed538baf2a1",
       "namespace": "react",
       "area": "Website",
@@ -108186,6 +109146,26 @@
           "component": "apps/web-react/src/features/status/content.ts",
           "line": 91,
           "page": "status",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d95949f5fa44740b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این‌ها هدف‌اند، نه وعده.",
+      "en": "These are goals, not promises.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 10,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -108228,6 +109208,26 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d974a46c075d567e",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "آنچه می‌خواهیم در هر سه‌ماههٔ ۲۰۲۷ تحویل بدهیم.",
+      "en": "What we aim to deliver in each quarter of 2027.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 104,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -109294,6 +110294,26 @@
       ]
     },
     {
+      "key": "react.dbfccdfa1828b6c8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "سی‌تریدر به پلتفرم‌ها اضافه می‌شود",
+      "en": "cTrader joins the supported platforms",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 68,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.dc253a3a73d10900",
       "namespace": "react",
       "area": "Website",
@@ -109390,6 +110410,26 @@
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.dc783617196280bb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نقشهٔ راه ۲۰۲۸",
+      "en": "The roadmap for 2028",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 101,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -110519,6 +111559,26 @@
       ]
     },
     {
+      "key": "react.de87fa8259c4aa68",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نتایج اجرای آزمایشی و گزارش ممیزی عمومی شده است.",
+      "en": "The pilot’s results and the audit report are public.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 103,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.deb87e94abd61fbe",
       "namespace": "react",
       "area": "Website",
@@ -110575,6 +111635,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.def59f0f9203d049",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند از استورهای رسمی به اندروید و آیفون می‌آید. روز انتشار به بررسی هر استور بستگی دارد.",
+      "en": "Openfund comes to Android and iPhone through the official stores. The publication day depends on each store’s review.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 26,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -110900,7 +111980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 154,
+          "line": 153,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112211,6 +113291,26 @@
           "component": "apps/web-react/src/features/airdrop/Achievements.tsx",
           "line": 44,
           "page": "airdrop",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e1f1a773984a20cb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بتوان چلنج را در هر پلتفرم شروع کرد، معامله کرد و قبول شد.",
+      "en": "A challenge can be started, traded and passed on each platform.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 79,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -114874,26 +115974,6 @@
       ]
     },
     {
-      "key": "react.e711193a8c15b81e",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "پرداخت پایدار، تداوم خدمات منطقه‌ای و اندازه‌گیری معتبر از ثبت‌نام تا پرداخت تأییدشده.",
-      "en": "Stable payouts, regional continuity and reliable measurement from registration through verified payments.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
-          "line": 22,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.e7156e275fbb8f49",
       "namespace": "react",
       "area": "Website",
@@ -115398,6 +116478,26 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.e7eea0dd9701452f",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "گزارش منظم ذخایر در صفحهٔ شفافیت",
+      "en": "Regular reserve reports on the transparency page",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 100,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -116326,6 +117426,26 @@
       ]
     },
     {
+      "key": "react.ea2bb234b557c6dc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰۰۰ معامله‌گر فعال",
+      "en": "1,000 active traders",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 46,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ea2f100f8cde9ed7",
       "namespace": "react",
       "area": "Global Content",
@@ -116723,6 +117843,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.eb01120843a34282",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بیشتر دربارهٔ برنامه بخوان",
+      "en": "Read more about the plan",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 22,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -119757,6 +120897,26 @@
       ]
     },
     {
+      "key": "react.f0b6134f4ddb80cd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "متاتریدر به پلتفرم‌ها اضافه می‌شود",
+      "en": "MetaTrader joins the supported platforms",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 71,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f0bf63a1ccdbc92d",
       "namespace": "react",
       "area": "Global Content",
@@ -119896,7 +121056,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 142,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -120032,6 +121192,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 289,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.f1205a3d099f4e7d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ژوئیه تا سپتامبر",
+      "en": "July to September",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 63,
+          "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -120317,7 +121497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 131,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -120520,6 +121700,26 @@
           "line": 82,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.f262326c2af5995e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اکتبر تا دسامبر",
+      "en": "October to December",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 85,
+          "page": "roadmap",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -122350,6 +123550,26 @@
       ]
     },
     {
+      "key": "react.f60f27743f1999c2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مسیر ما در ۲۰۲۷،",
+      "en": "The road through 2027,",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 4,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f61a99580450d550",
       "namespace": "react",
       "area": "Global Content",
@@ -122743,7 +123963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 146,
+          "line": 145,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -123250,7 +124470,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 126,
+          "line": 125,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -123274,6 +124494,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f8a46b78ee4a7d9c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰۰۰ معامله‌گر در چلنج‌ها فعال‌اند و نتایج راند دوم عمومی شده است.",
+      "en": "1,000 traders are active in challenges and the results of round two are public.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
+          "line": 57,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -123972,6 +125212,26 @@
       ]
     },
     {
+      "key": "react.f9b492580a40faba",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نسخه‌ها در GitHub",
+      "en": "Releases on GitHub",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 21,
+          "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f9bf7dd489785dc4",
       "namespace": "react",
       "area": "Website",
@@ -124532,8 +125792,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 13,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 14,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -125038,26 +126298,6 @@
       ]
     },
     {
-      "key": "react.fb32c1f53a8cde69",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "نقاط عطف",
-      "en": "Milestones",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 18,
-          "page": "roadmap",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.fb3534bf29b4a0ff",
       "namespace": "react",
       "area": "Website",
@@ -125090,7 +126330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 118,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -126466,8 +127706,8 @@
       "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/roadmap/Roadmap.tsx",
-          "line": 16,
+          "component": "apps/web-react/src/features/roadmap/roadmapCopy.ts",
+          "line": 17,
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -127351,7 +128591,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 151,
+          "line": 150,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"

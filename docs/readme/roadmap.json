@@ -1,6 +1,12 @@
 {
-  "$comment": "Roadmap phases for README › Roadmap. `state`: delivered, in-progress, planned. Milestones and acceptance criteria stay in docs/roadmap/MILESTONES.md; no dates or phase-wide completion claims here.",
+  "$comment": "Roadmap phases for README › Roadmap. `state`: delivered, in-progress, planned. Milestones and acceptance criteria stay in docs/roadmap/MILESTONES.md; no phase-wide completion claims here. `quarters` is the 2027 plan: its titles and goals must equal apps/web-react/src/features/roadmap/productRoadmap.ts (test/roadmap.test.mjs), and its dates are goals, not commitments.",
   "schemaVersion": 1,
+  "quarters": [
+    { "n": "Q1", "months": "January to March", "title": "Finish and launch", "state": "in-progress", "goals": ["Platform complete", "Apps on Google Play and the App Store", "Stable version 1.0.0, with its code"] },
+    { "n": "Q2", "months": "April to June", "title": "Grow with traders", "state": "planned", "goals": ["1,000 active traders in challenges", "Openfund Premium League, round two"] },
+    { "n": "Q3", "months": "July to September", "title": "Your platform, our challenge", "state": "planned", "goals": ["cTrader joins the supported platforms", "MetaTrader joins the supported platforms"] },
+    { "n": "Q4", "months": "October to December", "title": "Toward the real market", "state": "planned", "goals": ["A first pilot of copying the best", "An outside audit of the smart contracts", "New sources of income"] }
+  ],
   "phases": [
     { "n": "01", "title": "Platform foundation", "state": "delivered", "note": "Application, charting and market feeds" },
     { "n": "02", "title": "Trading core", "state": "in-progress", "note": "Simulation delivered; commercial evaluation open" },

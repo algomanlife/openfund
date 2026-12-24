@@ -1,0 +1,28 @@
+import { text } from '../information/content'
+
+export const copy = {
+  title: text('The road through 2027,', 'مسیر ما در ۲۰۲۷،'),
+  accent: text('one quarter at a time.', 'فصل به فصل.'),
+  intro: text('Four quarters, from finishing the platform to the first steps in the real market. For each one we say what we will deliver and how you can tell it is done.', 'چهار فصل، از تکمیل پلتفرم تا اولین قدم‌ها در بازار واقعی. برای هر فصل نوشته‌ایم چه چیزی تحویل می‌دهیم و از کجا می‌فهمی تمام شده است.'),
+  map: text('The 2027 route', 'مسیر ۲۰۲۷'),
+  today: text('We are here', 'اینجا هستیم'),
+  todayLine: text('The terminal is online and challenges are on sale', 'ترمینال آنلاین است و چلنج‌ها فروخته می‌شوند'),
+  goals: text('These are goals, not promises.', 'این‌ها هدف‌اند، نه وعده.'),
+  goalsLine: text('Dates can move. A goal is marked complete only when you can see it working.', 'تاریخ‌ها ممکن است جابه‌جا شوند. هر هدف فقط وقتی کامل علامت می‌خورد که بتوانی کارکردنش را ببینی.'),
+  pause: text('Pause the motion', 'توقف حرکت'),
+  play: text('Play the motion', 'پخش حرکت'),
+  completed: text('Completed', 'تکمیل‌شده'),
+  'in-progress': text('In progress', 'در حال انجام'),
+  planned: text('Planned', 'برنامه‌ریزی‌شده'),
+  vision: text('Future vision', 'چشم‌انداز آینده'),
+  also: text('Also in this quarter', 'در همین فصل'),
+  done: text('It is done when', 'وقتی تمام است که'),
+  crowd: text('Each light is ten traders of the target', 'هر چراغ، ده معامله‌گر از هدف'),
+  releases: text('Releases on GitHub', 'نسخه‌ها در GitHub'),
+  more: text('Read more about the plan', 'بیشتر دربارهٔ برنامه بخوان'),
+  whitepaper: text('The whole project in one document, open at the roadmap chapter.', 'کل پروژه در یک سند؛ از فصل نقشهٔ راه باز می‌شود.'),
+  register: text('Read the register on GitHub', 'مشاهدهٔ ثبت در GitHub'),
+  milestoneRegister: text('Milestones and acceptance criteria', 'نقاط عطف و معیارهای پذیرش'),
+  phases: text('The seven engineering phases', 'هفت فاز مهندسی'),
+  phasesLine: text('The technical work behind the quarters, ordered by what depends on what. The states come from the public register on GitHub.', 'کار فنی پشت این فصل‌ها، به ترتیب وابستگی. وضعیت‌ها از ثبت عمومی در GitHub می‌آیند.'),
+}

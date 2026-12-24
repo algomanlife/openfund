@@ -72,7 +72,7 @@ changes.** Concretely, in the same pull request:
 | A dependency in the tech stack | nothing by hand — versions are read from the manifests; run `npm run docs:write` |
 | A language, domain or region | [`regions.json`](../readme/regions.json) and the ADR |
 | Pricing, lifecycle or money flows | [`business.json`](../readme/business.json), [ECONOMY.md](../../ECONOMY.md), [business detail](../economy/BUSINESS_DETAIL.md) |
-| A roadmap phase state | [`roadmap.json`](../readme/roadmap.json) and [milestones](../roadmap/MILESTONES.md) |
+| A roadmap quarter, goal or phase state | [`roadmap.json`](../readme/roadmap.json) and [milestones](../roadmap/MILESTONES.md) |
 | A release or a runtime | [`status.json`](../status/status.json) |
 | UI significantly | screenshots + [manifest](../assets/screenshots/manifest.json); curate in [`gallery.json`](../assets/gallery/gallery.json) |
 | A document area | [`docs/README.md`](../README.md) (the Documentation map follows it) |

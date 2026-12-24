@@ -25,6 +25,7 @@ export function loadData() {
     stack: json('docs/readme/stack.json').layers,
     business: json('docs/readme/business.json'),
     roadmap: json('docs/readme/roadmap.json').phases,
+    quarters: json('docs/readme/roadmap.json').quarters,
     status: json('docs/status/status.json'),
   }
 }
@@ -171,9 +172,46 @@ function structureSvg(groups) {
   return svg(W, H, 'Repository structure', body)
 }
 
+/* The 2027 plan as a route: today, then one planet per quarter. The curve and
+   the planets match the website page (features/roadmap/RoadmapGraphics.tsx). */
+function yearSvg(quarters) {
+  const W = 1280, H = 620, stops = [[300, 330], [560, 356], [810, 246], [1060, 160]]
+  const route = 'M80,424 C160,424 205,330 300,330 S465,356 560,356 S710,246 810,246 S965,160 1060,160'
+  const planet = ([x, y], i) => {
+    const c = i === 3 ? C.amber : C.mint
+    const mark = [
+      `<circle cx="${x - 9}" cy="${y - 8}" r="6" fill="${C.panel2}"/><circle cx="${x + 10}" cy="${y + 4}" r="8" fill="${C.panel2}"/><circle cx="${x - 7}" cy="${y + 13}" r="4" fill="${C.panel2}"/>`,
+      `<path d="M${x - 25},${y - 10} c16,6 32,-6 50,0 M${x - 28},${y + 2} c18,7 38,-6 56,0 M${x - 24},${y + 14} c16,6 32,-6 48,0" fill="none" stroke="${C.mint}" stroke-width="3"/>`,
+      `<path d="M${x + 46},${y - 10} C${x + 52},${y + 6} ${x - 38},${y + 28} ${x - 46},${y + 10}" fill="none" stroke="${C.mint}" stroke-width="4" stroke-linecap="round"/>`,
+      `<path d="M${x},${y - 15} l4,11 11,4 -11,4 -4,11 -4,-11 -11,-4 11,-4z" fill="${C.amber}"/>`,
+    ][i]
+    return `<circle cx="${x}" cy="${y}" r="46" fill="${c}" opacity=".13"/><circle cx="${x}" cy="${y}" r="28" fill="${i === 3 ? '#3a3018' : '#1f4a3a'}" stroke="${c}" stroke-width="2.5"/>${mark}`
+  }
+  let body = `<defs><radialGradient id="sky"><stop stop-color="${C.mint}" stop-opacity=".14"/><stop offset="1" stop-color="${C.mint}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/><ellipse cx="900" cy="120" rx="560" ry="360" fill="url(#sky)"/>`
+  body += text(40, 66, 'The road through 2027', { size: 34, weight: 700 }) + text(40, 98, 'Goals, not promises. A goal is complete only when you can see it working.', { size: 16, fill: C.muted })
+  body += [[150, 210], [420, 170], [520, 120], [640, 200], [700, 90], [930, 70], [1200, 130]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2 : 3}" fill="${C.mint}" opacity=".5"/>`).join('')
+  body += `<path d="M1060,160 C1160,160 1200,100 1280,74" fill="none" stroke="${C.dim}" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/><path d="${route}" fill="none" stroke="#23513f" stroke-width="16" stroke-linecap="round"/><path d="${route}" fill="none" stroke="${C.mint}" stroke-width="4" stroke-dasharray="2 20" stroke-linecap="round"/>`
+  body += `<circle cx="80" cy="424" r="18" fill="${C.mint}" opacity=".22"/><circle cx="80" cy="424" r="9" fill="${C.mint}"/>` + text(52, 470, 'We are here', { size: 17, weight: 700 }) + text(52, 492, 'Terminal online,', { size: 14, fill: C.muted }) + text(52, 512, 'challenges on sale', { size: 14, fill: C.muted })
+  body += `<g transform="translate(136 404) rotate(-34)"><path d="M-20,-5 L-40,0 L-20,5 Z" fill="${C.amber}"/><path d="M-20,-9 L-28,-17 L-8,-11 M-20,9 L-28,17 L-8,11" fill="none" stroke="${C.mint}" stroke-width="4" stroke-linejoin="round"/><path d="M-20,-9 C-4,-13 14,-9 26,0 C14,9 -4,13 -20,9 Z" fill="${C.text}"/><circle cx="7" cy="0" r="4" fill="#0a5c3d"/></g>`
+  quarters.forEach((q, i) => {
+    const [x, y] = stops[i], left = x - 34, st = STATE[q.state]
+    if (!st) throw new Error(`roadmap.json: unknown state "${q.state}"`)
+    let ty = y + 76
+    body += planet(stops[i], i) + text(left, ty, `${q.n} 2027`, { size: 15, weight: 700, fill: i === 3 ? C.amber : C.mint }) + text(left + 74, ty, q.months, { size: 13, fill: C.dim })
+    ty += 26
+    for (const l of wrap(q.title, 19, 236)) { body += text(left, ty, l, { size: 19, weight: 700 }); ty += 24 }
+    for (const g of q.goals) {
+      body += `<circle cx="${left + 4}" cy="${ty - 5}" r="3" fill="${i === 3 ? C.amber : C.mint}"/>`
+      for (const l of wrap(g, 14, 216)) { body += text(left + 15, ty, l, { size: 14, fill: C.muted }); ty += 20 }
+    }
+    body += pill(left, ty - 2, st.label, st, 'start')
+  })
+  return svg(W, H, 'The road through 2027: ' + quarters.map(q => `${q.n} ${q.title} (${q.goals.join('; ')})`).join(', '), body)
+}
+
 function roadmapSvg(phases) {
   const W = 1280, H = 300, pad = 40, step = (W - pad * 2) / phases.length, cy = 92
-  let body = `<rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/>` + text(32, 44, 'Seven development phases', { size: 20, weight: 700 })
+  let body = `<rect width="${W}" height="${H}" rx="24" fill="${C.bg}"/>` + text(32, 44, 'Seven engineering phases', { size: 20, weight: 700 })
   body += `<line x1="${pad + step / 2}" y1="${cy}" x2="${W - pad - step / 2}" y2="${cy}" stroke="${C.border}" stroke-width="4" stroke-linecap="round"/>`
   phases.forEach((p, i) => {
     const x = pad + step * i + step / 2, st = STATE[p.state]
@@ -258,6 +296,7 @@ export function renderAssets(d = loadData()) {
   out.set(`${ASSET_DIR}/lifecycle.svg`, lifecycleSvg(d.business))
   out.set(`${ASSET_DIR}/regions.svg`, regionsSvg(d.regions))
   out.set(`${ASSET_DIR}/structure.svg`, structureSvg(d.structure))
+  out.set(`${ASSET_DIR}/roadmap-2027.svg`, yearSvg(d.quarters))
   out.set(`${ASSET_DIR}/roadmap.svg`, roadmapSvg(d.roadmap))
   out.set(GRAPHICS.hero, heroSvg(d))
   out.set(GRAPHICS.ecosystem, ecosystemSvg(d))
@@ -342,7 +381,9 @@ export function renderBlocks(d = loadData()) {
   }).join(' ')} |`)
   b.stack = block('stack', ['<p align="center">', `<img src="docs/assets/graphics/technology.svg" width="100%" alt="Openfund technology layers: ${d.stack.map(l => l.layer).join(', ')}" />`, '</p>', '', '| Layer | Technology |', '| --- | --- |', ...srows, '', 'Versions are read from the package manifests when the README is generated.'])
 
-  b.roadmap = block('roadmap', [`<img src="${ASSET_DIR}/roadmap.svg" width="100%" alt="Roadmap phases and their states" />`, '',
+  b.roadmap = block('roadmap', [`<a href="https://openfi.cloud/en/roadmap"><img src="${ASSET_DIR}/roadmap-2027.svg" width="100%" alt="The 2027 roadmap: four quarters and their goals" /></a>`, '',
+    '| Quarter | State | Goals |', '| --- | --- | --- |', ...d.quarters.map(q => `| ${q.n} 2027 · ${q.title} | ${STATE[q.state].label.toLowerCase()} | ${q.goals.join(' · ')} |`), '',
+    `<img src="${ASSET_DIR}/roadmap.svg" width="100%" alt="Engineering phases and their states" />`, '',
     '| Phase | State | Scope |', '| --- | --- | --- |', ...d.roadmap.map(p => `| ${p.n} ${p.title} | ${STATE[p.state].label.toLowerCase()} | ${p.note} |`)])
 
   const areas = docsAreas()

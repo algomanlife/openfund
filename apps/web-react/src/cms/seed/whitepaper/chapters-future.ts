@@ -100,16 +100,15 @@ export const futureChapters: WpChapter[] = [
   {
     slug: 'roadmap', sort: 17,
     kicker: t('Roadmap', 'نقشهٔ راه'),
-    title: t('One-year product roadmap', 'نقشهٔ راه یک‌سالهٔ محصول'),
-    summary: t('Four planning quarters for the prop firm, its technology and financial operations.', 'چهار سه‌ماهه برای برنامه‌ریزی شرکت پراپ، فناوری و عملیات مالی آن.'),
+    title: t('The 2027 roadmap', 'نقشهٔ راه ۲۰۲۷'),
+    summary: t('What we aim to deliver in each quarter of 2027.', 'آنچه می‌خواهیم در هر سه‌ماههٔ ۲۰۲۷ تحویل بدهیم.'),
     blocks: [
       { type: 'p', text: t(
         'The roadmap orders work by dependency. No delivery dates are promised: a milestone advances only when its acceptance criteria are met with evidence. Between 3 and 8 November 2026 the project published nine official releases, from v0.1.0 to v0.4.4.',
         'نقشهٔ راه کارها را بر اساس وابستگی مرتب می‌کند. هیچ تاریخ تحویلی وعده داده نمی‌شود: هر نقطهٔ عطف فقط زمانی پیش می‌رود که معیارهای پذیرشش با شواهد برآورده شود. پروژه میان ۱۲ تا ۱۷ آبان ۱۴۰۵ نُه نسخهٔ رسمی، از v0.1.0 تا v0.4.4، منتشر کرد.') },
-      { type: 'timeline', items: PRODUCT_ROADMAP.map(item => {
-        const period = `Q${item.quarter} · ${item.start} – ${item.end}`
-        return { phase: { en: period, fa: period }, title: item.title, text: item.body, status: item.status }
-      }) },
+      { type: 'timeline', items: PRODUCT_ROADMAP.map(q => ({
+        phase: { en: q.period, fa: q.period }, title: q.title, text: q.paper, status: q.status === 'in-progress' ? 'in_progress' : q.status,
+      })) },
       { type: 'refs', keys: ['milestones', 'releases'] },
     ],
   },
