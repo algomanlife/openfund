@@ -2,6 +2,25 @@
 
 The product sequence connects discovery, practice, account review and eventual execution. Current progress is recorded in [Feature Status](../product/FEATURE_STATUS.md); all acceptance gates and dependencies are in [Milestones](MILESTONES.md).
 
+## 2027 by quarter
+
+Source: [`productRoadmap.ts`](../../apps/web-react/src/features/roadmap/productRoadmap.ts), which feeds the [website page](https://openfi.cloud/en/roadmap) and whitepaper chapter 17. **Owner** goals were set on 2026-12-24; **register** goals were proposed from open work in [Milestones](MILESTONES.md) and [Feature Status](../product/FEATURE_STATUS.md), and the owner confirmed them the same day.
+
+| Quarter | Goal | From | State | Depends on |
+| --- | --- | --- | --- | --- |
+| Q1 | Platform complete | Owner | In Progress | X3, X4b, X4c, I2 |
+| Q1 | Apps on Google Play and the App Store | Owner | Planned | Store accounts, signing keys and each store's review; no mobile build exists yet |
+| Q1 | Stable version 1.0.0, with its code | Owner | Planned | The two goals above; the [release policy](../deployment/RELEASES.md) allocates the version |
+| Q2 | 1,000 active traders in challenges | Owner | Planned | Stable sales and payouts; an agreed definition of "active" before the number is reported |
+| Q2 | Openfund Premium League, round two | Owner | Planned | The first season (starts 2027-01-04) closed with published results |
+| Q3 | cTrader joins the supported platforms | Owner | Planned | Licence and technical access from the maker; account and rule mapping |
+| Q3 | MetaTrader joins the supported platforms | Owner | Planned | Licence and technical access from the maker; account and rule mapping |
+| Q4 | A first pilot of copying the best | Register | Planned | Every Live Market Access gate; [ADR 0091](../decisions/0091-revenue-sources-and-order.md) |
+| Q4 | An outside audit of the smart contracts | Register | Planned | An appointed auditor; the owner's decision about a main network |
+| Q4 | New sources of income | Register | Planned | ADR 0091; rates approved by the owner |
+
+Supporting work: backup and recovery rehearsals with alerts (Q1); ambassadors and verified coaches, Telegram alerts, native-speaker review of all eight languages (Q2); one dashboard and journal across platforms, a versioned developer interface (Q3); regular reserve reports and the 2028 roadmap (Q4).
+
 ## Foundation and trading core — phases 1–2
 
 F1/F2 deliver the application shell, charting and market feeds. T1/T2 deliver persistent simulated execution and observed risk telemetry. T3 adds commercial challenge evaluation only after approved program facts, assigned account rules and deterministic breach/pass handling exist. Simulation results must never be presented as funded capital or real settlement.

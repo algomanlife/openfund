@@ -50,14 +50,47 @@ test('Roadmap is in the website navigation, routes and sitemap', async () => {
   assert.match(readFileSync('../backend/seo.js', 'utf8'), /'apps', 'roadmap'/)
 })
 
-test('the product roadmap is dated, contiguous, and uses planned milestones', () => {
-  const { PRODUCT_ROADMAP } = load('src/features/roadmap/productRoadmap.ts')
+const { PRODUCT_ROADMAP, routePosition } = load('src/features/roadmap/productRoadmap.ts')
+
+test('the 2027 roadmap covers the year in four contiguous quarters', () => {
   assert.deepEqual(PRODUCT_ROADMAP.map(q => q.quarter), [1, 2, 3, 4])
-  assert.equal(PRODUCT_ROADMAP[0].start, '2026-11-15')
-  assert.equal(PRODUCT_ROADMAP.at(-1).end, '2027-11-14')
+  assert.equal(PRODUCT_ROADMAP[0].start, '2027-01-01')
+  assert.equal(PRODUCT_ROADMAP.at(-1).end, '2027-12-31')
   PRODUCT_ROADMAP.forEach((q, i) => {
-    assert.equal(q.status, 'planned')
+    assert.equal(q.period, `Q${q.quarter} · ${q.start} – ${q.end}`)
     assert.ok(Date.parse(q.start) < Date.parse(q.end))
     if (i) assert.equal(Date.parse(q.start) - Date.parse(PRODUCT_ROADMAP[i - 1].end), 86_400_000)
+    assert.ok(q.goals.length >= 2 && q.done.en && q.done.fa)
   })
+})
+
+test('the owner goals of 2026-12-24 are in their quarters and nothing is claimed complete', () => {
+  const owner = PRODUCT_ROADMAP.map(q => q.goals.filter(g => g.source === 'owner').map(g => g.id))
+  assert.deepEqual(owner, [['platform', 'mobile-apps', 'stable-release'], ['active-traders', 'league-round-two'], ['ctrader', 'metatrader'], []])
+  for (const q of PRODUCT_ROADMAP) for (const g of q.goals) assert.notEqual(g.state, 'completed', `${g.id}: mark it complete with evidence in FEATURE_STATUS, then update this test`)
+  assert.match(PRODUCT_ROADMAP[1].goals[0].body.en, /target, not today/)
+  assert.match(PRODUCT_ROADMAP[2].body.en, /need a licence and technical access/)
+})
+
+test('README data and the product register repeat the same quarters and goals', () => {
+  const { quarters } = JSON.parse(readFileSync('../../docs/readme/roadmap.json', 'utf8'))
+  const register = readFileSync('../../docs/roadmap/PRODUCT.md', 'utf8')
+  assert.deepEqual(quarters.map(q => [q.title, q.months, q.state, q.goals]), PRODUCT_ROADMAP.map(q => [q.title.en, q.months.en, q.status, q.goals.map(g => g.name.en)]))
+  for (const q of PRODUCT_ROADMAP) for (const g of q.goals) assert.ok(register.includes(`| Q${q.quarter} | ${g.name.en} | ${g.source === 'owner' ? 'Owner' : 'Register'} |`), g.id)
+})
+
+test('the ship starts before Q1, moves with the calendar and stops at the end of the year', () => {
+  assert.equal(routePosition(Date.parse('2026-12-24')), 0)
+  assert.equal(routePosition(Date.parse('2027-01-01')), 0)
+  assert.equal(routePosition(Date.parse('2027-04-01')), 1)
+  assert.ok(routePosition(Date.parse('2027-08-15')) > 2.4 && routePosition(Date.parse('2027-08-15')) < 2.6)
+  assert.equal(routePosition(Date.parse('2028-03-01')), 4)
+})
+
+test('published whitepaper rows of the one-year plan are shown as the 2027 plan', () => {
+  const { supersedeRetired } = load('src/cms/retiredCopy.ts')
+  const { futureChapters } = load('src/cms/seed/whitepaper/chapters-future.ts')
+  const item = futureChapters.find(c => c.slug === 'roadmap').blocks.find(b => b.type === 'timeline').items[0]
+  assert.deepEqual(supersedeRetired({ phase: 'Q1 · 2026-11-15 – 2027-02-14', title: 'Foundation and stabilization' }), { phase: item.phase.en, title: item.title.en })
+  assert.equal(supersedeRetired('زیرساخت و تثبیت'), item.title.fa)
 })

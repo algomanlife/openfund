@@ -495,15 +495,27 @@ commit and whether the build is official; merging deploys nothing.
 
 ## <img src="docs/assets/readme/icons/route.svg" width="30" height="30" alt="route icon" /> Roadmap
 
-The roadmap is organized as seven phases. A phase advances only on evidence:
-deployment needs deployed proof, commercial services need verified product and
-legal facts, and protocol routing needs validated execution paths. Phase
-summary: [ROADMAP.md](ROADMAP.md); milestones and acceptance gates:
+The road through 2027 has four quarters: finish the platform and publish the
+apps and version 1.0.0, grow with traders, add cTrader and MetaTrader, then take
+the first steps in the real market. These are goals, not promises; dates can
+move. Behind them are seven engineering phases, and a phase advances only on
+evidence. Website: [Roadmap](https://openfi.cloud/en/roadmap); summary:
+[ROADMAP.md](ROADMAP.md); goals and dependencies:
+[product roadmap](docs/roadmap/PRODUCT.md); acceptance gates:
 [milestones](docs/roadmap/MILESTONES.md).
 
 <!-- roadmap -->
 
-<img src="docs/assets/readme/roadmap.svg" width="100%" alt="Roadmap phases and their states" />
+<a href="https://openfi.cloud/en/roadmap"><img src="docs/assets/readme/roadmap-2027.svg" width="100%" alt="The 2027 roadmap: four quarters and their goals" /></a>
+
+| Quarter | State | Goals |
+| --- | --- | --- |
+| Q1 2027 · Finish and launch | in progress | Platform complete · Apps on Google Play and the App Store · Stable version 1.0.0, with its code |
+| Q2 2027 · Grow with traders | planned | 1,000 active traders in challenges · Openfund Premium League, round two |
+| Q3 2027 · Your platform, our challenge | planned | cTrader joins the supported platforms · MetaTrader joins the supported platforms |
+| Q4 2027 · Toward the real market | planned | A first pilot of copying the best · An outside audit of the smart contracts · New sources of income |
+
+<img src="docs/assets/readme/roadmap.svg" width="100%" alt="Engineering phases and their states" />
 
 | Phase | State | Scope |
 | --- | --- | --- |

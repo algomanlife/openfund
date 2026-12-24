@@ -1,8 +1,35 @@
 # Openfund roadmap
 
+## The road through 2027
+
+![The 2027 roadmap: four quarters and their goals](docs/assets/readme/roadmap-2027.svg)
+
+| Quarter | Goals | It is done when |
+| --- | --- | --- |
+| **Q1** · January to March · Finish and launch | Platform complete; apps on Google Play and the App Store; stable version 1.0.0 with its code | Version 1.0.0 is published and anyone can install the app from both stores |
+| **Q2** · April to June · Grow with traders | 1,000 active traders in challenges (a target); Openfund Premium League, round two | 1,000 traders are active in challenges and the results of round two are public |
+| **Q3** · July to September · Your platform, our challenge | cTrader and MetaTrader join the supported platforms | A challenge can be started, traded and passed on each platform |
+| **Q4** · October to December · Toward the real market | A first pilot of copying the best; an outside audit of the smart contracts; new sources of income | The pilot's results and the audit report are public |
+
+These are goals, not promises: dates can move, and a goal is marked complete only
+with evidence. cTrader and MetaTrader depend on a licence and technical access
+from each platform's maker; Openfund claims no agreement with either. The Q4
+pilot also needs every Live Market Access gate, including at least $500,000 in
+verified free capital after relevant reserves and obligations.
+
+The owner set the goals of Q1 to Q3 on 2026-12-24 and confirmed the Q4 goals,
+proposed from the open items of this register, the same day. The supporting work
+also comes from the register. The plan replaces the one-year plan
+of 2026-11-15 and its target of about 2,000 registered users. The
+[structured source](apps/web-react/src/features/roadmap/productRoadmap.ts) feeds
+the [website page](https://openfi.cloud/en/roadmap) and the whitepaper; details
+are in the [product roadmap](docs/roadmap/PRODUCT.md).
+
+## Seven engineering phases
+
 Openfund develops a shared trading environment in seven phases. The order expresses dependencies, not a delivery-date commitment. No entire phase is claimed complete: foundation and product capabilities coexist with unfinished commercial, operational and execution gates.
 
-![Seven-phase roadmap with verified foundations and future execution gates](docs/assets/readme/roadmap.svg)
+![Seven engineering phases with verified foundations and future execution gates](docs/assets/readme/roadmap.svg)
 
 | Phase | Direction | Current assessment | Milestones |
 | --- | --- | --- | --- |
@@ -16,18 +43,8 @@ Openfund develops a shared trading environment in seven phases. The order expres
 
 Every milestone has a status, dependencies, acceptance criteria and evidence in [Milestones](docs/roadmap/MILESTONES.md). Use that register for completion decisions.
 
-The website Roadmap page (`/:locale/roadmap`) mirrors the engineering phase
-table above. The roadmap test checks the descriptions against this register.
-
-## One-year product roadmap
-
-The plan runs from November 15, 2026 through November 14, 2027. The
-[structured product roadmap](apps/web-react/src/features/roadmap/productRoadmap.ts)
-is the source for the website and whitepaper. The first quarter targets
-approximately 2,000 registered users by early 2027. Later growth targets
-await owner approval for public use. External trading platform integrations
-depend on licensing and technical access. Live allocation also requires at
-least $500,000 in verified free capital after relevant reserves and obligations.
+The website Roadmap page (`/:locale/roadmap`) shows the 2027 plan and mirrors
+the engineering phase table above. The roadmap test checks the descriptions against this register.
 
 - [Product roadmap](docs/roadmap/PRODUCT.md)
 - [Engineering roadmap](docs/roadmap/ENGINEERING.md)

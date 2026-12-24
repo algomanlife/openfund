@@ -4,6 +4,7 @@
    beside each drawing says the same thing, and none of them shows real data. */
 import { Link } from 'react-router-dom'
 import type { Locale } from '../information/content'
+import { followHash } from '../../ui/followHash'
 import { FLOW, MAIN, STATE, SUPPORT, type StreamState } from './revenueContent'
 
 export function StateChip({ state, locale }: { state: StreamState; locale: Locale }) {
@@ -27,23 +28,11 @@ const TALL = {
   support: ['M20,100 C20,40 50,60 50,0', 'M50,100 L50,0', 'M80,100 C80,40 50,60 50,0'],
 }
 
-/** Go to a source's section and take the keyboard focus along, so the next Tab
- *  continues inside that section. */
-function follow(e: React.MouseEvent<HTMLAnchorElement>) {
-  const hash = e.currentTarget.hash, target = document.getElementById(hash.slice(1))
-  if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-  e.preventDefault(); e.stopPropagation()
-  target.tabIndex = -1
-  target.focus({ preventScroll: true })
-  target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  history.replaceState(history.state, '', hash)
-}
-
 /** Hero: two main streams and three supporting ones run into Openfund. */
 export function MoneyFlow({ locale }: { locale: Locale }) {
   return <div className="rm-flow">
     <div className="rm-flow-side is-main"><h2 className="rm-flow-head">{FLOW.main[locale]}</h2>
-      <ul>{MAIN.map(s => <li key={s.id}><a className="rm-node" onClick={follow} href={`#${s.id}`} data-state={s.state}>
+      <ul>{MAIN.map(s => <li key={s.id}><a className="rm-node" onClick={followHash} href={`#${s.id}`} data-state={s.state}>
         <StateChip state={s.state} locale={locale} /><strong>{s.name[locale]}</strong><span>{s.line[locale]}</span></a></li>)}</ul></div>
     <div className="rm-flow-core" aria-hidden="true">
       <svg className="rm-wide" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -55,7 +44,7 @@ export function MoneyFlow({ locale }: { locale: Locale }) {
       <svg className="rm-tall is-in-support" viewBox="0 0 100 100" preserveAspectRatio="none">{TALL.support.map((d, i) => <Stream key={d} d={d} state={SUPPORT[i].state} />)}</svg>
     </div>
     <div className="rm-flow-side is-support"><h2 className="rm-flow-head">{FLOW.support[locale]}</h2>
-      <ul>{SUPPORT.map(s => <li key={s.id}><a className="rm-node" onClick={follow} href={`#${s.id}`} data-state={s.state}>
+      <ul>{SUPPORT.map(s => <li key={s.id}><a className="rm-node" onClick={followHash} href={`#${s.id}`} data-state={s.state}>
         <strong>{s.name[locale]}</strong><StateChip state={s.state} locale={locale} /></a></li>)}</ul></div>
   </div>
 }

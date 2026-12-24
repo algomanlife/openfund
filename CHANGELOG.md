@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Roadmap for 2027, with a redesigned page (`/:locale/roadmap`). An animated route leads from today through four quarters: finish and launch (platform, Google Play and App Store apps, version 1.0.0 with its code), grow with traders (1,000 active challenge traders as a target, Premium League round two), cTrader and MetaTrader, then the first steps in the real market. Each quarter has its own drawing, its goals with their state, and how to tell it is done; the motion can be paused and follows the reduced-motion setting. The page links to the whitepaper chapter, revenue model and other related pages. The whitepaper, README (new roadmap graphic), ROADMAP.md, product roadmap and milestones carry the same plan, which replaces the one-year plan of November 2026. Eight languages; the new translations have not been reviewed by native speakers.
 - README refresh for v0.16.0: release text, feature list, status and 22 new gallery captures of the production deployment, including the redesigned Revenue Model page.
 
 ## v0.16.0 — 2026-12-24

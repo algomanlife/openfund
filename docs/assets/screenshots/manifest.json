@@ -7938,6 +7938,58 @@
       "capturedAt": "2026-12-24T12:16:57.353Z",
       "state": "Redesigned Revenue Model page, en, dark, 390 px. Drawings are conceptual; no company figures.",
       "sha256": "10221d55f92b4332f1bdf32b188524cf001872820d8056af8e19acc25ba96fcf"
+    },
+    {
+      "file": "roadmap/fa-dark-1440.png",
+      "route": "/fa/roadmap",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/roadmap-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T14:12:54.088Z",
+      "state": "Roadmap page for 2027, fa, dark, 1440 px. Goals, not results; drawings show no real data.",
+      "sha256": "410d8bf6da78eda97327f10115d1bc9675335d0e474955cd374ba792f1506ef3"
+    },
+    {
+      "file": "roadmap/en-light-1440.png",
+      "route": "/en/roadmap",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/roadmap-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T14:12:54.090Z",
+      "state": "Roadmap page for 2027, en, light, 1440 px. Goals, not results; drawings show no real data.",
+      "sha256": "f9e71c217b6f3055f5b116e16f547ecaed24be02936ccf49b0c16ff0ea0c7de6"
+    },
+    {
+      "file": "roadmap/fa-light-390.png",
+      "route": "/fa/roadmap",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/roadmap-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T14:12:54.089Z",
+      "state": "Roadmap page for 2027, fa, light, 390 px. Goals, not results; drawings show no real data.",
+      "sha256": "2500eb0453f67964e6822234948360051f4ca0d1902b771690e4a29ca0a442f2"
+    },
+    {
+      "file": "roadmap/en-dark-390.png",
+      "route": "/en/roadmap",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/roadmap-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T14:12:54.090Z",
+      "state": "Roadmap page for 2027, en, dark, 390 px. Goals, not results; drawings show no real data.",
+      "sha256": "66ef5d02d19a7eaba676b3385a9779137b5c85359755f915bb89ebf81420b075"
     }
   ],
   "finalIntegration": {

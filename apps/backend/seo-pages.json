@@ -942,51 +942,51 @@
     "roadmap": {
       "en": {
         "title": "Roadmap | Openfund",
-        "description": "Seven phases, ordered by dependency rather than by date. Each status below is copied from the public repository register, where every milestone has acceptance criteria and evidence.",
-        "h1": "Where Openfund is going",
-        "lead": "Seven phases, ordered by dependency rather than by date. Each status below is copied from the public repository register, where every milestone has acceptance criteria and evidence."
+        "description": "Four quarters, from finishing the platform to the first steps in the real market. For each one we say what we will deliver and how you can tell it is done.",
+        "h1": "The road through 2027, one quarter at a time.",
+        "lead": "Four quarters, from finishing the platform to the first steps in the real market. For each one we say what we will deliver and how you can tell it is done."
       },
       "es": {
         "title": "Hoja de ruta | Openfund",
-        "description": "Siete fases, ordenadas por dependencia y no por fecha. Cada estado de abajo se copia del registro del repositorio público, donde cada hito tiene criterios de aceptación y evidencia.",
-        "h1": "Hacia dónde va Openfund",
-        "lead": "Siete fases, ordenadas por dependencia y no por fecha. Cada estado de abajo se copia del registro del repositorio público, donde cada hito tiene criterios de aceptación y evidencia."
+        "description": "Cuatro trimestres, desde terminar la plataforma hasta los primeros pasos en el mercado real. En cada uno decimos qué entregaremos y cómo sabrás que está hecho.",
+        "h1": "El camino por 2027, trimestre a trimestre.",
+        "lead": "Cuatro trimestres, desde terminar la plataforma hasta los primeros pasos en el mercado real. En cada uno decimos qué entregaremos y cómo sabrás que está hecho."
       },
       "fr": {
         "title": "Feuille de route | Openfund",
-        "description": "Sept phases, ordonnées par dépendance plutôt que par date. Chaque statut ci-dessous est repris du registre du dépôt public, où chaque jalon dispose de critères d'acceptation et de preuves.",
-        "h1": "Où va Openfund",
-        "lead": "Sept phases, ordonnées par dépendance plutôt que par date. Chaque statut ci-dessous est repris du registre du dépôt public, où chaque jalon dispose de critères d'acceptation et de preuves."
+        "description": "Quatre trimestres, de la fin de la plateforme aux premiers pas sur le marché réel. Pour chacun, nous disons ce que nous livrerons et comment vous saurez que c’est fait.",
+        "h1": "La route de 2027, trimestre après trimestre.",
+        "lead": "Quatre trimestres, de la fin de la plateforme aux premiers pas sur le marché réel. Pour chacun, nous disons ce que nous livrerons et comment vous saurez que c’est fait."
       },
       "de": {
         "title": "Roadmap | Openfund",
-        "description": "Sieben Phasen, geordnet nach Abhängigkeit statt nach Datum. Jeder unten stehende Status ist aus dem öffentlichen Repository-Register übernommen, in dem jeder Meilenstein Abnahmekriterien und Nachweise hat.",
-        "h1": "Wohin sich Openfund entwickelt",
-        "lead": "Sieben Phasen, geordnet nach Abhängigkeit statt nach Datum. Jeder unten stehende Status ist aus dem öffentlichen Repository-Register übernommen, in dem jeder Meilenstein Abnahmekriterien und Nachweise hat."
+        "description": "Vier Quartale, von der Fertigstellung der Plattform bis zu den ersten Schritten am echten Markt. Für jedes sagen wir, was wir liefern und woran man erkennt, dass es fertig ist.",
+        "h1": "Der Weg durch 2027, Quartal für Quartal.",
+        "lead": "Vier Quartale, von der Fertigstellung der Plattform bis zu den ersten Schritten am echten Markt. Für jedes sagen wir, was wir liefern und woran man erkennt, dass es fertig ist."
       },
       "ru": {
         "title": "Дорожная карта | Openfund",
-        "description": "Семь фаз, упорядоченных по зависимостям, а не по датам. Каждый статус ниже взят из публичного реестра репозитория, где у каждого этапа есть критерии приёмки и доказательства.",
-        "h1": "Куда движется Openfund",
-        "lead": "Семь фаз, упорядоченных по зависимостям, а не по датам. Каждый статус ниже взят из публичного реестра репозитория, где у каждого этапа есть критерии приёмки и доказательства."
+        "description": "Четыре квартала: от завершения платформы до первых шагов на реальном рынке. Для каждого сказано, что мы сделаем и как понять, что это готово.",
+        "h1": "Наш путь через 2027 год, квартал за кварталом.",
+        "lead": "Четыре квартала: от завершения платформы до первых шагов на реальном рынке. Для каждого сказано, что мы сделаем и как понять, что это готово."
       },
       "zh-CN": {
         "title": "路线图 | Openfund",
-        "description": "七个阶段按依赖关系而非日期排序。以下每个状态均摘自公开代码库登记表，其中每个里程碑都有验收标准和证据。",
-        "h1": "Openfund 的发展方向",
-        "lead": "七个阶段按依赖关系而非日期排序。以下每个状态均摘自公开代码库登记表，其中每个里程碑都有验收标准和证据。"
+        "description": "四个季度，从完成平台到迈出进入真实市场的第一步。每个季度我们都说明要交付什么，以及如何判断已经完成。",
+        "h1": "2027 年之路， 一季一步。",
+        "lead": "四个季度，从完成平台到迈出进入真实市场的第一步。每个季度我们都说明要交付什么，以及如何判断已经完成。"
       },
       "ar": {
         "title": "خارطة الطريق | Openfund",
-        "description": "سبع مراحل مرتبة حسب الاعتمادية لا حسب التاريخ. كل حالة أدناه منسوخة من سجل المستودع العام، حيث لكل معلم معايير قبول وأدلة.",
-        "h1": "إلى أين تتجه Openfund",
-        "lead": "سبع مراحل مرتبة حسب الاعتمادية لا حسب التاريخ. كل حالة أدناه منسوخة من سجل المستودع العام، حيث لكل معلم معايير قبول وأدلة."
+        "description": "أربعة أرباع، من إكمال المنصة إلى الخطوات الأولى في السوق الحقيقية. ولكل ربع نوضح ما سنقدمه وكيف تعرف أنه اكتمل.",
+        "h1": "طريقنا في 2027، ربعًا بعد ربع.",
+        "lead": "أربعة أرباع، من إكمال المنصة إلى الخطوات الأولى في السوق الحقيقية. ولكل ربع نوضح ما سنقدمه وكيف تعرف أنه اكتمل."
       },
       "fa": {
         "title": "نقشه راه | Openfund",
-        "description": "هفت فاز که بر اساس وابستگی مرتب شده‌اند، نه تاریخ. هر وضعیت در این صفحه از ثبت عمومی مخزن کد گرفته شده است؛ جایی که هر نقطهٔ عطف معیار پذیرش و شواهد دارد.",
-        "h1": "مسیر پیش روی اوپن‌فاند",
-        "lead": "هفت فاز که بر اساس وابستگی مرتب شده‌اند، نه تاریخ. هر وضعیت در این صفحه از ثبت عمومی مخزن کد گرفته شده است؛ جایی که هر نقطهٔ عطف معیار پذیرش و شواهد دارد."
+        "description": "چهار فصل، از تکمیل پلتفرم تا اولین قدم‌ها در بازار واقعی. برای هر فصل نوشته‌ایم چه چیزی تحویل می‌دهیم و از کجا می‌فهمی تمام شده است.",
+        "h1": "مسیر ما در ۲۰۲۷، فصل به فصل.",
+        "lead": "چهار فصل، از تکمیل پلتفرم تا اولین قدم‌ها در بازار واقعی. برای هر فصل نوشته‌ایم چه چیزی تحویل می‌دهیم و از کجا می‌فهمی تمام شده است."
       }
     },
     "developers": {
