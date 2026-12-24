@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.16.0: release text, feature list, status and 22 new gallery captures of the production deployment, including the redesigned Revenue Model page.
+
+## v0.16.0 — 2026-12-24
+
+- **Release summary.** The Revenue Model page is redesigned around five revenue sources, and the 36 findings of the repository review are fixed across the terminal, checkout, dashboard, journal, governance and rewards. Published at `5dd41d3` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.16.0).
 - Revenue Model page redesign ([ADR 0091](docs/decisions/0091-revenue-sources-and-order.md)). The page opens with an animated flow of five revenue sources into Openfund. Challenge sales and high-volume copying of the best traders and strategies come first, each with its own drawing; chart ads, copy trading of selected traders and bot commission follow. Only challenge sales are marked live; the others are marked planned, with no rates or amounts. The scenario calculator, definitions, execution guarantee and research moved into sections that open on request. Motion can be paused and stays off under reduced motion.
 - Fixes for the 36 findings of the repository review [#601](https://github.com/algomanlife/openfund/issues/601), by Claude:
   - **Numbers.** In the order ticket, Quick Trade and the calculators a decimal comma is read by the language of the page: `100,50` is 100.5 in Russian, Spanish, French and German and is never read as 10,050. A number with two readings, such as `1,000` in those languages, is refused with an explanation ([#582](https://github.com/algomanlife/openfund/issues/582), [#583](https://github.com/algomanlife/openfund/issues/583)). The Instant drawdown calculator uses the loss floor of the engine ([#584](https://github.com/algomanlife/openfund/issues/584)) and the PnL calculator charges each fee at its own price ([#585](https://github.com/algomanlife/openfund/issues/585)).

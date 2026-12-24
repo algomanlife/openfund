@@ -1,21 +1,21 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "release": {
     "latestOfficial": {
-      "version": "0.15.9",
-      "tag": "v0.15.9",
-      "commit": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
-      "publishedAt": "2026-12-23",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.15.9"
+      "version": "0.16.0",
+      "tag": "v0.16.0",
+      "commit": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+      "publishedAt": "2026-12-24",
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.16.0"
     },
     "next": {
       "version": null,
       "candidateCommit": null,
       "state": "in_development",
-      "note": "The official v0.15.9 tag records publication. The environment records below retain their last verified runtime observations.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.15.9...main"
+      "note": "The official v0.16.0 tag records publication. The environment records below retain their last verified runtime observations.",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.16.0...main"
     }
   },
   "environments": {
@@ -27,23 +27,23 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.15.9",
-          "commit": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+          "version": "0.16.0",
+          "commit": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
           "official": true,
-          "verifiedAt": "2026-12-23T14:50:00Z",
+          "verifiedAt": "2026-12-24T13:56:00Z",
           "evidence": "https://openfi.cloud/version",
-          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/51348989155 (publish, image and deploy succeeded, including the live SIWE gate), /version on https://openfi.cloud and https://openfund.cloud reports 0.15.9 at ee58bd3 (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, release ee58bd3). /purchases/plans lists every plan as available. The payment watcher's RPC provider still answers 429 (monthly capacity) in the service log."
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/51590987173, /version on https://openfi.cloud and https://openfund.cloud reports 0.16.0 at 5dd41d3 (status matched, official true, manifestStale false)."
         },
         {
           "id": "openfund-backstage",
           "role": "Backstage",
           "provider": "render",
           "resource": "srv-dbsum1u7bikc73chqlfg",
-          "version": "0.15.9",
-          "commit": "ee58bd3b2551f54d870e7352bacf6a45292eaafe",
+          "version": "0.16.0",
+          "commit": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
           "official": true,
-          "note": "https://backstage.openfi.cloud/health reports commit ee58bd3, the v0.15.9 release commit (no skew with the web/API service).",
-          "verifiedAt": "2026-12-23T14:50:00Z",
+          "note": "https://backstage.openfi.cloud/health reports commit 5dd41d3, the v0.16.0 release commit (no skew with the web/API service).",
+          "verifiedAt": "2026-12-24T13:56:00Z",
           "evidence": "https://backstage.openfi.cloud/health"
         },
         {
@@ -54,9 +54,9 @@
           "version": "directus/directus:12.7.0",
           "commit": null,
           "official": null,
-          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). The CMS health check of the v0.15.9 deploy job passed (2026-12-23).",
-          "verifiedAt": "2026-12-23T14:50:00Z",
-          "evidence": "https://github.com/algomanlife/openfund/actions/runs/51348989155"
+          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). The CMS health check of the v0.16.0 deploy job passed (2026-12-24).",
+          "verifiedAt": "2026-12-24T13:56:00Z",
+          "evidence": "https://github.com/algomanlife/openfund/actions/runs/51590987173"
         }
       ]
     },
