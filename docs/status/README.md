@@ -2,22 +2,22 @@
 
 <!-- Generated from docs/status/status.json by `node scripts/docs/status.mjs`; edit the JSON, not this page. -->
 
-Canonical, per-environment status. Last updated **2026-12-22**. Source states come from Git; every
+Canonical, per-environment status. Last updated **2026-12-23**. Source states come from Git; every
 runtime state names the time it was verified and its evidence. Older snapshots elsewhere in the
 documentation are historical unless they match this page.
 
 ## Release
 
-- **Latest official release:** [v0.15.8](https://github.com/algomanlife/openfund/releases/tag/v0.15.8) — commit `908146a239d03eb0ed8cb5a758675c14f915d2cb`, published 2026-12-20.
-- **Next release:** version not yet allocated — in development; candidate commit not yet tagged. The official v0.15.8 tag records publication. The environment records below retain their last verified runtime observations. ([evidence](https://github.com/algomanlife/openfund/compare/v0.15.8...main))
+- **Latest official release:** [v0.15.9](https://github.com/algomanlife/openfund/releases/tag/v0.15.9) — commit `ee58bd3b2551f54d870e7352bacf6a45292eaafe`, published 2026-12-23.
+- **Next release:** version not yet allocated — in development; candidate commit not yet tagged. The official v0.15.9 tag records publication. The environment records below retain their last verified runtime observations. ([evidence](https://github.com/algomanlife/openfund/compare/v0.15.9...main))
 
 ## Services
 
 | Environment | Service | Role | Version | Commit | Official | Verified | Evidence | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| GLOBAL — Render | `openfund` | Web/API | 0.15.8 | `908146a` | yes | 2026-12-22 12:20 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/50615870834 (publish, image and deploy succeeded), /version on https://openfi.cloud and https://openfund.cloud reports 0.15.8 at 908146a (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, release 908146a). POST /telegram/webhook without the secret answers 401, so the Telegram channel is configured in webhook mode; webhook registration with Telegram is not verified here. |
-| GLOBAL — Render | `openfund-backstage` | Backstage | 0.15.8 | `908146a` | yes | 2026-12-22 12:20 UTC | [evidence](https://backstage.openfi.cloud/health) | https://backstage.openfi.cloud/health reports commit 908146a, the v0.15.8 release commit (no skew with the web/API service). |
-| GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:12.7.0 | — | — | 2026-12-22 12:20 UTC | [evidence](https://cms.openfi.cloud/server/health) | Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). https://cms.openfi.cloud/server/ping answers pong after the v0.15.8 deploy (2026-12-22). |
+| GLOBAL — Render | `openfund` | Web/API | 0.15.9 | `ee58bd3` | yes | 2026-12-23 14:50 UTC | [evidence](https://openfi.cloud/version) | After the unified release run https://github.com/algomanlife/openfund/actions/runs/51348989155 (publish, image and deploy succeeded, including the live SIWE gate), /version on https://openfi.cloud and https://openfund.cloud reports 0.15.9 at ee58bd3 (status matched, official true, manifestStale false); /ready ok (GLOBAL_CONNECTED, release ee58bd3). /purchases/plans lists every plan as available. The payment watcher's RPC provider still answers 429 (monthly capacity) in the service log. |
+| GLOBAL — Render | `openfund-backstage` | Backstage | 0.15.9 | `ee58bd3` | yes | 2026-12-23 14:50 UTC | [evidence](https://backstage.openfi.cloud/health) | https://backstage.openfi.cloud/health reports commit ee58bd3, the v0.15.9 release commit (no skew with the web/API service). |
+| GLOBAL — Render | `openfund-cms` | Directus CMS | directus/directus:12.7.0 | — | — | 2026-12-23 14:50 UTC | [evidence](https://github.com/algomanlife/openfund/actions/runs/51348989155) | Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). The CMS health check of the v0.15.9 deploy job passed (2026-12-23). |
 | Historical IRAN — retired by ADR 0071 | `openfund-iran` | Web/API | 0.6.5 | `a87804a` | no | 2026-11-20 10:24 UTC | [evidence](https://openfi.live/version) | Built without RELEASE_OFFICIAL (reports official: false). Runs OPENFUND_ROLES=http, so it holds no market data (execution suspended_no_authoritative_marks). On 2026-11-28 the v0.9.2 deploy's two-region identity report got HTTP 502 from IRAN /version (release run 46162134809), so the state above is the last verified one. |
 | Historical IRAN — retired by ADR 0071 | `openfund-iran-worker` | Worker | — | — | — | 2026-11-18 07:40 UTC | Liara API GET /v1/projects/openfund-iran-worker | Running (Liara status ACTIVE, defaultSubdomain false). Its commit is not independently attributable: the worker exposes no public route and Liara's release listing was unavailable through the API on this date. |
 

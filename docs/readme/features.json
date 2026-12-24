@@ -10,7 +10,8 @@
       "items": [
         "Dashboard with an equity chart, trading-objective progress, open positions and on-chain records for every account; a standing buy-challenge card and an account panel with copyable identity",
         "Request-based 14-day Free Trial (One-phase or Two-phase) with trial and phase-pass certificates",
-        "Market, limit and stop orders with risk preview",
+        "Market, limit and stop orders with risk preview; a pending order's trigger price is checked against the mark before it is accepted",
+        "Order book and trades in each market's own price precision, with levels summed by price step",
         "Chart protection: SL/TP handles and P/L zones, with fill-time validation and guaranteed exits applied before automatic challenge drawdown checks",
         "Lots, symbol size or collateral; lot and size orders filled exactly, Openfund lot for every market",
         "Funding and Details tabs with hourly funding history and 400-day retention",
@@ -32,7 +33,7 @@
         "Daily journal, notebook, playbooks and missed trades",
         "Net PnL, win rate, profit factor, drawdown",
         "Edge Score v2 and calendar performance",
-        "Account-scoped notes with multipart JSON backups",
+        "Account-scoped notes, trade notes on challenge accounts and multipart JSON backups",
         "Errors in plain Persian or English sentences, never raw API codes",
         "Account cards with the balance path, win rate, drawdown, trading days and days left from each account's own record"
       ]
