@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   canSimulateTrade,
+  loadCatalog,
   perpetualAccount,
   perpetualSnapshotFor,
   preferenceKey,
@@ -64,4 +65,23 @@ test("wallet failures map to stable, translatable codes", () => {
   assert.equal(walletErrorCode(new Error("Arbitrum One is required.")), "chain");
   assert.equal(walletErrorCode(new Error("Verified wallet session mismatch")), "mismatch");
   assert.equal(walletErrorCode(undefined), "unknown");
+});
+
+test("an app started offline gets its market list without a restart", async () => {
+  const network = new EventTarget(), seen = [], wait = () => new Promise((r) => setTimeout(r, 40));
+  let online = false, asked = 0;
+  const catalog = loadCatalog({ network, retryDelay: () => 5, onFailed: () => seen.push("failed"), onLoaded: (m) => seen.push(m),
+    load: async () => { asked++; if (!online) throw new Error("offline"); return "markets"; } });
+  await wait();
+  assert.ok(asked > 1, "it keeps trying");
+  online = true;
+  network.dispatchEvent(new Event("online"));
+  await wait();
+  assert.equal(seen.at(-1), "markets");
+  const done = asked;
+  network.dispatchEvent(new Event("online"));
+  await catalog.retry();
+  assert.equal(asked, done, "a loaded list is not asked for again");
+  loadCatalog({ network, retryDelay: () => 5, onFailed() {}, onLoaded() { assert.fail("stopped"); }, load: async () => "late" }).stop();
+  await wait();
 });

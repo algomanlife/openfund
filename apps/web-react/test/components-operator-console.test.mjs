@@ -2,12 +2,13 @@
  * must not mount an operator route or call the admin API, because that needs
  * the Backstage service token in a browser and, once operators exist (FIX8),
  * a per-operator credential that only Backstage can obtain. */
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 
-const root = new URL('../src/', import.meta.url).pathname
+const root = fileURLToPath(new URL('../src/', import.meta.url))
 const files = dir => readdirSync(dir).flatMap(name => {
   const path = join(dir, name)
   return statSync(path).isDirectory() ? files(path) : /\.(tsx?|jsx?)$/.test(name) ? [path] : []

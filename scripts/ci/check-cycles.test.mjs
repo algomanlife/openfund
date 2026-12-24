@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -43,7 +44,7 @@ test('files on disk resolve with and without extensions, and test folders are ig
 test('the repository has no import cycle (ADR 0068, TD-08/TD-09)', () => {
   const root = new URL('../../', import.meta.url);
   for (const dir of ['apps/backend', 'apps/web-react/src']) {
-    const cycles = findCycles(graphOf(new URL(dir, root).pathname));
+    const cycles = findCycles(graphOf(fileURLToPath(new URL(dir, root))));
     assert.deepEqual(cycles.map(c => c.map(f => path.basename(f)).join(' > ')), [], dir);
   }
 });

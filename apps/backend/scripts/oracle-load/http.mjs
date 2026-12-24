@@ -12,6 +12,7 @@
  * test); the user's own database is refused. ORACLE_ROOT runs another
  * checkout's server.js with this harness.
  */
+import { fileURLToPath } from 'node:url'
 import { spawn, execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -24,8 +25,8 @@ const { values: args } = parseArgs({ options: { seconds: { type: 'string', defau
 const SECONDS = Number(args.seconds), STREAMS = Number(args.streams), CONCURRENCY = Number(args.concurrency)
 const dbUrl = process.env.DATABASE_URL || ''
 if (!/(?:^|[_-])(test|audit|ci)(?:$|[_-])/.test(new URL(dbUrl || 'postgresql://x/none').pathname.slice(1))) throw new Error('DATABASE_URL must name an isolated test database (…_test, …_audit or …_ci)')
-const root = resolve(process.env.ORACLE_ROOT || new URL('../../../../', import.meta.url).pathname)
-const here = new URL('.', import.meta.url).pathname
+const root = resolve(process.env.ORACLE_ROOT || fileURLToPath(new URL('../../../../', import.meta.url)))
+const here = fileURLToPath(new URL('.', import.meta.url))
 
 const quantile = (values, q) => { if (!values.length) return null; const a = [...values].sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(q * a.length))] }
 const largest = values => values.reduce((a, b) => b > a ? b : a, 0)

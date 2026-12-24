@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -7,7 +8,7 @@ import { buildSync } from 'esbuild'
    locales, routes registered everywhere a public page must be, no KYC. */
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const load = path => {
-  const { outputFiles } = buildSync({ entryPoints: [new URL(`../${path}`, import.meta.url).pathname], bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'silent', define: { 'import.meta.env': '{}' } })
+  const { outputFiles } = buildSync({ entryPoints: [fileURLToPath(new URL(`../${path}`, import.meta.url))], bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'silent', define: { 'import.meta.env': '{}' } })
   const module = { exports: {} }
   new Function('require', 'module', 'exports', outputFiles[0].text)(() => ({}), module, module.exports)
   return module.exports

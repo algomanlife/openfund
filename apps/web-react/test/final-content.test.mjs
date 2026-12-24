@@ -1,12 +1,13 @@
 /* Owner decision CT (2026-12-01): public content is final and published. The
  * guards fail on a draft label, on future tense for a shipped capability and on a
  * figure that does not come from the challenge catalog, in all eight locales. */
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { build, buildSync } from 'esbuild'
 
-const path = f => new URL(`../${f}`, import.meta.url).pathname
+const path = f => fileURLToPath(new URL(`../${f}`, import.meta.url))
 const read = f => fs.readFileSync(path(f), 'utf8')
 const load = f => { const { outputFiles } = buildSync({ entryPoints: [path(f)], bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'silent', define: { 'import.meta.env': '{}' }, loader: { '.html': 'text' } }); const m = { exports: {} }; new Function('module', 'exports', 'require', outputFiles[0].text)(m, m.exports, () => ({})); return m.exports }
 const { LOCALES } = load('src/i18n/locales.ts')
@@ -195,4 +196,14 @@ test('pages that render from the catalog at runtime hold no figure of their own'
   assert.match(features, /p\.cycles\.map\(/); assert.match(app, /p\.cycles\.map\(/); assert.match(features, /Object\.entries\(p\.leverage\)/)
   for (const s of [features, app]) assert.doesNotMatch(s, /splitMonthly|ماهانه|monthly/)
   for (const f of ['src/features/rulebook/Rulebook.tsx', 'src/features/company/About.tsx', 'src/features/objectives/TradingObjectivesPage.tsx']) assert.doesNotMatch(read(f), /profitSplitMonthlyPct|\b\d+×|\d+% (?:weekly|bi-weekly|on.demand)/, f)
+})
+
+/* The transparency page looks each backend sentence up by its exact English
+   text, so a sentence reworded only in the backend would show untranslated. */
+test('every definition the transparency API returns has its translation', () => {
+  const { BACKEND_COPY } = load('src/features/economy/backendCopy.ts')
+  const api = read('../backend/economy.js')
+  const sentences = [...api.matchAll(/\b(?:source|definition|fundedDefinition|passRateDefinition|\w*Definition): '([^']+)'/g)].map(m => m[1])
+  assert.ok(sentences.length > 3)
+  assert.deepEqual(sentences.filter(s => s.includes(' ') && !BACKEND_COPY[s]), [])
 })

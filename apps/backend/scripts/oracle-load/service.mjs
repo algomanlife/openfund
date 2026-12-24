@@ -17,6 +17,7 @@
  *   node --expose-gc scripts/oracle-load/service.mjs [--seconds 20] [--out file.json]
  *   ORACLE_ROOT=/path/to/other/checkout ...   measures another checkout's code
  */
+import { fileURLToPath } from 'node:url';
 import { performance, monitorEventLoopDelay } from 'node:perf_hooks';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -26,7 +27,7 @@ import { createProviders, providerFetch } from './providers.mjs';
 
 const { values: args } = parseArgs({ options: { seconds: { type: 'string', default: '20' }, out: { type: 'string' }, only: { type: 'string' } } });
 const SECONDS = Number(args.seconds);
-const root = resolve(process.env.ORACLE_ROOT || new URL('../../../../', import.meta.url).pathname);
+const root = resolve(process.env.ORACLE_ROOT || fileURLToPath(new URL('../../../../', import.meta.url)));
 const { createOpenOracle } = await import(pathToFileURL(resolve(root, 'apps/backend/open-oracle.js')).href);
 const { isUsable } = await import(pathToFileURL(resolve(root, 'packages/open-oracle/src/service.mjs')).href);
 

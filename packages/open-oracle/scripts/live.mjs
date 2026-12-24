@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { GainsAdapter, HyperliquidAdapter, GMXAdapter, MarketRegistry, OracleEngine, CandleEngine, HistoryStore, DEFAULT_CONFIG, backfill } from '../src/index.mjs';
@@ -57,7 +58,7 @@ export async function collect({ durationMs = 15000, directory = 'reports/live', 
   writeFileSync(resolve(directory, 'coverage-summary.json'), JSON.stringify(coverageSummary, null, 2) + '\n');
   return report;
 }
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const report = await collect({ directory: process.argv[2] ?? 'reports/live', durationMs: Number(process.argv[3] ?? 15000) });
   console.log(JSON.stringify({ directory: process.argv[2] ?? 'reports/live', elapsedMs: report.elapsedMs, inventoryStatus: report.inventoryStatus, historicalChecks: report.historicalChecks, sourceHealth: report.health, sampleCounts: report.observations.reduce((counts, s) => { counts[s.source] = (counts[s.source] ?? 0) + (s.observations ?? 0); return counts; }, {}), accepted: report.accepted }, null, 2));
   // Inventory, live prices and provider history are all acceptance conditions.

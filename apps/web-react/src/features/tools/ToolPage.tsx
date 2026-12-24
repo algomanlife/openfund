@@ -5,6 +5,7 @@ import InformationShell, { Hero, useInformationLocale } from '../information/Inf
 import { labels, number, text } from '../information/content'
 import { toolBySlug, useSiteLibrary } from '../../cms/siteContent'
 import type { ToolFieldSpec, ToolOutcome, ToolSpec } from '../../cms/contentTypes'
+import { commaDecimal } from '../../data/decimalInput'
 import { calculators, type ToolInput } from '../../data/calculators'
 import { toolErrorMessage, toolNote, verdictLabel } from './messages'
 import JournalAnalyzer from './JournalAnalyzer'
@@ -41,10 +42,12 @@ function Field({ field, state, error, locale, onChange }: {
         {field.options?.map(option => <option key={option.value} value={option.value}>{option.label[locale]}</option>)}
       </select>
       : field.kind === 'list'
-        ? <textarea className="uk-textarea" id={id} rows={3} value={state[field.key] ?? ''} placeholder={pick(locale, 'مثلاً: 120, -40, 260, 90', 'e.g. 120, -40, 260, 90')} onChange={e => onChange(field.key, e.target.value)} />
+        ? <textarea className="uk-textarea" id={id} rows={3} value={state[field.key] ?? ''} placeholder={commaDecimal(locale) ? '120; -40; 260; 90' : pick(locale, 'مثلاً: 120, -40, 260, 90', 'e.g. 120, -40, 260, 90')} onChange={e => onChange(field.key, e.target.value)} />
         : <input className="uk-input" id={id} type="text" inputMode={field.kind === 'file' ? 'text' : 'decimal'} autoComplete="off"
             value={state[field.key] ?? ''} onChange={e => onChange(field.key, e.target.value)} />}
-    {field.help && <p className="tool-field-help">{field.help[locale]}</p>}
+    {field.kind === 'list' && commaDecimal(locale)
+      ? <p className="tool-field-help">{pick(locale, 'روزها را با نقطه‌ویرگول، فاصله یا خط جدید جدا کن. روزهای زیان‌ده منفی وارد شوند.', 'Separate the days with a semicolon, a space or a new line. Losing days count as negative numbers.')}</p>
+      : field.help && <p className="tool-field-help">{field.help[locale]}</p>}
     {error && <p className="tool-field-error" role="alert">{error}</p>}
   </div>
 }
@@ -63,8 +66,8 @@ function ToolForm({ tool, locale }: { tool: ToolSpec; locale: Locale }) {
   const outcome: ToolOutcome = useMemo(() => {
     const calculator = calculators[tool.slug]
     if (!calculator) return { ok: true, values: {} }
-    return calculator(state as ToolInput)
-  }, [tool, state])
+    return calculator(state as ToolInput, locale)
+  }, [tool, state, locale])
 
   const errors = 'errors' in outcome ? outcome.errors : null
 

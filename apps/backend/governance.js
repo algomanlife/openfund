@@ -107,6 +107,7 @@ export function createGovernance({ pool, clock = () => new Date(), recoverSigner
   async function liveMembership(c, userId, at = now()) {
     return one(c,
       `SELECT m.*, s.constituency, s.seat_no, s.term_id FROM gov_memberships m JOIN gov_seats s ON s.id = m.seat_id
+         JOIN gov_terms t ON t.id = s.term_id AND t.status = 'active'
         WHERE m.user_id=$1 AND m.status='active' AND m.starts_at <= $2 AND m.ends_at > $2`, [userId, at])
   }
   /** Resolve what a signed-in user may do. Council authority is derived, never stored. */
@@ -243,7 +244,15 @@ export function createGovernance({ pool, clock = () => new Date(), recoverSigner
       assertTransition(p.status, to, proposalRoles(actor, p), null)
       if (to === 'submitted') assertSubmittable(p)
       if (to === 'discussion' && p.status === 'draft') {
-        await c.query('INSERT INTO gov_proposal_revisions (proposal_id, revision, snapshot, created_by) VALUES ($1,$2,$3,$4)', [p.id, p.revision, JSON.stringify(snapshotOf(p)), p.author_id])
+        /* a proposal can come back from draft: unchanged content keeps its
+           published revision, changed content becomes the next one */
+        const last = await one(c, 'SELECT revision, snapshot FROM gov_proposal_revisions WHERE proposal_id=$1 ORDER BY revision DESC LIMIT 1', [p.id])
+        const snapshot = snapshotOf(p)
+        if (!last || hashJson(last.snapshot) !== hashJson(JSON.parse(JSON.stringify(snapshot)))) {
+          const revision = last ? last.revision + 1 : p.revision
+          if (revision !== p.revision) await c.query('UPDATE gov_proposals SET revision=$2 WHERE id=$1', [p.id, revision])
+          await c.query('INSERT INTO gov_proposal_revisions (proposal_id, revision, snapshot, created_by) VALUES ($1,$2,$3,$4)', [p.id, revision, JSON.stringify(snapshot), p.author_id])
+        }
       }
       if (to === 'discussion' && ['submitted', 'under_review'].includes(p.status) && !str(note, 1000, { min: 5 })) throw fail('note_required', 400)
       await setStatus(c, p, to, actor, str(note, 1000))
@@ -338,6 +347,12 @@ export function createGovernance({ pool, clock = () => new Date(), recoverSigner
       if (!term) throw fail('term_not_found', 404)
       if (term.status !== 'planned') throw fail('term_not_planned', 409)
       if (term.ends_at <= now()) throw fail('term_already_over', 409)
+      if (term.starts_at > now()) throw fail('term_not_started', 409)
+      /* the previous council leaves with its term, each seat on the record */
+      const left = await many(c,
+        `UPDATE gov_memberships m SET status='ended' FROM gov_seats s JOIN gov_terms t ON t.id=s.term_id
+          WHERE m.seat_id=s.id AND m.status='active' AND t.status IN ('active','ended') RETURNING m.id, m.user_id, s.id AS seat_id`)
+      for (const m of left) await audit(c, { type: 'membership.ended', actor, subjectType: 'membership', subjectId: m.id, details: { userId: m.user_id, seatId: m.seat_id, reason: 'term_replaced', newTermId: termId } })
       await c.query("UPDATE gov_terms SET status='ended' WHERE status='active'")
       await c.query("UPDATE gov_terms SET status='active' WHERE id=$1", [termId])
       await audit(c, { type: 'term.activated', actor, subjectType: 'term', subjectId: termId, details: {} })
@@ -532,7 +547,12 @@ export function createGovernance({ pool, clock = () => new Date(), recoverSigner
 
   async function sessionTally(c, session, { closed } = {}) {
     const votes = await many(c, 'SELECT choice FROM gov_votes WHERE session_id=$1', [session.id])
-    const recused = (await one(c, "SELECT count(*)::int n FROM gov_conflicts WHERE proposal_id=$1 AND status='recused'", [session.proposal_id])).n
+    /* only a recused member of this session lowers the number of people who can
+       vote; a vote that is already recorded stays and counts */
+    const recused = (await one(c,
+      `SELECT count(DISTINCT f.user_id)::int n FROM gov_conflicts f WHERE f.proposal_id=$1 AND f.status='recused' AND f.user_id::text = ANY($3)
+          AND NOT EXISTS (SELECT 1 FROM gov_votes v WHERE v.session_id=$2 AND v.user_id=f.user_id)`,
+      [session.proposal_id, session.id, session.snapshot.seats.map((s) => s.userId).filter(Boolean)])).n
     return evaluateSession({
       votes, snapshotMembers: session.snapshot.seats.filter((s) => s.userId).length, recused,
       quorum: session.quorum, threshold: session.threshold, closed: closed ?? now() >= session.closes_at,

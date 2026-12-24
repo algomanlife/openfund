@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTerminal } from "./TerminalContext";
-import { api, csvCell, download, money, route, useResource } from "./model";
+import { api, apiErrorText, csvCell, download, money, profitFactor, route, useResource } from "./model";
 import { Curve, PnlCalendar, RatioGauge } from "./Analytics";
 import { AccountPicker } from "./Accounts";
 import { GainsAnalytics } from "./GainsPortfolio";
@@ -92,7 +92,7 @@ export function JournalAnalytics({
   const vals = [
     money(m?.netPnl),
     m?.winRate == null ? "—" : `${money(m.winRate * 100)}%`,
-    m?.profitFactorIsInfinite ? "∞" : money(m?.profitFactor),
+    profitFactor(m),
     m?.dayWinRate == null ? "—" : `${money(m.dayWinRate * 100)}%`,
     money(m?.avgWinLossRatio),
     money(d?.edgeScore?.score),
@@ -223,7 +223,7 @@ export function JournalAnalytics({
       {product === "perpetual" ? (
         <GainsAnalytics />
       ) : overview.error ? (
-        <p role="alert">{overview.error}</p>
+        <p role="alert">{apiErrorText(overview.error, t)}</p>
       ) : (
         <div
           className={`of-journal-analytics ${layout === "compact" ? "compact" : ""}`}

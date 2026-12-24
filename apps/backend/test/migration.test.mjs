@@ -22,6 +22,7 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
 const TOKEN = 'migration-test-token-0123456789abcdef'
 const objects = new Map()
 const s3Log = []
+const audited = []
 let server, s3, base, storage
 const users = []
 const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), crypto.randomBytes(64)])
@@ -70,7 +71,7 @@ before(async () => {
   const limit = () => (_req, _res, next) => next()
   const verifyTx = async ({ txHash }) => ({ verified: txHash.endsWith('1'), reason: txHash.endsWith('1') ? null : 'not_found' })
   app.use(migrationRoutes({ pool, requireAuth, limit, storage: proxy, verifyTx, audit: async () => {}, raw: express.raw }))
-  app.use('/admin/migration', migrationAdminRoutes({ pool, storage: proxy, audit: async () => {} }))
+  app.use('/admin/migration', migrationAdminRoutes({ pool, storage: proxy, audit: async (...a) => { audited.push(a) } }))
   app.use((error, _req, res, _next) => res.status(error.status || 500).json({ error: error.message, details: error.details }))
   server = app.listen(0); base = `http://127.0.0.1:${server.address().port}`
 })
@@ -222,6 +223,35 @@ test('checkout: a normal-price order with the pass starts at the funded stage, o
     assert.deepEqual([p.status, p.purchase_order_id], ['redeemed', order.id])
     await assert.rejects(passForOrderTx(client, { passId: pass.id, userId: users[0].id, planSlug: 'standard', accountSize: size }), /migration_pass_used/)
   } finally { await client.query('ROLLBACK').catch(() => {}); client.release() }
+})
+
+test('#576 a payout transaction is used once at a time and is free again after removal, withdrawal or rejection', async () => {
+  const people = []
+  for (let i = 0; i < 3; i++) people.push((await pool.query('INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])).rows[0].id)
+  const open = async user => (await call('POST', '/migration/requests', { user, body: { firmId: firms[1].id, claimedMaxSizeUsd: 25000, fullName: 'Tx Example', email: 'tx@example.test' } })).data.request.id
+  const add = (user, id, hash, chainId = 42161) => call('POST', `/migration/requests/${id}/evidence`, { user, body: { kind: 'payout_tx', chainId, txHash: hash, payoutDate: daysAgo(10), amountUsd: 900 } })
+  const [a, b, c] = people
+  const ra = await open(a), rb = await open(b), rc = await open(c)
+  const h1 = txHash()
+  const first = await add(a, ra, h1)
+  assert.equal(first.status, 201)
+  assert.equal((await add(b, rb, h1)).data.error, 'tx_already_used')
+  /* a removed proof can be added again, also to the same request */
+  assert.equal((await call('DELETE', `/migration/requests/${ra}/evidence/${first.data.evidence.id}`, { user: a })).status, 200)
+  assert.equal((await add(a, ra, h1)).status, 201)
+  /* parallel adds of one hash: exactly one is stored */
+  const h2 = txHash()
+  assert.deepEqual((await Promise.all([add(a, ra, h2), add(b, rb, h2), add(c, rc, h2)])).map(r => r.status).sort(), [201, 409, 409])
+  assert.equal((await call('POST', `/migration/requests/${ra}/withdraw`, { user: a })).status, 200)
+  assert.equal((await add(b, rb, h1)).status, 201, 'a withdrawn request frees its transactions')
+  /* rejection frees it too, and the next reviewer sees where it was used */
+  await pool.query(`UPDATE migration_requests SET status='submitted', submitted_at=now() WHERE id=$1`, [rb])
+  audited.length = 0
+  assert.equal((await call('POST', `/admin/migration/requests/${rb}/decide`, { admin: true, body: { decision: 'reject', reason: 'documents do not match' } })).status, 200)
+  assert.deepEqual(audited.map(x => x[0]), ['migration_rejected'])
+  assert.equal((await add(c, rc, h1)).status, 201)
+  const detail = await call('GET', `/admin/migration/requests/${rc}`, { admin: true })
+  assert.equal(detail.data.evidence.find(e => e.txHash === h1).rejectedBefore, true)
 })
 
 test('rejection, withdrawal and deletion of every file after retention', async () => {

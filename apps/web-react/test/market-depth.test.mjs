@@ -4,11 +4,15 @@ import {readFileSync} from 'node:fs'
 import {JSDOM} from 'jsdom'
 const source=readFileSync(new URL('../public/legacy/market-depth.js',import.meta.url),'utf8')
 const markup=readFileSync(new URL('../src/pages/terminal-body.html',import.meta.url),'utf8')
+const gainsAdapterSource=readFileSync(new URL('../public/legacy/gains-adapter.js',import.meta.url),'utf8')
 const book=(market='BTC/USD')=>({market,markPrice:'100',timestamp:Date.now(),asks:[{price:'101',size:'2',sizeUsd:'202',cumulativeUsd:'202'}],bids:[{price:'99',size:'3',sizeUsd:'297',cumulativeUsd:'297'}]})
-async function setup({oracle=false}={}){
+async function setup({oracle=false,skew=0,age=0}={}){
  const dom=new JSDOM(markup,{url:'http://localhost/react/',runScripts:'outside-only'}),w=dom.window,sockets=[];
  class Socket{constructor(){sockets.push(this);this.sent=[]}send(s){this.sent.push(JSON.parse(s))}close(){this.onclose?.()}}
- w.WebSocket=Socket;w.fetch=async url=>(!oracle&&url.startsWith('/api/oracle/'))?{ok:false,status:404,json:async()=>({error:'not_found'})}:({ok:true,json:async()=>url.includes('/book')?(()=>{const market=decodeURIComponent(url.split('/markets/')[1].split('/')[0]);const b=book(market);if(market==='ETH/USD'){b.markPrice='200';b.asks[0].price='201';b.bids[0].price='199'}return b})():{data:[]}});w.eval(source);await w.OpenfundDepth.select('BTC/USD');
+ w.WebSocket=Socket;const server=()=>Date.now();
+ if(skew){const real=w.Date.now.bind(w.Date);w.Date.now=()=>real()+skew;w.eval(gainsAdapterSource)}
+ const headers={get:k=>k==='date'?new Date(server()).toUTCString():null};
+ w.fetch=async url=>(!oracle&&url.startsWith('/api/oracle/'))?{ok:false,status:404,json:async()=>({error:'not_found'})}:({ok:true,...(skew?{headers}:{}),json:async()=>url.includes('/book')?(()=>{const market=decodeURIComponent(url.split('/markets/')[1].split('/')[0]);const b=book(market);b.timestamp-=age;if(market==='ETH/USD'){b.markPrice='200';b.asks[0].price='201';b.bids[0].price='199'}return b})():{data:[]}});w.eval(source);await w.OpenfundDepth.select('BTC/USD');
  return {w,sockets,close(){w.dispatchEvent(new w.Event('pagehide'));w.close()}}
 }
 test('restores Book/Trades and ignores acknowledgement or malformed trade payloads',async()=>{
@@ -46,7 +50,6 @@ test('a dropped socket keeps the last verified ladder marked stale, then reconne
 
 /* Real-time price pipeline: Gains adapter socket → PriceBoard. Only the
    transport is faked; the shipped scripts run unmodified. */
-const gainsAdapterSource=readFileSync(new URL('../public/legacy/gains-adapter.js',import.meta.url),'utf8')
 const terminalDataSource=readFileSync(new URL('../public/legacy/terminal-data.js',import.meta.url),'utf8')
 function setupFeed({failFirstBoot=false}={}){
  const dom=new JSDOM('<!doctype html><body></body>',{url:'http://localhost/react/',runScripts:'outside-only'}),w=dom.window,sockets=[];let calls=0
@@ -109,4 +112,11 @@ test('low-priced and forex levels keep the market precision, and grouping sums t
   await a.w.OpenfundDepth.select('LATE/USD',5);a.w.OpenfundDepth.renderBook()
   assert.equal(rowsOf(a.w,'asks')[0][0],'0.12350')
  }finally{a.close()}
+})
+
+test('a wrong computer clock does not hide a live book, and an old book stays refused',async()=>{
+ for(const skew of [-300000,-5000,-1500,16000,300000]){
+  const live=await setup({oracle:true,skew});try{assert.equal(live.w.document.querySelectorAll('#book-asks .bk-row').length,1,`clock off by ${skew} ms`)}finally{live.close()}
+  const old=await setup({oracle:true,skew,age:20000});try{assert.equal(old.w.document.querySelectorAll('#book-asks .bk-row').length,0,`old book, clock off by ${skew} ms`)}finally{old.close()}
+ }
 })

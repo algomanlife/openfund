@@ -8,6 +8,7 @@ import vm from 'node:vm'
 
 const load = (file, name) => { const w = {}; new Function('window', 'globalThis', readFileSync(new URL(file, import.meta.url), 'utf8'))(w, w); return w[name] }
 const PS = load('../public/legacy/position-sizing.js', 'OpenfundPositionSizing')
+const NI = load('../public/legacy/numeric-input.js', 'OpenfundNumericInput')
 
 test('collateral → quantity mirrors the engine (ROUND_DOWN to precision)', () => {
   assert.equal(PS.quantityFromCollateral({ collateral: '1000', leverage: 10, price: '50002.5', quantityPrecision: 5 }), '0.19999')
@@ -146,12 +147,12 @@ function ticket({ meta, rules, price }) {
   const els = new Map()
   const $ = id => { if (!els.has(id)) els.set(id, { id, value: '', textContent: '', hidden: false, title: '', dataset: {}, classList: { contains: () => false, add() {}, toggle() {} }, closest: () => ({ toggleAttribute(name, on) { els.get(id)[name] = on } }), querySelectorAll: () => [], querySelector: () => ({ setAttribute() {} }), setAttribute() {} }); return els.get(id) }
   const account = { fpTerms: rules, available: 1e9 }
-  const ctx = { $, window: { OpenfundPropLeverage: PL, OpenfundPositionSizing: PS }, document: { documentElement: { lang: 'en' }, querySelectorAll: () => [] }, S: { marketId: meta.symbol, leverage: 50, otype: 'market', side: 'long' }, SZ: { mode: 'lots' },
+  const ctx = { $, window: { OpenfundPropLeverage: PL, OpenfundPositionSizing: PS, OpenfundNumericInput: NI }, document: { documentElement: { lang: 'en' }, querySelectorAll: () => [] }, S: { marketId: meta.symbol, leverage: 50, otype: 'market', side: 'long' }, SZ: { mode: 'lots' },
     tp: { getAccount: () => account, validate: () => [], liqPrice: () => null, feeRate: () => null }, board: { getMeta: () => meta, getIndex: () => null }, meta: () => meta, mark: () => Number(price), dp: () => 2, unit: () => '', t: k => k, L: (fa, en) => en, esc: String,
     isPropTerminal: () => true, marketClosed: () => false, qtRender() {}, renderSizingModes() {}, FE: null, FEE_RATE: 0, fmt: { usd: v => Number(v).toFixed(2), num: String, price: String, usdS: String } }
   ctx.global = ctx
   vm.createContext(ctx)
-  vm.runInContext([line('PSZ'), line('currentLotSpec'), line('qtyPrecision'), ...['normNum', 'exactInput', 'sizingPrice', 'marginTiers', 'tierArgs', 'tierText', 'positionLeverage', 'ticketFigures', 'syncLeverageUI', 'maxLeverage', 'leverageCapNote', 'syncCollateralFromLots', 'syncCollateralFromQuantity', 'renderSizeEquivalents', 'lotDefinitionText', 'buildRequest', 'computeForm'].map(fn)].join('\n'), ctx)
+  vm.runInContext([line('PSZ'), line('currentLotSpec'), line('qtyPrecision'), line('numLang'), ...['normNum', 'numberError', 'ticketNumberError', 'exactInput', 'sizingPrice', 'marginTiers', 'tierArgs', 'tierText', 'positionLeverage', 'ticketFigures', 'syncLeverageUI', 'maxLeverage', 'leverageCapNote', 'syncCollateralFromLots', 'syncCollateralFromQuantity', 'renderSizeEquivalents', 'lotDefinitionText', 'buildRequest', 'computeForm'].map(fn)].join('\n'), ctx)
   return { $, ctx, show(mode, value) { ctx.SZ.mode = mode; $({ lots: 'of-lots', quantity: 'of-qty', collateral: 'of-collateral' }[mode]).value = value; vm.runInContext('computeForm()', ctx); return { margin: $('rk-margin').textContent, leverage: $('lev-val').textContent, collateral: $('of-collateral').value } } }
 }
 

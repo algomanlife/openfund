@@ -17,7 +17,7 @@ import { adminAuth, adminActor } from './admin.js'
 import { requireStepUp } from './admin-auth.js'
 import { financialAudit } from './financial-audit.js'
 import { reverseCommissionTx } from './partners.js'
-import { programCapacity, D, usd } from './economy-math.js'
+import { programCapacity, D, usd, cents, parseMoney, isPlainDecimal } from './economy-math.js'
 import { explorerTxUrl } from './treasury.js'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -29,6 +29,18 @@ const EXPENSE_CATEGORIES = ['render_infrastructure', 'database', 'cms', 'market_
 
 import { computeFinancialPosition } from './financial-position.js'
 export { financialInputs, computeFinancialPosition } from './financial-position.js'
+
+/* The one definition of a funded account for reports: an Instant account, or
+   the stage-0 account opened by an approved evaluation, a migration pass or a
+   funded entitlement. A passed evaluation is not a funded account itself. */
+export const FUNDED_ACCOUNTS = `(SELECT c.id AS challenge_id, c.user_id,
+       CASE WHEN c.funded_from_challenge_id IS NOT NULL THEN 'evaluation'
+            WHEN o.migration_pass_id IS NOT NULL THEN 'migration'
+            WHEN coalesce((c.rules_snapshot->>'funded')::boolean, false) THEN 'entitlement'
+            ELSE 'instant' END AS origin
+  FROM openfund_challenges c LEFT JOIN purchase_orders o ON o.id = c.purchase_order_id
+ WHERE c.stage = 0 AND NOT coalesce(c.rules_snapshot ? 'controlledTest', false)
+   AND NOT coalesce((c.rules_snapshot->>'free')::boolean, false))`
 
 async function transparencyReport(pool, treasury) {
   const q = async (sql, params = []) => (await pool.query(sql, params)).rows
@@ -66,10 +78,10 @@ async function transparencyReport(pool, treasury) {
       count(*) FILTER (WHERE stage=1 AND status IN ('passed','failed','expired'))::int AS s1_done,
       count(*) FILTER (WHERE stage=2 AND status='passed')::int AS s2_passed,
       count(*) FILTER (WHERE stage=2 AND status IN ('passed','failed','expired'))::int AS s2_done,
-      count(*) FILTER (WHERE stage=0)::int AS instant
+      (SELECT count(*) FILTER (WHERE origin='instant') FROM ${FUNDED_ACCOUNTS} fa)::int AS instant
       FROM openfund_challenges WHERE NOT coalesce(rules_snapshot ? 'controlledTest',false)`)
   /* final stage of record: stage = number of phases (1-phase → 1, 2-phase → 2);
-     the same definition live-funding.js uses for eligibility */
+     a passed evaluation is counted here, its funded account in FUNDED_ACCOUNTS */
   const FINAL_PASSED = `c.status='passed' AND c.stage >= 1 AND c.stage = coalesce((c.rules_snapshot->>'phases')::int, 0)`
   const [ev] = await q(`SELECT count(*)::int AS final_passed FROM openfund_challenges c WHERE ${FINAL_PASSED} AND NOT coalesce(c.rules_snapshot ? 'controlledTest',false)`)
   const [wd] = await q(`SELECT
@@ -79,10 +91,11 @@ async function transparencyReport(pool, treasury) {
       count(DISTINCT user_id) FILTER (WHERE status='paid')::int AS recipients,
       count(DISTINCT challenge_id) FILTER (WHERE status='paid')::int AS accounts_with_payout
       FROM withdrawal_requests WHERE NOT test_mode`)
-  const [funded] = await q(`SELECT count(DISTINCT c.id)::int AS n,
-        count(DISTINCT c.id) FILTER (WHERE EXISTS (SELECT 1 FROM withdrawal_requests w WHERE w.challenge_id=c.id AND w.status='paid'))::int AS with_payout
-      FROM openfund_challenges c
-     WHERE (c.stage=0 OR (${FINAL_PASSED})) AND NOT coalesce(c.rules_snapshot ? 'controlledTest',false)`)
+  /* one row per funded account: a passed evaluation is not one, the account
+     its approval opened is (FUNDED_ACCOUNTS) */
+  const [funded] = await q(`SELECT count(*)::int AS n,
+        count(*) FILTER (WHERE EXISTS (SELECT 1 FROM withdrawal_requests w WHERE w.challenge_id=f.challenge_id AND w.status='paid' AND NOT w.test_mode))::int AS with_payout
+      FROM ${FUNDED_ACCOUNTS} f`)
   const payoutMonthly = await q(`SELECT to_char(date_trunc('month', reviewed_at),'YYYY-MM') AS month, count(*)::int AS payouts, sum(amount_usd) AS total
                                    FROM withdrawal_requests WHERE status='paid' AND reviewed_at > now() - interval '12 months' GROUP BY 1 ORDER BY 1`)
   const payoutTx = await q(`SELECT payment_evidence->>'transactionAt' AS transaction_at, (payment_evidence->>'chainId')::int AS chain_id, amount_usd, payout_ref FROM withdrawal_requests WHERE status='paid' AND payment_evidence->>'finality'='finalized' ORDER BY transaction_at DESC LIMIT 25`)
@@ -131,7 +144,7 @@ async function transparencyReport(pool, treasury) {
       accountsCreated: ch.accounts, active: ch.active, failed: ch.failed, expired: ch.expired,
       finalEvaluationsPassed: ev.final_passed, instantAccounts: ch.instant,
       fundedSimulated: funded.n,
-      fundedDefinition: 'Instant (stage 0) accounts plus accounts whose final evaluation stage passed',
+      fundedDefinition: 'Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once',
       accountsWithPayout: wd.accounts_with_payout,
       paidWithdrawals: { count: wd.paid_count, totalUsd: usd(wd.paid_sum) },
       phase1PassRate: ratio(ch.s1_passed, ch.s1_done), phase1Completed: ch.s1_done,
@@ -192,7 +205,7 @@ export function economyRoutes({ pool, treasury, treasuryNetworks = null, limit =
 export function economyAdminRoutes({ pool, treasury, onChange = () => {} }) {
   const router = Router()
   router.use(adminAuth)
-  const money = v => { const d = D(v); if (!d.isFinite() || d.lte(0) || d.decimalPlaces() > 2) throw fail(400, 'invalid_amount'); return usd(d) }
+  const money = v => usd(parseMoney(v))
   const text = (v, max, req = true) => { if (v == null || v === '') { if (req) throw fail(400, 'missing_field'); return null } if (typeof v !== 'string' || v.length > max) throw fail(400, 'invalid_field'); return v.trim() }
   const date = (v, req = true) => { if (v == null || v === '') { if (req) throw fail(400, 'missing_date'); return null } if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw fail(400, 'invalid_date'); return v }
   const done = (res, body) => { onChange(); res.json(body) }
@@ -253,8 +266,8 @@ export function economyAdminRoutes({ pool, treasury, onChange = () => {} }) {
   router.post('/reserves', wrap(async (req, res) => {
     const actor = adminActor(req), b = req.body || {}
     if (!['operational', 'risk', 'other'].includes(b.kind)) throw fail(400, 'invalid_kind')
-    const d = D(b.amountUsd)
-    if (!d.isFinite() || d.lt(0) || d.decimalPlaces() > 2) throw fail(400, 'invalid_amount')
+    const d = isPlainDecimal(b.amountUsd) ? D(b.amountUsd) : null
+    if (!d || d.decimalPlaces() > 2) throw fail(400, 'invalid_amount')
     const { rows: [r] } = await pool.query(`INSERT INTO capital_reserves (kind, amount_usd, note, set_by) VALUES ($1,$2,$3,$4) RETURNING *`, [b.kind, usd(d), text(b.note, 500), actor])
     await financialAudit(pool, actor, 'reserve_set', 'capital_reserve', r.id, null, r)
     done(res, { reserve: r })
@@ -289,12 +302,17 @@ export function economyAdminRoutes({ pool, treasury, onChange = () => {} }) {
     try {
       await client.query('BEGIN')
       const { rows: [p] } = await client.query(
-        `SELECT p.id, p.purchase_order_id, o.price_usd FROM payments p JOIN purchase_orders o ON o.id=p.purchase_order_id WHERE p.id=$1 AND p.status='confirmed' FOR UPDATE OF o`, [req.params.id])
+        `SELECT p.id, p.purchase_order_id, o.price_usd,
+                (SELECT sum(l.usd_micros)::numeric / 1000000 FROM payment_allocations l WHERE l.payment_id=p.id AND l.kind='order') AS paid_usd
+           FROM payments p JOIN purchase_orders o ON o.id=p.purchase_order_id WHERE p.id=$1 AND p.status='confirmed' FOR UPDATE OF o`, [req.params.id])
       if (!p) throw fail(404, 'payment_not_found')
       const dup = (await client.query(`SELECT * FROM payment_adjustments WHERE payment_id=$1 AND kind=$2 AND reference=$3`, [p.id, b.kind, reference])).rows[0]
       if (dup) { await client.query('COMMIT'); return res.json({ ok: true, duplicate: true, adjustment: dup }) }
-      const { rows: [{ total }] } = await client.query(`SELECT coalesce(sum(amount_usd),0) AS total FROM payment_adjustments WHERE payment_id=$1`, [p.id])
-      if (D(total).plus(amount).gt(p.price_usd)) throw fail(409, 'adjustment_exceeds_payment')
+      /* never more than the order price in total, nor more than this payment brought in */
+      const { rows: [{ total, own }] } = await client.query(
+        `SELECT coalesce(sum(amount_usd),0) AS total, coalesce(sum(amount_usd) FILTER (WHERE payment_id=$1),0) AS own
+           FROM payment_adjustments WHERE purchase_order_id=$2`, [p.id, p.purchase_order_id])
+      if (D(total).plus(amount).gt(p.price_usd) || (p.paid_usd != null && D(own).plus(amount).gt(cents(p.paid_usd)))) throw fail(409, 'adjustment_exceeds_payment')
       const { rows: [a] } = await client.query(
         `INSERT INTO payment_adjustments (payment_id, purchase_order_id, kind, amount_usd, reference, reason, recorded_by) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
         [p.id, p.purchase_order_id, b.kind, amount, reference, text(b.reason, 500, false), actor])

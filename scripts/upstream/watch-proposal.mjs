@@ -5,6 +5,7 @@
  *
  *   node scripts/upstream/watch-proposal.mjs --results watch.json --tests tests.txt [--reports dir] > body.md
  */
+import { fileURLToPath } from 'node:url'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { toMarkdown } from './check-releases.mjs'
@@ -35,7 +36,7 @@ export function buildBody({ results, tests = '', reports = {} }) {
   return lines.join('\n') + '\n'
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2)
   const arg = (n) => (a.includes(n) ? a[a.indexOf(n) + 1] : null)
   const results = JSON.parse(readFileSync(arg('--results'), 'utf8'))

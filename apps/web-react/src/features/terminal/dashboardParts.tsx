@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { intlLocale } from "../../i18n/locales";
 import { AccountGlyph, AccountLinks, shortId, statusLabel, statusTone } from "./Accounts";
 import { useTerminal } from "./TerminalContext";
-import { money, route } from "./model";
+import { money, price, route } from "./model";
 import DirArrow from "../../ui/DirArrow";
 
 /* Shared parts of the Prop dashboard. Figures stay Latin and left-to-right in
@@ -12,8 +12,7 @@ export const toneOf = (value: unknown) => Number(value) > 0 ? "pos" : Number(val
 export const signed = (value: unknown) => (Number(value) > 0 ? "+" : "") + money(value);
 export const decimals = (value: unknown, digits = 6) =>
   value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toLocaleString("en-US", { maximumFractionDigits: digits });
-export const price = (value: unknown) =>
-  value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+export { price } from "./model";
 export const shortDate = (value: string | number, locale: any) =>
   new Date(value).toLocaleDateString(intlLocale(locale), { numberingSystem: "latn", year: "numeric", month: "short", day: "numeric" });
 export const shortTime = (value: string | number, locale: any) =>

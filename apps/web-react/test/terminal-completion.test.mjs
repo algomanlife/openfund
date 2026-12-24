@@ -56,7 +56,7 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     const provider=window.__ofServerTP
     assert.equal(provider.canTrade,true)
     const request={market:'BTC/USD',side:'long',type:'market',collateral:100,leverage:5,sl:null,tp:null}
-    await assert.rejects(()=>provider.submitAsync(request),/Response lost/)
+    await assert.rejects(()=>provider.submitAsync(request),/server is unreachable/)
     assert.equal((await provider.submitAsync(request)).ok,true)
     const writes=calls.filter(call=>call.url.includes('/trading/order'))
     assert.equal(writes.length,2)
@@ -65,7 +65,7 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     for(const call of calls)assert.ok(call.url.includes('account=owned-account'))
     assert.equal(JSON.parse(writes[0].options.body).accountId,'owned-account')
     assert.equal(JSON.parse(writes[0].options.body).product,'prop')
-    await assert.rejects(provider.closePosition('p1',0.5),/Close response lost/)
+    await assert.rejects(provider.closePosition('p1',0.5),e=>/server is unreachable/.test(e.message)&&e.temporary)
     await provider.closePosition('p1',0.5)
     await provider.closePosition('p1',0.5)
     const keys=calls.filter(c=>c.url.includes('/positions/p1/close')).map(c=>c.options.headers['Idempotency-Key'])
@@ -88,12 +88,22 @@ test('Prop bridge scopes reads and retries one reviewed intent with one idempote
     /* a refusal reads as a sentence in the preview too */
     answer(400,{error:'target_below_mark'})
     await assert.rejects(()=>provider.previewAsync({...retry,type:'stop',price:1}),e=>!e.message.includes('_'))
+    /* close, cancel and SL/TP refusals are sentences as well, and an outage is marked as one */
+    answer(400,{error:'partial_close_too_small'})
+    await assert.rejects(()=>provider.closePosition('p2',0.25),e=>/too small to close/.test(e.message)&&!e.temporary)
+    answer(409,{error:'order_not_pending'})
+    await assert.rejects(()=>provider.cancelOrder('o9'),/no longer pending/)
+    answer(400,{error:'invalid_sl'})
+    assert.deepEqual((await provider.modifyRisk('p2',1,null)).errors,['Enter a valid Stop Loss price.'])
+    answer(400,{error:'some_new_code'})
+    assert.deepEqual((await provider.submitAsync(retry)).errors,['The request could not be completed. (some_new_code)'])
+    for(const [status,error] of [[503,'internal'],[409,'stale_price'],[429,'rate_limited']]){answer(status,{error});await assert.rejects(()=>provider.previewAsync(retry),e=>e.temporary===true&&!e.message.includes('_'))}
     /* the Orders tab shows the quantity the server sized a tiered order at */
     state.as_of=2;state.orders=[{id:'o1',market:'XAU/USD',side:'long',order_type:'limit',margin:'1000',leverage:20,target_price:'4000',created_at:0,request_meta:{size:{quantity:'5'}}},{id:'o2',market:'BTC/USD',side:'long',order_type:'limit',margin:'100',leverage:5,target_price:'50000',created_at:0,request_meta:{}}]
     await provider.submitAsync(retry)
     assert.deepEqual(provider.state.orders.map(o=>o.size),[5,0.01])
     await act(async()=>root.unmount())
-    await assert.rejects(()=>provider.previewAsync(request),/Account context changed/)
+    await assert.rejects(()=>provider.previewAsync(request),/Account state changed/)
   } finally {
     if(window.__ofServerTP)await act(async()=>root.unmount())
     dom.window.close();for(const [key,value]of Object.entries(saved)){if(value===undefined)delete globalThis[key];else globalThis[key]=value}

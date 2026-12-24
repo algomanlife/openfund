@@ -16,11 +16,12 @@ const BENEFIT_GLYPHS: Record<ReferralBenefit['icon'], string> = {
 
 /* ---------------------------------------------------------------- dashboard -- */
 
+interface ReferralRow { joinedAt: string, wallet: string, status: string }
 interface ReferralSummary {
   code: string
   programState: string
   verifiedFirstPurchases?: number
-  attributed: { count: number, referrals: Array<{ joinedAt: string, wallet: string, status: string }> }
+  attributed: { count: number, referrals: ReferralRow[] }
   attributedTo: { code: string, at: string, referrer: string } | null
 }
 
@@ -45,6 +46,19 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
   const { status, user } = useOpenfundSession()
   const [data, setData] = useState<ReferralSummary | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [more, setMore] = useState<'idle' | 'loading' | 'failed'>('idle')
+  /* the server lists the newest accounts first, one page at a time */
+  const showMore = async () => {
+    if (!data || more === 'loading') return
+    setMore('loading')
+    try {
+      const res = await fetch(`${backendUrl()}/referral/summary?offset=${data.attributed.referrals.length}`, { credentials: 'include' })
+      if (!res.ok) throw new Error(String(res.status))
+      const next = await res.json() as ReferralSummary
+      setData(d => d && { ...d, attributed: { count: next.attributed.count, referrals: [...d.attributed.referrals, ...next.attributed.referrals] } })
+      setMore('idle')
+    } catch { setMore('failed') }
+  }
 
   useEffect(() => {
     let active = true
@@ -119,6 +133,11 @@ function ReferralDashboard({ locale }: { locale: Locale }) {
             </tr>)}
           </tbody>
         </table></div>
+        {data.attributed.referrals.length > 0 && data.attributed.referrals.length < data.attributed.count && <button type="button"
+          className="uk-button uk-button-default uk-button-small" disabled={more === 'loading'} onClick={() => { void showMore() }}>
+          {text('Show more', 'نمایش بیشتر')[locale]} (<bdi dir="ltr">{number(data.attributed.referrals.length, locale)} / {number(data.attributed.count, locale)}</bdi>)
+        </button>}
+        {more === 'failed' && <p className="referral-error" role="alert">{text('Something went wrong. Please try again.', 'مشکلی پیش آمد. دوباره تلاش کن.')[locale]}</p>}
       </div>}
 
       {data.attributed.count === 0 && <p className="uk-text-meta referral-dashboard-note">

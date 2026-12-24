@@ -29,13 +29,15 @@ export function useAccounts() {
           credentials: "include",
           signal: ctrl.signal,
         });
-        if (!r.ok) throw Error("Account directory unavailable");
+        if (!r.ok) throw Object.assign(Error("Account directory unavailable"), { status: r.status });
         const d = await r.json();
         if (!ctrl.signal.aborted)
           setState({ key, accounts: d.accounts, error: "" });
       } catch (e) {
         if (!ctrl.signal.aborted)
-          setState({ key, accounts: [], error: (e as Error).message });
+          /* one failed refresh must not hide the accounts: keep the last list of
+             the same person, unless the server says the session is over */
+          setState((prev) => ({ key, accounts: prev.key === key && (e as { status?: number }).status !== 401 ? prev.accounts : [], error: (e as Error).message }));
       } finally {
         busy = false;
       }
@@ -43,16 +45,18 @@ export function useAccounts() {
     void load();
     const timer = setInterval(load, 15000);
     addEventListener("of-trading-update", load);
+    addEventListener("of-accounts-reload", load);
     return () => {
       ctrl.abort();
       clearInterval(timer);
       removeEventListener("of-trading-update", load);
+      removeEventListener("of-accounts-reload", load);
     };
   }, [key]);
   const visible = state.key === key ? state : { accounts: [], error: "" };
   /* Perpetual is inactive: its read-only Gains account view stays in the
      code but is never listed to the person. */
-  return { ...visible, loaded: state.key === key, accounts: visible.accounts.filter(account => account.product === "prop") };
+  return { ...visible, reload: () => dispatchEvent(new Event("of-accounts-reload")), loaded: state.key === key, accounts: visible.accounts.filter(account => account.product === "prop") };
 }
 export function AccountPicker() {
   const { locale, product, context, t } = useTerminal(),

@@ -1,6 +1,7 @@
 /* A certificate is in one language: the reader's. This runs the real drawing
  * code on a recording canvas for every kind and locale and checks every string
  * actually printed, plus the account (plan) name in each language. */
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -14,7 +15,7 @@ const LOCALES = ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']
 const dictionary = Object.fromEntries(LOCALES.slice(2).map(l => [l, JSON.parse(read(`../src/i18n/content/${l}.json`))]))
 const say = (locale, v) => locale === 'fa' ? v.fa : locale === 'en' ? v.en : dictionary[locale][v.en]
 /* the real helper, with the dictionaries in place of the runtime i18n module */
-const bundle = await build({ entryPoints: [new URL('../src/data/planNames.ts', import.meta.url).pathname], bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent', define: { 'import.meta.env': '{}' },
+const bundle = await build({ entryPoints: [fileURLToPath(new URL('../src/data/planNames.ts', import.meta.url))], bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent', define: { 'import.meta.env': '{}' },
   plugins: [{ name: 'i18n', setup(b) { b.onResolve({ filter: /i18n\/locales$/ }, () => ({ path: 'i18n', namespace: 'stub' })); b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const pickRecord = (l, v) => globalThis.__say(l, v); export const pick = (l, fa, en) => globalThis.__say(l, { fa, en }); export const localizeRecords = v => v; export const currentLocale = () => "en"; export const intlLocale = l => l' })) } }] })
 globalThis.__say = say
 const mod = { exports: {} }; new Function('module', 'exports', 'require', bundle.outputFiles[0].text)(mod, mod.exports, () => ({}))

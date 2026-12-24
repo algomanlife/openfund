@@ -26,7 +26,7 @@ import crypto from 'node:crypto'
 import { adminAuth, adminActor } from './admin.js'
 import { financialAudit } from './financial-audit.js'
 import { computeFinancialPosition } from './financial-position.js'
-import { checkLiveOrder, applyRealized, distributeProfit, evaluateLiveEligibility, programCapacity, PROFIT_SHARE_TIERS, D, usd } from './economy-math.js'
+import { checkLiveOrder, applyRealized, distributeProfit, evaluateLiveEligibility, programCapacity, PROFIT_SHARE_TIERS, D, usd, parseMoney, isPlainDecimal } from './economy-math.js'
 import { feePct } from './trading-math.js'
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -89,8 +89,9 @@ export function settlementAdapter(name) {
 /**
  * Purchased-account lineages. A two-phase purchase continues in the
  * stage-2 row the engine provisions on stage-1 pass (same user, plan,
- * size; first such row created after the stage-1 completion). The
- * account of record for withdrawals is the final passed stage.
+ * size; first such row created after the stage-1 completion). Rewards are
+ * paid on the funded account that the approval of the final stage opened
+ * (funded_from_challenge_id; one review, so at most one per lineage).
  */
 export async function accountLineages(db, userId) {
   const { rows } = await db.query(
@@ -111,8 +112,10 @@ export async function accountLineages(db, userId) {
       final = s2 ? { ...r, ...s2 } : { ...r, status: 'stage_2_missing' }
     }
     const evaluationPassed = r.phases >= 1 && final.status === 'passed'
-    const { rows: [w] } = await db.query(`SELECT count(*)::int AS n FROM withdrawal_requests WHERE challenge_id=$1 AND status='paid'`, [final.challenge_id])
-    out.push({ orderId: r.order_id, sizeUsd: r.account_size_usd, phases: r.phases, evaluationPassed, fundedChallengeId: evaluationPassed ? final.challenge_id : null, paidWithdrawals: evaluationPassed ? w.n : 0 })
+    const { rows: [funded] } = evaluationPassed ? await db.query(
+      `SELECT id FROM openfund_challenges WHERE funded_from_challenge_id=$1 AND user_id=$2 ORDER BY created_at, id LIMIT 1`, [final.challenge_id, userId]) : { rows: [] }
+    const { rows: [w] } = await db.query(`SELECT count(*)::int AS n FROM withdrawal_requests WHERE challenge_id=$1 AND status='paid' AND NOT test_mode`, [funded?.id ?? null])
+    out.push({ orderId: r.order_id, sizeUsd: r.account_size_usd, phases: r.phases, evaluationPassed, fundedChallengeId: funded?.id ?? null, paidWithdrawals: w.n })
   }
   return out
 }
@@ -128,7 +131,7 @@ export async function coachState(db, userId) {
 export async function liveEligibility(db, userId) {
   const accounts = await accountLineages(db, userId)
   const coach = await coachState(db, userId)
-  return { ...evaluateLiveEligibility({ accounts, coach }), coach, fundedDefinition: 'final evaluation stage passed; instant (no evaluation) accounts do not qualify' }
+  return { ...evaluateLiveEligibility({ accounts, coach }), coach, fundedDefinition: 'final evaluation stage passed and the funded account opened; instant (no evaluation) accounts do not qualify' }
 }
 
 /** Default limits from the funded account policy; admin may only tighten. */
@@ -151,7 +154,7 @@ export function validateLimits(input, policy) {
   if (policy.dailyDrawdownPct && l.dailyDrawdownPct > policy.dailyDrawdownPct) throw fail(400, 'daily_limit_looser_than_policy')
   if (policy.maxDrawdownPct && l.maxDrawdownPct > policy.maxDrawdownPct) throw fail(400, 'max_limit_looser_than_policy')
   if (!(l.maxLeverage >= 1 && l.maxLeverage <= 150)) throw fail(400, 'invalid_max_leverage')
-  if (!D(l.maxExposureUsd || 0).gt(0)) throw fail(400, 'invalid_max_exposure')
+  if (!isPlainDecimal(l.maxExposureUsd) || !D(l.maxExposureUsd).gt(0)) throw fail(400, 'invalid_max_exposure')
   if (l.maxOpenPositions != null && !(Number.isInteger(l.maxOpenPositions) && l.maxOpenPositions >= 1)) throw fail(400, 'invalid_max_open_positions')
   return l
 }
@@ -393,8 +396,7 @@ export function liveAdminRoutes({ pool, treasury, config = liveConfig() }) {
     if (config.execution === 'none') throw fail(409, 'live_execution_disabled')
     const { approvalId, amountUsd, riskLimits } = req.body || {}
     if (!uuid.test(approvalId || '')) throw fail(400, 'invalid_approval')
-    const amount = D(amountUsd)
-    if (!amount.isFinite() || amount.lte(0) || amount.decimalPlaces() > 2) throw fail(400, 'invalid_amount')
+    const amount = parseMoney(amountUsd)
     const client = await pool.connect()
     try {
       await client.query('BEGIN')

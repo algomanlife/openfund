@@ -1019,6 +1019,10 @@ export function purchaseRoutes({ pool, requireAuth, audit, verifier = null, limi
       let coupon = null, pricing = applyCoupon(listPrice, null)
       if (code) ({ coupon, pricing } = await evaluateCoupon(client, {
         code, userId: req.user.user_id, planId: plan.id, accountSize: size, listPriceUsd: listPrice, lock: true }))
+      /* the buyer's page sends the amount it showed: an order at any other
+         price is refused instead of created */
+      const { expectedPriceUsd } = req.body
+      if (expectedPriceUsd != null && !(Number(expectedPriceUsd) === Number(pricing.net))) throw fail(409, 'price_changed')
       const zero = Number(pricing.net) === 0
       /* paid orders need a complete payment configuration; zero-payment
          orders need only a valid coupon */

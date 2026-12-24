@@ -42,11 +42,13 @@ async function ensureCode(pool, userId) {
     const code = Array.from({ length: 8 }, () => CODE_ALPHABET[crypto.randomInt(CODE_ALPHABET.length)]).join('') /* unbiased */
     try {
       const inserted = await pool.query(
-        'INSERT INTO referral_codes (user_id, code) VALUES ($1, $2) RETURNING code, created_at',
+        'INSERT INTO referral_codes (user_id, code) VALUES ($1, $2) ON CONFLICT (user_id) DO NOTHING RETURNING code, created_at',
         [userId, code])
-      return inserted.rows[0]
+      if (inserted.rows[0]) return inserted.rows[0]
+      /* a parallel request of the same user created the code first */
+      return (await pool.query('SELECT code, created_at FROM referral_codes WHERE user_id = $1', [userId])).rows[0]
     } catch (e) {
-      if (e && e.code === '23505') continue /* collision on the code — retry */
+      if (e && e.code === '23505') continue /* collision on the code itself: retry */
       throw e
     }
   }
@@ -96,14 +98,17 @@ export function referralRoutes({ pool, requireAuth, audit }) {
   router.get('/referral/summary', requireAuth, summaryLimit, async (req, res) => {
     try {
       const code = await ensureCode(pool, req.user.user_id)
+      /* pages of 200, newest first; `count` is the total, never the page size */
+      const offset = /^\d{1,7}$/.test(String(req.query.offset ?? '')) ? Number(req.query.offset) : 0
+      const { rows: [{ total }] } = await pool.query('SELECT count(*)::int AS total FROM referral_attributions WHERE referrer_user_id = $1', [req.user.user_id])
       const referrals = await pool.query(
         `SELECT a.attributed_at, u.wallet_address, u.status, u.created_at
            FROM referral_attributions a
            JOIN openfund_users u ON u.id = a.referred_user_id
           WHERE a.referrer_user_id = $1
-          ORDER BY a.attributed_at DESC
-          LIMIT 200`,
-        [req.user.user_id])
+          ORDER BY a.attributed_at DESC, a.referred_user_id
+          LIMIT 200 OFFSET $2`,
+        [req.user.user_id, offset])
       const { rows: [purchases] } = await pool.query(
         `SELECT count(DISTINCT o.user_id)::int AS count
            FROM referral_attributions a
@@ -123,7 +128,7 @@ export function referralRoutes({ pool, requireAuth, audit }) {
         programState: 'prelaunch',
         verifiedFirstPurchases: purchases.count,
         attributed: {
-          count: referrals.rowCount,
+          count: total,
           referrals: referrals.rows.map(row => ({
             joinedAt: row.attributed_at,
             wallet: maskAddress(row.wallet_address),

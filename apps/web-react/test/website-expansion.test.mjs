@@ -24,6 +24,8 @@ const { normalizeText, matchesQuery } = load('../src/features/faq/search.ts')
 const { toolDefinitions, buildToolSpecs } = load('../src/data/toolCatalog.ts')
 const { bundledLibrary, targetHref, lessonBySlug, pathBySlug, faqCountByCategory } = load('../src/cms/siteContent.ts')
 
+const { evaluateRules } = await import('../../backend/evaluation.js')
+
 const close = (actual, expected, tolerance = 1e-9) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `expected ${expected}, got ${actual}`)
 
@@ -187,10 +189,19 @@ test('standard plan: daily allowance from the higher day-start value', () => {
 })
 test('trailing plan follows the high-water mark and locks at breakeven', () => {
   const preLock = propDrawdown({ plan: 'instant', accountSize: 100000, dayStartBalance: 100000, dayStartEquity: 100200, currentBalance: 104000, currentEquity: 99600, highWater: 0, openRiskPct: 0 })
-  close(preLock.values.totalRemaining, 99600 - 104000 * 0.95, 1e-9)
+  close(preLock.values.totalRemaining, 99600 - (104000 - 5000), 1e-9) /* the distance is a share of the starting size */
   const locked = propDrawdown({ plan: 'instant', accountSize: 100000, dayStartBalance: 100000, dayStartEquity: 100200, currentBalance: 105000, currentEquity: 99600, highWater: 0, openRiskPct: 0 })
   close(locked.values.totalRemaining, 99600 - 100000, 1e-9) /* floor locked at breakeven */
   assert.equal(locked.values.status, 'breach')
+})
+test('the trailing floor of the calculator is the floor the engine enforces', () => {
+  const { planBySlug } = load('../src/data/challengePlans.ts'), plan = planBySlug('instant')
+  const rules = { evaluationCapable: true, drawdownMode: 'trailing', maxTotalLossPct: plan.maxTotalLossPct, trailingLockAtProfitPct: plan.trailingLockAtProfitPct, fpParityVersion: 1, dailyLossPct: 0 }
+  for (const peak of [100000, 101000, 104000, 104999, 105000, 112000]) {
+    const engine = evaluateRules({ rules, startingBalance: '100000', balance: '100000', equity: '100000', trailing: { peakEquity: String(peak) } })
+    const out = propDrawdown({ plan: 'instant', accountSize: 100000, dayStartBalance: 100000, dayStartEquity: 100000, currentBalance: 100000, currentEquity: 100000, highWater: peak, openRiskPct: 0 })
+    close(out.values.totalRemaining, 100000 - Number(engine.metrics.trailing.floor), 1e-6)
+  }
 })
 test('planned open risk that passes a limit is flagged before it happens', () => {
   const out = propDrawdown({ plan: 'standard', accountSize: 100000, dayStartBalance: 100000, dayStartEquity: 100200, currentBalance: 100400, currentEquity: 99600, highWater: 0, openRiskPct: 5 })

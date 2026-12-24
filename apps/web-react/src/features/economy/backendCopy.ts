@@ -8,7 +8,7 @@ const ENTRIES: Localized[] = [
   t('purchase_orders (status=paid with a verified on-chain payment; 100% coupon orders excluded), payment_adjustments', 'purchase_orders (وضعیت paid با پرداخت تأییدشدهٔ آن‌چین؛ سفارش‌های کوپن ۱۰۰٪ لحاظ نمی‌شوند)، payment_adjustments'),
   t('paid ÷ (paid + expired + cancelled orders); pending orders excluded', 'پرداخت‌شده ÷ (پرداخت‌شده + منقضی‌شده + لغوشده)؛ سفارش‌های در انتظار حذف شده‌اند'),
   t('openfund_challenges, challenge_events (evaluation engine state of record, read-only), withdrawal_requests', 'openfund_challenges، challenge_events (وضعیت ثبت‌شدهٔ موتور ارزیابی، فقط‌خواندنی)، withdrawal_requests'),
-  t('Instant (stage 0) accounts plus accounts whose final evaluation stage passed', 'حساب‌های فوری (مرحلهٔ ۰) به‌علاوهٔ حساب‌هایی که مرحلهٔ نهایی ارزیابی را گذرانده‌اند'),
+  t('Instant accounts, plus the funded accounts opened after an approved evaluation or migration; each account is counted once', 'حساب‌های فوری، به‌علاوهٔ حساب‌های فاندد که بعد از تأیید ارزیابی یا مهاجرت باز شده‌اند؛ هر حساب یک بار شمرده می‌شود'),
   t('Pass rate = passed ÷ (passed + failed + expired) for that stage. First payout rate = funded accounts with ≥1 paid withdrawal ÷ funded accounts.', 'نرخ قبولی = قبول‌شده ÷ (قبول‌شده + مردود + منقضی) برای همان مرحله. نرخ اولین برداشت = حساب‌های فاندد دارای دست‌کم یک برداشت پرداخت‌شده ÷ حساب‌های فاندد.'),
   t('withdrawal_requests (approved = reviewed obligation; paid = transfer recorded with payout reference)', 'withdrawal_requests (تأییدشده = تعهد بررسی‌شده؛ پرداخت‌شده = انتقال ثبت‌شده با مرجع پرداخت)'),
   t('Confirmed challenge payments whose on-chain receiver is the treasury address', 'پرداخت‌های تأییدشدهٔ چلنج که گیرندهٔ آن‌چین آن‌ها نشانی خزانه است'),

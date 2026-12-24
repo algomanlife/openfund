@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTerminal } from "./TerminalContext";
-import { money } from "./model";
+import { money, profitFactor } from "./model";
 import { shortDate, shortTime } from "./dashboardParts";
 
 type Point = { t: number; v: number };
@@ -121,7 +121,7 @@ export function PerformanceSection({ overview, failed, start, floor, target, uni
   const facts: [string, string][] = [
     [t("معاملات بسته", "Closed trades"), overview ? String(m?.closedTrades ?? 0) : "—"],
     [t("نرخ برد", "Win rate"), traded ? pct(m.winRate) : "—"],
-    [t("ضریب سود", "Profit factor"), !traded ? "—" : m.profitFactorIsInfinite ? "∞" : money(m.profitFactor)],
+    [t("ضریب سود", "Profit factor"), !traded ? "—" : profitFactor(m)],
     [t("میانگین سود", "Average win"), traded ? money(m.avgWin) : "—"],
     [t("میانگین زیان", "Average loss"), traded ? money(m.avgLoss) : "—"],
     [t("بیشترین افت", "Max drawdown"), traded ? pct(overview.drawdown?.maxDrawdownPct) : "—"],

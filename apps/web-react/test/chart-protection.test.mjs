@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
@@ -89,7 +90,7 @@ test('switching account or market before submission abandons the edit', async ()
 
 test('native Vela handles keep side, actual quantity and valid increments in preview', async () => {
   const { build } = await import('esbuild')
-  const built = await build({ entryPoints: [new URL('../../../packages/openfund-charts/src/openfund-drawings.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false })
+  const built = await build({ entryPoints: [fileURLToPath(new URL('../../../packages/openfund-charts/src/openfund-drawings.ts', import.meta.url))], bundle: true, platform: 'node', format: 'esm', write: false })
   const { OpenfundPositionTool } = await import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64'))
   for (const side of ['long', 'short']) {
     const drawing = new OpenfundPositionTool({ paneId: 'price', anchors: [{ time: 1, price: 100 }, { time: 2, price: 100 }, { time: 2, price: 100 }], props: { ofSide: side, ofEditable: ['stop', 'target'], ofMissing: ['stop', 'target'], ofQuantity: 3, ofCurrency: 'DAI', ofPrecision: 2, ofTick: 0.05 } })

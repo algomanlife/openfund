@@ -59,7 +59,7 @@ import { recordFailure, recordSuccess, finishWatcherPass } from './observability
 import { rewardRoutes, rewardAdminRoutes } from './rewards.js'
 import { certificateRoutes, certificateAdminRoutes } from './certificates.js'
 import { trialRoutes } from './trials.js'
-import { ChainRecorder, chainRecordRoutes } from './chain-records.js'
+import { ChainRecorder, chainRecordAdminRoutes, chainRecordRoutes } from './chain-records.js'
 import { createRadar, radarRoutes } from './radar.js'
 import { ConductService } from './conduct.js'
 import { RULE_SOURCE } from './news-coverage.js'
@@ -938,6 +938,7 @@ app.use('/admin/operations', operationsAdminRoutes({ pool, engine, marketData,
   pools: () => ({ api: poolHealth(pool), loop: poolHealth(loopPool, 3) }) }))
 app.use('/admin/certificates', certificateAdminRoutes({ pool }))
 app.use('/admin/console', consoleAdminRoutes({ pool, engine, audit }))
+app.use('/admin/chain-records', chainRecordAdminRoutes({ pool }))
 /* funded-trader agreement: EOA signatures by local recovery, contract wallets via the RPC client (EIP-1271) */
 app.use(fundedAgreementRoutes({ pool, requireAuth, limit, audit, verify: async ({ address, message, signature }) => {
   try { if ((await recoverMessageAddress({ message, signature })).toLowerCase() === String(address).toLowerCase()) return true } catch { /* fall through */ }
@@ -1122,6 +1123,12 @@ app.use((err, req, res, next) => {
   if (typeof err.code === "string" && err.code.startsWith("22") && !err.status) {
     log('warn', 'request_data_exception', { requestId: req.id, method: req.method, path: req.path, error: err.code });
     err.status = 400; err.message = "invalid_request";
+  }
+  /* safety net: a value decimal.js cannot read is a client error as well; the
+     warning keeps an internal cause visible */
+  if (!err.status && /^\[DecimalError\]/.test(String(err.message))) {
+    log('warn', 'request_decimal_exception', { requestId: req.id, method: req.method, path: req.path });
+    err.status = 400; err.message = "invalid_amount";
   }
   /* OPS N5: one structured, redacted line with the request id; no query values */
   if (!err.status) log('error', 'unhandled_error', { requestId: req.id, method: req.method, path: req.path, ...errorFields(err) });

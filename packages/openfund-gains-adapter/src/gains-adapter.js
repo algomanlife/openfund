@@ -90,9 +90,31 @@ function aggregate(bars, spec){
   return out;
 }
 
+/* ---------- server clock ----------
+   Freshness is judged by server time, not by the computer's clock, which is
+   often seconds or minutes wrong. The `Date` header of answers from this
+   origin gives the server time (`Age` added for a cached answer); between
+   answers performance.now() carries it on. A sample can only be late, never
+   early, so the latest estimate wins. Without a sample it is Date.now(). */
+let clockBase = null;
+const serverClock = {
+  note(response){
+    try {
+      const at = Date.parse(response.headers.get('date'));
+      if (!Number.isFinite(at)) return;
+      const base = at + 500 + (Number(response.headers.get('age')) || 0) * 1000 - performance.now(); /* the header has whole seconds */
+      if (clockBase === null || base > clockBase) clockBase = base;
+    } catch(e){ /* no readable header (cross-origin) */ }
+  },
+  known: () => clockBase !== null,
+  now: () => clockBase === null ? Date.now() : clockBase + performance.now()
+};
+global.OpenfundServerClock = serverClock;
+
 /* ---------- REST ---------- */
 async function getFrom(base, path, timeoutMs){
   const r = await fetch(base + path, { signal: AbortSignal.timeout(timeoutMs || 12000) });
+  if (base === ORACLE) serverClock.note(r);
   if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
   const j = await r.json();
   if (!Array.isArray(j.data)) throw new Error('Invalid data envelope');
@@ -151,6 +173,7 @@ function oracleRecord(r){
 }
 async function oracleSnapshot(){
   const r = await fetch(ORACLE + '/prices', { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
+  serverClock.note(r);
   if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
   const j = await r.json();
   if (!j || !Array.isArray(j.data)) throw new Error('Invalid oracle envelope');
