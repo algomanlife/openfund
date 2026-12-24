@@ -7886,6 +7886,58 @@
       "capturedAt": "2026-12-23T09:16:51.129983+00:00",
       "state": "Community tab for XAU/USD, en, dark",
       "sha256": "5f77932254450bdff0dd4d610f8af329e28c3efe578050c857c6e7414419e698"
+    },
+    {
+      "file": "revenue-model/fa-dark-1440.png",
+      "route": "/fa/revenue-model",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/revenue-model-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T12:16:57.359Z",
+      "state": "Redesigned Revenue Model page, fa, dark, 1440 px. Drawings are conceptual; no company figures.",
+      "sha256": "887218f34d6304e3f2edc9d00cb4efc3b62475aec672e42bee84e30b23114fb3"
+    },
+    {
+      "file": "revenue-model/en-light-1440.png",
+      "route": "/en/revenue-model",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/revenue-model-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T12:16:57.686Z",
+      "state": "Redesigned Revenue Model page, en, light, 1440 px. Drawings are conceptual; no company figures.",
+      "sha256": "f4eeacab55294bc9a68b50dbf57497d82171b861801cbe189fc6e98df6591899"
+    },
+    {
+      "file": "revenue-model/fa-light-390.png",
+      "route": "/fa/revenue-model",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/revenue-model-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T12:16:57.685Z",
+      "state": "Redesigned Revenue Model page, fa, light, 390 px. Drawings are conceptual; no company figures.",
+      "sha256": "22edba05f860d28d1de1707f78fd6488449a52e4f87329134a0555c8bae3ce29"
+    },
+    {
+      "file": "revenue-model/en-dark-390.png",
+      "route": "/en/revenue-model",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/revenue-model-redesign without backend or CMS (built-in copy); reduced motion, so the drawings show their resting state; header and price ticker hidden.",
+      "capturedAt": "2026-12-24T12:16:57.353Z",
+      "state": "Redesigned Revenue Model page, en, dark, 390 px. Drawings are conceptual; no company figures.",
+      "sha256": "10221d55f92b4332f1bdf32b188524cf001872820d8056af8e19acc25ba96fcf"
     }
   ],
   "finalIntegration": {

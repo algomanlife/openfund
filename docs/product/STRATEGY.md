@@ -19,7 +19,7 @@ A common trading workspace becomes more valuable when market discovery, executio
 
 Openfund's intended differentiation has two parts. The first is workflow coherence: a shared charting workspace, explicit product context, source-aware metrics and a private decision journal. The repository already implements portions of this approach. The second is an execution guarantee on every account ([ADR 0069](../decisions/0069-trader-performance-business-model.md)): zero spread, zero slippage, and stop-loss and take-profit filled at their levels, priced by Open Oracle. The guarantee is approved policy. Its engine implementation is planned, and it may be advertised only once released. Neither is a claim of better returns.
 
-Openfund does not earn from traders failing. Its core business is allocating real capital to proven traders and strategies through Live Market Access. Challenge fees fund fair measurement.
+Openfund does not earn from traders failing. Its two main sources of income are challenge sales, which fund fair measurement, and copying the trades of proven traders and strategies with real capital through Live Market Access, which is planned ([ADR 0091](../decisions/0091-revenue-sources-and-order.md)).
 
 Prop simulation and Gains wallet records use separate authorities. A shared design language does not imply common collateral, a common risk engine or transferable balances. The planned protocol must preserve those distinctions.
 

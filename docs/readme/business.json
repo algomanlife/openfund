@@ -1,5 +1,5 @@
 {
- "$comment": "Trader-performance model (ADR 0069), challenge lifecycle and money flows for README › Business model. Only published, approved rules; never revenue or growth figures. Detail: docs/economy/BUSINESS_MODEL.md.",
+ "$comment": "Trader-performance model (ADR 0069, revenue order ADR 0091), challenge lifecycle and money flows for README › Business model. Only published, approved rules; never revenue or growth figures. Detail: docs/economy/BUSINESS_MODEL.md.",
  "schemaVersion": 1,
  "lifecycle": [
   {
@@ -34,8 +34,10 @@
   }
  ],
  "revenue": [
-  "Openfund share of profit from real-capital trading (core business; not active yet)",
-  "Evaluation fees and the Rulebook §16 trading commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto; open and close)",
+  "Main: challenge sales (evaluation fees), live",
+  "Main: high-volume copying of the best traders and strategies, a share of profit on Openfund capital (planned)",
+  "Planned: in-app ads on the chart, copy trading of selected traders, bot services as a percentage commission",
+  "The Rulebook §16 trading commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto; open and close)",
   "Strategy and data licensing (B2B), only with trader consent (planned)"
  ],
  "costs": [

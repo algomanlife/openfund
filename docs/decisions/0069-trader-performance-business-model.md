@@ -3,6 +3,8 @@
 - Status: Accepted (owner decision, 2026-11-29). Execution guarantee:
   implemented in the trading engine (step 2 of *Delivery*, 2026-11-29); public
   copy changes to active with the next official release.
+- Amended by: [ADR 0091](0091-revenue-sources-and-order.md) (2026-12-24), the
+  revenue sources and their order.
 - Supersedes: the business-model framing in [ECONOMY.md](../../ECONOMY.md) and
   [Business model](../economy/BUSINESS_MODEL.md) that named challenge sales as
   the primary revenue.

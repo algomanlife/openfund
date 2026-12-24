@@ -3,7 +3,7 @@
 This area covers four connected capabilities:
 
 1. **Economy / Transparency**: a public, aggregated report computed from operational records.
-2. **Economy / Revenue Model**: the business model, definitions, cited research and an illustrative scenario calculator.
+2. **Economy / Revenue Model**: the five revenue sources with their state ([ADR 0091](../decisions/0091-revenue-sources-and-order.md)), what happens to the money, definitions, cited research and an illustrative scenario calculator.
 3. **Economy / Live Market Access**: the control plane for allocating Openfund-owned capital to selected traders.
 4. **Brand Ambassador and Verified Trading Coach**: two independent, reviewed partner roles.
 

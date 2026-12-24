@@ -25,7 +25,9 @@ Openfund is a **trader-performance firm**, not a prop firm that earns from trade
 failing. Its purpose is to measure traders fairly, find consistently profitable
 strategies and connect them to larger, real capital through the
 [Real Capital Program](#real-capital-program), so that trader and company both
-profit. Challenge sales and failed evaluations are not the business.
+profit. Failed evaluations are not the business. Challenge sales are a main revenue
+source ([ADR 0091](docs/decisions/0091-revenue-sources-and-order.md)); the fee pays for
+a fair test.
 
 **Definition.** A challenge is a paid, simulated evaluation in which a trader trades
 a simulated account under published rules. A trader who passes may enter simulated
@@ -78,12 +80,17 @@ charged and the published text:
 
 ## Revenue streams
 
-**Approved direction.** No figure, forecast or partner is implied.
+**Owner direction** (2026-12-24, [ADR 0091](docs/decisions/0091-revenue-sources-and-order.md)).
+The first two streams are the main ones. No figure, forecast or partner is implied.
 
 | Stream | State |
 |---|---|
-| Openfund share of realized profit from real-capital trading: the core business | Not active. Requires the Real Capital Program. Trader and company profit-share tiers are pending decision. |
-| Challenge fees and trading commission: they fund fair measurement, operations, rewards and reserves | Challenge fees are enabled on GLOBAL. Commission is implemented on simulated accounts. |
+| Main: challenge sales. The fees fund fair measurement, operations, rewards and reserves | Enabled on GLOBAL. |
+| Main: high-volume copying of the best traders and strategies. Openfund's share of realized profit from real-capital trading | Not active. Requires the Real Capital Program. Trader and company profit-share tiers are pending decision. |
+| In-app ads on the chart | Planned. Formats and prices are pending decision. |
+| Copy trading of selected traders, in the user's own account | Planned. The fee is pending decision. |
+| Bot services, as a percentage commission | Planned. Open Bot is a candidate for owner wallets only. The percentage is pending decision. |
+| Trading commission | Implemented on simulated accounts. |
 | Strategy and data licensing (B2B) | Not implemented. Requires trader consent. Attribution, anonymization and the trader's share of licensing income are pending decision. |
 
 Marketing programs are acquisition costs, not revenue:
