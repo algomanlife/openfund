@@ -3904,16 +3904,3 @@ CREATE TABLE IF NOT EXISTS telegram_risk_alerts (
 UPDATE gov_memberships m SET status = 'ended'
   FROM gov_seats s JOIN gov_terms t ON t.id = s.term_id
  WHERE m.seat_id = s.id AND m.status = 'active' AND t.status = 'ended';
-
--- The one definition of a funded account for reports: an Instant account, or
--- the stage-0 account opened by an approved evaluation, a migration pass or a
--- funded entitlement. A passed evaluation is not a funded account itself.
-CREATE OR REPLACE VIEW funded_accounts AS
-SELECT c.id AS challenge_id, c.user_id,
-       CASE WHEN c.funded_from_challenge_id IS NOT NULL THEN 'evaluation'
-            WHEN o.migration_pass_id IS NOT NULL THEN 'migration'
-            WHEN coalesce((c.rules_snapshot->>'funded')::boolean, false) THEN 'entitlement'
-            ELSE 'instant' END AS origin
-  FROM openfund_challenges c LEFT JOIN purchase_orders o ON o.id = c.purchase_order_id
- WHERE c.stage = 0 AND NOT coalesce(c.rules_snapshot ? 'controlledTest', false)
-   AND NOT coalesce((c.rules_snapshot->>'free')::boolean, false);

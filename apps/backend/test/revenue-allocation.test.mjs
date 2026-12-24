@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import pg from 'pg'
+import { FUNDED_ACCOUNTS } from '../economy.js'
 
 const url = process.env.DATABASE_URL
 test('verified revenue posts balanced allocations only for a configured policy and reverses exactly', { skip: !url }, async () => {
@@ -47,7 +48,7 @@ test('verified revenue posts balanced allocations only for a configured policy a
       VALUES ($1,$2,'refund',0.01,'over','test')`, [second.id, active.order]), /adjustment_exceeds_payment/)
     await client.query('ROLLBACK TO SAVEPOINT over')
     /* a passed evaluation is not a funded account; the account it opened is, once */
-    const kinds = async () => (await client.query('SELECT origin FROM funded_accounts WHERE user_id=$1 ORDER BY origin', [user.id])).rows.map(r => r.origin)
+    const kinds = async () => (await client.query(`SELECT origin FROM ${FUNDED_ACCOUNTS} f WHERE user_id=$1 ORDER BY origin`, [user.id])).rows.map(r => r.origin)
     const add = async (stage, rules, from = null) => (await client.query(`INSERT INTO openfund_challenges (user_id, challenge_plan_id, status, account_size_usd, stage, rules_snapshot, funded_from_challenge_id)
       VALUES ($1,$2,$3,10000,$4,$5,$6) RETURNING id`, [user.id, plan.id, stage ? 'passed' : 'started', stage, JSON.stringify(rules), from])).rows[0].id
     const evaluation = await add(1, { phases: 1 })

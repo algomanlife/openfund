@@ -30,6 +30,18 @@ const EXPENSE_CATEGORIES = ['render_infrastructure', 'database', 'cms', 'market_
 import { computeFinancialPosition } from './financial-position.js'
 export { financialInputs, computeFinancialPosition } from './financial-position.js'
 
+/* The one definition of a funded account for reports: an Instant account, or
+   the stage-0 account opened by an approved evaluation, a migration pass or a
+   funded entitlement. A passed evaluation is not a funded account itself. */
+export const FUNDED_ACCOUNTS = `(SELECT c.id AS challenge_id, c.user_id,
+       CASE WHEN c.funded_from_challenge_id IS NOT NULL THEN 'evaluation'
+            WHEN o.migration_pass_id IS NOT NULL THEN 'migration'
+            WHEN coalesce((c.rules_snapshot->>'funded')::boolean, false) THEN 'entitlement'
+            ELSE 'instant' END AS origin
+  FROM openfund_challenges c LEFT JOIN purchase_orders o ON o.id = c.purchase_order_id
+ WHERE c.stage = 0 AND NOT coalesce(c.rules_snapshot ? 'controlledTest', false)
+   AND NOT coalesce((c.rules_snapshot->>'free')::boolean, false))`
+
 async function transparencyReport(pool, treasury) {
   const q = async (sql, params = []) => (await pool.query(sql, params)).rows
   /* revenue = orders paid with a verified payment; 100% coupon orders
@@ -66,10 +78,10 @@ async function transparencyReport(pool, treasury) {
       count(*) FILTER (WHERE stage=1 AND status IN ('passed','failed','expired'))::int AS s1_done,
       count(*) FILTER (WHERE stage=2 AND status='passed')::int AS s2_passed,
       count(*) FILTER (WHERE stage=2 AND status IN ('passed','failed','expired'))::int AS s2_done,
-      (SELECT count(*) FILTER (WHERE origin='instant') FROM funded_accounts)::int AS instant
+      (SELECT count(*) FILTER (WHERE origin='instant') FROM ${FUNDED_ACCOUNTS} fa)::int AS instant
       FROM openfund_challenges WHERE NOT coalesce(rules_snapshot ? 'controlledTest',false)`)
   /* final stage of record: stage = number of phases (1-phase → 1, 2-phase → 2);
-     a passed evaluation is counted here, its funded account in funded_accounts */
+     a passed evaluation is counted here, its funded account in FUNDED_ACCOUNTS */
   const FINAL_PASSED = `c.status='passed' AND c.stage >= 1 AND c.stage = coalesce((c.rules_snapshot->>'phases')::int, 0)`
   const [ev] = await q(`SELECT count(*)::int AS final_passed FROM openfund_challenges c WHERE ${FINAL_PASSED} AND NOT coalesce(c.rules_snapshot ? 'controlledTest',false)`)
   const [wd] = await q(`SELECT
@@ -80,10 +92,10 @@ async function transparencyReport(pool, treasury) {
       count(DISTINCT challenge_id) FILTER (WHERE status='paid')::int AS accounts_with_payout
       FROM withdrawal_requests WHERE NOT test_mode`)
   /* one row per funded account: a passed evaluation is not one, the account
-     its approval opened is (schema.sql, view funded_accounts) */
+     its approval opened is (FUNDED_ACCOUNTS) */
   const [funded] = await q(`SELECT count(*)::int AS n,
         count(*) FILTER (WHERE EXISTS (SELECT 1 FROM withdrawal_requests w WHERE w.challenge_id=f.challenge_id AND w.status='paid' AND NOT w.test_mode))::int AS with_payout
-      FROM funded_accounts f`)
+      FROM ${FUNDED_ACCOUNTS} f`)
   const payoutMonthly = await q(`SELECT to_char(date_trunc('month', reviewed_at),'YYYY-MM') AS month, count(*)::int AS payouts, sum(amount_usd) AS total
                                    FROM withdrawal_requests WHERE status='paid' AND reviewed_at > now() - interval '12 months' GROUP BY 1 ORDER BY 1`)
   const payoutTx = await q(`SELECT payment_evidence->>'transactionAt' AS transaction_at, (payment_evidence->>'chainId')::int AS chain_id, amount_usd, payout_ref FROM withdrawal_requests WHERE status='paid' AND payment_evidence->>'finality'='finalized' ORDER BY transaction_at DESC LIMIT 25`)
