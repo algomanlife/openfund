@@ -59,7 +59,7 @@ export default function RevenueModel() {
         <section className="rm-stage" id="streams" aria-label={FLOW.label[locale]}>
           <MoneyFlow locale={locale} />
           <div className="rm-stage-foot"><p><strong>{FLOW.today[locale]}</strong> {FLOW.note[locale]}</p>
-            <button type="button" className="rm-motion" onClick={() => setPaused(v => !v)}><i aria-hidden="true" data-paused={paused || undefined} />{paused ? FLOW.play[locale] : FLOW.pause[locale]}</button></div>
+            <button type="button" className="uk-button uk-button-default uk-button-small rm-motion" onClick={() => setPaused(v => !v)}><i aria-hidden="true" data-paused={paused || undefined} />{paused ? FLOW.play[locale] : FLOW.pause[locale]}</button></div>
         </section>
 
         <Engine id="challenges" copy={CHALLENGE} state="live" locale={locale} drawing={<ChallengeDrawing />}
@@ -83,7 +83,7 @@ export default function RevenueModel() {
           <Detail id="scenarios" title={DETAILS.scenarios[locale]}><RevenueScenario locale={locale} /></Detail>
           <Detail id="terms" title={DETAILS.terms[locale]}><Definitions rows={TERMS} locale={locale} />
             <p className="econ-source">{t('Marketing programs are acquisition costs, not revenue:', 'برنامه‌های بازاریابی هزینهٔ جذب‌اند، نه درآمد:')[locale]} {PROGRAMS.map(([name, route], i) => <span key={route + i}>{i ? ' · ' : ''}<Link className="text-link" to={`/${locale}/${route}`}>{name[locale]}</Link></span>)}</p></Detail>
-          <Detail id="execution" title={DETAILS.execution[locale]}><Definitions rows={GUARANTEE} locale={locale} />
+          <Detail id="execution" title={DETAILS.execution[locale]}><p className="econ-msg">{t('Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle.', 'اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل.')[locale]}</p><Definitions rows={GUARANTEE} locale={locale} />
             <p className="econ-source">{t('Spread is zero on every market, and stop-loss and take-profit orders fill at their exact levels; the published commission is the only trading charge.', 'اسپرد در همهٔ بازارها صفر است و حد ضرر و حد سود دقیقاً روی سطح خود اجرا می‌شوند؛ کمیسیون منتشرشده تنها هزینهٔ معامله است.')[locale]}</p></Detail>
           <Detail id="research" title={DETAILS.research[locale]}><p className="econ-msg">{t('Prop-trading firms rarely publish audited outcome data. Each figure below belongs to one publisher, scope and definition, and must not be read as an industry average.', 'شرکت‌های پراپ به‌ندرت دادهٔ حسابرسی‌شدهٔ نتایج منتشر می‌کنند. هر عدد زیر متعلق به یک ناشر، دامنه و تعریف مشخص است و نباید میانگین صنعت تلقی شود.')[locale]}</p>
             <ol className="econ-sources">{SOURCES.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name[locale]}</a><br />{s.note[locale]}</li>)}</ol></Detail>

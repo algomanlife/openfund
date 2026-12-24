@@ -7,7 +7,7 @@ import type { Locale } from '../information/content'
 import { FLOW, MAIN, STATE, SUPPORT, type StreamState } from './revenueContent'
 
 export function StateChip({ state, locale }: { state: StreamState; locale: Locale }) {
-  return <span className="rm-chip" data-state={state}>{STATE[state][locale]}</span>
+  return <span className={`uk-label ${state === 'live' ? 'uk-label-success' : 'uk-label-warning'} rm-chip`} data-state={state}>{STATE[state][locale]}</span>
 }
 
 const Stream = ({ d, state, main }: { d: string; state: StreamState; main?: boolean }) =>

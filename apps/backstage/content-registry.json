@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5873,
-    "mappedCalls": 2568,
+    "uniqueRecords": 5874,
+    "mappedCalls": 2569,
     "exceptions": 74,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -10010,6 +10010,26 @@
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.11b4e188d79ec090",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اسپرد صفر، لغزش صفر و اجرای حد ضرر و حد سود دقیقاً روی سطح، با قیمت اوپن اوراکل.",
+      "en": "Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/economy/RevenueModel.tsx",
+          "line": 86,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },

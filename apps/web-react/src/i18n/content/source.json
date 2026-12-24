@@ -4866,6 +4866,7 @@
 "Yours",
 "Zero slippage",
 "Zero spread",
+"Zero spread, zero slippage and stop-loss and take-profit filled at their levels, priced by Open Oracle.",
 "a bigger opportunity.",
 "account passwords stored",
 "accounts",
