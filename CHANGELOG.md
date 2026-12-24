@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Revenue Model page redesign ([ADR 0091](docs/decisions/0091-revenue-sources-and-order.md)). The page opens with an animated flow of five revenue sources into Openfund. Challenge sales and high-volume copying of the best traders and strategies come first, each with its own drawing; chart ads, copy trading of selected traders and bot commission follow. Only challenge sales are marked live; the others are marked planned, with no rates or amounts. The scenario calculator, definitions, execution guarantee and research moved into sections that open on request. Motion can be paused and stays off under reduced motion.
 - README refresh for v0.15.9: release text, feature list, status and 20 new gallery captures of the production deployment.
 
 ## v0.15.9 — 2026-12-23

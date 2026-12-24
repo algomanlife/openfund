@@ -277,11 +277,11 @@ fills under the zero-spread, zero-slippage execution guarantee.
 
 | Revenue | Costs |
 | --- | --- |
-| Openfund share of profit from real-capital trading (core business; not active yet) | Trader rewards: Standard weekly 60% / biweekly 80% / on demand 100%; One-phase biweekly 80% / on demand 100%; Instant biweekly 95% |
-| Evaluation fees and the Rulebook §16 trading commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto; open and close) | Execution cost on real capital under the zero-spread, zero-slippage guarantee |
-| Strategy and data licensing (B2B), only with trader consent (planned) | Marketing: Premium League, migration, airdrop, Free Trial, ambassador 10%, coach 10% |
-|  | Refunds (Standard fee refunded with the fourth reward) |
-|  | Infrastructure |
+| Main: challenge sales (evaluation fees), live | Trader rewards: Standard weekly 60% / biweekly 80% / on demand 100%; One-phase biweekly 80% / on demand 100%; Instant biweekly 95% |
+| Main: high-volume copying of the best traders and strategies, a share of profit on Openfund capital (planned) | Execution cost on real capital under the zero-spread, zero-slippage guarantee |
+| Planned: in-app ads on the chart, copy trading of selected traders, bot services as a percentage commission | Marketing: Premium League, migration, airdrop, Free Trial, ambassador 10%, coach 10% |
+| The Rulebook §16 trading commission (per lot on forex and metals, none on energies and indices, 0.04% on crypto; open and close) | Refunds (Standard fee refunded with the fourth reward) |
+| Strategy and data licensing (B2B), only with trader consent (planned) | Infrastructure |
 
 <!-- /business -->
 

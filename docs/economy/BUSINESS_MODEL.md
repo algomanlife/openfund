@@ -45,10 +45,16 @@ challenge evaluation, and read-only Perpetual account review on Gains Network
 
 ## Revenue streams
 
+The first two are the main sources; the order is the owner's
+([ADR 0091](../decisions/0091-revenue-sources-and-order.md)).
+
 | Stream | Category | Notes |
 | --- | --- | --- |
-| Openfund share of distributable live-trading profit (**core business**) | Implemented control plane, **not active** | Real capital allocated to the strongest traders and strategies. Requires Live Market Access, verified capital above the $500,000 threshold and a real execution adapter (none enabled). Profit-share tiers are pending decision |
-| Prop challenge sales (evaluation fees) | Implemented; **enabled on GLOBAL** (verified 2026-11-18), not offered in IRAN; no genuine production purchase recorded yet | Funds fair measurement, operations, rewards and reserves; not designed to profit from failure. Server-priced orders, coupons, multi-chain DePay checkout with on-chain verification ([lifecycle](../payments/ORDER_LIFECYCLE.md)). GLOBAL reports `paymentsEnabled: true` with DePay on seven chains and manual transfer ([status](../status/README.md)) |
+| Prop challenge sales (evaluation fees, **main source 1**) | Implemented; **enabled on GLOBAL** (verified 2026-11-18), not offered in IRAN; no genuine production purchase recorded yet | Funds fair measurement, operations, rewards and reserves; not designed to profit from failure. Server-priced orders, coupons, multi-chain DePay checkout with on-chain verification ([lifecycle](../payments/ORDER_LIFECYCLE.md)). GLOBAL reports `paymentsEnabled: true` with DePay on seven chains and manual transfer ([status](../status/README.md)) |
+| High-volume copying of the best traders and strategies: Openfund share of distributable live-trading profit (**main source 2**) | Implemented control plane, **not active** | Real capital allocated to the strongest traders and strategies. Requires Live Market Access, verified capital above the $500,000 threshold and a real execution adapter (none enabled). Profit-share tiers are pending decision |
+| In-app ads on the chart | Planned; **not implemented** | Formats and prices are pending decision |
+| Copy trading of selected traders | Planned; **not implemented** | Users copy a selected trader in their own account; the fee is pending decision |
+| Bot services | Planned | A percentage commission. Open Bot is a candidate for owner wallets only and charges nothing; the percentage is pending decision |
 | Trading commission | Implemented on simulated accounts | Rulebook §16, charged on open and close: per lot on forex and metals ($5 Standard and One-phase, $7 Instant), none on energies and indices, 0.04% on crypto; the only trading charge |
 | Strategy and data licensing (B2B) | Approved direction; **not implemented** | Verified strategies, signals or aggregate data for firms and institutions. Only with the trader's consent. Attribution, anonymization and the trader's share are pending decision |
 | Subscriptions, protocol fees | Not planned | Not implemented |
