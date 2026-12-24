@@ -20,6 +20,10 @@ export interface Trade { id: string; coin: string; side: 'buy' | 'sell'; price: 
 export interface Side { traders: number; notional: number; size: number; entry: number | null; leverage: number | null; upnl: number }
 export interface CoinRow { coin: string; mark: number | null; change: number | null; long: Side; short: Side; notional: number; bias: number; concentration: number; upnl: number; holders: { wallet: string; name: string; rank: number; side: 'long' | 'short'; value: number; entry: number | null }[] }
 export interface Position { wallet: string; name?: string; rank?: number; coin: string; side: 'long' | 'short'; size: number | null; entry: number | null; value: number | null; mark: number | null; upnl: number | null; roe: number | null; liquidation: number | null; leverage: number | null; leverageType: string; margin: number | null }
+export type Venue = 'hyperliquid' | 'gains'
+/** One heavy open position of either venue (GET /radar/whales). Fields a venue does not publish are null. */
+export interface Whale extends Position { id: string; venue: Venue; chain: string | null; value: number; collateral: string | null; tp: number | null; sl: number | null; openfund: { symbol: string } | null }
+export interface WhaleFeed { positions: Whale[]; sources: { venue: Venue; state: 'ok' | 'stale' | 'partial' | 'loading' | 'down'; updated: number | null; count: number }[]; updated: number; stale: boolean }
 export interface Trader { rank: number; wallet: string; name: string; accountValue: number | null; pnl: number; roi: number | null; volume: number | null }
 export interface Fill { id: string; coin: string; side: 'buy' | 'sell'; price: number | null; size: number | null; usd: number | null; time: number; direction: string; closedPnl: number | null; fee: number | null }
 export interface WalletProfile {

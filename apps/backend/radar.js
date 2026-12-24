@@ -1,5 +1,6 @@
 /**
- * Trade Radar and market heatmap feed — read-only public Hyperliquid data.
+ * Trade Radar and market heatmap feed — read-only public Hyperliquid data,
+ * plus the largest open Gains positions (gains-whales.js) for the bubbles.
  *
  * Parsing, leaderboard condensing, positioning and track-record logic are
  * adapted from drkxbt/whales (MIT, © 2026 drk); see
@@ -15,6 +16,7 @@ import { limiter } from './rate-limit-store.js'
 import WebSocket from 'ws'
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { GAINS_CHAINS, toGainsPositions, toGainsVariables, withMark } from './gains-whales.js'
 
 export const INFO_URL = 'https://api.hyperliquid.xyz/info'
 export const LEADERBOARD_URL = 'https://stats-data.hyperliquid.xyz/Mainnet/leaderboard'
@@ -249,6 +251,35 @@ export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSock
       })
     },
 
+    /** Largest open positions of one Gains chain. Pair names and collateral prices change slowly; the trades are read every minute. */
+    gainsPositions: chain => remember(`gains:${chain.id}`, 60_000, async () => {
+      const variables = await remember(`gains-vars:${chain.id}`, 10 * 60_000, async () => toGainsVariables(await request(`${chain.url}/trading-variables`)))
+      return toGainsPositions(await request(`${chain.url}/open-trades`), variables.value, chain.id)
+    }),
+
+    /**
+     * The heaviest open positions of Hyperliquid and Gains in one list. Each
+     * venue keeps its own share, because Hyperliquid positions are far larger
+     * and would otherwise push every Gains position out. One venue failing
+     * leaves the other, with the failure named in `sources`.
+     */
+    async whales({ window = 'month', perVenue = 100, waitMs = 8000, markOf = () => null } = {}) {
+      /* a cold cache needs dozens of Hyperliquid reads: answer with the venue that is ready; the slow read goes on and fills the cache */
+      const within = read => { let timer; return Promise.race([read, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('pending')), waitMs) })]).finally(() => clearTimeout(timer)) }
+      const [hyper, ...chains] = await Promise.allSettled([api.positions(window, 30), ...GAINS_CHAINS.map(api.gainsPositions)].map(within))
+      const heaviest = rows => rows.filter(p => p.value > 0).sort((a, b) => b.value - a.value).slice(0, perVenue)
+      const state = results => {
+        const ok = results.filter(r => r.status === 'fulfilled').map(r => r.value)
+        /* `partial`: one of the Gains chains did not answer, so its positions are missing */
+        return { state: !ok.length ? (results.some(r => r.reason?.message === 'pending') ? 'loading' : 'down') : ok.length < results.length ? 'partial' : ok.some(r => r.stale) ? 'stale' : 'ok', updated: ok.length ? Math.min(...ok.map(r => r.at)) : null }
+      }
+      const hyperRows = hyper.status === 'fulfilled' ? heaviest(hyper.value.value.positions).map(p => ({ ...p, id: `hyperliquid:${p.wallet}:${p.coin}`, venue: 'hyperliquid', chain: null, symbol: null, collateral: null, tp: null, sl: null })) : []
+      const gainsRows = heaviest(chains.flatMap(r => (r.status === 'fulfilled' ? r.value.value : []))).map(p => ({ ...withMark(p, markOf(p.symbol)), size: null, liquidation: null, leverageType: 'isolated' }))
+      const sources = [{ venue: 'hyperliquid', ...state([hyper]), count: hyperRows.length }, { venue: 'gains', ...state(chains), count: gainsRows.length }]
+      if (sources.every(s => s.updated === null)) throw new Error('whales_unavailable')
+      return { window, sources, positions: [...hyperRows, ...gainsRows].sort((a, b) => b.value - a.value) }
+    },
+
     async wallet(wallet) {
       const [account, fills, portfolio, board] = await Promise.all([api.account(wallet), api.fills(wallet), api.portfolio(wallet), api.board().catch(() => null)])
       const ranked = board ? WINDOWS.map(w => [w, board.value.windows[w].find(t => t.wallet === wallet)]).filter(([, t]) => t) : []
@@ -335,7 +366,7 @@ export function openfundMarketFor(coin, gainsMarkets) {
   return m && m.isOpen !== false ? { symbol: m.symbol, group: typeof m.group === 'string' ? m.group : null } : null
 }
 
-export function radarRoutes({ radar, gainsMarkets = () => new Map() }) {
+export function radarRoutes({ radar, gainsMarkets = () => new Map(), marks = () => new Map() }) {
   const router = Router()
   const limit = limiter('radar.read', { windowMs: 60_000, limit: 120, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'rate_limited' } })
   const send = (res, maxAge, body) => res.set('Cache-Control', `public, max-age=${maxAge}`).json(body)
@@ -355,6 +386,16 @@ export function radarRoutes({ radar, gainsMarkets = () => new Map() }) {
   router.get('/radar/positions', async (req, res) => {
     const window = windowOf(req.query.window), top = [10, 20, 30, 50].includes(Number(req.query.top)) ? Number(req.query.top) : 30
     try { const r = await radar.positions(window, top); send(res, 30, { updated: r.at, stale: r.stale, ...r.value }) } catch { fail(res) }
+  })
+  router.get('/radar/whales', async (req, res) => {
+    try {
+      const gains = gainsMarkets(), quotes = marks()
+      const r = await radar.whales({ window: windowOf(req.query.window), markOf: symbol => quotes.get(symbol)?.mark ?? null })
+      const answered = r.sources.filter(s => s.updated)
+      send(res, 20, { updated: Math.min(...answered.map(s => s.updated)), stale: answered.some(s => s.state === 'stale'), window: r.window, sources: r.sources,
+        /* chart link: the Openfund market of the same base, when one is open */
+        positions: r.positions.map(({ symbol, ...p }) => ({ ...p, openfund: symbol ? (gains.get?.(symbol) && gains.get(symbol).isOpen !== false ? { symbol } : null) : openfundMarketFor(p.coin, gains) })) })
+    } catch { fail(res) }
   })
   router.get('/radar/wallet/:wallet', async (req, res) => {
     if (!isWallet(req.params.wallet)) return res.status(400).json({ error: 'invalid_wallet' })

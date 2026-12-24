@@ -11,7 +11,8 @@
  * side panel, tooltip, contextual details and mobile bottom sheet, drill-down
  * and Escape, symbol search into grouped markets, colour metric and range,
  * grouping, eight widths without overflow, and explicit empty and error states.
- * Radar: duplicates collapse, new trades highlight then fade, the reader's
+ * Radar: position bubbles of both venues open their details, can be paused and
+ * filtered, and name a venue that does not answer; duplicates collapse, new trades highlight then fade, the reader's
  * scroll position holds while trades arrive, filters apply, wallets copy,
  * the positioning, whale and leaderboard tabs render their fixture rows or
  * their empty and error states, and phones get labelled cards (RTL-safe). */
@@ -142,7 +143,50 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       await context.close()
     }
 
+    /* ---------------- Radar bubbles (default tab) ---------------- */
+    for (const [route, width] of [['/en/prop/radar', 1440], ['/fa/prop/radar', 390]]) {
+      const { context, page } = await open(route, width, 900)
+      const bubbles = page.locator('.of-bubble')
+      await bubbles.first().waitFor({ timeout: 20000 })
+      const m = await page.evaluate(() => {
+        const field = document.querySelector('.of-bubble-space').getBoundingClientRect()
+        const all = [...document.querySelectorAll('.of-bubble')].map(b => ({ venue: b.dataset.venue, r: b.getBoundingClientRect(), name: b.getAttribute('aria-label') }))
+        return { overflow: document.documentElement.scrollWidth - innerWidth, hl: all.filter(b => b.venue === 'hyperliquid').length, gains: all.filter(b => b.venue === 'gains').length, named: all.every(b => b.name.length > 5),
+          inside: all.every(({ r }) => r.left >= field.left - 1 && r.right <= field.right + 1 && r.top >= field.top - 1 && r.bottom <= field.bottom + 1) }
+      })
+      ok(`bubbles ${width}px: every position of Hyperliquid and Gains is a named bubble inside the field`, m.hl === 6 && m.gains === 6 && m.named && m.inside && m.overflow <= 0, JSON.stringify(m))
+      ok(`bubbles ${width}px: the source is two logos, without the former sentence`, await page.locator('.of-radar-sources a').count() === 2 && !/Openfund is not affiliated|وابسته نیست/.test(await page.locator('.of-radar').innerText()))
+      /* drifting bubbles never rest, so the click is dispatched to the button itself */
+      await page.locator('.of-bubble[data-venue="gains"]').first().dispatchEvent('click')
+      const detail = page.locator('.of-bubble-detail')
+      await detail.waitFor()
+      ok(`bubbles ${width}px: a click opens that position${width < 720 ? ' in a bottom sheet' : ''}`, /BTC/.test(await detail.innerText()) && /Gains/.test(await detail.innerText()) && await page.locator('.of-bubble-detail.is-sheet').count() === (width < 720 ? 1 : 0))
+      await page.screenshot({ path: path.join(OUT, `radar-bubbles-${route.slice(1, 3)}-${width}.png`) })
+      await page.keyboard.press('Escape')
+      ok(`bubbles ${width}px: Escape closes the details`, await detail.count() === 0)
+      if (width === 1440) {
+        const at = () => bubbles.evaluateAll(all => all.map(b => { const r = b.getBoundingClientRect(); return `${r.x.toFixed(1)},${r.y.toFixed(1)}` }).join(' '))
+        const moving = await at()
+        await page.clock.runFor(3000)
+        ok('bubbles drift while motion is on', moving !== await at())
+        await page.getByRole('button', { name: 'Pause motion' }).click()
+        const held = await at()
+        await page.clock.runFor(3000)
+        ok('the pause button holds every bubble in place', held === await at())
+        await page.getByRole('combobox', { name: 'Source' }).selectOption('gains')
+        ok('the source filter keeps one venue', await bubbles.count() === 6 && await page.locator('.of-bubble[data-venue="hyperliquid"]').count() === 0)
+      }
+      await context.close()
+    }
+    {
+      const { context, page } = await open('/en/prop/radar', 1440, 900, 'dark', { radar: { whales: () => ({ status: 200, body: EMPTY.whales }) } })
+      await page.locator('.of-bubble-notice').waitFor({ timeout: 20000 })
+      ok('bubbles: a venue that does not answer is named and no bubble is invented', /Gains: Data unavailable/.test(await page.locator('.of-bubble-notice').innerText()) && await page.locator('.of-bubble').count() === 0)
+      await context.close()
+    }
+
     /* ---------------- Radar (deterministic tape) ---------------- */
+    const tapeTab = page => page.getByRole('tab', { name: /^(Live tape|معاملات زنده)/ }).click()
     let round = 0
     const tapeFor = () => {
       round++
@@ -152,6 +196,7 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
     }
     {
       const { context, page } = await open('/en/prop/radar', 1440, 900, 'dark', { radar: { tape: () => ({ status: 200, body: tapeFor() }) } })
+      await tapeTab(page)
       const rows = page.locator('.of-radar-table tbody tr')
       await rows.first().waitFor({ timeout: 20000 })
       ok('duplicate trade ids are shown once', await rows.count() === 40)
@@ -178,7 +223,7 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       await page.getByRole('textbox', { name: 'Wallet' }).fill('')
       const copy = page.locator('.of-radar-copy').first()
       ok('wallet addresses can be copied', await copy.getAttribute('aria-label') === 'Copy address')
-      for (const [tab, count] of [['Aggregated positioning', 3], ['Whale positions', 4], ['Leaderboard', 12]]) {
+      for (const [tab, count] of [['Aggregated positioning', 3], ['Whale positions', 12], ['Leaderboard', 12]]) {
         await page.getByRole('tab', { name: tab }).click()
         await page.locator('.of-radar-panel table tbody tr').first().waitFor({ timeout: 20000 })
         ok(`${tab} tab renders its ${count} fixture rows`, await page.locator('.of-radar-panel table tbody tr').count() === count)
@@ -188,8 +233,9 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
     /* radar empty and error states, per tab */
     {
       const { context, page } = await open('/en/prop/radar', 1440, 900, 'dark', { radar: {
-        tape: () => ({ status: 200, body: EMPTY.tape }), positions: () => ({ status: 200, body: EMPTY.positions }), board: () => ({ status: 503, body: { error: 'upstream_unavailable' } }) } })
+        tape: () => ({ status: 200, body: EMPTY.tape }), positions: () => ({ status: 200, body: EMPTY.positions }), whales: () => ({ status: 200, body: EMPTY.whales }), board: () => ({ status: 503, body: { error: 'upstream_unavailable' } }) } })
       const empty = page.locator('.of-radar-panel .of-radar-empty')
+      await tapeTab(page)
       await page.getByText('No trades match yet. New trades appear automatically.').waitFor({ timeout: 20000 })
       ok('live tape with no trades shows its explicit empty message', await page.locator('.of-radar-panel table').count() === 0)
       for (const tab of ['Aggregated positioning', 'Whale positions']) {
@@ -199,12 +245,13 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       }
       await page.getByRole('tab', { name: 'Leaderboard' }).click()
       await page.locator('.of-radar-panel .of-radar-empty.is-error[role="alert"]').waitFor({ timeout: 20000 })
-      ok('an unavailable leaderboard shows an alert, not an empty table', /Hyperliquid data is unavailable right now/.test(await empty.innerText()))
+      ok('an unavailable leaderboard shows an alert, not an empty table', /Data is unavailable right now/.test(await empty.innerText()))
       await context.close()
     }
     for (const [route, width, name] of [['/en/prop/radar', 390, 'radar-en-390'], ['/fa/prop/radar', 390, 'radar-fa-390'], ['/en/prop/radar', 768, 'radar-en-768']]) {
       const { context, page } = await open(route, width, 844, 'dark', { radar: { tape: () => ({ status: 200,
         body: { state: 'live', coins: ['BTC'], lastMessageAt: FIXED_NOW, trades: Array.from({ length: 6 }, (_, i) => trade(i, 'BTC', i % 2 ? 'buy' : 'sell', 80_000 + i)) } }) } })
+      await tapeTab(page)
       await page.locator('.of-radar-table tbody tr').first().waitFor({ timeout: 20000 })
       const m = await page.evaluate(() => {
         const row = document.querySelector('.of-radar-table tbody tr'), value = row.querySelector('td.r')
@@ -213,7 +260,7 @@ const { fixtureCandles, FIXTURE_MARKETS, FIXTURE_PRICES } = require('./helpers/m
       })
       /* every Radar tab is fully inside the viewport (a hidden-scrollbar strip used to cut the last tabs off) */
       const tabs = await page.evaluate(() => [...document.querySelectorAll('.of-radar-tabs [role=tab]')].map(b => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), l: Math.round(r.left), r: Math.round(r.right), clipped: b.scrollWidth > b.clientWidth + 1 } }))
-      ok(`${name}: every Radar tab is fully visible`, tabs.length >= 4 && tabs.every(x => x.l >= 0 && x.r <= width && !x.clipped), JSON.stringify(tabs))
+      ok(`${name}: every Radar tab is fully visible`, tabs.length >= 5 && tabs.every(x => x.l >= 0 && x.r <= width && !x.clipped), JSON.stringify(tabs))
       const phone = width <= 640
       ok(`${name}: ${phone ? 'labelled cards' : 'table'}, no overflow${m.rowDir === 'rtl' ? ', RTL labels at the start, values LTR' : ''}`,
         m.overflow <= 0 && (phone ? m.display === 'grid' && m.label.length > 2 : m.display === 'table-row') && m.wallet === 'ltr' && (m.rowDir !== 'rtl' || !phone || m.flex === 'row-reverse'), JSON.stringify(m))

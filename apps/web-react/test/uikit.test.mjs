@@ -92,7 +92,7 @@ test('the Vela chart and Open Chart stay outside UIkit (ADR 0082)', () => {
 
 /* The reviewed Openfund brand controls that UIkit has no component for
    (docs/design/UIKIT.md, "Brand exceptions"). Nothing else may skip UIkit. */
-const BRAND_CONTROLS = ['account-preset', 'co-dept-select', 'mk-card', 'of-hm-ghead', 'of-hm-tile', 'of-calendar-day', 'mega-tile', 'of-daynight']
+const BRAND_CONTROLS = ['account-preset', 'co-dept-select', 'mk-card', 'of-hm-ghead', 'of-hm-tile', 'of-bubble', 'of-calendar-day', 'mega-tile', 'of-daynight']
 const BRAND = new RegExp(`className=(?:"|\\{\`)(?:[^"\`]*\\s)?(${BRAND_CONTROLS.join('|')})\\b`)
 
 /* a control that sits directly in an open .of-tabs or .uk-dotnav group takes

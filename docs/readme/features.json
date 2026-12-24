@@ -69,6 +69,7 @@
       "icon": "radar",
       "href": "docs/integrations/HYPERLIQUID_RADAR.md",
       "items": [
+        "Position bubbles: heaviest Hyperliquid and Gains positions",
         "Live large-trade tape from $10K to $1M",
         "Leaderboards and long/short positioning",
         "Whale positions and wallet profiles",

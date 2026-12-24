@@ -34,6 +34,7 @@ test('large journal exports remain downloadable after refresh and restore in sco
   const { outputFiles } = buildSync({
     entryPoints: [fileURLToPath(new URL('../src/features/terminal/Journal.tsx', import.meta.url))],
     bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', packages: 'external',
+    loader: { '.css': 'empty' },
     external: [...Object.keys(mocks), './TerminalShell', './GainsPortfolio', './Analytics', './JournalAnalytics', './Portfolio'],
   })
   const mod = { exports: {} }

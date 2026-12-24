@@ -35,7 +35,7 @@ test('Radar and Heatmap are lazy routes beside the chart in both products', () =
 })
 
 test('modules stay read-only and isolated from trading, wallet and engine code', () => {
-  for (const file of ['src/features/radar/RadarPage.tsx', 'src/features/radar/HeatmapPage.tsx', 'src/features/radar/radarData.ts']) {
+  for (const file of ['src/features/radar/RadarPage.tsx', 'src/features/radar/HeatmapPage.tsx', 'src/features/radar/radarData.ts', 'src/features/radar/radarParts.tsx']) {
     const src = readFileSync(file, 'utf8')
     assert.doesNotMatch(src, /method:\s*['"](POST|PUT|PATCH|DELETE)/i, `${file} must not write`)
     assert.doesNotMatch(src, /from ['"].*(trading|wallet|purchase|session\/useOpenfundSession['"].*useSession)/, `${file} must not import trading or wallet state`)

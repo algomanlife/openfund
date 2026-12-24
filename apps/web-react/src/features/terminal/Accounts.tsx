@@ -63,8 +63,8 @@ export function AccountPicker() {
     { accounts } = useAccounts(),
     navigate = useNavigate();
   return (
-    <label>
-      {t("حساب", "Account")}{" "}
+    <label className="of-records-account">
+      <span>{t("حساب", "Account")}</span>
       <select className="uk-select"
         aria-label="Journal account"
         value={

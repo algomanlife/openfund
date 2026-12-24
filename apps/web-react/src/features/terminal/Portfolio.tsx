@@ -1,4 +1,3 @@
-import { intlLocale } from '../../i18n/locales'
 import { Curve, PnlCalendar } from "./Analytics";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -8,6 +7,9 @@ import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
 import { api, csvCell, download, money, price, profitFactor, route, routeQuery, useResource } from "./model";
 import { Metric } from "./Metric";
+import { shortTime, signed as signedMoney, toneOf } from "./dashboardParts";
+import { BucketBars, RecordStatus, SideTag, orderType } from "./recordParts";
+import "./records.css";
 import GainsPortfolio from "./GainsPortfolio";
 import DirArrow from '../../ui/DirArrow'
 export default function ProductPortfolio() {
@@ -142,10 +144,10 @@ export default function ProductPortfolio() {
     }
   };
   return (
-    <>
-      <div className="of-account-bar">
-        <label>
-          {t("حساب", "Account")}{" "}
+    <div className="of-records">
+      <div className="of-account-bar of-records-bar">
+        <label className="of-records-account">
+          <span>{t("حساب", "Account")}</span>
           {/* every account of this product, by name; choosing one moves the
               whole terminal to it (?account=), as the header switch does */}
           <select className="uk-select"
@@ -168,9 +170,10 @@ export default function ProductPortfolio() {
           </select>
         </label>
         <button className="uk-button uk-button-default" onClick={() => setRevision((x) => x + 1)}>
+          <svg className="of-record-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M13.5 1.8V5h-3.2" /></svg>
           {t("به‌روزرسانی", "Refresh")}
         </button>
-        <Link to={route(locale, product, "journal")}>
+        <Link className="uk-button uk-button-default" to={route(locale, product, "journal")}>
           {t("ژورنال معاملات", "Trade Journal")} <DirArrow kind="external" />
         </Link>
       </div>
@@ -186,8 +189,8 @@ export default function ProductPortfolio() {
         <p role="status">{t("در حال بارگذاری…", "Loading…")}</p>
       )}
       {chips.length > 0 && (
-        <div className="of-actions" role="group" aria-label={t("فیلترها", "Filters")}>
-          {t("فیلترها", "Filters")}:{" "}
+        <div className="of-actions of-record-chips" role="group" aria-label={t("فیلترها", "Filters")}>
+          <span>{t("فیلترها", "Filters")}:</span>
           {chips.map(([key, label]) => (
             <button key={key} type="button" className="uk-button uk-button-default" data-filter={key}
               aria-label={`${t("حذف فیلتر", "Remove filter")}: ${label}`} onClick={() => change(key, "")}>
@@ -198,19 +201,19 @@ export default function ProductPortfolio() {
       )}
       <div className="of-metrics">
         <Metric
-          label={t('موجودی حساب', 'Account balance') + " · " + unit}
+          unit={unit} label={t('موجودی حساب', 'Account balance')}
           value={a?.balance}
         />
         <Metric
-          label={t('سود تحقق\u200cیافتهٔ حساب', 'Account realized PnL') + " · " + unit}
+          unit={unit} tone label={t('سود تحقق\u200cیافتهٔ حساب', 'Account realized PnL')}
           value={a?.realizedPnl}
         />
         <Metric
-          label={t('سود باز', 'Unrealized PnL') + " · " + unit}
+          unit={unit} tone label={t('سود باز', 'Unrealized PnL')}
           value={a?.unrealizedPnl}
         />
         <Metric
-          label={t('مارجین مصرفی', 'Used margin') + " · " + unit}
+          unit={unit} label={t('مارجین مصرفی', 'Used margin')}
           value={a?.usedMargin}
         />
       </div>
@@ -234,7 +237,7 @@ export default function ProductPortfolio() {
           </button>
         ))}
       </div>
-      <div className="of-filters">
+      {tab !== "calendar" && <div className="of-filters of-record-filters">
         <label>
           {t("از تاریخ · UTC", "From · UTC")}
           <input className="uk-input"
@@ -263,6 +266,8 @@ export default function ProductPortfolio() {
         )}
         {tab === "positions" && (
           <>
+            <label>
+              {t("جهت", "Direction")}
             <select className="uk-select"
               aria-label={t("جهت", "Direction")}
               value={filter.side}
@@ -272,6 +277,9 @@ export default function ProductPortfolio() {
               <option value="long">{t("لانگ", "Long")}</option>
               <option value="short">{t("شورت", "Short")}</option>
             </select>
+            </label>
+            <label>
+              {t("وضعیت", "Status")}
             <select className="uk-select"
               aria-label={t("وضعیت", "Status")}
               value={filter.status}
@@ -282,6 +290,9 @@ export default function ProductPortfolio() {
               <option value="closed">{t("پوزیشن‌های بسته", "Closed positions")}</option>
               <option value="liquidated">{t("پوزیشن‌های لیکوئیدشده", "Liquidated positions")}</option>
             </select>
+            </label>
+            <label>
+              {t("مرتب‌سازی", "Sort")}
             <select className="uk-select"
               aria-label={t("مرتب‌سازی", "Sort")}
               value={filter.sort}
@@ -298,14 +309,15 @@ export default function ProductPortfolio() {
                 </option>
               ))}
             </select>
+            </label>
             <button className="uk-button uk-button-default" disabled={busy} onClick={exportCsv}>
               {t("خروجی CSV", "Export CSV")}
             </button>
           </>
         )}
-      </div>
+      </div>}
       {tab === "positions" && (
-        <div className="of-table-scroll">
+        <div className="of-table-scroll of-record-table">
           <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
             <thead>
               <tr>
@@ -329,39 +341,21 @@ export default function ProductPortfolio() {
             <tbody>
               {rows.map((r: any) => (
                 <tr key={r.ofPositionId}>
-                  <td>
-                    <bdi>{r.symbol}</bdi>
-                  </td>
-                  <td>{r.direction}</td>
-                  <td>
-                    <time>
-                      {new Date(r.openedAt).toLocaleString(
-                        intlLocale(locale),
-                      )}
-                    </time>
-                  </td>
-                  <td>
-                    {r.closedAt
-                      ? new Date(r.closedAt).toLocaleString(
-                          intlLocale(locale),
-                        )
-                      : "—"}
-                  </td>
-                  <td dir="ltr">{price(r.ofEntryPrice)}</td>
-                  <td dir="ltr">{price(r.ofExitPrice)}</td>
-                  <td>{r.ofLeverage}×</td>
-                  <td dir="ltr">
-                    {r.status === "open" ? "—" : money(r.netPnl)}
-                  </td>
-                  <td dir="ltr">{money(r.fees)}</td>
-                  <td>{r.ofStatus}</td>
-                  <td>
-                    <button className="uk-button uk-button-default" onClick={() => open(r.ofPositionId)}>
+                  <td data-label={t("نماد", "Symbol")}><b><bdi>{r.symbol}</bdi></b></td>
+                  <td data-label={t("جهت", "Side")}><SideTag side={r.direction} /></td>
+                  <td data-label={t("باز شدن", "Opened")}><time dateTime={r.openedAt}>{shortTime(r.openedAt, locale)}</time></td>
+                  <td data-label={t("بسته شدن", "Closed")}>{r.closedAt ? <time dateTime={r.closedAt}>{shortTime(r.closedAt, locale)}</time> : "—"}</td>
+                  <td data-label={t("نقطه ورود", "Entry Price")}><bdi dir="ltr">{price(r.ofEntryPrice)}</bdi></td>
+                  <td data-label={t("قیمت خروج", "Exit")}><bdi dir="ltr">{price(r.ofExitPrice)}</bdi></td>
+                  <td data-label={t("اهرم", "Leverage")}><bdi dir="ltr">{r.ofLeverage}×</bdi></td>
+                  <td data-label={t(`سود تحقق‌یافته · ${unit}`, `Realized PnL · ${unit}`)} data-tone={r.status === "open" ? undefined : toneOf(r.netPnl)}><bdi dir="ltr">{r.status === "open" ? "—" : signedMoney(r.netPnl)}</bdi></td>
+                  <td data-label={t(`کارمزد · ${unit}`, `Fees · ${unit}`)}><bdi dir="ltr">{money(r.fees)}</bdi></td>
+                  <td data-label={t("وضعیت", "Status")}><RecordStatus status={r.ofStatus} /></td>
+                  <td className="of-record-actions">
+                    <button className="uk-button uk-button-default uk-button-small" onClick={() => open(r.ofPositionId)}>
                       {t("جزئیات و یادداشت", "Details & notes")}
                     </button>
-                    <Link
-                      to={routeQuery(route(locale, product, "journal"), { trade: r.ofPositionId })}
-                    >
+                    <Link className="uk-button uk-button-text" to={routeQuery(route(locale, product, "journal"), { trade: r.ofPositionId })}>
                       {t("ژورنال", "Journal")}
                     </Link>
                   </td>
@@ -378,7 +372,7 @@ export default function ProductPortfolio() {
         </div>
       )}
       {tab === "orders" && (
-        <div className="of-table-scroll">
+        <div className="of-table-scroll of-record-table">
           <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
             <thead>
               <tr>
@@ -399,18 +393,14 @@ export default function ProductPortfolio() {
             <tbody>
               {orders.data?.orders.map((o: any) => (
                 <tr key={o.id}>
-                  <td>{o.market}</td>
-                  <td>{o.order_type}</td>
-                  <td>{o.side}</td>
-                  <td>{o.status}</td>
-                  <td dir="ltr">{money(o.margin)}</td>
-                  <td>{o.leverage}×</td>
-                  <td>
-                    {new Date(o.created_at).toLocaleString(
-                      intlLocale(locale),
-                    )}
-                  </td>
-                  <td>{o.reject_reason || "—"}</td>
+                  <td data-label={t("نماد", "Symbol")}><b><bdi>{o.market}</bdi></b></td>
+                  <td data-label={t("نوع", "Type")}>{orderType(o.order_type, t)}</td>
+                  <td data-label={t("جهت", "Side")}><SideTag side={o.side} /></td>
+                  <td data-label={t("وضعیت", "Status")}><RecordStatus status={o.status} /></td>
+                  <td data-label={t(`مارجین · ${unit}`, `Margin · ${unit}`)}><bdi dir="ltr">{money(o.margin)}</bdi></td>
+                  <td data-label={t("اهرم", "Leverage")}><bdi dir="ltr">{o.leverage}×</bdi></td>
+                  <td data-label={t("زمان", "Time")}><time dateTime={o.created_at}>{shortTime(o.created_at, locale)}</time></td>
+                  <td data-label={t("دلیل رد", "Rejection reason")}>{o.reject_reason || "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -443,7 +433,7 @@ export default function ProductPortfolio() {
         <>
           <div className="of-metrics">
             <Metric
-              label={t('سود دوره', 'Period PnL') + " · " + unit}
+              unit={unit} tone label={t('سود دوره', 'Period PnL')}
               value={m?.netPnl}
             />
             <Metric
@@ -456,13 +446,13 @@ export default function ProductPortfolio() {
               format={(v) => profitFactor(v as any)}
             />
             <Metric
-              label={t('افت سرمایه', 'Drawdown') + " · " + unit}
+              unit={unit} label={t('افت سرمایه', 'Drawdown')}
               value={data?.drawdown?.maxDrawdown}
             />
           </div>
-          <section className="uk-card uk-card-default uk-card-body of-panel">
+          <section className="uk-card uk-card-default uk-card-body of-panel of-score">
             <h2>{t("امتیاز مزیت معاملاتی", "Edge Score")} <bdi>v{data?.edgeScore?.version || 2}</bdi></h2>
-            <b dir="ltr">{money(data?.edgeScore?.score)} / 100</b>
+            <b className="of-score-total" dir="ltr">{money(data?.edgeScore?.score)} <small>/ 100</small></b>
             <div className="of-score-components">
               {Object.entries(data?.edgeScore?.components || {}).map(
                 ([key, value]) => (
@@ -497,9 +487,7 @@ export default function ProductPortfolio() {
               "byDuration",
               "byTag",
             ].map((k) => (
-              <section className="uk-card uk-card-default uk-card-body of-panel" key={k}>
-                <h3>
-                  {k === "bySymbol"
+              <BucketBars key={k} unit={unit} rows={buckets.data?.[k] || []} title={k === "bySymbol"
                     ? t("نماد", "Symbol")
                     : k === "byDirection"
                       ? t("جهت", "Direction")
@@ -511,15 +499,7 @@ export default function ProductPortfolio() {
                             ? t("روز هفته · UTC", "Weekday · UTC")
                             : k === "byDuration"
                               ? t("مدت معامله", "Trade duration")
-                              : t("تگ", "Tag")}
-                </h3>
-                {buckets.data?.[k].map((b: any) => (
-                  <p key={b.key}>
-                    <bdi>{b.key}</bdi> · {b.trades} ·{" "}
-                    <bdi>{money(b.netPnl)} {unit}</bdi>
-                  </p>
-                ))}
-              </section>
+                              : t("تگ", "Tag")} />
             ))}
           </div>
         </>
@@ -563,27 +543,26 @@ export default function ProductPortfolio() {
             aria-modal="true"
             aria-label={t("جزئیات معامله", "Trade details")}
           >
-            <button className="uk-button uk-button-default"
-              aria-label={t("بستن", "Close")}
-              autoFocus
-              onClick={() => setDetail(null)}
-            >
-              {t("بستن", "Close")} ×
-            </button>
-            <h2>{detail.trade.symbol}</h2>
-            <p dir="ltr">{detail.trade.ofPositionId}</p>
-            <p>
-              {t('سود تحقق\u200cیافته', 'Realized PnL') + " · " + unit}:{" "}
-              <bdi>
-                {detail.trade.status === "open"
-                  ? "—"
-                  : money(detail.trade.netPnl)}
-              </bdi>
-            </p>
-            <p>
-              {t("سفارش", "Order")}: <bdi>{detail.order?.id}</bdi> ·{" "}
-              {detail.order?.type}
-            </p>
+            <header className="of-record-head">
+              <h2><bdi>{detail.trade.symbol}</bdi> <SideTag side={detail.trade.direction} /></h2>
+              <button className="uk-button uk-button-default uk-button-small"
+                aria-label={t("بستن", "Close")}
+                autoFocus
+                onClick={() => setDetail(null)}
+              >
+                {t("بستن", "Close")} ×
+              </button>
+            </header>
+            <dl className="of-record-facts">
+              <div data-tone={detail.trade.status === "open" ? undefined : toneOf(detail.trade.netPnl)}>
+                <dt>{t('سود تحقق\u200cیافته', 'Realized PnL') + " · " + unit}</dt>
+                <dd><bdi dir="ltr">{detail.trade.status === "open" ? "—" : signedMoney(detail.trade.netPnl)}</bdi></dd>
+              </div>
+              <div><dt>{t("نقطه ورود", "Entry Price")}</dt><dd><bdi dir="ltr">{price(detail.trade.ofEntryPrice)}</bdi></dd></div>
+              <div><dt>{t("قیمت خروج", "Exit")}</dt><dd><bdi dir="ltr">{price(detail.trade.ofExitPrice)}</bdi></dd></div>
+              <div><dt>{t("سفارش", "Order")}</dt><dd>{detail.order ? orderType(detail.order.type, t) : "—"}</dd></div>
+            </dl>
+            <p className="of-record-ids"><bdi>{detail.trade.ofPositionId}</bdi>{detail.order?.id && <> · <bdi>{detail.order.id}</bdi></>}</p>
             <div className="of-table-scroll">
               <table className="uk-table uk-table-divider uk-table-small uk-table-hover">
                 <thead>
@@ -625,7 +604,7 @@ export default function ProductPortfolio() {
                 }
               />
             </label>
-            <button className="uk-button uk-button-default"
+            <button className="uk-button uk-button-primary"
               disabled={busy}
               onClick={async () => {
                 setBusy(true);
@@ -662,6 +641,6 @@ export default function ProductPortfolio() {
           </section>
         </div>
       )}
-    </>
+    </div>
   );
 }

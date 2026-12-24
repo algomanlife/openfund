@@ -7990,6 +7990,97 @@
       "capturedAt": "2026-12-24T14:12:54.090Z",
       "state": "Roadmap page for 2027, en, dark, 390 px. Goals, not results; drawings show no real data.",
       "sha256": "66ef5d02d19a7eaba676b3385a9779137b5c85359755f915bb89ebf81420b075"
+    },
+    {
+      "file": "ambassador/fa-dark-1440.png",
+      "route": "/fa/ambassador",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; reduced motion, so the drawings show their resting state; header hidden.",
+      "capturedAt": "2026-12-24T15:48:52.580Z",
+      "state": "Ambassador (IB) page, fa, dark, 1440 px. The calculator shows the rule on an example amount.",
+      "sha256": "188a115473e7404f8261642297dbd7023c6493c63554f75eb406041d07bce3d8"
+    },
+    {
+      "file": "ambassador/en-light-1440.png",
+      "route": "/en/ambassador",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; reduced motion, so the drawings show their resting state; header hidden.",
+      "capturedAt": "2026-12-24T15:48:52.605Z",
+      "state": "Ambassador (IB) page, en, light, 1440 px. The calculator shows the rule on an example amount.",
+      "sha256": "300facb0307c233bb185436e598563c396f0b5978296922885c7c846971bca47"
+    },
+    {
+      "file": "ambassador/fa-light-390.png",
+      "route": "/fa/ambassador",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; reduced motion, so the drawings show their resting state; header hidden.",
+      "capturedAt": "2026-12-24T15:48:52.571Z",
+      "state": "Ambassador (IB) page, fa, light, 390 px. The calculator shows the rule on an example amount.",
+      "sha256": "06773115de380e3e5c601dcbab564fc7882c914dd09b70f336d619a6bef1c0ac"
+    },
+    {
+      "file": "ambassador/en-dark-390.png",
+      "route": "/en/ambassador",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; reduced motion, so the drawings show their resting state; header hidden.",
+      "capturedAt": "2026-12-24T15:48:52.532Z",
+      "state": "Ambassador (IB) page, en, dark, 390 px. The calculator shows the rule on an example amount.",
+      "sha256": "38ad1f291518b40e168bcfde7765a0f7f343c8be40972f3a9b501c830835c4ce"
+    },
+    {
+      "file": "heatmap-radar/radar-bubbles-fa-dark-1440.png",
+      "route": "/fa/prop/radar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; live public Hyperliquid and Gains data through the backend cache; reduced motion.",
+      "capturedAt": "2026-12-24T15:49:32.221Z",
+      "state": "Trade Radar position bubbles, fa, dark, 1440 px. Real open positions at capture time.",
+      "sha256": "83f5aee536912d2bef3a9af0102ef503a9d9e8d627168dd42ad8046d06ec705c"
+    },
+    {
+      "file": "heatmap-radar/radar-bubbles-en-light-1440.png",
+      "route": "/en/prop/radar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; live public Hyperliquid and Gains data through the backend cache; reduced motion.",
+      "capturedAt": "2026-12-24T15:49:31.806Z",
+      "state": "Trade Radar position bubbles, en, light, 1440 px. Real open positions at capture time.",
+      "sha256": "4dd792cb3ce65a7fad18fcc903e0080d523c384881467cdd24539fb6cbce3c8e"
+    },
+    {
+      "file": "heatmap-radar/radar-bubbles-en-dark-390.png",
+      "route": "/en/prop/radar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "session": "anonymous",
+      "source": "Local production build of agent/claude/radar-portfolio-ambassador on a disposable database; live public Hyperliquid and Gains data through the backend cache; reduced motion.",
+      "capturedAt": "2026-12-24T15:49:31.782Z",
+      "state": "Trade Radar position bubbles, en, dark, 390 px. Real open positions at capture time.",
+      "sha256": "2ac56d46c018d80d932e7695cc7b527d4a5685c8359141181f1f182134ce22db"
     }
   ],
   "finalIntegration": {

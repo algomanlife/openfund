@@ -1,14 +1,16 @@
-/* Trade Radar — public Hyperliquid whale activity, read-only.
+/* Trade Radar — public whale activity on Hyperliquid and Gains, read-only.
    Logic adapted from drkxbt/whales (MIT); presentation is Openfund-native. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTerminal } from '../terminal/TerminalContext'
 import { route } from '../terminal/model'
-import { usePoll, useNow, radarFetch, usd, signedUsd, pct, price, shortWallet, lev, clock, tone, chartLink, WINDOWS,
-  type Window, type Trade, type CoinRow, type Position, type Trader, type WalletProfile, type RadarMarket } from './radarData'
+import { usePoll, radarFetch, usd, signedUsd, pct, price, shortWallet, lev, clock, tone, chartLink, WINDOWS,
+  type Window, type Trade, type CoinRow, type Position, type Whale, type Trader, type WalletProfile, type RadarMarket } from './radarData'
+import BubbleField, { SourceLogos, SourceNotice, VenueMark, useWhales } from './BubbleField'
+import { Empty, Freshness, WalletButton } from './radarParts'
 import './radar.css'
 
-type Tab = 'tape' | 'positioning' | 'positions' | 'leaderboard'
+type Tab = 'bubbles' | 'tape' | 'positioning' | 'positions' | 'leaderboard'
 const THRESHOLDS = [10_000, 50_000, 100_000, 500_000, 1_000_000]
 const LARGE = 500_000, MAX_ROWS = 200, NEW_MS = 2400
 
@@ -57,24 +59,14 @@ function useAnchoredScroll(ref: React.RefObject<HTMLDivElement | null>, deps: un
   }, [deps, ref])
 }
 
-export function Freshness({ state, fetchedAt, updated, stale, error }: { state?: string; fetchedAt: number; updated?: number | null; stale?: boolean; error?: boolean }) {
-  const { t } = useTerminal(), now = useNow()
-  const age = Math.max(0, Math.round((now - (updated || fetchedAt)) / 1000))
-  /* no answer yet is "connecting", never "live" */
-  const kind = error && !fetchedAt ? 'down' : error || stale ? 'stale' : !fetchedAt || state === 'connecting' || state === 'reconnecting' || state === 'idle' ? 'connecting' : 'live'
-  const label = kind === 'down' ? t('داده در دسترس نیست', 'Data unavailable') : kind === 'stale' ? t('دادهٔ قدیمی', 'Stale data') : kind === 'connecting' ? t('در حال اتصال…', 'Connecting…') : t('زنده', 'Live')
-  return <span className="of-radar-fresh" data-kind={kind} role="status">
-    <i aria-hidden="true" />{label}{fetchedAt > 0 && <span className="of-radar-age"> · <bdi dir="ltr">{age < 60 ? `${age}s` : `${Math.round(age / 60)}m`}</bdi></span>}
-  </span>
-}
-
 export default function RadarPage() {
   const { t, locale, product } = useTerminal(), navigate = useNavigate()
-  const [tab, setTab] = useState<Tab>('tape')
+  const [tab, setTab] = useState<Tab>('bubbles')
   const [window, setWindow] = useState<Window>('month')
   const [coin, setCoin] = useState('')
   const [min, setMin] = useState(THRESHOLDS[1])
   const [side, setSide] = useState<'' | 'long' | 'short'>('')
+  const [venue, setVenue] = useState('')
   const [walletQuery, setWalletQuery] = useState('')
   const [profile, setProfile] = useState<string | null>(null)
   const markets = usePoll<{ markets: RadarMarket[]; updated: number; stale: boolean }>('/markets', 30_000)
@@ -83,6 +75,7 @@ export default function RadarPage() {
   const walletFilter = walletQuery.trim().toLowerCase()
 
   const tabs: [Tab, string][] = [
+    ['bubbles', t('حباب پوزیشن‌ها', 'Position bubbles')],
     ['tape', t('معاملات زنده', 'Live tape')],
     ['positioning', t('موقعیت تجمیعی', 'Aggregated positioning')],
     ['positions', t('پوزیشن‌های نهنگ‌ها', 'Whale positions')],
@@ -94,10 +87,11 @@ export default function RadarPage() {
   return <div className="of-radar">
     <header className="of-radar-head">
       <div>
-        <p>{t('فعالیت عمومی معامله‌گران بزرگ Hyperliquid: معاملات بزرگ، پوزیشن‌های باز کیف‌پول‌های برتر لیدربورد و سوابق آن‌ها. فقط‌خواندنی؛ همهٔ بازارها یا همهٔ نهنگ‌ها را پوشش نمی‌دهد.',
-          'Public Hyperliquid activity from large traders: big trades, the open positions of top leaderboard wallets and their records. Read-only; it does not cover every market or every whale.')}</p>
+        <p>{t('پوزیشن‌ها و معاملات بزرگ معامله‌گران در Hyperliquid و Gains، زنده و فقط‌خواندنی. همهٔ بازارها یا همهٔ نهنگ‌ها را پوشش نمی‌دهد.',
+          'Large positions and trades on Hyperliquid and Gains, live and read-only. It does not cover every market or every whale.')}</p>
       </div>
-      <Freshness fetchedAt={markets.fetchedAt} updated={markets.data?.updated} stale={markets.data?.stale} error={markets.error} />
+      {/* the bubbles carry the freshness of their own feed */}
+      {tab !== 'bubbles' && <Freshness fetchedAt={markets.fetchedAt} updated={markets.data?.updated} stale={markets.data?.stale} error={markets.error} />}
     </header>
 
     <div className="of-tabs of-tabs-line of-radar-tabs" role="tablist" aria-label={t('بخش‌های رادار', 'Radar sections')}>
@@ -120,44 +114,29 @@ export default function RadarPage() {
       {tab !== 'leaderboard' && tab !== 'positioning' && <label><span>{t('جهت', 'Side')}</span>
         <select className="uk-select" value={side} onChange={e => setSide(e.target.value as typeof side)}>
           <option value="">{t('همه', 'All')}</option><option value="long">{t('خرید', 'Long')}</option><option value="short">{t('فروش', 'Short')}</option></select></label>}
-      {tab !== 'tape' && <label><span>{t('بازه', 'Window')}</span>
+      {(tab === 'bubbles' || tab === 'positions') && <label><span>{t('منبع', 'Source')}</span>
+        <select className="uk-select" value={venue} onChange={e => setVenue(e.target.value)}><option value="">{t('همه', 'All')}</option><option value="hyperliquid">Hyperliquid</option><option value="gains">Gains</option></select></label>}
+      {tab !== 'tape' && tab !== 'bubbles' && <label><span>{t('بازه', 'Window')}</span>
         <select className="uk-select" value={window} onChange={e => setWindow(e.target.value as Window)}>{WINDOWS.map(w => <option key={w} value={w}>{windowLabel(w, t)}</option>)}</select></label>}
       <label className="of-radar-wallet"><span>{t('کیف پول', 'Wallet')}</span>
         <input className="uk-input" dir="ltr" value={walletQuery} onChange={e => setWalletQuery(e.target.value)} placeholder="0x…" spellCheck={false} autoComplete="off" /></label>
     </div>
 
     <section id={`radar-panel-${tab}`} role="tabpanel" aria-labelledby={`radar-tab-${tab}`} className="of-radar-panel">
+      {tab === 'bubbles' && <BubbleField window={window} coin={coin} side={side} venue={venue} wallet={walletFilter} onWallet={setProfile} onChart={openChart} sideLabel={sideLabel} />}
       {tab === 'tape' && <Tape coin={coin} min={min} side={side} wallet={walletFilter} onWallet={setProfile} sideLabel={sideLabel} />}
       {tab === 'positioning' && <Positioning window={window} coin={coin} wallet={walletFilter} marketMap={marketMap} onChart={openChart} onWallet={setProfile} />}
-      {tab === 'positions' && <Positions window={window} coin={coin} side={side} wallet={walletFilter} onWallet={setProfile} sideLabel={sideLabel} />}
+      {tab === 'positions' && <Positions window={window} coin={coin} side={side} venue={venue} wallet={walletFilter} onWallet={setProfile} sideLabel={sideLabel} />}
       {tab === 'leaderboard' && <Leaderboard window={window} wallet={walletFilter} onWallet={setProfile} />}
     </section>
 
-    <p className="of-radar-source">{t('منبع: API عمومی، وب‌سوکت و لیدربورد Hyperliquid. Openfund به Hyperliquid وابسته نیست.', 'Source: Hyperliquid public info API, websocket and leaderboard. Openfund is not affiliated with Hyperliquid.')}</p>
+    <SourceLogos />
     <WalletDialog wallet={profile} onClose={() => setProfile(null)} sideLabel={sideLabel} />
   </div>
 }
 
 function windowLabel(w: Window, t: (fa: string, en: string) => string) {
   return w === 'day' ? t('روز', 'Day') : w === 'week' ? t('هفته', 'Week') : w === 'month' ? t('ماه', 'Month') : t('همهٔ زمان‌ها', 'All time')
-}
-
-function Empty({ loading, error, children }: { loading: boolean; error: boolean; children?: React.ReactNode }) {
-  const { t } = useTerminal()
-  if (loading) return <p className="of-radar-empty" role="status">{t('در حال دریافت…', 'Loading…')}</p>
-  if (error) return <p className="of-radar-empty is-error" role="alert">{t('دادهٔ Hyperliquid اکنون در دسترس نیست. چند لحظه بعد دوباره تلاش می‌شود.', 'Hyperliquid data is unavailable right now. Retrying shortly.')}</p>
-  return <p className="of-radar-empty">{children ?? t('موردی با این فیلترها نیست.', 'Nothing matches these filters.')}</p>
-}
-
-function WalletButton({ wallet, name, onWallet }: { wallet: string; name?: string; onWallet: (w: string) => void }) {
-  const { t } = useTerminal(), [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(wallet); setCopied(true); window.setTimeout(() => setCopied(false), 1500) } catch { /* clipboard unavailable */ }
-  }
-  return <span className="of-radar-wallet-cell">
-    <button type="button" className="uk-button uk-button-text of-radar-walletbtn" onClick={() => onWallet(wallet)} title={wallet}><bdi dir="ltr">{name || shortWallet(wallet)}</bdi></button>
-    <button type="button" className="uk-icon-button of-radar-copy" onClick={() => void copy()} aria-label={copied ? t('کپی شد', 'Copied') : t('کپی نشانی', 'Copy address')} title={wallet}>{copied ? '✓' : '⧉'}</button>
-  </span>
 }
 
 const tradeId = (tr: Trade) => tr.id
@@ -255,23 +234,23 @@ function Card({ label, value, tone: cls = '' }: { label: string; value: string; 
   return <div className="uk-card uk-card-default uk-card-small uk-card-body of-radar-card"><span>{label}</span><b className={cls} dir="ltr">{value}</b></div>
 }
 
-function Positions({ window, coin, side, wallet, onWallet, sideLabel }: { window: Window; coin: string; side: string; wallet: string; onWallet: (w: string) => void; sideLabel: (s: string) => string }) {
+function Positions({ window, coin, side, venue, wallet, onWallet, sideLabel }: { window: Window; coin: string; side: string; venue: string; wallet: string; onWallet: (w: string) => void; sideLabel: (s: string) => string }) {
   const { t } = useTerminal()
-  const data = usePoll<{ positions: Position[]; updated: number; stale: boolean }>(`/positions?window=${window}&top=30`, 60_000)
-  const rows = (data.data?.positions || []).filter(p => (!coin || p.coin === coin) && (!side || p.side === side) && (!wallet || p.wallet.includes(wallet)))
+  const data = useWhales(window)
+  const rows = (data.data?.positions || []).filter(p => (!venue || p.venue === venue) && (!coin || p.coin === coin) && (!side || p.side === side) && (!wallet || p.wallet.includes(wallet)))
   return <>
-    <div className="of-radar-bar"><Freshness fetchedAt={data.fetchedAt} updated={data.data?.updated} stale={data.data?.stale} error={data.error} /></div>
+    <div className="of-radar-bar"><Freshness fetchedAt={data.fetchedAt} updated={data.data?.updated} stale={data.data?.stale} error={data.error} /><SourceNotice feed={data.data} /></div>
     {!rows.length ? <Empty loading={data.loading} error={data.error} /> :
       <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('پوزیشن‌های نهنگ‌ها', 'Whale positions')}><PositionTable rows={rows} onWallet={onWallet} sideLabel={sideLabel} showWallet /></div>}
   </>
 }
 
-function PositionTable({ rows, onWallet, sideLabel, showWallet }: { rows: Position[]; onWallet?: (w: string) => void; sideLabel: (s: string) => string; showWallet?: boolean }) {
+function PositionTable({ rows, onWallet, sideLabel, showWallet }: { rows: (Position & Partial<Whale>)[]; onWallet?: (w: string) => void; sideLabel: (s: string) => string; showWallet?: boolean }) {
   const { t } = useTerminal()
   return <table className="uk-table uk-table-divider uk-table-small is-cards">
     <thead><tr>{showWallet && <th>{t('کیف پول', 'Wallet')}</th>}<th>{t('نماد', 'Symbol')}</th><th>{t('جهت', 'Side')}</th><th className="r">{t('ارزش', 'Value')}</th><th className="r">{t('نقطه ورود', 'Entry')}</th><th className="r">{t('اهرم', 'Leverage')}</th><th className="r">{t('قیمت لیکوییدیشن', 'Liq. price')}</th><th className="r">{t('سود باز', 'Unrealized PnL')}</th></tr></thead>
-    <tbody>{rows.map(p => <tr key={`${p.wallet}:${p.coin}`}>
-      {showWallet && <td data-label={t('کیف پول', 'Wallet')}>{onWallet ? <WalletButton wallet={p.wallet} name={p.name} onWallet={onWallet} /> : shortWallet(p.wallet)}</td>}
+    <tbody>{rows.map(p => <tr key={p.id || `${p.wallet}:${p.coin}`}>
+      {showWallet && <td data-label={t('کیف پول', 'Wallet')}><span className="of-radar-venue">{p.venue && <VenueMark venue={p.venue} label />}{onWallet && p.venue !== 'gains' ? <WalletButton wallet={p.wallet} name={p.name} onWallet={onWallet} /> : <bdi dir="ltr" title={p.wallet}>{shortWallet(p.wallet)}</bdi>}</span></td>}
       <td data-label={t('نماد', 'Symbol')}><b>{p.coin}</b></td><td data-label={t('جهت', 'Side')}><span className={`of-radar-side ${p.side === 'long' ? 'is-up' : 'is-down'}`}>{sideLabel(p.side)}</span></td>
       <td className="r" dir="ltr" data-label={t('ارزش', 'Value')}>{usd(p.value)}</td><td className="r" dir="ltr" data-label={t('نقطه ورود', 'Entry')}>{price(p.entry)}</td><td className="r" dir="ltr" data-label={t('اهرم', 'Leverage')}>{lev(p.leverage)}</td>
       <td className="r" dir="ltr" data-label={t('قیمت لیکوییدیشن', 'Liq. price')}>{price(p.liquidation)}</td><td className={`r ${tone(p.upnl)}`} dir="ltr" data-label={t('سود باز', 'Unrealized PnL')}>{signedUsd(p.upnl)}</td></tr>)}</tbody>
