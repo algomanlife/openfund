@@ -72,7 +72,22 @@ const board = () => ({
   traders: Array.from({ length: 12 }, (_, i) => ({ rank: i + 1, wallet: wallet(i + 1), name: `Whale ${i + 1}`, accountValue: 2e7 - i * 1e6, pnl: 4e6 - i * 2.5e5, roi: 0.4 - i * 0.02, volume: 6e8 - i * 3e7 })),
   updated: FIXED_NOW - 9000, stale: false,
 })
+/* The heaviest open positions of both venues (GET /radar/whales): six per venue,
+   the last Gains one without a mark price, so its PnL is unknown. */
+const whales = () => {
+  const row = (venue, i) => {
+    const coin = ['BTC', 'ETH', 'SOL', 'XRP', 'LINK', 'DOGE'][i], long = i % 2 === 0, gains = venue === 'gains', unknown = gains && i === 5
+    const value = (gains ? 1.2e5 : 4e7) * Math.pow(0.6, i), entry = 100 + i * 10, mark = unknown ? null : entry * (long ? 1.02 : 1.01)
+    return { id: `${venue}:${i}`, venue, chain: gains ? 'arbitrum' : null, wallet: wallet(i + 1), name: gains ? '' : `Whale ${i + 1}`, rank: gains ? null : i + 1, coin, side: long ? 'long' : 'short',
+      size: value / entry, entry, value, mark, upnl: unknown ? null : value * (long ? 0.02 : -0.01), roe: unknown ? null : (long ? 0.2 : -0.1), liquidation: entry * (long ? 0.8 : 1.2), leverage: 10, leverageType: 'isolated', margin: value / 10,
+      collateral: gains ? 'USDC' : null, tp: null, sl: null, openfund: OPENFUND.has(coin) ? { symbol: OPENFUND.get(coin) } : null }
+  }
+  return { updated: FIXED_NOW - 4000, stale: false, window: 'week',
+    sources: ['hyperliquid', 'gains'].map(venue => ({ venue, state: 'ok', updated: FIXED_NOW - 4000, count: 6 })),
+    positions: ['hyperliquid', 'gains'].flatMap(venue => Array.from({ length: 6 }, (_, i) => row(venue, i))) }
+}
 const EMPTY = {
+  whales: { positions: [], sources: [{ venue: 'hyperliquid', state: 'ok', updated: FIXED_NOW - 4000, count: 0 }, { venue: 'gains', state: 'down', updated: null, count: 0 }], window: 'week', updated: FIXED_NOW - 4000, stale: false },
   markets: { markets: [], updated: FIXED_NOW - 4000, stale: false },
   tape: { state: 'live', coins: [], lastMessageAt: FIXED_NOW - 2000, trades: [] },
   positions: { coins: [], tracked: 30, answered: 0, totals: { long: 0, short: 0 }, positions: [], updated: FIXED_NOW - 4000, stale: false },
@@ -81,7 +96,7 @@ const EMPTY = {
 
 /**
  * Route every /radar/* request of a context to fixtures. `handlers` may
- * override any endpoint ('markets', 'tape', 'positions', 'board', 'wallet')
+ * override any endpoint ('markets', 'tape', 'whales', 'positions', 'board', 'wallet')
  * with a function returning { status, body }. Unknown /radar paths fail
  * loudly (404) instead of reaching the live feed.
  */
@@ -90,6 +105,7 @@ async function routeRadar(target, handlers = {}) {
     markets: () => ({ status: 200, body: { markets: MARKETS, updated: FIXED_NOW - 4000, stale: false } }),
     tape: () => ({ status: 200, body: { state: 'live', coins: ['BTC', 'ETH'], lastMessageAt: FIXED_NOW - 1000, trades: [trade(1, 'BTC', 'buy', 80_000)] } }),
     positions: () => ({ status: 200, body: positioning() }),
+    whales: () => ({ status: 200, body: whales() }),
     board: () => ({ status: 200, body: board() }),
     wallet: () => ({ status: 404, body: { error: 'not_in_fixture' } }),
   }

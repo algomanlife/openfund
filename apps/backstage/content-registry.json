@@ -2,9 +2,9 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 5951,
-    "mappedCalls": 2584,
-    "exceptions": 74,
+    "uniqueRecords": 5988,
+    "mappedCalls": 2623,
+    "exceptions": 79,
     "validationFindings": 0,
     "reviewedExclusions": 60
   },
@@ -1898,7 +1898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2333,7 +2333,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 30,
+          "line": 60,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -2574,7 +2574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 540,
+          "line": 544,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -2674,7 +2674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 120,
+          "line": 137,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3175,7 +3175,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 329,
+          "line": 308,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3206,6 +3206,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.0369632ec80e9498",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "از سود تحقق‌یافته تا سهم کوچ",
+      "en": "From realized profit to the coach share",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 105,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -3302,7 +3322,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 35,
+          "line": 47,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3422,7 +3442,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 20,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3537,7 +3564,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 148,
+          "line": 150,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -3624,14 +3651,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 98,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 282,
+          "line": 290,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -4208,7 +4235,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 71,
+          "line": 83,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4288,7 +4315,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 201,
+          "line": 180,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4408,7 +4435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 105,
+          "line": 139,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4628,7 +4655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 511,
+          "line": 499,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5195,21 +5222,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 188,
+          "line": 189,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 267,
+          "line": 270,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 505,
+          "line": 272,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 493,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5416,15 +5450,29 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 92,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 130,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 131,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 122,
+          "line": 85,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 116,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5438,7 +5486,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 192,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5761,7 +5809,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 673,
+          "line": 676,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5862,6 +5910,13 @@
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
           "line": 325,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 25,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -6238,7 +6293,7 @@
     {
       "key": "react.093986b2f8b65f60",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "حد ضرر",
       "en": "Stop loss",
@@ -6246,6 +6301,20 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 166,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 184,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
           "line": 63,
@@ -8005,7 +8074,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 420,
+          "line": 410,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8104,8 +8173,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 65,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 11,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -8266,14 +8335,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 86,
+          "line": 79,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 204,
+          "line": 183,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -8440,42 +8509,56 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 120,
+          "line": 114,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 209,
+          "line": 188,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "line": 251,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 275,
+          "line": 254,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 318,
+          "line": 319,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 345,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 398,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8509,7 +8592,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 37,
+          "line": 67,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9184,7 +9267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 207,
+          "line": 210,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -9306,6 +9389,26 @@
           "component": "apps/web-react/src/pages/Portfolio.tsx",
           "line": 508,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.0fde57b7aec02c4d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک نفر ثبت‌نام می‌کند",
+      "en": "Someone signs up",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 22,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -9832,7 +9935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9979,7 +10082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 144,
+          "line": 147,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10580,7 +10683,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 162,
+          "line": 164,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -10821,15 +10924,22 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 172,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 277,
+          "line": 251,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 256,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10850,7 +10960,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 209,
+          "line": 212,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -11144,7 +11254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 354,
+          "line": 355,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -11906,7 +12016,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 360,
+          "line": 356,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12602,7 +12712,7 @@
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12649,7 +12759,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 413,
+          "line": 417,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12931,6 +13041,26 @@
       ]
     },
     {
+      "key": "react.177064b99bea30dd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "توقف حرکت",
+      "en": "Pause motion",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 125,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1776cfca07df0ee6",
       "namespace": "react",
       "area": "Website",
@@ -13154,6 +13284,26 @@
           "component": "apps/web-react/src/features/governance/ProposalPage.tsx",
           "line": 83,
           "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.17fb2176de84b724",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰٪ فقط از سود خالص تحقق‌یافتهٔ قابل‌توزیع معاملات واقعی واجد شرایط",
+      "en": "10% of distributable realized net profit of eligible live trades only",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 109,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -14146,7 +14296,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 450,
+          "line": 440,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -14809,6 +14959,26 @@
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
           "line": 33,
           "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.1b2906f9ba8d20f5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "با یک عدد امتحان کن",
+      "en": "Try it with a number",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 33,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -15745,7 +15915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 315,
+          "line": 316,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -16035,6 +16205,26 @@
       ]
     },
     {
+      "key": "react.1d721b7bf48dfcd3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "داده اکنون در دسترس نیست. چند لحظه بعد دوباره تلاش می‌شود.",
+      "en": "Data is unavailable right now. Retrying shortly.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 20,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1d732c595611c141",
       "namespace": "react",
       "area": "Global Content",
@@ -16227,7 +16417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 106,
+          "line": 140,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16534,7 +16724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 227,
+          "line": 206,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16734,7 +16924,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 359,
+          "line": 361,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17262,7 +17452,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 99,
+          "line": 116,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17296,14 +17486,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 254,
+          "line": 257,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 186,
+          "line": 189,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18110,7 +18300,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 153,
+          "line": 156,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -18332,6 +18522,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
           "line": 36,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.21df5a77ed1bb617",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌ها و معاملات بزرگ معامله‌گران در Hyperliquid و Gains، زنده و فقط‌خواندنی. همهٔ بازارها یا همهٔ نهنگ‌ها را پوشش نمی‌دهد.",
+      "en": "Large positions and trades on Hyperliquid and Gains, live and read-only. It does not cover every market or every whale.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 90,
+          "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -19364,7 +19574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 77,
+          "line": 110,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19467,6 +19677,26 @@
           "line": 62,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.2421ce8439716a16",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "بسته شدن",
+      "en": "Closed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 347,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -19584,7 +19814,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 51,
+          "line": 81,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -19815,6 +20045,33 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.24fbfac0006e1abc",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "نقطه ورود",
+      "en": "Entry Price",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 348,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 561,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -20307,7 +20564,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 231,
+          "line": 210,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20481,7 +20738,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 108,
+          "line": 125,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20868,7 +21125,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 315,
+          "line": 294,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -21242,7 +21499,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 270,
+          "line": 271,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -21662,7 +21919,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 10,
+          "line": 17,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22826,6 +23083,26 @@
       ]
     },
     {
+      "key": "react.2addcb2b1f0e95d7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پوزیشن‌های سنگین باز",
+      "en": "Heaviest open positions",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 134,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.2ae1d1377e19c24d",
       "namespace": "react",
       "area": "Website",
@@ -23273,7 +23550,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 369,
+          "line": 371,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23347,7 +23624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 282,
+          "line": 285,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -23700,8 +23977,15 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 65,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 40,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 11,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24859,14 +25143,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 290,
+          "line": 269,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 292,
+          "line": 271,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25013,14 +25297,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 89,
+          "line": 82,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 289,
+          "line": 268,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25040,14 +25324,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 190,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 200,
+          "line": 203,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -25335,6 +25619,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 170,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
           "line": 289,
           "page": "radar",
@@ -25343,7 +25634,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 316,
+          "line": 295,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25357,14 +25648,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 567,
+          "line": 549,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 571,
+          "line": 553,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -26180,7 +26471,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 101,
+          "line": 135,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26260,7 +26551,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 129,
+          "line": 157,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26282,6 +26573,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 33,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.315374de4c71b10a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تو تجربه می‌آوری",
+      "en": "You bring experience",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 158,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -26808,15 +27119,22 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 165,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 277,
+          "line": 251,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 256,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27237,7 +27555,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 91,
+          "line": 125,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27512,6 +27830,26 @@
       ]
     },
     {
+      "key": "react.336502f8c27c8810",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "منبع داده",
+      "en": "Data source",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 26,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.337e87c23c12c854",
       "namespace": "react",
       "area": "Website",
@@ -27564,7 +27902,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28007,21 +28345,35 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 330,
+          "line": 331,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 97,
+          "line": 99,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 272,
+          "line": 277,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 9,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 35,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -28284,6 +28636,26 @@
       ]
     },
     {
+      "key": "react.34f30f88b1901fae",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پخش حرکت",
+      "en": "Play motion",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 125,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.34f40afd3127fb9b",
       "namespace": "react",
       "area": "Website",
@@ -28375,8 +28747,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 65,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 11,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28997,7 +29369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 121,
+          "line": 138,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29301,6 +29673,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 119,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -29416,36 +29795,43 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 163,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 210,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "line": 189,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 276,
+          "line": 251,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 255,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29512,7 +29898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 55,
+          "line": 85,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -29741,17 +30127,38 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 163,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 276,
+          "line": 251,
           "page": "radar",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 255,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 350,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 401,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
@@ -30083,7 +30490,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 438,
+          "line": 442,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -30877,14 +31284,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 55,
+          "line": 85,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30898,7 +31305,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 295,
+          "line": 298,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -31213,7 +31620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 564,
+          "line": 544,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -31424,6 +31831,13 @@
           "line": 185,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 18,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -31682,14 +32096,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 99,
+          "line": 101,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 239,
+          "line": 242,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -31810,21 +32224,21 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 210,
+          "line": 189,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32299,7 +32713,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 113,
+          "line": 130,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33328,7 +33742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 326,
+          "line": 305,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -33389,7 +33803,7 @@
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 71,
+          "line": 83,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34184,7 +34598,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 48,
+          "line": 60,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -34304,7 +34718,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 37,
+          "line": 67,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35140,7 +35554,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 327,
+          "line": 330,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -36094,7 +36508,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 93,
+          "line": 110,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36194,7 +36608,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 180,
+          "line": 181,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -36297,26 +36711,6 @@
           "line": 22,
           "page": "terminal",
           "route": "/:locale/:product/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.4571010c609928c2",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "از مبلغ خالص تأییدشدهٔ خرید پس از تخفیف",
-      "en": "Of the confirmed net purchase amount after discounts",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 85,
-          "page": "partners",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -36809,7 +37203,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 42,
+          "line": 54,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36849,7 +37243,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 30,
+          "line": 60,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36869,7 +37263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 76,
+          "line": 109,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36985,6 +37379,26 @@
           "component": "apps/web-react/src/features/economy/ui.tsx",
           "line": 54,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.467862ecdb4344c4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر حباب یک پوزیشن باز است. حباب بزرگ‌تر یعنی ارزش بیشتر؛ مقیاس فشرده است و مساحت‌ها متناسب با ارزش نیستند.",
+      "en": "Each bubble is one open position. A larger bubble means a larger value; the scale is compressed, so areas are not proportional.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 153,
+          "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -37330,7 +37744,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 73,
+          "line": 106,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37676,6 +38090,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 21,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -38107,7 +38528,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 217,
+          "line": 220,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -38774,7 +39195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 593,
+          "line": 572,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39081,7 +39502,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 203,
+          "line": 182,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39235,7 +39656,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 156,
+          "line": 159,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39836,14 +40257,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 444,
+          "line": 448,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 428,
+          "line": 418,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -39924,14 +40345,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 244,
+          "line": 247,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 171,
+          "line": 174,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40218,14 +40639,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 634,
+          "line": 637,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 635,
+          "line": 638,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40419,14 +40840,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 100,
+          "line": 102,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 247,
+          "line": 250,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40566,7 +40987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Analytics.tsx",
-          "line": 102,
+          "line": 106,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40980,7 +41401,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 127,
+          "line": 166,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41020,21 +41441,35 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 330,
+          "line": 331,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 97,
+          "line": 99,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 273,
+          "line": 278,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 9,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 35,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41498,21 +41933,21 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 150,
+          "line": 151,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 189,
+          "line": 192,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 190,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41532,7 +41967,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 243,
+          "line": 244,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41552,7 +41987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41799,7 +42234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 53,
+          "line": 65,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41819,7 +42254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41919,7 +42354,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 320,
+          "line": 299,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42173,14 +42608,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 17,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 321,
+          "line": 300,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42208,7 +42650,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 576,
+          "line": 558,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42528,7 +42970,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 133,
+          "line": 134,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -42780,6 +43222,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -42944,7 +43393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 120,
+          "line": 137,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42984,7 +43433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 86,
+          "line": 120,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43265,7 +43714,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 228,
+          "line": 231,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -43600,7 +44049,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 30,
+          "line": 60,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43740,7 +44189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 54,
+          "line": 84,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43820,7 +44269,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 36,
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44296,7 +44745,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 584,
+          "line": 563,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -44724,6 +45173,26 @@
       ]
     },
     {
+      "key": "react.55ef22f5762cd041",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بخشی از داده در دسترس نیست",
+      "en": "Some data is unavailable",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 41,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.55f0a322fdbd6b74",
       "namespace": "react",
       "area": "Website",
@@ -44756,7 +45225,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 153,
+          "line": 154,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45503,7 +45972,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 271,
+          "line": 276,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -45710,14 +46179,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 306,
+          "line": 309,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 308,
+          "line": 311,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -47147,7 +47616,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 571,
+          "line": 574,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -48885,7 +49354,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 205,
+          "line": 208,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49045,7 +49514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 73,
+          "line": 75,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49099,7 +49568,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 72,
+          "line": 84,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49219,7 +49688,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 656,
+          "line": 635,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49740,14 +50209,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 290,
+          "line": 269,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 293,
+          "line": 272,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49867,7 +50336,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 624,
+          "line": 627,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -49914,7 +50383,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 485,
+          "line": 475,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50034,7 +50503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 36,
+          "line": 48,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50328,7 +50797,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 52,
+          "line": 82,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -51691,6 +52160,26 @@
       ]
     },
     {
+      "key": "react.637928e7d993ad3b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وثیقه",
+      "en": "Margin",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 163,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.63946ef012ebbcdc",
       "namespace": "react",
       "area": "Website",
@@ -51894,6 +52383,26 @@
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6415fd64dbec62b8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰٪ مبلغ خالص تأییدشدهٔ خرید پس از تخفیف",
+      "en": "10% of the confirmed net purchase amount after discounts",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 119,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -52433,7 +52942,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 49,
+          "line": 61,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52593,7 +53102,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 47,
+          "line": 77,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53435,7 +53944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 232,
+          "line": 211,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53649,7 +54158,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 83,
+          "line": 116,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -53816,7 +54325,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54056,7 +54565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 267,
+          "line": 268,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -54590,7 +55099,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 75,
+          "line": 87,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54952,6 +55461,26 @@
       ]
     },
     {
+      "key": "react.6a55032b50ea1069",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فعلی",
+      "en": "Now",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 184,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.6a7362aa3333ecb8",
       "namespace": "react",
       "area": "Global Content",
@@ -55044,21 +55573,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 327,
+          "line": 306,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 98,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 281,
+          "line": 289,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -55634,7 +56163,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 317,
+          "line": 296,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55717,6 +56246,13 @@
           "line": 54,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 403,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -55995,7 +56531,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 358,
+          "line": 359,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -56191,7 +56727,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 328,
+          "line": 307,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56225,7 +56761,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 115,
+          "line": 132,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56415,26 +56951,6 @@
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
           "line": 59,
           "page": "governance",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.6ce9e34baba63067",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "دادهٔ Hyperliquid اکنون در دسترس نیست. چند لحظه بعد دوباره تلاش می‌شود.",
-      "en": "Hyperliquid data is unavailable right now. Retrying shortly.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 148,
-          "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -56733,7 +57249,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 46,
+          "line": 76,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56913,7 +57429,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 163,
+          "line": 164,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -56980,21 +57496,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 318,
+          "line": 321,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 619,
+          "line": 598,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 621,
+          "line": 600,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -57356,14 +57872,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 32,
+          "line": 44,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 74,
+          "line": 86,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57597,7 +58113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 142,
+          "line": 139,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58285,7 +58801,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 87,
+          "line": 121,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58399,7 +58915,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 111,
+          "line": 114,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58860,7 +59376,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 309,
+          "line": 310,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -59000,7 +59516,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 81,
+          "line": 114,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59535,6 +60051,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/session/ProfilePanel.tsx",
           "line": 201,
           "page": "global",
@@ -59943,7 +60466,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 186,
+          "line": 165,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60170,7 +60693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 152,
+          "line": 154,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -60610,6 +61133,13 @@
           "page": "referral",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 16,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -60722,6 +61252,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 209,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.77757e8ffa7534c9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دامنه",
+      "en": "Scope",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 120,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -60974,7 +61524,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 273,
+          "line": 274,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61302,7 +61852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 233,
+          "line": 212,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61382,7 +61932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 579,
+          "line": 582,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61482,7 +62032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 348,
+          "line": 349,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61602,7 +62152,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 66,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61929,7 +62479,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 10,
+          "line": 12,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63767,7 +64317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 375,
+          "line": 369,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -63927,7 +64477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 91,
+          "line": 103,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63987,7 +64537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 325,
+          "line": 304,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64131,6 +64681,26 @@
           "page": "applications",
           "route": "/:locale/apps",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7d80e2d03301df06",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "لیکوییدیشن",
+      "en": "Liquidation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 184,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -64407,7 +64977,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 55,
+          "line": 85,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64957,26 +65527,6 @@
       ]
     },
     {
-      "key": "react.7fd0dc5e66cbc588",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "منبع: API عمومی، وب‌سوکت و لیدربورد Hyperliquid. Openfund به Hyperliquid وابسته نیست.",
-      "en": "Source: Hyperliquid public info API, websocket and leaderboard. Openfund is not affiliated with Hyperliquid.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 136,
-          "page": "radar",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.7fd31253612855cf",
       "namespace": "react",
       "area": "Global Content",
@@ -65136,7 +65686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 89,
+          "line": 123,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65550,7 +66100,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 95,
+          "line": 111,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65610,7 +66160,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 108,
+          "line": 142,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65873,7 +66423,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 284,
+          "line": 287,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65953,7 +66503,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 118,
+          "line": 112,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66451,7 +67001,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 99,
+          "line": 116,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66531,7 +67081,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 103,
+          "line": 97,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66551,7 +67101,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 34,
+          "line": 64,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -66651,21 +67201,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 290,
+          "line": 269,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 294,
+          "line": 273,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 319,
+          "line": 298,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67072,7 +67622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 52,
+          "line": 82,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67192,7 +67742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Analytics.tsx",
-          "line": 108,
+          "line": 112,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -67846,7 +68396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 625,
+          "line": 628,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -68010,6 +68560,26 @@
           "page": "certificates",
           "route": "/:locale/certificate-verification; /:locale/:product/certificates",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.86d095bd6cf3f017",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "زمان ثبت",
+      "en": "Recognition",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 121,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -69797,63 +70367,77 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 116,
+          "line": 110,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 208,
+          "line": 187,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "line": 251,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 275,
+          "line": 254,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 317,
+          "line": 318,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 503,
+          "line": 344,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 396,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 491,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -69900,14 +70484,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 290,
+          "line": 269,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 293,
+          "line": 272,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70194,7 +70778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 95,
+          "line": 111,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70427,6 +71011,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 39,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
           "line": 245,
           "page": "radar",
@@ -70435,14 +71026,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 147,
+          "line": 296,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 317,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 19,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70776,8 +71367,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 149,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 21,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71004,7 +71595,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 103,
+          "line": 137,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71111,6 +71702,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
           "line": 448,
           "page": "global",
@@ -71166,7 +71764,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 179,
+          "line": 182,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71333,7 +71931,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 142,
+          "line": 139,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71353,7 +71951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 280,
+          "line": 288,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71594,14 +72192,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 190,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 200,
+          "line": 203,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71721,7 +72319,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 66,
+          "line": 78,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72021,7 +72619,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 464,
+          "line": 454,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -73084,7 +73682,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 78,
+          "line": 79,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -74387,7 +74985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 73,
+          "line": 106,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74845,6 +75443,26 @@
           "page": "roadmap",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.937cbe67d1bed1e3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کمیسیون از مبلغ خالص پس از تخفیف محاسبه می‌شود.",
+      "en": "Commission is calculated on the net amount after discounts.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 23,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -76151,7 +76769,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 665,
+          "line": 668,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -76455,14 +77073,21 @@
     {
       "key": "react.97052ad3a6df82a7",
       "namespace": "react",
-      "area": "Website",
+      "area": "Trading Terminal",
       "owner": "Content editor",
       "fa": "معامله",
       "en": "trades",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
+      "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 35,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/tools/JournalAnalyzer.tsx",
           "line": 104,
@@ -76712,7 +77337,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 87,
+          "line": 121,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76859,7 +77484,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 111,
+          "line": 128,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76993,7 +77618,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 38,
+          "line": 68,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77015,6 +77640,26 @@
           "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
           "line": 141,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.982a21937b6efc83",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کارمزد معامله",
+      "en": "Trading fees",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 18,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -77908,7 +78553,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 49,
+          "line": 61,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77975,7 +78620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 114,
+          "line": 131,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77995,7 +78640,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 667,
+          "line": 670,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -78356,7 +79001,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 78,
+          "line": 111,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78563,7 +79208,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 260,
+          "line": 263,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79071,7 +79716,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 110,
+          "line": 127,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79425,7 +80070,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 168,
+          "line": 169,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79566,7 +80211,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 372,
+          "line": 374,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -79624,6 +80269,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.9de4e8aa983d959e",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "انجام‌شده",
+      "en": "Filled",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 17,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -79974,7 +80639,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 11,
+          "line": 18,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80316,7 +80981,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 256,
+          "line": 259,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -80396,7 +81061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 625,
+          "line": 628,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -81607,7 +82272,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 45,
+          "line": 57,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81767,7 +82432,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 91,
+          "line": 125,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81854,7 +82519,7 @@
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 93,
+          "line": 110,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82030,7 +82695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 199,
+          "line": 178,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82477,7 +83142,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 201,
+          "line": 180,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82744,7 +83409,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 324,
+          "line": 303,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82844,7 +83509,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 111,
+          "line": 128,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82931,7 +83596,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 71,
+          "line": 83,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83305,7 +83970,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 44,
+          "line": 74,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -83759,7 +84424,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 428,
+          "line": 432,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84350,7 +85015,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 446,
+          "line": 436,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84671,7 +85336,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 91,
+          "line": 125,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -84826,26 +85491,6 @@
       ]
     },
     {
-      "key": "react.a6f8e59bafbd2e4b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فقط از سود خالص تحقق‌یافتهٔ قابل‌توزیع معاملات واقعی واجد شرایط",
-      "en": "Of distributable realized net profit of eligible live trades only",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 94,
-          "page": "partners",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.a6f9f658d2f0916c",
       "namespace": "react",
       "area": "Website",
@@ -84925,7 +85570,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 281,
+          "line": 282,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85153,7 +85798,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 123,
+          "line": 119,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85220,14 +85865,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 511,
+          "line": 515,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 174,
+          "line": 177,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -85303,6 +85948,26 @@
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
           "line": 151,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.a7a89d22e3e8c58c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "نمونه‌ای از قانون است، نه پیش‌بینی درآمد.",
+      "en": "An example of the rule, not an income forecast.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 39,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -86211,7 +86876,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 199,
+          "line": 178,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86332,14 +86997,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 98,
+          "line": 100,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 283,
+          "line": 291,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -86788,14 +87453,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 453,
+          "line": 457,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 438,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -86882,7 +87547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 513,
+          "line": 501,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -88195,7 +88860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 116,
+          "line": 133,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88323,7 +88988,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 55,
+          "line": 85,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89139,7 +89804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 365,
+          "line": 359,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -89262,7 +89927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 164,
+          "line": 165,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90010,14 +90675,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 88,
+          "line": 81,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 265,
+          "line": 244,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90165,6 +90830,26 @@
       ]
     },
     {
+      "key": "react.b167154a20add562",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "خریدهای بعدی همان مشتری",
+      "en": "Later purchases by the same customer",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 38,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.b16780d162e32505",
       "namespace": "react",
       "area": "User Dashboard",
@@ -90177,7 +90862,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 286,
+          "line": 295,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 297,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90297,7 +90989,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 397,
+          "line": 401,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -90457,7 +91149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 91,
+          "line": 103,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92060,7 +92752,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 130,
+          "line": 158,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92080,7 +92772,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 454,
+          "line": 444,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92477,7 +93169,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 236,
+          "line": 239,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -92931,8 +93623,8 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 159,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 31,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93040,6 +93732,26 @@
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
           "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.b848a307fd948927",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "لیکوئیدشده",
+      "en": "Liquidated",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 18,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -93186,7 +93898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 35,
+          "line": 65,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93226,7 +93938,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 57,
+          "line": 87,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93286,7 +93998,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 424,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -93328,6 +94040,26 @@
           "component": "apps/web-react/src/features/economy/revenueContent.ts",
           "line": 13,
           "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.b8d5096304406d35",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حساب جدید به کد تو نسبت داده می‌شود.",
+      "en": "The new account is attributed to your code.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 22,
+          "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         }
@@ -93608,7 +94340,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 99,
+          "line": 116,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93976,21 +94708,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 208,
+          "line": 187,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94005,6 +94737,13 @@
         {
           "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
           "line": 110,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 402,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94024,7 +94763,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 418,
+          "line": 422,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94209,6 +94948,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ba6f2762df54bb34",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هزینهٔ اجرا",
+      "en": "Execution costs",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 19,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -94432,7 +95191,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 51,
+          "line": 81,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94752,7 +95511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 55,
+          "line": 85,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95107,7 +95866,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 56,
+          "line": 68,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95274,7 +96033,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Analytics.tsx",
-          "line": 89,
+          "line": 93,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -95589,7 +96348,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 136,
+          "line": 176,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96044,7 +96803,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 127,
+          "line": 166,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96083,8 +96842,15 @@
       "validation": "mapped",
       "locations": [
         {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 177,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 248,
+          "line": 227,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96184,7 +96950,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 459,
+          "line": 449,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -96678,7 +97444,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 33,
+          "line": 45,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96938,7 +97704,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 334,
+          "line": 313,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97299,7 +98065,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 652,
+          "line": 631,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97446,7 +98212,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 40,
+          "line": 52,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97533,7 +98299,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 626,
+          "line": 629,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98322,14 +99088,21 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 117,
+          "line": 111,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 122,
+          "line": 116,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 118,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98350,14 +99123,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 190,
+          "line": 191,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 196,
+          "line": 197,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98505,7 +99278,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 384,
+          "line": 376,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98652,7 +99425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 290,
+          "line": 291,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98852,7 +99625,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 547,
+          "line": 551,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -99016,6 +99789,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 33,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -99036,6 +99816,26 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.c56fb245066781f9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر سفیر تأییدشده یک کد و لینک اختصاصی می‌گیرد.",
+      "en": "Each approved ambassador gets a personal code and link.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 21,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -99240,7 +100040,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 35,
+          "line": 47,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99721,7 +100521,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99988,7 +100788,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 42,
+          "line": 72,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100562,14 +101362,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 290,
+          "line": 269,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 294,
+          "line": 273,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101664,6 +102464,26 @@
       ]
     },
     {
+      "key": "react.cb52790ab94a0f0c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اولین خریدش تأیید می‌شود",
+      "en": "Their first purchase is confirmed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 23,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.cb593edc12e1d8f8",
       "namespace": "react",
       "area": "Website",
@@ -101716,14 +102536,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 87,
+          "line": 80,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 236,
+          "line": 215,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102330,15 +103150,22 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 164,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 276,
+          "line": 251,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 255,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102445,7 +103272,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 237,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -102659,7 +103486,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 193,
+          "line": 196,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -102833,7 +103660,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 35,
+          "line": 65,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103260,7 +104087,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 93,
+          "line": 110,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103411,6 +104238,26 @@
           "page": "objectives",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.cf0dfafc9bfa4e9a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قیمت فعلی",
+      "en": "Current price",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 164,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -103587,14 +104434,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 631,
+          "line": 634,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 82,
+          "line": 83,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -103785,6 +104632,13 @@
           "page": "markets",
           "route": "/:locale/markets",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 16,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
@@ -104369,7 +105223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 79,
+          "line": 112,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104423,9 +105277,29 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 75,
+          "line": 108,
           "page": "partners",
           "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d0c2312920a85dbb",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "مارکت",
+      "en": "Market",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/recordParts.tsx",
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         }
       ]
@@ -104651,7 +105525,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 190,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104731,7 +105605,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 201,
+          "line": 204,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -104858,7 +105732,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 95,
+          "line": 111,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105271,6 +106145,13 @@
           "method": "pick-pipeline"
         },
         {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 184,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
           "line": 550,
           "page": "global",
@@ -105552,7 +106433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 29,
+          "line": 59,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106007,6 +106888,26 @@
       ]
     },
     {
+      "key": "react.d3c1dca065c40cac",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همان لحظه وارد دفترت می‌شود؛ انتقال آن جداگانه ثبت می‌شود.",
+      "en": "It enters your ledger at that moment; the transfer is recorded separately.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 24,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d3c3d87cee0ea0a8",
       "namespace": "react",
       "area": "Website",
@@ -106166,7 +107067,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 242,
+          "line": 221,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106821,7 +107722,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 507,
+          "line": 495,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106954,36 +107855,43 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 125,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 176,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 205,
+          "line": 121,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 211,
+          "line": 184,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 272,
+          "line": 190,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 274,
+          "line": 251,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 253,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107226,6 +108134,26 @@
       ]
     },
     {
+      "key": "react.d60fa0a8466e3e24",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تو مخاطب می‌آوری",
+      "en": "You bring an audience",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 157,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.d615505aaac446a0",
       "namespace": "react",
       "area": "Global Content",
@@ -107345,7 +108273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 331,
+          "line": 310,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107894,7 +108822,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 142,
+          "line": 139,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108250,7 +109178,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 83,
+          "line": 116,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108384,7 +109312,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 172,
+          "line": 173,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108843,7 +109771,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 302,
+          "line": 303,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -108950,7 +109878,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 45,
+          "line": 57,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109325,7 +110253,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 230,
+          "line": 209,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109345,7 +110273,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 147,
+          "line": 150,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -109792,14 +110720,21 @@
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 54,
+          "line": 21,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 94,
+          "line": 66,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/partners/Coach.tsx",
+          "line": 109,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110159,14 +111094,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 608,
+          "line": 587,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 610,
+          "line": 589,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -110667,7 +111602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 256,
+          "line": 257,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -110687,7 +111622,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 201,
+          "line": 180,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111109,6 +112044,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 117,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/status/content.ts",
           "line": 114,
           "page": "status",
@@ -111491,7 +112433,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 86,
+          "line": 120,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112200,14 +113142,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 39,
+          "line": 69,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 45,
+          "line": 75,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112231,6 +113173,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e034f4155b998bc1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰٪ برای تو ثبت می‌شود",
+      "en": "10% is recorded for you",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 24,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -112334,7 +113296,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 107,
+          "line": 141,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112661,7 +113623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 339,
+          "line": 342,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -112815,7 +113777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 34,
+          "line": 64,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -113603,7 +114565,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 514,
+          "line": 502,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114004,7 +114966,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 56,
+          "line": 86,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114264,7 +115226,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 628,
+          "line": 631,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114411,7 +115373,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 322,
+          "line": 301,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114692,7 +115654,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 387,
+          "line": 379,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114731,8 +115693,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 159,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 31,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114879,7 +115841,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 73,
+          "line": 106,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -114903,26 +115865,6 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.e4e0dc187310feee",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "فعالیت عمومی معامله‌گران بزرگ Hyperliquid: معاملات بزرگ، پوزیشن‌های باز کیف‌پول‌های برتر لیدربورد و سوابق آن‌ها. فقط‌خواندنی؛ همهٔ بازارها یا همهٔ نهنگ‌ها را پوشش نمی‌دهد.",
-      "en": "Public Hyperliquid activity from large traders: big trades, the open positions of top leaderboard wallets and their records. Read-only; it does not cover every market or every whale.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 97,
-          "page": "radar",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
         }
       ]
     },
@@ -115623,6 +116565,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e61be4fc2cc58d5a",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "باز شدن",
+      "en": "Opened",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 346,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -116821,6 +117783,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 397,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/pages/Portfolio.tsx",
           "line": 544,
           "page": "global",
@@ -117122,15 +118091,29 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 92,
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 129,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 130,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 122,
+          "line": 85,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 116,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117144,7 +118127,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 191,
+          "line": 192,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -117382,6 +118365,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ea0cbf5c0bf7d6f0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "برآورد از حرکت قیمت، پیش از کارمزدها",
+      "en": "Estimated from the price move, before fees",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 173,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -118134,6 +119137,26 @@
       ]
     },
     {
+      "key": "react.eb9a4c663fa5cde0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کمیسیون تو",
+      "en": "Your commission",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 37,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.eba5e19a0b1de302",
       "namespace": "react",
       "area": "Trading Terminal",
@@ -118166,7 +119189,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 182,
+          "line": 183,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -118600,7 +119623,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 31,
+          "line": 61,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -118761,7 +119784,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 302,
+          "line": 314,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -119469,7 +120492,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 142,
+          "line": 139,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -119587,6 +120610,26 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.ee7bec878eebd897",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مبلغ خالص اولین خرید",
+      "en": "First purchase, net amount",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/partners/Ambassador.tsx",
+          "line": 34,
+          "page": "partners",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -119748,7 +120791,28 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 276,
+          "line": 282,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 284,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 353,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 399,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -119834,8 +120898,8 @@
       "validation": "mapped",
       "locations": [
         {
-          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 65,
+          "component": "apps/web-react/src/features/radar/radarParts.tsx",
+          "line": 11,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -119935,7 +120999,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 251,
+          "line": 252,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -120169,7 +121233,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 287,
+          "line": 266,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -120229,7 +121293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 132,
+          "line": 171,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -120433,6 +121497,33 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.efe40a1302adc555",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "قیمت خروج",
+      "en": "Exit",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 349,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+          "line": 562,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -121347,7 +122438,7 @@
     {
       "key": "react.f16bb73233c61e54",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "Website",
       "owner": "Content editor",
       "fa": "حد سود",
       "en": "Take profit",
@@ -121355,6 +122446,20 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 166,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/radar/BubbleField.tsx",
+          "line": 184,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
           "line": 63,
@@ -121417,7 +122522,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 319,
+          "line": 320,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -121557,7 +122662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 509,
+          "line": 497,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -121978,7 +123083,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 591,
+          "line": 570,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -122432,7 +123537,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 38,
+          "line": 50,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -123001,7 +124106,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 112,
+          "line": 129,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -123776,7 +124881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 109,
+          "line": 126,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -124757,7 +125862,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-          "line": 300,
+          "line": 301,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -126008,7 +127113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-          "line": 104,
+          "line": 138,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -126148,7 +127253,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 660,
+          "line": 663,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -126931,7 +128036,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 642,
+          "line": 645,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -127086,6 +128191,26 @@
       ]
     },
     {
+      "key": "react.fcc443070d439427",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حباب پوزیشن‌ها",
+      "en": "Position bubbles",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+          "line": 78,
+          "page": "radar",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.fcd1e124094f538c",
       "namespace": "react",
       "area": "Global Content",
@@ -127138,7 +128263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
-          "line": 97,
+          "line": 114,
           "page": "partners",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -127158,7 +128283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Journal.tsx",
-          "line": 650,
+          "line": 653,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -127727,7 +128852,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/RadarPage.tsx",
-          "line": 213,
+          "line": 192,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -128397,7 +129522,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-          "line": 213,
+          "line": 216,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -129023,7 +130148,7 @@
     },
     {
       "component": "apps/web-react/src/features/partners/Coach.tsx",
-      "line": 37,
+      "line": 49,
       "page": "partners",
       "route": "/:locale/*",
       "reason": "dynamic-pair",
@@ -129068,6 +130193,22 @@
       "route": "/:locale/checkout; /:locale/:product/purchases",
       "reason": "dynamic-pair",
       "expression": "t(`بدون انتظار؛ ثبات ${c.consistencyPct}٪، ${c.profitableDays} روز سودده (هر روز ≥ ${c.profitableDayPct}٪) و سامانهٔ اخطار`, `No waiting period; ${c.consistencyPct}% consistency, ${c.profitableDays} p"
+    },
+    {
+      "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+      "line": 118,
+      "page": "radar",
+      "route": "/:locale/*",
+      "reason": "literal-jsx-review",
+      "text": "Hyperliquid"
+    },
+    {
+      "component": "apps/web-react/src/features/radar/RadarPage.tsx",
+      "line": 118,
+      "page": "radar",
+      "route": "/:locale/*",
+      "reason": "literal-jsx-review",
+      "text": "Gains"
     },
     {
       "component": "apps/web-react/src/features/rulebook/content.ts",
@@ -129255,7 +130396,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 526,
+      "line": 530,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129263,7 +130404,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 533,
+      "line": 537,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129271,7 +130412,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 645,
+      "line": 648,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129279,7 +130420,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 654,
+      "line": 657,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129287,7 +130428,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-      "line": 218,
+      "line": 219,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129295,7 +130436,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-      "line": 239,
+      "line": 240,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129303,7 +130444,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-      "line": 242,
+      "line": 243,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129311,7 +130452,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-      "line": 233,
+      "line": 236,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -129319,11 +130460,35 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
-      "line": 297,
+      "line": 308,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
       "expression": "t(fa, en)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+      "line": 351,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(`سود تحقق‌یافته · ${unit}`, `Realized PnL · ${unit}`)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+      "line": 352,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(`کارمزد · ${unit}`, `Fees · ${unit}`)"
+    },
+    {
+      "component": "apps/web-react/src/features/terminal/Portfolio.tsx",
+      "line": 400,
+      "page": "terminal",
+      "route": "/:locale/:product/*",
+      "reason": "dynamic-pair",
+      "expression": "t(`مارجین · ${unit}`, `Margin · ${unit}`)"
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalMenu.tsx",
@@ -129570,7 +130735,7 @@
     },
     {
       "component": "apps/web-react/src/features/partners/Ambassador.tsx",
-      "line": 30,
+      "line": 60,
       "page": "partners",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -129666,7 +130831,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Analytics.tsx",
-      "line": 99,
+      "line": 103,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -129706,7 +130871,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/Journal.tsx",
-      "line": 624,
+      "line": 627,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
@@ -129714,7 +130879,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
-      "line": 196,
+      "line": 197,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

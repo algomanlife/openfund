@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
 import express from 'express'
 import { condenseBoard, toMarkets, toAccount, positioning, fillRecord, createRadar, radarRoutes, openfundMarketFor, THRESHOLDS } from '../radar.js'
+import { toGainsPositions, toGainsVariables, withMark } from '../gains-whales.js'
 
 const W1 = '0x' + '1'.repeat(40), W2 = '0x' + '2'.repeat(40)
 const perf = (pnl, vlm = 2e6) => [['day', { pnl: String(pnl), roi: '0.1', vlm: String(vlm) }], ['week', { pnl: String(pnl), roi: '0.1', vlm: String(vlm) }], ['month', { pnl: String(pnl), roi: '0.2', vlm: String(vlm) }], ['allTime', { pnl: String(pnl), roi: '1', vlm: String(vlm) }]]
@@ -125,4 +126,80 @@ test('a Hyperliquid coin links to the Openfund market only when Gains lists it o
   assert.deepEqual(openfundMarketFor('kPEPE', gains), { symbol: 'PEPE/USD', group: 'crypto' })
   assert.equal(openfundMarketFor('XYZ', gains), null)
   assert.equal(openfundMarketFor('NOPE', gains), null)
+})
+
+/* ---------------- Gains positions for the bubbles ---------------- */
+const VARS = { pairs: [{ from: 'BTC', to: 'USD' }, { from: 'USD', to: 'JPY' }, { from: 'TSLA_1', to: 'USD' }],
+  collaterals: [{ collateralIndex: 3, symbol: 'USDC', prices: { collateralPriceUsd: 1 }, collateralConfig: { decimals: 6 } }, { collateralIndex: 2, symbol: 'WETH', prices: { collateralPriceUsd: 2000 }, collateralConfig: { decimals: 18 } }] }
+const open = (trade = {}) => ({ trade: { user: W1, index: '1', pairIndex: '0', leverage: '10000', long: true, isOpen: true, collateralIndex: '3', tradeType: '0', collateralAmount: '5000000000', openPrice: '1000000000000000', tp: '0', sl: '900000000000000', ...trade } })
+
+test('Gains rows become positions in USD, largest first, and unusable rows are dropped', () => {
+  const vars = toGainsVariables(VARS)
+  const rows = toGainsPositions([open(), open({ index: '2', collateralIndex: '2', collateralAmount: '100000000000000000000', pairIndex: '2', long: false }),
+    open({ tradeType: '1' }), open({ tradeType: '2' }), open({ isOpen: false }), open({ collateralIndex: '9' }), open({ pairIndex: '99' }), open({ collateralAmount: 'x' }), open({ user: 'nope' }), null], vars, 'arbitrum')
+  assert.deepEqual(rows.map(r => [r.coin, r.side, r.value, r.margin, r.leverage, r.entry, r.tp, r.sl]), [['TSLA', 'short', 2_000_000, 200_000, 10, 100000, null, 90000], ['BTC', 'long', 50_000, 5000, 10, 100000, null, 90000]])
+  assert.equal(toGainsPositions([open({ pairIndex: '1' })], vars, 'base')[0].coin, 'USD/JPY')
+  assert.throws(() => toGainsVariables({ error: 'down' })); assert.throws(() => toGainsPositions({ error: 'down' }, vars, 'base'))
+})
+
+test('the Gains result follows the mark, and stays unknown without one', () => {
+  const [p] = toGainsPositions([open()], toGainsVariables(VARS), 'arbitrum')
+  const up = withMark(p, 110000)
+  assert.ok(Math.abs(up.upnl - 5000) < 1e-6); assert.ok(Math.abs(up.roe - 1) < 1e-9)
+  assert.ok(Math.abs(withMark({ ...p, side: 'short' }, 110000).upnl + 5000) < 1e-6)
+  assert.deepEqual([withMark(p, null).upnl, withMark(p, undefined).mark, withMark(p, 0).roe], [null, null, null])
+})
+
+const whaleFetch = ({ hyperliquid = true, arbitrum = true, base = true } = {}) => fakeFetch(async (url, init) => {
+  if (url.includes('gains.trade')) {
+    if (!(url.includes('arbitrum') ? arbitrum : base)) throw new Error('down')
+    return url.endsWith('/trading-variables') ? VARS : url.includes('arbitrum') ? [open()] : [open({ user: W2 })]
+  }
+  if (!hyperliquid) throw new Error('down')
+  if (url.includes('leaderboard')) return RAW
+  const body = JSON.parse(init.body)
+  return body.type === 'metaAndAssetCtxs' ? META : body.user === W1 ? STATE(2, 90000) : STATE(-1, 110000)
+})
+async function whalesOver(options, check) {
+  const { impl, calls } = whaleFetch(options)
+  const radar = createRadar({ fetchImpl: impl }), app = express()
+  app.use(radarRoutes({ radar, gainsMarkets: () => new Map([['BTC/USD', { symbol: 'BTC/USD', isOpen: true }]]), marks: () => new Map([['BTC/USD', { mark: 110000 }]]) }))
+  const server = app.listen(0)
+  try { await check(`http://127.0.0.1:${server.address().port}/radar/whales`, calls) } finally { server.close(); radar.close() }
+}
+
+test('/radar/whales lists Hyperliquid and Gains positions together, from one shared read', () => whalesOver({}, async (url, calls) => {
+  const body = await (await fetch(url)).json()
+  await fetch(url)
+  assert.deepEqual(body.sources.map(s => [s.venue, s.state, s.count]), [['hyperliquid', 'ok', 2], ['gains', 'ok', 2]])
+  assert.deepEqual(body.positions.map(p => [p.venue, p.chain, p.value]), [['hyperliquid', null, 200000], ['hyperliquid', null, 100000], ['gains', 'arbitrum', 50000], ['gains', 'base', 50000]])
+  assert.equal(new Set(body.positions.map(p => p.id)).size, 4)
+  assert.ok(body.positions.every(p => p.openfund?.symbol === 'BTC/USD'))
+  assert.ok(Math.abs(body.positions[2].upnl - 5000) < 1e-6)
+  assert.equal(calls.filter(c => c.url.endsWith('/open-trades')).length, 2)
+}))
+
+test('/radar/whales keeps the venue that answers and names the one that does not', async () => {
+  await whalesOver({ hyperliquid: false }, async url => {
+    const body = await (await fetch(url)).json()
+    assert.deepEqual(body.sources.map(s => s.state), ['down', 'ok']); assert.ok(body.positions.every(p => p.venue === 'gains')); assert.ok(Number.isFinite(body.updated))
+  })
+  await whalesOver({ base: false }, async url => {
+    const body = await (await fetch(url)).json()
+    assert.deepEqual(body.sources.map(s => s.state), ['ok', 'partial']); assert.ok(body.positions.some(p => p.venue === 'gains'))
+  })
+  await whalesOver({ hyperliquid: false, arbitrum: false, base: false }, async url => {
+    const r = await fetch(url)
+    assert.equal(r.status, 503); assert.deepEqual(await r.json(), { error: 'radar_unavailable' })
+  })
+})
+
+test('a slow venue does not hold back the other: it is reported as loading', async () => {
+  const { impl } = whaleFetch()
+  const radar = createRadar({ fetchImpl: async (url, init) => { if (!url.includes('gains.trade')) await new Promise(r => setTimeout(r, 120)); return impl(url, init) } })
+  const first = await radar.whales({ waitMs: 40 })
+  assert.deepEqual(first.sources.map(s => s.state), ['loading', 'ok'])
+  await new Promise(r => setTimeout(r, 500))
+  assert.deepEqual((await radar.whales({ waitMs: 40 })).sources.map(s => s.state), ['ok', 'ok'])
+  radar.close()
 })

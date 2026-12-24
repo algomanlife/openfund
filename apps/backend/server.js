@@ -894,7 +894,7 @@ const chainRecorder = new ChainRecorder({ pool })
 app.use(chainRecordRoutes({ pool, recorder: chainRecorder }))
 /* Trade Radar + heatmap: read-only public Hyperliquid data, one shared cache and socket */
 const radar = createRadar()
-app.use(radarRoutes({ radar, gainsMarkets: () => marketData.markets }))
+app.use(radarRoutes({ radar, gainsMarkets: () => marketData.markets, marks: () => marketData.marks }))
 app.use(chartWorkspaceRoutes({ pool, requireAuth, limit }))
 /* Public Contact Us submissions (write-only; operators read via /admin/support or Directus) */
 app.use(supportRoutes({ pool, limit, optionalUser: async req => (await userFromSession(req))?.user_id ?? null }))

@@ -5,6 +5,7 @@ import { api, apiErrorText, csvCell, download, money, profitFactor, route, useRe
 import { Curve, PnlCalendar, RatioGauge } from "./Analytics";
 import { AccountPicker } from "./Accounts";
 import { GainsAnalytics } from "./GainsPortfolio";
+import { BucketBars } from "./recordParts";
 import DirArrow from '../../ui/DirArrow'
 export const JOURNAL_CARD_LABELS = [
   ["Net P&L", "سود خالص"],
@@ -128,7 +129,7 @@ export function JournalAnalytics({
     );
   return (
     <>
-      <div className="of-account-bar of-journal-toolbar">
+      <div className="of-account-bar of-records-bar of-journal-toolbar">
         <AccountPicker />
         <div className="of-tabs of-tabs-segmented of-tabs-small of-segmented" role="group" aria-label={t("بازهٔ زمانی", "Date range")}>
           {["7D", "30D", "90D", "YTD", "All"].map((v) => (
@@ -175,7 +176,7 @@ export function JournalAnalytics({
         </div>
       </div>
       {showFilters && (
-        <div className="of-filters">
+        <div className="of-filters of-record-filters">
           <label>
             {t("نماد", "Instrument")}
             <input className="uk-input"
@@ -362,16 +363,7 @@ export function JournalAnalytics({
                   </p>
                 </section>
               </div>
-              <section className="uk-card uk-card-default uk-card-body of-panel">
-                <h2>{t("عملکرد بر اساس نماد", "Performance by instrument")}</h2>
-                {(buckets.data?.symbol || buckets.data?.bySymbol || []).map(
-                  (b: any, i: number) => (
-                    <p key={i}>
-                      {b.key || b.symbol}: {money(b.netPnl)} {unit}
-                    </p>
-                  ),
-                )}
-              </section>
+              <BucketBars title={t("عملکرد بر اساس نماد", "Performance by instrument")} rows={buckets.data?.symbol || buckets.data?.bySymbol || []} unit={unit} />
             </>
           )}
         </div>

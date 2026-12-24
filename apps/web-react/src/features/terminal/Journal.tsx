@@ -4,12 +4,15 @@ import { useSearchParams } from "react-router-dom";
 import { useSession } from "../../session/useOpenfundSession";
 import { AccessGate } from "./TerminalShell";
 import { useTerminal } from "./TerminalContext";
-import { api, apiErrorText, download, money, useResource } from "./model";
+import { api, apiErrorText, download, useResource } from "./model";
 import { GainsAnalytics } from "./GainsPortfolio";
 import { PnlCalendar } from "./Analytics";
 import { AccountCards, AccountPicker } from "./Accounts";
 import { JournalAnalytics, JOURNAL_CARD_LABELS } from "./JournalAnalytics";
 import ProductPortfolio from "./Portfolio";
+import { SideTag } from "./recordParts";
+import { shortDate, signed as signedMoney, toneOf } from "./dashboardParts";
+import "./records.css";
 /* the trader's own calendar day; toISOString() would give the UTC day */
 export const localDay = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -23,8 +26,8 @@ const empty = () => ({
   tradeId: "",
   version: undefined as number | undefined,
 });
-function JournalEntries({ kind = "" }: { kind?: string }) {
-  const { product, context, t, message } = useTerminal(),
+function JournalEntries({ kind = "", picker = true }: { kind?: string; picker?: boolean }) {
+  const { product, context, t, message, locale } = useTerminal(),
     session = useSession(),
     [params] = useSearchParams(),
     [draft, setDraft] = useState(() => ({
@@ -131,9 +134,9 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
     });
   return (
     <>
-      <div className="of-account-bar">
-        <bdi>{context?.accountRef || "—"}</bdi>
-        <button className="uk-button uk-button-default"
+      <div className="of-account-bar of-records-bar">
+        {picker && <AccountPicker />}
+        <button className="uk-button uk-button-primary"
           disabled={readOnly}
           onClick={() => {
             setDraft({ ...empty(), classification: kind });
@@ -211,9 +214,9 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
             onClick={() => download(name, part, "application/json")}>{name}</button>;
         })}
       </div>}
-      <p>{message("journalImport")}</p>
-      <div className="of-filters">
-        <label>
+      {message("journalImport") && <p className="of-muted">{message("journalImport")}</p>}
+      <div className="of-filters of-record-filters">
+        <label className="is-wide">
           {t(
             "جست‌وجوی متن، تگ یا طبقه‌بندی",
             "Search text, tags or classification",
@@ -280,7 +283,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
           }}
         >
           <h2>{t("یادداشت ژورنال", "Journal entry")}</h2>
-          <label>
+          <label className="is-title">
             {t("عنوان", "Title")}
             <input className="uk-input"
               required
@@ -302,7 +305,7 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
               }
             />
           </label>
-          <label>
+          <label className="is-wide">
             {t("یادداشت خصوصی", "Private notes")}
             <textarea className="uk-textarea"
               aria-label={t("یادداشت خصوصی", "Private notes")}
@@ -345,11 +348,10 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
                 />
               </label>
               {trade.data && (
-                <p>
-                  <bdi>{trade.data.trade.symbol}</bdi> ·{" "}
-                  {trade.data.trade.direction} ·{" "}
-                  <bdi>
-                    {money(trade.data.trade.netPnl)}{" "}
+                <p className="of-record-linked" data-tone={toneOf(trade.data.trade.netPnl)}>
+                  <b><bdi>{trade.data.trade.symbol}</bdi></b> <SideTag side={trade.data.trade.direction} />
+                  <bdi dir="ltr">
+                    {signedMoney(trade.data.trade.netPnl)}{" "}
                     {context?.state?.account?.currency || "USD"}
                   </bdi>
                 </p>
@@ -376,11 +378,14 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
       )}
       <div className="of-journal-list">
         {journal.data?.entries.map((entry: any) => (
-          <article className="uk-card uk-card-default uk-card-body of-panel" key={entry.id}>
-            <time>{entry.date}</time>
-            <h2>{entry.title}</h2>
-            <p className="of-note-body">{entry.body}</p>
-            <div>
+          <article className="uk-card uk-card-default uk-card-body of-panel of-record-note" key={entry.id}>
+            <header>
+              <time dateTime={entry.date}>{shortDate(`${entry.date}T12:00:00`, locale)}</time>
+              {entry.classification && <span className="of-record-kind">{entry.classification}</span>}
+            </header>
+            <h2 dir="auto">{entry.title}</h2>
+            {entry.body && <p className="of-note-body" dir="auto">{entry.body}</p>}
+            {entry.tags.length > 0 && <div className="of-record-tags">
               {entry.tags.map((tag: string) => (
                 <button
                   key={tag}
@@ -390,10 +395,9 @@ function JournalEntries({ kind = "" }: { kind?: string }) {
                   {tag}
                 </button>
               ))}
-            </div>
-            {entry.classification && <p>{entry.classification}</p>}
+            </div>}
             {entry.tradeId && (
-              <p>
+              <p className="of-record-ids">
                 {t("معاملهٔ مرتبط", "Linked trade")}: <bdi>{entry.tradeId}</bdi>
               </p>
             )}
@@ -506,7 +510,7 @@ export default function ProductJournal() {
   };
   if (session.status !== "authenticated") return <AccessGate />;
   return (
-    <div className="of-journal-workspace">
+    <div className="of-journal-workspace of-records">
       <aside className="of-journal-nav">
         <b>{t("ژورنال معاملات", "Trade Journal")}</b>
         <nav className="of-tabs of-tabs-vertical" aria-label="Journal sections">
@@ -542,7 +546,7 @@ export default function ProductJournal() {
         )}
         {params.get("view") === "all" ? (
           <>
-            <AccountPicker />
+            <div className="of-account-bar of-records-bar"><AccountPicker /></div>
             <p>
               {t(
                 "نمای تجمیعی با حفظ تفکیک حساب‌ها؛ موجودی‌های ناشناخته با هم جمع نمی‌شوند.",
@@ -564,7 +568,6 @@ export default function ProductJournal() {
           <JournalSettings />
         ) : (
           <>
-            <AccountPicker />
             {section === "progress" && <JournalAnalytics />}
             {section === "firms" && (
               <p>
@@ -582,7 +585,7 @@ export default function ProductJournal() {
                 )}
               </p>
             )}
-            <JournalEntries key={`${section}:${params.get("date") || ""}:${params.get("trade") || ""}:${params.get("transaction") || ""}`} kind={kinds[section] || ""} />
+            <JournalEntries key={`${section}:${params.get("date") || ""}:${params.get("trade") || ""}:${params.get("transaction") || ""}`} kind={kinds[section] || ""} picker={section !== "progress"} />
           </>
         )}
       </div>
@@ -619,7 +622,7 @@ function JournalSettings() {
   const disabled = readOnly || busy || !current;
   return (
     <section className="uk-card uk-card-default uk-card-body of-panel of-journal-settings">
-      <AccountPicker />
+      <div className="of-account-bar of-records-bar"><AccountPicker /></div>
       <dl className="of-settings-facts">
         <div><dt>{t("مرز روز معاملاتی", "Trading day boundary")}</dt><dd>UTC</dd></div>
         <div><dt>{t("واحد حساب", "Account currency")}</dt><dd>{context?.state?.account?.currency || t("وثیقهٔ بومی پروتکل", "Native protocol collateral")}</dd></div>

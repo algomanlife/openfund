@@ -182,6 +182,7 @@ that carry no UIkit class, because UIkit has no tile equivalent:
 | `mk-card` | Live market tiles |
 | `of-hm-ghead` | Heatmap group heading |
 | `of-hm-tile` | Heatmap tiles |
+| `of-bubble` | Trade Radar position bubbles (each one opens its position) |
 | `of-calendar-day` | Analytics calendar day cells |
 | `mega-tile` | Product menu tiles |
 | `of-daynight` | Day/night artwork switch |

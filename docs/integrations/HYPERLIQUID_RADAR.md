@@ -1,9 +1,9 @@
-# Trade Radar and Market Heatmap (Hyperliquid, read-only)
+# Trade Radar and Market Heatmap (Hyperliquid and Gains, read-only)
 
 Two terminal tabs beside Chart, in both products: **Trade Radar**
 (`/:locale/:product/radar`) and **Market Heatmap** (`/:locale/:product/heatmap`).
-Both are lazy-loaded and read public Hyperliquid data through the Openfund
-backend. They never touch accounts, orders, balances, pricing, evaluation or
+Both are lazy-loaded and read public market data through the Openfund backend:
+Trade Radar from Hyperliquid and, for open positions, Gains. They never touch accounts, orders, balances, pricing, evaluation or
 the trading engine.
 
 Logic adapted from [drkxbt/whales](https://github.com/drkxbt/whales) and
@@ -16,11 +16,12 @@ Logic adapted from [drkxbt/whales](https://github.com/drkxbt/whales) and
 ```mermaid
 flowchart LR
   HL["Hyperliquid public API<br/>info · leaderboard · websocket"] --> R["apps/backend/radar.js<br/>shared cache + one socket"]
+  G["Gains public backends<br/>Arbitrum · Base"] --> R
   R -->|"GET /radar/*"| W1[Viewer 1]
   R -->|"GET /radar/*"| W2[Viewer N]
 ```
 
-Browsers never call Hyperliquid directly. One process-wide cache serves every
+Browsers never call Hyperliquid or Gains directly for this feature. One process-wide cache serves every
 viewer, so upstream load does not grow with the audience.
 
 | Endpoint | Upstream | Cache | Notes |
@@ -28,6 +29,7 @@ viewer, so upstream load does not grow with the audience.
 | `GET /radar/markets` | `metaAndAssetCtxs` | 15 s | Mark, 24h change (`markPx / prevDayPx − 1`), 24h notional volume, open interest in USD, funding, max leverage; `openfund` names the open Gains market for the same base, when one exists |
 | `GET /radar/board?window=` | leaderboard file (~40 MB) | 15 min | Condensed in a short-lived child process (heap capped at 384 MB) so the API process stays near 120 MB; keeps the top 200 per window among accounts with ≥ $100K monthly volume |
 | `GET /radar/positions?window=&top=` | `clearinghouseState` per wallet | 60 s | Top 10/20/30/50 wallets; per-coin long/short traders and value, size-weighted entry, value-weighted leverage, concentration |
+| `GET /radar/whales?window=` | `clearinghouseState` per wallet; Gains `open-trades` and `trading-variables` for Arbitrum and Base | 60 s (Gains pair and collateral data 10 min) | Heaviest open positions of both venues, at most 100 per venue, each with its own share so the larger venue does not hide the other. `sources` states each venue as `ok`, `stale`, `partial`, `loading` or `down`; a venue that needs more than 8 s is `loading` and joins the next answer |
 | `GET /radar/wallet/:address` | `clearinghouseState`, `userFills`, `portfolio` | 30–120 s | Positions, last 100 fills, win/loss record, perp PnL series |
 | `GET /radar/tape?min=&since=&coin=` | websocket `trades` | live | One shared socket for the 30 busiest perps, started on first view and closed after 5 idle minutes; keeps 400 trades ≥ $10K; thresholds $10K, $50K, $100K, $500K, $1M |
 
@@ -39,7 +41,8 @@ and never invents data. All routes are GET and rate-limited (120/min/IP).
 
 ## Coverage limits (shown in the interface)
 
-- Only Hyperliquid perpetuals, not "all crypto markets".
+- Hyperliquid perpetuals and, for open positions, Gains on Arbitrum and Base;
+  not "all crypto markets".
 - Whales are the top wallets of Hyperliquid's public leaderboard, not all large
   traders. The tape covers trades ≥ $10K on the 30 busiest perps.
 - The heatmap is a **market treemap**, not a liquidation or order-book heatmap.
@@ -53,6 +56,22 @@ and never invents data. All routes are GET and rate-limited (120/min/IP).
 GET routes pass the region guard in both regions. If the Iran runtime cannot
 reach Hyperliquid, the endpoints answer 503 and the tabs show the outage state;
 no other function depends on them.
+
+## Position bubbles (2026-12-24)
+
+`gains-whales.js` turns Gains open trades into the same position shape as
+Hyperliquid. Position value is collateral × leverage × collateral price. The PnL
+of a Gains position is an estimate from the price move before fees, labelled as
+such; without a mark price it stays unknown.
+
+The first Trade Radar tab draws each position as a bubble. A click, tap or key
+press opens its details (value, entry, mark, liquidation, leverage, margin,
+wallet). Bubble size follows a compressed scale (value to the power 0.16),
+because the largest Hyperliquid position can be hundreds of times the largest
+Gains one; the page says the areas are not proportional. At most 40 bubbles per
+venue are drawn, 16 on phones. Position on the field carries no meaning. The
+drift can be paused and is off under reduced motion. The layout is in
+`bubbles.ts` with unit tests. The data source is shown as the two venue logos.
 
 ## Interface (2026-11-18 overhaul)
 
@@ -74,6 +93,8 @@ Data, polling and sources are unchanged; only presentation changed.
 ## Tests
 
 `apps/backend/test/radar.test.mjs` (transforms, shared requests, stale fallback,
-tape threshold/de-duplication, 503 behaviour, Openfund market mapping) and
+tape threshold/de-duplication, 503 behaviour, Openfund market mapping, Gains positions and per-venue states) and
 `apps/web-react/test/radar.test.mjs` (treemap maths, routing, read-only
-isolation, honest metric labels, shipped notices).
+isolation, honest metric labels, shipped notices) and `radar-bubbles.test.mjs`
+(bubble sizes and layout). `e2e/test-heatmap-radar.cjs` checks the tabs in a
+browser on fixed data.

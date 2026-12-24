@@ -39,18 +39,22 @@ export function Curve({
         stroke="currentColor"
         opacity=".2"
       />
+      <path className="of-curve-area" d={`M${x(0)},${y(0)} ${points.map((p, i) => `L${x(i)},${y(p.cumNetPnl)}`).join(" ")} L${x(points.length - 1)},${y(0)} Z`} />
       <polyline
+        className="of-curve-line"
+        pathLength={1}
         points={points.map((p, i) => `${x(i)},${y(p.cumNetPnl)}`).join(" ")}
         fill="none"
         stroke="var(--of-mint)"
         strokeWidth="2"
       />
+      {/* a dot per close while they can be told apart; the value stays in its title */}
       {points.map((p, i) => (
         <circle
           key={i}
           cx={x(i)}
           cy={y(p.cumNetPnl)}
-          r="3"
+          r={points.length > 60 ? 1.5 : 3}
           fill="var(--of-mint)"
         >
           <title>
