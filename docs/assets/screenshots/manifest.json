@@ -15105,5 +15105,390 @@
         "state": "Tools Center index; en, light theme, 1440 px."
       }
     ]
+  },
+  "v0160Gallery": {
+    "release": "v0.16.0",
+    "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+    "status": "Official release v0.16.0; captures of the production deployment at the release commit (/version: 0.16.0, 5dd41d3, official true, matched)",
+    "capturedAt": "2026-12-24T13:59:17.000Z",
+    "source": "Production deployment of v0.16.0, read-only, anonymous",
+    "marketData": "Open Oracle composite prices; Trade Radar shows public Hyperliquid trades",
+    "wallet": "Anonymous; no wallet connected",
+    "screenshots": [
+      {
+        "file": "v0.16.0/backstage-sign-in/fa-dark-1440.png",
+        "route": "/",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://backstage.openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:48.543Z",
+        "sha256": "23c35b52060ee9ef9e0ef346837b5beb5cd5fb727b93941ae3b0e6502b49675e",
+        "state": "Backstage sign-in before authentication; no credentials entered; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/challenges/ar-dark-1440.png",
+        "route": "/ar/challenges",
+        "locale": "ar",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:41.398Z",
+        "sha256": "c3e7aaa4d936aa81aa0b451fe6a3216235e5a77d3b3f112ccda2026fdd2e71ca",
+        "state": "Challenges page hero over the solar scene; ar, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/challenges/fa-light-1440.png",
+        "route": "/fa/challenges",
+        "locale": "fa",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:41.887Z",
+        "sha256": "8f8fa0824a47bd9fd6275f0b50bd659d45a11c50175ee2228c5b357d55070adc",
+        "state": "Challenges page hero over the solar scene; fa, light theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/gateway/en-dark-390.png",
+        "route": "/en/home",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:40.639Z",
+        "sha256": "9970485fcc3d2500a735bec6d98bef36f18a4bfa6e71d85645be00cb989f3f59",
+        "state": "Openfund gateway: solar-system hero and the four product tiles; en, dark theme, 390 px."
+      },
+      {
+        "file": "v0.16.0/gateway/fa-dark-1440.png",
+        "route": "/fa/home",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:41.911Z",
+        "sha256": "2a941ff1867581a97ff169169e0e06fb9bed8e91d9e34f6e1424377f6fb48abd",
+        "state": "Openfund gateway: solar-system hero and the four product tiles; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/heatmap/en-dark-1440.png",
+        "route": "/en/prop/heatmap",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:30.797Z",
+        "sha256": "c6843361ad96830742c433300b577a1f89dcc0020de2e51a27fb1e4aae949b67",
+        "state": "Market Heatmap on Open Oracle, grouped by maximum leverage; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/heatmap/en-light-390.png",
+        "route": "/en/prop/heatmap",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:38.195Z",
+        "sha256": "5f0461c62ff897f013e332f8b13a030d939c743b35cb1994b92d69519906832d",
+        "state": "Market Heatmap on Open Oracle, grouped by maximum leverage; en, light theme, 390 px."
+      },
+      {
+        "file": "v0.16.0/learn/fa-dark-1440.png",
+        "route": "/fa/learn",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:40.904Z",
+        "sha256": "1c324c0e21b33f09bc85dcae63e31f6e7999a11adf650709a336f70a4e7058fc",
+        "state": "Learning Center index; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/news-calendar/fa-dark-1440.png",
+        "route": "/fa/news",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:39.537Z",
+        "sha256": "069af07b80ce41299619bc18410ae85bb34c3f9119086cdf9869a173fbca5832",
+        "state": "Economic news calendar with the Forex Factory source line; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/open-bot/en-dark-1440.png",
+        "route": "/en/bots",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:23.052Z",
+        "sha256": "628b9facceb3b4d690e1d5536da164a0a75e4eccf1e40105bbf90351c1e8625e",
+        "state": "Open Bot product page; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/open-chart/en-dark-1440.png",
+        "route": "/en/openchart",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:13.883Z",
+        "sha256": "3db3d052ab7ecfc4d4c88e2d4c8195ef953ce33afca74b3056f47003831a23fb",
+        "state": "Open Chart on Open Oracle data, not signed in; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/open-trade/fa-dark-1440.png",
+        "route": "/fa/trade",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:21.479Z",
+        "sha256": "a7899bddaf37e533689afd45884e5e7adc21ef4efe9039e3d7a1840e054bc26b",
+        "state": "Open Trade product page; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/plans/en-light-1440.png",
+        "route": "/en/challenges#accounts",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:55.227Z",
+        "sha256": "176f1f5f497de575a92cd1262f977fc81eb48172a8331feeaca5254a4cb74cdc",
+        "state": "Challenge plan picker: account sizes, rules and the one-time fee; en, light theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/plans/fa-dark-1440.png",
+        "route": "/fa/challenges#accounts",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:52.994Z",
+        "sha256": "96ac7f5b2db20b9ed5989e8e64c679f4bb8a896963612df981f8df87737210cf",
+        "state": "Challenge plan picker: account sizes, rules and the one-time fee; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/prop-terminal/en-dark-1440.png",
+        "route": "/en/prop/trade",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:09.013Z",
+        "sha256": "50ac02e34c35640152390e478bb1882ae5ffd316e37db39a9a1ee3027d127038",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/prop-terminal/fa-dark-390.png",
+        "route": "/fa/prop/trade",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:10.499Z",
+        "sha256": "b2397e1977b61b14732df8eb0c3aee03b449814596f51bb6438dbc89633886b5",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; fa, dark theme, 390 px."
+      },
+      {
+        "file": "v0.16.0/prop-terminal/fa-light-1440.png",
+        "route": "/fa/prop/trade",
+        "locale": "fa",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:08.083Z",
+        "sha256": "1a43e060ec94de8e3b4b8a33ddfed878232d4d70bcc44eae1130b7f4cf3272f6",
+        "state": "Prop trade workspace: chart, Open Oracle virtual order book, order ticket, settings gear and favorites strip; no account; fa, light theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/radar/fa-dark-1440.png",
+        "route": "/fa/prop/radar",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:59:17.000Z",
+        "sha256": "fd4fda375e01095f4c8c4e136d11d10ecdf2a3144c6f1f072f99eb8369a7592b",
+        "state": "Trade Radar live trades; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/revenue-model/en-light-1440.png",
+        "route": "/en/revenue-model",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:51.116Z",
+        "sha256": "4afed41939005a497eceb47394d0d1328bb3b0da59d9d8fa2bba144bd7a89659",
+        "state": "Redesigned Revenue Model page hero; conceptual drawing, no company figures; en, light theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/revenue-model/fa-dark-1440.png",
+        "route": "/fa/revenue-model",
+        "locale": "fa",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:54:50.798Z",
+        "sha256": "d3877496eed8b2b166050e89ee45b84297ec95a6434bfadbba771078c948cd66",
+        "state": "Redesigned Revenue Model page hero; conceptual drawing, no company figures; fa, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/smart-contracts/en-dark-1440.png",
+        "route": "/en/smart-contracts",
+        "locale": "en",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:31.891Z",
+        "sha256": "9aeac7f4154d2e08ec4aa83bbc296e36d11cdb945eb4f0a2ece5f74919af188f",
+        "state": "Smart contracts page with the network badge and the deployed testnet addresses; en, dark theme, 1440 px."
+      },
+      {
+        "file": "v0.16.0/tools/en-light-1440.png",
+        "route": "/en/tools",
+        "locale": "en",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "sourceSha": "5dd41d336651df5da5ba43cfdfed40dab15c05b0",
+        "runtime": "production deployment https://openfi.cloud of official v0.16.0 (5dd41d3)",
+        "session": "anonymous, production read-only",
+        "renderer": "headless Opera (Chromium, Playwright)",
+        "capturedAt": "2026-12-24T13:55:20.652Z",
+        "sha256": "b286e7176325d6c5b83605a3cde8f833cb03502edc9f85897441b1ff5c0df646",
+        "state": "Tools Center index; en, light theme, 1440 px."
+      }
+    ]
   }
 }
