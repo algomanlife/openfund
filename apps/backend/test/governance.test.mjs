@@ -220,6 +220,20 @@ test('lifecycle: only valid transitions by the right role, history retained, dra
   await assert.rejects(pool.query('UPDATE gov_proposal_history SET note=$1', ['tampered']), /append-only/)
   await assert.rejects(pool.query('DELETE FROM gov_proposal_history'), /append-only/)
 })
+test('a proposal returned to draft can be published again', async () => {
+  const author = await newUser(); const a = await gov.actorFor(author.id)
+  const p = await gov.createProposal(author.id, { title: 'Returned to draft', summary: 'Publish again after a draft return.', description: 'A long enough description for the publication rules.', category: 'documentation', expectedBenefits: 'Clarity', risks: 'None' })
+  await gov.transition(a, p.ofpId, 'discussion')
+  await gov.transition(a, p.ofpId, 'draft')
+  const unchanged = await gov.transition(a, p.ofpId, 'discussion')          /* no edit: reuses revision 1 */
+  assert.equal(unchanged.status, 'discussion'); assert.equal(unchanged.revision, 1)
+  await gov.transition(a, p.ofpId, 'draft')
+  await gov.updateProposal(author.id, p.ofpId, { summary: 'Edited while back in draft.' })
+  const edited = await gov.transition(a, p.ofpId, 'discussion')            /* edit: appends revision 2 */
+  assert.equal(edited.status, 'discussion'); assert.equal(edited.revision, 2)
+  const d = await gov.getProposal(p.ofpId)
+  assert.deepEqual(d.revisions.map((r) => r.revision), [1, 2])
+})
 test('incomplete proposals cannot be submitted; edits are author-only and lock after submission', async () => {
   const author = await newUser(); const other = await newUser(); const a = await gov.actorFor(author.id)
   const p = await gov.createProposal(author.id, { title: 'Needs more detail', summary: 'This proposal lacks detail.', category: 'documentation' })

@@ -243,7 +243,15 @@ export function createGovernance({ pool, clock = () => new Date(), recoverSigner
       assertTransition(p.status, to, proposalRoles(actor, p), null)
       if (to === 'submitted') assertSubmittable(p)
       if (to === 'discussion' && p.status === 'draft') {
-        await c.query('INSERT INTO gov_proposal_revisions (proposal_id, revision, snapshot, created_by) VALUES ($1,$2,$3,$4)', [p.id, p.revision, JSON.stringify(snapshotOf(p)), p.author_id])
+        /* a returned draft keeps its history: reuse the latest snapshot when unchanged, otherwise append max(revision)+1 */
+        const snap = snapshotOf(p)
+        const last = await one(c, 'SELECT revision, snapshot = $2::jsonb AS same FROM gov_proposal_revisions WHERE proposal_id=$1 ORDER BY revision DESC LIMIT 1', [p.id, JSON.stringify(snap)])
+        let rev = last?.same ? last.revision : null
+        if (rev === null) {
+          rev = (await one(c, 'SELECT COALESCE(MAX(revision), 0) + 1 AS next FROM gov_proposal_revisions WHERE proposal_id=$1', [p.id])).next
+          await c.query('INSERT INTO gov_proposal_revisions (proposal_id, revision, snapshot, created_by) VALUES ($1,$2,$3,$4)', [p.id, rev, JSON.stringify(snap), p.author_id])
+        }
+        if (rev !== p.revision) await c.query('UPDATE gov_proposals SET revision=$2 WHERE id=$1', [p.id, rev])
       }
       if (to === 'discussion' && ['submitted', 'under_review'].includes(p.status) && !str(note, 1000, { min: 5 })) throw fail('note_required', 400)
       await setStatus(c, p, to, actor, str(note, 1000))
