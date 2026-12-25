@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { apiFetch, useSession } from '../../session/useOpenfundSession'
 import { dirOf, intlLocale, normalizeLocale, pick } from '../../i18n/locales'
 import '../purchase/purchase.css'
@@ -82,6 +82,8 @@ function UserInbox() {
     challenge_failed: t('چالش شما به دلیل نقض قانون پایان یافت.', 'Your challenge ended after a rule breach.'),
     challenge_expired: t('مهلت چالش شما به پایان رسید.', 'Your challenge expired.'),
     challenge_stage_passed: t('یک مرحله از چالش را قبول شدید.', 'You passed a challenge phase.'),
+    tournament_registered: t('ثبت‌نام شما در مسابقه انجام شد.', 'You are registered for the tournament.'),
+    tournament_started: t('مسابقه شروع شد و حساب شما آماده است.', 'The tournament has started and your account is ready.'),
     purchase_paid: t('پرداخت شما تأیید شد و حساب چالش شما آماده است.', 'Your payment is confirmed and your challenge account is ready.'),
   }
   const statusLabel: Record<string, string> = {
@@ -210,10 +212,11 @@ function UserInbox() {
       </div>
       {notifications && !notifications.length && <p>{t('اعلانی ندارید.', 'You have no notifications.')}</p>}
       <ol>{notifications?.map(item => <li key={item.id} data-unread={item.read_at ? undefined : 'true'}>
-        <strong>{kindLabel[item.kind] ?? item.kind}</strong>{' '}
+        <strong>{kindLabel[item.kind] ?? t('اعلان تازه برای حساب شما.', 'New notification for your account.')}</strong>{' '}
         <time dateTime={item.created_at}>{when(item.created_at)}</time>
         {typeof item.payload.reference === 'string' && <> <button className="uk-button uk-button-text of-profile-plainbtn" type="button"
           onClick={() => void openThread(item.payload.reference as string)}><bdi dir="ltr">{item.payload.reference}</bdi></button></>}
+        {typeof item.payload.tournament === 'string' && <> <Link className="uk-button uk-button-text of-profile-plainbtn" to={`/${locale}/tournament`}>{t('دیدن مسابقه', 'View tournament')}</Link></>}
         {!item.read_at && <>{' '}<span className="of-status pending">{t('جدید', 'New')}</span></>}
       </li>)}</ol>
       {notificationPage?.more && <button type="button" className="uk-button uk-button-default uk-button-small" disabled={paging} onClick={() => void older(false)}>{t('بیشتر', 'More')} · {t('اعلان‌ها', 'Notifications')}</button>}

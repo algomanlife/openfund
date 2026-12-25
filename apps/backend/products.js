@@ -302,8 +302,10 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
         params.push(String(req.query.classification).slice(0,80)); where += ` AND classification=$${params.length}`;
       }
       if (req.query.search) {
-        params.push(`%${String(req.query.search).slice(0, 120)}%`);
-        where += ` AND (title ILIKE $${params.length} OR body ILIKE $${params.length} OR tags::text ILIKE $${params.length} OR classification ILIKE $${params.length})`;
+        /* literal text: % and _ are ordinary characters, not wildcards */
+        params.push(String(req.query.search).slice(0, 120));
+        const has = (column) => `strpos(lower(${column}), lower($${params.length})) > 0`;
+        where += ` AND (${has("title")} OR ${has("body")} OR ${has("classification")} OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(tags) tag WHERE ${has("tag")}))`;
       }
       for (const [key, op] of [
         ["from", ">="],

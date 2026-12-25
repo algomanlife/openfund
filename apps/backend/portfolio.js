@@ -35,6 +35,8 @@ const {
 
 const TZ = process.env.PORTFOLIO_TZ || "UTC";
 const INITIAL_BALANCE = 100000;
+/* the net PnL a trade shows (toRoundTrip), so sorting matches the list */
+const NET_PNL = "(p.realized_pnl - p.open_fee)";
 
 /** Openfund position row → journal-core RoundTrip (stable, id-preserving) */
 export function toRoundTrip(p) {
@@ -309,9 +311,9 @@ export class Portfolio {
     }
     const orderBy =
       sort === "pnl_desc"
-        ? "p.realized_pnl DESC NULLS LAST"
+        ? `(p.status = 'open'), ${NET_PNL} DESC NULLS LAST`
         : sort === "pnl_asc"
-          ? "p.realized_pnl ASC NULLS LAST"
+          ? `(p.status = 'open'), ${NET_PNL} ASC NULLS LAST`
           : sort === "opened_asc"
             ? "p.opened_at ASC"
             : "p.closed_at DESC NULLS LAST, p.opened_at DESC";

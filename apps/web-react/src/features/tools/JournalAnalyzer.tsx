@@ -1,10 +1,18 @@
-import { pick } from '../../i18n/locales'
+import { pick, pickFormat } from '../../i18n/locales'
 import { parseUserNumber } from '../../data/calculators'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { text, number, type Locale } from '../information/content'
 import type { ToolSpec } from '../../cms/contentTypes'
 import type { SiteLibrary } from '../../cms/siteContent'
-import { analyzeJournal, type JournalReport } from '../../data/journalCsv'
+import { analyzeJournal, type JournalReport, type JournalWarning } from '../../data/journalCsv'
+
+export function warningText(w: JournalWarning, locale: Locale): string {
+  switch (w.code) {
+    case 'net_assumed': return pickFormat(locale, 'ستون سود «${column}» پس از کسر کارمزد فرض شده است.', 'The profit column “${column}” is treated as already net of fees.', { column: w.column })
+    case 'row_skipped': return pickFormat(locale, 'سطر ${row}: مقدار سود قابل‌استفاده ندارد.', 'Row ${row}: no usable profit value.', { row: number(w.row, locale) })
+    case 'file_order': return pick(locale, 'تاریخ معاملات ناقص یا مبهم است؛ افت و رشته‌ها به ترتیب سطرهای فایل حساب شده‌اند.', 'Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.')
+  }
+}
 
 /**
  * The journal analyzer: CSV import stays on the device. The file is read with
@@ -121,7 +129,7 @@ export default function JournalAnalyzer({ locale, library }: { tool: ToolSpec; l
         </dl>
         {!('errors' in report) && report.warnings.length > 0 && <div className="journal-warnings">
           <span>{text('Notes', 'نکته‌ها')[locale]}</span>
-          <ul>{report.warnings.slice(0, 6).map((w, i) => <li key={i}>{w}</li>)}</ul>
+          <ul>{report.warnings.slice(0, 6).map((w, i) => <li key={i}>{warningText(w, locale)}</li>)}</ul>
         </div>}
       </> : <div className="tool-empty">
         <i aria-hidden="true">◇</i>

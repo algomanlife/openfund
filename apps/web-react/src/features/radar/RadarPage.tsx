@@ -69,10 +69,13 @@ export default function RadarPage() {
   const [venue, setVenue] = useState('')
   const [walletQuery, setWalletQuery] = useState('')
   const [profile, setProfile] = useState<string | null>(null)
+  const [tapeCoins, setTapeCoins] = useState<string[]>([])
   const markets = usePoll<{ markets: RadarMarket[]; updated: number; stale: boolean }>('/markets', 30_000)
   const coins = useMemo(() => (markets.data?.markets || []).filter(m => (m.dayVolume || 0) > 0).sort((a, b) => (b.dayVolume || 0) - (a.dayVolume || 0)).map(m => m.coin), [markets.data])
   const marketMap = useMemo(() => new Map((markets.data?.markets || []).map(m => [m.coin, m])), [markets.data])
   const walletFilter = walletQuery.trim().toLowerCase()
+  /* the live tape follows the busiest markets only: offer those there (and the symbol already chosen on another tab) */
+  const symbols = tab === 'tape' && tapeCoins.length ? coins.filter(c => c === coin || tapeCoins.includes(c)) : coins
 
   const tabs: [Tab, string][] = [
     ['bubbles', t('حباب پوزیشن‌ها', 'Position bubbles')],
@@ -108,7 +111,7 @@ export default function RadarPage() {
 
     <div className="of-radar-filters">
       <label><span>{t('نماد', 'Symbol')}</span>
-        <select className="uk-select" value={coin} onChange={e => setCoin(e.target.value)}><option value="">{t('همه', 'All')}</option>{coins.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
+        <select className="uk-select" value={coin} onChange={e => setCoin(e.target.value)}><option value="">{t('همه', 'All')}</option>{symbols.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
       {tab === 'tape' && <label><span>{t('حداقل ارزش', 'Minimum value')}</span>
         <select className="uk-select" value={min} onChange={e => setMin(Number(e.target.value))}>{THRESHOLDS.map(v => <option key={v} value={v}>{usd(v)}</option>)}</select></label>}
       {tab !== 'leaderboard' && tab !== 'positioning' && <label><span>{t('جهت', 'Side')}</span>
@@ -124,7 +127,7 @@ export default function RadarPage() {
 
     <section id={`radar-panel-${tab}`} role="tabpanel" aria-labelledby={`radar-tab-${tab}`} className="of-radar-panel">
       {tab === 'bubbles' && <BubbleField window={window} coin={coin} side={side} venue={venue} wallet={walletFilter} onWallet={setProfile} onChart={openChart} sideLabel={sideLabel} />}
-      {tab === 'tape' && <Tape coin={coin} min={min} side={side} wallet={walletFilter} onWallet={setProfile} sideLabel={sideLabel} />}
+      {tab === 'tape' && <Tape coin={coin} min={min} side={side} wallet={walletFilter} onWallet={setProfile} onCoins={setTapeCoins} sideLabel={sideLabel} />}
       {tab === 'positioning' && <Positioning window={window} coin={coin} wallet={walletFilter} marketMap={marketMap} onChart={openChart} onWallet={setProfile} />}
       {tab === 'positions' && <Positions window={window} coin={coin} side={side} venue={venue} wallet={walletFilter} onWallet={setProfile} sideLabel={sideLabel} />}
       {tab === 'leaderboard' && <Leaderboard window={window} wallet={walletFilter} onWallet={setProfile} />}
@@ -141,10 +144,13 @@ function windowLabel(w: Window, t: (fa: string, en: string) => string) {
 
 const tradeId = (tr: Trade) => tr.id
 
-function Tape({ coin, min, side, wallet, onWallet, sideLabel }: { coin: string; min: number; side: string; wallet: string; onWallet: (w: string) => void; sideLabel: (s: string) => string }) {
+function Tape({ coin, min, side, wallet, onWallet, onCoins, sideLabel }: { coin: string; min: number; side: string; wallet: string; onWallet: (w: string) => void; onCoins: (coins: string[]) => void; sideLabel: (s: string) => string }) {
   const { t } = useTerminal()
   const q = new URLSearchParams({ min: String(min), ...(coin ? { coin } : {}) })
   const tape = usePoll<{ state: string; coins: string[]; lastMessageAt: number | null; trades: Trade[] }>(`/tape?${q}`, 3000)
+  const followed = tape.data?.coins, followedKey = followed?.join(' ') || ''
+  useEffect(() => { onCoins(followedKey ? followedKey.split(' ') : []) }, [followedKey, onCoins])
+  const uncovered = !!coin && !!followed?.length && !followed.includes(coin)
   const [notify, setNotify] = useState(false)
   const notified = useRef(new Set<string>()), lastNotice = useRef(0)
   const rows = useMemo(() => {
@@ -179,7 +185,7 @@ function Tape({ coin, min, side, wallet, onWallet, sideLabel }: { coin: string; 
       {notificationsSupported && <button type="button" className="uk-button uk-button-default uk-button-small of-radar-toggle" aria-pressed={notify} onClick={() => void toggle()} disabled={Notification.permission === 'denied'}>
         {Notification.permission === 'denied' ? t('اعلان مرورگر مسدود است', 'Browser notifications blocked') : notify ? t('اعلان‌ها روشن', 'Alerts on') : t('اعلان مرورگر', 'Browser alerts')}</button>}
     </div>
-    {!rows.length ? <Empty loading={tape.loading} error={tape.error}>{tape.data?.state === 'live' ? t('هنوز معامله‌ای با این فیلترها ثبت نشده. معاملات جدید خودکار اضافه می‌شوند.', 'No trades match yet. New trades appear automatically.') : undefined}</Empty> :
+    {!rows.length ? <Empty loading={tape.loading} error={tape.error}>{uncovered ? t('معاملات زندهٔ این نماد پوشش داده نمی‌شود. نماد دیگری انتخاب کنید.', 'The live tape does not cover this symbol. Choose another symbol.') : tape.data?.state === 'live' ? t('هنوز معامله‌ای با این فیلترها ثبت نشده. معاملات جدید خودکار اضافه می‌شوند.', 'No trades match yet. New trades appear automatically.') : undefined}</Empty> :
       <div className="of-radar-table" ref={scroller} tabIndex={0} role="region" aria-label={t('معاملات زنده', 'Live tape')}><table className="uk-table uk-table-divider uk-table-small is-cards">
         <thead><tr><th>{t('زمان', 'Time')}</th><th>{t('نماد', 'Symbol')}</th><th>{t('جهت', 'Side')}</th><th className="r">{t('ارزش', 'Value')}</th><th className="r">{t('قیمت', 'Price')}</th><th>{t('کیف پول', 'Wallet')}</th></tr></thead>
         <tbody>{rows.slice(0, MAX_ROWS).map(tr => { const taker = tr.side === 'buy' ? tr.buyer : tr.seller
@@ -215,6 +221,8 @@ function Positioning({ window, coin, wallet, marketMap, onChart, onWallet }: { w
       <div className="of-radar-table" tabIndex={0} role="region" aria-label={t('موقعیت تجمیعی', 'Aggregated positioning')}><table className="uk-table uk-table-divider uk-table-small">
         <thead><tr><th>{t('نماد', 'Symbol')}</th><th className="r">{t('خرید / فروش', 'Long / short')}</th><th>{t('توزیع', 'Distribution')}</th><th className="r">{t('ارزش خرید', 'Long value')}</th><th className="r">{t('ارزش فروش', 'Short value')}</th><th className="r">{t('میانگین ورود خرید', 'Avg long entry')}</th><th className="r">{t('میانگین ورود فروش', 'Avg short entry')}</th><th className="r">{t('تمرکز', 'Concentration')}</th><th /></tr></thead>
         <tbody>{rows.slice(0, 60).map(r => { const of = marketMap.get(r.coin)?.openfund
+          /* the wallet looked for, else the largest holder */
+          const holder = (wallet && r.holders.find(h => h.wallet.includes(wallet))) || r.holders[0]
           return <tr key={r.coin}>
             <td><b>{r.coin}</b> <span className={`of-radar-chg ${tone(r.change)}`} dir="ltr">{pct(r.change)}</span></td>
             <td className="r" dir="ltr">{r.long.traders} / {r.short.traders}</td>
@@ -223,7 +231,7 @@ function Positioning({ window, coin, wallet, marketMap, onChart, onWallet }: { w
             <td className="r" dir="ltr">{price(r.long.entry)}</td><td className="r" dir="ltr">{price(r.short.entry)}</td>
             <td className="r" dir="ltr">{pct(r.concentration, 1).replace('+', '')}</td>
             <td className="of-radar-actions">
-              {r.holders[0] && <WalletButton wallet={r.holders[0].wallet} name={r.holders[0].name} onWallet={onWallet} />}
+              {holder && <WalletButton wallet={holder.wallet} name={holder.name} onWallet={onWallet} />}
               {of && <button type="button" className="uk-button uk-button-default uk-button-small of-radar-link" onClick={() => onChart(of.symbol)}>{t('چارت', 'Chart')}</button>}
             </td></tr> })}</tbody>
       </table></div>}

@@ -146,6 +146,22 @@ const fx = (mark, side, dir) => (side === 'long') === (dir === 'open') ? mark * 
   const c2notes = (await j('GET', `/portfolio/trades/${first.ofPositionId}`, null, c2)).status
   ok('user B cannot see A\'s notes (404)', c2notes === 404)
 
+  /* sorting by PnL follows the net PnL shown (after the opening fee), open positions last (#616) */
+  {
+    const byGross = (await j('GET', '/portfolio/trades?sort=pnl_desc', null, c1)).data.trades
+    const best = byGross[0], second = byGross[1]
+    /* a fee larger than the gap between the two best trades swaps them */
+    await pool.query('UPDATE trading_positions SET open_fee = open_fee + $2 WHERE id=$1', [best.ofPositionId, best.netPnl - second.netPnl + 1])
+    await inj('50000')
+    const open = await j('POST', '/trading/order', { market: 'BTC/USD', side: 'long', order_type: 'market', margin: 100, leverage: 2 }, c1, { 'Idempotency-Key': 'pf-open-sort' })
+    for (const sort of ['pnl_desc', 'pnl_asc']) {
+      const rows = (await j('GET', `/portfolio/trades?sort=${sort}`, null, c1)).data.trades
+      const nets = rows.slice(0, -1).map(r => r.netPnl), sorted = [...nets].sort((a, b) => sort === 'pnl_asc' ? a - b : b - a)
+      ok(`${sort} follows the shown net PnL`, nets.length === 3 && nets.every((n, i) => n === sorted[i]), JSON.stringify(nets))
+      ok(`${sort} lists the open position last`, rows.at(-1).ofPositionId === open.data?.position?.id, JSON.stringify(rows.map(r => r.status)))
+    }
+  }
+
   /* user B's own portfolio is empty and isolated */
   const ovB = (await j('GET', '/portfolio/overview', null, c2)).data
   ok('user B: own scope only (empty or own fresh account)', !ovB || !ovB.account || ovB.account.totalTrades === 0, JSON.stringify(ovB?.account?.totalTrades))

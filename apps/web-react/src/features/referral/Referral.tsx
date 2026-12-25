@@ -25,20 +25,21 @@ interface ReferralSummary {
   attributedTo: { code: string, at: string, referrer: string } | null
 }
 
-function CopyButton({ value, locale }: { value: string; locale: Locale }) {
-  const [copied, setCopied] = useState(false)
-  const copy = useCallback(() => {
-    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1800) }
-    if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(value).then(done).catch(done)
-    else {
+export function CopyButton({ value, locale }: { value: string; locale: Locale }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const copy = useCallback(async () => {
+    let ok = false
+    try { await navigator.clipboard.writeText(value); ok = true } catch { /* no clipboard, or refused: the older method */
       const area = document.createElement('textarea')
       area.value = value; document.body.appendChild(area); area.select()
-      try { document.execCommand('copy'); done() } catch { /* older browsers */ }
+      try { ok = document.execCommand('copy') } catch { /* not supported */ }
       area.remove()
     }
+    setState(ok ? 'copied' : 'failed')
+    if (ok) setTimeout(() => setState('idle'), 1800)
   }, [value])
-  return <button type="button" className="uk-button uk-button-default uk-button-small referral-copy" onClick={copy}>
-    {copied ? text('Copied ✓', 'کپی شد ✓')[locale] : text('Copy', 'کپی')[locale]}
+  return <button type="button" className="uk-button uk-button-default uk-button-small referral-copy" onClick={() => void copy()}>
+    {state === 'copied' ? text('Copied ✓', 'کپی شد ✓')[locale] : state === 'failed' ? text('Copy failed. Select and copy the text.', 'کپی نشد. متن را انتخاب و کپی کن.')[locale] : text('Copy', 'کپی')[locale]}
   </button>
 }
 

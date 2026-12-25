@@ -131,7 +131,8 @@ export function JournalAnalytics({
     <>
       <div className="of-account-bar of-records-bar of-journal-toolbar">
         <AccountPicker />
-        <div className="of-tabs of-tabs-segmented of-tabs-small of-segmented" role="group" aria-label={t("بازهٔ زمانی", "Date range")}>
+        {/* Perpetual shows the native Gains events, which these controls do not filter or arrange */}
+        {product === "prop" && <><div className="of-tabs of-tabs-segmented of-tabs-small of-segmented" role="group" aria-label={t("بازهٔ زمانی", "Date range")}>
           {["7D", "30D", "90D", "YTD", "All"].map((v) => (
             <button
               key={v}
@@ -173,7 +174,7 @@ export function JournalAnalytics({
               {t("خروجی گزارش CSV", "Export report CSV")}
             </button>
           )}
-        </div>
+        </div></>}
       </div>
       {showFilters && (
         <div className="of-filters of-record-filters">

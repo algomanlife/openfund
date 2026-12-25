@@ -19,8 +19,7 @@ function load(path) {
 }
 
 /** run legacy/chart-workspace.js in a fake terminal iframe */
-function workspace({ user = null, entries = [] } = {}) {
-  const store = new Map()
+function workspace({ user = null, entries = [], store = new Map(), offline = () => false } = {}) {
   const requests = []
   const events = []
   const window = {
@@ -30,13 +29,14 @@ function workspace({ user = null, entries = [] } = {}) {
     addEventListener() {},
     dispatchEvent: e => events.push(e.type),
     fetch: async (url, init = {}) => {
+      if (offline(init.method || 'GET')) throw new TypeError('Failed to fetch')
       requests.push({ url, method: init.method || 'GET', body: init.body ? JSON.parse(init.body) : null, headers: init.headers })
       if ((init.method || 'GET') === 'GET') return { ok: true, status: 200, json: async () => ({ entries }) }
       return { ok: true, status: 200, json: async () => ({ revision: 1 }) }
     },
   }
   window.parent.parent = window.parent
-  const context = vm.createContext({ window, localStorage: window.localStorage, fetch: window.fetch, setTimeout, clearTimeout, AbortController, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail } }, console })
+  const context = vm.createContext({ window, localStorage: window.localStorage, fetch: window.fetch, setTimeout: (...args) => setTimeout(...args).unref() /* the offline retry must not keep the test alive */, clearTimeout, AbortController, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail } }, console })
   context.window = window
   vm.runInContext(read('../public/legacy/chart-workspace.js'), context)
   return { W: window.OpenfundChartWorkspace, store, requests, events }
@@ -70,6 +70,57 @@ test('a signed-in wallet hydrates its tabs and saves each document to its accoun
   assert.equal(put.body.baseRevision, 4, 'optimistic revision from the server copy')
   assert.equal(put.body.data.active, 1)
   assert.equal(W.status, 'synced')
+})
+
+/* #609: a drawing made during an outage, then a reload */
+const drawing = id => ({ drawings: [{ id }] })
+const KEY = 'of-vela-drawings-BTC/USD@user-1'
+async function drawOffline(entries) {
+  const store = new Map()
+  const { W } = workspace({ user: 'user-1', entries, store, offline: method => method === 'PUT' })
+  await W.ready
+  W.setLocal('of-vela-drawings-BTC/USD', JSON.stringify(drawing('offline')))
+  W.saveSymbol('BTC/USD', drawing('offline'))
+  await W.flushAll()
+  assert.equal(W.status, 'offline')
+  return store
+}
+
+test('a drawing the server never received survives a reload and is sent again', async () => {
+  const entries = [{ scope: 'BTC/USD', revision: 3, data: drawing('old') }]
+  const store = await drawOffline(entries)
+  const next = workspace({ user: 'user-1', entries, store })
+  assert.equal(await next.W.ready, 'synced')
+  assert.equal(JSON.parse(store.get(KEY)).drawings[0].id, 'offline', 'the older server copy does not replace it')
+  await next.W.flushAll()
+  const put = next.requests.find(r => r.method === 'PUT')
+  assert.equal(put.body.data.drawings[0].id, 'offline')
+  assert.equal(put.body.baseRevision, 3)
+  /* accepted: the next visit follows the server again */
+  const last = workspace({ user: 'user-1', entries: [{ scope: 'BTC/USD', revision: 9, data: drawing('newer') }], store })
+  await last.W.ready
+  assert.equal(JSON.parse(store.get(KEY)).drawings[0].id, 'newer')
+  await last.W.flushAll()
+  assert.ok(!last.requests.some(r => r.method === 'PUT'), 'nothing left to send')
+})
+
+test('a first drawing with no server copy is sent after a reload, also when that load is offline', async () => {
+  const store = await drawOffline([])
+  let down = true
+  const next = workspace({ user: 'user-1', store, offline: () => down })
+  assert.equal(await next.W.ready, 'offline')
+  down = false
+  await next.W.flushAll()
+  assert.equal(next.requests.find(r => r.method === 'PUT').body.data.drawings[0].id, 'offline')
+})
+
+test('a newer server copy still wins over an unsent drawing', async () => {
+  const store = await drawOffline([{ scope: 'BTC/USD', revision: 3, data: drawing('old') }])
+  const next = workspace({ user: 'user-1', entries: [{ scope: 'BTC/USD', revision: 4, data: drawing('other device') }], store })
+  await next.W.ready
+  assert.equal(JSON.parse(store.get(KEY)).drawings[0].id, 'other device')
+  await next.W.flushAll()
+  assert.ok(!next.requests.some(r => r.method === 'PUT'))
 })
 
 test('document names are validated before anything is stored', () => {

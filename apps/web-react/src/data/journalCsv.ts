@@ -55,8 +55,14 @@ export interface JournalDay {
   trades: number
 }
 
+/** A note about the file, as a code with its values; the page words it in the reader's language. */
+export type JournalWarning =
+  | { code: 'net_assumed'; column: string }
+  | { code: 'row_skipped'; row: number }
+  | { code: 'file_order' }
+
 export type JournalReport =
-  | { ok: true; rows: JournalRow[]; days: JournalDay[]; metrics: JournalMetrics; warnings: string[]; columns: string[] }
+  | { ok: true; rows: JournalRow[]; days: JournalDay[]; metrics: JournalMetrics; warnings: JournalWarning[]; columns: string[] }
   | { ok: false; errors: ToolError[] }
 
 /* ------------------------------- CSV parsing ----------------------------- */
@@ -193,7 +199,7 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   }
 
   const parsed: JournalRow[] = []
-  const warnings: string[] = []
+  const warnings: JournalWarning[] = []
   let skipped = 0
   let assumedNet = false
   const header = (rows[start - 1] || []).map(cell => normalizeHeader(cell))
@@ -225,13 +231,13 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
       if (profitIsGross) pnl -= Math.abs(fees)
       else if (!assumedNet) {
         assumedNet = true
-        warnings.push(`profit column “${(rows[start - 1] || [])[columns.pnl] || ''}” is treated as already net of fees`)
+        warnings.push({ code: 'net_assumed', column: (rows[start - 1] || [])[columns.pnl] || '' })
       }
     }
 
     if (pnl === null) {
       skipped++
-      if (warnings.length < 8) warnings.push(`row ${i + 1}: no usable profit value`)
+      if (warnings.length < 8) warnings.push({ code: 'row_skipped', row: i + 1 })
       continue
     }
     parsed.push({
@@ -246,7 +252,7 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   }
 
   if (!parsed.length) return { ok: false, errors: [{ field: 'csv', code: 'empty' }] }
-  if (parsed.length > 1 && !chronological(parsed)) warnings.push('trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file')
+  if (parsed.length > 1 && !chronological(parsed)) warnings.push({ code: 'file_order' })
   const metrics = summarize(parsed, startingCapital)
   metrics.skipped = skipped
   return { ok: true, rows: parsed, days: byDay(parsed), metrics, warnings, columns: rows[start - 1] || [] }

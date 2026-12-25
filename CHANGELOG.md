@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixes for fifteen reported bugs, by Claude:
+  - **Charts.** Drawings and settings made while the server is unreachable are kept through a reload and sent again; a newer copy from another device still wins ([#609](https://github.com/algomanlife/openfund/issues/609)).
+  - **Trade Radar and Markets.** Long and short trader counts and the wallet filter use every holder, not the eight largest ([#611](https://github.com/algomanlife/openfund/issues/611)); the live tape offers the symbols it follows and says when one is not covered ([#612](https://github.com/algomanlife/openfund/issues/612)); a market found in the site search opens filtered to that market ([#610](https://github.com/algomanlife/openfund/issues/610)).
+  - **Portfolio and Journal.** Sorting by PnL follows the net PnL shown, with open positions last ([#616](https://github.com/algomanlife/openfund/issues/616)); journal search treats `%` and `_` as text ([#617](https://github.com/algomanlife/openfund/issues/617)); a note started from the calendar keeps its section and an open draft keeps its text ([#613](https://github.com/algomanlife/openfund/issues/613)); tags of trade notes split on Persian and Chinese commas ([#614](https://github.com/algomanlife/openfund/issues/614)); section buttons work in the "All accounts" view ([#615](https://github.com/algomanlife/openfund/issues/615)); Perpetual hides controls that had no effect, and its CSV export follows the market filter ([#623](https://github.com/algomanlife/openfund/issues/623)).
+  - **Labs, inbox, referral.** The sale opens on the page when its countdown ends ([#619](https://github.com/algomanlife/openfund/issues/619)); tournament notifications are sentences with a link ([#618](https://github.com/algomanlife/openfund/issues/618)); Copy reports a failure ([#620](https://github.com/algomanlife/openfund/issues/620)).
+  - **Languages.** Notes of the CSV analyzer ([#621](https://github.com/algomanlife/openfund/issues/621)) and the status and error text of account cards ([#622](https://github.com/algomanlife/openfund/issues/622)) follow the page language. The new Arabic, Russian, Chinese, Spanish, French and German strings have not been reviewed by native speakers.
 - README refresh for v0.16.1: release text, feature list, status and 26 gallery captures of the production deployment, with the Trade Radar bubbles and the redesigned Ambassador and Roadmap pages.
 
 ## v0.16.1 — 2026-12-24

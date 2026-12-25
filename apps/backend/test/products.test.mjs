@@ -235,6 +235,16 @@ for (const product of ["prop", "perpetual"]) {
       saved.tags[0] === "breakout" &&
       saved.classification === "trend",
   );
+  /* a search is literal text: % and _ are not wildcards (#617) */
+  {
+    const other = { ...entry, id: randomUUID(), title: "Gained 100% today", body: "path C:\\log a_b", tags: ["risk_1", "x\\y"], classification: "range" };
+    await put(path, other);
+    const found = async (q) => (await get(path + "?search=" + encodeURIComponent(q))).data.entries.map((e) => e.id);
+    for (const [q, hit] of [["100%", true], ["a_b", true], ["C:\\log", true], ["risk_1", true], ["x\\y", true], ["RANGE", true], ["1%0", false], ["aXb", false], ["riskA1", false], ['"', false]])
+      ok(product + " literal search " + q, (await found(q)).join() === (hit ? other.id : ""), JSON.stringify(await found(q)));
+    ok(product + " _ matches only itself", !(await found("_")).includes(id) && !(await found("%")).includes(id));
+    await call(path + "/" + other.id + "?version=1", "DELETE", undefined, a.cookie);
+  }
   ok(
     product + " private journal",
     (await get(path, b.cookie)).data.total === 0,

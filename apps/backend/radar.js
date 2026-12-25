@@ -139,7 +139,8 @@ export function positioning(holdings, markets = new Map()) {
       /** share of all tracked whale notional held in this coin */
       concentration: total > 0 ? notional / total : 0,
       upnl: long.upnl + short.upnl,
-      holders: row.holders.sort((a, b) => b.value - a.value).slice(0, 8).map(h => ({ ...h, entry: finite(h.entry) })),
+      /** every holder (at most the wallets asked for), largest first: the page counts and filters by wallet */
+      holders: row.holders.sort((a, b) => b.value - a.value).map(h => ({ ...h, entry: finite(h.entry) })),
     }
   }).sort((a, b) => b.notional - a.notional)
 }

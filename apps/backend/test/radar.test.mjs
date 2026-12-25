@@ -43,6 +43,15 @@ test('positioning adds up both sides with size-weighted entry and counts a walle
   assert.ok(Math.abs(btc.bias - 2 / 3) < 1e-9); assert.equal(btc.concentration, 1)
 })
 
+test('every holder of a coin is listed, so traders are counted and found in full (#611)', () => {
+  const holdings = Array.from({ length: 30 }, (_, i) => ({ trader: { wallet: `0x${String(i).padStart(40, '0')}`, name: '', rank: i + 1 },
+    positions: [{ coin: 'BTC', side: i < 18 ? 'long' : 'short', size: 1, value: 1000 + i, entry: 100, leverage: 2, upnl: 0, mark: 100 }] }))
+  const [btc] = positioning(holdings)
+  assert.equal(btc.holders.length, 30)
+  assert.equal(btc.holders.filter(h => h.side === 'long').length, btc.long.traders)
+  assert.equal(btc.holders[0].value, 1029, 'largest first')
+})
+
 test('track record ignores closes within a dollar of even', () => {
   const r = fillRecord([{ closedPnl: 100, fee: 1, time: 5 }, { closedPnl: -50, fee: 1, time: 3 }, { closedPnl: 0.5, fee: 0, time: 4 }, { closedPnl: 0, fee: 1, time: 9 }])
   assert.equal(r.wins, 1); assert.equal(r.losses, 1); assert.equal(r.closes, 3); assert.equal(r.winRate, 0.5); assert.equal(r.since, 3)

@@ -20,7 +20,9 @@
      drawings) with optimistic revisions: a stale tab gets 409 and adopts
      the newer server copy instead of overwriting it;
    - keeps working offline / while the database is unavailable: the local
-     cache is written first and failed saves are retried.
+     cache is written first, failed saves are retried, and a scope the
+     server has not accepted yet is remembered, so a reload sends it again
+     instead of replacing it with the older server copy.
    Only chart state passes through here — never keys, signatures or session
    material. Live position overlays are excluded by the callers.
    ============================================================ */
@@ -56,6 +58,17 @@
   const revisions = new Map(Object.entries(parse(getLocal(REV_KEY)) || {}));
   const saveRevs = () => setLocal(REV_KEY, JSON.stringify(Object.fromEntries(revisions)));
   const pending = new Map(), timers = new Map(), lastSent = new Map();
+  /* scopes edited here and not yet accepted by the server. Stored (read and
+     written each time: other tabs share it), because `pending` ends with the page */
+  const UNSENT_KEY = 'of-chart-unsent-' + workspace;
+  const unsentScopes = () => { const v = parse(getLocal(UNSENT_KEY)); return new Set(Array.isArray(v) ? v.filter(s => typeof s === 'string') : []); };
+  function setUnsent(scope, on) {
+    const set = unsentScopes();
+    if (set.has(scope) === on) return;
+    if (on) set.add(scope); else set.delete(scope);
+    setLocal(UNSENT_KEY, set.size ? JSON.stringify([...set]) : null);
+  }
+  const queue = (scope, data) => { pending.set(scope, data); setUnsent(scope, true); };
   let status = identity ? 'hydrating' : 'guest';
 
   const emit = (name, detail) => { try { global.dispatchEvent(new CustomEvent(name, { detail })); } catch (e) {} };
@@ -68,6 +81,25 @@
   function settingsDoc() {
     /* trading: Chart Settings → Trading display preferences (BUY/SELL markers, position labels) */
     return { workspace: getLocal(SETTINGS_KEYS.workspace), config: parse(getLocal(SETTINGS_KEYS.config)), tools: parse(getLocal(SETTINGS_KEYS.tools)), trading: parse(getLocal(SETTINGS_KEYS.trading)) };
+  }
+  const drawingsDoc = doc => ({ drawings: doc.drawings, ...(doc.version != null ? { version: doc.version } : {}) });
+  /* what this identity's local cache holds for a scope, in the shape it is sent */
+  function localData(scope) {
+    if (scope === '*') { const d = settingsDoc(); return d.workspace == null && d.config == null && d.tools == null && d.trading == null ? null : d; }
+    if (DOC_SCOPE_RE.test(scope)) return parse(getLocal(docKey(scope.slice(4))));
+    const doc = SCOPE_RE.test(scope) ? parse(getLocal(drawingsKey(scope))) : null;
+    return doc && Array.isArray(doc.drawings) ? drawingsDoc(doc) : null;
+  }
+  /* edits of an earlier visit that never reached the server: send them again */
+  function resendUnsent() {
+    for (const scope of unsentScopes()) {
+      if (!pending.has(scope)) {
+        const data = localData(scope);
+        if (!data) { setUnsent(scope, false); continue; }
+        pending.set(scope, data);
+      }
+      schedule(scope);
+    }
   }
   /* write one server entry into this identity's local cache */
   function adopt(entry) {
@@ -85,6 +117,7 @@
     }
     if (Number.isInteger(entry.revision)) { revisions.set(entry.scope, entry.revision); saveRevs(); }
     lastSent.set(entry.scope, JSON.stringify(entry.data));
+    if (!pending.has(entry.scope)) setUnsent(entry.scope, false);
   }
 
   /* one-time continuity for drawings saved before per-wallet storage
@@ -96,8 +129,9 @@
     if (rawGet(LEGACY_FLAG)) return;
     rawSet(LEGACY_FLAG, '1');
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
+      /* the keys are listed first: the loop writes to the same storage */
+      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i));
+      for (const k of keys) {
         if (!k || k.includes('@')) continue;
         const isDrawings = k.startsWith('of-vela-drawings-');
         if (!isDrawings && !Object.values(SETTINGS_KEYS).includes(k)) continue;
@@ -116,7 +150,13 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const body = await res.json();
       const entries = Array.isArray(body && body.entries) ? body.entries : [];
-      entries.forEach(adopt);
+      /* the server copy wins, except where this browser holds unsent edits
+         made on top of that same revision */
+      const unsent = unsentScopes();
+      entries.forEach(entry => {
+        if (entry && unsent.has(entry.scope) && entry.revision === revisions.get(entry.scope) && localData(entry.scope)) return;
+        adopt(entry);
+      });
       const localEmpty = getLocal(SETTINGS_KEYS.workspace) == null;
       if (!entries.length && localEmpty) adoptLegacyOnce();
       status = 'synced';
@@ -125,7 +165,9 @@
          local cache; saves queue and retry */
       status = 'offline';
     } finally { clearTimeout(timer); }
-    return status;
+    const hydrated = status;
+    resendUnsent();
+    return hydrated;
   })();
 
   function schedule(scope) {
@@ -135,14 +177,14 @@
   }
   function saveSymbol(sym, doc) {
     if (!identity || !SCOPE_RE.test(String(sym || '')) || !doc || !Array.isArray(doc.drawings)) return;
-    pending.set(sym, { drawings: doc.drawings, ...(doc.version != null ? { version: doc.version } : {}) });
+    queue(sym, drawingsDoc(doc));
     schedule(sym);
   }
   function saveSettings() {
     if (!identity) return;
     const d = settingsDoc();
     if (d.workspace == null && d.config == null && d.tools == null && d.trading == null) return;
-    pending.set('*', d);
+    queue('*', d);
     schedule('*');
   }
   /* one request per scope at a time: a second edit waits for the first
@@ -163,7 +205,7 @@
     const data = pending.get(scope);
     if (!data) return;
     const json = JSON.stringify(data);
-    if (lastSent.get(scope) === json) { pending.delete(scope); return; }
+    if (lastSent.get(scope) === json) { pending.delete(scope); setUnsent(scope, false); return; }
     pending.delete(scope);
     try {
       await ready;
@@ -172,6 +214,7 @@
       if (res.ok) {
         const out = await res.json();
         revisions.set(scope, out.revision); saveRevs(); lastSent.set(scope, json); setStatus('synced');
+        if (!pending.has(scope)) setUnsent(scope, false);
         return;
       }
       if (res.status === 409 && (await res.clone().json().catch(() => ({}))).error === 'identity_mismatch') return;
@@ -204,7 +247,7 @@
     const json = JSON.stringify(data);
     if (!identity) { guestDocs.set(name, json); return true; }
     setLocal(docKey(name), json);
-    pending.set('doc:' + name, data);
+    queue('doc:' + name, data);
     schedule('doc:' + name);
     return true;
   }

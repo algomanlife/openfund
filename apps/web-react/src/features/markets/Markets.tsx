@@ -1,6 +1,6 @@
 import { intlLocale, pickFormat } from '../../i18n/locales'
 import { useEffect, useMemo, useState, useId } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
 import { number, text } from '../information/content'
 import { MarketIcon, FEATURED_BASES } from './MarketIcon'
@@ -26,7 +26,10 @@ export default function Markets() {
   const navigate = useNavigate()
   const { markets, prices, stream, loaded, failed, lastUpdate, source } = useGainsMarkets()
   const [category, setCategory] = useState<CategoryKey | 'all'>('all')
-  const [query, setQuery] = useState('')
+  /* a site-search result links here as ?symbol=BTC/USD, also while this page is open */
+  const [params] = useSearchParams()
+  const linked = params.get('symbol')?.trim().slice(0, 24) || ''
+  const [query, setQuery] = useState(linked)
   const [limit, setLimit] = useState(PAGE_STEP)
   const [meta, setMeta] = useState<CmsPageMeta | null>(null)
   /* editorial hero copy from Directus (catalog and prices from Open Oracle) */
@@ -36,6 +39,10 @@ export default function Markets() {
     return () => { alive = false }
   }, [])
   const searchId = useId()
+  useEffect(() => {
+    if (!linked) return
+    setQuery(linked); setCategory('all'); setLimit(PAGE_STEP)
+  }, [linked])
 
   /* This page owns a script runtime (the shared Gains adapter). Follow the
      legacy-page teardown contract: leaving reloads the browser so the

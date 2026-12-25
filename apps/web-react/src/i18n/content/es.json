@@ -5949,5 +5949,17 @@
   "Try it with a number": "Pruébalo con una cifra",
   "You bring an audience": "Tú aportas la audiencia",
   "You bring experience": "Tú aportas la experiencia",
-  "Your commission": "Tu comisión"
+  "Your commission": "Tu comisión",
+  "Copy failed. Select and copy the text.": "No se pudo copiar. Selecciona el texto y cópialo.",
+  "New notification for your account.": "Nueva notificación para tu cuenta.",
+  "Row ${row}: no usable profit value.": "Fila ${row}: sin un valor de ganancia utilizable.",
+  "The account list could not be loaded. It is tried again automatically.": "No se pudo cargar la lista de cuentas. Se reintenta automáticamente.",
+  "The live tape does not cover this symbol. Choose another symbol.": "La cinta en vivo no cubre este símbolo. Elige otro.",
+  "The profit column “${column}” is treated as already net of fees.": "La columna de ganancia «${column}» se considera ya neta de comisiones.",
+  "The tournament has started and your account is ready.": "El torneo ha comenzado y tu cuenta está lista.",
+  "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Faltan fechas de operaciones o son ambiguas, así que la caída y las rachas siguen el orden del archivo.",
+  "Trading is closed; the history stays available.": "La operativa está cerrada; el historial sigue disponible.",
+  "View tournament": "Ver torneo",
+  "You are registered for the tournament.": "Estás inscrito en el torneo.",
+  "Your challenge is ready. Start it to begin the evaluation.": "Tu desafío está listo. Inícialo para empezar la evaluación."
 }

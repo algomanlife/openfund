@@ -308,7 +308,7 @@ test('a gross pnl column subtracts fees; a plain pnl column stays net with a war
   close(gross.metrics.netPnl, 98)
   const net = analyzeJournal('date,pnl,fees\n2026-01-02,100,2\n', 0)
   close(net.metrics.netPnl, 100)
-  assert.ok(net.warnings.length >= 1)
+  assert.deepEqual(net.warnings, [{ code: 'net_assumed', column: 'pnl' }])
 })
 test('profit can be derived from entry, exit and side when no pnl column exists', () => {
   const long = analyzeJournal('date,symbol,side,qty,entry,exit,fees\n2026-01-02,BTC,long,0.05,60000,63000,2\n', 0)
@@ -320,7 +320,7 @@ test('unparsable rows are counted and reported, never dropped silently', () => {
   const report = analyzeJournal('date,pnl\n2026-01-02,100\n2026-01-03,???\n2026-01-04,50\n', 0)
   assert.equal(report.ok, true)
   assert.equal(report.metrics.skipped, 1)
-  assert.ok(report.warnings.some(w => w.includes('row 3')))
+  assert.ok(report.warnings.some(w => w.code === 'row_skipped' && w.row === 3))
 })
 test('empty or header-only input is an explicit error', () => {
   assert.equal(analyzeJournal('').ok, false)
@@ -618,7 +618,7 @@ test('drawdown and streaks follow the trade dates, not the order of the file', (
   assert.equal(run(['13/01/2026,50', '03/01/2026,-30', '02/01/2026,-60', '01/01/2026,100']).metrics.maxDrawdownPct, 45)
   assert.equal(run(['2026.01.04 9:05,50', '2026.01.03 10:00,-30', '2026.01.02 10:00,-60', '2026.01.01 10:00,100']).metrics.maxDrawdownPct, 45)
   /* ambiguous or missing dates keep the file order and say so */
-  assert.match(run(['01/02/2026,5', '03/04/2026,-5']).warnings.join(), /ambiguous/)
+  assert.deepEqual(run(['01/02/2026,5', '03/04/2026,-5']).warnings, [{ code: 'file_order' }])
 })
 
 test('European amounts are read, and settle how 1.234 reads in the same file', () => {

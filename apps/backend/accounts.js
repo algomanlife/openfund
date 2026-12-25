@@ -101,6 +101,8 @@ export async function accountDirectory(pool, engine, user) {
       lastActivity,
       source: "openfund_challenge_simulation",
       readOnly: !tradable,
+      /* the page shows the code in the reader's language; the sentence stays for older clients */
+      unavailableCode: tradable || c.status === 'started' ? null : c.status === 'created' ? 'challenge_not_started' : 'challenge_closed',
       unavailableReason: tradable
         ? null
         : c.status === 'created'

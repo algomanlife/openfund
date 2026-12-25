@@ -1,3 +1,4 @@
+import { parseTags } from "../../data/tags";
 import { journalParts, journalFileLimit } from "../../data/journalBackup";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -102,10 +103,7 @@ function JournalEntries({ kind = "", picker = true }: { kind?: string; picker?: 
         method: "PUT",
         body: JSON.stringify({
           ...draft,
-          tags: draft.tags
-            .split(/[,،]/)
-            .map((x) => x.trim())
-            .filter(Boolean),
+          tags: parseTags(draft.tags),
           tradeId: draft.tradeId || null,
         }),
       });
@@ -267,7 +265,11 @@ function JournalEntries({ kind = "", picker = true }: { kind?: string; picker?: 
             onDate={(date) => {
               setFilter((x) => ({ ...x, from: date, to: date }));
               setPage(0);
-              setDraft({ ...empty(), date });
+              /* unsaved work is never dropped: a new note keeps its text and moves to
+                 the chosen day; a saved note being edited stays as it is */
+              setDraft((x) => !editing || !(x.version || x.title || x.body || x.tags || x.tradeId)
+                ? { ...empty(), classification: kind, date }
+                : x.version ? x : { ...x, date });
               setEditing(true);
             }}
           />
@@ -521,6 +523,7 @@ export default function ProductJournal() {
               onClick={() => {
                 const next = new URLSearchParams(params);
                 next.set("section", id);
+                next.delete("view");
                 next.delete("trade");
                 next.delete("transaction");
                 setParams(next);
