@@ -5633,5 +5633,17 @@
   "Try it with a number": "جرّبها برقم",
   "You bring an audience": "أنت تجلب الجمهور",
   "You bring experience": "أنت تجلب الخبرة",
-  "Your commission": "عمولتك"
+  "Your commission": "عمولتك",
+  "Copy failed. Select and copy the text.": "تعذّر النسخ. حدّد النص وانسخه.",
+  "New notification for your account.": "إشعار جديد لحسابك.",
+  "Row ${row}: no usable profit value.": "الصف ${row}: لا توجد قيمة ربح صالحة.",
+  "The account list could not be loaded. It is tried again automatically.": "تعذّر تحميل قائمة الحسابات. ستُعاد المحاولة تلقائيًا.",
+  "The live tape does not cover this symbol. Choose another symbol.": "لا تغطي الصفقات المباشرة هذا الرمز. اختر رمزًا آخر.",
+  "The profit column “${column}” is treated as already net of fees.": "يُعامل عمود الربح «${column}» على أنه صافٍ بعد الرسوم.",
+  "The tournament has started and your account is ready.": "بدأت المسابقة وحسابك جاهز.",
+  "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "تواريخ الصفقات ناقصة أو ملتبسة، لذلك يتبع حساب التراجع والسلاسل ترتيب الملف.",
+  "Trading is closed; the history stays available.": "التداول مغلق ويبقى السجل متاحًا.",
+  "View tournament": "عرض المسابقة",
+  "You are registered for the tournament.": "تم تسجيلك في المسابقة.",
+  "Your challenge is ready. Start it to begin the evaluation.": "التحدي جاهز. ابدأه لبدء التقييم."
 }

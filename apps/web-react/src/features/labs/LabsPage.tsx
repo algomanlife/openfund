@@ -1,5 +1,5 @@
 import { planDisplayName } from '../../data/planNames'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { useInformationLocale } from '../information/InformationShell'
 import { text, tx } from '../information/content'
@@ -83,13 +83,20 @@ export default function LabsPage() {
   const nf = (n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(intlLocale(locale), o).format(n)
   const [data, setData] = useState<LabsData | null | 'error'>(null)
   const [skew, setSkew] = useState(0)
-  useEffect(() => {
+  /* a failed refresh keeps the drops already on the page; a late answer never replaces a newer one */
+  const latest = useRef(0)
+  const load = useCallback(() => {
+    const request = ++latest.current
+    const failed = () => { if (request === latest.current) setData(prev => (prev && prev !== 'error' ? prev : 'error')) }
     void apiFetch('/labs').then(r => {
-      if (!r.ok || !r.data) { setData('error'); return }
+      if (request !== latest.current) return
+      if (!r.ok || !r.data) { failed(); return }
       setData(r.data); setLabsStatus(r.data.current?.find((d: Drop) => d.status === 'open')?.number ?? null)
       setSkew(Date.parse(r.data.serverTime) - Date.now())
-    }).catch(() => setData('error'))
+    }).catch(failed)
   }, [])
+  useEffect(() => { load(); return () => { latest.current++ } }, [load])
+  useDropRefresh(data && data !== 'error' ? data.current : NO_DROPS, skew, load)
   const [heroRef, heroLive] = useLive<HTMLDivElement>()
   const drops = data && data !== 'error' ? data : null
   const active = drops?.current[0] ?? null
@@ -120,7 +127,7 @@ export default function LabsPage() {
         <h2 id="lb-drop">{t(c.none)}</h2>
         <p>{t(c.noneBody)}</p>
       </div>}
-      {drops && active && <ActiveDrop drop={active} reference={drops.reference} skew={skew} locale={locale} t={t} f={f} nf={nf} planName={planName} />}
+      {drops && active && <ActiveDrop key={active.slug} drop={active} reference={drops.reference} skew={skew} locale={locale} t={t} f={f} nf={nf} planName={planName} />}
       {drops && drops.current.length > 1 && <div className="lb-upcoming">
         <h3>{t(c.upcoming)}</h3>
         <ul>{drops.current.slice(1).map(d => <li key={d.slug}><b>{f(c.drop, { n: nf(d.number) })}</b> · {planName(d.name)} · {statusLabel(d.status, t)}</li>)}</ul>
@@ -247,6 +254,31 @@ function Gauge({ label, value, values, lowerIsTighter, pct, t, f }: { label: str
     </div>
     <small>{f(c.standard, { range: lo === hi ? pct(lo) : `${pct(lo)}–${pct(hi)}` })}</small>
   </li>
+}
+
+const NO_DROPS: Drop[] = []
+/* The page follows the sale without a reload: it asks again just after a drop
+   opens or ends (a random delay spreads the visitors, and a few retries cover a
+   server that has not switched yet), when the tab is shown again, and once a
+   minute while a drop is listed, because its stock moves. */
+function useDropRefresh(drops: Drop[], skew: number, load: () => void) {
+  const change = Math.min(...drops.map(d => Date.parse(d.status === 'coming_soon' ? d.saleStartsAt : d.status === 'open' && d.saleEndsAt ? d.saleEndsAt : '')).filter(Number.isFinite))
+  useEffect(() => {
+    if (!Number.isFinite(change)) return
+    const due = change - (Date.now() + skew)
+    if (due < -60_000) return /* long past: the minute refresh is enough */
+    const spread = 300 + Math.random() * 1200
+    /* setTimeout holds at most about 24 days; a later change is met by a later refresh */
+    const timers = [0, 5000, 15_000].map(d => Math.max(0, due) + spread + d).filter(ms => ms < 2 ** 31).map(ms => setTimeout(load, ms))
+    return () => timers.forEach(clearTimeout)
+  }, [change, load]) // eslint-disable-line react-hooks/exhaustive-deps -- a small skew change must not restart the retries
+  const listed = drops.some(d => d.status === 'open' || d.status === 'coming_soon')
+  useEffect(() => {
+    const visible = () => { if (document.visibilityState === 'visible') load() }
+    document.addEventListener('visibilitychange', visible)
+    const timer = listed ? setInterval(visible, 60_000) : undefined
+    return () => { document.removeEventListener('visibilitychange', visible); clearInterval(timer) }
+  }, [listed, load])
 }
 
 /* a server-aligned clock (text only, no animation): every second while a

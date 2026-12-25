@@ -190,6 +190,8 @@ await inject(MKT, 50000)
   const cEntry = dir.find(a => a.id === ch.id)
   ok('account directory lists the challenge as tradable', cEntry && cEntry.readOnly === false && cEntry.tradingAccountId === started.demo_account_id && cEntry.source === 'openfund_challenge_simulation')
 
+  ok('a tradable challenge has no unavailable code (#622)', cEntry?.unavailableCode === null)
+
   /* ownership isolation */
   const cookie2 = await login(w2)
   const foreignOrder = await order(cookie2, started.demo_account_id, { market: MKT, side: 'long', margin: 100, leverage: 1 })

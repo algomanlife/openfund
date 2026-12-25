@@ -5633,5 +5633,17 @@
   "Try it with a number": "用数字试一试",
   "You bring an audience": "你带来受众",
   "You bring experience": "你带来经验",
-  "Your commission": "你的佣金"
+  "Your commission": "你的佣金",
+  "Copy failed. Select and copy the text.": "复制失败。请选中文本后复制。",
+  "New notification for your account.": "您的账户有新通知。",
+  "Row ${row}: no usable profit value.": "第 ${row} 行：没有可用的盈亏数值。",
+  "The account list could not be loaded. It is tried again automatically.": "无法加载账户列表，系统会自动重试。",
+  "The live tape does not cover this symbol. Choose another symbol.": "实时成交不涵盖该品种，请选择其他品种。",
+  "The profit column “${column}” is treated as already net of fees.": "盈亏列“${column}”按已扣除手续费处理。",
+  "The tournament has started and your account is ready.": "比赛已开始，您的账户已准备就绪。",
+  "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "交易日期缺失或有歧义，因此回撤和连续盈亏按文件顺序计算。",
+  "Trading is closed; the history stays available.": "交易已关闭，历史记录仍可查看。",
+  "View tournament": "查看比赛",
+  "You are registered for the tournament.": "您已报名参加比赛。",
+  "Your challenge is ready. Start it to begin the evaluation.": "您的挑战已准备就绪。启动后即开始评估。"
 }

@@ -5633,5 +5633,17 @@
   "Try it with a number": "Попробуйте на примере суммы",
   "You bring an audience": "Вы приводите аудиторию",
   "You bring experience": "Вы приносите опыт",
-  "Your commission": "Ваша комиссия"
+  "Your commission": "Ваша комиссия",
+  "Copy failed. Select and copy the text.": "Не удалось скопировать. Выделите и скопируйте текст.",
+  "New notification for your account.": "Новое уведомление для вашего счёта.",
+  "Row ${row}: no usable profit value.": "Строка ${row}: нет пригодного значения прибыли.",
+  "The account list could not be loaded. It is tried again automatically.": "Не удалось загрузить список счетов. Попытка повторится автоматически.",
+  "The live tape does not cover this symbol. Choose another symbol.": "Лента сделок не охватывает этот инструмент. Выберите другой.",
+  "The profit column “${column}” is treated as already net of fees.": "Столбец прибыли «${column}» считается уже очищенным от комиссий.",
+  "The tournament has started and your account is ready.": "Турнир начался, ваш счёт готов.",
+  "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Даты сделок отсутствуют или неоднозначны, поэтому просадка и серии считаются в порядке строк файла.",
+  "Trading is closed; the history stays available.": "Торговля закрыта; история остаётся доступной.",
+  "View tournament": "Открыть турнир",
+  "You are registered for the tournament.": "Вы зарегистрированы на турнир.",
+  "Your challenge is ready. Start it to begin the evaluation.": "Испытание готово. Запустите его, чтобы начать оценку."
 }

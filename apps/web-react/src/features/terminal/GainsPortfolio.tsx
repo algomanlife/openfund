@@ -108,12 +108,15 @@ export default function GainsPortfolio() {
     ),
     data = useResource("perpetual", `/gains?${params}`, revision, true);
   const s = data.data,
+    /* one filtered list for the table, the empty message and the export;
+       the history arrives filtered by the server */
+    needle = query.market.trim().toLowerCase(),
     rows =
-      tab === "positions"
-        ? s?.positions
-        : tab === "orders"
-          ? s?.orders
-          : s?.history;
+      tab === "history" || tab === "performance"
+        ? s?.history
+        : (tab === "positions" ? s?.positions : s?.orders)?.filter(
+            (r: any) => r.market.toLowerCase().includes(needle),
+          );
   const change = (k: string, v: string) => {
     setQuery((x) => ({ ...x, [k]: v }));
     setCursor("");
@@ -276,12 +279,7 @@ export default function GainsPortfolio() {
           </thead>
           <tbody>
             {rows
-              ?.filter(
-                (r: any) =>
-                  tab === "history" ||
-                  r.market.toLowerCase().includes(query.market.toLowerCase()),
-              )
-              .map((r: any) => (
+              ?.map((r: any) => (
                 <tr key={r.id || r.key}>
                   {tab === "history" ? (
                     <>

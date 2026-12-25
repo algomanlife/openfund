@@ -5949,5 +5949,17 @@
   "Try it with a number": "Probiere es mit einer Zahl",
   "You bring an audience": "Du bringst ein Publikum mit",
   "You bring experience": "Du bringst Erfahrung mit",
-  "Your commission": "Deine Provision"
+  "Your commission": "Deine Provision",
+  "Copy failed. Select and copy the text.": "Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text.",
+  "New notification for your account.": "Neue Benachrichtigung für Ihr Konto.",
+  "Row ${row}: no usable profit value.": "Zeile ${row}: kein verwertbarer Gewinnwert.",
+  "The account list could not be loaded. It is tried again automatically.": "Die Kontoliste konnte nicht geladen werden. Es wird automatisch erneut versucht.",
+  "The live tape does not cover this symbol. Choose another symbol.": "Das Live-Tape deckt dieses Symbol nicht ab. Wählen Sie ein anderes.",
+  "The profit column “${column}” is treated as already net of fees.": "Die Gewinnspalte „${column}“ gilt als bereits um Gebühren bereinigt.",
+  "The tournament has started and your account is ready.": "Das Turnier hat begonnen und Ihr Konto ist bereit.",
+  "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Handelsdaten fehlen oder sind mehrdeutig, daher folgen Drawdown und Serien der Reihenfolge der Datei.",
+  "Trading is closed; the history stays available.": "Der Handel ist geschlossen; der Verlauf bleibt verfügbar.",
+  "View tournament": "Turnier ansehen",
+  "You are registered for the tournament.": "Sie sind für das Turnier registriert.",
+  "Your challenge is ready. Start it to begin the evaluation.": "Ihre Challenge ist bereit. Starten Sie sie, um die Bewertung zu beginnen."
 }

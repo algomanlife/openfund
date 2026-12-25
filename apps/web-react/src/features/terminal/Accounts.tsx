@@ -61,24 +61,28 @@ export function useAccounts() {
 export function AccountPicker() {
   const { locale, product, context, t } = useTerminal(),
     { accounts } = useAccounts(),
-    navigate = useNavigate();
+    navigate = useNavigate(),
+    [params] = useSearchParams();
+  /* the open Journal section stays open when the account changes */
+  const section = params.get("section"),
+    keep = section ? `&section=${encodeURIComponent(section)}` : "";
   return (
     <label className="of-records-account">
       <span>{t("حساب", "Account")}</span>
       <select className="uk-select"
         aria-label="Journal account"
         value={
-          new URLSearchParams(location.search).get("view") === "all"
+          params.get("view") === "all"
             ? "__all__"
             : context?.accountRef || ""
         }
         onChange={(e) => {
           const a = accounts.find((a) => a.id === e.target.value);
           if (e.target.value === "__all__")
-            navigate(`/${locale}/${product}/journal?view=all`);
+            navigate(`/${locale}/${product}/journal?view=all${keep}`);
           else if (a)
             navigate(
-              `/${locale}/${a.product}/journal?account=${encodeURIComponent(a.id)}`,
+              `/${locale}/${a.product}/journal?account=${encodeURIComponent(a.id)}${keep}`,
             );
         }}
       >
@@ -112,6 +116,14 @@ export function statusLabel(status: string, t: (fa: string, en: string) => strin
     default: return status.replaceAll("_", " ");
   }
 }
+/** why an account cannot trade, in the reader's language */
+export function unavailableText(account: any, t: (fa: string, en: string) => string) {
+  switch (account.unavailableCode) {
+    case "challenge_not_started": return t("چالش آماده است. برای شروع ارزیابی آن را شروع کنید.", "Your challenge is ready. Start it to begin the evaluation.");
+    case "challenge_closed": return `${statusLabel(account.status, t)} · ${t("معامله بسته است و تاریخچه در دسترس می‌ماند.", "Trading is closed; the history stays available.")}`;
+    default: return "";
+  }
+}
 export function statusTone(status: string) {
   return ["active", "started", "passed"].includes(status) ? "pos" : ["failed", "permanently_disabled", "liquidating", "expired"].includes(status) ? "neg" : "flat";
 }
@@ -133,7 +145,7 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
           {accounts.length} {t("حساب", "accounts")}
         </span>
       </div>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{t("دریافت فهرست حساب‌ها ناموفق بود. دوباره تلاش می‌شود.", "The account list could not be loaded. It is tried again automatically.")}</p>}
       <div className="of-account-cards" ref={rail}>
         {accounts.map((a) => (
           <Link
@@ -210,8 +222,8 @@ export function AccountCards({ compact = false, selectedId }: { compact?: boolea
               </small>
             )}
             <AccountInsight account={a} />
-            {a.unavailableReason && (
-              <p className="of-muted">{a.unavailableReason}</p>
+            {unavailableText(a, t) && (
+              <p className="of-muted">{unavailableText(a, t)}</p>
             )}
             <span className="of-card-action">
               {t("مشاهدهٔ حساب", "View account")} <DirArrow kind="external" />

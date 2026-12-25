@@ -1,3 +1,4 @@
+import { parseTags } from "../../data/tags";
 import { Curve, PnlCalendar } from "./Analytics";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -614,10 +615,7 @@ export default function ProductPortfolio() {
                     body: JSON.stringify({
                       tradeKey: detail.trade.key,
                       notes: draft.notes,
-                      tags: draft.tags
-                        .split(",")
-                        .map((t) => t.trim())
-                        .filter(Boolean),
+                      tags: parseTags(draft.tags),
                     }),
                   });
                   setDetail(null);
