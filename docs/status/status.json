@@ -1,21 +1,21 @@
 {
   "$comment": "Canonical Openfund status (docs/status/README.md is generated from this file by `node scripts/docs/status.mjs`; `npm run docs:check` validates both). Every state is recorded per environment. Source states come from Git; runtime states (deployed, enabled, verified, accepted) are valid only with `verifiedAt` and `evidence`. CI never probes production: a stale or wrong runtime claim must be corrected by re-verifying, not by editing the date.",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "release": {
     "latestOfficial": {
-      "version": "0.16.1",
-      "tag": "v0.16.1",
-      "commit": "487200ed8755678ef92589281eaf29313b27c653",
-      "publishedAt": "2026-12-24",
-      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.16.1"
+      "version": "0.16.2",
+      "tag": "v0.16.2",
+      "commit": "56150f4126c13c019d577b1d4fdd08f37c717217",
+      "publishedAt": "2026-12-25",
+      "evidence": "https://github.com/algomanlife/openfund/releases/tag/v0.16.2"
     },
     "next": {
       "version": null,
       "candidateCommit": null,
       "state": "in_development",
-      "note": "The official v0.16.1 tag records publication. The environment records below retain their last verified runtime observations.",
-      "evidence": "https://github.com/algomanlife/openfund/compare/v0.16.1...main"
+      "note": "The official v0.16.2 tag records publication. The environment records below retain their last verified runtime observations.",
+      "evidence": "https://github.com/algomanlife/openfund/compare/v0.16.2...main"
     }
   },
   "environments": {
@@ -27,23 +27,23 @@
           "role": "Web/API",
           "provider": "render",
           "resource": "srv-dbnfjajrjlhs738m4020",
-          "version": "0.16.1",
-          "commit": "487200ed8755678ef92589281eaf29313b27c653",
+          "version": "0.16.2",
+          "commit": "56150f4126c13c019d577b1d4fdd08f37c717217",
           "official": true,
-          "verifiedAt": "2026-12-24T17:36:20Z",
+          "verifiedAt": "2026-12-26T09:12:19Z",
           "evidence": "https://openfi.cloud/version",
-          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/51622298695, /version on https://openfi.cloud and https://openfund.cloud reports 0.16.1 at 487200e (status matched, official true, manifestStale false)."
+          "note": "After the unified release run https://github.com/algomanlife/openfund/actions/runs/51771077370, /version on https://openfi.cloud and https://openfund.cloud reports 0.16.2 at 56150f4 (status matched, official true, manifestStale false)."
         },
         {
           "id": "openfund-backstage",
           "role": "Backstage",
           "provider": "render",
           "resource": "srv-dbsum1u7bikc73chqlfg",
-          "version": "0.16.1",
-          "commit": "487200ed8755678ef92589281eaf29313b27c653",
+          "version": "0.16.2",
+          "commit": "56150f4126c13c019d577b1d4fdd08f37c717217",
           "official": true,
-          "note": "https://backstage.openfi.cloud/health reports commit 487200e, the v0.16.1 release commit (no skew with the web/API service).",
-          "verifiedAt": "2026-12-24T17:36:20Z",
+          "note": "https://backstage.openfi.cloud/health reports commit 56150f4, the v0.16.2 release commit (no skew with the web/API service).",
+          "verifiedAt": "2026-12-26T09:12:19Z",
           "evidence": "https://backstage.openfi.cloud/health"
         },
         {
@@ -54,9 +54,9 @@
           "version": "directus/directus:12.7.0",
           "commit": null,
           "official": null,
-          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). The CMS health check of the v0.16.1 deploy job passed (2026-12-24).",
-          "verifiedAt": "2026-12-24T17:36:20Z",
-          "evidence": "https://github.com/algomanlife/openfund/actions/runs/51622298695"
+          "note": "Directus 12.7.0 with the Open Innovation Grant licence (OF-2026-11-11). The CMS health check of the v0.16.2 deploy job passed (2026-12-25).",
+          "verifiedAt": "2026-12-25T11:29:18Z",
+          "evidence": "https://github.com/algomanlife/openfund/actions/runs/51771077370"
         }
       ]
     },
