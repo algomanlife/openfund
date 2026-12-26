@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.16.2: release text, status and 26 gallery captures of the production deployment.
+
+## v0.16.2 — 2026-12-25
+
+- **Release summary.** Fifteen reported bugs are fixed in charts, Trade Radar, Portfolio, Journal, Labs, the inbox and the referral page. Published at `56150f4` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.16.2).
 - Fixes for fifteen reported bugs, by Claude:
   - **Charts.** Drawings and settings made while the server is unreachable are kept through a reload and sent again; a newer copy from another device still wins ([#609](https://github.com/algomanlife/openfund/issues/609)).
   - **Trade Radar and Markets.** Long and short trader counts and the wallet filter use every holder, not the eight largest ([#611](https://github.com/algomanlife/openfund/issues/611)); the live tape offers the symbols it follows and says when one is not covered ([#612](https://github.com/algomanlife/openfund/issues/612)); a market found in the site search opens filtered to that market ([#610](https://github.com/algomanlife/openfund/issues/610)).
