@@ -18,7 +18,7 @@
 @keyframes tp-ring{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.6)}}
 .tp-flow-node{position:absolute;inline-size:24%;display:grid;gap:3px;padding:9px 11px;border-radius:12px;box-sizing:border-box;
   border:1px solid color-mix(in srgb,var(--mint,#82e7bd) 24%,var(--line));background:color-mix(in srgb,var(--surface,#0b1510) 88%,transparent);
-  box-shadow:0 14px 30px -20px #000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  box-shadow:0 14px 24px -20px #000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .tp-flow-node small{font-size:10.5px;line-height:1.5;color:var(--muted)}
 .tp-flow-node b{font-size:14px;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums;text-align:start}
 .tp-flow-node.is-core{inline-size:24%;text-align:center;border-color:var(--mint,#82e7bd)}
