@@ -317,7 +317,7 @@
       "category": "build",
       "upstream": "https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router",
       "license": "MIT (npm metadata)",
-      "version": "React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)",
+      "version": "React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions)",
       "commit": null,
       "pins": [],
       "locations": [
