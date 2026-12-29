@@ -49,7 +49,7 @@
         "Vela charts with the official Pine addon",
         "Open Algo V5, Price Action Concepts, Smart Money Concepts",
         "Original Pine sources run in a worker",
-        "Settings scoped by product and wallet"
+        "Drawings and settings kept separately for Prop, Perpetual and Open Chart and for each wallet; unsent work survives a server outage and a reload"
       ]
     },
     {
@@ -74,7 +74,7 @@
         "Live large-trade tape from $10K to $1M",
         "Leaderboards and long/short positioning",
         "Whale positions and wallet profiles",
-        "Stale data is marked, never hidden"
+        "Stale data is marked, never hidden; a silent feed reconnects and is not shown as live"
       ]
     },
     {
@@ -86,7 +86,7 @@
         "Every Openfund market priced by Open Oracle",
         "Area by 24h volume or open interest",
         "Color by 24h change or hourly funding",
-        "Drill-down, search and proportional +N tiles",
+        "Drill-down, proportional +N tiles and a search that finds a market on any level of its group",
         "Jump from a tile into the chart"
       ]
     },
@@ -170,7 +170,7 @@
         "Support reference lookup: read the submission and replies without a wallet; authenticated wallet inbox keeps replies",
         "One catalog-derived Rulebook configurations block with unique contents and keyboard-focus targets",
         "Public service status page: live state, uptime and incidents of every product and service, checked every minute, and from outside in a second region (Ohio)",
-        "Council NFT page: ten council passes, one per seat, and observer passes; information only, nothing on sale (ADR 0092)"
+        "Animated Council NFT page in the Economy menu: ten council passes, one per seat, and observer passes; information only, nothing on sale (ADR 0092)"
       ]
     },
     {

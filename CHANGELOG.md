@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.17.0: release text, project overview, feature list, status and 28 gallery captures of the production deployment, with the new Council NFT page.
+
+## v0.17.0 — 2026-12-29
+
+- **Release summary.** A new Council NFT page presents the pass to the council and its governance rule, and ten reported bugs are fixed in the news rules, charts, legal pages, content fallback, Trade Radar, Open Oracle mirror, Open Trade, Heatmap and Perpetual portfolio. Published at `e71d39b` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.17.0).
 - Fixes for the ten bugs of the December 29 review, by Claude:
   - **News rules.** A past high-impact event stays in the rule calendar when a later retrieval holds the same title ([#628](https://github.com/algomanlife/openfund/issues/628)).
   - **Charts.** Prop, Perpetual and Open Chart keep separate browser copies of a wallet's drawings and settings, like the server does; unsent work of one product no longer gets lost or saved into another ([#629](https://github.com/algomanlife/openfund/issues/629)).
