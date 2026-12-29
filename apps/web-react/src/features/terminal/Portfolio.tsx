@@ -53,7 +53,7 @@ export default function ProductPortfolio() {
     orders = useResource(
       product,
       signed && tab === "orders"
-        ? `/orders?market=${encodeURIComponent(filter.market)}&from=${filter.from}&to=${filter.to}&limit=20&offset=${page * 20}`
+        ? `/orders?market=${encodeURIComponent(filter.market)}&side=${filter.side}&from=${filter.from}&to=${filter.to}&limit=20&offset=${page * 20}`
         : null,
       revision,
     ),
@@ -98,7 +98,8 @@ export default function ProductPortfolio() {
   const chips = [
     ["market", filter.market],
     ["side", filter.side === "long" ? t("لانگ", "Long") : filter.side === "short" ? t("شورت", "Short") : ""],
-    ["status", filter.status === "open" ? t("پوزیشن‌های باز", "Open positions") : filter.status === "closed" ? t("پوزیشن‌های بسته", "Closed positions") : filter.status ? t("پوزیشن‌های لیکوئیدشده", "Liquidated positions") : ""],
+    /* orders have statuses of their own: the position status does not filter them */
+    ["status", tab === "orders" ? "" : filter.status === "open" ? t("پوزیشن‌های باز", "Open positions") : filter.status === "closed" ? t("پوزیشن‌های بسته", "Closed positions") : filter.status ? t("پوزیشن‌های لیکوئیدشده", "Liquidated positions") : ""],
     ["from", filter.from && `${t("از تاریخ · UTC", "From · UTC")} ${filter.from}`],
     ["to", filter.to && `${t("تا تاریخ · UTC", "To · UTC")} ${filter.to}`],
   ].filter(([, label]) => label);

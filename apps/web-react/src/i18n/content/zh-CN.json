@@ -5641,6 +5641,8 @@
   "The live tape does not cover this symbol. Choose another symbol.": "实时成交不涵盖该品种，请选择其他品种。",
   "The profit column “${column}” is treated as already net of fees.": "盈亏列“${column}”按已扣除手续费处理。",
   "The tournament has started and your account is ready.": "比赛已开始，您的账户已准备就绪。",
+  "In the fee column, negative amounts are counted as costs and positive amounts as money received.": "在费用列中，负数计为成本，正数计为收入。",
+  "In the fee column, positive amounts are counted as costs and negative amounts as money received.": "在费用列中，正数计为成本，负数计为收入。",
   "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "交易日期缺失或有歧义，因此回撤和连续盈亏按文件顺序计算。",
   "Trading is closed; the history stays available.": "交易已关闭，历史记录仍可查看。",
   "View tournament": "查看比赛",

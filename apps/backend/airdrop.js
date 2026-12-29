@@ -130,8 +130,12 @@ export function airdropAdminRoutes({ pool, audit = async () => {} }) {
     const tx = decision === 'paid' ? String(req.body?.txHash || '') : null
     if (decision === 'paid' && !TX.test(tx)) throw fail(400, 'invalid_tx_hash')
     const status = { approve: 'approved', reject: 'rejected', paid: 'paid' }[decision]
+    const paidElsewhere = async () => tx && (await pool.query('SELECT 1 FROM airdrop_claims WHERE paid_tx_hash=$1 AND id<>$2', [tx.toLowerCase(), req.params.id])).rowCount > 0
+    if (await paidElsewhere()) throw fail(409, 'tx_hash_already_used')
     const { rows: [c] } = await pool.query(`UPDATE airdrop_claims SET status=$2, decision_reason=$3, decided_by=$4, decided_at=now(), updated_at=now(),
         paid_tx_hash = coalesce($5, paid_tx_hash) WHERE id=$1 AND status = ANY($6) RETURNING *`, [req.params.id, status, reason, actor, tx && tx.toLowerCase(), from])
+      /* two operators at once: the unique index decides */
+      .catch(e => { throw e.code === '23505' ? fail(409, 'tx_hash_already_used') : e })
     if (!c) throw fail(409, 'claim_not_in_state')
     await audit(`airdrop_claim_${status}`, c.user_id, req, { actor, claimId: c.id, mission: c.mission, reason, txHash: c.paid_tx_hash })
     res.json({ claim: publicClaim(c) })

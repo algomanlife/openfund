@@ -317,6 +317,7 @@ test('operations sections: reads, table-driven mutations, validation, step-up an
     [`/api/airdrop/${migration}`, { action: 'approve', reason: 'two public posts verified' }, `/admin/airdrop/claims/${migration}/decide`],
     [`/api/airdrop/${migration}`, { action: 'paid', reason: 'sent from the Safe', txHash: '0x' + 'a'.repeat(64) }, `/admin/airdrop/claims/${migration}/decide`],
     ['/api/migrationFirms/new', { action: 'save', name: 'Example Firm', reason: 'owner request' }, '/admin/migration/firms'],
+    ['/api/migrationFirms/00000000-0000-4000-8000-000000000001', { action: 'save', name: 'Example Firm', websiteUrl: '', reason: 'owner request' }, '/admin/migration/firms/00000000-0000-4000-8000-000000000001'],
     ['/api/migrationFirms/new', { action: 'settings', minPayouts: 3, windowMonths: 12, reason: 'policy review' }, '/admin/migration/settings'],
   ]) {
     assert.equal((await call(path, body, headers)).status, 401, `${path} requires the password`)

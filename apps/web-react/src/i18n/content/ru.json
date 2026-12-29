@@ -5641,6 +5641,8 @@
   "The live tape does not cover this symbol. Choose another symbol.": "Лента сделок не охватывает этот инструмент. Выберите другой.",
   "The profit column “${column}” is treated as already net of fees.": "Столбец прибыли «${column}» считается уже очищенным от комиссий.",
   "The tournament has started and your account is ready.": "Турнир начался, ваш счёт готов.",
+  "In the fee column, negative amounts are counted as costs and positive amounts as money received.": "В столбце комиссий отрицательные суммы считаются расходами, а положительные — полученными средствами.",
+  "In the fee column, positive amounts are counted as costs and negative amounts as money received.": "В столбце комиссий положительные суммы считаются расходами, а отрицательные — полученными средствами.",
   "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Даты сделок отсутствуют или неоднозначны, поэтому просадка и серии считаются в порядке строк файла.",
   "Trading is closed; the history stays available.": "Торговля закрыта; история остаётся доступной.",
   "View tournament": "Открыть турнир",

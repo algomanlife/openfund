@@ -21,7 +21,7 @@ Existing `/auth/*` and `/trading/*` remain the SIWE/engine boundaries. All new e
 | GET `/overview` | Prop account totals and journal-core analytical curves/metrics/Edge Score v2; date filters apply to analytical records by opening time |
 | GET `/buckets` | Prop symbol/direction/asset/hour/weekday/duration/tag aggregates; owned notes join privately |
 | GET `/trades` | Prop date/symbol/direction/status/sort filters and pagination |
-| GET `/orders` | Prop owned order history, date/symbol filters, pagination |
+| GET `/orders` | Prop owned order history, date/symbol/side filters, pagination |
 | GET `/trades/:id` | Owned Prop trade, order, ledger and annotation; Perpetual event records use `/gains` instead |
 | PUT `/notes` | Existing private annotations, validated against an owned Prop trade |
 | GET `/gains` | Perpetual wallet-derived live read model, official Arbitrum open positions/orders/history/stats, cursor and date/pair filters |

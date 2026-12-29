@@ -3744,6 +3744,17 @@ CREATE TABLE IF NOT EXISTS airdrop_claims (
   CHECK ((status = 'paid') = (paid_tx_hash IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS idx_airdrop_claims_status ON airdrop_claims (status, submitted_at);
+-- One payment transaction pays one claim. Rows recorded before this rule may
+-- repeat a hash: they are reported and left for the owner, the API refuses new
+-- repeats either way, and the index is created on the next migrate after the fix.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM airdrop_claims WHERE paid_tx_hash IS NOT NULL GROUP BY paid_tx_hash HAVING count(*) > 1) THEN
+    RAISE WARNING 'airdrop_claims: a payment transaction is recorded for several claims; idx_airdrop_claims_paid_tx was not created';
+  ELSE
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_airdrop_claims_paid_tx ON airdrop_claims (paid_tx_hash) WHERE paid_tx_hash IS NOT NULL;
+  END IF;
+END $$;
 
 -- ------------------------------------------------------------------
 -- Spanish, French and German locales (2026-11-29). Existing databases keep

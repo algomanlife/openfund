@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixes for the sixteen bugs of the second December 29 review, by Claude:
+  - **Terminal and charts.** Each chart tab keeps its own timeframe ([#642](https://github.com/algomanlife/openfund/issues/642)); the five stock markets with an underscore in the symbol have funding and details again ([#643](https://github.com/algomanlife/openfund/issues/643)); the fills table names buys and sells in the page language ([#657](https://github.com/algomanlife/openfund/issues/657)); every chart shows the "Charts by Vela" link that Vela's NOTICE requires ([#646](https://github.com/algomanlife/openfund/issues/646)).
+  - **Portfolio and Journal.** The Orders tab applies the side filter and no longer shows a position status it cannot apply ([#655](https://github.com/algomanlife/openfund/issues/655)). The CSV import names the real line of the file and counts a rebate as money received; the fee column decides which sign is a cost, and a note says so ([#656](https://github.com/algomanlife/openfund/issues/656)).
+  - **Website.** The risk/reward calculator marks the value that is on the wrong side ([#644](https://github.com/algomanlife/openfund/issues/644)); the wallet button on the challenges page is translated in all languages ([#645](https://github.com/algomanlife/openfund/issues/645)).
+  - **Support.** A trader's reply reopens an answered or resolved message, and the Backstage list and dashboard show what waits for an answer ([#647](https://github.com/algomanlife/openfund/issues/647)).
+  - **Backstage.** Tournament, award and migration-firm dialogs start from the current status ([#648](https://github.com/algomanlife/openfund/issues/648)); a firm is edited in place, can be renamed and its website removed ([#649](https://github.com/algomanlife/openfund/issues/649)); audit pages have no gaps and filters return only what matches ([#651](https://github.com/algomanlife/openfund/issues/651)).
+  - **Backend.** One payment transaction pays one airdrop claim ([#650](https://github.com/algomanlife/openfund/issues/650)); a required text field of spaces is refused ([#652](https://github.com/algomanlife/openfund/issues/652)); an impossible date in search analytics is a 400 ([#653](https://github.com/algomanlife/openfund/issues/653)); a live trade whose submission was lost in a restart goes to reconciliation after ten minutes ([#654](https://github.com/algomanlife/openfund/issues/654)).
 - README refresh for v0.17.0: release text, project overview, feature list, status and 28 gallery captures of the production deployment, with the new Council NFT page.
 
 ## v0.17.0 — 2026-12-29

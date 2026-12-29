@@ -280,6 +280,21 @@ test('A1 unified audit viewer merges both trails with filters', async () => {
   assert.equal((await call('GET', '/admin/operations/audit?source=nope', { admin: true })).status, 400)
 })
 
+test('audit pages follow each other without gaps, and a filter returns only what matches (#651)', async () => {
+  const action = `page_probe_${crypto.randomBytes(4).toString('hex')}`
+  await pool.query(`INSERT INTO audit_log (action, user_id, ts) SELECT $1, $2, now() - i * interval '2 seconds' FROM generate_series(1,7) i`, [action, trader.id])
+  await pool.query(`INSERT INTO financial_audit_log (actor, action, entity, entity_id, ts)
+    SELECT 'admin:pager', $1, 'withdrawal', 'ref-1', now() - i * interval '3 seconds' FROM generate_series(1,7) i`, [action])
+  const read = async query => (await call('GET', `/admin/operations/audit?action=${action}&${query}`, { admin: true })).data.entries
+  const pages = (await Promise.all([0, 5, 10, 15].map(offset => read(`limit=5&offset=${offset}`)))).flat()
+  assert.equal(pages.length, 14)
+  assert.equal(new Set(pages.map(e => `${e.source}:${e.id}`)).size, 14, 'every entry once')
+  const times = pages.map(e => Date.parse(e.ts))
+  assert.deepEqual(times, [...times].sort((a, b) => b - a), 'newest first across pages')
+  for (const [query, count] of [['actor=pager', 7], ['entity_id=ref-1', 7], [`entity_id=${trader.id}`, 7], ['actor=nobody', 0]]) assert.equal((await read(query)).length, count, query)
+  assert.ok((await read('actor=pager')).every(e => e.source === 'financial'))
+})
+
 test('G1 global search resolves wallet, challenge id, support reference and tx hash', async () => {
   const byWallet = await call('GET', `/admin/operations/search?q=${trader.wallet_address}`, { admin: true })
   assert.ok(byWallet.data.results.some(r => r.kind === 'user' && r.id === trader.id))

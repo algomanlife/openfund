@@ -296,6 +296,20 @@ test('the checklist counts one payout per date and amount', () => {
   assert.deepEqual([list.payoutCount, list.complete], [3, true])
 })
 
+test('firms: an edit keeps what was not sent, renames in place and clears an emptied field (#649)', async () => {
+  const save = (path, body) => call('POST', `/admin/migration/firms${path}`, { admin: true, body: { reason: 'owner request', ...body } })
+  const { id } = (await save('', { name: 'Edited Prop', status: 'inactive', websiteUrl: 'https://edited-prop.test', evidenceTypes: 'Certificate' })).data.firm
+  const kept = (await save(`/${id}`, { name: 'Edited Prop', evidenceTypes: 'Certificate, Statement' })).data.firm
+  assert.deepEqual([kept.status, kept.website_url, kept.evidence_types], ['inactive', 'https://edited-prop.test', ['Certificate', 'Statement']])
+  const renamed = (await save(`/${id}`, { name: 'Renamed Prop', status: 'inactive', websiteUrl: '', evidenceTypes: '' })).data.firm
+  assert.deepEqual([renamed.id, renamed.name, renamed.website_url, renamed.evidence_types], [id, 'Renamed Prop', null, []])
+  assert.equal((await pool.query(`SELECT count(*)::int c FROM migration_firms WHERE name IN ('Edited Prop','Renamed Prop')`)).rows[0].c, 1)
+  const clash = await save(`/${id}`, { name: 'FTMO' })
+  assert.deepEqual([clash.status, clash.data.error], [409, 'firm_name_in_use'])
+  assert.equal((await save('/00000000-0000-4000-8000-000000000000', { name: 'Nobody' })).status, 404)
+  await pool.query('DELETE FROM migration_firms WHERE id=$1', [id])
+})
+
 test('firms: the owner edits details and uploads a logo; the site serves it safely', async () => {
   const save = await call('POST', '/admin/migration/firms', { admin: true, body: { name: 'Example Prop', websiteUrl: 'https://example-prop.test/', programTypes: 'Two-step evaluation, Instant funding', evidenceTypes: ['Payout certificate'], reason: 'owner request' } })
   assert.equal(save.status, 200)

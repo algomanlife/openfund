@@ -196,6 +196,7 @@ export const labels = {
   in_progress: ['In progress', 'در حال رسیدگی'],
   waiting_customer: ['Waiting for trader', 'در انتظار معامله‌گر'],
   resolved: ['Resolved', 'حل‌شده'],
+  awaitingReply: ['Awaiting reply', 'منتظر پاسخ'],
   closed: ['Closed', 'بسته‌شده'],
   submitted: ['Submitted', 'ارسال‌شده'],
   under_review: ['Under review', 'در حال بررسی'],
@@ -733,6 +734,8 @@ export const labels = {
   uploadLogo: ['Upload logo', 'بارگذاری لوگو'], removeLogo: ['Remove logo', 'حذف لوگو'], logo: ['Logo', 'لوگو'],
   logoFile: ['Logo file (PNG, JPEG or WebP, up to 200 KB, supplied or approved by the firm)', 'فایل لوگو (PNG، JPEG یا WebP تا ۲۰۰ کیلوبایت، ارائه‌شده یا تأییدشده توسط شرکت)'],
   invalid_file: ['The file could not be read.', 'فایل خوانده نشد.'], firm_not_found: ['Firm not found.', 'شرکت پیدا نشد.'],
+  firm_name_in_use: ['Another firm already has this name.', 'شرکت دیگری همین نام را دارد.'],
+  tx_hash_already_used: ['This transaction already pays another claim.', 'این تراکنش قبلاً برای درخواست دیگری ثبت شده است.'],
   file: ['File', 'فایل'],
   /* Openfund Premium League (2026-11-22) */
   tournamentGroup: ['Competitions', 'مسابقه‌ها'],

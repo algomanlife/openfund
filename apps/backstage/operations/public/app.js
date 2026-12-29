@@ -249,10 +249,15 @@ function operate(section, record, action, fields = [], titleKey = action, extraF
 }
 const textInput = (attrs = {}) => el('input', { maxlength: '200', ...attrs })
 const areaInput = (attrs = {}) => el('textarea', { rows: '3', maxlength: '500', ...attrs })
-const selectInput = options => el('select', {}, options.map(option => {
-  const [value, label] = Array.isArray(option) ? option : [option, option]
-  return el('option', { value }, t(label))
-}))
+/** `current` preselects the record's own value: saving without touching the field keeps it */
+const selectInput = (options, current) => {
+  const select = el('select', {}, options.map(option => {
+    const [value, label] = Array.isArray(option) ? option : [option, option]
+    return el('option', { value }, t(label))
+  }))
+  if (current != null) select.value = current
+  return select
+}
 const checkboxInput = () => el('input', { type: 'checkbox' })
 const readChecked = input => input.checked === true
 const readList = input => input.value.trim() ? input.value.split(',').map(v => v.trim()).filter(Boolean) : null
@@ -383,7 +388,8 @@ const columns = {
       r.status === 'active' ? button('disable', () => operate('coupons', r.id, 'disable')) : null,
       r.status !== 'revoked' ? button('couponRevoke', () => operate('coupons', r.id, 'revoke', [], 'couponRevoke'), 'danger') : null,
       r.status !== 'revoked' ? button('couponUpdate', () => operate('coupons', r.id, 'update', couponFields(), 'couponUpdate')) : null)]],
-  support: [['reference', r => link('support', { id: r.reference }, technical(r.reference))], ['subject', r => r.subject], ['departmentColumn', r => t(r.department === 'support' ? 'supportDept' : r.department)], ['status', status], ['date', r => date(r.createdAt)]],
+  support: [['reference', r => link('support', { id: r.reference }, technical(r.reference))], ['subject', r => r.subject], ['departmentColumn', r => t(r.department === 'support' ? 'supportDept' : r.department)], ['status', status],
+    ['awaitingReply', r => r.awaitingOperator ? badge('awaitingReply') : '—'], ['date', r => date(r.createdAt)]],
   partners: [['wallet', wallet], ['identity', r => link('partners', { id: r.id }, uid(r))], ['role', r => t(r.role)], ['status', status], ['date', r => date(r.submitted_at)]],
   commissions: [['wallet', wallet], ['code', r => technical(r.referral_code)], ['status', status],
     ['earned', r => usd(r.earned)], ['reversedUsd', r => usd(r.reversed)], ['paidOut', r => usd(r.paid)], ['pendingUsd', r => usd(r.pending)],
@@ -800,7 +806,7 @@ function tournamentView(main, data) {
       before ? button('configureTournament', () => operate('tournaments', tn.slug, 'configure', [
         ['startsAt', textInput({ type: 'datetime-local', dir: 'ltr' }), i => i.value ? new Date(i.value).toISOString() : undefined],
         ['tradingDays', textInput({ type: 'number', min: '1', max: '120', dir: 'ltr', value: String(tn.trading_days) }), i => i.value ? Number(i.value) : undefined],
-        ['status', selectInput([['registration', 'registration'], ['draft', 'draft'], ['cancelled', 'cancelled']])],
+        ['status', selectInput([['registration', 'registration'], ['draft', 'draft'], ['cancelled', 'cancelled']], tn.status)],
         reason()], 'configureTournament')) : null,
       tn.status === 'finished' ? button('finalizeTournament', () => operate('tournaments', tn.slug, 'finalize', [reason()], 'finalizeTournament'), 'primary') : null,
       tn.status === 'finalized' ? button('issueAwards', () => operate('tournaments', tn.slug, 'issueAwards', [reason()], 'issueAwards'), 'primary') : null,
@@ -819,7 +825,7 @@ function tournamentView(main, data) {
   table('awards', [['rank', r => r.rank ?? '—'], ['nickname', r => r.nickname ?? '—'], ['wallet', wallet], ['kind', r => t('award_' + r.kind)], ['item', r => r.item],
     ['amount', r => r.amount_usd == null ? '—' : usd(r.amount_usd)], ['status', status], ['note', r => r.fulfilment_note ?? '—'],
     ['actions', r => ['cash', 'hardware'].includes(r.kind) ? button('updateAward', () => operate('tournamentAwards', r.id, 'update', [slugField,
-      ['status', selectInput([['pending', 'pending'], ['in_progress', 'in_progress'], ['fulfilled', 'fulfilled'], ['cancelled', 'cancelled']])],
+      ['status', selectInput([['pending', 'pending'], ['in_progress', 'in_progress'], ['fulfilled', 'fulfilled'], ['cancelled', 'cancelled']], r.status)],
       ['note', areaInput({ maxlength: '1000' }), readOptional], reason()], 'updateAward')) : '—']], awards))
 }
 
@@ -885,12 +891,14 @@ function migrationFirmsView(main, data) {
       f.has_logo ? button('removeLogo', () => operate('migrationFirms', f.id, 'removeLogo', [['reason', areaInput({ required: '' })]], 'removeLogo'), 'danger') : null)]], data.firms ?? []))
 }
 function firmDialog(f = null) {
-  operate('migrationFirms', 'new', 'save', [
+  /* an edit names its firm and sends emptied fields, so they are cleared */
+  const optional = f ? input => input.value.trim() : readOptional
+  operate('migrationFirms', f?.id ?? 'new', 'save', [
     ['name', textInput({ required: '', maxlength: '60', value: f?.name ?? '' })],
-    ['websiteUrl', textInput({ type: 'url', dir: 'ltr', pattern: 'https://.*', value: f?.website_url ?? '' }), readOptional, 'website'],
-    ['programTypes', textInput({ maxlength: '600', value: (f?.program_types ?? []).join(', ') }), readOptional],
-    ['evidenceTypes', textInput({ maxlength: '600', value: (f?.evidence_types ?? []).join(', ') }), readOptional],
-    ['status', selectInput([['active', 'active'], ['inactive', 'inactive']])],
+    ['websiteUrl', textInput({ type: 'url', dir: 'ltr', pattern: 'https://.*', value: f?.website_url ?? '' }), optional, 'website'],
+    ['programTypes', textInput({ maxlength: '600', value: (f?.program_types ?? []).join(', ') }), optional],
+    ['evidenceTypes', textInput({ maxlength: '600', value: (f?.evidence_types ?? []).join(', ') }), optional],
+    ['status', selectInput([['active', 'active'], ['inactive', 'inactive']], f?.status)],
     ['reason', areaInput({ required: '' })]], f ? 'editFirm' : 'addFirm')
 }
 /* the owner's own logo file: PNG, JPEG or WebP up to 200 KB (never downloaded or recreated here) */
@@ -1047,7 +1055,7 @@ async function dashboard(main) {
     ['challenges', 'challenges?status=started', { status: 'started' }],
     ['reviews', 'reviews'],
     ['payouts', 'payouts?status=requested&scope=real', { status: 'requested', scope: 'real' }],
-    ['support', 'support?status=new', { status: 'new' }],
+    ['support', 'support?awaiting=operator', { awaiting: 'operator' }],
   ]
   const grid = el('div', { class: 'metrics' })
   main.append(el('h2', {}, t('operational')), el('p', { class: 'muted' }, t('queueNote')), grid)
