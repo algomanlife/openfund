@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dependency refresh (2026-12-29). Runtime: Vela 0.11.5 to 0.11.9 with vela-pinets 0.3.8 (chart dialogs open whole over the page, a resize keeps an open drawing editor), viem 2.58.16 and TanStack Query 5.109.0. Tooling: Vite 8.4.6 in Open Trade, tar 8.2.3 in the desktop packagers, js-yaml 5.6.2 and OSV-Scanner 2.8.1. Both Openfund patches to Vela applied unchanged; see [Vela upgrade](docs/integrations/VELA_UPGRADE.md#upgrade-to-vela-0119-2026-12-29). Held back: Directus 12.8.0 (irreversible CMS migration and MCP OAuth on by default, needs a backup and a rehearsal), wagmi 3 (RainbowKit accepts only wagmi 2), sass-embedded 2 (Vite accepts only 1) and python-dateutil 4 (major version, pinned with the calendar scraper).
 - README refresh for v0.17.0: release text, project overview, feature list, status and 28 gallery captures of the production deployment, with the new Council NFT page.
 
 ## v0.17.0 — 2026-12-29

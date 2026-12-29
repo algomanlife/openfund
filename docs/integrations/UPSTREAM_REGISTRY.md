@@ -10,17 +10,17 @@ The process for changing any of these is in [Dependency governance](../developme
 
 | Dependency | Version | License | Runtime | Primary location |
 | --- | --- | --- | --- | --- |
-| LuxAlgo Vela (charting core) | 0.11.5 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
-| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.7 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
+| LuxAlgo Vela (charting core) | 0.11.9 | Apache-2.0 plus a NOTICE attribution requirement | yes | vendor/vela |
+| Vela Pine addon (@luxalgo/vela-pinets) | 0.3.8 | AGPL-3.0-only | yes | apps/web-react node_modules/@luxalgo/vela-pinets |
 | PineTS (Pine Script runtime) | 0.13.2 | AGPL-3.0-only | yes | apps/web-react node_modules/pinets |
 | Gains Network SDK (@gainsnetwork/sdk) | 1.8.10 | MIT | no | vendor/gains-sdk |
 | Gains Network public APIs (market data) | unversioned external service (path /v1) | Service terms of the provider | yes | apps/backend/market-data.js |
 | X API v2 recent search (community news) | unversioned external service (path /2) | X Developer Agreement and Policy | yes | apps/backend/community-news.js |
 | LuxAlgo Trade Journal — journal-core only | @luxalgo/journal-core (see packages-core/package.json) | MIT | yes | third_party/luxalgo-trade-journal/packages-core |
 | Directus (CMS) | 12.7.0 | BSL 1.1 for the Directus core | yes | render.yaml |
-| Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
+| Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.16, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
 | Openfund Protocol (MUX protocol source, dormant) | revision 0f70a70b9b3410c2ae7209900e5d2521635249d1 (2025-07-14) | GPL-2.0 | no | packages/openfund-protocol |
-| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
+| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.6, TanStack Query 5.109.0, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
 | UIkit (website and Backstage component framework) | 3.25.34 | MIT | yes | apps/web-react/src/styles/uikit/ |
 | Backend runtime dependencies (express, pg, ws, decimal.js) | see apps/backend/package.json and package-lock.json | MIT/ISC family | yes | apps/backend |
 | Repository tooling (Playwright, markdownlint, mermaid, jsdom, js-yaml) | see package.json (playwright is range-pinned; CI caches browsers per lockfile) | MIT/Apache-2.0 family | no | package.json |
@@ -35,8 +35,8 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela
 - **License:** Apache-2.0 plus a NOTICE attribution requirement (vendor/vela/NOTICE: visible Vela attribution wherever a Vela chart is displayed)
-- **Pinned version:** 0.11.5
-- **Source commit:** bd61707fcd94fe6c8b3b1b71a7eb39e3f9526ec7 (upstream tag v0.11.5). Written by the controlled update tool; byte-identical to the tag except the two registered patches
+- **Pinned version:** 0.11.9
+- **Source commit:** f6a2c0e00ae6ed71ed552449bda64347d3331d8c (upstream tag v0.11.9). Written by the controlled update tool; byte-identical to the tag except the two registered patches
 - **Where:** vendor/vela (source, Apache-2.0); apps/web-react node_modules/@luxalgo/vela (npm 0.11.2, with @luxalgo/vela-ui 0.4.7); packages/openfund-charts (Openfund bridge); apps/web-react/public/assets/vela-workspace.global.min.js (built bundle, mirrored to dist/ and react/)
 - **Vendoring method:** Two sources: the npm package is the runtime dependency; vendor/vela is a source copy used by scripts/build-charts.mjs through an esbuild alias for `@luxalgo/vela/plugin` only. Output is bundled by `npm run build:charts`.
 - **Local Openfund modifications:** Yes, exactly two files, registered as reversible patches OF-VELA-002 (no picker badge) and OF-VELA-003 (proprietary studies first) in infra/upstream/patches.json. OF-VELA-001 (menu z-index) was retired with 0.10.6, which keeps menus above the chart upstream. Every vendored file is checksummed in infra/upstream/vendor-manifest.json.
@@ -49,7 +49,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/LuxAlgo/Vela-pinets
 - **License:** AGPL-3.0-only (npm metadata)
-- **Pinned version:** 0.3.7
+- **Pinned version:** 0.3.8
 - **Where:** apps/web-react node_modules/@luxalgo/vela-pinets (npm); apps/web-react/public/assets/openfund-pine-worker.min.js (worker extracted and patched by scripts/build-charts.mjs)
 - **Vendoring method:** npm dependency. scripts/build-charts.mjs extracts the embedded worker from dist/index.js and inserts packages/openfund-charts/src/pine-compatibility.mjs; it locates the worker entry and the indicator class structurally (minified names change between releases) and throws unless each matches exactly once.
 - **Local Openfund modifications:** Build-time wrapper OF-BUILD-001 (Pine worker compatibility), registered in infra/upstream/patches.json. No forked source.
@@ -143,7 +143,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/wevm/wagmi, https://github.com/wevm/viem, https://github.com/rainbow-me/rainbowkit
 - **License:** MIT (npm metadata)
-- **Pinned version:** wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)
+- **Pinned version:** wagmi 2.19.5, viem 2.58.16, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)
 - **Where:** apps/web-react/package.json; apps/backend/package.json (viem for SIWE verification)
 - **Vendoring method:** npm dependencies with caret ranges; lockfiles pin the resolved versions.
 - **Local Openfund modifications:** None.
@@ -170,7 +170,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router
 - **License:** MIT (npm metadata)
-- **Pinned version:** React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions)
+- **Pinned version:** React 19.3.1, Vite 8.4.6, TanStack Query 5.109.0, React Router 7.18.7 (lockfile versions)
 - **Where:** apps/web-react
 - **Vendoring method:** npm dependencies, lockfile-pinned (`npm ci`).
 - **Local Openfund modifications:** None.
