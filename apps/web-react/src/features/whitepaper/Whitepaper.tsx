@@ -119,7 +119,7 @@ export default function Whitepaper() {
   const activeChapter = chapters.find(c => c.slug === active) || chapters[0]
   const statusKeys = useMemo(() => Object.keys(STATUS_LABEL) as WpStatus[], [])
 
-  return <InformationShell page="whitepaper" title={doc.seoTitle[locale]} description={doc.seoDescription[locale]}>
+  return <InformationShell page="whitepaper" publishedTitle={doc.seoTitle[locale]} description={doc.seoDescription[locale]}>
     <article className="wp" lang={locale} aria-labelledby="wp-title">
       {appLocale !== 'fa' && appLocale !== 'en' && <p className="container" role="status">{untranslatedNotice(appLocale)}</p>}
       <header className="container wp-hero" id="top">

@@ -116,7 +116,7 @@ export default function TradingObjectivesPage() {
   const planName = (p: Plan) => planDisplayName(locale, p)
   const stageLabel = { evaluation: c.sEvaluation, verification: c.sVerification, wallet: c.sWallet, agreement: c.sAgreement, funded: c.sFunded }
 
-  return <InformationShell page="trading-objectives" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
+  return <InformationShell page="trading-objectives" description={t(c.intro)}>
     <section className="ob-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>
       <p className="ob-eyebrow">{t(c.eyebrow)}</p>
       <h1>{t(c.title)}</h1>

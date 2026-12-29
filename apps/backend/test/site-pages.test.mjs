@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, offersFromPlans, wantsDocument, errorResponse } from '../site-pages.js'
+import { resolveDocument, renderPage, renderApp, prepareTemplate, pageText, routeTitle, offersFromPlans, wantsDocument, errorResponse } from '../site-pages.js'
 import { errorPage, ERROR_STATUSES } from '../errors.js'
 import { PUBLIC_SITE_ROUTES, SITE_LOCALES, localesFor } from '../seo.js'
 
@@ -127,6 +127,14 @@ test('error pages: real status text in the solar theme, only the same-origin sce
   }
   assert.match(errorPage(404, 'fa'), /<html lang="fa" dir="rtl">/)
   assert.match(errorPage(999, 'en'), /<p class="code">500<\/p>/)
+  /* the title and text are in the language of the address, in one structure */
+  for (const status of ERROR_STATUSES) {
+    const titles = SITE_LOCALES.map(locale => errorPage(status, locale).match(/<title>(.*)<\/title>/)[1])
+    for (const [i, title] of titles.entries()) assert.match(title, new RegExp(`^${status} · \\S.* \\| Openfund$`), `${status} ${SITE_LOCALES[i]}`)
+    assert.equal(new Set(titles).size, SITE_LOCALES.length, `${status}: a title per language`)
+  }
+  assert.match(errorPage(404, 'ar'), /<html lang="ar" dir="rtl">/)
+  assert.match(errorPage(404, 'xx'), /<html lang="en" dir="ltr">/)
   /* the error policy admits only same-origin script files: no inline script, eval or network */
   const csp = errorResponse(404, 'en').headers['Content-Security-Policy']
   assert.match(csp, /default-src 'none'/)
@@ -182,10 +190,25 @@ test('pages answer clients that accept anything (link previews, monitors, HEAD p
 })
 
 test('no page title stops on a dangling connective', () => {
-  const catalog = JSON.parse(readFileSync(new URL('../seo-pages.json', import.meta.url), 'utf8')).pages
   const cut = []
-  for (const [route, byLocale] of Object.entries(catalog)) for (const [locale, page] of Object.entries(byLocale)) {
+  for (const route of PUBLIC_SITE_ROUTES) for (const locale of localesFor(route)) {
+    const page = pageText(route, locale)
     if (/(?:^|\s)(?:که|و|را|and|the|who|to)$/u.test(page.title.replace(/\s*\|\s*Openfund$/, '').trim())) cut.push(`${locale}/${route}: ${page.title}`)
   }
   assert.deepEqual(cut, [])
+})
+
+test('application routes are served with their own title in the language of the address', () => {
+  for (const [path, title] of [
+    ['/fa/prop/trade', 'معاملات | Openfund Prop'], ['/en/perpetual/portfolio', 'Portfolio | Openfund Perpetual'],
+    ['/de/checkout', 'Challenge kaufen | Openfund'], ['/en/openchart', 'Open Chart | Openfund'],
+    ['/ru/governance/workspace', 'Рабочее пространство совета | Openfund'], ['/en/tools/position-size', 'Tools | Openfund'],
+    ['/en/prop/no-such-page', 'Openfund'],
+  ]) {
+    const doc = resolveDocument(path)
+    assert.equal(doc.kind, 'app', path)
+    assert.ok(renderApp(template, doc).includes(`<title>${title}</title>`), path)
+  }
+  assert.equal(routeTitle('__proto__', 'en'), 'Openfund')
+  assert.equal(routeTitle(undefined, 'en'), 'Openfund')
 })

@@ -79,7 +79,7 @@ function chrome() {
   document.documentElement.lang = locale
   document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr'
   document.documentElement.dataset.theme = theme
-  document.title = t('brand')
+  document.title = `${session ? st(currentPage()) : t('signIn')} | ${t('brand')}`
   const language = el('select', { 'aria-label': t('language'), on: { change: e => {
     locale = e.target.value
     localStorage.setItem('backstage-language', locale)
@@ -162,6 +162,11 @@ const groups = [
 /* some section keys collide with existing table labels */
 const sectionLabels = { audit: 'auditViewer', search: 'searchx' }
 const st = key => t(sectionLabels[key] ?? key)
+/** the section the address names; the dashboard for anything else */
+const currentPage = () => {
+  const page = location.hash.replace(/^#\//, '').split('?')[0]
+  return groups.some(([, pages]) => pages.includes(page)) ? page : 'dashboard'
+}
 
 function nav(selected) {
   const menuLink = key => {
@@ -1287,8 +1292,7 @@ async function render() {
   const renderId = ++revision
   chrome()
   if (!session) return login()
-  let [page, query] = location.hash.replace(/^#\//, '').split('?')
-  if (![...groups.flatMap(([, pages]) => pages), 'dashboard'].includes(page)) page = 'dashboard'
+  const page = currentPage(), query = location.hash.split('?')[1]
   const main = el('main', { id: 'main' })
   workspace.className = 'shell' + (showNav ? ' nav-open' : '') + (collapsed ? ' nav-collapsed' : '')
   workspace.replaceChildren(nav(page), main)

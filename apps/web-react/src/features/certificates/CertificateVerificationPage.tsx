@@ -29,7 +29,7 @@ export default function CertificateVerificationPage() {
   const date = (s?: string) => s ? new Date(s).toLocaleDateString(locale === 'fa' ? 'fa-IR' : locale === 'en' ? 'en-GB' : locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '—'
   const heading = result && (result.status === 'not_found' ? t('notFound') : result.status === 'unavailable' ? t('unavailable') : t(result.status))
   const body = result && (result.status === 'valid' ? t('validBody') : result.status === 'revoked' ? t('revokedBody') : result.status === 'not_found' ? t('notFoundBody') : 'limited' in result && result.limited ? t('limited') : t('unavailableBody'))
-  return <InformationShell page="certificate-verification" title={t('verification')} description={t('verificationIntro')}>
+  return <InformationShell page="certificate-verification" description={t('verificationIntro')}>
     <section id="top" className="of-certificates-page of-cert-verify" dir={dirOf(locale)}>
       <header className="of-cert-hero">
         <span className="of-cert-hero-mark" aria-hidden="true" />

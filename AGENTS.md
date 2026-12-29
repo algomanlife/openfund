@@ -220,7 +220,9 @@ trading, payment, wallet, or financial changes.
 
 - Register every new page in `apps/web-react/src/cms/editorialRoutes.ts` with
   the route literal from `main.tsx`, a view name, and the Directus collections
-  that own its copy.
+  that own its copy. Give the view a page name in every locale in
+  `apps/web-react/src/titles/pageNames.ts` and run `npm run titles:write`
+  ([Page titles](docs/website/PAGE_TITLES.md)); never write `document.title`.
 - Register every new static string with the existing bilingual `pick` /
   `pickRecord` path, or with the structured collection that already owns that
   surface. Stable ids come from `interfaceKey`. Do not invent a second CMS.

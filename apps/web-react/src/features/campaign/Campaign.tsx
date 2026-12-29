@@ -63,7 +63,6 @@ function CampaignPage({ lang }: { lang: Lang }) {
   const cta = (where: string) => () => trackCampaign('campaign_cta', { locale: lang, cta: where, ...utm })
 
   return <InformationShell page="campaign"
-    title={t('چالش‌های پراپ اوپن‌فاند | ترمینال معاملاتی و ارزیابی شفاف', 'Openfund Prop Challenges | Trading Terminal & Transparent Evaluation')}
     description={t('چالش پراپ اوپن‌فاند را با قوانین منتشرشده، ترمینال معاملاتی اختصاصی با چارت و ابزار مدیریت پوزیشن، و پرداخت رمزارزی با تأیید روی بلاک‌چین شروع کنید.',
       'Start an Openfund prop challenge with published rules, a dedicated trading terminal with charting and position tools, and crypto checkout verified on-chain.')}>
     <div className="cmp" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>

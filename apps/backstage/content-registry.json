@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 6064,
-    "mappedCalls": 2650,
+    "uniqueRecords": 6072,
+    "mappedCalls": 2647,
     "exceptions": 79,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -761,7 +761,7 @@
       },
       {
         "path": "/:locale/tournament/terms",
-        "view": "tournament",
+        "view": "tournament-terms",
         "collections": [
           "legal_documents",
           "ui_messages",
@@ -1610,7 +1610,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 197,
+          "line": 196,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3809,6 +3809,13 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 175,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -5242,7 +5249,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 76,
+          "line": 75,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -5768,7 +5775,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 150,
+          "line": 149,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -6210,7 +6217,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 100,
+          "line": 99,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -9285,6 +9292,13 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 180,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -9421,7 +9435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 421,
+          "line": 424,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -9684,6 +9698,13 @@
           "component": "apps/web-react/src/features/legal/content.ts",
           "line": 100,
           "page": "legal",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 200,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -10116,7 +10137,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 138,
+          "line": 137,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -10961,6 +10982,13 @@
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
           "line": 62,
           "page": "objectives",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 205,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -14076,7 +14104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 413,
+          "line": 416,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -15131,7 +15159,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 139,
+          "line": 138,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15218,7 +15246,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 435,
+          "line": 438,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -15302,6 +15330,13 @@
           "line": 37,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 70,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -16009,7 +16044,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 430,
+          "line": 433,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -16192,6 +16227,20 @@
           "component": "apps/web-react/src/features/learn/Glossary.tsx",
           "line": 129,
           "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 225,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 230,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -18594,7 +18643,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 161,
+          "line": 160,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20464,7 +20513,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 75,
+          "line": 74,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -20705,7 +20754,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 141,
+          "line": 140,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23256,7 +23305,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 114,
+          "line": 113,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -23540,6 +23589,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 220,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -23556,7 +23612,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 98,
+          "line": 97,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24270,6 +24326,13 @@
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 170,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -24788,7 +24851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 206,
+          "line": 205,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25297,6 +25360,26 @@
       ]
     },
     {
+      "key": "react.2ec56093323bda2b",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "درخواست برداشت",
+      "en": "Withdrawal Requests",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 335,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2ec7cf88fff18f36",
       "namespace": "react",
       "area": "Global Content",
@@ -25589,6 +25672,13 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 340,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -26204,7 +26294,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 67,
+          "line": 66,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27589,7 +27679,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 168,
+          "line": 167,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27756,7 +27846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 201,
+          "line": 200,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28074,6 +28164,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 35,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -28920,6 +29017,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 120,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -29307,6 +29411,26 @@
           "line": 63,
           "page": "applications",
           "route": "/:locale/apps",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.356615938bceca43",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "سرتیفیکیت‌ها",
+      "en": "Certificates",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 325,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -30071,7 +30195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 101,
+          "line": 100,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30685,7 +30809,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 167,
+          "line": 166,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31041,6 +31165,13 @@
           "component": "apps/web-react/src/features/learn/LessonPage.tsx",
           "line": 45,
           "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 260,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -31439,7 +31570,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/loading/AppFrame.tsx",
-          "line": 38,
+          "line": 41,
           "page": "loading",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32288,6 +32419,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 100,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -32404,7 +32542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 109,
+          "line": 108,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32801,7 +32939,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 80,
+          "line": 79,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35408,7 +35546,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 93,
+          "line": 92,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -35488,7 +35626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 209,
+          "line": 208,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36932,6 +37070,13 @@
           "component": "apps/web-react/src/features/tournament/TournamentTermsPage.tsx",
           "line": 13,
           "page": "tournament",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 135,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -39290,7 +39435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 137,
+          "line": 136,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41208,7 +41353,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 140,
+          "line": 139,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -42145,6 +42290,13 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 55,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -42241,7 +42393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 86,
+          "line": 85,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43219,7 +43371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 134,
+          "line": 133,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43363,6 +43515,26 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.512a5e7c647d06a6",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "خرید چلنج پراپ تریدینگ با قوانین شفاف",
+      "en": "Buy a Prop Trading Challenge with Transparent Rules",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 40,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -43519,7 +43691,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 97,
+          "line": 96,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44420,6 +44592,13 @@
           "component": "apps/web-react/src/features/search/copy.ts",
           "line": 25,
           "page": "search",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 210,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -46221,7 +46400,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 115,
+          "line": 114,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47341,7 +47520,7 @@
         },
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 198,
+          "line": 197,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48235,6 +48414,13 @@
           "line": 28,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 95,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -49422,7 +49608,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 178,
+          "line": 177,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -50117,7 +50303,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 432,
+          "line": 435,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -51346,7 +51532,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 99,
+          "line": 98,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -51685,6 +51871,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 115,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -51768,7 +51961,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 164,
+          "line": 163,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -51848,7 +52041,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 124,
+          "line": 123,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52152,6 +52345,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 310,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -54681,7 +54881,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 99,
+          "line": 98,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -54861,7 +55061,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 141,
+          "line": 140,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -56626,7 +56826,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 101,
+          "line": 100,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57397,7 +57597,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 425,
+          "line": 428,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -58458,20 +58658,20 @@
     {
       "key": "react.6ef3865a75468ba8",
       "namespace": "react",
-      "area": "Website",
+      "area": "Global Content",
       "owner": "Content editor",
       "fa": "اوپن‌فاند | پراپ تریدینگ، چلنج معاملاتی و ترمینال معاملات",
       "en": "Openfund | Prop Trading Challenges and Trading Terminal",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/home/Home.tsx",
-          "line": 31,
-          "page": "home",
-          "route": "/:locale/home",
-          "method": "pick-pipeline"
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 25,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -58796,7 +58996,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 112,
+          "line": 111,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58856,7 +59056,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 74,
+          "line": 73,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58896,7 +59096,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 206,
+          "line": 205,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60738,6 +60938,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 185,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -61233,6 +61440,13 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 300,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -62084,6 +62298,13 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 190,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -62392,6 +62613,13 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 195,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -63182,7 +63410,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 98,
+          "line": 97,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63376,7 +63604,7 @@
         },
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 117,
+          "line": 116,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63723,7 +63951,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 113,
+          "line": 112,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63783,7 +64011,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 168,
+          "line": 167,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63823,7 +64051,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 169,
+          "line": 168,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63877,7 +64105,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 140,
+          "line": 139,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64662,6 +64890,13 @@
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 320,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -65020,7 +65255,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 452,
+          "line": 455,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65865,6 +66100,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 90,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -66536,7 +66778,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 153,
+          "line": 152,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67077,7 +67319,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 210,
+          "line": 209,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -67138,6 +67380,26 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 176,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8197301596cc2999",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ثبت پیشنهاد",
+      "en": "New proposal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 75,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70280,7 +70542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 110,
+          "line": 109,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -70541,7 +70803,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 213,
+          "line": 214,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -71948,7 +72210,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 412,
+          "line": 415,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -72616,6 +72878,13 @@
           "page": "search",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 245,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -72841,7 +73110,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 154,
+          "line": 153,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74699,7 +74968,7 @@
         },
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 164,
+          "line": 163,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76122,7 +76391,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 138,
+          "line": 137,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76409,7 +76678,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 100,
+          "line": 99,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76476,7 +76745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 137,
+          "line": 136,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -76727,6 +76996,13 @@
           "component": "apps/web-react/src/features/open-bot/OpenBotPage.tsx",
           "line": 17,
           "page": "open-bot",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 160,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -77873,7 +78149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 169,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78076,6 +78352,13 @@
           "line": 34,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 275,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -78521,7 +78804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 96,
+          "line": 95,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -78638,6 +78921,13 @@
           "line": 32,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 110,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -79049,7 +79339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 414,
+          "line": 417,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -79153,6 +79443,13 @@
           "line": 25,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 60,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -79401,6 +79698,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 285,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -79864,7 +80168,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 199,
+          "line": 198,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80900,7 +81204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 158,
+          "line": 159,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -81158,6 +81462,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 290,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -81589,7 +81900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 410,
+          "line": 413,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -82817,6 +83128,13 @@
           "line": 70,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 250,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -85034,7 +85352,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 139,
+          "line": 138,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -85134,7 +85452,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 197,
+          "line": 196,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86855,7 +87173,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/loading/AppFrame.tsx",
-          "line": 167,
+          "line": 174,
           "page": "loading",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -87023,7 +87341,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 426,
+          "line": 424,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87913,14 +88231,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 79,
+          "line": 78,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 179,
+          "line": 178,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -89299,6 +89617,26 @@
       ]
     },
     {
+      "key": "react.ac5355741473bbc6",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "صفحه بارگذاری نشد",
+      "en": "This page could not be loaded",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 350,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ac5a5246cef09ab2",
       "namespace": "react",
       "area": "Website",
@@ -90116,6 +90454,13 @@
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 130,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -90887,7 +91232,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 411,
+          "line": 414,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -91040,6 +91385,13 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 315,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -92233,7 +92585,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 128,
+          "line": 127,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -92303,20 +92655,20 @@
     {
       "key": "react.b20097a3272e0db1",
       "namespace": "react",
-      "area": "Website",
+      "area": "Global Content",
       "owner": "Content editor",
       "fa": "چالش‌های پراپ اوپن‌فاند | ترمینال معاملاتی و ارزیابی شفاف",
       "en": "Openfund Prop Challenges | Trading Terminal & Transparent Evaluation",
       "editing": "Directus ui_messages / translations",
       "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
+      "validation": "requires-render-path-verification",
       "locations": [
         {
-          "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 66,
-          "page": "campaign",
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 30,
+          "page": "global",
           "route": "/:locale/*",
-          "method": "pick-pipeline"
+          "method": "bilingual-record"
         }
       ]
     },
@@ -92665,6 +93017,26 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.b3222c9d99293487",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "ریوارد",
+      "en": "Rewards",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 345,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -93204,6 +93576,13 @@
           "line": 43,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 125,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -94357,6 +94736,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 140,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -94983,6 +95369,26 @@
       ]
     },
     {
+      "key": "react.b84e5b138b1129db",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "نقشه حرارتی بازار",
+      "en": "Heatmap",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 305,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.b85495e5ee5fc3eb",
       "namespace": "react",
       "area": "Website",
@@ -95363,7 +95769,7 @@
         },
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 149,
+          "line": 148,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95380,6 +95786,13 @@
           "line": 26,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 65,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -95792,26 +96205,6 @@
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-economy.ts",
           "line": 97,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.b9a3364f1cd98adf",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند",
-      "en": "Buy a Prop Trading Challenge with Transparent Rules | Openfund",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/pages/Landing.tsx",
-          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97035,7 +97428,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 200,
+          "line": 199,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97257,7 +97650,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 438,
+          "line": 441,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -97414,6 +97807,13 @@
           "line": 45,
           "page": "information",
           "route": "/:locale/:page",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 155,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -98134,7 +98534,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 166,
+          "line": 165,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -98488,7 +98888,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 166,
+          "line": 165,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -99627,6 +100027,13 @@
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 330,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -99790,7 +100197,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 165,
+          "line": 164,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100097,7 +100504,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 296,
+          "line": 297,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -101323,14 +101730,14 @@
         },
         {
           "component": "apps/web-react/src/features/loading/AppFrame.tsx",
-          "line": 40,
+          "line": 43,
           "page": "loading",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/loading/AppFrame.tsx",
-          "line": 168,
+          "line": 175,
           "page": "loading",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101785,7 +102192,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 165,
+          "line": 164,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101826,6 +102233,26 @@
         {
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 162,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.c6d8cfb8dc0c864e",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "پیشنهاد حاکمیتی",
+      "en": "Governance proposal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 85,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104279,6 +104706,13 @@
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 80,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -105925,7 +106359,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 434,
+          "line": 437,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -106088,6 +106522,13 @@
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
           "line": 15,
           "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 255,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -106587,7 +107028,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 172,
+          "line": 171,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106838,6 +107279,13 @@
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
           "line": 21,
           "page": "labs",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 145,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -107991,7 +108439,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 82,
+          "line": 81,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108554,6 +109002,26 @@
           "component": "apps/web-react/src/features/company/contactContent.ts",
           "line": 19,
           "page": "company",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d43e39443cffad08",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "دعوت به اوپن‌فاند",
+      "en": "Referral invitation",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 280,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -110850,7 +111318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 436,
+          "line": 439,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -111651,7 +112119,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 452,
+          "line": 450,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -112799,7 +113267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 97,
+          "line": 96,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112899,11 +113367,11 @@
           "method": "pick-pipeline"
         },
         {
-          "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
-          "line": 882,
-          "page": "purchase",
-          "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 45,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -113413,17 +113881,24 @@
           "method": "bilingual-record"
         },
         {
-          "component": "apps/web-react/src/features/learn/Glossary.tsx",
-          "line": 67,
-          "page": "learn",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        },
-        {
           "component": "apps/web-react/src/features/tools/ToolPage.tsx",
           "line": 193,
           "page": "tools",
           "route": "/:locale/tools",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 265,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 270,
+          "page": "global",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -114222,6 +114697,20 @@
           "component": "apps/web-react/src/features/open-chart/OpenChartPage.tsx",
           "line": 28,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 165,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 295,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -115219,6 +115708,13 @@
           "page": "transparency",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 150,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -115431,6 +115927,13 @@
           "component": "apps/web-react/src/features/news/NewsPage.tsx",
           "line": 8,
           "page": "news",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 50,
+          "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -115863,7 +116366,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 433,
+          "line": 436,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -116824,7 +117327,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-          "line": 439,
+          "line": 437,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -119567,6 +120070,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 105,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -121048,7 +121558,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 167,
+          "line": 166,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -122982,6 +123492,13 @@
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 215,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -123325,7 +123842,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 157,
+          "line": 158,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -123806,7 +124323,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 96,
+          "line": 95,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -124735,7 +125252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 437,
+          "line": 440,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -126533,7 +127050,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 419,
+          "line": 422,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "bilingual-record"
@@ -128463,7 +128980,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 169,
+          "line": 168,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -129132,6 +129649,20 @@
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 235,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/titles/pageNames.ts",
+          "line": 240,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -129728,7 +130259,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/campaign/Campaign.tsx",
-          "line": 123,
+          "line": 122,
           "page": "campaign",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -131688,7 +132219,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 82,
+      "line": 83,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "dynamic-pair",
@@ -132168,7 +132699,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 425,
+      "line": 423,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -132347,7 +132878,7 @@
     },
     {
       "component": "apps/web-react/src/features/information/InformationShell.tsx",
-      "line": 237,
+      "line": 239,
       "page": "information",
       "route": "/:locale/:page",
       "reason": "language-neutral-brand-or-identifier",
@@ -132563,7 +133094,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/TerminalShell.tsx",
-      "line": 421,
+      "line": 419,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",

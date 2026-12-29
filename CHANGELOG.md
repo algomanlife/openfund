@@ -9,6 +9,11 @@
   - **Support.** A trader's reply reopens an answered or resolved message, and the Backstage list and dashboard show what waits for an answer ([#647](https://github.com/algomanlife/openfund/issues/647)).
   - **Backstage.** Tournament, award and migration-firm dialogs start from the current status ([#648](https://github.com/algomanlife/openfund/issues/648)); a firm is edited in place, can be renamed and its website removed ([#649](https://github.com/algomanlife/openfund/issues/649)); audit pages have no gaps and filters return only what matches ([#651](https://github.com/algomanlife/openfund/issues/651)).
   - **Backend.** One payment transaction pays one airdrop claim ([#650](https://github.com/algomanlife/openfund/issues/650)); a required text field of spaces is refused ([#652](https://github.com/algomanlife/openfund/issues/652)); an impossible date in search analytics is a 400 ([#653](https://github.com/algomanlife/openfund/issues/653)); a live trade whose submission was lost in a restart goes to reconciliation after ten minutes ([#654](https://github.com/algomanlife/openfund/issues/654)).
+- Browser-tab titles ([ADR 0093](docs/decisions/0093-page-title-system.md)):
+  - Every page has its own title in all eight languages, and it changes on every navigation. The terminal no longer keeps the title of the page before it.
+  - The terminal and Open Chart show the open symbol with its live price, also in a background tab. A price that stopped updating is marked with `⏸`. The Open Trade app does the same.
+  - Error pages have their text and title in all eight languages, and Backstage names the open section.
+  - One registry and one structure serve the site and the server; a new route without a title in every language fails the checks ([Page titles](docs/website/PAGE_TITLES.md)).
 - README refresh for v0.17.0: release text, project overview, feature list, status and 28 gallery captures of the production deployment, with the new Council NFT page.
 
 ## v0.17.0 — 2026-12-29

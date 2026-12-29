@@ -103,10 +103,6 @@ export default function Terminal() {
     }
   }, [])
 
-  useEffect(() => {
-    document.title = 'Openfund Terminal — معامله'
-  }, [])
-
   return (
     <>
       {walletHost && createPortal(<RainbowConnect />, walletHost)}

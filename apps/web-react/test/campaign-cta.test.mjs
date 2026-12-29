@@ -37,7 +37,8 @@ test('campaign SEO: indexable fa/en page with a share card', () => {
   assert.match(seo, /\(\?:whitepaper\|campaign\|open-bot\)/)
   assert.match(page, /og:image/)
   assert.match(page, /twitter:card/)
-  assert.match(page, /title=\{t\(/)
+  /* the title comes from the one registry (docs/website/PAGE_TITLES.md) */
+  assert.match(read('../src/titles/pageNames.ts'), /\n  campaign: \{\n    en: 'Openfund Prop Challenges/)
   assert.match(page, /description=\{t\(/)
 })
 

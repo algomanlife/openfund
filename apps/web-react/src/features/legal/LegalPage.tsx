@@ -19,7 +19,7 @@ export default function LegalPage({ doc: docType }: { doc: 'terms' | 'privacy' }
   useEffect(() => { let live = true; setCms(null); void fetchCmsLegalDoc(docType).then(d => { if (live) setCms(d) }); return () => { live = false } }, [docType])
   const other = docType === 'terms' ? 'privacy' : 'terms'
   const date = new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR-u-ca-persian' : locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(doc.effective + 'T00:00:00Z'))
-  return <InformationShell page={docType} description={t(doc.intro)} title={`${cms ? tx(locale, cms.title) : t(doc.title)} | Openfund`}>
+  return <InformationShell page={docType} description={t(doc.intro)}>
     <article className="container of-legal" id="top" data-legal-doc={docType}>
       <header className="of-legal-head">
         <h1>{cms ? tx(locale, cms.title) : t(doc.title)}</h1>
