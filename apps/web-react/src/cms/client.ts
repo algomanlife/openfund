@@ -438,10 +438,10 @@ async function fetchCmsFooterLinksRaw(): Promise<CmsFooterLink[] | null> {
 
 /* ---------------- navigation (public_header, whitelist) ---------------- */
 export type NavRoute = 'challenges' | 'markets' | 'rulebook' | 'transparency' | 'faq' | 'referral' | 'tools' | 'learn' | 'governance'
-  | 'ambassador' | 'revenue-model' | 'live-market-access' | 'glossary' | 'apps' | 'roadmap' | 'developers' | 'certificate-verification' | 'about' | 'contact'
+  | 'ambassador' | 'revenue-model' | 'council-nft' | 'live-market-access' | 'glossary' | 'apps' | 'roadmap' | 'developers' | 'certificate-verification' | 'about' | 'contact'
 export interface CmsNavItem { route: NavRoute; label: { fa: string; en: string }; description?: { fa: string; en: string }; icon?: string }
 const NAV_ROUTES = new Set(['challenges', 'markets', 'rulebook', 'transparency', 'faq', 'referral', 'tools', 'learn', 'governance',
-  'ambassador', 'revenue-model', 'live-market-access', 'glossary', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact'])
+  'ambassador', 'revenue-model', 'council-nft', 'live-market-access', 'glossary', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact'])
 
 async function fetchCmsNavigationRaw(): Promise<CmsNavItem[] | null> {
   interface Raw extends TranslatedRow { route: string; visible: boolean; icon?: string | null }

@@ -187,9 +187,9 @@ export const foundationChapters: WpChapter[] = [
         t('Architectural decisions are recorded as public ADRs, and capability changes must update the public feature-status register.', 'تصمیم‌های معماری به‌صورت ADR عمومی ثبت می‌شوند و هر تغییر قابلیت باید ثبت عمومی وضعیت قابلیت‌ها را به‌روز کند.'),
         t('Traders and partners contribute through the Learning Centre, the ambassador and coach programs and public issue reports.', 'معامله‌گران و همکاران از طریق مرکز آموزش، برنامه‌های سفیر و کوچ و گزارش‌های عمومی مشکلات مشارکت می‌کنند.'),
       ] },
-      { type: 'callout', tone: 'info', title: t('No token, no DAO', 'بدون توکن، بدون DAO'), text: t(
-        'Openfund has no token, no tokenomics and no on-chain governance. Community participation is valued, but it does not carry voting rights or operational authority. Any change to that would be announced as a new, separately documented decision.',
-        'اوپن‌فاند توکن، توکنومیکس یا حاکمیت آن‌چین ندارد. مشارکت جامعه ارزشمند است اما حق رأی یا اختیار عملیاتی به همراه ندارد. هرگونه تغییر در این زمینه به‌عنوان تصمیمی جدید و جداگانه مستند و اعلام خواهد شد.') },
+      { type: 'callout', tone: 'info', title: t('No governance token, no DAO', 'بدون توکن حاکمیتی، بدون DAO'), text: t(
+        'Openfund has no governance token, no tokenomics and no on-chain governance. Contributing to the project does not carry voting rights. Voting belongs to the Community Council, and entry to the council requires a Council NFT: an access pass, not an investment. See the governance chapter.',
+        'اوپن‌فاند توکن حاکمیتی، توکنومیکس یا حاکمیت آن‌چین ندارد. مشارکت در پروژه به‌تنهایی حق رأی نمی‌آورد. رأی دادن در اختیار شورای جامعه است و ورود به شورا به NFT شورا نیاز دارد: یک مجوز دسترسی، نه سرمایه‌گذاری. فصل حاکمیت را ببینید.') },
       { type: 'refs', keys: ['repo', 'readme-licensing', 'contributing', 'protocol-provenance', 'vela'] },
     ],
   },

@@ -15,7 +15,7 @@ const primary = ['markets', 'news', 'rulebook'] as const
 const challengeGroup = ['challenges', 'checkout', 'trading-objectives', 'labs', 'migrate', 'tournament', 'airdrop', 'rulebook'] as const
 /** Economy dropdown: governance, the consolidated Ambassador (IB) page and
  *  Referral & Rewards (formerly "Growth Partner" under Resources; same /referral page). */
-const economy = ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'] as const
+const economy = ['governance', 'council-nft', 'ambassador', 'transparency', 'revenue-model', 'live-market-access', 'referral'] as const
 const resources = ['faq', 'learn', 'tools', 'apps', 'roadmap', 'developers', 'certificate-verification', 'about', 'contact', 'bug-bounty', 'smart-contracts', 'status'] as const
 /** footer columns (headings and destinations); the order follows the menu */
 const FOOTER_COLUMNS: ReadonlyArray<readonly [string, { fa: string; en: string }, readonly string[]]> = [

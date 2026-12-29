@@ -511,6 +511,56 @@
         "lead": "اوپن‌فاند در فضای باز ساخته می‌شود. شورای ده‌نفرهٔ جامعه بر حوزه‌های غیرمالیِ صریحاً تفویض‌شده اختیار واقعی و اجرایی دارد. مدیریت شرکت کنترل انحصاری خزانه و همهٔ تصمیم‌های مالی را حفظ می‌کند."
       }
     },
+    "council-nft": {
+      "en": {
+        "title": "Council NFT | Openfund",
+        "description": "Only Council NFT holders can enter the Openfund council. There is one council pass for each of the ten seats, and a limited number of passes for observers.",
+        "h1": "Openfund Council NFT Your pass to the council",
+        "lead": "Only Council NFT holders can enter the Openfund council. There is one council pass for each of the ten seats, and a limited number of passes for observers."
+      },
+      "es": {
+        "title": "NFT del Consejo | Openfund",
+        "description": "Solo los titulares del NFT del Consejo pueden entrar en el consejo de Openfund. Hay un pase de consejo por cada uno de los diez escaños y un número limitado de pases para observadores.",
+        "h1": "NFT del Consejo de Openfund Su pase al consejo",
+        "lead": "Solo los titulares del NFT del Consejo pueden entrar en el consejo de Openfund. Hay un pase de consejo por cada uno de los diez escaños y un número limitado de pases para observadores."
+      },
+      "fr": {
+        "title": "NFT du Conseil | Openfund",
+        "description": "Seuls les détenteurs du NFT du Conseil peuvent entrer au conseil d’Openfund. Il existe un pass par siège, pour dix sièges, et un nombre limité de pass pour les observateurs.",
+        "h1": "NFT du Conseil Openfund Votre pass pour le conseil",
+        "lead": "Seuls les détenteurs du NFT du Conseil peuvent entrer au conseil d’Openfund. Il existe un pass par siège, pour dix sièges, et un nombre limité de pass pour les observateurs."
+      },
+      "de": {
+        "title": "Rats-NFT | Openfund",
+        "description": "Nur Inhaber eines Rats-NFT können dem Openfund-Rat beitreten. Für jeden der zehn Sitze gibt es einen Ratspass, dazu eine begrenzte Zahl von Pässen für Beobachter.",
+        "h1": "Openfund Rats-NFT Ihr Pass für den Rat",
+        "lead": "Nur Inhaber eines Rats-NFT können dem Openfund-Rat beitreten. Für jeden der zehn Sitze gibt es einen Ratspass, dazu eine begrenzte Zahl von Pässen für Beobachter."
+      },
+      "ru": {
+        "title": "NFT совета | Openfund",
+        "description": "В совет Openfund могут войти только владельцы NFT совета. На каждое из десяти мест приходится один пропуск, ещё есть ограниченное число пропусков для наблюдателей.",
+        "h1": "NFT совета Openfund Ваш пропуск в совет",
+        "lead": "В совет Openfund могут войти только владельцы NFT совета. На каждое из десяти мест приходится один пропуск, ещё есть ограниченное число пропусков для наблюдателей."
+      },
+      "zh-CN": {
+        "title": "理事会 NFT | Openfund",
+        "description": "只有理事会 NFT 持有者才能进入 Openfund 理事会。十个席位各对应一张理事会通行证，另有数量有限的观察员通行证。",
+        "h1": "Openfund 理事会 NFT 您进入理事会的通行证",
+        "lead": "只有理事会 NFT 持有者才能进入 Openfund 理事会。十个席位各对应一张理事会通行证，另有数量有限的观察员通行证。"
+      },
+      "ar": {
+        "title": "NFT المجلس | Openfund",
+        "description": "لا يدخل مجلس Openfund إلا حاملو NFT المجلس. يوجد تصريح مجلس واحد لكل مقعد من المقاعد العشرة، وعدد محدود من التصاريح للمراقبين.",
+        "h1": "NFT مجلس Openfund تصريحك لدخول المجلس",
+        "lead": "لا يدخل مجلس Openfund إلا حاملو NFT المجلس. يوجد تصريح مجلس واحد لكل مقعد من المقاعد العشرة، وعدد محدود من التصاريح للمراقبين."
+      },
+      "fa": {
+        "title": "NFT شورا | Openfund",
+        "description": "فقط دارندگان NFT شورا می‌توانند وارد شورای اوپن‌فاند شوند. برای هر یک از ده کرسی یک مجوز شورا وجود دارد و تعداد محدودی مجوز هم برای ناظران است.",
+        "h1": "NFT شورای اوپن‌فاند مجوز حضور تو در شورا",
+        "lead": "فقط دارندگان NFT شورا می‌توانند وارد شورای اوپن‌فاند شوند. برای هر یک از ده کرسی یک مجوز شورا وجود دارد و تعداد محدودی مجوز هم برای ناظران است."
+      }
+    },
     "faq": {
       "en": {
         "title": "FAQ | Openfund",

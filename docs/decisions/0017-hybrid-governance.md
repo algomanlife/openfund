@@ -2,6 +2,7 @@
 
 - **Status:** Accepted for implementation; not in production use
 - **Date:** 2026-11-09
+- **Amended by:** [ADR 0092](0092-council-nft.md) (a Council NFT is required for council entry and voting)
 - **Policy source:** [GOVERNANCE.md](../../GOVERNANCE.md)
 - **Note on numbering:** ADR 0015 covers economy and ADR 0016 covers the structured Whitepaper; hybrid governance uses 0017.
 

@@ -7,7 +7,7 @@ import { load, loadPage, cleanup, mockFetch, waitFor } from './support/dom.mjs'
 
 const { CAPABILITIES, STATE_LABELS, PAGE_CAPABILITIES } = await load('../src/data/capabilityStatus.ts')
 const LOCALES = ['en', 'es', 'fr', 'de', 'ru', 'zh-CN', 'ar', 'fa']
-const NAMED = ['perpetual', 'protocol', 'smart-contracts', 'governance', 'ambassador', 'coach', 'premium-league', 'mobile', 'metatrader', 'ctrader']
+const NAMED = ['perpetual', 'protocol', 'smart-contracts', 'governance', 'council-nft', 'ambassador', 'coach', 'premium-league', 'mobile', 'metatrader', 'ctrader']
 
 beforeEach(() => { mockFetch([[/./, { status: 503, body: {} }]]) })
 afterEach(cleanup)
@@ -34,6 +34,7 @@ test('informational, simulated, trial, disabled, Arbitrum Sepolia and production
 
 const pages = [
   ['governance', '../src/features/governance/Governance.tsx', '/:locale/governance'],
+  ['council-nft', '../src/features/governance/CouncilNft.tsx', '/:locale/council-nft'],
   ['ambassador', '../src/features/partners/Ambassador.tsx', '/:locale/ambassador'],
   ['smart-contracts', '../src/features/contracts/SmartContractsPage.tsx', '/:locale/smart-contracts'],
 ]

@@ -349,7 +349,9 @@ decision: [ADR 0017](../decisions/0017-hybrid-governance.md).
 | Council seated and populated | Planned | Requires management appointments and eligibility verification; none exist |
 | Ambassador, Coach and Funded Trader registries feeding eligibility | Blocked | No approved registry on this base; eligibility is a management-verified record |
 | Whitepaper governance chapter | In Progress | Bilingual chapter prepared; the Whitepaper app was merged via #60 and is released in v0.8.0, whose existing governance chapter must be replaced when it merges |
-| On-chain or token governance | Not planned | Not a capability and not a commitment |
+| Council NFT page and policy | Completed in source; not deployed | `/:locale/council-nft`, Economy menu, Governance page and whitepaper; ten council passes, observer passes without a vote; price, artwork, network, marketplace and observer count not announced ([ADR 0092](../decisions/0092-council-nft.md)) |
+| Council NFT sale and ownership check | Planned | Needs the announced contract; required before the first council is seated |
+| On-chain or token-weighted governance | Not planned | Not a capability and not a commitment; the Council NFT is an access pass |
 
 ## Openfund chart indicators
 
