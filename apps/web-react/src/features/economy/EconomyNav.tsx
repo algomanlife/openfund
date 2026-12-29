@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { labels, type Locale } from '../information/content'
 
-export const ECONOMY_PAGES = ['governance', 'ambassador', 'transparency', 'revenue-model', 'live-market-access'] as const
+export const ECONOMY_PAGES = ['governance', 'council-nft', 'ambassador', 'transparency', 'revenue-model', 'live-market-access'] as const
 export type EconomyPage = typeof ECONOMY_PAGES[number]
 
 /** In-page navigation between the Economy sub-pages (same order as the menu). */

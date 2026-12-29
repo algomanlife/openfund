@@ -187,6 +187,11 @@ labelled "Advisory — Non-Binding". The governance system cannot transfer funds
 create obligations, change prices, rates, balances or risk limits, or execute
 transactions. See [GOVERNANCE.md](GOVERNANCE.md) sections 8 and 14.
 
+**Council NFT.** Entry to the council and voting require a Council NFT
+([GOVERNANCE.md](GOVERNANCE.md) section 4.1). It carries no profit share and no claim
+on the treasury. Its price and the treatment of sale proceeds are not decided, so it
+is not part of the revenue model.
+
 ## Economic assumptions
 
 Planning assumptions are not company performance. Examples:

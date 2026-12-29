@@ -33,11 +33,13 @@ This page separates what exists from what is planned. It promises no dates.
 
 ## Planned
 
+- Council NFT: announce the collection, then build and test the ownership check for entry and voting ([ADR 0092](../decisions/0092-council-nft.md)). It is required before the first council is seated
 - Whitepaper governance chapter in the Whitepaper app (see [WHITEPAPER_GOVERNANCE.md](WHITEPAPER_GOVERNANCE.md))
 - First constituency elections, once management approves rules and voter criteria
 - Registries for ambassadors, coaches and funded traders that governance can read as evidence
 
 ## Not planned
 
-On-chain or token governance. It is an optional research direction only, and would need
+On-chain or token-weighted governance. The Council NFT is an access pass, not a voting
+token: votes stay off-chain, one per member. On-chain governance is an optional research direction only, and would need
 its own approved and audited design.

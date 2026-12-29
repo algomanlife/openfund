@@ -92,8 +92,21 @@ export const futureChapters: WpChapter[] = [
         { title: t('Four-eyes expenses', 'هزینه با تأیید دو نفر'), text: t('An expense recorded by one operator must be verified by another before it counts.', 'هزینه‌ای که یک اپراتور ثبت می‌کند پیش از محاسبه باید توسط اپراتور دیگری تأیید شود.') },
         { title: t('Technical oversight', 'نظارت فنی'), text: t('Reviewed pull requests, required checks, immutable releases and a public production version endpoint.', 'درخواست‌های ادغام بازبینی‌شده، بررسی‌های الزامی، نسخه‌های تغییرناپذیر و نقطهٔ پایانی عمومی نسخهٔ محیط اصلی.') },
         { title: t('Content governance', 'حاکمیت محتوا'), text: t('Editors publish content in Directus; the public sees published rows only, and the CMS never edits financial records.', 'ویراستاران محتوا را در Directus منتشر می‌کنند؛ عموم فقط ردیف‌های منتشرشده را می‌بینند و CMS هرگز سوابق مالی را ویرایش نمی‌کند.') },
-        { title: t('Community contributions', 'مشارکت‌های جامعه'), text: t('Anyone can propose changes through pull requests and issues. Contributions inform the project; they do not confer voting rights or operational authority.', 'هر کسی می‌تواند از طریق درخواست ادغام و گزارش مشکل تغییر پیشنهاد کند. مشارکت‌ها بر پروژه اثر می‌گذارند اما حق رأی یا اختیار عملیاتی ایجاد نمی‌کنند.') },
+        { title: t('Community contributions', 'مشارکت‌های جامعه'), text: t('Anyone can propose changes through pull requests and issues. Contributions inform the project; on their own they do not confer voting rights or operational authority.', 'هر کسی می‌تواند از طریق درخواست ادغام و گزارش مشکل تغییر پیشنهاد کند. مشارکت‌ها بر پروژه اثر می‌گذارند اما به‌تنهایی حق رأی یا اختیار عملیاتی ایجاد نمی‌کنند.') },
       ] },
+      { type: 'h3', text: t('Council NFT: the pass to the council', 'NFT شورا: مجوز ورود به شورا') },
+      { type: 'p', text: t(
+        'The Community Council has ten seats and decides delegated, non-financial matters. Only holders of an officially announced Council NFT can enter it, and only a wallet that holds a council pass can vote.',
+        'شورای جامعه ده کرسی دارد و دربارهٔ موضوعات غیرمالیِ تفویض‌شده تصمیم می‌گیرد. فقط دارندگان NFT اعلام‌شدهٔ شورا می‌توانند وارد آن شوند و فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد.') },
+      { type: 'list', items: [
+        t('Council passes: ten, equal to the number of council seats.', 'مجوزهای شورا: ده عدد، برابر با تعداد کرسی‌های شورا.'),
+        t('Observer passes: a limited number for observers, who attend and do not vote.', 'مجوزهای ناظر: تعدادی محدود برای ناظران که حضور دارند و رأی نمی‌دهند.'),
+        t('One person holds one seat and one vote, however many passes they own. The eligibility rules of each seat still apply.', 'هر فرد، با هر تعداد مجوز، یک کرسی و یک رأی دارد. شرایط هر کرسی همچنان برقرار است.'),
+        t('A pass gives no profit share, no claim on the treasury and no financial authority.', 'مجوز سهم سود، حقی بر خزانه یا اختیار مالی نمی‌دهد.'),
+      ] },
+      { type: 'callout', tone: 'info', title: t('Not on sale yet', 'هنوز در حال فروش نیست'), text: t(
+        'Price, artwork, network, marketplace, sale date and the number of observer passes will be announced later. The wallet check for voting is not active until the collection is announced, and no council is seated yet.',
+        'قیمت، طرح‌ها، شبکه، بستر انتشار، زمان فروش و تعداد مجوزهای ناظر بعداً اعلام می‌شود. بررسی کیف پول برای رأی دادن تا معرفی مجموعه فعال نیست و هنوز شورایی تشکیل نشده است.') },
       { type: 'refs', keys: ['contributing', 'feature-status', 'releases'] },
     ],
   },

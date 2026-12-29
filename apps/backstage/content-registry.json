@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 6000,
-    "mappedCalls": 2634,
+    "uniqueRecords": 6057,
+    "mappedCalls": 2643,
     "exceptions": 79,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -444,6 +444,19 @@
         "view": "governance-proposal",
         "collections": [
           "ui_messages"
+        ],
+        "areas": [
+          "governance"
+        ]
+      },
+      {
+        "path": "/:locale/council-nft",
+        "view": "council-nft",
+        "collections": [
+          "ui_messages",
+          "pages",
+          "navigation_items",
+          "footer_links"
         ],
         "areas": [
           "governance"
@@ -1430,7 +1443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 160,
+          "line": 173,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -1999,7 +2012,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 70,
+          "line": 72,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -3382,7 +3395,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 114,
+          "line": 123,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3604,7 +3617,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -4223,6 +4236,26 @@
       ]
     },
     {
+      "key": "react.0569aa8ae6a641d8",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اگر مجوز از کیف پولت خارج شود، حق رأی هم از بین می‌رود.",
+      "en": "If the pass leaves your wallet, the right to vote leaves with it.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 64,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.056f2f0bf2c7a2cf",
       "namespace": "react",
       "area": "Website",
@@ -4335,7 +4368,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 70,
+          "line": 83,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -4499,6 +4532,33 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.06031451951bdfff",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هر فرد، با هر تعداد مجوز، یک کرسی و یک رأی دارد. شرایط هر کرسی همچنان برقرار است.",
+      "en": "One person holds one seat and one vote, however many passes they own. The eligibility rules of each seat still apply.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 104,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 62,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -4935,7 +4995,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 87,
+          "line": 96,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5102,7 +5162,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 72,
+          "line": 74,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5142,7 +5202,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 68,
+          "line": 70,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6837,7 +6897,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 62,
+          "line": 75,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7006,6 +7066,26 @@
           "component": "apps/web-react/src/features/open-chart/labels.ts",
           "line": 66,
           "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.0aa997ce765e48be",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوز باید در همان کیف پولی باشد که با آن وارد می‌شوی.",
+      "en": "The pass must be in the wallet you sign in with.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 49,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -7238,7 +7318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 154,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7719,7 +7799,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 153,
+          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -7779,7 +7859,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 73,
+          "line": 74,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9581,7 +9661,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -9748,14 +9828,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 142,
+          "line": 145,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 150,
+          "line": 153,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10830,7 +10910,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 45,
+          "line": 46,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -10858,7 +10938,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 115,
+          "line": 118,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11434,7 +11514,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 152,
+          "line": 165,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -12320,6 +12400,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathE.ts",
           "line": 101,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.15b63ac74584919b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "کیف پولت را وصل کن",
+      "en": "Connect your wallet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 49,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -13462,7 +13562,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 96,
+          "line": 105,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13982,7 +14082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 40,
+          "line": 41,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -14577,7 +14677,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 150,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14997,7 +15097,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 104,
+          "line": 105,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15312,7 +15412,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 69,
+          "line": 71,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15332,7 +15432,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 160,
+          "line": 163,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15447,7 +15547,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 145,
+          "line": 158,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -15707,7 +15807,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 67,
+          "line": 69,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15982,7 +16082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 80,
+          "line": 83,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -16884,7 +16984,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 103,
+          "line": 116,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -16904,7 +17004,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 146,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -17392,7 +17492,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 117,
+          "line": 120,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18802,6 +18902,33 @@
       ]
     },
     {
+      "key": "react.229815a114d20c67",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "NFT شورا: مجوز ورود به شورا",
+      "en": "Council NFT: the pass to the council",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 97,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 55,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.22a82f8a89bf749e",
       "namespace": "react",
       "area": "Website",
@@ -18977,26 +19104,6 @@
           "line": 642,
           "page": "purchase",
           "route": "/:locale/checkout; /:locale/:product/purchases",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
-      "key": "react.22deea8dedddbe99",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "بدون توکن، بدون DAO",
-      "en": "No token, no DAO",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
-          "line": 190,
-          "page": "global",
-          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -19736,6 +19843,26 @@
           "component": "apps/web-react/src/features/objectives/TradingObjectivesPage.tsx",
           "line": 31,
           "page": "objectives",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.242dea6a7fc9e556",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حضور در شورا به‌عنوان ناظر",
+      "en": "Entry to the council as an observer",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 41,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -20584,7 +20711,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -20786,6 +20913,26 @@
       ]
     },
     {
+      "key": "react.2676ad0a837216ce",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هنوز چیزی برای فروش نیست. هیچ مجموعه یا آدرس قراردادی معرفی نشده است.",
+      "en": "Nothing is on sale yet. No collection or contract address has been announced.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/data/capabilityStatus.ts",
+          "line": 69,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.26809c475216e3ff",
       "namespace": "react",
       "area": "Website",
@@ -20799,6 +20946,26 @@
         {
           "component": "apps/web-react/src/features/governance/governanceModel.ts",
           "line": 35,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.2686e32c0ca57bb0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تعداد مجوزهای شورا با تعداد کرسی‌های شورا برابر است. طرح‌ها تا زمان معرفی پنهان می‌مانند.",
+      "en": "The number of council passes equals the number of council seats. The artwork stays sealed until it is announced.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 25,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21427,6 +21594,26 @@
       ]
     },
     {
+      "key": "react.27c5d66a0969d8ba",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوزی که درِ شورا را باز می‌کند.",
+      "en": "The pass that opens the council.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/navigation/megaMenu.ts",
+          "line": 80,
+          "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.27cfb13ad13a0ea2",
       "namespace": "react",
       "area": "Website",
@@ -21659,7 +21846,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 161,
+          "line": 174,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -22761,7 +22948,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 119,
+          "line": 122,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23275,7 +23462,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 39,
+          "line": 40,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -24228,6 +24415,26 @@
       ]
     },
     {
+      "key": "react.2d3ec7bb176c8877",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رأی فقط تا وقتی معتبر است که مجوز در کیف پولت باشد",
+      "en": "The vote counts only while the pass is in your wallet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 38,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.2d3f62383c8d1ea4",
       "namespace": "react",
       "area": "Global Content",
@@ -24427,7 +24634,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 59,
+          "line": 72,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24467,7 +24674,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 119,
+          "line": 132,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27222,6 +27429,33 @@
       ]
     },
     {
+      "key": "react.325cac64718e1486",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "شورای جامعه ده کرسی دارد و دربارهٔ موضوعات غیرمالیِ تفویض‌شده تصمیم می‌گیرد. فقط دارندگان NFT اعلام‌شدهٔ شورا می‌توانند وارد آن شوند و فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد.",
+      "en": "The Community Council has ten seats and decides delegated, non-financial matters. Only holders of an officially announced Council NFT can enter it, and only a wallet that holds a council pass can vote.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 98,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 56,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.326a99221a9ddb32",
       "namespace": "react",
       "area": "User Dashboard",
@@ -27408,7 +27642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 86,
+          "line": 87,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27790,6 +28024,26 @@
       ]
     },
     {
+      "key": "react.33517bc709b03241",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "NFT شورای اوپن‌فاند",
+      "en": "Openfund Council NFT",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 11,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3356a980a1aaa53c",
       "namespace": "react",
       "area": "Global Content",
@@ -27922,7 +28176,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 106,
+          "line": 107,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28177,14 +28431,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 143,
+          "line": 146,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 151,
+          "line": 154,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28561,7 +28815,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 41,
+          "line": 42,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -28770,6 +29024,26 @@
       ]
     },
     {
+      "key": "react.35154736f77ca176",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوز شورا",
+      "en": "Council pass",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 20,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.3516001116ec2c53",
       "namespace": "react",
       "area": "Website",
@@ -28909,7 +29183,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 80,
+          "line": 93,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28989,7 +29263,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 97,
+          "line": 100,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29149,7 +29423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 127,
+          "line": 140,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -30203,7 +30477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 159,
+          "line": 162,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -30330,7 +30604,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 154,
+          "line": 167,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31124,7 +31398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 96,
+          "line": 99,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31526,7 +31800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 76,
+          "line": 89,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31660,7 +31934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 57,
+          "line": 59,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -31784,6 +32058,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.3bb9a8e702d4eb8b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قانون شورا: فقط کیف پولی که NFT اعلام‌شدهٔ شورا را دارد می‌تواند رأی بدهد. بررسی خودکار کیف پول پس از معرفی مجموعه آغاز می‌شود.",
+      "en": "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
+          "line": 47,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -31989,7 +32283,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 57,
+          "line": 70,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32207,6 +32501,13 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 55,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/labs/LabsPage.tsx",
@@ -32521,6 +32822,26 @@
           "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
           "line": 97,
           "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.3d58416e176267ec",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دو مجوز، دو نقش",
+      "en": "Two passes, two roles",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 23,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -33891,6 +34212,26 @@
       ]
     },
     {
+      "key": "react.3f9a0fd32a9cc327",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "اوپن‌فاند توکن حاکمیتی، توکنومیکس یا حاکمیت آن‌چین ندارد. مشارکت در پروژه به‌تنهایی حق رأی نمی‌آورد. رأی دادن در اختیار شورای جامعه است و ورود به شورا به NFT شورا نیاز دارد: یک مجوز دسترسی، نه سرمایه‌گذاری. فصل حاکمیت را ببینید.",
+      "en": "Openfund has no governance token, no tokenomics and no on-chain governance. Contributing to the project does not carry voting rights. Voting belongs to the Community Council, and entry to the council requires a Council NFT: an access pass, not an investment. See the governance chapter.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
+          "line": 190,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.3f9cfdd024f43e4a",
       "namespace": "react",
       "area": "Global Content",
@@ -34221,6 +34562,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.402b612dbe8abecd",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فروش هنوز باز نشده",
+      "en": "Sale not open yet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 17,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -35154,6 +35515,26 @@
       ]
     },
     {
+      "key": "react.41be66dd96e1c33d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "از کیف پول تا رأی",
+      "en": "From wallet to vote",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 27,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.41cd528b8afa6af7",
       "namespace": "react",
       "area": "Website",
@@ -35794,7 +36175,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 68,
+          "line": 81,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -36361,7 +36742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 48,
+          "line": 50,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37129,7 +37510,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 105,
+          "line": 114,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39442,7 +39823,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 95,
+          "line": 98,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -39629,7 +40010,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 65,
+          "line": 66,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -39656,7 +40037,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 63,
+          "line": 65,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -39863,7 +40244,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 186,
+          "line": 189,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -40083,7 +40464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 63,
+          "line": 76,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -41163,6 +41544,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 106,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.4dff44c715ae58f3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تعداد محدود، به‌زودی اعلام می‌شود",
+      "en": "Limited number, to be announced",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 40,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -42858,26 +43259,6 @@
       ]
     },
     {
-      "key": "react.512787648eb5d226",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "هر کسی می‌تواند از طریق درخواست ادغام و گزارش مشکل تغییر پیشنهاد کند. مشارکت‌ها بر پروژه اثر می‌گذارند اما حق رأی یا اختیار عملیاتی ایجاد نمی‌کنند.",
-      "en": "Anyone can propose changes through pull requests and issues. Contributions inform the project; they do not confer voting rights or operational authority.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 95,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.512a97b769a89b9b",
       "namespace": "react",
       "area": "Website",
@@ -42950,7 +43331,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 123,
+          "line": 126,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -43901,7 +44282,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 46,
+          "line": 47,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -44033,6 +44414,26 @@
           "page": "inbox",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.5335fbdc67d91dd0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "به‌زودی اعلام می‌شود",
+      "en": "To be announced",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 19,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -44289,7 +44690,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 162,
+          "line": 175,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -44905,7 +45306,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 146,
+          "line": 159,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -46052,7 +46453,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 125,
+          "line": 128,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -47376,7 +47777,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 63,
+          "line": 76,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -47664,6 +48065,26 @@
       ]
     },
     {
+      "key": "react.5a740252c4472f88",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "قوانین NFT شورا",
+      "en": "Council NFT rules",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 29,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5a75b3f227c0312c",
       "namespace": "react",
       "area": "Website",
@@ -47818,7 +48239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 57,
+          "line": 70,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -49308,6 +49729,26 @@
       ]
     },
     {
+      "key": "react.5da85029c4cc0d63",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هر فرد یک کرسی و یک رأی دارد. داشتن مجوز بیشتر، رأی بیشتری نمی‌دهد.",
+      "en": "One person holds one seat and one vote. Owning more passes does not add votes.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 62,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5dabc7ae5da6d2a8",
       "namespace": "react",
       "area": "Global Content",
@@ -49688,7 +50129,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 81,
+          "line": 94,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -51098,7 +51539,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 184,
+          "line": 187,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51125,7 +51566,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -51952,7 +52393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 61,
+          "line": 63,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52216,6 +52657,26 @@
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.638d561b3a102cbb",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوز حضور تو در شورا",
+      "en": "Your pass to the council",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 12,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -52875,14 +53336,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 67,
+          "line": 69,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 78,
+          "line": 91,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -52922,7 +53383,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 78,
+          "line": 87,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53551,6 +54012,33 @@
       ]
     },
     {
+      "key": "react.66490190e3e00436",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "مجوزهای شورا: ده عدد، برابر با تعداد کرسی‌های شورا.",
+      "en": "Council passes: ten, equal to the number of council seats.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 102,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 60,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.664e4b8a86ddef7e",
       "namespace": "react",
       "area": "Global Content",
@@ -54004,7 +54492,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 139,
+          "line": 152,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -55521,6 +56009,26 @@
       ]
     },
     {
+      "key": "react.6a58657924db6b63",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تا وقتی اوپن‌فاند مجموعهٔ رسمی را در همین صفحه معرفی نکرده، هر NFT که با این نام فروخته شود متعلق به ما نیست.",
+      "en": "Until Openfund announces the official collection here, any NFT sold under this name is not ours.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 66,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6a7362aa3333ecb8",
       "namespace": "react",
       "area": "Global Content",
@@ -56531,7 +57039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 93,
+          "line": 94,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -56896,6 +57404,26 @@
       ]
     },
     {
+      "key": "react.6cd70f76f31f3f4c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "داشتن مجوز لازم است، اما جای شرایط هر کرسی شورا را نمی‌گیرد. پیش از خرید آن‌ها را بررسی کن.",
+      "en": "The pass is required but does not replace the eligibility rules of each council seat. Check them before you buy.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 63,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.6cd91cc14df83bff",
       "namespace": "react",
       "area": "Website",
@@ -56989,7 +57517,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 59,
+          "line": 72,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58293,7 +58821,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 79,
+          "line": 92,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59015,7 +59543,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 75,
+          "line": 77,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59164,6 +59692,26 @@
           "component": "apps/web-react/src/features/learn/PathPage.tsx",
           "line": 18,
           "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.71db8dbb82cdacd1",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "۱۰ مجوز، برای هر کرسی یکی",
+      "en": "10 passes, one per seat",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 35,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -59656,7 +60204,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 61,
+          "line": 74,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60051,7 +60599,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -60181,6 +60729,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 335,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.74e14f615a1f0ee5",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "وقتی فروش باز شد، NFT رسمی شورا را بخر.",
+      "en": "Buy an official Council NFT when the sale opens.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 48,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -60379,7 +60947,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 60,
+          "line": 73,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60419,7 +60987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 83,
+          "line": 96,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -60439,7 +61007,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 92,
+          "line": 95,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61370,7 +61938,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -61497,7 +62065,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 119,
+          "line": 120,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61671,7 +62239,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -63100,7 +63668,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 149,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -63665,6 +64233,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7b326980e9cb34de",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فقط دارندگان NFT شورا می‌توانند وارد شورا شوند. برای هر کرسی یک مجوز شورا وجود دارد و مجوزهایی هم برای ناظران است؛ فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد. فروش هنوز باز نشده است.",
+      "en": "Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/Governance.tsx",
+          "line": 71,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -64317,7 +64905,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 106,
+          "line": 119,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -64837,7 +65425,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 78,
+          "line": 91,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -65111,9 +65699,36 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 128,
+          "line": 131,
           "page": "navigation",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7e38110a6c6abe14",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "NFT شورا",
+      "en": "Council NFT",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/Governance.tsx",
+          "line": 71,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/information/content.ts",
+          "line": 38,
+          "page": "information",
+          "route": "/:locale/:page",
           "method": "bilingual-record"
         }
       ]
@@ -65650,6 +66265,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.7fdc72d6037a888e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "طرح‌ها",
+      "en": "Artwork",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 55,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -66469,7 +67104,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 63,
+          "line": 65,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -68736,7 +69371,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 90,
+          "line": 93,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69231,6 +69866,26 @@
       ]
     },
     {
+      "key": "react.87edea8266d1b0f2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دنبال کردن پیشنهادها و گفت‌وگوها از نزدیک",
+      "en": "Follow proposals and discussions from the inside",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 42,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.87f1fd871b935edd",
       "namespace": "react",
       "area": "Global Content",
@@ -69550,7 +70205,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 71,
+          "line": 84,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -69671,7 +70326,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 129,
+          "line": 132,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69831,7 +70486,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 93,
+          "line": 96,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69865,7 +70520,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 62,
+          "line": 63,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -69954,6 +70609,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathC.ts",
           "line": 391,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.892b20f35bb819b3",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "چه چیزهایی بعداً معرفی می‌شود",
+      "en": "What is still to come",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 28,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -70076,6 +70751,26 @@
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.898d707a433dc89c",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هر کسی می‌تواند از طریق درخواست ادغام و گزارش مشکل تغییر پیشنهاد کند. مشارکت‌ها بر پروژه اثر می‌گذارند اما به‌تنهایی حق رأی یا اختیار عملیاتی ایجاد نمی‌کنند.",
+      "en": "Anyone can propose changes through pull requests and issues. Contributions inform the project; on their own they do not confer voting rights or operational authority.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 95,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -70838,7 +71533,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 78,
+          "line": 81,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71361,7 +72056,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 89,
+          "line": 92,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71448,7 +72143,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 62,
+          "line": 75,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71655,7 +72350,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 138,
+          "line": 151,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71775,7 +72470,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 43,
+          "line": 44,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -71948,6 +72643,33 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.8cae1d55926794ef",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "مجوز سهم سود، حقی بر خزانه یا اختیار مالی نمی‌دهد.",
+      "en": "A pass gives no profit share, no claim on the treasury and no financial authority.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 105,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 63,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -72151,7 +72873,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 81,
+          "line": 84,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72238,7 +72960,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 164,
+          "line": 177,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -72523,6 +73245,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.8d9f8ee43fc524ae",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "پس از بررسی شرایط، به‌عنوان عضو یا ناظر وارد می‌شوی.",
+      "en": "After the eligibility check you join as a member or an observer.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 50,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -73027,7 +73769,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 84,
+          "line": 87,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73207,7 +73949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 63,
+          "line": 65,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73401,7 +74143,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 58,
+          "line": 60,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73950,6 +74692,26 @@
       ]
     },
     {
+      "key": "react.9002a51bb4f96e0d",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوز ناظر",
+      "en": "Observer pass",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 21,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.90042565e2322dcd",
       "namespace": "react",
       "area": "Global Content",
@@ -74002,7 +74764,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 71,
+          "line": 73,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74163,7 +74925,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 137,
+          "line": 150,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -74671,10 +75433,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 148,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.91d6638a4d794fb6",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شبکه و بستر انتشار",
+      "en": "Network and marketplace",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 55,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -74771,7 +75553,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 103,
+          "line": 106,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75766,14 +76548,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 51,
+          "line": 52,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -75801,7 +76583,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 158,
+          "line": 161,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76210,6 +76992,26 @@
       ]
     },
     {
+      "key": "react.94ff55b6a927ba7e",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فقط کیف پولی که NFT اعلام‌شدهٔ شورا را دارد می‌تواند وارد شورا شود. فقط دارندگان مجوز شورا می‌توانند رأی بدهند.",
+      "en": "Only a wallet that holds an officially announced Council NFT can enter the council. Only council pass holders can vote.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 60,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9508b45849dd12ac",
       "namespace": "react",
       "area": "Global Content",
@@ -76286,6 +77088,33 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.952ae3d5207a2245",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "مجوزهای ناظر: تعدادی محدود برای ناظران که حضور دارند و رأی نمی‌دهند.",
+      "en": "Observer passes: a limited number for observers, who attend and do not vote.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 103,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 61,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -76569,7 +77398,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 118,
+          "line": 119,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76729,7 +77558,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 69,
+          "line": 71,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77310,7 +78139,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 147,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77758,7 +78587,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/data/capabilityStatus.ts",
-          "line": 69,
+          "line": 78,
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78947,7 +79776,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 58,
+          "line": 60,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -79228,7 +80057,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 113,
+          "line": 114,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79836,7 +80665,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 73,
+          "line": 75,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80605,7 +81434,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 83,
+          "line": 96,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81181,7 +82010,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 118,
+          "line": 131,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81823,7 +82652,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 81,
+          "line": 94,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81937,14 +82766,14 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 136,
+          "line": 139,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 154,
+          "line": 157,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81984,7 +82813,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 61,
+          "line": 74,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82171,7 +83000,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 74,
+          "line": 87,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82612,7 +83441,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 80,
+          "line": 93,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -82775,7 +83604,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 105,
+          "line": 106,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82817,6 +83646,26 @@
           "component": "apps/web-react/src/features/navigation/products.ts",
           "line": 60,
           "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.a147babe183e5254",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تصویر نمونه: مجوزهای شورا یکی‌یکی از یک کارت شناور جدا می‌شوند و ده کرسی شورا و سپس جایگاه ناظران پشت آن‌ها را روشن می‌کنند.",
+      "en": "Illustration: council passes leave a floating card one by one and light up ten council seats, then the observer gallery behind them.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 15,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -85636,7 +86485,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 63,
+          "line": 64,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -86984,6 +87833,26 @@
       ]
     },
     {
+      "key": "react.a992ea13b4d92a59",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "رأی بده",
+      "en": "Vote",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 51,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.a99f33b8faf37108",
       "namespace": "react",
       "area": "Website",
@@ -87244,7 +88113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 60,
+          "line": 73,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88327,7 +89196,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 102,
+          "line": 115,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88368,7 +89237,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 105,
+          "line": 108,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88538,7 +89407,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 64,
+          "line": 65,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -88908,6 +89777,26 @@
       ]
     },
     {
+      "key": "react.ad7a59aba1e748ab",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "اعضای شورا با کیف پولی رأی می‌دهند که مجوز در آن است.",
+      "en": "Council members vote with the wallet that holds the pass.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 51,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ad87aabddfce7bbd",
       "namespace": "react",
       "area": "Global Content",
@@ -89060,7 +89949,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 44,
+          "line": 45,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -89317,6 +90206,26 @@
       ]
     },
     {
+      "key": "react.ae2755db41697299",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "حاکمیت و شورا",
+      "en": "Governance and council",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 30,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ae279b13e5bed46f",
       "namespace": "react",
       "area": "Website",
@@ -89349,7 +90258,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 121,
+          "line": 134,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90535,7 +91444,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 73,
+          "line": 86,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -90715,7 +91624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 124,
+          "line": 127,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -90882,7 +91791,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 83,
+          "line": 84,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91717,7 +92626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 141,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -91837,7 +92746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 104,
+          "line": 107,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -91877,7 +92786,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 92,
+          "line": 93,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92157,7 +93066,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 42,
+          "line": 43,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -93241,7 +94150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 88,
+          "line": 91,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93281,7 +94190,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 47,
+          "line": 48,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -93409,7 +94318,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 151,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93591,6 +94500,26 @@
           "component": "apps/web-react/src/features/roadmap/productRoadmap.ts",
           "line": 91,
           "page": "roadmap",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b7df47c856056a92",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "در جایگاهت بنشین",
+      "en": "Take your place",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 50,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -94333,7 +95262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 148,
+          "line": 161,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -94991,6 +95920,26 @@
       ]
     },
     {
+      "key": "react.ba347ed4c3c689d4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دیدن شورا",
+      "en": "See the council",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 18,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.ba4632249c5b09a8",
       "namespace": "react",
       "area": "Global Content",
@@ -95003,7 +95952,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 128,
+          "line": 141,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -95471,7 +96420,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 72,
+          "line": 74,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -96320,7 +97269,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 50,
+          "line": 51,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -97344,7 +98293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 56,
+          "line": 58,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97744,7 +98693,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 91,
+          "line": 94,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97788,6 +98737,26 @@
           "page": "tournament",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.c0613725723c99bb",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "بدون توکن حاکمیتی، بدون DAO",
+      "en": "No governance token, no DAO",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
+          "line": 190,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -100454,7 +101423,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 76,
+          "line": 78,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100494,7 +101463,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 74,
+          "line": 76,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100514,7 +101483,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 149,
+          "line": 162,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -100621,7 +101590,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 130,
+          "line": 133,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -101463,6 +102432,26 @@
       ]
     },
     {
+      "key": "react.c8eac288314723e0",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مجوز بگیر",
+      "en": "Get a pass",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 48,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.c8f7110a6f4ab8de",
       "namespace": "react",
       "area": "Global Content",
@@ -101911,7 +102900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 87,
+          "line": 90,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102341,7 +103330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 79,
+          "line": 80,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103706,7 +104695,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 151,
+          "line": 164,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -103907,7 +104896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 152,
+          "line": 165,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -105524,7 +106513,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 70,
+          "line": 72,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -105664,7 +106653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 48,
+          "line": 49,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -105769,6 +106758,26 @@
           "page": "economy",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.d137c2a8b27d6eb4",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "یک رأی در هر پیشنهاد شورا",
+      "en": "One vote on every council proposal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 37,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -106373,7 +107382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 82,
+          "line": 85,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106593,7 +107602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 65,
+          "line": 78,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -106800,7 +107809,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 147,
+          "line": 160,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107140,7 +108149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 51,
+          "line": 53,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -107385,6 +108394,33 @@
           "page": "company",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d44052329bdb02de",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "قیمت، طرح‌ها، شبکه، بستر انتشار، زمان فروش و تعداد مجوزهای ناظر بعداً اعلام می‌شود. بررسی کیف پول برای رأی دادن تا معرفی مجموعه فعال نیست و هنوز شورایی تشکیل نشده است.",
+      "en": "Price, artwork, network, marketplace, sale date and the number of observer passes will be announced later. The wallet check for voting is not active until the collection is announced, and no council is seated yet.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 107,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 65,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -107775,7 +108811,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 126,
+          "line": 139,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108152,7 +109188,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 79,
+          "line": 82,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108808,7 +109844,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 95,
+          "line": 96,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108875,7 +109911,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 130,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -108942,7 +109978,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 86,
+          "line": 89,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109445,8 +110481,28 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 83,
+          "line": 86,
           "page": "navigation",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.d7ed211f1d184c81",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ویژهٔ دارندگان",
+      "en": "Holders only",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 22,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -110352,7 +111408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 104,
+          "line": 117,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -110713,7 +111769,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 74,
+          "line": 75,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110813,7 +111869,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 102,
+          "line": 105,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111118,6 +112174,26 @@
           "page": "rulebook",
           "route": "/:locale/rulebook",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.db32177a280bea86",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مطالعه در وایت‌پیپر",
+      "en": "Read it in the whitepaper",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 31,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -112813,7 +113889,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 47,
+          "line": 49,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112913,14 +113989,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 52,
+          "line": 53,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -112948,14 +114024,14 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 141,
+          "line": 144,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 149,
+          "line": 152,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113122,7 +114198,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 153,
+          "line": 166,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -113282,7 +114358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 94,
+          "line": 95,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113950,7 +115026,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 49,
+          "line": 50,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -114039,6 +115115,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 304,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.e13e06ba3e9780ae",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "این مجوز سهم سود، حقی بر خزانه یا کنترلی بر تصمیم‌های مالی نمی‌دهد.",
+      "en": "The pass gives no profit share, no claim on the treasury and no control over financial decisions.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 65,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -114171,7 +115267,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 55,
+          "line": 68,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -115366,7 +116462,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 80,
+          "line": 81,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116561,7 +117657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 56,
+          "line": 69,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117048,7 +118144,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 77,
+          "line": 79,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117422,7 +118518,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 72,
+          "line": 85,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -117804,6 +118900,26 @@
       ]
     },
     {
+      "key": "react.e858f13e81a4136c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ناظران حق رأی ندارند",
+      "en": "Observers do not vote",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 43,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.e85cd2c15cf4ce19",
       "namespace": "react",
       "area": "Website",
@@ -118178,7 +119294,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 116,
+          "line": 119,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -119512,6 +120628,33 @@
           "line": 145,
           "page": "terminal",
           "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.ec30f0967f90461c",
+      "namespace": "react",
+      "area": "Global Content",
+      "owner": "Content editor",
+      "fa": "هنوز در حال فروش نیست",
+      "en": "Not on sale yet",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
+          "line": 107,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
+          "line": 65,
+          "page": "governance",
+          "route": "/:locale/*",
           "method": "pick-pipeline"
         }
       ]
@@ -120921,7 +122064,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 81,
+          "line": 82,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -121353,10 +122496,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-          "line": 62,
+          "line": 64,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.ef416dca07e79b7a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "شرط ورود به شورا و گرفتن کرسی",
+      "en": "Required to enter the council and take a seat",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 36,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -121633,7 +122796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 38,
+          "line": 39,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -122200,7 +123363,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 94,
+          "line": 97,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122367,7 +123530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 141,
+          "line": 154,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -122601,14 +123764,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 138,
+          "line": 141,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 156,
+          "line": 159,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122842,7 +124005,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 130,
+          "line": 143,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -123530,7 +124693,7 @@
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 185,
+          "line": 188,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -124688,6 +125851,26 @@
       ]
     },
     {
+      "key": "react.f58ea709370100c9",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "تعداد مجوزهای ناظر",
+      "en": "Number of observer passes",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 56,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.f59bf3edb9b04eff",
       "namespace": "react",
       "area": "Website",
@@ -125002,26 +126185,6 @@
       ]
     },
     {
-      "key": "react.f64c5bf37c0c9db1",
-      "namespace": "react",
-      "area": "Global Content",
-      "owner": "Content editor",
-      "fa": "اوپن‌فاند توکن، توکنومیکس یا حاکمیت آن‌چین ندارد. مشارکت جامعه ارزشمند است اما حق رأی یا اختیار عملیاتی به همراه ندارد. هرگونه تغییر در این زمینه به‌عنوان تصمیمی جدید و جداگانه مستند و اعلام خواهد شد.",
-      "en": "Openfund has no token, no tokenomics and no on-chain governance. Community participation is valued, but it does not carry voting rights or operational authority. Any change to that would be announced as a new, separately documented decision.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "mapped",
-      "locations": [
-        {
-          "component": "apps/web-react/src/cms/seed/whitepaper/chapters-foundation.ts",
-          "line": 190,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "pick-pipeline"
-        }
-      ]
-    },
-    {
       "key": "react.f662263afca5199c",
       "namespace": "react",
       "area": "Global Content",
@@ -125308,7 +126471,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 145,
+          "line": 158,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -125815,10 +126978,30 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 125,
+          "line": 138,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.f893d19faf4f570b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "فقط دارندگان NFT شورا می‌توانند وارد شورای اوپن‌فاند شوند. برای هر یک از ده کرسی یک مجوز شورا وجود دارد و تعداد محدودی مجوز هم برای ناظران است.",
+      "en": "Only Council NFT holders can enter the Openfund council. There is one council pass for each of the ten seats, and a limited number of passes for observers.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 13,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -127118,7 +128301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 85,
+          "line": 88,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -127675,7 +128858,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 117,
+          "line": 130,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -127984,6 +129167,26 @@
       ]
     },
     {
+      "key": "react.fbe274f26029a53a",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "زمان فروش",
+      "en": "Sale date",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 56,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.fbf493facec5248a",
       "namespace": "react",
       "area": "Website",
@@ -128138,6 +129341,26 @@
           "component": "apps/web-react/src/features/legal/content.ts",
           "line": 45,
           "page": "legal",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.fc2f845cebe8710c",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "ده کرسی، ده مجوز",
+      "en": "Ten seats, ten passes",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/councilNftContent.ts",
+          "line": 24,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -128356,14 +129579,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 137,
+          "line": 140,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/navigation/megaMenu.ts",
-          "line": 155,
+          "line": 158,
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -128663,7 +129886,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/whitepaperChapter.ts",
-          "line": 79,
+          "line": 92,
           "page": "governance",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -129494,7 +130717,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 112,
+          "line": 113,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -129956,7 +131179,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/whitepaper/chapters-future.ts",
-          "line": 150,
+          "line": 163,
           "page": "global",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -130879,7 +132102,7 @@
     },
     {
       "component": "apps/web-react/src/features/governance/CouncilWorkspace.tsx",
-      "line": 63,
+      "line": 65,
       "page": "governance",
       "route": "/:locale/*",
       "reason": "language-neutral-brand-or-identifier",

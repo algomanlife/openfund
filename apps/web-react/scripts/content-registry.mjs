@@ -107,7 +107,7 @@ const { EDITORIAL_SURFACES, FORBIDDEN_EDITORIAL_COLLECTIONS, EDITORIAL_LOCALES }
 const VIEW_AREAS = {
   'root-redirect': [], home: ['home'], challenges: ['global'], 'payout-operations': ['purchase'], checkout: ['purchase'],
   campaign: ['campaign'], news: ['news'], markets: ['markets'], rulebook: ['rulebook'], transparency: ['transparency'],
-  governance: ['governance'], 'governance-new': ['governance'], 'governance-workspace': ['governance'], 'governance-proposal': ['governance'],
+  governance: ['governance'], 'governance-new': ['governance'], 'governance-workspace': ['governance'], 'governance-proposal': ['governance'], 'council-nft': ['governance'],
   'economy-redirect': [], 'revenue-model': ['economy'], 'live-market-access': ['economy'], ambassador: ['partners'], coach: ['partners'],
   whitepaper: ['whitepaper'], 'certificate-verification': ['certificates'], applications: ['applications'], roadmap: ['roadmap'], tournament: ['tournament'], 'trading-objectives': ['objectives'], labs: ['labs'], 'bug-bounty': ['bounty'], airdrop: ['airdrop'], 'open-bot': ['applications'], openchart: ['applications'], bots: ['applications'], charts: ['applications'], 'trade-landing': ['applications'], 'smart-contracts': ['contracts'], status: ['status'], terms: ['legal'], privacy: ['legal'], migrate: ['migration'], search: ['search'],
   about: ['company'], contact: ['company'], developers: ['developers'], faq: ['faq'], 'faq-question': ['faq'], tools: ['tools'], tool: ['tools'],

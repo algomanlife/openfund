@@ -52,6 +52,19 @@ export const governanceChapter: GovernanceChapter = {
     { type: 'p', text: t(
       'Terms last six months. The first council may be appointed by company management through a documented process and is always labelled as appointed, never as community-elected. Later councils are elected by each constituency once management approves the election rules and voter criteria. Each person holds one seat, whatever roles they qualify for.',
       'دورهٔ شورا شش ماه است. شورای نخست ممکن است با روندی مستند توسط مدیریت شرکت منصوب شود و همیشه «منصوب» معرفی می‌شود، نه «انتخاب‌شده توسط جامعه». شوراهای بعدی پس از تأیید قواعد انتخابات و معیار رأی‌دهندگان توسط مدیریت، با رأی هر گروه انتخاب می‌شوند. هر فرد یک کرسی دارد، حتی اگر شرایط چند نقش را داشته باشد.') },
+    { type: 'h3', text: t('Council NFT: the pass to the council', 'NFT شورا: مجوز ورود به شورا') },
+    { type: 'p', text: t(
+      'The Community Council has ten seats and decides delegated, non-financial matters. Only holders of an officially announced Council NFT can enter it, and only a wallet that holds a council pass can vote.',
+      'شورای جامعه ده کرسی دارد و دربارهٔ موضوعات غیرمالیِ تفویض‌شده تصمیم می‌گیرد. فقط دارندگان NFT اعلام‌شدهٔ شورا می‌توانند وارد آن شوند و فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد.') },
+    { type: 'list', items: [
+      t('Council passes: ten, equal to the number of council seats.', 'مجوزهای شورا: ده عدد، برابر با تعداد کرسی‌های شورا.'),
+      t('Observer passes: a limited number for observers, who attend and do not vote.', 'مجوزهای ناظر: تعدادی محدود برای ناظران که حضور دارند و رأی نمی‌دهند.'),
+      t('One person holds one seat and one vote, however many passes they own. The eligibility rules of each seat still apply.', 'هر فرد، با هر تعداد مجوز، یک کرسی و یک رأی دارد. شرایط هر کرسی همچنان برقرار است.'),
+      t('A pass gives no profit share, no claim on the treasury and no financial authority.', 'مجوز سهم سود، حقی بر خزانه یا اختیار مالی نمی‌دهد.'),
+    ] },
+    { type: 'callout', tone: 'info', title: t('Not on sale yet', 'هنوز در حال فروش نیست'), text: t(
+      'Price, artwork, network, marketplace, sale date and the number of observer passes will be announced later. The wallet check for voting is not active until the collection is announced, and no council is seated yet.',
+      'قیمت، طرح‌ها، شبکه، بستر انتشار، زمان فروش و تعداد مجوزهای ناظر بعداً اعلام می‌شود. بررسی کیف پول برای رأی دادن تا معرفی مجموعه فعال نیست و هنوز شورایی تشکیل نشده است.') },
     { type: 'h3', text: t('What the council decides — and what it cannot', 'شورا دربارهٔ چه چیزی تصمیم می‌گیرد — و چه چیزی را نمی‌تواند') },
     { type: 'table', caption: t('Authority boundary', 'مرز اختیارات'),
       head: [t('Council decisions are binding', 'تصمیم‌های شورا الزام‌آور است'), t('Reserved to company management (advisory only)', 'متعلق به مدیریت شرکت (فقط مشورتی)')],

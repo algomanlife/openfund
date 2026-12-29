@@ -44,7 +44,7 @@ const SEATS = Array.from({ length: COUNCIL_SEATS }, (_, i) => {
 })
 const STEP_MS = 520, HOLD_MS = 2600, PAUSE_MS = 700
 
-function useLive<T extends Element>() {
+export function useLive<T extends Element>() {
   const ref = useRef<T>(null)
   const [live, setLive] = useState(false)
   useEffect(() => {

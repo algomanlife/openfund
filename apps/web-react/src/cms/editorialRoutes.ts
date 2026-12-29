@@ -24,6 +24,7 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/:locale/governance/new', view: 'governance-new', collections: react },
   { path: '/:locale/governance/workspace', view: 'governance-workspace', collections: react },
   { path: '/:locale/governance/proposals/:ofp', view: 'governance-proposal', collections: react },
+  { path: '/:locale/council-nft', view: 'council-nft', collections: site },
   { path: '/:locale/economy', view: 'economy-redirect', collections: react },
   { path: '/:locale/revenue-model', view: 'revenue-model', collections: site },
   { path: '/:locale/live-market-access', view: 'live-market-access', collections: site },

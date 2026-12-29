@@ -41,6 +41,7 @@ const Contact = lazy(() => import('./features/company/Contact'))
 const Governance = lazy(() => import('./features/governance/Governance'))
 const ProposalPage = lazy(() => import('./features/governance/ProposalPage'))
 const NewProposal = lazy(() => import('./features/governance/NewProposal'))
+const CouncilNft = lazy(() => import('./features/governance/CouncilNft'))
 const CouncilWorkspace = lazy(() => import('./features/governance/CouncilWorkspace'))
 const Tools = lazy(() => import('./features/tools/Tools'))
 const Developers = lazy(() => import('./features/developers/Developers'))
@@ -193,6 +194,7 @@ const routes = [
   { path: '/:locale/governance/proposals/:ofp', element: <Suspense fallback={null}><ProposalPage /></Suspense> },
   /* Economy menu: Transparency, Revenue Model, Live Market Access */
   { path: '/:locale/economy', element: <LocalePageRedirect page="transparency" /> },
+  { path: '/:locale/council-nft', element: <Suspense fallback={null}><CouncilNft /></Suspense> },
   { path: '/:locale/revenue-model', element: <Suspense fallback={null}><RevenueModel /></Suspense> },
   { path: '/:locale/live-market-access', element: <Suspense fallback={null}><LiveMarketAccess /></Suspense> },
   { path: '/:locale/ambassador', element: <Suspense fallback={null}><Ambassador /></Suspense> },

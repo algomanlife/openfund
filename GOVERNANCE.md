@@ -18,9 +18,11 @@ Every rule is labelled by how real it is. Policy and implementation are differen
 | **Open decision** | Needed from company management before the rule can be treated as final. Listed in section 18. |
 
 Governance v1.0 is **not a DAO**. There is no governance token, no tokenomics,
-no NFT or staking requirement and no decentralized treasury. No token, challenge
-purchase or wallet balance grants governance authority. Votes are recorded by the
-Openfund backend; they are not on-chain.
+no staking requirement and no decentralized treasury. Entry to the council requires
+a Council NFT (section 4.1), which is an access pass: it is one condition for a seat
+and never adds voting weight. No other token, challenge purchase or wallet balance
+grants governance authority. Votes are recorded by the Openfund backend; they are not
+on-chain.
 
 ## 1. Governance mission
 
@@ -68,6 +70,21 @@ seat even when they qualify for several roles.
 **Built.** One active seat per account and per management-assigned person reference
 is enforced by database unique indexes, so a second wallet of the same person
 cannot take a second seat.
+
+### 4.1 Council NFT
+
+**Policy** (owner decision, 2026-12-29; [ADR 0092](docs/decisions/0092-council-nft.md)).
+
+- Only holders of an officially announced Council NFT can enter the council.
+- There are ten council passes, one per seat. A separate, limited set of observer passes admits observers, who do not vote.
+- Only a wallet that holds a council pass can vote, and it must hold the pass when it votes.
+- The pass is required in addition to the eligibility rules of section 5. One person still holds one seat and one vote, whatever number of passes they own.
+- A pass gives no profit share, no claim on the treasury and no authority over the reserved powers of section 8.
+
+**Not active.** No collection, contract address, price, artwork, network, marketplace,
+sale date or observer count has been announced, and nothing is on sale. The backend
+does not check NFT ownership yet: the check needs the announced contract. It must be
+built and tested before the first council is seated.
 
 ## 5. Eligibility
 
@@ -157,6 +174,7 @@ Full detail: [PROPOSALS.md](docs/governance/PROPOSALS.md).
 
 | Rule | Value |
 |---|---|
+| Who can vote | Seated members whose wallet holds a council pass (section 4.1; the wallet check is not built yet) |
 | Council size | 10 members, one vote each |
 | Options | Approve, Reject, Abstain |
 | Ordinary meeting quorum | 7 participating members |
@@ -260,6 +278,7 @@ These items are implemented with a conservative default and are not final policy
 | E | Voting window limits | Between 1 minute and 30 days |
 | F | Who confirms the capacity envelope for binding roadmap and priority proposals | Company management, per proposal |
 | G | Public display name consent wording for council members | Name shown only when consent is recorded |
+| H | Council NFT: price, artwork, network, marketplace, sale date, observer count, transfer rules, and what happens to a pass when a six-month term ends | Nothing announced; no sale; ownership check not built |
 
 ## Related documents
 

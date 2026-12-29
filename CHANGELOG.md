@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Council NFT ([ADR 0092](docs/decisions/0092-council-nft.md)). A new animated page, `/:locale/council-nft` in the Economy menu, presents the pass to the council: ten council passes, one per seat, and a limited number of observer passes. New governance rule: only Council NFT holders can enter the council and only a wallet holding a council pass can vote. GOVERNANCE.md, the Governance page and the whitepaper state it. Nothing is on sale; price, artwork, network and marketplace are to be announced, and the ownership check is not built yet. The new Arabic, Russian, Chinese, Spanish, French and German strings have not been reviewed by native speakers.
 - README refresh for v0.16.2: release text, status and 26 gallery captures of the production deployment.
 
 ## v0.16.2 — 2026-12-25
