@@ -1,8 +1,8 @@
 diff --git a/src/workspace/ChartCell.ts b/src/workspace/ChartCell.ts
-index 9c4a4c4..9818297 100644
+index 05ced16..a426d70 100644
 --- a/src/workspace/ChartCell.ts
 +++ b/src/workspace/ChartCell.ts
-@@ -1531,10 +1531,11 @@ export class ChartCell {
+@@ -1559,10 +1559,11 @@ export class ChartCell {
          return this.nativeCatalog.filter((n) => n.supported).sort((a, b) => collator.compare(a.title, b.title));
      }
  
@@ -16,7 +16,7 @@ index 9c4a4c4..9818297 100644
              ...this.supportedNatives().map((n) => ({
                  name: n.title,
                  ...nativeAliases(n.type, this.inner?.i18n),
-@@ -1543,7 +1544,6 @@ export class ChartCell {
+@@ -1571,7 +1572,6 @@ export class ChartCell {
                  nativeType: n.type,
                  beta: n.beta,
              })),
@@ -24,7 +24,7 @@ index 9c4a4c4..9818297 100644
          ];
      }
  
-@@ -1555,15 +1555,18 @@ export class ChartCell {
+@@ -1583,15 +1583,18 @@ export class ChartCell {
          ];
      }
  
@@ -48,7 +48,7 @@ index 9c4a4c4..9818297 100644
      }
  
      /** Remove by picker ON-CHART index (native instances precede script instances — mirrors onChartRows). */
-@@ -1850,6 +1853,7 @@ export class ChartCell {
+@@ -1885,6 +1888,7 @@ export class ChartCell {
          try {
              return (
                  this.inner?.addIndicator(entry.script, {
