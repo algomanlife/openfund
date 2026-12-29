@@ -184,6 +184,31 @@
       }
     },
     {
+      "path": "council-nft",
+      "view": "council-nft",
+      "icon": "council-nft",
+      "title": {
+        "fa": "NFT شورا",
+        "en": "Council NFT",
+        "ar": "NFT المجلس",
+        "ru": "NFT совета",
+        "zh-CN": "理事会 NFT",
+        "es": "NFT del Consejo",
+        "fr": "NFT du Conseil",
+        "de": "Rats-NFT"
+      },
+      "description": {
+        "fa": "مجوزی که درِ شورا را باز می‌کند.",
+        "en": "The pass that opens the council.",
+        "ar": "التصريح الذي يفتح باب المجلس.",
+        "ru": "Пропуск, который открывает двери совета.",
+        "zh-CN": "开启理事会大门的通行证。",
+        "es": "El pase que abre las puertas del consejo.",
+        "fr": "Le pass qui ouvre les portes du conseil.",
+        "de": "Der Pass, der die Türen des Rats öffnet."
+      }
+    },
+    {
       "path": "economy",
       "view": "economy-redirect",
       "icon": null,

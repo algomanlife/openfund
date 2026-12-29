@@ -18,6 +18,14 @@ term creates all ten seats; the database refuses a third seat in a constituency.
 A term lasts six calendar months, computed in UTC from its start. Only one term can
 be active. Activating a term ends the previous one, and memberships end with their term.
 
+## Council NFT
+
+Only holders of an announced Council NFT can enter the council: ten council passes,
+one per seat, and a limited number of observer passes without a vote. The pass is
+required in addition to the eligibility below. The collection is not announced and
+the backend does not check ownership yet. See
+[GOVERNANCE.md](../../GOVERNANCE.md) section 4.1 and the page `/:locale/council-nft`.
+
 ## Eligibility
 
 Eligibility is a management-verified record for a user and constituency. It needs an

@@ -8,7 +8,7 @@
 import { LOCALES, type AppLocale } from '../i18n/locales'
 
 export type CapabilityState = 'production' | 'simulated' | 'trial' | 'informational' | 'disabled' | 'arbitrum-sepolia' | 'not-active' | 'scheduled' | 'planned'
-export type CapabilityId = 'perpetual' | 'protocol' | 'smart-contracts' | 'governance' | 'ambassador' | 'coach' | 'premium-league' | 'mobile' | 'metatrader' | 'ctrader'
+export type CapabilityId = 'perpetual' | 'protocol' | 'smart-contracts' | 'governance' | 'council-nft' | 'ambassador' | 'coach' | 'premium-league' | 'mobile' | 'metatrader' | 'ctrader'
 
 type Localized = Record<AppLocale, string>
 const L = (v: Localized) => v
@@ -66,6 +66,15 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityStatus> = {
     es: 'Aún no hay consejo constituido. Las propuestas y votos que se muestran son ejemplos o están vacíos.',
     fr: 'Aucun conseil n’est encore constitué. Les propositions et votes affichés sont des exemples ou des états vides.',
     de: 'Es ist noch kein Rat eingesetzt. Vorschläge und Abstimmungen hier sind Beispiele oder leer.' }) },
+  'council-nft': { state: 'planned', note: L({
+    en: 'Nothing is on sale yet. No collection or contract address has been announced.',
+    fa: 'هنوز چیزی برای فروش نیست. هیچ مجموعه یا آدرس قراردادی معرفی نشده است.',
+    ar: 'لا شيء معروض للبيع بعد. لم يُعلَن عن أي مجموعة أو عنوان عقد.',
+    ru: 'Продажи ещё не начались. Коллекция и адрес контракта не объявлены.',
+    'zh-CN': '尚未开售。尚未公布任何系列或合约地址。',
+    es: 'Todavía no hay nada a la venta. No se ha anunciado ninguna colección ni dirección de contrato.',
+    fr: 'Rien n’est encore en vente. Aucune collection ni adresse de contrat n’a été annoncée.',
+    de: 'Noch ist nichts im Verkauf. Es wurde keine Sammlung oder Vertragsadresse bekannt gegeben.' }) },
   ambassador: { state: 'not-active', note: L({
     en: 'Applications are reviewed by people; applying is not approval and nothing is paid before approval.',
     fa: 'درخواست‌ها را انسان بررسی می‌کند؛ ثبت درخواست به معنای پذیرش نیست و پیش از پذیرش چیزی پرداخت نمی‌شود.',
@@ -125,6 +134,7 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityStatus> = {
 /** Public pages whose hero states the capability they present. */
 export const PAGE_CAPABILITIES: Partial<Record<string, CapabilityId[]>> = {
   governance: ['governance'],
+  'council-nft': ['council-nft'],
   ambassador: ['ambassador', 'coach'],
   'smart-contracts': ['smart-contracts'],
   tournament: ['premium-league'],

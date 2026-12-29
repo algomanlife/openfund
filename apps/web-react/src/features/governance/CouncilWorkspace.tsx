@@ -44,6 +44,8 @@ export default function CouncilWorkspace() {
                 <p>{t('Votes cast', 'آرای ثبت‌شده')}: {number(w.participation.votesCast, locale)} / {number(w.participation.sessionsEligible, locale)} {t('finalised votes you were seated for', 'رأی‌گیری نهایی‌شده‌ای که عضو بودی')}</p>
               </section>
 
+              <p className="uk-text-meta gv-note">{t('Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.', 'قانون شورا: فقط کیف پولی که NFT اعلام‌شدهٔ شورا را دارد می‌تواند رأی بدهد. بررسی خودکار کیف پول پس از معرفی مجموعه آغاز می‌شود.')}</p>
+
               <section className="gv-section"><h2>{t('Active voting responsibilities', 'مسئولیت‌های رأی‌گیری فعال')}</h2>
                 {w.responsibilities.length === 0 ? <div className="gv-state" data-state="empty"><p>{t('No vote is open right now.', 'اکنون رأی‌گیری بازی نیست.')}</p></div>
                   : w.responsibilities.map(r => <div key={r.ofpId}>

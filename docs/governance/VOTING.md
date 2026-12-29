@@ -7,6 +7,7 @@ Policy source: [GOVERNANCE.md](../../GOVERNANCE.md) section 10. Rules live in
 
 | Rule | Value |
 |---|---|
+| Voters | Seated members whose wallet holds a council pass (policy; the ownership check is not built, see below) |
 | Members | 10, one vote each |
 | Options | Approve, Reject, Abstain |
 | Quorum | 7 participating members |
@@ -15,6 +16,13 @@ Policy source: [GOVERNANCE.md](../../GOVERNANCE.md) section 10. Rules live in
 
 Abstentions count as participation. Vacancies and recusals never lower the quorum or
 the threshold.
+
+## Council NFT requirement (not enforced yet)
+
+Policy: a vote counts only when the member's wallet holds an announced council pass
+at the time of the vote. No contract is announced, so the service does not check
+ownership. Before the first council is seated, the service must refuse a vote when
+ownership is missing or cannot be verified. Observer passes never vote.
 
 ## Outcome
 

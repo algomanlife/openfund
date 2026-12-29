@@ -98,3 +98,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0089 — A calendar outage of hours does not stop challenge sales](0089-news-calendar-outage-sales-limit.md)
 - [0090 — Community news from X in the terminal](0090-community-news-from-x.md)
 - [0091 — Revenue sources and their order](0091-revenue-sources-and-order.md)
+- [0092 — Council NFT as the pass to the council](0092-council-nft.md)

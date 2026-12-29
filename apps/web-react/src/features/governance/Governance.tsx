@@ -68,6 +68,7 @@ export default function Governance() {
       <section id="council" className="gv-section" aria-labelledby="gv-h-council">
         <span className="eyebrow">02 / {text('COUNCIL', 'شورا')[locale]}</span>
         <h2 id="gv-h-council">{text('Ten seats, five constituencies.', 'ده کرسی، پنج گروه.')[locale]}</h2>
+        <aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{text('Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.', 'فقط دارندگان NFT شورا می‌توانند وارد شورا شوند. برای هر کرسی یک مجوز شورا وجود دارد و مجوزهایی هم برای ناظران است؛ فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد. فروش هنوز باز نشده است.')[locale]} <Link className="text-link" to={`/${ui}/council-nft`}>{text('Council NFT', 'NFT شورا')[locale]} <DirArrow kind="forward" /></Link></p></aside>
         <StateBox state={council.state} locale={locale} empty="" onRetry={council.reload}>{c => <CouncilGrid data={c} locale={locale} />}</StateBox>
         {overview.state.status === 'ready' && <p className="uk-text-meta gv-note">{overview.state.data.elections.publicEnabled
           ? text('Election status is listed with each constituency election below.', 'وضعیت انتخابات در فهرست انتخابات هر گروه آمده است.')[locale]

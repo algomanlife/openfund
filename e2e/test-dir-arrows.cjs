@@ -28,7 +28,7 @@ const THEMES = (process.env.DIR_ARROWS_THEMES || 'dark').split(',')
 const HEIGHT = { 360: 740, 390: 844, 768: 1024, 1024: 768, 1280: 800, 1440: 900, 1920: 1080 }
 const FA_EN_ONLY = new Set(['whitepaper', 'campaign'])
 const ROUTES = (process.env.DIR_ARROWS_ROUTES || [
-  'home', 'challenges', 'markets', 'rulebook', 'transparency', 'revenue-model', 'live-market-access', 'economy',
+  'home', 'challenges', 'markets', 'rulebook', 'transparency', 'revenue-model', 'council-nft', 'live-market-access', 'economy',
   'ambassador', 'coach', 'referral', 'faq', 'tools', 'tools/position-size', 'learn', 'learn/glossary',
   'learn/paths/perpetual-futures-mechanics', 'learn/lessons/trading-journal-that-works', 'whitepaper', 'governance',
   'roadmap', 'about', 'contact', 'apps', 'developers', 'campaign', 'checkout', 'certificate-verification', 'tournament', 'migrate', 'trading-objectives', 'labs',

@@ -20,6 +20,8 @@ export const MEGA_ICONS: Record<string, string> = {
   markets: 'M4 19h16M6 16l4-5 3 3 5-7M15 7h3v3',
   rulebook: 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10M9 8h5',
   governance: 'M4 20h16M6 17V10M10 17V10M14 17V10M18 17V10M3 9l9-5 9 5z',
+  /* a pass card with a seat on it */
+  'council-nft': 'M6 3h12v18H6zM9.5 8h5v4h-5zM8.5 11v4h7v-4M9.5 15v2M14.5 15v2',
   whitepaper: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5M9 8h3',
   ambassador: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M16 8l2 2 4-4',
   transparency: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
@@ -75,6 +77,7 @@ export const MEGA_DESCRIPTIONS: Record<string, { en: string; fa: string }> = {
   markets: text('Live prices for the markets you can trade.', 'قیمت زندهٔ بازارهایی که می‌توانی معامله کنی.'),
   rulebook: text('Every rule, before you start.', 'همهٔ قوانین، پیش از شروع.'),
   governance: text('How the community council decides.', 'شورای جامعه چگونه تصمیم می‌گیرد.'),
+  'council-nft': text('The pass that opens the council.', 'مجوزی که درِ شورا را باز می‌کند.'),
   ambassador: text('The introducing-broker program.', 'برنامهٔ معرفی‌کنندهٔ معامله‌گر.'),
   transparency: text('Published figures and how they are measured.', 'ارقام منتشرشده و نحوهٔ اندازه‌گیری آن‌ها.'),
   'revenue-model': text('Where revenue comes from and where it goes.', 'درآمد از کجا می‌آید و کجا می‌رود.'),

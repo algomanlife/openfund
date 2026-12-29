@@ -40,6 +40,7 @@ and should be kept in the "Public accountability" or "Disclosures" chapters.
 |---|---|
 | Lead and status | The two authorities; not a DAO, no token, off-chain records, not yet in production use |
 | Council | Ten seats, five constituencies, six-month terms, appointed first term |
+| Council NFT | Ten council passes, observer passes without a vote, voting only with a pass; not on sale yet |
 | Authority boundary | Delegated domains versus reserved company powers |
 | Proposal to decision | OFP lifecycle, quorum 7, approval 6 of 10, amendments 7 |
 | Accountability | Conflicts, audit trail, signed votes, financial isolation |

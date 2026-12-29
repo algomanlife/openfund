@@ -133,7 +133,8 @@ live Gains execution currently exists.
 company-managed treasury*. A ten-seat Community Council holds binding
 authority over delegated, non-financial domains through proposals and votes.
 Company management keeps exclusive control of the treasury and every financial
-decision. It is not a DAO: there is no governance token, and votes are recorded
+decision. Entry to the council and voting require a Council NFT, an access pass that
+is not on sale yet. It is not a DAO: there is no governance token, and votes are recorded
 off-chain. Role-based administration separates content editors, commerce
 administrators and operators.
 

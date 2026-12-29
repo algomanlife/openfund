@@ -17,6 +17,10 @@ Authorization is enforced in the service layer (`assertCan` in
 | Governance administrator | Row in `gov_roles` granted by management; includes reviewer |
 | Company management | Request authorized by `ADMIN_API_TOKEN` on `/admin/governance/*`; named by the `X-Actor` header for audit |
 
+Policy also requires a Council NFT for a council seat and for voting, and admits
+observers with an observer pass and no vote. Neither is a backend role yet: see
+[GOVERNANCE.md](../../GOVERNANCE.md) section 4.1.
+
 A person can hold several non-exclusive roles. A council seat is one per person.
 Reviewers and administrators cannot hold a seat, and seated members cannot be made
 reviewers or administrators.

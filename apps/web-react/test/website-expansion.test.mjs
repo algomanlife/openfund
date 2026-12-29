@@ -547,7 +547,7 @@ test('nested pages highlight their section without claiming the section landing 
   dom.window.close()
 })
 
-test('Economy menu groups Governance, Ambassador (IB), Transparency, Revenue Model, Live Market Access and Referral & Rewards', () => {
+test('Economy menu groups Governance, Council NFT, Ambassador (IB), Transparency, Revenue Model, Live Market Access and Referral & Rewards', () => {
   for (const locale of ['en', 'fa']) {
     const dom = navigationFixture(locale, `/${locale}/revenue-model`)
     const trigger = document.querySelector('.resources-toggle[aria-controls="website-economy"]')
@@ -557,7 +557,7 @@ test('Economy menu groups Governance, Ambassador (IB), Transparency, Revenue Mod
     /* destination tiles, in order; the featured banner is a separate card */
     const hrefs = [...document.querySelectorAll('#website-economy a.mega-tile')].map(a => a.getAttribute('href'))
     assert.equal(document.querySelector('#website-economy a.mega-banner').getAttribute('href'), `/${locale}/governance`)
-    assert.deepEqual(hrefs, [`/${locale}/governance`, `/${locale}/ambassador`, `/${locale}/transparency`, `/${locale}/revenue-model`, `/${locale}/live-market-access`, `/${locale}/referral`])
+    assert.deepEqual(hrefs, [`/${locale}/governance`, `/${locale}/council-nft`, `/${locale}/ambassador`, `/${locale}/transparency`, `/${locale}/revenue-model`, `/${locale}/live-market-access`, `/${locale}/referral`])
     assert.equal(document.querySelector(`#website-economy a[href="/${locale}/referral"] .mega-text b`).textContent, locale === 'en' ? 'Referral & Rewards' : 'معرفی و پاداش')
     assert.equal(document.querySelector(`#website-economy a[href="/${locale}/revenue-model"]`).getAttribute('aria-current'), 'page')
     const resources = [...document.querySelectorAll('#website-resources a')].map(a => a.getAttribute('href'))
