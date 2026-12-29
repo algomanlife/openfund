@@ -10,16 +10,16 @@
       "category": "charting",
       "upstream": "https://github.com/LuxAlgo/Vela",
       "license": "Apache-2.0 plus a NOTICE attribution requirement (vendor/vela/NOTICE: visible Vela attribution wherever a Vela chart is displayed)",
-      "version": "0.11.5",
-      "commit": "bd61707fcd94fe6c8b3b1b71a7eb39e3f9526ec7 (upstream tag v0.11.5). Written by the controlled update tool; byte-identical to the tag except the two registered patches",
+      "version": "0.11.9",
+      "commit": "f6a2c0e00ae6ed71ed552449bda64347d3331d8c (upstream tag v0.11.9). Written by the controlled update tool; byte-identical to the tag except the two registered patches",
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"@luxalgo/vela\": \"(0\\.11\\.5)\""
+          "pattern": "\"@luxalgo/vela\": \"(0\\.11\\.9)\""
         },
         {
           "file": "vendor/vela/package.json",
-          "pattern": "\"version\": \"(0\\.11\\.5)\""
+          "pattern": "\"version\": \"(0\\.11\\.9)\""
         }
       ],
       "locations": [
@@ -51,12 +51,12 @@
       "category": "charting",
       "upstream": "https://github.com/LuxAlgo/Vela-pinets",
       "license": "AGPL-3.0-only (npm metadata)",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "commit": null,
       "pins": [
         {
           "file": "apps/web-react/package.json",
-          "pattern": "\"@luxalgo/vela-pinets\": \"(0\\.3\\.7)\""
+          "pattern": "\"@luxalgo/vela-pinets\": \"(0\\.3\\.8)\""
         }
       ],
       "locations": [
@@ -265,7 +265,7 @@
       "category": "wallet",
       "upstream": "https://github.com/wevm/wagmi, https://github.com/wevm/viem, https://github.com/rainbow-me/rainbowkit",
       "license": "MIT (npm metadata)",
-      "version": "wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)",
+      "version": "wagmi 2.19.5, viem 2.58.16, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges)",
       "commit": null,
       "pins": [],
       "locations": [
@@ -317,7 +317,7 @@
       "category": "build",
       "upstream": "https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router",
       "license": "MIT (npm metadata)",
-      "version": "React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions)",
+      "version": "React 19.3.1, Vite 8.4.6, TanStack Query 5.109.0, React Router 7.18.7 (lockfile versions)",
       "commit": null,
       "pins": [],
       "locations": [

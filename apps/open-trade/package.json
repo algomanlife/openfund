@@ -22,7 +22,7 @@
     "@walletconnect/ethereum-provider": "2.26.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "viem": "2.58.15"
+    "viem": "2.58.16"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
@@ -34,7 +34,7 @@
     "esbuild": "0.28.2",
     "playwright": "1.66.1",
     "typescript": "7.1.2",
-    "vite": "8.4.5"
+    "vite": "8.4.6"
   },
   "type": "module",
   "homepage": "https://github.com/algomanlife/openfund",
@@ -48,7 +48,7 @@
     },
     "minimatch@>=7.0.0 <11.0.10": "^11.0.10",
     "semver@>=7.0.0 <7.8.6": "^7.8.6",
-    "tar": "8.0.2",
+    "tar": "8.2.3",
     "ws@>=8.0.0 <8.23.0": "^8.23.0",
     "@electron/asar": "4.3.4",
     "es-toolkit@<1.53.1": "1.53.1",

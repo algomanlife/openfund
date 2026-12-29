@@ -45,7 +45,7 @@ Notes:
 
 | Technology | Version | Role | Status | License |
 | :--- | :--- | :--- | :--- | :--- |
-| @luxalgo/vela | 0.11.5 | Full Vela workspace bundle (`vela-workspace.global.min.js` → `window.VelaWorkspace`): topbar, drawings, indicators, symbol search | Active | See `vendor/vela/NOTICE` — the chart shows a visible "Charts by Vela" link in place of the built-in mark |
+| @luxalgo/vela | 0.11.9 | Full Vela workspace bundle (`vela-workspace.global.min.js` → `window.VelaWorkspace`): topbar, drawings, indicators, symbol search | Active | See `vendor/vela/NOTICE` — the chart shows a visible "Charts by Vela" link in place of the built-in mark |
 | esbuild | (dev-time) | Bundles the Vela workspace into the IIFE global | Build tool | MIT |
 
 ## Market data

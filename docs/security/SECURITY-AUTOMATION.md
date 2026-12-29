@@ -16,7 +16,7 @@ repository secret, and every job has read-only `contents` permission.
 | Trivy 0.77.0, filesystem | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on fixable Critical/High in the shipping lockfiles (`apps/backend`, `apps/backstage`, `apps/web-react`). Dated exceptions live in `.trivyignore` |
 | Trivy 0.77.0, configuration | `security.yml` → `trivy` | PR, `main`, weekly | **Blocking** on Critical/High misconfigurations in `infra/` and `infrastructure/` |
 | Trivy, built edge image | `deploy-liara-iran.yml` → `validate` | PR touching the edge, dispatch | **Blocking** on fixable Critical/High in the built image. Uploads the scan and a CycloneDX SBOM |
-| OSV-Scanner 2.7.1 | `security.yml` → `osv` | PR, `main`, weekly | Report-only (see rollout). A scanner error (exit code > 1) still fails |
+| OSV-Scanner 2.8.1 | `security.yml` → `osv` | PR, `main`, weekly | Report-only (see rollout). A scanner error (exit code > 1) still fails |
 | OWASP ZAP 2.17.1 baseline | `security.yml` → `zap-baseline` | PR, `main`, weekly | **Blocking** for the 14 rules promoted to FAIL in `.zap/rules.tsv` (security headers, cookie flags, information leaks). Other alerts are reported. Runs against a local candidate only, never production |
 | Syft 1.57.1 SBOM | `security.yml` → `sbom` | PR, `main`, weekly | CycloneDX per app and dormant package, kept 90 days |
 | Release SBOM | `release.yml` → `package`; `publish.mjs` | Release | **Required**: a CycloneDX SBOM of the extracted release archive, checked by `sbom-check.mjs` and attached to the GitHub Release |
