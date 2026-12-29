@@ -159,15 +159,13 @@ export default function Landing() {
   const routerLocation = useLocation()
   const isHome = routerLocation.pathname.endsWith("/home")
   const [searchParams] = useSearchParams()
-  /* a distinct, keyword-bearing title (the server writes the same one) */
+  /* a distinct description (the title comes from titles/pageNames.ts) */
   useEffect(() => {
     if (!isLocale(routeLocale)) return
-    const previous = document.title
-    document.title = pick(routeLocale, 'خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند', 'Buy a Prop Trading Challenge with Transparent Rules | Openfund')
     const meta = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')
     const before = meta?.content
     if (meta) meta.content = pick(routeLocale, 'چلنج‌های پراپ تریدینگ اوپن‌فاند را با قیمت، قوانین و اهداف منتشرشده مقایسه و خرید کن: ارزیابی روی حساب شبیه‌سازی‌شده و پاداش برای معامله‌گرانی که قبول می‌شوند.', 'Compare and buy Openfund prop trading challenges with published prices, rules and objectives: a simulated evaluation account and rewards for traders who pass.')
-    return () => { document.title = previous; if (meta && before !== undefined) meta.content = before }
+    return () => { if (meta && before !== undefined) meta.content = before }
   }, [routeLocale])
   useEffect(() => {
     closeNavigation(document) /* an in-page route change closes an open mega-menu panel */

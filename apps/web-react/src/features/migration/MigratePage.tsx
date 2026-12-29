@@ -112,7 +112,7 @@ export default function MigratePage() {
   useEffect(() => { void fetch(`${backendUrl()}/migration/config`).then(r => (r.ok ? r.json() : null)).then(setConfig).catch(() => setConfig(null)) }, [])
   const rules = config?.rules ?? { minPayouts: 3, windowMonths: 12, plans: ['standard', 'one-phase'], retentionDays: 90 }
   const num = (v: number) => new Intl.NumberFormat(intlLocale(locale)).format(v)
-  return <InformationShell page="migrate" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
+  return <InformationShell page="migrate" description={t(c.intro)}>
     <section className="mg-hero" id="top">
       <MigrationHero />
       <div className="mg-hero-copy container">

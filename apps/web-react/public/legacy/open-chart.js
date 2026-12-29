@@ -81,10 +81,45 @@
   /* the page draws the tabs and the save status from this snapshot */
   function renderTabs() {
     if (!parentWin) return;
+    reportQuote();
     try {
       const notify = parentWin.__ofOpenChartHost;
       if (typeof notify === 'function') notify({ tabs: JSON.parse(JSON.stringify(model.tabs)), active: model.active, max: MAX_TABS, status: W.identity ? W.status : 'guest', thumbs: { ...thumbs } });
     } catch (e) { /* cross-origin parent: nothing to draw */ }
+  }
+
+  /* The browser tab shows the active tab's market and its live price: the page
+     owns the title (src/titles/documentTitle.ts), this document reports the
+     quote on every tick of that market and on every tab or symbol change. */
+  const G = global.OpenfundGains;
+  const quotes = new Map();
+  let precisions = new Map(), feed = 'connecting', reported = null;
+  function reportQuote() {
+    const tab = model.tabs.find(t => t.id === model.active);
+    if (!tab || !parentWin) return;
+    const q = quotes.get(tab.symbol);
+    const digits = Number(precisions.get(tab.symbol)?.pricePrecision ?? 2);
+    const now = global.OpenfundServerClock ? global.OpenfundServerClock.now() : Date.now();
+    const next = {
+      symbol: tab.symbol,
+      price: q ? q.mark.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : null,
+      live: !!q && !q.stale && feed === 'live' && now - q.updatedAt <= 90000,
+    };
+    if (reported && reported.symbol === next.symbol && reported.price === next.price && reported.live === next.live) return;
+    try { if (typeof parentWin.__ofLiveQuote === 'function') { parentWin.__ofLiveQuote(next); reported = next; } } catch (e) { /* cross-origin parent */ }
+  }
+  function watchQuotes() {
+    if (!G || !parentWin) return;
+    G.marketList().then(list => { precisions = list; reportQuote(); }, () => { /* two decimals until the catalogue loads */ });
+    G.subscribePrices(p => {
+      const before = quotes.get(p.market);
+      if (before && p.updatedAt < before.updatedAt) return;
+      quotes.set(p.market, p);
+      const tab = model.tabs.find(t => t.id === model.active);
+      if (tab && tab.symbol === p.market) reportQuote();
+    });
+    /* also runs on the feed's own watchdog, so a silent feed is noticed */
+    G.subscribeStatus(status => { feed = status; reportQuote(); });
   }
 
   /* hover previews of the other tabs: a small snapshot of each tab's chart,
@@ -278,6 +313,7 @@
   renderStatus();
 
   W.ready.then(() => {
+    watchQuotes();
     rebuildTimeframes();
     const saved = sanitize(W.getDoc('tabs'));
     let guest = null;

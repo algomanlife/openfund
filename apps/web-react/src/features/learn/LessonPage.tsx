@@ -53,7 +53,7 @@ export default function LessonPage() {
   const glossary = lesson.glossary.map(slug => library.glossary.find(term => term.slug === slug)).filter(Boolean)
   const tools = lesson.tools.map(slug => library.tools.find(tool => tool.slug === slug)).filter(Boolean)
 
-  return <InformationShell page="learn" title={`${lesson.title[locale]} | Openfund`} description={lesson.summary[locale]}>
+  return <InformationShell page="learn" item={lesson.title[locale]} description={lesson.summary[locale]}>
     <ReadingProgress />
     <Hero locale={locale} page="learn"
       title={lesson.title[locale]}

@@ -102,7 +102,7 @@ export default function LabsPage() {
   const active = drops?.current[0] ?? null
   const planName = (name: string) => planDisplayName(locale, name)
 
-  return <InformationShell page="labs" description={t(c.intro)} title={`${t(c.eyebrow)} | Openfund`}>
+  return <InformationShell page="labs" description={t(c.intro)}>
     {/* launch stage (owner request 2026-12-08): a dark band with the drop's
         number lit beside the glassware; the copy names what makes a drop */}
     <section className="lb-hero" id="top" ref={heroRef} data-live={heroLive || undefined}>

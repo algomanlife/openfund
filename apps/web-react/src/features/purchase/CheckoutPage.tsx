@@ -879,7 +879,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
       </section>
   )
   return embedded ? body : (
-    <InformationShell page="checkout" title={`${t('خرید چلنج', 'Buy a Challenge')} | Openfund`}
+    <InformationShell page="checkout"
       description={t('خرید چلنج اوپن‌فاند با پرداخت رمزارزی DePay و تأیید سمت سرور.', 'Buy an Openfund challenge with a DePay crypto payment and server-side verification.')}>
       {body}
     </InformationShell>

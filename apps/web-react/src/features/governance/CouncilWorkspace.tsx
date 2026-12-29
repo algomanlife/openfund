@@ -30,7 +30,7 @@ export default function CouncilWorkspace() {
     setConflict({ ofp: '', reason: '' }); setTick(n => n + 1)
   }
 
-  return <InformationShell page="governance" description={t('Council member workspace.', 'فضای کار عضو شورا.')} title="Council workspace | Openfund">
+  return <InformationShell page="governance" description={t('Council member workspace.', 'فضای کار عضو شورا.')}>
     <Hero locale={locale} page="governance" title={t('Council workspace', 'فضای کار شورا')} accent={t('Your seat, your votes.', 'کرسی تو، رأی‌های تو.')} intro={t('Visible only to seated council members. Nothing here can move funds or change financial settings.', 'فقط برای اعضای مستقر شورا قابل مشاهده است. هیچ‌چیز در اینجا نمی‌تواند وجوه را جابه‌جا یا تنظیمات مالی را تغییر دهد.')} />
     <div className="container gv-page">
       <p><Link className="text-link" to={`/${ui}/governance`}><DirArrow kind="back" /> {t('Governance', 'حاکمیت')}</Link></p>

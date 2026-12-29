@@ -1,3 +1,4 @@
+import { useLiveQuoteTitle } from "../../titles/documentTitle";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { versioned } from "../../config/legacyAssets";
@@ -328,6 +329,8 @@ export function SharedTradingTerminal() {
      workspace — one document never mixes two wallets' chart state. */
   const chartUser = session.status === "authenticated" && session.user?.id ? session.user.id : null;
   (window as any).__ofChartIdentity = { user: chartUser };
+  /* the open market and its live price lead the tab title */
+  useLiveQuoteTitle();
   /* Terminal Settings → Appearance (legacy/terminal-settings.js): the
      workspace asks the shell for the site theme and the page locale; only
      messages from this frame, with known values, are honoured. */

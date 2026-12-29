@@ -128,7 +128,7 @@ export default function About() {
   const hero = useReveal<HTMLElement>()
   const flow = useReveal<HTMLDivElement>()
   const stats: [number, keyof typeof g.stats][] = [[paid.length, 'plans'], [LOCALES.length, 'languages'], [0, 'documents'], [0, 'passwords']]
-  return <InformationShell page="about" description={tx(locale, aboutMeta.description)} title={`${tx(locale, aboutMeta.title)} | Openfund`}>
+  return <InformationShell page="about" description={tx(locale, aboutMeta.description)}>
     <section ref={hero} className="container co-hero ab-hero co-reveal" id="top">
       <div className="co-hero-art" aria-hidden="true"><i /><i /><i /></div>
       <div className="ab-hero-copy">
