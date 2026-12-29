@@ -112,7 +112,7 @@ export default function BugBountyPage() {
   const rows = SCOPE.filter(r => filter === 'all' || (filter === 'in') === r.inScope)
   const reportLink = <a className="uk-button uk-button-primary button bb-report" href={REPORT_URL} target="_blank" rel="noopener noreferrer">{t(c.report)} <DirArrow kind="external" /></a>
 
-  return <InformationShell page="bug-bounty" description={t(c.intro)} title={`${t(c.title)} | Openfund`}>
+  return <InformationShell page="bug-bounty" description={t(c.intro)}>
     <section className="bb-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>
       <div className="bb-hero-copy">
         <p className="ob-eyebrow">{t(c.eyebrow)}</p>

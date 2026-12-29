@@ -21,7 +21,7 @@ export default function PathPage() {
 
   const first = path.lessons[0]
 
-  return <InformationShell page="learn" title={`${path.title[locale]} | Openfund`} description={path.summary[locale]}>
+  return <InformationShell page="learn" item={path.title[locale]} description={path.summary[locale]}>
     <Hero locale={locale} page="learn"
       title={path.title[locale]}
       accent={path.eyebrow[locale]}

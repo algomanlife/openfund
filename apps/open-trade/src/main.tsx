@@ -349,6 +349,15 @@ function App() {
   const selected = charts[active] || charts[0],
     meta = markets.get(selected.symbol),
     price = prices[selected.symbol];
+  /* the window title leads with the open market and its live price, as in the
+     web terminal (docs/website/PAGE_TITLES.md); a price that stopped is marked */
+  const quoteLive = feed === "live" && !!price && !price.stale;
+  const quoteText = price ? instrumentPrice(price.mark, meta?.pricePrecision) : null;
+  useEffect(() => {
+    document.title = account || explore
+      ? `${quoteText && !quoteLive ? "⏸ " : ""}${selected.symbol}${quoteText ? ` ${quoteText}` : ""} | Open Trade`
+      : "Open Trade";
+  }, [account, explore, selected.symbol, quoteText, quoteLive]);
   /* a price typed for one market means nothing on the next one */
   useEffect(() => {
     setSl("");

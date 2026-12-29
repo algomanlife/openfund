@@ -144,7 +144,7 @@ export default function ToolPage() {
     return null
   }).filter(Boolean)
 
-  return <InformationShell page="tools" title={`${tool.name[locale]} | Openfund`} description={tool.tagline[locale] || tool.about[locale]}>
+  return <InformationShell page="tools" item={tool.name[locale]} description={tool.tagline[locale] || tool.about[locale]}>
     <Hero locale={locale} page="tools"
       title={tool.name[locale]}
       accent={tool.tagline[locale]}

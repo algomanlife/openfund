@@ -64,7 +64,7 @@ export default function Glossary() {
     })
     .filter(Boolean)
 
-  return <InformationShell page="learn" title={text('Glossary', 'واژه‌نامه')[locale]} description={text(
+  return <InformationShell page="learn" item={library.glossary.find(term => term.slug === termSlug)?.term[locale]} description={text(
     'Trading terms defined in one line and in depth: perpetual futures mechanics, margin, drawdown, prop rules and on-chain transparency.',
     'اصطلاح‌های معامله‌گری با یک خط تعریف و توضیح کامل: مکانیک معاملات آنی، مارجین، دراودان، قواعد پراپ و شفافیت درون‌زنجیره‌ای.')[locale]}>
     <Hero locale={locale} page="learn"

@@ -403,8 +403,6 @@ function Editorial({ page }: { page: string }) {
       if (active) {
         setData(meta);
         setSections(rows || []);
-        document.title =
-          pickRecord(locale, meta?.seoTitle) || `Openfund ${product} · ${page}`;
       }
     };
     void load();

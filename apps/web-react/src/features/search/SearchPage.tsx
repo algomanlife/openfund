@@ -47,7 +47,7 @@ export default function SearchPage() {
   }
   const tabs: (SearchKind | null)[] = [null, ...KIND_ORDER.filter(k => counts[k] > 0 || k === kind)]
 
-  return <InformationShell page="search" description={t(c.intro)} title={`${q ? `${q} · ` : ''}${t(c.title)} | Openfund`}>
+  return <InformationShell page="search" description={t(c.intro)} item={q}>
     <section className="of-search-page container" id="top">
       <h1 ref={heading} tabIndex={-1}>{t(c.title)}</h1>
       <p className="of-search-page-intro">{t(c.intro)}</p>

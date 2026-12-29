@@ -78,7 +78,8 @@ off the page in the meantime.
   `og:locale`, and marks product routes `noindex`.
 - `GET /sitemap.xml` and `GET /robots.txt` (`apps/backend/seo.js`) list the same
   public routes for the requesting domain. Each domain is self-canonical.
-- Per-page titles and descriptions come from the page's CMS or seed record.
+- Page titles follow one structure from one registry: [Page titles](PAGE_TITLES.md).
+- Per-page descriptions come from the page's CMS or seed record.
 
 ## Checks
 

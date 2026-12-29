@@ -23,6 +23,7 @@ import AnnouncementBar from '../campaigns/AnnouncementBar'
 import PromoModal from '../campaigns/PromoModal'
 import BitpinTicker from '../ticker/BitpinTicker'
 import { dirOf, isLocale, normalizeLocale, pick, pickRecord, switchLocalePath, type AppLocale } from '../../i18n/locales'
+import { usePageTitle } from '../../titles/documentTitle'
 import CapabilityStatus from '../../ui/CapabilityStatus'
 import { PAGE_CAPABILITIES } from '../../data/capabilityStatus'
 
@@ -167,14 +168,16 @@ export function useUiLocale(): AppLocale {
 }
 
 /** `header={false}`: an app-style page (Open Chart) draws its own compact
- *  bar; the site header, announcement bar, promo and price ticker are left out. */
-export default function InformationShell({ page, description, footer = true, nav = true, header = true, title, children }: {
-  page: InfoPage; description: string; footer?: boolean; nav?: boolean; header?: boolean; title?: string; children: ReactNode
+ *  bar; the site header, announcement bar, promo and price ticker are left out.
+ *  The tab title comes from the address (titles/pageNames.ts); `item` names what a
+ *  per-item page shows and `publishedTitle` is an editor's complete title. */
+export default function InformationShell({ page, description, footer = true, nav = true, header = true, item, publishedTitle, children }: {
+  page: InfoPage; description: string; footer?: boolean; nav?: boolean; header?: boolean; item?: string; publishedTitle?: string; children: ReactNode
 }) {
   const { locale: routeLocale } = useParams()
   const locale = useUiLocale()
+  usePageTitle({ item, published: publishedTitle })
   useEffect(() => {
-    const previousTitle = document.title
     document.documentElement.lang = locale
     document.documentElement.dir = dirOf(locale)
     // Existing wallet/session controls subscribe to this landing locale contract.
@@ -186,7 +189,6 @@ export default function InformationShell({ page, description, footer = true, nav
       dispatchEvent(new CustomEvent('of-language'))
     }
     try { localStorage.setItem('of-language', locale) } catch { /* Storage is optional. */ }
-    document.title = title || `${pickRecord(locale, labels[page])} | Openfund`
     /* one tag of each kind: the server writes the page's own head
        (site-pages.js); update those tags in place and put them back on
        leave, never append duplicates (a second description was ignored) */
@@ -199,12 +201,12 @@ export default function InformationShell({ page, description, footer = true, nav
     }
     const url = (lang: Locale) => new URL(`/${lang}/${page}`, window.location.origin).href
     upsert('name', 'description', description)
-    /* social sharing metadata mirrors the CMS-edited title/description */
-    upsert('property', 'og:title', document.title)
+    /* social sharing metadata mirrors the CMS-edited description; og:title
+       is kept by titles/documentTitle.ts */
     upsert('property', 'og:description', description)
     upsert('property', 'og:url', url(locale))
-    return () => { restore.forEach(undo => undo()); document.title = previousTitle }
-  }, [locale, page, description, title])
+    return () => { restore.forEach(undo => undo()) }
+  }, [locale, page, description])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [page])
   const [mainEl, setMainEl] = useState<HTMLElement | null>(null)
   useSiteMotion(mainEl, `${page}:${routeLocale}`)

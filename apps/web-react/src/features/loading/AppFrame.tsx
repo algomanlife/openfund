@@ -2,6 +2,7 @@ import { Component, useCallback, useEffect, useLayoutEffect, useRef, useState, t
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom'
 import { BrandedLoading, loadingGate } from './BrandedLoading'
 import { updateSeoHead } from './seoHead'
+import { setTitleFailed, setTitleRoute } from '../../titles/documentTitle'
 import SiteSearch from '../search/SiteSearch'
 import { dirOf, normalizeLocale, pick, type AppLocale } from '../../i18n/locales'
 import { contentLoaded, ensureLocaleContent } from '../../i18n/messages'
@@ -29,6 +30,8 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: unknown 
   componentDidCatch(error: unknown) {
     loadingGate.reset()
     console.error('Openfund route error:', error)
+    const { pathname } = window.location
+    setTitleFailed(pathname, routeLocale(pathname))
   }
   render() {
     if (this.state.error) {
@@ -52,11 +55,13 @@ export default function AppFrame() {
   const locale = routeLocale(location.pathname)
   const previousLocale = useRef(locale)
   const [interfaceReady, setInterfaceReady] = useState(false)
-  const [, setVisualEpoch] = useState(0)
+  const [visualEpoch, setVisualEpoch] = useState(0)
+  const [contentEpoch, setContentEpoch] = useState(0)
   const refreshInterface = useCallback(async (gate: boolean) => {
     if (gate) loadingGate.hold('interface-content')
     const rows = await fetchInterfaceContent()
     installInterfaceContent(rows || [])
+    setContentEpoch(value => value + 1)
     setInterfaceReady(true)
     if (gate) loadingGate.release('interface-content')
   }, [])
@@ -109,8 +114,10 @@ export default function AppFrame() {
     requestAnimationFrame(() => requestAnimationFrame(() => loadingGate.release('locale')))
   }, [locale])
 
-  /* SEO head follows every route change. */
+  /* SEO head and the tab title follow every route change; the title is also
+     redrawn when published copy arrives. */
   useEffect(() => { updateSeoHead(location) }, [location])
+  useEffect(() => { setTitleRoute(location.pathname, locale) }, [location.pathname, locale, contentEpoch, visualEpoch])
 
   /* Bridge legacy DOM anchors into the router:
      - '/...' same-origin path links navigate without a document reload;

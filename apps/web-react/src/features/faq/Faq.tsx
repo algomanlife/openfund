@@ -90,7 +90,7 @@ export default function Faq() {
   const emptyTitle = text('No matching questions', 'پرسش منطبقی پیدا نشد')
   const emptyBody = text('Try another word, or clear the search to browse the categories.', 'واژهٔ دیگری را امتحان کن یا جست‌وجو را پاک کن و دسته‌ها را مرور کن.')
 
-  return <InformationShell page="faq" description={text(
+  return <InformationShell page="faq" item={library.faqItems.find(item => item.key === questionKey)?.question[locale]} description={text(
     'Answers about the Openfund products, challenge terms, payouts, referrals, the trading terminal and transparency.',
     'پاسخ پرسش‌های رایج دربارهٔ محصولات اوپن‌فاند، شرایط چلنج‌ها، برداشت، معرفی، ترمینال معاملاتی و شفافیت.')[locale]}>
     <Hero locale={locale} page="faq"

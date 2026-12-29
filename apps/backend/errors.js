@@ -7,21 +7,122 @@
  * served, it shows the still frame of the same scene
  * (assets/solar-scene-still.webp) with a slow CSS drift and a pulsing glow.
  * No inline script, so the strict Content-Security-Policy stays. Motion stops
- * under prefers-reduced-motion. The text is Persian on /fa and /ar addresses
- * and English elsewhere; every page links to the four products and to contact. */
+ * under prefers-reduced-motion. The text is in the language of the
+ * address (all eight locales); the title follows the site's structure
+ * (docs/website/PAGE_TITLES.md); every page links to the four products and to
+ * contact. */
 
 const COPY = {
-  400: { fa: ['درخواست نامعتبر', 'این آدرس را نمی‌توانیم بخوانیم. آن را بررسی کنید یا از صفحهٔ اصلی شروع کنید.'], en: ['Bad request', 'We could not read that address. Check it, or start again from the home page.'] },
-  401: { fa: ['ورود لازم است', 'برای دیدن این صفحه باید با کیف پول خود وارد شوید.'], en: ['Sign in required', 'Sign in with your wallet to see this page.'] },
-  403: { fa: ['دسترسی ممکن نیست', 'این مدار برای شما بسته است. اگر فکر می‌کنید اشتباهی رخ داده، با ما تماس بگیرید.'], en: ['Access denied', 'This orbit is closed to you. If you think this is a mistake, contact us.'] },
-  404: { fa: ['این صفحه در سیاه‌چاله گم شد', 'صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده است. از یکی از مسیرهای زیر ادامه دهید.'], en: ['This page fell into a black hole', 'The page you are looking for does not exist or has moved. Pick up from one of the routes below.'] },
-  405: { fa: ['روش درخواست مجاز نیست', 'این آدرس این نوع درخواست را نمی‌پذیرد.'], en: ['Method not allowed', 'This address does not accept that kind of request.'] },
-  410: { fa: ['این صفحه دیگر وجود ندارد', 'این محتوا برای همیشه حذف شده است.'], en: ['This page is gone', 'This content has been removed for good.'] },
-  429: { fa: ['درخواست‌ها زیاد است', 'کمی صبر کنید و دوباره تلاش کنید.'], en: ['Too many requests', 'Wait a moment and try again.'] },
-  500: { fa: ['خطای سرور', 'مشکلی پیش آمد. دوباره تلاش کنید؛ اگر ادامه داشت، با ما تماس بگیرید.'], en: ['Server error', 'Something went wrong on our side. Try again, and contact us if it keeps happening.'] },
-  502: { fa: ['اتصال برقرار نشد', 'یکی از سرویس‌ها پاسخ نداد. چند لحظهٔ دیگر دوباره تلاش کنید.'], en: ['Bad gateway', 'One of our services did not answer. Try again in a moment.'] },
-  503: { fa: ['موقتاً در دسترس نیست', 'در حال به‌روزرسانی یا نگهداری هستیم. به‌زودی برمی‌گردیم.'], en: ['Temporarily unavailable', 'We are updating or maintaining the site. Back shortly.'] },
-  504: { fa: ['پاسخ دیر رسید', 'سرویس در زمان مقرر پاسخ نداد. دوباره تلاش کنید.'], en: ['Gateway timeout', 'A service did not answer in time. Try again.'] },
+  400: {
+    fa: ['درخواست نامعتبر', 'این آدرس را نمی‌توانیم بخوانیم. آن را بررسی کنید یا از صفحهٔ اصلی شروع کنید.'],
+    en: ['Bad request', 'We could not read that address. Check it, or start again from the home page.'],
+    ar: ['طلب غير صالح', 'تعذّرت علينا قراءة هذا العنوان. تحقّق منه أو ابدأ من الصفحة الرئيسية.'],
+    ru: ['Неверный запрос', 'Не удалось прочитать этот адрес. Проверьте его или начните с главной страницы.'],
+    'zh-CN': ['请求无效', '我们无法识别该地址。请检查地址，或从首页重新开始。'],
+    es: ['Solicitud no válida', 'No pudimos leer esa dirección. Compruébela o empiece de nuevo desde la página de inicio.'],
+    fr: ['Requête invalide', 'Nous n’avons pas pu lire cette adresse. Vérifiez-la ou repartez de la page d’accueil.'],
+    de: ['Ungültige Anfrage', 'Wir konnten diese Adresse nicht lesen. Prüfen Sie sie oder beginnen Sie auf der Startseite.'],
+  },
+  401: {
+    fa: ['ورود لازم است', 'برای دیدن این صفحه باید با کیف پول خود وارد شوید.'],
+    en: ['Sign in required', 'Sign in with your wallet to see this page.'],
+    ar: ['يلزم تسجيل الدخول', 'سجّل الدخول بمحفظتك لعرض هذه الصفحة.'],
+    ru: ['Требуется вход', 'Войдите с помощью кошелька, чтобы открыть эту страницу.'],
+    'zh-CN': ['需要登录', '请使用您的钱包登录以查看此页面。'],
+    es: ['Es necesario iniciar sesión', 'Inicie sesión con su billetera para ver esta página.'],
+    fr: ['Connexion requise', 'Connectez-vous avec votre portefeuille pour voir cette page.'],
+    de: ['Anmeldung erforderlich', 'Melden Sie sich mit Ihrer Wallet an, um diese Seite zu sehen.'],
+  },
+  403: {
+    fa: ['دسترسی ممکن نیست', 'این مدار برای شما بسته است. اگر فکر می‌کنید اشتباهی رخ داده، با ما تماس بگیرید.'],
+    en: ['Access denied', 'This orbit is closed to you. If you think this is a mistake, contact us.'],
+    ar: ['الوصول مرفوض', 'هذا المدار مغلق أمامك. إن كنت تعتقد أن هناك خطأ، فتواصل معنا.'],
+    ru: ['Доступ запрещён', 'Эта орбита для вас закрыта. Если вы считаете это ошибкой, свяжитесь с нами.'],
+    'zh-CN': ['拒绝访问', '此轨道未对您开放。如果您认为这是错误，请联系我们。'],
+    es: ['Acceso denegado', 'Esta órbita está cerrada para usted. Si cree que es un error, contáctenos.'],
+    fr: ['Accès refusé', 'Cette orbite vous est fermée. Si vous pensez qu’il s’agit d’une erreur, contactez-nous.'],
+    de: ['Zugriff verweigert', 'Diese Umlaufbahn ist für Sie gesperrt. Wenn Sie das für einen Fehler halten, kontaktieren Sie uns.'],
+  },
+  404: {
+    fa: ['این صفحه در سیاه‌چاله گم شد', 'صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده است. از یکی از مسیرهای زیر ادامه دهید.'],
+    en: ['This page fell into a black hole', 'The page you are looking for does not exist or has moved. Pick up from one of the routes below.'],
+    ar: ['سقطت هذه الصفحة في ثقب أسود', 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها. تابع من أحد المسارات أدناه.'],
+    ru: ['Эта страница упала в чёрную дыру', 'Страница, которую вы ищете, не существует или была перемещена. Продолжите по одному из маршрутов ниже.'],
+    'zh-CN': ['此页面掉进了黑洞', '您要查找的页面不存在或已被移动。请从下面的路线继续。'],
+    es: ['Esta página cayó en un agujero negro', 'La página que busca no existe o se ha movido. Continúe por una de las rutas siguientes.'],
+    fr: ['Cette page est tombée dans un trou noir', 'La page que vous cherchez n’existe pas ou a été déplacée. Reprenez par l’une des routes ci-dessous.'],
+    de: ['Diese Seite ist in ein schwarzes Loch gefallen', 'Die gesuchte Seite existiert nicht oder wurde verschoben. Machen Sie auf einer der folgenden Routen weiter.'],
+  },
+  405: {
+    fa: ['روش درخواست مجاز نیست', 'این آدرس این نوع درخواست را نمی‌پذیرد.'],
+    en: ['Method not allowed', 'This address does not accept that kind of request.'],
+    ar: ['طريقة الطلب غير مسموح بها', 'لا يقبل هذا العنوان هذا النوع من الطلبات.'],
+    ru: ['Метод не разрешён', 'Этот адрес не принимает запросы такого типа.'],
+    'zh-CN': ['不允许的请求方法', '该地址不接受此类请求。'],
+    es: ['Método no permitido', 'Esta dirección no acepta ese tipo de solicitud.'],
+    fr: ['Méthode non autorisée', 'Cette adresse n’accepte pas ce type de requête.'],
+    de: ['Methode nicht erlaubt', 'Diese Adresse akzeptiert diese Art von Anfrage nicht.'],
+  },
+  410: {
+    fa: ['این صفحه دیگر وجود ندارد', 'این محتوا برای همیشه حذف شده است.'],
+    en: ['This page is gone', 'This content has been removed for good.'],
+    ar: ['لم تعد هذه الصفحة موجودة', 'أُزيل هذا المحتوى نهائيًا.'],
+    ru: ['Этой страницы больше нет', 'Этот материал удалён навсегда.'],
+    'zh-CN': ['此页面已不存在', '该内容已被永久移除。'],
+    es: ['Esta página ya no existe', 'Este contenido se ha eliminado definitivamente.'],
+    fr: ['Cette page n’existe plus', 'Ce contenu a été supprimé définitivement.'],
+    de: ['Diese Seite gibt es nicht mehr', 'Dieser Inhalt wurde endgültig entfernt.'],
+  },
+  429: {
+    fa: ['درخواست‌ها زیاد است', 'کمی صبر کنید و دوباره تلاش کنید.'],
+    en: ['Too many requests', 'Wait a moment and try again.'],
+    ar: ['طلبات كثيرة جدًا', 'انتظر قليلًا ثم حاول مرة أخرى.'],
+    ru: ['Слишком много запросов', 'Подождите немного и попробуйте снова.'],
+    'zh-CN': ['请求过多', '请稍候再试。'],
+    es: ['Demasiadas solicitudes', 'Espere un momento e inténtelo de nuevo.'],
+    fr: ['Trop de requêtes', 'Patientez un instant, puis réessayez.'],
+    de: ['Zu viele Anfragen', 'Warten Sie einen Moment und versuchen Sie es erneut.'],
+  },
+  500: {
+    fa: ['خطای سرور', 'مشکلی پیش آمد. دوباره تلاش کنید؛ اگر ادامه داشت، با ما تماس بگیرید.'],
+    en: ['Server error', 'Something went wrong on our side. Try again, and contact us if it keeps happening.'],
+    ar: ['خطأ في الخادم', 'حدث خطأ من جانبنا. حاول مرة أخرى، وتواصل معنا إذا استمر.'],
+    ru: ['Ошибка сервера', 'У нас что-то пошло не так. Попробуйте снова, а если ошибка повторится, свяжитесь с нами.'],
+    'zh-CN': ['服务器错误', '我们这边出了问题。请重试；如果问题持续，请联系我们。'],
+    es: ['Error del servidor', 'Algo falló por nuestra parte. Inténtelo de nuevo y contáctenos si continúa.'],
+    fr: ['Erreur du serveur', 'Un problème est survenu de notre côté. Réessayez, et contactez-nous si cela persiste.'],
+    de: ['Serverfehler', 'Bei uns ist etwas schiefgelaufen. Versuchen Sie es erneut und kontaktieren Sie uns, falls es anhält.'],
+  },
+  502: {
+    fa: ['اتصال برقرار نشد', 'یکی از سرویس‌ها پاسخ نداد. چند لحظهٔ دیگر دوباره تلاش کنید.'],
+    en: ['Bad gateway', 'One of our services did not answer. Try again in a moment.'],
+    ar: ['تعذّر الاتصال', 'لم تستجب إحدى خدماتنا. حاول مرة أخرى بعد لحظات.'],
+    ru: ['Нет связи с сервисом', 'Один из наших сервисов не ответил. Попробуйте снова через минуту.'],
+    'zh-CN': ['网关错误', '我们的一项服务没有响应。请稍后重试。'],
+    es: ['Error de conexión', 'Uno de nuestros servicios no respondió. Inténtelo de nuevo en un momento.'],
+    fr: ['Connexion impossible', 'L’un de nos services n’a pas répondu. Réessayez dans un instant.'],
+    de: ['Verbindung fehlgeschlagen', 'Einer unserer Dienste hat nicht geantwortet. Versuchen Sie es gleich noch einmal.'],
+  },
+  503: {
+    fa: ['موقتاً در دسترس نیست', 'در حال به‌روزرسانی یا نگهداری هستیم. به‌زودی برمی‌گردیم.'],
+    en: ['Temporarily unavailable', 'We are updating or maintaining the site. Back shortly.'],
+    ar: ['غير متاح مؤقتًا', 'نقوم بتحديث الموقع أو صيانته. سنعود قريبًا.'],
+    ru: ['Временно недоступно', 'Мы обновляем или обслуживаем сайт. Скоро вернёмся.'],
+    'zh-CN': ['暂时不可用', '我们正在更新或维护网站，很快恢复。'],
+    es: ['No disponible temporalmente', 'Estamos actualizando o manteniendo el sitio. Volvemos en breve.'],
+    fr: ['Temporairement indisponible', 'Nous mettons le site à jour ou en maintenance. De retour bientôt.'],
+    de: ['Vorübergehend nicht verfügbar', 'Wir aktualisieren oder warten die Website. Wir sind bald zurück.'],
+  },
+  504: {
+    fa: ['پاسخ دیر رسید', 'سرویس در زمان مقرر پاسخ نداد. دوباره تلاش کنید.'],
+    en: ['Gateway timeout', 'A service did not answer in time. Try again.'],
+    ar: ['انتهت مهلة الاستجابة', 'لم تستجب إحدى الخدمات في الوقت المحدد. حاول مرة أخرى.'],
+    ru: ['Сервис не ответил вовремя', 'Сервис не ответил в отведённое время. Попробуйте снова.'],
+    'zh-CN': ['网关超时', '某项服务未及时响应。请重试。'],
+    es: ['Tiempo de espera agotado', 'Un servicio no respondió a tiempo. Inténtelo de nuevo.'],
+    fr: ['Délai dépassé', 'Un service n’a pas répondu à temps. Réessayez.'],
+    de: ['Zeitüberschreitung', 'Ein Dienst hat nicht rechtzeitig geantwortet. Versuchen Sie es erneut.'],
+  },
 }
 /* the home gateway's product dock (apps/web-react/src/features/navigation/products.ts),
    then contact; each product opens its own landing page in every locale */
@@ -31,7 +132,8 @@ const PRODUCTS = [
   ['open-trade', 'Open Trade', 'trade'],
   ['open-bot', 'Open Bot', 'bots'],
 ]
-const CONTACT = { fa: 'تماس با ما', en: 'Contact us' }
+const CONTACT = { fa: 'تماس با ما', en: 'Contact us', ar: 'تواصل معنا', ru: 'Связаться с нами', 'zh-CN': '联系我们', es: 'Contáctenos', fr: 'Nous contacter', de: 'Kontakt' }
+const ROUTES_LABEL = { fa: 'مسیرهای پیشنهادی', en: 'Suggested routes', ar: 'مسارات مقترحة', ru: 'Рекомендуемые маршруты', 'zh-CN': '推荐路线', es: 'Rutas sugeridas', fr: 'Routes suggérées', de: 'Vorgeschlagene Routen' }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 export const ERROR_STATUSES = Object.keys(COPY).map(Number)
 
@@ -92,19 +194,18 @@ background:#06110c85;border:1px solid #82e7bd38;box-shadow:0 18px 50px -24px #00
 /** a complete error document for a status code and the request's language */
 export function errorPage(status, locale = 'en') {
   const code = COPY[status] ? status : status >= 500 ? 500 : 404
-  const lang = locale === 'fa' || locale === 'ar' ? 'fa' : 'en'
+  const lang = Object.hasOwn(CONTACT, locale) ? locale : 'en'
   const [title, message] = COPY[code][lang]
-  const base = locale === 'ar' ? 'fa' : locale || 'en'
-  const products = PRODUCTS.map(([id, name, page, bilingual]) =>
-    `<li><a href="/${esc(bilingual && base !== 'fa' ? 'en' : base)}/${page}"><img src="/assets/products/${id}.svg" width="72" height="72" alt=""><span dir="ltr">${name}</span></a></li>`).join('')
+  const products = PRODUCTS.map(([id, name, page]) =>
+    `<li><a href="/${lang}/${page}"><img src="/assets/products/${id}.svg" width="72" height="72" alt=""><span dir="ltr">${name}</span></a></li>`).join('')
   return `<!doctype html>
-<html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
+<html lang="${lang}" dir="${lang === 'fa' || lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060808">
-<title>${code} — ${esc(title)} | Openfund</title>
+<title>${code} · ${esc(title)} | Openfund</title>
 <link rel="icon" type="image/svg+xml" href="/assets/mark-mint.svg">
 <link rel="stylesheet" href="/assets/fonts/dastkhat/dastkhat.css">
 <style>${STYLE}</style>
@@ -113,14 +214,14 @@ export function errorPage(status, locale = 'en') {
 <body>
 <div class="scene" aria-hidden="true"><canvas class="scene-live"></canvas></div><div class="glow" aria-hidden="true"></div>
 <div class="focus focus-top" aria-hidden="true"></div><div class="focus focus-bottom" aria-hidden="true"></div>
-<a class="brand" href="/${esc(base)}/home" aria-label="OpenFi"><img src="/assets/mark-mint.svg" width="31" height="35" alt=""><span dir="ltr" class="brand-wordmark">OpenFi<span class="brand-caption" aria-hidden="true">A CLEARER WAY FORWARD</span></span></a>
+<a class="brand" href="/${lang}/home" aria-label="OpenFi"><img src="/assets/mark-mint.svg" width="31" height="35" alt=""><span dir="ltr" class="brand-wordmark">OpenFi<span class="brand-caption" aria-hidden="true">A CLEARER WAY FORWARD</span></span></a>
 <div class="page">
 <main>
 <p class="code">${code}</p>
 <h1>${esc(title)}</h1>
 <p>${esc(message)}</p>
 </main>
-<nav aria-label="${lang === 'fa' ? 'مسیرهای پیشنهادی' : 'Suggested routes'}"><ul class="dock">${products}</ul><a class="contact" href="/${esc(base)}/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>${esc(CONTACT[lang])}</a></nav>
+<nav aria-label="${esc(ROUTES_LABEL[lang])}"><ul class="dock">${products}</ul><a class="contact" href="/${lang}/contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>${esc(CONTACT[lang])}</a></nav>
 </div>
 </body>
 </html>

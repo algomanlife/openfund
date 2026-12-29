@@ -17,7 +17,8 @@
  *    links) answer 302 to the visitor's default language.
  *  - Anything else is a real 404 with the solar-system error page (errors.js).
  *
- * The page texts come from apps/backend/seo-pages.json, generated from the
+ * Titles come from apps/backend/page-titles.json (scripts/seo/page-titles.mjs);
+ * the other page texts from apps/backend/seo-pages.json, generated from the
  * rendered pages by scripts/seo/extract-pages.mjs.
  */
 import fs from 'node:fs'
@@ -32,44 +33,26 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const jsonLd = obj => JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 
 const BRAND = 'Openfund'
-/* titles that carry the search term people type (owner request: one
-   distinct, keyword-bearing title per page; the rest come from the pages) */
-const TITLE_OVERRIDES = {
-  home: {
-    fa: 'اوپن‌فاند | پراپ تریدینگ، چلنج معاملاتی و ترمینال معاملات',
-    en: 'Openfund | Prop Trading Challenges and Trading Terminal',
-    ar: 'Openfund | تحديات التداول الممول ومنصة التداول',
-    ru: 'Openfund | Проп-трейдинг: челленджи и торговый терминал',
-    'zh-CN': 'Openfund | 自营交易挑战与交易终端',
-    es: 'Openfund | Desafíos de trading prop y terminal de trading',
-    fr: 'Openfund | Challenges de prop trading et terminal de trading',
-    de: 'Openfund | Prop-Trading-Challenges und Trading-Terminal',
-  },
-  challenges: {
-    fa: 'خرید چلنج پراپ تریدینگ با قوانین شفاف | اوپن‌فاند',
-    en: 'Buy a Prop Trading Challenge with Transparent Rules | Openfund',
-    ar: 'شراء تحدي تداول ممول بقواعد شفافة | Openfund',
-    ru: 'Купить проп-челлендж с прозрачными правилами | Openfund',
-    'zh-CN': '购买规则透明的自营交易挑战 | Openfund',
-    es: 'Compra un desafío de trading prop con reglas transparentes | Openfund',
-    fr: 'Achetez un challenge de prop trading aux règles transparentes | Openfund',
-    de: 'Prop-Trading-Challenge mit transparenten Regeln kaufen | Openfund',
-  },
+/* browser-tab titles, one structure for every route and locale: generated from
+   the site's own page names (docs/website/PAGE_TITLES.md) */
+const TITLES = JSON.parse(fs.readFileSync(new URL('./page-titles.json', import.meta.url), 'utf8')).routes
+const TITLE_PATTERNS = Object.keys(TITLES).filter(route => route.includes(':')).map(route => [route.split('/'), route])
+/** the title of a route path (without its locale); the brand alone when unknown */
+export function routeTitle(route, locale) {
+  let entry = Object.hasOwn(TITLES, route) ? TITLES[route] : null
+  if (!entry) {
+    const parts = String(route || '').split('/')
+    const match = TITLE_PATTERNS.find(([pattern]) => pattern.length === parts.length && pattern.every((part, i) => part.startsWith(':') || part === parts[i]))
+    entry = match ? TITLES[match[1]] : null
+  }
+  return entry?.[locale] || entry?.en || BRAND
 }
 
-/** page texts for a route and locale, with the brand and a distinct title */
-const NATIVE_LANGUAGE = { fa: 'فارسی', ar: 'العربية', ru: 'Русский', 'zh-CN': '简体中文', es: 'Español', fr: 'Français', de: 'Deutsch' }
+/** page texts for a route and locale */
 export function pageText(route, locale) {
   const entry = catalog[route]?.[locale] || catalog[route]?.en
   if (!entry) return null
-  let title = TITLE_OVERRIDES[route]?.[locale] || entry.title || BRAND
-  /* an untranslated title would repeat the English page's: use the H1 */
-  if (locale !== 'en' && title === catalog[route]?.en?.title && entry.h1) title = entry.h1
-  if (!/openfund|اوپن‌فاند/i.test(title)) title = `${title} | ${BRAND}`
-  /* a page name that stays the same in this language (Airdrop, FAQ, Labs)
-     still needs a distinct title per language: name the language */
-  const english = locale === 'en' ? null : pageText(route, 'en')
-  if (english && (title === english.title || title === english.h1)) title = `${title} · ${NATIVE_LANGUAGE[locale] || locale}`
+  const title = routeTitle(route, locale)
   /* a description that only repeats the heading gains the lead paragraph
      (CJK text is denser, so its bar is lower) */
   let description = entry.description || entry.lead
@@ -145,7 +128,7 @@ export function resolveDocument(pathname, defaultLocale = 'en') {
     if (!locales.includes(locale)) return { kind: 'redirect', status: 301, location: `/en/${rest}` }
     return { kind: 'page', route: rest, locale }
   }
-  for (const [pattern, indexable] of APP_ROUTES) if (pattern.test(rest)) return { kind: 'app', locale, indexable }
+  for (const [pattern, indexable] of APP_ROUTES) if (pattern.test(rest)) return { kind: 'app', route: rest, locale, indexable }
   return { kind: 'notfound', locale }
 }
 
@@ -252,9 +235,9 @@ export function renderPage(template, { origin, route, locale, offers = null, ver
 }
 
 /** app shell for non-indexed application routes and indexable item pages */
-export function renderApp(template, { locale, indexable, verification = {} }) {
+export function renderApp(template, { route, locale, indexable, verification = {} }) {
   const extra = [
-    `<title>${BRAND}</title>`,
+    `<title>${esc(routeTitle(route, locale))}</title>`,
     `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex'}">`,
     ...(verification.google ? [`<meta name="google-site-verification" content="${esc(verification.google)}">`] : []),
   ].map(line => `  ${line}`).join('\n')
@@ -297,7 +280,7 @@ export async function documentResponse(facts, { shell, publicOrigin = null, veri
   headers['Cache-Control'] = 'no-cache, must-revalidate'
   if (doc.kind === 'app') {
     if (!doc.indexable) headers['X-Robots-Tag'] = 'noindex'
-    return { status: 200, headers, body: renderApp(shell(), { locale: doc.locale, indexable: doc.indexable, verification }) }
+    return { status: 200, headers, body: renderApp(shell(), { route: doc.route, locale: doc.locale, indexable: doc.indexable, verification }) }
   }
   if (!origin) return errorResponse(400, doc.locale)
   const offers = doc.route === 'challenges' ? await loadOffers() : null
