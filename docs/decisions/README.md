@@ -99,3 +99,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0090 — Community news from X in the terminal](0090-community-news-from-x.md)
 - [0091 — Revenue sources and their order](0091-revenue-sources-and-order.md)
 - [0092 — Council NFT as the pass to the council](0092-council-nft.md)
+- [0093 — One page-title system](0093-page-title-system.md)

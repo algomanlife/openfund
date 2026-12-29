@@ -434,7 +434,6 @@ function applyStaticI18n(){
      panel is always on the right and the chart stays in its default state. */
   document.documentElement.setAttribute('lang', window.ofLang);
   document.documentElement.setAttribute('dir', RTL_LOCALES.includes(window.ofLang) ? 'rtl' : 'ltr');
-  document.title = 'Openfund Terminal — ' + t('nav.trade');
   $('lang-label').textContent = window.ofLang === 'fa' ? 'EN' : 'FA';
   /* Support opens the website Contact page for the active locale in the
      top-level window (the workspace runs inside an iframe). */
@@ -1054,7 +1053,21 @@ async function loadStats24(){
   }catch(e){ /* 24h stats unavailable for this symbol */ }
 }
 
+/* The browser tab shows the open market and its price: the page owns the title
+   (src/titles/documentTitle.ts), this document only reports the quote. Called
+   on the tick itself, not from an animation frame: a background tab, where the
+   title is what the trader sees, gets no frames. */
+function reportQuote(){
+  try {
+    const p = board.marks.get(S.marketId);
+    window.parent.__ofLiveQuote?.({
+      symbol: S.marketId, price: p ? fmt.price(p.mark, dp()) : null,
+      live: !!p && !p.stale && board.status === 'live' && !board.stale(S.marketId),
+    });
+  } catch (e) { /* no page around this document */ }
+}
 function renderMarketStats(){
+  reportQuote();
   const m = meta();
   const p = board.marks.get(S.marketId);
   const d = dp();
@@ -3154,7 +3167,7 @@ function boot(){
     let lastTrig = 0, lastBook = 0, renderQ = false;
     let selectedDirty = true;
     board.on((_, changed) => {
-      if (!changed || changed.market === S.marketId) selectedDirty = true;
+      if (!changed || changed.market === S.marketId) { selectedDirty = true; reportQuote(); }
       if (renderQ) return;
       renderQ = true;
       requestAnimationFrame(() => {

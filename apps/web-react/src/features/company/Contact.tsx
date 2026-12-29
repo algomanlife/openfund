@@ -247,7 +247,7 @@ export default function Contact() {
   ]
   const published = help.filter((item): item is { key: string; label: string; to: string } => Boolean(item.to))
 
-  return <InformationShell page="contact" description={tx(locale, contactMeta.description)} title={`${tx(locale, contactMeta.title)} | Openfund`}>
+  return <InformationShell page="contact" description={tx(locale, contactMeta.description)}>
     <section className="container co-hero co-contact-hero" id="top">
       <div className="co-hero-art" aria-hidden="true"><i /><i /><i /></div>
       <div className="co-contact-hero-copy">

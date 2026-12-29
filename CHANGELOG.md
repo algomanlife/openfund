@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Browser-tab titles ([ADR 0093](docs/decisions/0093-page-title-system.md)):
+  - Every page has its own title in all eight languages, and it changes on every navigation. The terminal no longer keeps the title of the page before it.
+  - The terminal and Open Chart show the open symbol with its live price, also in a background tab. A price that stopped updating is marked with `⏸`. The Open Trade app does the same.
+  - Error pages have their text and title in all eight languages, and Backstage names the open section.
+  - One registry and one structure serve the site and the server; a new route without a title in every language fails the checks ([Page titles](docs/website/PAGE_TITLES.md)).
 - README refresh for v0.17.0: release text, project overview, feature list, status and 28 gallery captures of the production deployment, with the new Council NFT page.
 
 ## v0.17.0 — 2026-12-29

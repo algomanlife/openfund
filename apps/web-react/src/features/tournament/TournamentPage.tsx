@@ -151,7 +151,7 @@ export default function TournamentPage() {
   const rules = league.rules
   const ended = !before && now >= Date.parse(league.endsAt)
 
-  return <InformationShell page="tournament" description={t(c.line)} title={`${t(c.name)} | Openfund`}>
+  return <InformationShell page="tournament" description={t(c.line)}>
     <section className="tl-hero container" id="top" ref={heroRef} data-live={heroLive || undefined}>
       <p className="tl-eyebrow">{t(c.eyebrow)}</p>
       <h1 className="tl-title">{t(c.name)}</h1>

@@ -7,6 +7,7 @@ import SymbolIcon from './SymbolIcon'
 import SymbolPicker from './SymbolPicker'
 import TabPreview, { tfLabel, type Thumb } from './TabPreview'
 import { useMarketRows } from './useMarketRows'
+import { useLiveQuoteTitle } from '../../titles/documentTitle'
 import { OC_LABELS, PANEL_LABELS, PICKER_LABELS } from './labels'
 import SidePanels from './panels/SidePanels'
 import type { ChartDocument, PanelLabels } from './panels/shared'
@@ -52,6 +53,8 @@ export default function OpenChartWorkspace({ locale, lead, trail, className = ''
   const PL = useMemo(() => Object.fromEntries(Object.entries(PANEL_LABELS).map(([k, v]) => [k, tx('en', v)])) as PanelLabels, [])
   const P = useMemo(() => Object.fromEntries(Object.entries(PICKER_LABELS).map(([k, v]) => [k, tx(locale, v)])) as never, [locale])
   const session = useSession()
+  /* the active tab's market and its live price lead the browser-tab title */
+  useLiveQuoteTitle()
   const frame = useRef<HTMLIFrameElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const [snap, setSnap] = useState<Snapshot | null>(null)

@@ -1,16 +1,17 @@
 /** Routes from apps/web-react/src/main.tsx. The visual-editing check fails
- * when a new path literal is added here without a registry entry.
+ * when a new path literal is added here without a registry entry. Every view
+ * also needs a page name (titles/pageNames.ts): the type check fails without it.
  */
 export type EditorialRoute = {
   path: string
   view: string
-  collections: string[]
+  collections: readonly string[]
 }
 
 const react = ['ui_messages']
 const site = ['ui_messages', 'pages', 'navigation_items', 'footer_links']
 
-export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
+const ROUTES = [
   { path: '/', view: 'root-redirect', collections: react },
   { path: '/:locale/home', view: 'home', collections: ['home_content', ...site] },
   { path: '/:locale/challenges', view: 'challenges', collections: ['faqs', 'legal_documents', 'pages', ...site] },
@@ -48,7 +49,7 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/:locale/status', view: 'status', collections: site },
   { path: '/:locale/terms', view: 'terms', collections: [...site, 'legal_documents'] },
   { path: '/:locale/privacy', view: 'privacy', collections: [...site, 'legal_documents'] },
-  { path: '/:locale/tournament/terms', view: 'tournament', collections: ['legal_documents', ...site] },
+  { path: '/:locale/tournament/terms', view: 'tournament-terms', collections: ['legal_documents', ...site] },
   { path: '/:locale/migrate', view: 'migrate', collections: site },
   { path: '/:locale/search', view: 'search', collections: ['search_suggestions', 'search_synonyms', ...site] },
   { path: '/:locale/about', view: 'about', collections: site },
@@ -87,4 +88,6 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = [
   { path: '/${product}/:page', view: 'legacy-product-redirect', collections: react },
   { path: '/:section', view: 'legacy-anchor', collections: react },
   { path: '*', view: 'fallback', collections: react },
-]
+] as const satisfies readonly EditorialRoute[]
+export type RouteView = typeof ROUTES[number]['view']
+export const EDITORIAL_ROUTES: readonly (EditorialRoute & { view: RouteView })[] = ROUTES

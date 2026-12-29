@@ -131,7 +131,7 @@ export default function ProductLanding({ page: id }: { page: ProductPageId }) {
     return () => io.disconnect()
   }, [id])
 
-  return <InformationShell page={id} description={t(page.description)} title={`${t(page.title)} | Openfund`}>
+  return <InformationShell page={id} description={t(page.description)}>
     <section ref={hero} className={`hero container product-hero is-${page.art}${live ? '' : ' is-paused'}`} id="top">
       <div className="hero-atmosphere" aria-hidden="true"><i /><i /><i /></div>
       <div className="eyebrow"><span className="tiny-mark" aria-hidden="true">✳</span> {t(page.eyebrow)}</div>
