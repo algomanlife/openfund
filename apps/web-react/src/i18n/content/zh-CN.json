@@ -5645,5 +5645,7 @@
   "Trading is closed; the history stays available.": "交易已关闭，历史记录仍可查看。",
   "View tournament": "查看比赛",
   "You are registered for the tournament.": "您已报名参加比赛。",
-  "Your challenge is ready. Start it to begin the evaluation.": "您的挑战已准备就绪。启动后即开始评估。"
+  "Your challenge is ready. Start it to begin the evaluation.": "您的挑战已准备就绪。启动后即开始评估。",
+  "Position size increased": "仓位增加",
+  "Position size reduced": "仓位减少"
 }

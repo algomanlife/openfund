@@ -41,8 +41,12 @@ keys, signatures, session material or any authentication token.
   switch). One document only ever shows one identity's workspace.
 - The signed-in wallet's workspace is fetched before the chart mounts, so the
   default chart initialization cannot overwrite a restored state.
-- The local cache is namespaced per identity (`<key>@<userId>`). Guests keep
-  the original browser-only keys.
+- The local cache is namespaced per identity and product, like the server:
+  `<key>@<userId>` for Prop and `<key>@<userId>.<workspace>` for the others.
+  Revisions (`of-chart-revisions`) and the list of unsent scopes are kept the
+  same way. Guests keep the original browser-only keys.
+- Unsent Perpetual and Open Chart work from the older shared cache moves to the
+  new keys once. It is sent only where the server has no copy of that scope.
 - Saves are debounced (1.2 s), one request per scope at a time. Network or
   database failures keep the local cache and retry every 15 s and on `online`.
 - Drawings saved before this feature (shared browser keys) are adopted once,

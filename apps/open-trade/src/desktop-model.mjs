@@ -81,6 +81,28 @@ export function walletErrorCode(error) {
   return "unknown";
 }
 
+/** Repeats the connection check. Every successful check restores the session,
+ *  also the first one after a failure, so a trader who started offline is not
+ *  left on the sign-in page until the next regular check. */
+export function watchConnection({ check, restore, onUnavailable, retryDelay, interval = 30000 }) {
+  let stopped = false, attempt = 0, timer;
+  const run = async () => {
+    try {
+      const network = await check();
+      if (stopped) return;
+      attempt = network === "online" ? 0 : attempt + 1;
+      if (network === "online") await restore();
+    } catch {
+      if (stopped) return;
+      attempt++;
+      onUnavailable();
+    }
+    if (!stopped) timer = setTimeout(run, attempt ? retryDelay(attempt) : interval);
+  };
+  void run();
+  return () => { stopped = true; clearTimeout(timer); };
+}
+
 /** Loads the market catalog and keeps trying until it answers, so an app that
  *  started offline fills its market list when the network returns. */
 export function loadCatalog({ load, onLoaded, onFailed, retryDelay, network = globalThis }) {

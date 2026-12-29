@@ -19,11 +19,11 @@ function load(path) {
 }
 
 /** run legacy/chart-workspace.js in a fake terminal iframe */
-function workspace({ user = null, entries = [], store = new Map(), offline = () => false } = {}) {
+function workspace({ product = 'openchart', user = null, entries = [], store = new Map(), offline = () => false } = {}) {
   const requests = []
   const events = []
   const window = {
-    __ofTerminalConfig: { product: 'openchart' },
+    __ofTerminalConfig: { product },
     parent: { __ofChartIdentity: { user }, __ofBackendUrl: 'https://api.test' },
     localStorage: { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k), key: i => [...store.keys()][i], get length() { return store.size } },
     addEventListener() {},
@@ -74,7 +74,7 @@ test('a signed-in wallet hydrates its tabs and saves each document to its accoun
 
 /* #609: a drawing made during an outage, then a reload */
 const drawing = id => ({ drawings: [{ id }] })
-const KEY = 'of-vela-drawings-BTC/USD@user-1'
+const KEY = 'of-vela-drawings-BTC/USD@user-1.openchart'
 async function drawOffline(entries) {
   const store = new Map()
   const { W } = workspace({ user: 'user-1', entries, store, offline: method => method === 'PUT' })
@@ -121,6 +121,37 @@ test('a newer server copy still wins over an unsent drawing', async () => {
   assert.equal(JSON.parse(store.get(KEY)).drawings[0].id, 'other device')
   await next.W.flushAll()
   assert.ok(!next.requests.some(r => r.method === 'PUT'))
+})
+
+/* #629: Prop, Perpetual and Open Chart have separate server workspaces */
+test('another product neither replaces nor receives an unsent drawing', async () => {
+  const store = new Map(), user = 'user-1'
+  const perp = [{ scope: 'BTC/USD', revision: 5, data: drawing('perp-old') }], prop = [{ scope: 'BTC/USD', revision: 5, data: drawing('prop-old') }]
+  const first = workspace({ product: 'perpetual', user, entries: perp, store, offline: method => method === 'PUT' })
+  await first.W.ready
+  first.W.setLocal('of-vela-drawings-BTC/USD', JSON.stringify(drawing('perp-offline')))
+  first.W.saveSymbol('BTC/USD', drawing('perp-offline')); await first.W.flushAll()
+  const other = workspace({ product: 'prop', user, entries: prop, store })
+  await other.W.ready; await other.W.flushAll()
+  assert.equal(JSON.parse(other.W.getLocal('of-vela-drawings-BTC/USD')).drawings[0].id, 'prop-old')
+  assert.ok(!other.requests.some(r => r.method === 'PUT'))
+  const back = workspace({ product: 'perpetual', user, entries: perp, store })
+  await back.W.ready; await back.W.flushAll()
+  const put = back.requests.find(r => r.method === 'PUT')
+  assert.match(put.url, /workspaces\/perpetual\//)
+  assert.deepEqual([put.body.data.drawings[0].id, put.body.baseRevision], ['perp-offline', 5])
+})
+
+test('unsent drawings from the shared cache move once; a server copy still wins', async () => {
+  const old = () => new Map([['of-chart-unsent-perpetual@user-1', '["BTC/USD"]'], ['of-vela-drawings-BTC/USD@user-1', JSON.stringify(drawing('before'))], ['of-chart-sync-rev@user-1', '{"BTC/USD":5}']])
+  const store = old(), alone = workspace({ product: 'perpetual', user: 'user-1', store })
+  await alone.W.ready; await alone.W.flushAll()
+  assert.equal(alone.requests.find(r => r.method === 'PUT').body.data.drawings[0].id, 'before')
+  assert.ok(!store.has('of-chart-unsent-perpetual@user-1'))
+  const kept = workspace({ product: 'perpetual', user: 'user-1', store: old(), entries: [{ scope: 'BTC/USD', revision: 5, data: drawing('server') }] })
+  await kept.W.ready; await kept.W.flushAll()
+  assert.ok(!kept.requests.some(r => r.method === 'PUT'))
+  assert.equal(JSON.parse(kept.W.getLocal('of-vela-drawings-BTC/USD')).drawings[0].id, 'server')
 })
 
 test('document names are validated before anything is stored', () => {

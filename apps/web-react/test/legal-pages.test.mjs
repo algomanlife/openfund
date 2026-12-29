@@ -45,3 +45,20 @@ test('routes are registered in the router, the editorial registry, the SEO head 
   }
   assert.match(read('src/features/loading/seoHead.ts'), /\|terms\|privacy/)
 })
+
+/* #630 */
+test('published legal text keeps every paragraph when the languages differ in length', async t => {
+  const real = globalThis.fetch; t.after(() => { globalThis.fetch = real })
+  const row = (fa, en) => ({ doc_type: 'terms', version: '1', translations: [{ language_code: 'fa', title: 'شرایط', paragraphs: fa }, { language_code: 'en', title: 'Terms', paragraphs: en }] })
+  for (const [fa, en, expected] of [
+    [['یک', 'دو'], ['one', 'two', 'three'], [{ fa: 'یک', en: 'one' }, { fa: 'دو', en: 'two' }, { fa: '', en: 'three' }]],
+    [['یک', 'دو'], ['one'], [{ fa: 'یک', en: 'one' }, { fa: 'دو', en: '' }]],
+  ]) {
+    globalThis.fetch = async () => new Response(JSON.stringify({ data: [row(fa, en)] }))
+    const client = load('src/cms/client.ts')
+    assert.deepEqual((await client.fetchCmsLegal())[0].paragraphs, expected)
+    assert.deepEqual((await client.fetchCmsLegalDoc('terms')).paragraphs, expected)
+  }
+  for (const page of ['src/features/legal/LegalPage.tsx', 'src/features/tournament/TournamentTermsPage.tsx'])
+    assert.match(read(page), /locale === 'fa' \? p\.fa : p\.en\) && <p/, 'an empty counterpart is left out')
+})

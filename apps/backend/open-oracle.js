@@ -67,15 +67,17 @@ export class OracleMirror {
     Object.assign(this, { upstream, fetchImpl, now, logger, staleAfterMs })
     this.records = new Map(); this.listeners = new Set(); this.stopped = true; this.controller = null
     this.lastEventAt = 0; this.connects = 0; this.failures = 0; this.lastError = null; this.upstreamStatus = null
-    this.version = 0 /* increments with every applied event (response caches key on it) */
+    this.version = 0 /* increments with every applied event and when the upstream is lost (response caches key on it) */
+    this.reportedLost = false; this.watch = null
   }
   start() {
     if (!this.stopped) return this
     this.stopped = false
+    this.watch = setInterval(() => this.checkLost(), Math.min(5000, this.staleAfterMs)); this.watch.unref?.()
     this.#run().catch(() => {})
     return this
   }
-  stop() { this.stopped = true; this.controller?.abort() }
+  stop() { this.stopped = true; clearInterval(this.watch); this.controller?.abort() }
   async #run() {
     while (!this.stopped) {
       this.controller = new AbortController()
@@ -92,6 +94,14 @@ export class OracleMirror {
         await new Promise(resolve => { const t = setTimeout(resolve, Math.min(30000, 1000 * 2 ** Math.min(this.failures, 5))); t.unref?.() })
       }
     }
+  }
+  #lost() { return this.lastEventAt > 0 && this.now() - this.lastEventAt >= this.staleAfterMs }
+  #view(record) { return record && this.#lost() && !record.stale ? { ...record, stale: true } : record }
+  /** Tells listeners once that every mirrored price is now stale. */
+  checkLost() {
+    if (this.reportedLost || !this.#lost()) return
+    this.reportedLost = true; this.version++
+    for (const fn of this.listeners) try { fn(this.snapshot(), this.now(), false) } catch {}
   }
   /** Parses an SSE body (async iterable of bytes) and applies snapshot/prices events. */
   async consume(body) {
@@ -114,7 +124,7 @@ export class OracleMirror {
   }
   apply(event, payload) {
     if (!Array.isArray(payload?.data)) return
-    const changed = []
+    let changed = []
     if (event === 'snapshot') this.records.clear()
     for (const c of payload.data) {
       if (!c || typeof c.market !== 'string' || !Number.isFinite(c.at)) continue
@@ -123,11 +133,13 @@ export class OracleMirror {
       this.records.set(c.market, record); changed.push(record)
     }
     this.lastEventAt = this.now(); this.failures = 0; this.lastError = null; this.version++
+    /* after a loss every record was reported stale: report all of them again */
+    if (this.reportedLost) { this.reportedLost = false; changed = [...this.records.values()] }
     for (const fn of this.listeners) try { fn(changed, this.now(), event === 'snapshot') } catch {}
   }
   onUpdate(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn) }
-  get(symbol) { return this.records.get(symbol) ?? null }
-  snapshot() { return [...this.records.values()] }
+  get(symbol) { return this.#view(this.records.get(symbol) ?? null) }
+  snapshot() { return [...this.records.values()].map(r => this.#view(r)) }
   status() {
     const modes = {}
     for (const r of this.records.values()) modes[r.mode] = (modes[r.mode] ?? 0) + 1

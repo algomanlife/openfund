@@ -5645,5 +5645,7 @@
   "Trading is closed; the history stays available.": "Торговля закрыта; история остаётся доступной.",
   "View tournament": "Открыть турнир",
   "You are registered for the tournament.": "Вы зарегистрированы на турнир.",
-  "Your challenge is ready. Start it to begin the evaluation.": "Испытание готово. Запустите его, чтобы начать оценку."
+  "Your challenge is ready. Start it to begin the evaluation.": "Испытание готово. Запустите его, чтобы начать оценку.",
+  "Position size increased": "Размер позиции увеличен",
+  "Position size reduced": "Размер позиции уменьшен"
 }

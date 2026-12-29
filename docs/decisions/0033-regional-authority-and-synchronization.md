@@ -102,7 +102,7 @@ A reconciliation appends a checkpoint, the authoritative balance and ledger coun
 - **Content availability.** Public CMS content is read through a same-origin `/cms` path in the backend (`cms-snapshot.js`).
   - The path fetches the configured CMS origin server-to-server (`CMS_SNAPSHOT_ORIGIN`, default `CMS_PUBLIC_URL`) using the public role only.
   - Collections and query parameters are allowlisted.
-  - Every successful answer is stored as the last-known-good snapshot of that exact request. Rows are rewritten only when the content hash changes.
+  - Every successful answer is stored as the last-known-good snapshot of that exact request. Rows are rewritten only when the content hash changes. A collection stores at most 500 distinct requests; known requests keep updating after that.
   - When the CMS is unreachable, the snapshot is served, labelled `X-Openfund-Content: snapshot`. With no snapshot, the response is an explicit 503.
   - On the Iran runtime this path is the frontend's primary source. On GLOBAL it is the fallback after a failed direct CMS request.
   - The Iran runtime can therefore point `CMS_SNAPSHOT_ORIGIN` at the centrally edited GLOBAL Directus. Snapshots taken while connected keep the published pages available during an outage.

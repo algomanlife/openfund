@@ -34,6 +34,9 @@ export const CMS_COLLECTIONS = new Set([
 const PARAM = /^(fields|sort|limit|offset|search|filter(\[[\w-]+\])+|deep(\[[\w-]+\])+)$/
 const ASSET_PARAM = /^(width|height|fit|quality|format|key)$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+/* stored answers per collection and remembered hashes per process: every distinct
+   query is a key, so both need an end. Known keys keep updating when it is reached. */
+const MAX_KEYS_PER_COLLECTION = 500, MAX_MEMO = 5000
 const MAX_ITEMS_BYTES = 4 * 1024 * 1024, MAX_ASSET_BYTES = 6 * 1024 * 1024
 
 export function cmsSnapshotOrigin(env) {
@@ -57,7 +60,7 @@ export function canonicalQuery(search, allowed) {
   return new URLSearchParams(pairs).toString()
 }
 
-export function cmsSnapshotRoutes({ pool, origin, fetchImpl = (...a) => fetch(...a), timeoutMs = 3000, now = () => Date.now() }) {
+export function cmsSnapshotRoutes({ pool, origin, fetchImpl = (...a) => fetch(...a), timeoutMs = 3000, now = () => Date.now(), maxKeys = MAX_KEYS_PER_COLLECTION, maxMemo = MAX_MEMO }) {
   const router = Router()
   const memo = new Map() /* key → {at, hash}: avoids rewriting unchanged content */
 
@@ -78,12 +81,18 @@ export function cmsSnapshotRoutes({ pool, origin, fetchImpl = (...a) => fetch(..
     if (live && validate(live)) {
       const hash = crypto.createHash('sha256').update(live.buf).digest('hex')
       if (memo.get(key)?.hash !== hash) {
-        await pool.query(
-          `INSERT INTO cms_snapshot (key, collection, content_type, body, sha256, fetched_at) VALUES ($1,$2,$3,$4,$5,now())
+        const stored = await pool.query(
+          `INSERT INTO cms_snapshot (key, collection, content_type, body, sha256, fetched_at)
+           SELECT $1,$2,$3,$4::bytea,$5,now()
+            WHERE EXISTS (SELECT 1 FROM cms_snapshot WHERE key=$1) OR (SELECT count(*) FROM cms_snapshot WHERE collection=$2) < $6
            ON CONFLICT (key) DO UPDATE SET content_type=EXCLUDED.content_type, body=EXCLUDED.body, sha256=EXCLUDED.sha256, fetched_at=now()
              WHERE cms_snapshot.sha256 IS DISTINCT FROM EXCLUDED.sha256`,
-          [key, collection, live.type, live.buf, hash]).catch(e => console.warn('[cms-snapshot] store failed', e.message))
-        memo.set(key, { at: now(), hash })
+          [key, collection, live.type, live.buf, hash, maxKeys]).then(() => true, e => { console.warn('[cms-snapshot] store failed', e.message); return false })
+        /* a failed write is tried again by the next request */
+        if (stored) {
+          memo.delete(key); memo.set(key, { at: now(), hash })
+          if (memo.size > maxMemo) memo.delete(memo.keys().next().value)
+        }
       }
       res.set({ 'Content-Type': live.type, 'Cache-Control': 'no-store', 'X-Openfund-Content': 'live' }).send(live.buf)
       return

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixes for the ten bugs of the December 29 review, by Claude:
+  - **News rules.** A past high-impact event stays in the rule calendar when a later retrieval holds the same title ([#628](https://github.com/algomanlife/openfund/issues/628)).
+  - **Charts.** Prop, Perpetual and Open Chart keep separate browser copies of a wallet's drawings and settings, like the server does; unsent work of one product no longer gets lost or saved into another ([#629](https://github.com/algomanlife/openfund/issues/629)).
+  - **Legal pages.** Terms, privacy and tournament terms show every published paragraph when the languages differ in length ([#630](https://github.com/algomanlife/openfund/issues/630)).
+  - **Content and market data.** The CMS fallback copy is stored again after a failed write ([#631](https://github.com/algomanlife/openfund/issues/631)), a silent Trade Radar feed reconnects and is no longer shown as live ([#632](https://github.com/algomanlife/openfund/issues/632)), and a mirrored Open Oracle marks its prices stale when the upstream is lost ([#637](https://github.com/algomanlife/openfund/issues/637)). Stored CMS answers and cached Radar wallets now have an upper limit.
+  - **Open Trade.** The session is restored as soon as the backend answers again ([#633](https://github.com/algomanlife/openfund/issues/633)).
+  - **Heatmap and Perpetual portfolio.** Search finds a market on an upper level of its group ([#634](https://github.com/algomanlife/openfund/issues/634)); side and action are shown in the page language ([#635](https://github.com/algomanlife/openfund/issues/635)); performance opens on the collateral of the latest closing event ([#636](https://github.com/algomanlife/openfund/issues/636)). The new Arabic, Russian, Chinese, Spanish, French and German strings have not been reviewed by native speakers.
 - README refresh for v0.16.2: release text, status and 26 gallery captures of the production deployment.
 
 ## v0.16.2 — 2026-12-25

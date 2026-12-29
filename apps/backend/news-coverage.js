@@ -20,16 +20,19 @@
  *  - One row per event and one coverage row per unbroken history: a repeated
  *    pass changes nothing, a revised time updates the event in place, and an
  *    event the source withdrew keeps its row but is no longer restricted.
+ *    The source has no event id, so a retrieved event is matched to the stored
+ *    row of the same title and currency with the nearest time. Only a row
+ *    inside the retrieved run can move: a past event outside it is history.
  */
-import { createHash } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { calendarInstant, normalizeCalendarEvent } from './economic-calendar.js'
 
 export const NEWS_SOURCE = 'Forex Factory'
 /* its own name in the rule tables: an operator import is never touched */
 export const RULE_SOURCE = 'Forex Factory (automatic)'
 const ACTOR = 'system:forexfactory-refresh'
-const WEEK = 7 * 86_400_000, MONDAY = 4 * 86_400_000 /* 1970-01-05 */
-const weekOf = at => Math.floor((at - MONDAY) / WEEK)
+/* a revised time stays within half a week, so a weekly release never takes over last week's row */
+const MAX_MOVE = 3.5 * 86_400_000
 const iso = t => new Date(t).toISOString()
 
 const WINDOW_SOURCES = new Set(['forexfactory-html', 'forexfactory-export'])
@@ -66,14 +69,23 @@ export function ruleEvents(data, windows, run) {
     rows.set(e.id, { title: e.title.slice(0, 200), currency: e.currency, impact: e.impact, restricted: e.impact === 'high', startsAt: e.startsAt,
       kind: /\b(speaks|speech|testifies|press conference|hearings?)\b/i.test(e.title) ? 'speech' : 'release' })
   }
-  /* the source has no event id: nth occurrence of a title in its week, so a
-     time revision inside the week updates the same row */
-  const seen = new Map()
-  return [...rows.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt)).map(e => {
-    const key = `${e.currency}|${e.title}|${weekOf(Date.parse(e.startsAt))}`, n = seen.get(key) ?? 0
-    seen.set(key, n + 1)
-    return { ...e, externalId: createHash('sha256').update(`${key}|${n}`).digest('hex') }
+  return [...rows.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+}
+
+/** Give each retrieved event the id of its stored row (nearest time first, each row once) or a new id. */
+export function matchStored(events, stored) {
+  const pairs = []
+  events.forEach((e, i) => {
+    for (const row of stored) {
+      if (row.title !== e.title || row.currency !== e.currency) continue
+      const distance = Math.abs(new Date(row.starts_at).getTime() - Date.parse(e.startsAt))
+      if (distance <= MAX_MOVE) pairs.push({ i, id: row.external_id, distance })
+    }
   })
+  pairs.sort((a, b) => a.distance - b.distance || a.i - b.i)
+  const ids = new Map(), used = new Set()
+  for (const { i, id } of pairs) if (!ids.has(i) && !used.has(id)) { ids.set(i, id); used.add(id) }
+  return events.map((e, i) => ({ ...e, externalId: ids.get(i) ?? randomUUID() }))
 }
 
 /** Apply one successful retrieval; returns what was written, or null when nothing can be proven. */
@@ -82,10 +94,10 @@ export async function applyNewsRetrieval(pool, data) {
   const generatedAt = Date.parse(calendarInstant(data.generatedAt))
   if (!Number.isFinite(generatedAt)) return null
   const windows = retrievedWindows(data), run = coverageWindow(windows, generatedAt)
-  const events = run ? ruleEvents(data, windows, run) : []
+  const retrieved = run ? ruleEvents(data, windows, run) : []
   /* an empty calendar is never proof that nothing is scheduled: no coverage,
      only the retrieval time when the source answered with events */
-  if (!run || !events.length) { if (data.events.length) await recordRetrieval(pool, generatedAt); return null }
+  if (!run || !retrieved.length) { if (data.events.length) await recordRetrieval(pool, generatedAt); return null }
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -96,6 +108,11 @@ export async function applyNewsRetrieval(pool, data) {
       [RULE_SOURCE, ACTOR, iso(run.from), iso(run.to)])).rows
     /* a slower process must not overwrite a newer pass */
     if (history.some(r => new Date(r.imported_at).getTime() > generatedAt)) { await client.query('ROLLBACK'); return null }
+    /* a still restricted row first: it is the one the rules read */
+    const events = matchStored(retrieved, (await client.query(
+      `SELECT external_id, title, currency, starts_at FROM economic_events
+        WHERE source=$1 AND starts_at >= $2 AND starts_at < $3 ORDER BY restricted DESC, starts_at, id`,
+      [RULE_SOURCE, iso(run.from), iso(run.to)])).rows)
     await client.query(
       `INSERT INTO economic_events AS e (source, external_id, title, currency, kind, impact, restricted, starts_at)
        SELECT $1, x.* FROM jsonb_to_recordset($2::jsonb) AS x("externalId" text, title text, currency text, kind text, impact text, restricted boolean, "startsAt" timestamptz)

@@ -178,8 +178,16 @@ export function isolatedBoard(url, { maxBytes = 120e6, heapMb = 384, timeoutMs =
  * @param {typeof fetch} [o.fetchImpl]
  * @param {typeof WebSocket} [o.WebSocketImpl]
  */
-export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSocketImpl = WebSocket, now = () => Date.now(), info = INFO_URL, leaderboard = LEADERBOARD_URL, wsUrl = WS_URL, concurrency = 4, maxLeaderboardBytes = 120e6, idleMs = 5 * 60_000, tapeCoins = 30 } = {}) {
+export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSocketImpl = WebSocket, now = () => Date.now(), info = INFO_URL, leaderboard = LEADERBOARD_URL, wsUrl = WS_URL, concurrency = 4, maxLeaderboardBytes = 120e6, idleMs = 5 * 60_000, tapeCoins = 30, pingMs = 45_000, maxWallets = 500 } = {}) {
   const cache = new Map()
+  /* any visitor can ask for any wallet: only the most recently read ones stay */
+  const walletKey = /^(account|fills|pnl):/
+  function keep(key, entry) {
+    if (!walletKey.test(key)) { cache.set(key, entry); return }
+    cache.delete(key); cache.set(key, entry)
+    const settled = [...cache].filter(([k, v]) => walletKey.test(k) && !v.pending).map(([k]) => k)
+    for (const old of settled.slice(0, Math.max(0, settled.length - 3 * maxWallets))) cache.delete(old)
+  }
   let active = 0
   const queue = []
   async function slot(work) {
@@ -211,7 +219,7 @@ export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSock
     if (hit?.value !== undefined && t - hit.at < ttl) return Promise.resolve({ value: hit.value, at: hit.at, stale: false })
     if (hit?.pending) return hit.pending
     const pending = read().then(value => {
-      cache.set(key, { value, at: now() })
+      keep(key, { value, at: now() })
       return { value, at: now(), stale: false }
     }, error => {
       const prev = cache.get(key)
@@ -298,7 +306,7 @@ export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSock
   }
 
   /* ---------------- shared trades socket (started on demand) ---------------- */
-  const tape = { socket: null, state: 'idle', coins: [], trades: [], seen: new Set(), lastMessageAt: 0, lastViewAt: 0, retry: 0, timer: null, ping: null, idle: null }
+  const tape = { socket: null, state: 'idle', coins: [], trades: [], seen: new Set(), lastMessageAt: 0, heardAt: 0, lastViewAt: 0, retry: 0, timer: null, ping: null, idle: null }
   const KEEP = 400
   function tapeStop() {
     clearTimeout(tape.timer); clearInterval(tape.ping); clearInterval(tape.idle)
@@ -318,13 +326,17 @@ export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSock
     const socket = tape.socket = new WebSocketImpl(wsUrl)
     socket.on('open', () => {
       if (tape.socket !== socket) return
-      tape.retry = 0; tape.state = 'live'
+      tape.retry = 0; tape.state = 'live'; tape.heardAt = now()
       for (const coin of coins) socket.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'trades', coin } }))
-      clearInterval(tape.ping); tape.ping = setInterval(() => { try { socket.send(JSON.stringify({ method: 'ping' })) } catch { /* closing */ } }, 45_000)
+      clearInterval(tape.ping); tape.ping = setInterval(() => {
+        /* every ping is answered: two unanswered ones mean the connection is gone, although it never closed */
+        if (now() - tape.heardAt > 2 * pingMs) { lost(); try { (socket.terminate ?? socket.close).call(socket) } catch { /* already closed */ } return }
+        try { socket.send(JSON.stringify({ method: 'ping' })) } catch { /* closing */ }
+      }, pingMs)
     })
     socket.on('message', raw => {
       if (tape.socket !== socket) return
-      tape.lastMessageAt = now()
+      tape.lastMessageAt = tape.heardAt = now()
       let message
       try { message = JSON.parse(String(raw)) } catch { return }
       if (message?.channel !== 'trades' || !Array.isArray(message.data)) return
@@ -338,11 +350,12 @@ export function createRadar({ boardLoader, fetchImpl = globalThis.fetch, WebSock
         for (const old of tape.trades.splice(0, tape.trades.length - KEEP)) tape.seen.delete(old.id)
       }
     })
-    socket.on('close', () => {
+    const lost = () => {
       if (tape.socket !== socket) return
       tape.socket = null; clearInterval(tape.ping); tape.state = 'reconnecting'
       tape.timer = setTimeout(tapeConnect, Math.min(30_000, 1000 * 2 ** tape.retry++))
-    })
+    }
+    socket.on('close', lost)
     socket.on('error', () => { try { socket.close() } catch { /* ignore */ } })
     clearInterval(tape.idle)
     tape.idle = setInterval(() => { if (now() - tape.lastViewAt > idleMs) tapeStop() }, Math.min(idleMs, 60_000))

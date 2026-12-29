@@ -368,6 +368,11 @@ const ADDRESS_DOC: CmsLegalDoc = {
 }
 export interface CmsLegalDoc { docType: string; title: { fa: string; en: string }; paragraphs: Array<{ fa: string; en: string }> }
 
+/** Every published paragraph of both languages. A missing counterpart is an
+    empty string: pages leave it out, and no published clause is dropped. */
+const pairParagraphs = (fa: string[], en: string[]) =>
+  Array.from({ length: Math.max(fa.length, en.length) }, (_, i) => ({ fa: fa[i] ?? '', en: en[i] ?? '' }))
+
 async function fetchCmsLegalRaw(): Promise<CmsLegalDoc[] | null> {
   interface RawTr { language_code: string; title?: string; paragraphs?: string[] }
   interface Raw { doc_type: string; translations?: RawTr[] | null }
@@ -384,7 +389,7 @@ async function fetchCmsLegalRaw(): Promise<CmsLegalDoc[] | null> {
     const parasFa = Array.isArray(fa.paragraphs) ? fa.paragraphs.filter(Boolean) : []
     const parasEn = Array.isArray(en.paragraphs) ? en.paragraphs.filter(Boolean) : []
     if (!parasFa.length || !parasEn.length) continue
-    out.push({ docType: row.doc_type, title: { fa: fa.title, en: en.title }, paragraphs: parasFa.map((p, i) => ({ fa: p, en: parasEn[i] })) })
+    out.push({ docType: row.doc_type, title: { fa: fa.title, en: en.title }, paragraphs: pairParagraphs(parasFa, parasEn) })
   }
   return out.length ? [...out, ADDRESS_DOC] : null
 }
@@ -401,7 +406,9 @@ async function fetchCmsLegalDocRaw(docType: string): Promise<(CmsLegalDoc & { ve
   const fa = (row.translations || []).find(t => t.language_code === 'fa')
   const en = (row.translations || []).find(t => t.language_code === 'en')
   if (!fa?.title || !en?.title || !Array.isArray(fa.paragraphs) || !Array.isArray(en.paragraphs)) return null
-  return { docType, version: row.version ?? null, title: { fa: fa.title, en: en.title }, paragraphs: fa.paragraphs.map((p, i) => ({ fa: p, en: en.paragraphs?.[i] ?? '' })) }
+  const parasFa = fa.paragraphs.filter(Boolean), parasEn = en.paragraphs.filter(Boolean)
+  if (!parasFa.length || !parasEn.length) return null
+  return { docType, version: row.version ?? null, title: { fa: fa.title, en: en.title }, paragraphs: pairParagraphs(parasFa, parasEn) }
 }
 
 /* ---------------- footer links (destination whitelist) ---------------- */

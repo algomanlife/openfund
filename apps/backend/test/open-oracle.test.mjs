@@ -138,7 +138,15 @@ test('the regional mirror follows the upstream stream and reports its freshness'
   assert.deepEqual(seen, ['100100', '100200'])
   assert.deepEqual(compact(mirror.get('BTC/USD')), { ...record, price: '100200', at: T0 + 1000 })
   assert.equal(mirror.status().mirror.connected, true)
+  /* #637: a lost upstream makes every price stale, once, until it answers again */
+  assert.equal(mirror.get('BTC/USD').stale, false); mirror.checkLost()
   now += 31000; assert.equal(mirror.status().mirror.connected, false)
+  assert.equal(mirror.get('BTC/USD').stale, true); assert.ok(mirror.snapshot().every(r => r.stale))
+  const updates = [], version = mirror.version; mirror.onUpdate(changed => updates.push(changed.map(r => r.stale)))
+  mirror.checkLost(); mirror.checkLost()
+  assert.deepEqual(updates, [[true]]); assert.equal(mirror.version, version + 1)
+  mirror.apply('prices', { data: [] })
+  assert.deepEqual(updates, [[true], [false]], 'the recovery reports every record again')
 })
 
 test('Open Oracle market API: catalog, validated candles closed at the composite, cached book', async () => {

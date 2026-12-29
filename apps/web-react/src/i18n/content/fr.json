@@ -5961,5 +5961,7 @@
   "Trading is closed; the history stays available.": "Le trading est fermé ; l’historique reste disponible.",
   "View tournament": "Voir le tournoi",
   "You are registered for the tournament.": "Vous êtes inscrit au tournoi.",
-  "Your challenge is ready. Start it to begin the evaluation.": "Votre challenge est prêt. Démarrez-le pour commencer l’évaluation."
+  "Your challenge is ready. Start it to begin the evaluation.": "Votre challenge est prêt. Démarrez-le pour commencer l’évaluation.",
+  "Position size increased": "Taille de la position augmentée",
+  "Position size reduced": "Taille de la position réduite"
 }

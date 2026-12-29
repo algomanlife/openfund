@@ -5645,5 +5645,7 @@
   "Trading is closed; the history stays available.": "التداول مغلق ويبقى السجل متاحًا.",
   "View tournament": "عرض المسابقة",
   "You are registered for the tournament.": "تم تسجيلك في المسابقة.",
-  "Your challenge is ready. Start it to begin the evaluation.": "التحدي جاهز. ابدأه لبدء التقييم."
+  "Your challenge is ready. Start it to begin the evaluation.": "التحدي جاهز. ابدأه لبدء التقييم.",
+  "Position size increased": "زيادة حجم المركز",
+  "Position size reduced": "تقليص حجم المركز"
 }
