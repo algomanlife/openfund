@@ -90,7 +90,7 @@ Each section is the registry row in readable form. Rollback limits are what a ro
 
 ### Significant libraries (npm)
 
-As of 2026-12-23: React 19.3.1, Vite 8.4.5, Express 5.3.0, pg 8.23.1, ws 8.23.4, viem 2.58.15, wagmi 2.19.5 (3.7.12 observed; RainbowKit 2.2.11, its latest release, accepts only wagmi 2). Majors are manual migrations. Each needs the suites named in the registry; none is updated automatically.
+As of 2026-12-29: React 19.3.1, Vite 8.4.6, Express 5.3.0, pg 8.23.1, ws 8.23.4, viem 2.58.15, wagmi 2.19.5 (3.7.12 observed; RainbowKit 2.2.11, its latest release, accepts only wagmi 2). Majors are manual migrations. Each needs the suites named in the registry; none is updated automatically.
 
 ## Vendored source update procedure
 
