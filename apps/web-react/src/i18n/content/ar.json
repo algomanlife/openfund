@@ -5693,5 +5693,7 @@
   "Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.": "لا يدخل المجلس إلا حاملو NFT المجلس. يوجد تصريح واحد لكل مقعد، إضافة إلى تصاريح للمراقبين، ولا تصوّت إلا محفظة تحمل تصريح المجلس. لم يُفتح البيع بعد.",
   "Council NFT": "NFT المجلس",
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "قاعدة المجلس: لا تصوّت إلا محفظة تحمل NFT المجلس المعلن. يبدأ التحقق التلقائي من المحفظة عند الإعلان عن المجموعة.",
-  "The pass that opens the council.": "التصريح الذي يفتح باب المجلس."
+  "The pass that opens the council.": "التصريح الذي يفتح باب المجلس.",
+  "Position size increased": "زيادة حجم المركز",
+  "Position size reduced": "تقليص حجم المركز"
 }

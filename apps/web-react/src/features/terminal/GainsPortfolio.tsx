@@ -16,6 +16,22 @@ const nativeAmount = (value: unknown) =>
 /* counts are integers; an absent value stays "—" rather than 0 */
 const count = (v: unknown) =>
   v == null || !Number.isFinite(Number(v)) ? "—" : String(Number(v));
+/** Venue event code → words. An unknown code stays visible as it is. */
+export function actionLabel(action: string, t: (fa: string, en: string) => string) {
+  const [, change, how] = /^(TradeOpened|TradeClosed)(Market|Limit|Stop|TP|SL|LIQ)?$/.exec(action) || [];
+  if (change) {
+    if (how === "LIQ") return t("لیکویید شد", "Liquidated");
+    const word = change === "TradeOpened" ? t("باز شد", "Opened") : t("بسته شد", "Closed"),
+      reason = how === "Market" ? t("مارکت", "Market") : how === "Limit" ? t("لیمیت", "Limit") : how === "Stop" ? t("استاپ", "Stop")
+        : how === "TP" ? t("حد سود", "Take profit") : how === "SL" ? t("حد ضرر", "Stop loss") : "";
+    return reason ? `${word} · ${reason}` : word;
+  }
+  if (action === "PositionSizeIncrease") return t("افزایش حجم پوزیشن", "Position size increased");
+  if (action === "PositionSizeDecrease") return t("کاهش حجم پوزیشن", "Position size reduced");
+  return action;
+}
+export const sideLabel = (side: string, t: (fa: string, en: string) => string) =>
+  side === "long" ? t("لانگ", "Long") : side === "short" ? t("شورت", "Short") : side;
 /** Provider, network, read-only and freshness status for one Gains snapshot.
  * A snapshot kept after a failed refresh is labelled outdated with its time. */
 export function GainsSourceBar({ resource }: { resource: GainsResourceView }) {
@@ -289,8 +305,8 @@ export default function GainsPortfolio() {
                         )}
                       </td>
                       <td>{r.market}</td>
-                      <td>{r.action}</td>
-                      <td>{r.side}</td>
+                      <td>{actionLabel(r.action, t)}</td>
+                      <td>{sideLabel(r.side, t)}</td>
                       <td dir="ltr">{nativeAmount(r.price)}</td>
                       <td dir="ltr">
                         {r.action.startsWith("TradeClosed")
@@ -326,7 +342,7 @@ export default function GainsPortfolio() {
                         </td>
                       )}
                       <td>{r.market}</td>
-                      <td>{r.side}</td>
+                      <td>{sideLabel(r.side, t)}</td>
                       <td dir="ltr">{nativeAmount(r.margin)}</td>
                       <td>{r.currency}</td>
                       <td>{r.leverage}×</td>
@@ -397,14 +413,15 @@ export function GainsAnalytics() {
     [revision, setRevision] = useState(0),
     data = useResource("perpetual", "/gains", revision),
     s = data.data;
-  const selected = currency || s?.collaterals?.[0]?.symbol,
-    closed = (s?.history || []).filter(
-      (e: any) =>
-        e.currency === selected &&
-        e.action.startsWith("TradeClosed") &&
-        e.pnl !== null &&
-        Number.isFinite(e.pnl),
-    );
+  const closing = (s?.history || []).filter(
+      (e: any) => e.action.startsWith("TradeClosed") && e.pnl !== null && Number.isFinite(e.pnl),
+    ),
+    /* open on the collateral of the newest closing event, not on the venue's first one */
+    latest = closing
+      .filter((e: any) => historyDay(e.date) && s.collaterals?.some((c: any) => c.symbol === e.currency))
+      .reduce((a: any, e: any) => (!a || new Date(e.date) > new Date(a.date) ? e : a), null),
+    selected = currency || latest?.currency || s?.collaterals?.[0]?.symbol,
+    closed = closing.filter((e: any) => e.currency === selected);
   const days = new Map<string, { netPnl: number; trades: number }>();
   for (const e of closed) {
     const day = historyDay(e.date);

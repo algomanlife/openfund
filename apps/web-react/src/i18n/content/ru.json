@@ -5693,5 +5693,7 @@
   "Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.": "В совет могут войти только владельцы NFT совета. На каждое место приходится один пропуск, есть также пропуска для наблюдателей; голосовать может только кошелёк с пропуском в совет. Продажа ещё не открыта.",
   "Council NFT": "NFT совета",
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "Правило совета: голосовать может только кошелёк с объявленным NFT совета. Автоматическая проверка кошелька начнётся после объявления коллекции.",
-  "The pass that opens the council.": "Пропуск, который открывает двери совета."
+  "The pass that opens the council.": "Пропуск, который открывает двери совета.",
+  "Position size increased": "Размер позиции увеличен",
+  "Position size reduced": "Размер позиции уменьшен"
 }

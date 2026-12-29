@@ -6009,5 +6009,7 @@
   "Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.": "Nur Inhaber eines Rats-NFT können dem Rat beitreten. Es gibt einen Ratspass pro Sitz sowie Pässe für Beobachter, und nur eine Wallet mit einem Ratspass kann abstimmen. Der Verkauf ist noch nicht eröffnet.",
   "Council NFT": "Rats-NFT",
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "Regel des Rats: Nur eine Wallet mit dem bekannt gegebenen Rats-NFT kann abstimmen. Die automatische Wallet-Prüfung beginnt mit der Bekanntgabe der Sammlung.",
-  "The pass that opens the council.": "Der Pass, der die Türen des Rats öffnet."
+  "The pass that opens the council.": "Der Pass, der die Türen des Rats öffnet.",
+  "Position size increased": "Positionsgröße erhöht",
+  "Position size reduced": "Positionsgröße verringert"
 }

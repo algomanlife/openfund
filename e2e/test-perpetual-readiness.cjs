@@ -181,7 +181,9 @@ const snapshot = (wallet, status = "fresh", positions = 1) => ({
     check("pending order shows its Gains order type", (await page.locator("#gains-records tbody").innerText()).includes("لیمیت"));
     check("tabs are wired to their panel", (await page.getByRole("tab", { name: "سفارش‌ها" }).getAttribute("aria-selected")) === "true" && (await page.locator("#gains-records").getAttribute("aria-labelledby")) === "gains-tab-orders");
     await page.getByRole("tab", { name: "تاریخچه" }).click();
-    check("partial-close events stay separate native events", (await page.locator("#gains-records tbody tr").count()) === 2 && (await page.locator("#gains-records tbody").innerText()).includes("PositionSizeDecrease"));
+    const events = await page.locator("#gains-records tbody").innerText();
+    check("partial-close events stay separate native events", (await page.locator("#gains-records tbody tr").count()) === 2 && events.includes("کاهش حجم پوزیشن"));
+    check("history shows no raw event or side code on a Persian page", !/PositionSize|Trade(Opened|Closed)|\b(long|short)\b/.test(events));
     await page.screenshot({ path: path.join(OUT, "fa-perpetual-portfolio-desktop.png") });
     const axePortfolio = await axeViolations(page);
     check("axe: Perpetual portfolio with records has no serious/critical violations", !axePortfolio.length, axePortfolio.join(", "));

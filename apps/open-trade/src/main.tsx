@@ -11,6 +11,7 @@ import {
   restoreSelection,
   walletErrorCode,
   loadCatalog,
+  watchConnection,
 } from "./desktop-model.mjs";
 import {
   LOCALES,
@@ -466,29 +467,23 @@ function App() {
       );
   }
   useEffect(() => {
-    let disposed = false,
-      timer: ReturnType<typeof setTimeout>,
-      attempt = 0;
-    async function check() {
-      try {
+    let disposed = false;
+    const stop = watchConnection({
+      check: async () => {
         const c = await bridge.config();
-        if (disposed) return;
+        if (disposed) return "";
         setConfig(c);
         const n = await bridge.connectivity();
-        if (disposed) return;
-        setNetwork(n);
-        if (n === "online" && attempt === 0) await restore();
-        attempt = n === "online" ? 0 : attempt + 1;
-      } catch {
-        if (!disposed) setNetwork("unavailable");
-      }
-      if (!disposed)
-        timer = setTimeout(check, attempt ? retryDelay(attempt) : 30000);
-    }
-    void check();
+        if (!disposed) setNetwork(n);
+        return n;
+      },
+      restore,
+      onUnavailable: () => setNetwork("unavailable"),
+      retryDelay,
+    });
     return () => {
       disposed = true;
-      clearTimeout(timer);
+      stop();
     };
   }, []);
   useEffect(() => {

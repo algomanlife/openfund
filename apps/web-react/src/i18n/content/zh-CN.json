@@ -5693,5 +5693,7 @@
   "Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.": "只有理事会 NFT 持有者才能进入理事会。每个席位对应一张理事会通行证，另有观察员通行证；只有持有理事会通行证的钱包才能投票。目前尚未开售。",
   "Council NFT": "理事会 NFT",
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "理事会规则：只有持有已公布的理事会 NFT 的钱包才能投票。钱包自动核验将在系列公布后启用。",
-  "The pass that opens the council.": "开启理事会大门的通行证。"
+  "The pass that opens the council.": "开启理事会大门的通行证。",
+  "Position size increased": "仓位增加",
+  "Position size reduced": "仓位减少"
 }

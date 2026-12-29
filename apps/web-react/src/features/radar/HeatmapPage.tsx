@@ -159,12 +159,13 @@ export default function HeatmapPage() {
   const fmtColour = (v: number | null) => (colourBy === 'change' ? pct(v) : pct(v, 4))
   const openChart = (symbol: string) => { chartLink(symbol); navigate(route(locale, product, 'openchart')) }
 
-  /* symbol search: opens the level where the market is and selects it */
   /* symbol search: select the market, then walk the DISPLAYED layout until
      its tile is visible: open its group, then the "+N" tile holding it, one
-     level per render. Following what is on screen (not a prediction) stays
+     level per render. From a deeper "+N" level it first goes back, once, to
+     the top of the group. Following what is on screen (not a prediction) stays
      correct when opening the details narrows the map and re-lays it out. */
   const [seek, setSeek] = useState<string | null>(null)
+  const rewound = useRef(false)
   useEffect(() => {
     if (!seek || !size.w || !layout.length) return
     if (layout.some(g => g.tiles.some(t => t.e.m?.coin === seek))) {
@@ -177,7 +178,9 @@ export default function HeatmapPage() {
     const g = groupOf(m)
     if (path[0] !== g) { setPath([g]); return }
     const holder = layout.find(l => l.group === g)?.tiles.some(t => !t.e.m && t.e.others?.some(x => x.coin === seek))
-    if (holder) setPath(p => [...p, OTHERS]); else setSeek(null)
+    if (holder) setPath(p => [...p, OTHERS])
+    else if (path.length > 1 && !rewound.current) { rewound.current = true; setPath([g]) }
+    else setSeek(null)
   }, [seek, size, layout, markets, path, groupOf])
   const find = (raw: string) => {
     const coin = raw.trim().toUpperCase()
@@ -185,6 +188,7 @@ export default function HeatmapPage() {
     if (!m) { setNotFound(Boolean(coin)); return }
     setNotFound(false)
     setSelected(m.coin)
+    rewound.current = false
     setSeek(m.coin)
   }
 

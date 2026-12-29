@@ -28,7 +28,7 @@ export default function LegalPage({ doc: docType }: { doc: 'terms' | 'privacy' }
           {!cms && <span>{t(legalCopy.effective)}: {date}</span>}
         </p>
       </header>
-      {cms ? <div className="of-legal-body">{cms.paragraphs.map((p, i) => <p key={i}>{tx(locale, p)}</p>)}</div> : <div className="of-legal-layout">
+      {cms ? <div className="of-legal-body">{cms.paragraphs.map((p, i) => (locale === 'fa' ? p.fa : p.en) && <p key={i}>{tx(locale, p)}</p>)}</div> : <div className="of-legal-layout">
         <nav className="of-legal-toc" aria-label={t(legalCopy.contents)}>
           <b>{t(legalCopy.contents)}</b>
           <ol>{doc.sections.map(s => <li key={s.id}><a href={`#${s.id}`}>{t(s.heading)}</a></li>)}</ol>

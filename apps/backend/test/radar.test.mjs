@@ -212,3 +212,32 @@ test('a slow venue does not hold back the other: it is reported as loading', asy
   assert.deepEqual((await radar.whales({ waitMs: 40 })).sources.map(s => s.state), ['ok', 'ok'])
   radar.close()
 })
+
+/* #632 */
+test('a trade socket that stays silent is replaced, and the state is no longer live', async () => {
+  let clock = 1_800_000_000_000
+  const { impl } = fakeFetch(async () => META)
+  const radar = createRadar({ fetchImpl: impl, WebSocketImpl: FakeSocket, now: () => clock, pingMs: 10 })
+  radar.tape(); await new Promise(r => setTimeout(r, 25))
+  const socket = FakeSocket.last
+  assert.equal(radar.tape().state, 'live')
+  socket.emit('message', JSON.stringify({ channel: 'pong' })); clock += 15
+  await new Promise(r => setTimeout(r, 25))
+  assert.equal(radar.tape().state, 'live', 'an answered ping keeps it')
+  clock += 60_000; await new Promise(r => setTimeout(r, 30))
+  assert.equal(radar.tape().state, 'reconnecting')
+  await new Promise(r => setTimeout(r, 1100))
+  assert.notEqual(FakeSocket.last, socket, 'a new connection was opened')
+  radar.close()
+})
+
+test('wallet answers are kept for a limited number of wallets', async () => {
+  let reads = 0
+  const radar = createRadar({ maxWallets: 1, fetchImpl: async () => { reads++; return new Response(JSON.stringify(STATE(1, 1))) } })
+  const wallets = Array.from({ length: 5 }, (_, i) => '0x' + String(i).repeat(40))
+  for (const w of wallets) await radar.account(w)
+  assert.equal(reads, 5)
+  await radar.account(wallets[4]); assert.equal(reads, 5, 'a recent wallet is still cached')
+  await radar.account(wallets[0]); assert.equal(reads, 6, 'the oldest one was dropped')
+  radar.close()
+})

@@ -10,8 +10,11 @@
      null for a guest). The shell remounts the terminal iframe whenever the
      identity changes (login, logout, wallet switch), so one document only
      ever shows ONE identity's workspace;
-   - namespaces the local cache per identity (`key@<userId>`), so wallet B
-     never reads wallet A's cached drawings; guests keep the original keys;
+   - namespaces the local cache per identity and product, like the server
+     (`key@<userId>` for Prop, `key@<userId>.<workspace>` for the others), so
+     wallet B never reads wallet A's cached drawings and one product's
+     drawings and revisions never reach another product's workspace; guests
+     keep the original keys;
    - hydrates that cache from the server BEFORE the chart mounts (`ready`),
      so the default chart initialization can never overwrite a restored
      workspace with a late response;
@@ -45,7 +48,8 @@
   const docKey = name => 'of-chart-doc-' + name;
   const guestDocs = new Map();
 
-  const nsKey = k => identity ? k + '@' + identity : k;
+  /* Prop keeps the keys that existed before the cache was separated per product */
+  const nsKey = k => !identity ? k : k + '@' + identity + (workspace === 'prop' ? '' : '.' + workspace);
   const rawGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const rawSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage full / private mode */ } };
   const getLocal = k => rawGet(nsKey(k));
@@ -54,7 +58,9 @@
 
   /* last server revision per scope (cached so a reload without network
      still sends the right base revision when it comes back) */
-  const REV_KEY = 'of-chart-sync-rev';
+  /* per product. The old shared key is not read: its numbers can belong to
+     another product, and without a number the server copy wins */
+  const REV_KEY = 'of-chart-revisions';
   const revisions = new Map(Object.entries(parse(getLocal(REV_KEY)) || {}));
   const saveRevs = () => setLocal(REV_KEY, JSON.stringify(Object.fromEntries(revisions)));
   const pending = new Map(), timers = new Map(), lastSent = new Map();
@@ -69,6 +75,20 @@
     setLocal(UNSENT_KEY, set.size ? JSON.stringify([...set]) : null);
   }
   const queue = (scope, data) => { pending.set(scope, data); setUnsent(scope, true); };
+  /* once: unsent drawings from before the split move to this product's own
+     keys. They are sent only where the server has no copy of that symbol. */
+  if (identity && workspace !== 'prop') {
+    const before = k => k + '@' + identity, unsent = parse(rawGet(before(UNSENT_KEY)));
+    if (Array.isArray(unsent)) {
+      const scopes = unsent.filter(s => typeof s === 'string' && s !== '*');
+      for (const s of scopes) {
+        const k = DOC_SCOPE_RE.test(s) ? docKey(s.slice(4)) : drawingsKey(s);
+        if (getLocal(k) == null) setLocal(k, rawGet(before(k)));
+      }
+      if (scopes.length) setLocal(UNSENT_KEY, JSON.stringify([...new Set([...unsentScopes(), ...scopes])]));
+      rawSet(before(UNSENT_KEY), null);
+    }
+  }
   let status = identity ? 'hydrating' : 'guest';
 
   const emit = (name, detail) => { try { global.dispatchEvent(new CustomEvent(name, { detail })); } catch (e) {} };

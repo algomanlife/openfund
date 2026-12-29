@@ -9,6 +9,7 @@ import {
   propAccounts,
   restoreSelection,
   walletErrorCode,
+  watchConnection,
 } from "../src/desktop-model.mjs";
 
 const W = "0x" + "ab".repeat(20);
@@ -84,4 +85,13 @@ test("an app started offline gets its market list without a restart", async () =
   assert.equal(asked, done, "a loaded list is not asked for again");
   loadCatalog({ network, retryDelay: () => 5, onFailed() {}, onLoaded() { assert.fail("stopped"); }, load: async () => "late" }).stop();
   await wait();
+});
+
+test("the first successful check after a failure restores the session", async () => {
+  const answers = ["unavailable", new Error("offline"), "online"], log = [];
+  const stop = watchConnection({ retryDelay: (n) => { log.push(`retry ${n}`); return 1; }, interval: 60_000, onUnavailable: () => log.push("unavailable"),
+    check: async () => { const next = answers.shift(); if (next instanceof Error) throw next; return next; }, restore: async () => { log.push("restored"); } });
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  stop();
+  assert.deepEqual(log, ["retry 1", "unavailable", "retry 2", "restored"]);
 });

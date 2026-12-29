@@ -31,7 +31,7 @@ viewer, so upstream load does not grow with the audience.
 | `GET /radar/positions?window=&top=` | `clearinghouseState` per wallet | 60 s | Top 10/20/30/50 wallets; per-coin long/short traders and value, size-weighted entry, value-weighted leverage, concentration, and every tracked holder |
 | `GET /radar/whales?window=` | `clearinghouseState` per wallet; Gains `open-trades` and `trading-variables` for Arbitrum and Base | 60 s (Gains pair and collateral data 10 min) | Heaviest open positions of both venues, at most 100 per venue, each with its own share so the larger venue does not hide the other. `sources` states each venue as `ok`, `stale`, `partial`, `loading` or `down`; a venue that needs more than 8 s is `loading` and joins the next answer |
 | `GET /radar/wallet/:address` | `clearinghouseState`, `userFills`, `portfolio` | 30–120 s | Positions, last 100 fills, win/loss record, perp PnL series |
-| `GET /radar/tape?min=&since=&coin=` | websocket `trades` | live | One shared socket for the 30 busiest perps, started on first view and closed after 5 idle minutes; keeps 400 trades ≥ $10K; thresholds $10K, $50K, $100K, $500K, $1M |
+| `GET /radar/tape?min=&since=&coin=` | websocket `trades` | live | One shared socket for the 30 busiest perps, started on first view and closed after 5 idle minutes, and replaced when two pings (45 s apart) stay unanswered; keeps 400 trades ≥ $10K; thresholds $10K, $50K, $100K, $500K, $1M |
 
 Shared in-flight requests, at most four concurrent upstream calls, and back-off
 on 429/5xx keep the backend inside Hyperliquid's per-IP weight budget. A failed

@@ -295,3 +295,33 @@ test('the unchanged trade-time rule uses the retrieved events', async () => {
   await applyNewsRetrieval(pool, feed([win(-DAY, 14 * DAY, 'forexfactory-export')], [ev(shift, 'High', 'Red', 'USD', 'forexfactory-export')]))
   assert.equal(await block(t), 'news_window_prohibited')
 })
+
+/* #628: the source has no event id; a past event must stay where it happened */
+const speeches = async () => (await events()).filter(e => e.title === 'Fed Chair Speaks').map(e => [e.starts_at.toISOString(), e.restricted])
+test('NW7 the same title in a later retrieval never moves a past event out of history', async () => {
+  await reset()
+  const speech = ms => ev(ms, 'High', 'Fed Chair Speaks', 'USD', 'forexfactory-export')
+  await applyNewsRetrieval(pool, feed([win(-2 * DAY, 3 * DAY, 'forexfactory-export')], [speech(-DAY)]))
+  /* the next export starts later and holds another event with the same title */
+  await applyNewsRetrieval(pool, feed([win(2 * DAY, 8 * DAY, 'forexfactory-export')], [speech(4 * DAY)], 3 * DAY))
+  assert.deepEqual(await speeches(), [[at(-DAY), true], [at(4 * DAY), true]])
+})
+
+test('NW7 a window that starts between two events of one title keeps both', async () => {
+  await reset()
+  const first = ev(-3 * DAY, 'High', 'Fed Chair Speaks'), second = ev(2 * HOUR, 'High', 'Fed Chair Speaks')
+  await applyNewsRetrieval(pool, feed([win(-7 * DAY, 7 * DAY)], [first, second]))
+  await applyNewsRetrieval(pool, feed([win(-DAY, 7 * DAY)], [second], 60_000))
+  assert.deepEqual(await speeches(), [[at(-3 * DAY), true], [at(2 * HOUR), true]])
+  /* a real revision still moves its own row, and a second pass changes nothing */
+  const revised = feed([win(-DAY, 7 * DAY)], [ev(5 * HOUR, 'High', 'Fed Chair Speaks')], 120_000)
+  await applyNewsRetrieval(pool, revised); await applyNewsRetrieval(pool, { ...revised, generatedAt: at(180_000) })
+  assert.deepEqual(await speeches(), [[at(-3 * DAY), true], [at(5 * HOUR), true]])
+})
+
+test('NW7 a weekly release is a new event, not last week\'s row', async () => {
+  await reset()
+  await applyNewsRetrieval(pool, feed([win(-2 * DAY, DAY)], [ev(-DAY, 'High', 'Unemployment Claims')]))
+  await applyNewsRetrieval(pool, feed([win(-2 * DAY, 7 * DAY)], [ev(6 * DAY, 'High', 'Unemployment Claims')], 60_000))
+  assert.equal((await events()).length, 2)
+})

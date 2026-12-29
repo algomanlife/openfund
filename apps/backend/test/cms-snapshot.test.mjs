@@ -107,3 +107,27 @@ test('every collection the website reads through /cms is allowlisted', async () 
   assert.ok(used.has('developer_docs'))
   assert.deepEqual([...used].filter(c => !CMS_COLLECTIONS.has(c)), [])
 })
+
+/* #631 */
+test('an answer is stored by the next request after a failed database write', async () => {
+  const rows = new Map(); let failures = 1, up = true
+  const fake = { query: async (sql, p) => {
+    if (sql.startsWith('INSERT')) { if (failures-- > 0) throw new Error('database down'); rows.set(p[0], { content_type: p[2], body: p[3], sha256: p[4], fetched_at: new Date() }); return { rows: [] } }
+    return { rows: rows.has(p[0]) ? [rows.get(p[0])] : [] }
+  } }
+  const cmsRouter = cmsSnapshotRoutes({ pool: fake, origin: 'https://cms.test', fetchImpl: async () => { if (!up) throw new Error('down'); return new Response('{"data":[1]}', { headers: { 'content-type': 'application/json' } }) } })
+  await cmsRouter.read('items/faqs?limit=1'); assert.equal(rows.size, 0)
+  await cmsRouter.read('items/faqs?limit=1'); assert.equal(rows.size, 1)
+  up = false
+  assert.deepEqual(await cmsRouter.read('items/faqs?limit=1'), { data: [1] })
+})
+
+test('a collection stores a limited number of distinct queries; known ones keep updating', { skip }, async () => {
+  let body = 'a'
+  const cmsRouter = cmsSnapshotRoutes({ pool, origin: 'https://cms.test', maxKeys: 2, maxMemo: 1, fetchImpl: async () => new Response(JSON.stringify({ data: body })) })
+  await pool.query(`DELETE FROM cms_snapshot WHERE collection='tools'`)
+  for (const n of [1, 2, 3, 4]) assert.deepEqual(await cmsRouter.read(`items/tools?limit=${n}`), { data: 'a' }, 'the visitor always gets the live answer')
+  body = 'b'; await cmsRouter.read('items/tools?limit=1')
+  const { rows } = await pool.query(`SELECT key, body FROM cms_snapshot WHERE collection='tools' ORDER BY key`)
+  assert.deepEqual(rows.map(r => [r.key, JSON.parse(r.body).data]), [['items/tools?limit=1', 'b'], ['items/tools?limit=2', 'a']])
+})

@@ -29,8 +29,11 @@ changes.
   it. A later failure moves the end back; the proven past is kept.
 - **Untimed entries.** Where the page was retrieved only its timed events count,
   because the export gives tentative and all-day entries a clock time.
-- **Identity.** The source has no event id. An event is the nth occurrence of its
-  currency and title in a week, so a revised time updates the row. An event the
+- **Identity.** The source has no event id. A retrieved event is matched to the
+  stored row of the same currency and title with the nearest time, at most three
+  and a half days away and inside the retrieved run, so a revised time updates
+  the row and a past event is never moved by a later one (#628; until December
+  2026 the id was the nth occurrence of the title in a week). An event the
   source withdrew keeps its row and stops restricting. Automatic rows have their
   own source name; operator imports are never touched. *(Superseded by ADR 0079:
   the import is removed and earlier operator rows are inert.)*

@@ -26,7 +26,7 @@ export default function TournamentTermsPage() {
       <h1>{doc ? tx(locale, doc.title) : t(c.title)}</h1>
       {doc === undefined ? null : doc === null ? <p className="tl-empty">{t(c.pending)}</p> : <>
         {doc.version && <p className="uk-text-meta tl-note">{t(c.version)}: <span dir="ltr">{doc.version}</span></p>}
-        {doc.paragraphs.map((p, i) => <p key={i}>{tx(locale, p)}</p>)}
+        {doc.paragraphs.map((p, i) => (locale === 'fa' ? p.fa : p.en) && <p key={i}>{tx(locale, p)}</p>)}
       </>}
       <p><Link className="text-link" to={`/${locale}/tournament`}><DirArrow kind="back" /> {t(c.back)}</Link></p>
     </article>

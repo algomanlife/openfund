@@ -2,8 +2,8 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 6057,
-    "mappedCalls": 2643,
+    "uniqueRecords": 6062,
+    "mappedCalls": 2648,
     "exceptions": 79,
     "validationFindings": 0,
     "reviewedExclusions": 60
@@ -2239,7 +2239,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 77,
+          "line": 93,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -5969,7 +5969,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 323,
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 339,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -6378,6 +6385,13 @@
         {
           "component": "apps/web-react/src/features/terminal/ChainRecords.tsx",
           "line": 63,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 26,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -6937,14 +6951,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 202,
+          "line": 206,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 203,
+          "line": 207,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -8759,7 +8773,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 87,
+          "line": 103,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -8879,7 +8893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 130,
+          "line": 146,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -12478,7 +12492,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 245,
+          "line": 249,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -14389,7 +14403,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 92,
+          "line": 108,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -17359,6 +17373,26 @@
       ]
     },
     {
+      "key": "react.1fb7c2a076cbbdb0",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "بسته شد",
+      "en": "Closed",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 24,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.1fbef4233ca69de1",
       "namespace": "react",
       "area": "Global Content",
@@ -17633,7 +17667,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 185,
+          "line": 201,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -21220,6 +21254,26 @@
       ]
     },
     {
+      "key": "react.271e5b945225f154",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "کاهش حجم پوزیشن",
+      "en": "Position size reduced",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 30,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.271e71056dcc3ea9",
       "namespace": "react",
       "area": "Website",
@@ -21626,7 +21680,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 257,
+          "line": 261,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -24018,7 +24072,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 315,
+          "line": 319,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -25834,7 +25888,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 289,
+          "line": 293,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -26591,7 +26645,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 313,
+          "line": 317,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27025,7 +27079,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 303,
+          "line": 307,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -27475,7 +27529,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 39,
+          "line": 55,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -27817,6 +27871,26 @@
         {
           "component": "apps/web-react/src/features/terminal/EquityChart.tsx",
           "line": 106,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.32fa329a3e0ec026",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "افزایش حجم پوزیشن",
+      "en": "Position size increased",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 29,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -28371,7 +28445,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 214,
+          "line": 218,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -28597,6 +28671,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
           "line": 332,
@@ -31639,14 +31720,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 215,
+          "line": 219,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 216,
+          "line": 220,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -32383,7 +32464,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 215,
+          "line": 231,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -33321,14 +33402,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 214,
+          "line": 218,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 295,
+          "line": 299,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -37370,7 +37451,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 311,
+          "line": 315,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -38240,7 +38321,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 314,
+          "line": 318,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -40671,7 +40752,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 361,
+          "line": 377,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -40752,14 +40833,14 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 177,
+          "line": 193,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 440,
+          "line": 457,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41254,7 +41335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 223,
+          "line": 239,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41742,7 +41823,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 28,
+          "line": 44,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -41880,6 +41961,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 34,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/JournalAnalytics.tsx",
           "line": 332,
@@ -42367,7 +42455,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 200,
+          "line": 204,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43251,7 +43339,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 298,
+          "line": 302,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -43639,7 +43727,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 324,
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 340,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -44850,7 +44945,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 211,
+          "line": 215,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -45526,7 +45621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 248,
+          "line": 252,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -48158,7 +48253,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 38,
+          "line": 54,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -50837,7 +50932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 211,
+          "line": 215,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -57119,7 +57214,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 348,
+          "line": 364,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -58534,14 +58629,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 208,
+          "line": 212,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 294,
+          "line": 298,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -58645,6 +58740,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.6f5f71148a970e6a",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "لیکویید شد",
+      "en": "Liquidated",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 23,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -58941,14 +59056,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 212,
+          "line": 216,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 213,
+          "line": 217,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -59028,7 +59143,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 315,
+          "line": 331,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61563,7 +61678,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 312,
+          "line": 316,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -61730,7 +61845,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 444,
+          "line": 461,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -61858,7 +61973,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 66,
+          "line": 82,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -62600,7 +62715,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 45,
+          "line": 61,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65873,7 +65988,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 244,
+          "line": 248,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -71854,7 +71969,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 245,
+          "line": 249,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -73101,7 +73216,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 236,
+          "line": 240,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -77311,14 +77426,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 206,
+          "line": 210,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 207,
+          "line": 211,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -80945,7 +81060,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 194,
+          "line": 198,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -81956,14 +82071,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 219,
+          "line": 223,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 206,
+          "line": 222,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -84545,7 +84660,7 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 205,
+          "line": 209,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -86867,7 +86982,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 180,
+          "line": 196,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -87551,14 +87666,14 @@
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 208,
+          "line": 212,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 293,
+          "line": 297,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88133,14 +88248,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 281,
+          "line": 285,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 292,
+          "line": 296,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -88475,7 +88590,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 373,
+          "line": 389,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -91237,7 +91352,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 363,
+          "line": 379,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -93614,14 +93729,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 209,
+          "line": 213,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 210,
+          "line": 214,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -93909,7 +94024,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 33,
+          "line": 49,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -94820,7 +94935,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 34,
+          "line": 50,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -96780,7 +96895,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 238,
+          "line": 254,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -97437,7 +97552,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 316,
+          "line": 320,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -97872,7 +97987,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 424,
+          "line": 441,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -98853,14 +98968,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 428,
+          "line": 445,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 430,
+          "line": 447,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -99254,7 +99369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 299,
+          "line": 303,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -101917,7 +102032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 223,
+          "line": 227,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -104996,7 +105111,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 243,
+          "line": 259,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -106476,7 +106591,7 @@
     {
       "key": "react.d0c2312920a85dbb",
       "namespace": "react",
-      "area": "Trading Terminal",
+      "area": "User Dashboard",
       "owner": "Content editor",
       "fa": "مارکت",
       "en": "Market",
@@ -106484,6 +106599,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "mapped",
       "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 25,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        },
         {
           "component": "apps/web-react/src/features/terminal/recordParts.tsx",
           "line": 25,
@@ -108951,7 +109073,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 204,
+          "line": 208,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -109208,7 +109330,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 237,
+          "line": 241,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -111629,7 +111751,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 460,
+          "line": 477,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -111873,6 +111995,26 @@
           "page": "navigation",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.dab00dda33dc511c",
+      "namespace": "react",
+      "area": "User Dashboard",
+      "owner": "Content editor",
+      "fa": "باز شد",
+      "en": "Opened",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 24,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -112738,7 +112880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 191,
+          "line": 195,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -112758,7 +112900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 32,
+          "line": 48,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -113335,7 +113477,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 37,
+          "line": 53,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -114632,7 +114774,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 29,
+          "line": 45,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -115193,7 +115335,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 464,
+          "line": 481,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -116783,7 +116925,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 456,
+          "line": 473,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -121120,7 +121262,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 233,
+          "line": 249,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -123869,6 +124011,13 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        },
+        {
+          "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
+          "line": 26,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -124085,7 +124234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 82,
+          "line": 98,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -124399,7 +124548,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 30,
+          "line": 46,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -126431,7 +126580,7 @@
         },
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 31,
+          "line": 47,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -128636,7 +128785,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-          "line": 489,
+          "line": 506,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -129946,14 +130095,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 204,
+          "line": 208,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/features/radar/HeatmapPage.tsx",
-          "line": 296,
+          "line": 300,
           "page": "radar",
           "route": "/:locale/*",
           "method": "pick-pipeline"
@@ -131835,7 +131984,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-      "line": 38,
+      "line": 54,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "literal-jsx-review",
@@ -131843,7 +131992,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-      "line": 175,
+      "line": 191,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "literal-jsx-review",
@@ -131851,7 +132000,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-      "line": 200,
+      "line": 216,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "dynamic-pair",
@@ -132326,7 +132475,7 @@
     },
     {
       "component": "apps/web-react/src/features/terminal/GainsPortfolio.tsx",
-      "line": 37,
+      "line": 53,
       "page": "terminal",
       "route": "/:locale/:product/*",
       "reason": "language-neutral-brand-or-identifier",
