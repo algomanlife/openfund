@@ -20,7 +20,7 @@ The process for changing any of these is in [Dependency governance](../developme
 | Directus (CMS) | 12.7.0 | BSL 1.1 for the Directus core | yes | render.yaml |
 | Wallet libraries (wagmi, viem, RainbowKit) | wagmi 2.19.5, viem 2.58.15, RainbowKit 2.2.11 (lockfile versions; manifests use caret ranges) | MIT | yes | apps/web-react/package.json |
 | Openfund Protocol (MUX protocol source, dormant) | revision 0f70a70b9b3410c2ae7209900e5d2521635249d1 (2025-07-14) | GPL-2.0 | no | packages/openfund-protocol |
-| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
+| Frontend runtime and build toolchain | React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions) | MIT | yes | apps/web-react |
 | UIkit (website and Backstage component framework) | 3.25.34 | MIT | yes | apps/web-react/src/styles/uikit/ |
 | Backend runtime dependencies (express, pg, ws, decimal.js) | see apps/backend/package.json and package-lock.json | MIT/ISC family | yes | apps/backend |
 | Repository tooling (Playwright, markdownlint, mermaid, jsdom, js-yaml) | see package.json (playwright is range-pinned; CI caches browsers per lockfile) | MIT/Apache-2.0 family | no | package.json |
@@ -170,7 +170,7 @@ The process for changing any of these is in [Dependency governance](../developme
 
 - **Upstream:** https://github.com/facebook/react, https://github.com/vitejs/vite, https://github.com/TanStack/query, https://github.com/remix-run/react-router
 - **License:** MIT (npm metadata)
-- **Pinned version:** React 19.3.1, Vite 8.4.5, TanStack Query 5.108.4, React Router 7.18.7 (lockfile versions)
+- **Pinned version:** React 19.3.1, Vite 8.4.6, TanStack Query 5.108.10, React Router 7.18.7 (lockfile versions)
 - **Where:** apps/web-react
 - **Vendoring method:** npm dependencies, lockfile-pinned (`npm ci`).
 - **Local Openfund modifications:** None.
