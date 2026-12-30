@@ -70,9 +70,9 @@ imports. Chart settings are scoped by product and wallet.
 
 | Indicator | What the trader can inspect | Current source changes |
 | --- | --- | --- |
-| **Open Algo V5** | Buy/Sell signals, Smart Trail, TP/SL annotations, support/resistance, supply/demand, structure, trend lines, reversals, ribbons and retest zones | SMRT Algo dashboard, its three settings and five higher-timeframe requests removed; retired saved inputs migrate; disabled overlays skip work |
-| **Price Action Concepts** | Internal/swing structure, BOS/CHoCH, multi-timeframe order blocks, liquidity, equal highs/lows, previous-period levels and scanner | Completed previous-period levels replace forming-period lookahead; Trendline Liquidity crash fixed; default secondary requests reduced; invisible drawings avoid rebuilding |
-| **Smart Money Concepts** | Structure, order blocks, equal highs/lows, fair value gaps, multi-timeframe levels, premium/discount zones and alerts | Higher-timeframe gaps confirm when the relevant candle closes, avoiding early historical information |
+| **Open Algo V5** | Buy/Sell signals, Smart Trail, TP/SL annotations, support/resistance, supply/demand, structure, trend lines, reversals, ribbons and retest zones | SMRT Algo dashboard, its three settings and five higher-timeframe requests removed; retired saved inputs migrate; disabled overlays skip work; signals on closed candles, ATR-scaled targets, 16 alerts |
+| **Price Action Concepts** | Internal/swing structure, BOS/CHoCH, multi-timeframe order blocks, liquidity, equal highs/lows, previous-period levels and scanner | Completed previous-period levels replace forming-period lookahead; Trendline Liquidity crash fixed; default secondary requests reduced; invisible drawings avoid rebuilding; order blocks follow the chosen timeframes and carry their names |
+| **Smart Money Concepts** | Structure, order blocks, equal highs/lows, fair value gaps, multi-timeframe levels, premium/discount zones and alerts | Higher-timeframe gaps confirm when the relevant candle closes, avoiding early historical information; broken blocks and filled gaps are removed reliably |
 
 These tools are observational. An indicator signal or a drawn TP/SL label
 does not submit an order or alter evaluation. Gains candles contain no traded

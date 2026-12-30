@@ -6,15 +6,35 @@ addon. Nothing is translated into JavaScript.
 
 | Kind | File | Catalog name | Inputs |
 | --- | --- | --- | --- |
-| Indicator | [Open algo v5.pine](Open%20algo%20v5.pine) | Open Algo V5: Buy/Sell signals, Smart Trail, TP/SL levels, optional S/R, Supply/Demand, Market Structure, trend lines, reversals, ribbons, retest zone | 76 |
-| Indicator | [pac v1.pine](pac%20v1.pine) | Price Action Concepts: internal/swing structure, BOS/CHoCH, multi-timeframe order blocks, liquidity, equal highs/lows, previous-period levels, structure scanner | 49 |
-| Indicator | [smc-v1.pine](smc-v1.pine) | Smart Money Concepts: internal/swing structure, order blocks, equal highs/lows, fair value gaps, multi-timeframe levels, premium/discount zones, alerts | 52 |
+| Indicator | [Open algo v5.pine](Open%20algo%20v5.pine) | Open Algo V5: Buy/Sell signals, Smart Trail, TP/SL levels, optional S/R, Supply/Demand, Market Structure, trend lines, reversals, ribbons, retest zone, alerts | 80 |
+| Indicator | [pac v1.pine](pac%20v1.pine) | Price Action Concepts: internal/swing structure, BOS/CHoCH, multi-timeframe order blocks, liquidity, equal highs/lows, previous-period levels, structure scanner, alerts | 54 |
+| Indicator | [smc-v1.pine](smc-v1.pine) | Smart Money Concepts: internal/swing structure, order blocks, equal highs/lows, fair value gaps, multi-timeframe levels, premium/discount zones, alerts | 57 |
 | Library | [Overlayslibrary.pine](Overlayslibrary.pine) | Supplies `getSmartTrail` to Open Algo | — |
 | Library | [sdk.pine](sdk.pine) | Kernel functions; imported by Open Algo but unused | — |
 
 Only the three indicators are selectable. They lead the catalog, start
 disabled and are observational: no signal is connected to orders, accounts,
 risk limits or payouts. TP/SL drawings are chart annotations, not orders.
+
+## Refresh (December 2026)
+
+Faults, pictures and measurements: [indicator refresh report](../docs/reviews/indicator-refresh/README.md).
+
+- **Closed candles only.** Signals, structure breaks and alerts do not appear on
+  a forming candle. An alert is raised once, on the first update of the next
+  candle. On platforms that ask for a trigger, choose "Once Per Bar".
+- **Alert switches.** The *Alerts* group turns each kind on or off.
+- **Order blocks** belong to the timeframe in their label (`4H OB`, `15m OB`;
+  `iOB`/`OB` for internal and swing blocks) and are drawn at their true prices.
+- **Targets and stop** in Open Algo are multiples of ATR(14), not dollars.
+- **Accuracy:** no signal type has a demonstrated edge, and the refresh did not
+  add one. Read the measurements before relying on a signal.
+- **Not run in TradingView.** The scripts are tested on PineTS only.
+
+When you edit a script, keep input variable names (they are the keys of saved
+workspaces), pass every alert through `raised()`, and run
+`npm --prefix apps/web-react run build:charts`, which embeds the sources in the
+chart bundle.
 
 ## Behaviour changes in the optimization pass (November 2026)
 
@@ -39,7 +59,7 @@ Measured and verified in [docs/reviews/pine-optimization](../docs/reviews/pine-o
 
 ## Local dependencies
 
-`localizeOpenAlgo` changes exactly two import IDs in memory:
+Open Algo declares two imports:
 
 ```pine
 import openfund/Overlayslibrary/1 as LAF
@@ -47,9 +67,9 @@ import openfund/sdk/1 as kernels
 ```
 
 These are resolver keys served from an allowlisted source map, not
-filesystem paths or published libraries. The original import declarations
-stay in the source file. No external library is fetched; unknown modules and
-unexpected import declarations fail explicitly. The only imported symbol in
+filesystem paths or published libraries. `checkOpenAlgoImports` accepts exactly
+these two. No external library is fetched; unknown modules and unexpected
+import declarations fail explicitly. The only imported symbol in
 use is `LAF.getSmartTrail(10, 4, 8)`, returning
 `[series float line1, series float Fib2, series string state]`.
 
@@ -82,9 +102,11 @@ npm run test:charts
 ```
 
 Covers 29 configuration snapshots, the dashboard removal and migration,
-lookahead regressions, independent calculation checks and live-stream
-convergence. Run `npm run test:browser:charts` against a running frontend
-for real browser rendering. `npm run bench:charts` reproduces the benchmark.
+lookahead regressions, independent calculation checks, live-stream
+convergence, order blocks against their own candles, target scaling, branding
+and live alerts. Run `npm run test:browser:charts` against a running frontend
+for real browser rendering. `npm run bench:charts` reproduces the benchmark and `bench/signals.mjs` the accuracy
+measurement.
 See also the [runtime architecture](../docs/trading/PINE_SCRIPT.md),
 [catalog and settings](../docs/trading/INDICATORS.md) and the
 [extension procedure](../docs/trading/CUSTOM_INDICATORS.md).

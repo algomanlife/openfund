@@ -57,7 +57,7 @@ export function counts(model) {
     .map(key => [key, Array.isArray(model?.[key]) ? model[key].length : 0]));
 }
 
-export async function runModel({ script, libraries, bars, inputs = {}, timeframe = '1', fetchCalls = [] }) {
+export async function runModel({ script, libraries, bars, inputs = {}, timeframe = '1', fetchCalls = [], symbolInfo = fixtureInfo }) {
   const engine = preserveUnknownVolume(new PineEngine({ importResolver: createLibraryResolver(libraries) }));
   const prepared = await engine.prepare(script, 'differential');
   const model = await new Promise((resolve, reject) => {
@@ -65,7 +65,7 @@ export async function runModel({ script, libraries, bars, inputs = {}, timeframe
     const timeout = setTimeout(() => { session?.stop(); reject(new Error('Pine execution timed out')); }, 240_000);
     session = engine.execute({
       prepared, inputs, bars, mode: 'static', fetchSeries: seriesFetcher(bars, fetchCalls),
-      market: { symbol: 'BTC/USD', timeframe, symbolInfo: fixtureInfo },
+      market: { symbol: 'BTC/USD', timeframe, symbolInfo },
     }, {
       onModel: value => { result = value; },
       onDone: () => { clearTimeout(timeout); session.stop(); resolve(result); },

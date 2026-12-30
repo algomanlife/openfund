@@ -17,8 +17,12 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, arg, i, all
 const read = (ref, file) => ref
   ? execFileSync('git', ['show', `${ref}:indicators/${file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 })
   : readFileSync(new URL(`indicators/${file}`, root), 'utf8');
+// Revisions before ADR 0094 import the same two libraries by their old names.
+const openAlgo = ref => read(ref, 'Open algo v5.pine')
+  .replace('ayvaliktrading/EyopsTelegram/1', 'openfund/Overlayslibrary/1')
+  .replace('ayvaliktrading/JoinUsEyopsTelegram/1', 'openfund/sdk/1');
 const load = ref => ({
-  catalog: createCatalog(read(ref, 'Open algo v5.pine'), read(ref, 'pac v1.pine'), read(ref, 'smc-v1.pine')),
+  catalog: createCatalog(openAlgo(ref), read(ref, 'pac v1.pine'), read(ref, 'smc-v1.pine')),
   libraries: { 'openfund/Overlayslibrary/1': read(ref, 'Overlayslibrary.pine'), 'openfund/sdk/1': read(ref, 'sdk.pine') },
 });
 const before = load(args.ref), after = load(null);

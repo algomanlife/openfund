@@ -45,7 +45,7 @@ test('Open Algo: the SMRT Algo dashboard is gone from source, schema, output and
   for (const inputs of [{}, everything]) {
     const fetchCalls = [];
     const { prepared, model } = await runModel({ script: openAlgo.script, libraries, bars: syntheticBars(600), inputs, fetchCalls });
-    assert.equal(prepared.inputs.length, 76);
+    assert.equal(prepared.inputs.length, 80);
     assert(!prepared.inputs.some(input => RETIRED_INPUTS['Open Algo V5'].includes(input.key)));
     assert.equal(model.tables.length, 0);
     assert.equal(fetchCalls.length, 0);

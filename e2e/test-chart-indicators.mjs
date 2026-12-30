@@ -88,7 +88,7 @@ try {
     const getFrame = () => page.frames().find(f => f.parentFrame());
     let child = getFrame();
     await waitIndicators(child);
-    assert.deepEqual(await child.evaluate(() => window.__openfundChart.chart.indicators().filter(h => h.source).map(h => h.inputs.length)), [76,49,52]);
+    assert.deepEqual(await child.evaluate(() => window.__openfundChart.chart.indicators().filter(h => h.source).map(h => h.inputs.length)), [80,54,57]);
     // The retired SMRT Algo dashboard: no inputs, no table, no secondary requests.
     const openAlgoState = await child.evaluate(async () => {
       const handle = window.__openfundChart.chart.indicators().filter(h => h.source)[0];

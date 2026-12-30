@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Openfund indicators refreshed ([ADR 0094](docs/decisions/0094-indicator-refresh.md), [report](docs/reviews/indicator-refresh/README.md)):
+  - **Drawings.** Order blocks in Price Action Concepts no longer read `NaN (NaN%)`, follow the timeframes chosen in the settings and are drawn at their true prices. Smart Money Concepts removes broken blocks and filled gaps reliably. Open Algo's targets and stop scale with volatility, so they also fit currencies.
+  - **Signals and alerts.** They come from closed candles only and are raised once; alerts that could never fire now work, and every kind has a switch.
+  - **Look and name.** One palette for light and dark, clearer labels and setting groups, and the former brand is gone. Saved settings keep working; a saved Open Algo *Strength* now counts in ATR.
+  - **Accuracy.** Measured on 18 real series: the signals' direction did not become more accurate, and no signal type shows a proven edge.
+
 - Fixes for the twelve issues of the December 30 audit of the website, terminal and Open Chart, by Claude:
   - **Terminal and charts.** Position boxes and buy/sell markers sit on the chart's own candles on every timeframe, weeks and months included ([#665](https://github.com/algomanlife/openfund/issues/665)); the right market tab comes back after a reload, and closing another tab keeps the view ([#666](https://github.com/algomanlife/openfund/issues/666)); a tab changed on another device shows its new market in Open Chart ([#667](https://github.com/algomanlife/openfund/issues/667)); candles and price freshness follow the server time when the visitor's clock is wrong ([#668](https://github.com/algomanlife/openfund/issues/668)); the leverage pointer no longer covers the preset buttons and the disabled order button is readable ([#671](https://github.com/algomanlife/openfund/issues/671)); the terminal and chart pages have a heading for screen readers ([#672](https://github.com/algomanlife/openfund/issues/672)). The local demo engine, used only as a fallback, handles pending orders and margin correctly ([#664](https://github.com/algomanlife/openfund/issues/664)).
   - **Markets.** The newest price wins, a late catalogue clears the error, and markets the venue has retired say "Not tradable" instead of "0.001×" and "Open" ([#669](https://github.com/algomanlife/openfund/issues/669)).
