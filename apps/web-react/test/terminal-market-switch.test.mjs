@@ -75,3 +75,41 @@ test('positions of a market outside the catalog keep a name and their decimals',
   /* no table and no share card drops a row for a missing catalog entry */
   assert.doesNotMatch(src.slice(src.indexOf('function renderBottom()'), src.indexOf('function shareCommon(')), /getMeta\([a-z]+\.market\)/)
 })
+
+/* chart tabs (#642): the chart keeps one market and one timeframe at a time */
+function tabs(list) {
+  const chart = { symbol: list[0].symbol, tf: list[0].tf }, noop = () => {}
+  const ctx = { S: { marketId: list[0].symbol }, mktTabs: { list, active: 0 }, board: { meta: new Map(list.map(t => [t.symbol, {}])) },
+    setChartTab: noop, mktTabsSave: noop, mktTabsRender: noop, chartTimeframe: () => chart.tf, vc: { setTimeframe: tf => { chart.tf = tf } },
+    selectMarket: id => { ctx.S.marketId = id; chart.symbol = id; ctx.mktTabsSync() } }
+  vm.createContext(ctx)
+  vm.runInContext(['mktTabsApply', 'mktTabsActivate', 'mktTabsSync'].map(fn).join('\n'), ctx)
+  return { ctx, chart }
+}
+
+test('switching chart tabs opens each on its own market and timeframe, both ways', () => {
+  const { ctx, chart } = tabs([{ symbol: 'BTC/USD', tf: '5' }, { symbol: 'ETH/USD', tf: '240' }])
+  const saved = () => ctx.mktTabs.list.map(t => `${t.symbol} ${t.tf}`)
+  ctx.mktTabsActivate(1)
+  assert.deepEqual([chart.symbol, chart.tf], ['ETH/USD', '240'])
+  ctx.mktTabsActivate(0)
+  assert.deepEqual([chart.symbol, chart.tf], ['BTC/USD', '5'])
+  assert.deepEqual(saved(), ['BTC/USD 5', 'ETH/USD 240'])
+  /* a timeframe whose bars are still loading has not reached the tab yet */
+  chart.tf = '15'
+  ctx.mktTabsActivate(1)
+  assert.deepEqual(saved(), ['BTC/USD 15', 'ETH/USD 240'])
+  /* choosing another market in the open tab still updates that tab */
+  ctx.board.meta.set('XAU/USD', {}); ctx.selectMarket('XAU/USD')
+  assert.deepEqual(saved(), ['BTC/USD 15', 'XAU/USD 240'])
+})
+
+test('the fills table names buys and sells in the page language (#657)', () => {
+  const row = src.split('\n').find(line => line.includes('f.side') && line.includes('share.sell'))
+  assert.ok(row && !/[\u0600-\u06ff]/.test(row), 'no fixed Persian label')
+  const locales = readFileSync(new URL('../public/legacy/terminal-locales.js', import.meta.url), 'utf8')
+  for (const key of ['share.buy', 'share.sell']) {
+    assert.equal(src.split(`'${key}': `).length - 1, 2, `${key}: fa and en`)
+    assert.equal(locales.split(new RegExp(`['"]${key}['"]: `)).length - 1, 6, `${key}: the other six languages`)
+  }
+})

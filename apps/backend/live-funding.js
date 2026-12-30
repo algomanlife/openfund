@@ -211,6 +211,21 @@ export async function finalizeTrade(pool, tradeId, result, actor = 'system') {
   } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
 }
 
+/* the venue answers within seconds; after this the answer was lost with the process */
+const SUBMISSION_TIMEOUT = '10 minutes'
+/** Trades whose submission was never answered (a restart between the insert and
+ *  the venue's answer) go to reconciliation. The position may exist at the
+ *  venue, so they are never failed or resent automatically. */
+export async function expireSubmittedTrades(pool) {
+  const { rows } = await pool.query(
+    `WITH expired AS (
+       UPDATE live_trades SET status='reconcile_required', reject_reason='submission_timeout'
+        WHERE status='submitted' AND created_at < now() - $1::interval RETURNING id)
+     INSERT INTO live_trade_events (live_trade_id, kind, detail)
+       SELECT id, 'reconcile_required', '{"reason":"submission_timeout"}'::jsonb FROM expired RETURNING live_trade_id`, [SUBMISSION_TIMEOUT])
+  return rows.map(r => r.live_trade_id)
+}
+
 /** Claims pending settlements (SKIP LOCKED) and pays them through the adapter. */
 export async function processSettlements(pool, adapter) {
   if (!adapter) return { processed: 0, reason: 'settlement_adapter_not_configured' }
@@ -319,10 +334,14 @@ export function liveRoutes({ pool, requireAuth, treasury, marketData, limit, con
     let r
     try { r = await adapter.open({ market, side, collateralUsd: trade.collateral_usd, leverage: trade.leverage }) } catch (e) { r = { status: 'unknown', reason: e.message } }
     const status = r.status === 'open' ? 'open' : r.status === 'rejected' ? 'rejected' : 'reconcile_required'
-    const { rows: [updated] } = await pool.query(
-      `UPDATE live_trades SET status=$2, reject_reason=$3, entry_price=$4, external_order_id=$5, open_tx_hash=$6, opened_at=CASE WHEN $2='open' THEN now() END WHERE id=$1 RETURNING *`,
+    /* a very late answer still settles a trade that waits for reconciliation,
+       but never reopens one an operator has already resolved */
+    const { rows: [settled] } = await pool.query(
+      `UPDATE live_trades SET status=$2, reject_reason=$3, entry_price=$4, external_order_id=$5, open_tx_hash=$6, opened_at=CASE WHEN $2='open' THEN now() END
+        WHERE id=$1 AND status IN ('submitted','reconcile_required') RETURNING *`,
       [trade.id, status, r.reason || null, r.entryPrice || null, r.externalOrderId || null, r.txHash || null])
-    await pool.query(`INSERT INTO live_trade_events (live_trade_id, kind, detail) VALUES ($1,$2,$3)`, [trade.id, status, JSON.stringify(r)])
+    const updated = settled ?? (await pool.query('SELECT * FROM live_trades WHERE id=$1', [trade.id])).rows[0]
+    await pool.query(`INSERT INTO live_trade_events (live_trade_id, kind, detail) VALUES ($1,$2,$3)`, [trade.id, settled ? status : 'late_answer', JSON.stringify(r)])
     if (r.openFeeUsd) await pool.query(`INSERT INTO live_trade_events (live_trade_id, kind, detail) VALUES ($1,'open_fee',$2)`, [trade.id, JSON.stringify({ feeUsd: r.openFeeUsd })])
     res.status(status === 'rejected' ? 422 : 200).json({ trade: updated, adapter: adapter.name, monetary: adapter.monetary })
   }))
@@ -476,6 +495,7 @@ export function liveAdminRoutes({ pool, treasury, config = liveConfig() }) {
     const actor = adminActor(req)
     if (!uuid.test(req.params.id)) throw fail(404, 'trade_not_found')
     const b = req.body || {}
+    await expireSubmittedTrades(pool)
     if (b.outcome === 'not_executed') {
       const { rows: [t] } = await pool.query(`UPDATE live_trades SET status='failed', reject_reason='reconciled_not_executed' WHERE id=$1 AND status='reconcile_required' RETURNING *`, [req.params.id])
       if (!t) throw fail(409, 'trade_not_reconcilable')

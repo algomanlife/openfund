@@ -242,6 +242,10 @@ export function productRoutes({ pool, portfolio, engine, auth }) {
         params.push(f.market);
         where += ` AND strpos(lower(market), lower($${params.length})) > 0`;
       }
+      if (f.side) {
+        params.push(f.side);
+        where += ` AND side = $${params.length}`;
+      }
       for (const [key, op] of [
         ["from", ">="],
         ["to", "<="],

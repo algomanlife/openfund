@@ -39,24 +39,27 @@ export function operationsAdminRoutes({ pool, engine = null, marketData = null, 
     const action = typeof req.query.action === 'string' ? req.query.action.slice(0, 80) : null
     const entityId = typeof req.query.entity_id === 'string' ? req.query.entity_id.slice(0, 80) : null
     const actor = typeof req.query.actor === 'string' ? req.query.actor.slice(0, 80) : null
-    const operational = source === 'financial' ? null : pool.query(
-      `SELECT 'operational' AS source, id, ts, action, null AS actor, user_id::text AS subject, null AS entity, null AS entity_id, details AS detail
-         FROM audit_log
-        WHERE ($1::text IS NULL OR action ILIKE '%' || $1 || '%')
-          AND ($2::text IS NULL OR user_id::text = $2)
-        ORDER BY id DESC LIMIT $3 OFFSET $4`,
-      [action, entityId && uuid.test(entityId) ? entityId : null, limit, offset])
-    const financial = source === 'operational' ? null : pool.query(
-      `SELECT 'financial' AS source, id, ts, action, actor, null AS subject, entity, entity_id, jsonb_build_object('before', before, 'after', after) AS detail
-         FROM financial_audit_log
-        WHERE ($1::text IS NULL OR action ILIKE '%' || $1 || '%')
-          AND ($2::text IS NULL OR entity_id = $2)
-          AND ($3::text IS NULL OR actor ILIKE '%' || $3 || '%')
-        ORDER BY id DESC LIMIT $4 OFFSET $5`,
-      [action, entityId, actor, limit, offset])
-    const [ops, fin] = await Promise.all([operational, financial])
-    const entries = [...(ops?.rows || []), ...(fin?.rows || [])]
-      .sort((a, b) => new Date(b.ts) - new Date(a.ts)).slice(0, limit)
+    /* one ordered list over both trails, so pages follow each other without gaps.
+       Operational rows have no actor and name only a user: a filter they cannot
+       match returns none of them. Each side is cut before the merge. */
+    const { rows: entries } = await pool.query(
+      `SELECT * FROM (
+         (SELECT 'operational' AS source, id, ts, action, null AS actor, user_id::text AS subject, null AS entity, null AS entity_id, details AS detail
+            FROM audit_log
+           WHERE $1::text IS DISTINCT FROM 'financial' AND $4::text IS NULL
+             AND ($2::text IS NULL OR action ILIKE '%' || $2 || '%')
+             AND ($3::text IS NULL OR user_id::text = $3)
+           ORDER BY ts DESC, id DESC LIMIT $5::int + $6::int)
+         UNION ALL
+         (SELECT 'financial', id, ts, action, actor, null, entity, entity_id, jsonb_build_object('before', before, 'after', after)
+            FROM financial_audit_log
+           WHERE $1::text IS DISTINCT FROM 'operational'
+             AND ($2::text IS NULL OR action ILIKE '%' || $2 || '%')
+             AND ($3::text IS NULL OR entity_id = $3)
+             AND ($4::text IS NULL OR actor ILIKE '%' || $4 || '%')
+           ORDER BY ts DESC, id DESC LIMIT $5::int + $6::int)
+       ) entries ORDER BY ts DESC, source, id DESC LIMIT $5::int OFFSET $6::int`,
+      [source ?? null, action, entityId, actor, limit, offset])
     res.set('Cache-Control', 'no-store').json({ entries, total: null })
   }))
 

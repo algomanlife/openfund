@@ -114,7 +114,8 @@ test('#613 a note from the calendar keeps its section, and never drops typed tex
 test('#614 tags split on the Latin, Persian and Chinese commas', async () => {
   const { parseTags } = await load('../src/data/tags.ts')
   for (const comma of [',', '،', '，', '、']) assert.deepEqual(parseTags(` news ${comma}${comma} risk `), ['news', 'risk'], comma)
-  assert.match(readFileSync(src('features/terminal/Portfolio.tsx'), 'utf8'), /tags: parseTags\(draft\.tags\)/)
+  const portfolio = readFileSync(src('features/terminal/Portfolio.tsx'), 'utf8')
+  assert.match(portfolio, /tags: parseTags\(draft\.tags\)/)
 })
 
 test('#615 in "All accounts" a section opens, and choosing an account keeps the section', async () => {
@@ -181,7 +182,7 @@ test('#620 Copy says Copied only when the text was copied', async () => {
 test('#621 the notes of the CSV analyzer follow the language', async () => {
   const [{ warningText }, { ensureLocaleContent }] = await load('../src/features/tools/JournalAnalyzer.tsx', '../src/i18n/messages/index.ts')
   for (const locale of ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) await ensureLocaleContent(locale)
-  for (const locale of ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) for (const w of [{ code: 'net_assumed', column: 'pnl' }, { code: 'row_skipped', row: 3 }, { code: 'file_order' }]) {
+  for (const locale of ['fa', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) for (const w of [{ code: 'net_assumed', column: 'pnl' }, { code: 'row_skipped', row: 3 }, { code: 'fee_sign', costs: 'negative' }, { code: 'fee_sign', costs: 'positive' }, { code: 'file_order' }]) {
     const own = warningText(w, locale)
     assert.notEqual(own, warningText(w, 'en'), `${locale} ${w.code}`)
     assert.doesNotMatch(own, /\$\{/)
@@ -225,4 +226,23 @@ test('#623 the Perpetual export follows the market filter, and controls without 
   const { JournalAnalytics } = mount('features/terminal/JournalAnalytics.tsx', common, ['./Analytics', './Accounts', './GainsPortfolio', './recordParts'])
   const journal = await render(h(MemoryRouter, null, h(JournalAnalytics, { reports: true })))
   for (const label of ['30D', 'Filters', 'Customize', 'Export report CSV']) assert.ok(!button(journal, label), label)
+})
+
+test('the page language comes from the address, also where the engine runs in English (#645)', () => {
+  const { currentLocale } = mount('i18n/locales.ts', {})
+  const before = globalThis.window
+  try {
+    for (const locale of ['fa', 'en', 'ar', 'ru', 'zh-CN', 'es', 'fr', 'de']) {
+      globalThis.window = { ofLang: locale === 'fa' ? 'fa' : 'en', location: { pathname: `/${locale}/challenges` } }
+      assert.equal(currentLocale(), locale)
+    }
+    globalThis.window = { ofLang: 'ru', location: { pathname: '/' } }
+    assert.equal(currentLocale(), 'ru', 'an address without a locale falls back to the published one')
+  } finally { if (before === undefined) delete globalThis.window; else globalThis.window = before }
+})
+
+test('the Orders tab applies the side filter and shows no position status (#655)', () => {
+  const portfolio = readFileSync(src('features/terminal/Portfolio.tsx'), 'utf8')
+  assert.match(portfolio, /\/orders\?market=[^`]*&side=\$\{filter\.side\}/)
+  assert.match(portfolio, /\["status", tab === "orders" \? ""/)
 })

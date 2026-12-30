@@ -162,6 +162,12 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/
 /** dashboard filters → SQL (pure; exported for tests) */
 export function analyticsFilters(q = {}) {
   const today = new Date().toISOString().slice(0, 10)
+  /* the shape alone lets 2026-13-01 and 2026-02-30 through */
+  for (const day of [q.from, q.to]) {
+    if (!DAY.test(day || '')) continue
+    const parsed = Date.parse(day)
+    if (!Number.isFinite(parsed) || new Date(parsed).toISOString().slice(0, 10) !== day) throw fail(400, 'invalid_range')
+  }
   const to = DAY.test(q.to || '') ? q.to : today
   const from = DAY.test(q.from || '') ? q.from : new Date(Date.parse(to) - 29 * 86_400_000).toISOString().slice(0, 10)
   if (Date.parse(from) > Date.parse(to) || Date.parse(to) - Date.parse(from) > 366 * 86_400_000) throw fail(400, 'invalid_range')

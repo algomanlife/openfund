@@ -74,6 +74,15 @@ test('ambassador application: validation, no code before approval', { skip: !ADM
   assert.equal((await j('GET', '/ambassador/dashboard', null, ctx.amb.cookie)).status, 403)
 })
 
+test('a required field that holds only spaces is missing (#652)', { skip: !ADMIN }, async () => {
+  const blank = await signIn()
+  for (const key of ['displayName', 'contactEmail', 'audienceLocation', 'contentCategory', 'marketingExperience', 'promotionStrategy']) {
+    const r = await j('POST', '/partners/applications', { ...ambassadorForm, [key]: '   ' }, blank.cookie)
+    assert.deepEqual([r.status, r.data.error], [400, 'missing_field'], key)
+  }
+  assert.equal((await j('GET', '/partners/me', null, blank.cookie)).data.applications.ambassador ?? null, null)
+})
+
 test('approval requires verified audience evidence, then issues a code', { skip: !ADMIN }, async () => {
   const path = `/admin/partners/applications/${ctx.ambApp}/decision`
   assert.equal((await admin('POST', path, { action: 'review' })).data.status, 'under_review')

@@ -156,6 +156,37 @@ test('risk reward rejects a target on the wrong side', () => {
   assert.equal(out.errors[0].code, 'order')
 })
 
+test('risk/reward: the error is on the value that is on the wrong side (#644)', () => {
+  const fields = v => { const out = riskReward({ entry: 100, equity: 10000, riskPct: 1, ...v }); return out.ok ? [] : out.errors.map(e => e.field) }
+  assert.deepEqual(fields({ direction: 'long', stop: 90, target: 80 }), ['target'])
+  assert.deepEqual(fields({ direction: 'long', stop: 110, target: 120 }), ['stop'])
+  assert.deepEqual(fields({ direction: 'short', stop: 90, target: 80 }), ['stop'])
+  assert.deepEqual(fields({ direction: 'short', stop: 110, target: 120 }), ['target'])
+  assert.deepEqual(fields({ direction: 'long', stop: 110, target: 90 }), ['stop', 'target'])
+  assert.deepEqual(fields({ direction: 'short', stop: 110, target: 90 }), [])
+})
+
+test('journal: a warning names the line of the file, blank lines and quoted line breaks included (#656)', () => {
+  const rowOf = csv => analyzeJournal(csv).warnings.find(w => w.code === 'row_skipped').row
+  assert.equal(rowOf('date,pnl\n2026-01-01,5\n\n\n2026-01-02,none\n'), 5)
+  assert.equal(rowOf('\n\r\ndate,pnl\n2026-01-01,5\n2026-01-02,none\n'), 5)
+  assert.equal(rowOf('date,pnl,notes\n2026-01-01,5,"two\nlines"\n2026-01-02,none,x\n'), 4)
+})
+
+test('journal: the fee column decides which sign is a cost; the other one is money received (#656)', () => {
+  const run = fees => analyzeJournal('date,side,qty,entry,exit,fees\n' + fees.map((f, i) => `2026-01-0${i + 1},long,1,100,110,${f}`).join('\n'))
+  const pnl = r => r.rows.map(x => x.pnl), sign = r => r.warnings.find(w => w.code === 'fee_sign')
+  const positive = run([1, 2, -3])
+  assert.deepEqual(pnl(positive), [9, 8, 13], 'a rebate raises the profit')
+  assert.deepEqual(sign(positive), { code: 'fee_sign', costs: 'positive' })
+  const negative = run([-1, -2, 3])
+  assert.deepEqual(pnl(negative), [9, 8, 13])
+  assert.deepEqual(sign(negative), { code: 'fee_sign', costs: 'negative' })
+  const plain = run([1, 2])
+  assert.deepEqual([pnl(plain), sign(plain)], [[9, 8], undefined])
+  assert.deepEqual(pnl(analyzeJournal('date,gross_pnl,fees\n2026-01-01,10,1\n2026-01-02,10,2\n2026-01-03,10,-4')), [9, 8, 14])
+})
+
 /* ================= 7. risk of ruin ================= */
 test('risk of ruin diffusion estimate for a 45% / 3:1 system at 1% risk', () => {
   const out = riskOfRuin({ winRatePct: 45, avgWin: 300, avgLoss: 100, riskPct: 1, capital: 10000, stopOut: 8000 })

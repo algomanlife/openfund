@@ -113,6 +113,24 @@ test('review: reject lets the wallet submit again; approve then paid needs the o
   assert.equal((await call('POST', `/admin/airdrop/claims/${claim.id}/decide`, { admin: true, body: { decision: 'reject', reason: 'late' } })).data.error, 'claim_not_in_state')
 })
 
+test('one payment transaction pays one claim (#650)', async () => {
+  const claims = []
+  for (let i = 0; i < 3; i++) {
+    const id = await user(); await certify(id, 'purchase')
+    const { claim } = (await call('POST', '/airdrop/claims', { user: id, body: { mission: 'buy-share', links } })).data
+    await call('POST', `/admin/airdrop/claims/${claim.id}/decide`, { admin: true, body: { decision: 'approve', reason: 'posts verified' } })
+    claims.push(claim.id)
+  }
+  const pay = (id, txHash) => call('POST', `/admin/airdrop/claims/${id}/decide`, { admin: true, body: { decision: 'paid', reason: 'USDC sent', txHash } })
+  const hash = '0x' + crypto.randomBytes(32).toString('hex')
+  assert.equal((await pay(claims[0], hash)).status, 200)
+  const repeat = await pay(claims[1], hash.toUpperCase().replace('0X', '0x'))
+  assert.deepEqual([repeat.status, repeat.data.error], [409, 'tx_hash_already_used'])
+  /* two operators at the same moment: exactly one wins */
+  const other = '0x' + crypto.randomBytes(32).toString('hex')
+  assert.deepEqual((await Promise.all([pay(claims[1], other), pay(claims[2], other)])).map(r => r.status).sort(), [200, 409])
+})
+
 test('the public mission list says it is not a token', async () => {
   const r = await call('GET', '/airdrop/missions')
   assert.equal(r.data.token, false); assert.equal(r.data.missions.length, 5)

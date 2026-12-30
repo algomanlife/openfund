@@ -5641,6 +5641,8 @@
   "The live tape does not cover this symbol. Choose another symbol.": "لا تغطي الصفقات المباشرة هذا الرمز. اختر رمزًا آخر.",
   "The profit column “${column}” is treated as already net of fees.": "يُعامل عمود الربح «${column}» على أنه صافٍ بعد الرسوم.",
   "The tournament has started and your account is ready.": "بدأت المسابقة وحسابك جاهز.",
+  "In the fee column, negative amounts are counted as costs and positive amounts as money received.": "في عمود الرسوم، تُحتسب المبالغ السالبة كتكاليف والمبالغ الموجبة كأموال مستلمة.",
+  "In the fee column, positive amounts are counted as costs and negative amounts as money received.": "في عمود الرسوم، تُحتسب المبالغ الموجبة كتكاليف والمبالغ السالبة كأموال مستلمة.",
   "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "تواريخ الصفقات ناقصة أو ملتبسة، لذلك يتبع حساب التراجع والسلاسل ترتيب الملف.",
   "Trading is closed; the history stays available.": "التداول مغلق ويبقى السجل متاحًا.",
   "View tournament": "عرض المسابقة",

@@ -158,6 +158,9 @@ test('dashboard: owner only; top, zero-result and no-click queries; trend; filte
   const contains = await call('GET', '/admin/search/analytics?q=ZZQ', { admin: true })
   assert.deepEqual(contains.data.top.map(q => q.query), ['zzqx'])
   assert.throws(() => analyticsFilters({ from: '2026-01-10', to: '2026-01-01' }), /invalid_range/)
+  /* a date that does not exist is refused, not a server error (#653) */
+  for (const q of [{ to: '2026-13-01' }, { from: '2026-02-30', to: '2026-03-05' }, { from: '2026-13-01' }])
+    assert.throws(() => analyticsFilters(q), e => e.status === 400 && e.message === 'invalid_range')
   const csv = await call('GET', '/admin/search/export.csv', { admin: true })
   assert.equal(csv.status, 200)
   assert.match(csv.headers.get('content-type'), /text\/csv/)

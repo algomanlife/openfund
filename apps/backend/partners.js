@@ -25,6 +25,7 @@ import { adminAuth, adminActor } from './admin.js'
 import { commissionFor, commissionReversal, D, usd, parseMoney } from './economy-math.js'
 import { liveEligibility } from './live-funding.js'
 import { financialAudit } from './financial-audit.js'
+import { textField } from './text-field.js'
 
 export { financialAudit }
 
@@ -37,11 +38,7 @@ export const COACH_TERMS_VERSION = 'coach-2026-11'
 export const AMBASSADOR_MIN_FOLLOWERS = 50_000
 
 const mask = a => { const v = String(a || '').toLowerCase(); return v.length < 12 ? v : `${v.slice(0, 6)}…${v.slice(-4)}` }
-const str = (v, max, { required = false } = {}) => {
-  if (v == null || v === '') { if (required) throw fail(400, 'missing_field'); return null }
-  if (typeof v !== 'string' || v.length > max) throw fail(400, 'invalid_field')
-  return v.trim()
-}
+const str = (v, max, { required = false } = {}) => textField(v, max, required)
 const url = (v, hosts) => {
   if (v == null || v === '') return null
   let u

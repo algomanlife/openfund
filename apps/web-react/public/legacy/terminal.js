@@ -553,11 +553,17 @@ function mktTabsRender(){
 }
 function mktTabsApply(tab){
   setChartTab('chart');
-  if (tab.symbol !== S.marketId && board.meta.has(tab.symbol)) selectMarket(tab.symbol);
+  /* selectMarket syncs the active tab, and the chart still has the previous
+     tab's timeframe then: the sync waits until this tab's own is applied */
+  mktTabs.applying = true;
+  try { if (tab.symbol !== S.marketId && board.meta.has(tab.symbol)) selectMarket(tab.symbol); }
+  finally { mktTabs.applying = false; }
   if (String(tab.tf) !== String(chartTimeframe())) { try { vc && vc.setTimeframe(tab.tf); } catch(e){} }
 }
 function mktTabsActivate(i){
   if (!mktTabs.list[i]) return;
+  /* a timeframe chosen a moment ago may still be loading: keep it on its tab */
+  if (vc) mktTabsSync();
   mktTabs.active = i; mktTabsSave(); mktTabsRender(); mktTabsApply(mktTabs.list[i]);
 }
 function mktTabsAdd(){
@@ -580,7 +586,7 @@ function mktTabsClose(i){
 /* the active tab follows the market and timeframe the terminal shows */
 function mktTabsSync(){
   const tab = mktTabs.list[mktTabs.active];
-  if (!tab) return;
+  if (!tab || mktTabs.applying) return;
   const tf = String(chartTimeframe());
   if (tab.symbol === S.marketId && tab.tf === tf) return;
   tab.symbol = S.marketId; tab.tf = tf;
@@ -2729,7 +2735,7 @@ function renderBottom(){
     const d = Number(m.pricePrecision);
     return `<tr>
       <td>${iconHTML(f.market)} <b>${esc(m.symbol)}</b></td>
-      <td class="side-${f.side === 'long' || f.side === 'buy' ? 'l' : 's'}">${f.side === 'buy' ? 'بای' : f.side === 'sell' ? 'سل' : t(f.side === 'long' ? 'rv.side.long' : 'rv.side.short')}</td>
+      <td class="side-${f.side === 'long' || f.side === 'buy' ? 'l' : 's'}">${t({ buy: 'share.buy', sell: 'share.sell', long: 'rv.side.long' }[f.side] || 'rv.side.short')}</td>
       <td class="r num">${fmt.num(f.size, Number(m.sizePrecision) || 2)}</td>
       <td class="r num">${fmt.price(f.price, d)}</td>
       <td class="r num">${fmt.usd(f.fee)}</td>

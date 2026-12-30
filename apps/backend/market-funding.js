@@ -18,7 +18,8 @@ import { Router } from 'express'
 import { propLeverageCategory, propMaxLeverage, PROP_LEVERAGE_POLICY } from './prop-leverage.js'
 
 const API = 'https://api.gains.trade/v1/arbitrum'
-const SYMBOL = /^[A-Za-z0-9][A-Za-z0-9.]{0,15}\/[A-Za-z0-9][A-Za-z0-9.]{0,15}$/
+/* `_` is part of real symbols: GOOGL_1/USD */
+const SYMBOL = /^[A-Za-z0-9][A-Za-z0-9._]{0,15}\/[A-Za-z0-9][A-Za-z0-9._]{0,15}$/
 const DECIMAL = /^-?\d{1,30}(\.\d{1,40})?(e-?\d{1,3})?$/i
 export const FUNDING_RANGES = { '1d': 86_400_000, '1w': 7 * 86_400_000, '1m': 30 * 86_400_000, '3m': 90 * 86_400_000 }
 export const FUNDING_INTERVALS = { '1h': 3_600_000, '4h': 4 * 3_600_000, '1d': 86_400_000 }

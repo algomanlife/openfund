@@ -610,6 +610,9 @@ html[data-theme="light"] :is(.topnav,.dlg,.notif-panel,.market-dropdown){backgro
   transition:opacity .3s,transform .3s;white-space:nowrap;font-weight:500;
 }
 .chart-brand:hover small{opacity:1;transform:none}
+/* Vela's required attribution (vendor/vela/NOTICE): always visible, never on hover only */
+.chart-brand .vela-credit{font-size:11px;font-weight:500;line-height:1.4;color:#B7C8BD;margin-left:8px;white-space:nowrap;text-decoration:none;letter-spacing:0}
+.chart-brand .vela-credit:is(:hover,:focus-visible){text-decoration:underline}
 .vela-bb-credit{
   position:absolute;left:56px;bottom:8px;z-index:7;
   font-size:8.5px;color:#9FB4A8;text-decoration:none;letter-spacing:.3px;
@@ -673,7 +676,7 @@ html[data-theme="light"] .rk-btn.rk-net,html[data-theme="light"] .rk-btn.rk-acct
 .chart-host .chart-msg button{pointer-events:auto}
 
 /* Native light surfaces retain readable labels, disclosures and overlays. */
-html[data-theme="light"] :is(.field>span,.field .lbl-row,.stat dt,.icon-btn,.chart-brand,.chart-brand .brand-word,.chart-brand .brand-tag,.vela-bb-credit){color:var(--body)}
+html[data-theme="light"] :is(.field>span,.field .lbl-row,.stat dt,.icon-btn,.chart-brand,.chart-brand .vela-credit,.chart-brand .brand-word,.chart-brand .brand-tag,.vela-bb-credit){color:var(--body)}
 html[data-theme="light"] :is(.bk-row,.bt-table tbody tr):hover{background:var(--mint-bg)}
 html[data-theme="light"] .submit{background:var(--mint);color:#fff;border-color:var(--mint)}
 html[data-theme="light"] .submit:hover{background:#096b44}
