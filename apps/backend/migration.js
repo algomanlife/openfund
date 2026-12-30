@@ -392,8 +392,12 @@ export function migrationAdminRoutes({ pool, storage, audit }) {
     res.set('Cache-Control', 'no-store').json({ firms: (await pool.query(`SELECT ${FIRM_COLUMNS} FROM migration_firms ORDER BY sort, name`)).rows, settings: await migrationSettings(pool) })
   }))
 
-  router.post('/firms', wrap(async (req, res) => {
-    const actor = adminActor(req), reason = reasonOf(req.body?.reason)
+  /* `/firms` adds a firm (or updates the one of that name); `/firms/:id` edits
+     one firm, name included. In an edit a field that is not sent stays as it is
+     and an empty one is cleared. */
+  router.post(['/firms', '/firms/:id'], wrap(async (req, res) => {
+    const actor = adminActor(req), reason = reasonOf(req.body?.reason), id = req.params.id
+    if (id !== undefined && !uuid.test(id)) throw fail(404, 'firm_not_found')
     const name = typeof req.body?.name === 'string' ? req.body.name.trim() : ''
     if (name.length < 2 || name.length > 60 || /[<>]/.test(name)) throw fail(400, 'invalid_name')
     const status = req.body?.status === 'inactive' ? 'inactive' : 'active'
@@ -402,6 +406,17 @@ export function migrationAdminRoutes({ pool, storage, audit }) {
       try { const u = new URL(String(req.body.websiteUrl)); if (u.protocol !== 'https:' || u.username || u.password || u.href.length > 200) throw 0; site = u.origin + (u.pathname === '/' ? '' : u.pathname) } catch { throw fail(400, 'invalid_url') }
     }
     const programs = textList(req.body?.programTypes), evidence = textList(req.body?.evidenceTypes)
+    if (id !== undefined) {
+      const { rows: [f] } = await pool.query(`UPDATE migration_firms SET name=$2, status=coalesce($3, status),
+          website_url=CASE WHEN $4 THEN $5 ELSE website_url END,
+          program_types=coalesce($6::jsonb, program_types), evidence_types=coalesce($7::jsonb, evidence_types)
+        WHERE id=$1 RETURNING ${FIRM_COLUMNS}`, [id, name, req.body?.status === undefined ? null : status, req.body?.websiteUrl !== undefined, site,
+        programs && JSON.stringify(programs), evidence && JSON.stringify(evidence)])
+        .catch(e => { throw e.code === '23505' ? fail(409, 'firm_name_in_use') : e })
+      if (!f) throw fail(404, 'firm_not_found')
+      await audit?.('migration_firm_saved', null, req, { actor, reason, firmId: id, name, status: f.status, websiteUrl: f.website_url, programTypes: f.program_types, evidenceTypes: f.evidence_types })
+      return res.json({ ok: true, firm: f })
+    }
     const { rows: [f] } = await pool.query(`INSERT INTO migration_firms (name, status, sort, website_url, program_types, evidence_types)
       VALUES ($1,$2,(SELECT coalesce(max(sort),0)+1 FROM migration_firms),$3,coalesce($4::jsonb,'[]'),coalesce($5::jsonb,'[]'))
       ON CONFLICT (name) DO UPDATE SET status=EXCLUDED.status, website_url=coalesce($3, migration_firms.website_url),

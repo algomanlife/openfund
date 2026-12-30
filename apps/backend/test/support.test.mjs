@@ -5,9 +5,10 @@
  */
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
 import express from 'express'
 import pg from 'pg'
-import { supportRoutes, supportAdminRoutes, validateSubmission, newReference, MIN_FILL_MS, PUBLIC_THREAD_BUDGET, readSupportThread } from '../support.js'
+import { supportRoutes, supportInboxRoutes, supportAdminRoutes, validateSubmission, newReference, MIN_FILL_MS, PUBLIC_THREAD_BUDGET, readSupportThread } from '../support.js'
 import { configureRateLimitStore } from '../rate-limit-store.js'
 
 if (!/test|audit|_ci/.test(process.env.DATABASE_URL || '')) throw new Error('Use an isolated test DATABASE_URL')
@@ -188,6 +189,38 @@ test('SP public read traverses every trader-projected page without changing read
   assert.deepEqual(r.data.messages.slice(1), events.map(({ role, message, at }) => ({ role, message, at })))
   const row = (await pool.query('SELECT trader_read_count, operator_read_count FROM support_messages WHERE reference=$1', [reference])).rows[0]
   assert.deepEqual(row, { trader_read_count: 3, operator_read_count: 4 })
+})
+
+test('a trader reply returns the message to the operators queue (#647)', async () => {
+  const { rows: [u] } = await pool.query('INSERT INTO openfund_users (wallet_address) VALUES ($1) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])
+  const app = express()
+  app.use(express.json())
+  app.use(supportInboxRoutes({ pool, requireAuth: (req, _res, next) => { req.user = { user_id: u.id }; next() } }))
+  const inbox = app.listen(0)
+  try {
+    const { data: { reference } } = await call('POST', '/support/messages', { body: form({ subject: 'Queue signal' }) })
+    await pool.query('UPDATE support_messages SET user_id=$2 WHERE reference=$1', [reference, u.id])
+    const queued = async () => {
+      const { data } = await call('GET', '/admin/support/messages?awaiting=operator&limit=200', { admin: true })
+      return data.messages.find(m => m.reference === reference)?.awaitingOperator ?? false
+    }
+    const move = status => call('POST', `/admin/support/messages/${reference}`, { admin: true, body: { status } })
+    const answer = () => call('POST', `/admin/support/messages/${reference}/thread`, { admin: true, body: { message: 'Please send the hash.' } })
+    const reply = async () => (await fetch(`http://127.0.0.1:${inbox.address().port}/support/inbox/${reference}/thread`, { method: 'POST',
+      headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: 'Here it is.' }) })).json()
+    assert.equal(await queued(), true, 'new')
+    for (const status of ['waiting_customer', 'resolved']) {
+      await answer(); await move(status)
+      assert.equal(await queued(), false, `answered: ${status}`)
+      assert.equal((await reply()).status, 'in_progress')
+      assert.equal(await queued(), true, `the trader replied after ${status}`)
+    }
+    await answer()
+    assert.equal(await queued(), false, 'the answer clears the signal')
+    const { data } = await call('GET', `/admin/support/messages/${reference}`, { admin: true })
+    assert.ok(data.events.some(e => e.from_status === 'resolved' && e.to_status === 'in_progress' && e.actor === `user:${u.id}`))
+    assert.equal((await call('GET', '/admin/support/messages?awaiting=nobody', { admin: true })).status, 400)
+  } finally { await new Promise(resolve => inbox.close(resolve)) }
 })
 
 test('SP unknown and malformed references have identical 404 bodies and database lookup shape', async () => {

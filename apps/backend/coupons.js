@@ -27,6 +27,7 @@ import { limiter } from './rate-limit-store.js'
 import { adminAuth } from './admin.js'
 import { mountControlledChallenges } from './controlled-challenges.js'
 import { cents, isPlainDecimal } from './economy-math.js'
+import { textField } from './text-field.js'
 
 const fail = (status, error) => Object.assign(new Error(error), { status })
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next)
@@ -101,11 +102,7 @@ export function couponAdminRoutes({ pool }) {
   router.use(adminAuth)
   mountControlledChallenges(router, pool)
 
-  const str = (v, max, required = false) => {
-    if (v == null || v === '') { if (required) throw fail(400, 'missing_field'); return null }
-    if (typeof v !== 'string' || v.length > max) throw fail(400, 'invalid_field')
-    return v.trim()
-  }
+  const str = textField
   const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
   const whenAt = v => {
     if (v == null || v === '') return null

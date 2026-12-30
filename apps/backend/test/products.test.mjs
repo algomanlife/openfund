@@ -141,6 +141,14 @@ ok(
     (x) => x.id === order.data.order.id,
   ),
 );
+{
+  /* the Orders tab filters by side (#655) */
+  const { side } = (await get("/products/prop/orders")).data.orders.find((x) => x.id === order.data.order.id);
+  const listed = async (s) => (await get("/products/prop/orders?side=" + s)).data;
+  const same = await listed(side), opposite = await listed(side === "long" ? "short" : "long");
+  ok("orders filtered by side", same.orders.some((x) => x.id === order.data.order.id) && same.orders.every((x) => x.side === side) &&
+    opposite.orders.every((x) => x.side !== side) && !opposite.orders.some((x) => x.id === order.data.order.id));
+}
 ok(
   "cross-user details hidden",
   (await get("/products/prop/trades/" + tradeId, b.cookie)).status === 404,

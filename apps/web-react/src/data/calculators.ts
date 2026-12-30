@@ -343,10 +343,13 @@ export function riskReward(values: ToolInput, lang = 'en'): ToolOutcome {
   const rewardPerUnit = Math.abs((target as number) - (entry as number))
   if (riskPerUnit === 0) return { ok: false, errors: [{ field: 'stop', code: 'order' }] }
   if (rewardPerUnit === 0) return { ok: false, errors: [{ field: 'target', code: 'order' }] }
-  const sidesOk = sign > 0
-    ? (stop as number) < (entry as number) && (target as number) > (entry as number)
-    : (stop as number) > (entry as number) && (target as number) < (entry as number)
-  if (!sidesOk) return { ok: false, errors: [{ field: sign > 0 ? 'stop' : 'target', code: 'order' }] }
+  /* the stop belongs on the losing side of the entry and the target on the
+     winning side: each one that is not gets its own error */
+  const misplaced = [
+    ...(((entry as number) - (stop as number)) * sign < 0 ? ['stop'] : []),
+    ...(((target as number) - (entry as number)) * sign < 0 ? ['target'] : []),
+  ]
+  if (misplaced.length) return { ok: false, errors: misplaced.map(field => ({ field, code: 'order' as const })) }
 
   const feePerUnit = (entry as number) * (feePct / PCT)
   const rr = rewardPerUnit / riskPerUnit

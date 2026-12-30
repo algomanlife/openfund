@@ -65,8 +65,12 @@ export function pickRecord(locale: AppLocale, value: { fa?: string; en?: string 
   return pick(locale, source?.fa ?? value.fa ?? value.en ?? '', source?.en ?? value.en ?? value.fa ?? '')
 }
 
-/** Current UI locale as published by the shells on `window.ofLang`. */
+/** Current UI locale: the address names it on every page. `window.ofLang` is only
+ *  the fallback, because on /challenges it holds the engine language, which is
+ *  English for six of the locales. */
 export function currentLocale(): AppLocale {
+  const routed = typeof window !== 'undefined' ? window.location?.pathname.split('/')[1] : undefined
+  if (isLocale(routed)) return routed
   const published = typeof window !== 'undefined' ? (window as Window & { ofLang?: string }).ofLang : undefined
   return isLocale(published) ? published : storedLocale()
 }

@@ -75,7 +75,7 @@ import { paymentAdminRoutes } from './payments-admin.js'
 import { governanceRoutes } from './governance-routes.js'
 import { partnerRoutes, partnerAdminRoutes, attributeAmbassador } from './partners.js'
 import { economyRoutes, economyAdminRoutes } from './economy.js'
-import { liveRoutes, liveAdminRoutes, liveConfig, processSettlements, settlementAdapter } from './live-funding.js'
+import { liveRoutes, liveAdminRoutes, liveConfig, expireSubmittedTrades, processSettlements, settlementAdapter } from './live-funding.js'
 import { treasuryConfig, Treasury, TreasuryNetworks, treasuryNetworksConfig } from './treasury.js'
 import { createTradingStreamHub } from './trading-stream.js'
 import { regionConfig, hasRole, assertDatabaseRegion, httpRoleGate, statusBody, runtimeAdminRoutes, MODE } from './region.js'
@@ -1260,6 +1260,7 @@ tournamentTimer?.unref()
 const fundingSampleTimer = setInterval(() => { sampleFunding(pool, marketData).catch(e => console.error('[funding] sample', e.message)) }, 300_000)
 fundingSampleTimer.unref()
 const settlementTimer = hasRole(region, 'settlement') ? setInterval(() => {
+  expireSubmittedTrades(pool).catch(e => console.error('[live] submitted trades', e.message))
   const adapter = settlementAdapter(live.settlement)
   if (adapter) processSettlements(pool, adapter).catch(e => console.error('[settlements]', e.message))
 }, 60_000) : null

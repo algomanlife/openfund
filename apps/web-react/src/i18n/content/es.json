@@ -5957,6 +5957,8 @@
   "The live tape does not cover this symbol. Choose another symbol.": "La cinta en vivo no cubre este símbolo. Elige otro.",
   "The profit column “${column}” is treated as already net of fees.": "La columna de ganancia «${column}» se considera ya neta de comisiones.",
   "The tournament has started and your account is ready.": "El torneo ha comenzado y tu cuenta está lista.",
+  "In the fee column, negative amounts are counted as costs and positive amounts as money received.": "En la columna de comisiones, los importes negativos cuentan como costes y los positivos como dinero recibido.",
+  "In the fee column, positive amounts are counted as costs and negative amounts as money received.": "En la columna de comisiones, los importes positivos cuentan como costes y los negativos como dinero recibido.",
   "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Faltan fechas de operaciones o son ambiguas, así que la caída y las rachas siguen el orden del archivo.",
   "Trading is closed; the history stays available.": "La operativa está cerrada; el historial sigue disponible.",
   "View tournament": "Ver torneo",

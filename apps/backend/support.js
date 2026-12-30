@@ -225,12 +225,24 @@ export function readSupportThread(m, isOperator, before = Number.MAX_SAFE_INTEGE
     })) }
 }
 
+/* SQL: this message waits for an operator — it is new, or the last word in an
+   open thread is the trader's */
+const AWAITING_OPERATOR = `(status='new' OR (status IN ('in_progress','waiting_customer') AND thread_events->-1->>'role'='trader'))`
+
+/** Appends one entry. A trader's reply also returns an answered or resolved
+ *  message to the operators' queue. */
 async function appendSupportThread(client, m, { role, actor, message }) {
   const events = m.thread_events || []
   if (m.status === 'closed') throw fail(409, 'message_closed')
   if (events.length >= THREAD_CAPACITY) throw fail(409, 'thread_capacity_reached')
   events.push({ role, actor, message, at: new Date().toISOString() })
-  await client.query(`UPDATE support_messages SET thread_events=$2, updated_at=now() WHERE id=$1`, [m.id, JSON.stringify(events)])
+  const status = role === 'trader' && ['waiting_customer', 'resolved'].includes(m.status) ? 'in_progress' : m.status
+  await client.query(`UPDATE support_messages SET thread_events=$2, status=$3, updated_at=now() WHERE id=$1`, [m.id, JSON.stringify(events), status])
+  if (status !== m.status) {
+    await client.query(`INSERT INTO support_message_events (message_id, actor, from_status, to_status, detail) VALUES ($1,$2,$3,$4,$5)`,
+      [m.id, actor, m.status, status, JSON.stringify({ thread: 'trader_reply' })])
+    m.status = status
+  }
   return events
 }
 
@@ -290,7 +302,7 @@ export function supportInboxRoutes({ pool, requireAuth, limit = () => (req, res,
 const view = r => ({
   reference: r.reference, fullName: r.full_name, email: r.email, department: r.department, subject: r.subject,
   message: r.message, orderRef: r.order_ref, challengeRef: r.challenge_ref, locale: r.locale, status: r.status,
-  internalNotes: r.internal_notes, assignedTo: r.assigned_to, createdAt: r.created_at, updatedAt: r.updated_at,
+  awaitingOperator: r.awaiting_operator, internalNotes: r.internal_notes, assignedTo: r.assigned_to, createdAt: r.created_at, updatedAt: r.updated_at,
 })
 
 /** Operator queue (service token + named actor). */
@@ -308,6 +320,10 @@ export function supportAdminRoutes({ pool }) {
       if (!DEPARTMENTS.includes(req.query.department)) throw fail(400, 'invalid_department')
       params.push(req.query.department); where.push(`department = $${params.length}`)
     }
+    if (req.query.awaiting !== undefined) {
+      if (req.query.awaiting !== 'operator') throw fail(400, 'invalid_filter')
+      where.push(AWAITING_OPERATOR)
+    }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : ''
     const total = (await pool.query(`SELECT count(*)::int c FROM support_messages ${clause}`, params)).rows[0].c
     if (req.query.before !== undefined) {
@@ -318,7 +334,7 @@ export function supportAdminRoutes({ pool }) {
     const page = where.length ? `WHERE ${where.join(' AND ')}` : ''
     params.push(limit + 1, offset)
     const { rows } = await pool.query(
-      `SELECT * FROM support_messages ${page} ORDER BY created_at DESC, reference DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params)
+      `SELECT *, ${AWAITING_OPERATOR} AS awaiting_operator FROM support_messages ${page} ORDER BY created_at DESC, reference DESC LIMIT $${params.length - 1} OFFSET $${params.length}`, params)
     res.set('Cache-Control', 'no-store').json({
       total, messages: rows.slice(0, limit).map(view), nextBefore: limit && rows.length > limit ? rows[limit - 1].reference : null,
     })

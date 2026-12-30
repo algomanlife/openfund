@@ -54,7 +54,7 @@ const routes = {
   coupons: ['/admin/coupons', 'coupons', []],
   couponPlans: ['/admin/coupons/plans', 'plans', []],
   controlled: ['/admin/coupons/controlled', 'controlledTests', []],
-  support: ['/admin/support/messages', 'messages', ['status', 'department', 'offset']],
+  support: ['/admin/support/messages', 'messages', ['status', 'department', 'awaiting', 'offset']],
   partners: ['/admin/partners/applications', 'applications', ['role', 'status']],
   commissions: ['/admin/partners/commissions', 'ambassadors', []],
   finance: ['/admin/economy/position'],
@@ -112,6 +112,8 @@ const textOf = (value, max, required = true) => {
   if (typeof value !== 'string' || value.length > max || !value.trim()) throw fail(400, 'invalid_request')
   return value.trim()
 }
+/** undefined = not sent (keep), '' = cleared */
+const optionalText = (value, max) => value === undefined ? undefined : textOf(value, max, false) ?? ''
 const moneyOf = value => {
   const n = Number(value)
   if (!Number.isFinite(n) || n <= 0 || n > 1e12) throw fail(400, 'invalid_request')
@@ -343,8 +345,8 @@ const operations = {
       ? (uuid.test(record) ? [`/admin/migration/firms/${record}/logo`, body.action === 'removeLogo' ? { remove: true, reason: textOf(body.reason, 1000) }
         : { contentType: textOf(body.contentType, 20), dataBase64: textOf(body.dataBase64, 280_000), reason: textOf(body.reason, 1000) }] : (() => { throw fail(400, 'invalid_request') })())
       : body.action === 'save'
-      ? ['/admin/migration/firms', { name: textOf(body.name, 60), status: body.status === 'inactive' ? 'inactive' : 'active', websiteUrl: textOf(body.websiteUrl, 200, false),
-          programTypes: textOf(body.programTypes, 600, false), evidenceTypes: textOf(body.evidenceTypes, 600, false), reason: textOf(body.reason, 1000) }]
+      ? [record === 'new' ? '/admin/migration/firms' : `/admin/migration/firms/${record}`, { name: textOf(body.name, 60), status: body.status === 'inactive' ? 'inactive' : 'active',
+          websiteUrl: optionalText(body.websiteUrl, 200), programTypes: optionalText(body.programTypes, 600), evidenceTypes: optionalText(body.evidenceTypes, 600), reason: textOf(body.reason, 1000) }]
       : ['/admin/migration/settings', { minPayouts: body.minPayouts, windowMonths: body.windowMonths, retentionDays: body.retentionDays, passExpiresDays: body.passExpiresDays,
           plans: Array.isArray(body.plans) ? body.plans : undefined, reason: textOf(body.reason, 1000) }],
   },

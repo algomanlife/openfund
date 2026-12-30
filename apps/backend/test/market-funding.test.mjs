@@ -55,6 +55,11 @@ test('inputs: symbols, ranges and intervals are validated; funding blocks must b
   assert.deepEqual(rangeAvailability(clock - 8 * day, clock), { '1d': true, '1w': true, '1m': false, '3m': false })
 })
 
+test('a stock market with an underscore in its symbol is a market (#643)', () => {
+  assert.equal(marketSymbol('GOOGL_1-USD'), 'GOOGL_1/USD')
+  assert.throws(() => marketSymbol('_1-USD'), /unknown_market/)
+})
+
 test('current funding and details come only from the documented Gains endpoints', async () => {
   const f = await call('/markets/BTC-USD/funding')
   assert.equal(f.status, 200)

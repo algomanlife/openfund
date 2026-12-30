@@ -28,6 +28,7 @@ const ratio = (a, b) => (D(b).gt(0) ? D(a).div(b).toDecimalPlaces(4).toNumber() 
 const EXPENSE_CATEGORIES = ['render_infrastructure', 'database', 'cms', 'market_data', 'operational_services', 'marketing', 'ambassador_commissions', 'salaries_administration', 'bug_bounty', 'other']
 
 import { computeFinancialPosition } from './financial-position.js'
+import { textField } from './text-field.js'
 export { financialInputs, computeFinancialPosition } from './financial-position.js'
 
 /* The one definition of a funded account for reports: an Instant account, or
@@ -206,7 +207,7 @@ export function economyAdminRoutes({ pool, treasury, onChange = () => {} }) {
   const router = Router()
   router.use(adminAuth)
   const money = v => usd(parseMoney(v))
-  const text = (v, max, req = true) => { if (v == null || v === '') { if (req) throw fail(400, 'missing_field'); return null } if (typeof v !== 'string' || v.length > max) throw fail(400, 'invalid_field'); return v.trim() }
+  const text = (v, max, req = true) => textField(v, max, req)
   const date = (v, req = true) => { if (v == null || v === '') { if (req) throw fail(400, 'missing_date'); return null } if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw fail(400, 'invalid_date'); return v }
   const done = (res, body) => { onChange(); res.json(body) }
 

@@ -10,6 +10,9 @@ export function warningText(w: JournalWarning, locale: Locale): string {
   switch (w.code) {
     case 'net_assumed': return pickFormat(locale, 'ستون سود «${column}» پس از کسر کارمزد فرض شده است.', 'The profit column “${column}” is treated as already net of fees.', { column: w.column })
     case 'row_skipped': return pickFormat(locale, 'سطر ${row}: مقدار سود قابل‌استفاده ندارد.', 'Row ${row}: no usable profit value.', { row: number(w.row, locale) })
+    case 'fee_sign': return w.costs === 'negative'
+      ? pick(locale, 'در ستون کارمزد، مقدار منفی هزینه و مقدار مثبت دریافتی حساب شده است.', 'In the fee column, negative amounts are counted as costs and positive amounts as money received.')
+      : pick(locale, 'در ستون کارمزد، مقدار مثبت هزینه و مقدار منفی دریافتی حساب شده است.', 'In the fee column, positive amounts are counted as costs and negative amounts as money received.')
     case 'file_order': return pick(locale, 'تاریخ معاملات ناقص یا مبهم است؛ افت و رشته‌ها به ترتیب سطرهای فایل حساب شده‌اند.', 'Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.')
   }
 }

@@ -18,6 +18,7 @@ export interface JournalRow {
   qty: number | null
   entry: number | null
   exit: number | null
+  /** cost of the trade; negative = money received */
   fees: number | null
   pnl: number
   derived: boolean
@@ -59,6 +60,7 @@ export interface JournalDay {
 export type JournalWarning =
   | { code: 'net_assumed'; column: string }
   | { code: 'row_skipped'; row: number }
+  | { code: 'fee_sign'; costs: 'negative' | 'positive' }
   | { code: 'file_order' }
 
 export type JournalReport =
@@ -83,7 +85,13 @@ export function detectDelimiter(sample: string): string {
 
 /** RFC-4180 style split: quoted fields, escaped quotes, embedded separators and newlines */
 export function parseCsvRows(text: string, delimiter = ','): string[][] {
-  const rows: string[][] = []
+  return parseCsvLines(text, delimiter).map(row => row.cells)
+}
+
+/** The rows that hold something, each with the line of the file it starts on */
+function parseCsvLines(text: string, delimiter: string): Array<{ cells: string[]; line: number }> {
+  const rows: Array<{ cells: string[]; line: number }> = []
+  let line = 1, startedAt = 1
   let field = ''
   let row: string[] = []
   let quoted = false
@@ -91,6 +99,7 @@ export function parseCsvRows(text: string, delimiter = ','): string[][] {
 
   for (let i = 0; i < source.length; i++) {
     const ch = source[i]
+    if (ch === '\n') line++
     if (quoted) {
       if (ch === '"') {
         if (source[i + 1] === '"') { field += '"'; i++ } else quoted = false
@@ -99,12 +108,12 @@ export function parseCsvRows(text: string, delimiter = ','): string[][] {
     }
     if (ch === '"') { quoted = true; continue }
     if (ch === delimiter) { row.push(field); field = ''; continue }
-    if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue }
+    if (ch === '\n') { row.push(field); rows.push({ cells: row, line: startedAt }); startedAt = line; row = []; field = ''; continue }
     if (ch === '\r') continue
     field += ch
   }
-  if (field.length || row.length) { row.push(field); rows.push(row) }
-  return rows.filter(r => r.some(cell => cell.trim().length))
+  if (field.length || row.length) { row.push(field); rows.push({ cells: row, line: startedAt }) }
+  return rows.filter(r => r.cells.some(cell => cell.trim().length))
 }
 
 const SYNOMS: Record<string, string[]> = {
@@ -182,7 +191,9 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   if (!trimmed) return { ok: false, errors: [{ field: 'csv', code: 'required' }] }
 
   const delimiter = detectDelimiter(trimmed)
-  const rows = parseCsvRows(trimmed, delimiter)
+  /* blank lines above the header count too: a warning names the line of the file */
+  const lines = parseCsvLines(text.trimEnd(), delimiter)
+  const rows = lines.map(row => row.cells)
   if (!rows.length) return { ok: false, errors: [{ field: 'csv', code: 'empty' }] }
 
   let columns = mapColumns(rows[0])
@@ -211,6 +222,15 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
   const european = rows.slice(start).some(cells => numeric.some(c => EUROPEAN.test((cells[c] || '').replace(/[$€%\s()]/g, '').replace(/^[-−]|[-−]$/g, ''))))
   const number = (cell: string | undefined) => parseSignedNumber(cell, european)
 
+  /* Exports disagree on the sign of a fee. The column decides: mostly negative
+     amounts are costs, otherwise positive ones are. The other sign is money
+     received (a rebate, or funding), and it raises the profit. */
+  const feeCells = rows.slice(start).map(cells => number(cells[columns.fees]) ?? 0)
+  const negativeFees = feeCells.filter(n => n < 0).length
+  const costsAreNegative = negativeFees > feeCells.filter(n => n > 0).length
+  const costOf = (fee: number) => fee === 0 ? 0 : costsAreNegative ? -fee : fee
+  let feesApplied = false
+
   for (let i = start; i < rows.length; i++) {
     const cells = rows[i]
     const rawPnl = number(cells[columns.pnl])
@@ -226,9 +246,9 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
     if (pnl === null && side && entry !== null && exit !== null && qty !== null) {
       pnl = (side === 'short' ? entry - exit : exit - entry) * qty
       derived = true
-      if (fees !== null) pnl -= Math.abs(fees)
+      if (fees !== null) { pnl -= costOf(fees); feesApplied = true }
     } else if (pnl !== null && fees !== null) {
-      if (profitIsGross) pnl -= Math.abs(fees)
+      if (profitIsGross) { pnl -= costOf(fees); feesApplied = true }
       else if (!assumedNet) {
         assumedNet = true
         warnings.push({ code: 'net_assumed', column: (rows[start - 1] || [])[columns.pnl] || '' })
@@ -237,21 +257,22 @@ export function analyzeJournal(text: string, startingCapital = 0): JournalReport
 
     if (pnl === null) {
       skipped++
-      if (warnings.length < 8) warnings.push({ code: 'row_skipped', row: i + 1 })
+      if (warnings.length < 8) warnings.push({ code: 'row_skipped', row: lines[i].line })
       continue
     }
     parsed.push({
-      index: i + 1,
+      index: lines[i].line,
       date: (cells[columns.date] || '').trim() || null,
       symbol: (cells[columns.symbol] || '').trim() || null,
       side, qty, entry, exit,
-      fees: fees === null ? null : Math.abs(fees),
+      fees: fees === null ? null : costOf(fees),
       pnl,
       derived,
     })
   }
 
   if (!parsed.length) return { ok: false, errors: [{ field: 'csv', code: 'empty' }] }
+  if (feesApplied && negativeFees) warnings.push({ code: 'fee_sign', costs: costsAreNegative ? 'negative' : 'positive' })
   if (parsed.length > 1 && !chronological(parsed)) warnings.push({ code: 'file_order' })
   const metrics = summarize(parsed, startingCapital)
   metrics.skipped = skipped

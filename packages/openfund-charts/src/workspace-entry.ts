@@ -16,7 +16,7 @@ const importResolver = createLibraryResolver({
   'openfund/sdk/1': sdk,
 });
 
-// The host displays the equivalent linked NOTICE attribution in terminal status.
+// vela-bridge.js shows the equivalent linked NOTICE attribution on the chart (.vela-credit).
 registerRendererDefaults({ attribution: false });
 /* The Vela chart UI is English-only and LTR in every Openfund locale: no
    other Vela locale is registered, so no translated (or right-to-left)

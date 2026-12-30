@@ -13,7 +13,7 @@ import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import pg from 'pg'
 import express from 'express'
-import { liveRoutes, liveAdminRoutes, liveConfig, liveEligibility, finalizeTrade, processSettlements, settlementAdapter } from '../live-funding.js'
+import { liveRoutes, liveAdminRoutes, liveConfig, liveEligibility, finalizeTrade, expireSubmittedTrades, processSettlements, settlementAdapter } from '../live-funding.js'
 
 const url = process.env.DATABASE_URL || ''
 const isolated = /(?:^|[_-])(test|audit|ci)(?:$|[_-])/.test(url.split('/').pop() || '')
@@ -132,6 +132,24 @@ test('risk-checked orders, idempotent submission', { skip: !pool }, async () => 
   const dup = await http('POST', '/live/orders', { market: 'BTC/USD', side: 'long', collateralUsd: '1000', leverage: 5, idempotencyKey: 'order-long-1' }, { user: ctx.trader })
   assert.equal(dup.data.duplicate, true)
   ctx.trade = o.data.trade.id
+})
+
+test('a submission lost in a restart goes to reconciliation and can be resolved (#654)', { skip: !pool }, async () => {
+  const { rows: [{ allocation_id: allocation }] } = await pool.query('SELECT allocation_id FROM live_trades WHERE id=$1', [ctx.trade])
+  const submitted = async age => (await pool.query(`INSERT INTO live_trades (allocation_id, trader_user_id, adapter, idempotency_key, market, side, collateral_usd, leverage, created_at)
+    VALUES ($1,$2,'sandbox',$3,'BTC/USD','long',100,2,now()-$4::interval) RETURNING id`, [allocation, ctx.trader, crypto.randomUUID(), age])).rows[0].id
+  const fresh = await submitted('1 minute'), lost = await submitted('11 minutes')
+  assert.deepEqual(await expireSubmittedTrades(pool), [lost])
+  const state = async id => (await pool.query('SELECT status, reject_reason FROM live_trades WHERE id=$1', [id])).rows[0]
+  assert.deepEqual(await state(lost), { status: 'reconcile_required', reject_reason: 'submission_timeout' })
+  assert.equal((await state(fresh)).status, 'submitted', 'an answer may still arrive')
+  assert.equal((await pool.query(`SELECT count(*)::int c FROM live_trade_events WHERE live_trade_id=$1 AND kind='reconcile_required'`, [lost])).rows[0].c, 1)
+  const resolve = id => http('POST', `/admin/live/trades/${id}/reconcile`, { outcome: 'not_executed' }, { admin: true })
+  assert.equal((await resolve(lost)).data.trade.status, 'failed')
+  assert.equal((await resolve(fresh)).status, 409)
+  /* the operator does not have to wait for the background pass */
+  await pool.query(`UPDATE live_trades SET created_at=now()-interval '1 hour' WHERE id=$1`, [fresh])
+  assert.equal((await resolve(fresh)).data.trade.status, 'failed')
 })
 
 test('close: net PnL split 70/10/20 and settled exactly once', { skip: !pool }, async () => {

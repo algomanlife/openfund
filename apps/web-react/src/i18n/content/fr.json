@@ -5957,6 +5957,8 @@
   "The live tape does not cover this symbol. Choose another symbol.": "Le flux des transactions ne couvre pas ce symbole. Choisissez-en un autre.",
   "The profit column “${column}” is treated as already net of fees.": "La colonne de profit « ${column} » est considérée comme déjà nette de frais.",
   "The tournament has started and your account is ready.": "Le tournoi a commencé et votre compte est prêt.",
+  "In the fee column, negative amounts are counted as costs and positive amounts as money received.": "Dans la colonne des frais, les montants négatifs comptent comme des coûts et les montants positifs comme des sommes reçues.",
+  "In the fee column, positive amounts are counted as costs and negative amounts as money received.": "Dans la colonne des frais, les montants positifs comptent comme des coûts et les montants négatifs comme des sommes reçues.",
   "Trade dates are missing or ambiguous, so drawdown and streaks follow the order of the file.": "Les dates des trades sont absentes ou ambiguës ; le drawdown et les séries suivent donc l’ordre du fichier.",
   "Trading is closed; the history stays available.": "Le trading est fermé ; l’historique reste disponible.",
   "View tournament": "Voir le tournoi",
