@@ -42,7 +42,7 @@ Every other production package declares a common permissive license (MIT, ISC, A
 | `@walletconnect/utils` | 2.23.7 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/utils` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `pinets` | 0.13.2 | AGPL-3.0-only |
-| `ua-parser-js` | 2.0.10 | AGPL-3.0-or-later |
+| `ua-parser-js` | 2.0.11 | AGPL-3.0-or-later |
 | `webextension-polyfill` | 0.10.0 | MPL-2.0 |
 
 ## Backend API (server-side, not distributed): `apps/backend`
