@@ -134,7 +134,8 @@ manifest or embedded font metadata, not inferred from neighbours.
 | MIT / ISC / BSD / Apache npm packages | Bundles | Keep copyright and license notices (license comments retained by the build) |
 | Gains SDK, journal-core (MIT) | Vendored | Keep notices |
 | Openfund Protocol (GPL-2.0, files mostly GPL-2.0-or-later, 4 `UNLICENSED`) | Dormant, not built or shipped | GPL terms only if distributed |
-| MPL-2.0 (`@ethereumjs/*`, `webextension-polyfill`), AGPL-3.0-or-later `ua-parser-js` 2.x | Installed transitively; **not found in the current bundles** | None while unshipped; re-check if a bundle starts including them |
+| MPL-2.0 (`@ethereumjs/*`, `webextension-polyfill`) | Installed transitively; **not found in the bundles when last checked** | None while unshipped; re-check if a bundle starts including them |
+| AGPL-3.0-or-later `ua-parser-js` 2.x | **Removed 2026-12-30.** RainbowKit brought it into the web bundle, contrary to this table's earlier entry. An npm override now installs the MIT 1.x line, and `apps/web-react/src/wallet/platform.ts` replaces it in the build | None for new builds. Releases built before this change contain it; whether they need a source offer is a question for legal review |
 | Directus (BSL 1.1 on 11.x; MSCL-1.0-GPL from 12.0) | Separate service | Service terms; see [Directus 12 assessment](../backstage/DIRECTUS_12_ASSESSMENT.md) |
 
 ## 3. Items for legal review

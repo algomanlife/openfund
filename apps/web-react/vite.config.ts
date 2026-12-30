@@ -29,6 +29,8 @@ export default defineConfig(({ mode }) => ({
     commit: process.env.RELEASE_SOURCE_COMMIT || process.env.RENDER_GIT_COMMIT || execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
   }) },
   base: '/',
+  /* the AGPL package stays out of the bundle; see src/wallet/platform.ts */
+  resolve: { alias: { 'ua-parser-js': fileURLToPath(new URL('./src/wallet/platform.ts', import.meta.url)) } },
   build: {
     /* default target: repo-root 'react/' — the backend serves it at the site
        root (/) for clean history-routed URLs; `vite build --mode publish`
