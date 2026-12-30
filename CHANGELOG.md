@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- README refresh for v0.18.0: release text, project overview, feature list, status and 35 captures of the production deployment, with new Markets, Governance and Openfund indicators rows.
+
+## v0.18.0 — 2026-12-30
+
+- **Release summary.** The three Openfund indicators are refreshed, every page has its own browser-tab title, and twenty-eight reported faults are fixed across the website, terminal, Open Chart, Backstage and backend. Published at `4cf47ce` and deployed to GLOBAL (Render). See the [official release](https://github.com/algomanlife/openfund/releases/tag/v0.18.0).
 - Openfund indicators refreshed ([ADR 0094](docs/decisions/0094-indicator-refresh.md), [report](docs/reviews/indicator-refresh/README.md)):
   - **Drawings.** Order blocks in Price Action Concepts no longer read `NaN (NaN%)`, follow the timeframes chosen in the settings and are drawn at their true prices. Smart Money Concepts removes broken blocks and filled gaps reliably. Open Algo's targets and stop scale with volatility, so they also fit currencies.
   - **Signals and alerts.** They come from closed candles only and are raised once; alerts that could never fire now work, and every kind has a switch.
