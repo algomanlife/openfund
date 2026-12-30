@@ -68,6 +68,7 @@
     "semver@>=7.0.0 <7.8.6": "^7.8.6",
     "css-what@>=3.0.0 <8.1.0": "^8.1.0",
     "es-toolkit@<1.53.1": "1.53.1",
+    "ua-parser-js": "^1.0.42",
     "@walletconnect/ethereum-provider": "2.26.2",
     "@reown/appkit-wallet": {
       "zod": "^4.6.7"

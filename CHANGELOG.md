@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The AGPL-licensed `ua-parser-js` 2.x, which RainbowKit brought into the web bundle, is gone: a small module of our own (`apps/web-react/src/wallet/platform.ts`) names the operating system for the wallet window, and an npm override installs the MIT 1.x line. [Licensing](docs/legal/LICENSING.md) is corrected.
 - Fixes for the sixteen bugs of the second December 29 review, by Claude:
   - **Terminal and charts.** Each chart tab keeps its own timeframe ([#642](https://github.com/algomanlife/openfund/issues/642)); the five stock markets with an underscore in the symbol have funding and details again ([#643](https://github.com/algomanlife/openfund/issues/643)); the fills table names buys and sells in the page language ([#657](https://github.com/algomanlife/openfund/issues/657)); every chart shows the "Charts by Vela" link that Vela's NOTICE requires ([#646](https://github.com/algomanlife/openfund/issues/646)).
   - **Portfolio and Journal.** The Orders tab applies the side filter and no longer shows a position status it cannot apply ([#655](https://github.com/algomanlife/openfund/issues/655)). The CSV import names the real line of the file and counts a rebate as money received; the fee column decides which sign is a cost, and a note says so ([#656](https://github.com/algomanlife/openfund/issues/656)).

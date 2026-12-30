@@ -9,7 +9,7 @@ packages are excluded. This is an engineering inventory, not legal advice; see
 
 Every other production package declares a common permissive license (MIT, ISC, Apache-2.0, BSD, 0BSD, CC0 and similar).
 
-### Needs legal review (31)
+### Needs legal review (30)
 
 | Package | Version | License |
 | --- | --- | --- |
@@ -42,7 +42,6 @@ Every other production package declares a common permissive license (MIT, ISC, A
 | `@walletconnect/utils` | 2.23.7 | SEE LICENSE IN LICENSE.md |
 | `@walletconnect/utils` | 2.26.2 | SEE LICENSE IN LICENSE.md |
 | `pinets` | 0.13.2 | AGPL-3.0-only |
-| `ua-parser-js` | 2.0.11 | AGPL-3.0-or-later |
 | `webextension-polyfill` | 0.10.0 | MPL-2.0 |
 
 ## Backend API (server-side, not distributed): `apps/backend`
