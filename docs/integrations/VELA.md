@@ -42,7 +42,7 @@ The legacy symbol handler changed display text but omitted `S.marketId`; the act
 
 ## Product branding and license notices
 
-The indicator picker no longer labels native instances VELA. The chart footer link is removed. The shared chart attribution mark is disabled through the public `registerRendererDefaults({attribution:false})` seam; an equivalent visible link, "Charts by Vela", stands beside the Openfund mark on every chart (`.vela-credit`, added by the bridge; `e2e/test-chart-indicators.mjs` checks it). This honors the checked-in [NOTICE](../../vendor/vela/NOTICE), which explicitly forbids hiding attribution without an equivalent linked notice. It does not use destructive string replacement or CSS hiding of required attribution.
+The indicator picker no longer labels native instances VELA. The chart footer link is removed. The shared chart attribution mark is disabled through the public `registerRendererDefaults({attribution:false})` seam, and no Vela name or link is shown on chart screens. This is an owner-accepted deviation from the on-screen condition in the checked-in [NOTICE](../../vendor/vela/NOTICE); see the [attribution rule](VELA_UPGRADE.md#attribution-rule). Vela stays credited on the website home page and the shipped notices. `e2e/test-chart-indicators.mjs` checks that the chart mark names Openfund only.
 
 Vela LICENSE/NOTICE remain intact. PineTS and its addon are AGPL-3.0; readable license copies are emitted under public `assets/notices/`. Preserve corresponding-source availability with distribution. The supplied Pine sources are delivered to the browser and are not secret server code.
 

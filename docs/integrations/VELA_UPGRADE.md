@@ -11,7 +11,7 @@ Each row is protected by a guard in [`infra/upstream/customizations.json`](../..
 | Area | Where it lives | Protected by |
 | :--- | :--- | :--- |
 | Branding: built-in V mark replaced, picker badge removed | `workspace-entry.ts` (`registerRendererDefaults({ attribution: false })`), patch OF-VELA-002 | guards, `test:browser:charts` (no `.vela-ip-badge`, no `.vela-attribution`) |
-| **Attribution (legal)** | The terminal status-bar `Vela` link was removed on 2026-11-11 at the owner's direction (owner-accepted deviation from the on-screen attribution condition in `vendor/vela/NOTICE`); Vela stays credited in the website footer and shipped notices | `vela-notice-text` guard (NOTICE re-review trigger), `test:browser:charts` asserts no `.chart-notice` |
+| **Attribution (legal)** | The terminal status-bar `Vela` link was removed on 2026-11-11 at the owner's direction (owner-accepted deviation from the on-screen attribution condition in `vendor/vela/NOTICE`); Vela stays credited on the website home page and shipped notices | `vela-notice-text` guard (NOTICE re-review trigger), `test:browser:charts` asserts no `.chart-notice` and no `.vela-credit` |
 | Brand themes (dark and light) | `vela-bridge.js` `THEMES` | guard, theme assertions in browser suite |
 | Single-chart layout, toolbar subset, hosted symbol selector | `vela-bridge.js` (`layout:false`, `topbar`) | guards |
 | Chart tabs and Quick Trade | Terminal UI (`TradingPages.tsx`), account adapter; Vela only draws the chart | guard, `npm run test:web` (`chart-quick-trade.test.mjs`), `test:browser:completion` |
@@ -25,7 +25,9 @@ Each row is protected by a guard in [`infra/upstream/customizations.json`](../..
 
 ### Attribution rule
 
-`vendor/vela/NOTICE` allows disabling the built-in mark only if an equivalent visible attribution (the name "Vela" and a link to the project page) appears on the same screen. Openfund disables the mark and shows `Vela` linked to `https://velacharts.dev` in the terminal status bar. An update must keep both halves and must not hide or restyle the notice. If the NOTICE text changes, `update-vendor` raises a LEGAL REVIEW flag and the guard `vela-notice-text` fails until a human re-reads the new wording.
+`vendor/vela/NOTICE` allows disabling the built-in mark only if an equivalent visible attribution (the name "Vela" and a link to the project page) appears on the same screen. Openfund shows neither on its chart screens. This is the owner's decision, taken on 2026-11-11 and confirmed on 2026-12-30 with the NOTICE condition in view; it is a known deviation from that condition, not compliance with it. Vela is credited on the website home page, the README and the shipped notices.
+
+A "Charts by Vela" link was added to the chart mark on 2026-12-29 ([#646](https://github.com/algomanlife/openfund/issues/646)) without checking this record, and removed again on 2026-12-30. Do not add a credit to the chart without asking the owner. If the NOTICE text changes, `update-vendor` raises a LEGAL REVIEW flag and the guard `vela-notice-text` fails until a human re-reads the new wording.
 
 ## Procedure
 

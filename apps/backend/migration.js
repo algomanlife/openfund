@@ -99,6 +99,20 @@ async function ownRequest(q, id, userId, lock = false) {
   return r
 }
 
+/** Runs `work` in a transaction that holds the trader's request row, so a
+ *  change to the evidence and a submission always happen one after the other. */
+async function withEditableRequest(pool, id, userId, work) {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const r = await ownRequest(client, id, userId, true)
+    if (r.status !== 'draft') throw fail(409, 'request_not_editable')
+    const result = await work(client, r)
+    await client.query('COMMIT')
+    return result
+  } catch (e) { await client.query('ROLLBACK').catch(() => {}); throw e } finally { client.release() }
+}
+
 /** On-chain payout check: the transaction exists, succeeded, and its block
  *  time is known. Recipient and amount are shown to the reviewer, who
  *  decides; nothing is approved automatically. */
@@ -222,20 +236,17 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
     } else throw fail(400, 'invalid_kind')
     const cols = { request_id: r.id, kind: b.kind, payout_date: payoutDate, amount_usd: amount, note: typeof b.note === 'string' ? b.note.slice(0, 500) : null, ...fields }
     const names = Object.keys(cols)
-    const client = await pool.connect()
-    let e
-    try {
-      await client.query('BEGIN')
+    const e = await withEditableRequest(pool, r.id, req.user.user_id, async client => {
       if (fields.tx_hash) {
         /* one transaction proves one payout: parallel adds wait here, then the
            check runs again on what the other one stored */
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`migration_tx:${fields.chain_id}:${fields.tx_hash}`])
         if (await txInUse(client, fields.chain_id, fields.tx_hash)) throw fail(409, 'tx_already_used')
       }
-      e = (await client.query(`INSERT INTO migration_evidence (${names.join(',')}) VALUES (${names.map((_, i) => '$' + (i + 1)).join(',')}) RETURNING *`, Object.values(cols))).rows[0]
-      await client.query('COMMIT')
-    } catch (error) { await client.query('ROLLBACK').catch(() => {}); throw error } finally { client.release() }
-    await event(pool, r.id, `user:${req.user.user_id}`, 'evidence_added', { evidenceId: e.id, kind: e.kind })
+      const { rows: [row] } = await client.query(`INSERT INTO migration_evidence (${names.join(',')}) VALUES (${names.map((_, i) => '$' + (i + 1)).join(',')}) RETURNING *`, Object.values(cols))
+      await event(client, r.id, `user:${req.user.user_id}`, 'evidence_added', { evidenceId: row.id, kind: row.kind })
+      return row
+    })
     res.status(201).json({ evidence: publicEvidence(e) })
   }))
 
@@ -250,27 +261,42 @@ export function migrationRoutes({ pool, requireAuth, limit, storage, verifyTx = 
     if (req.query.payoutDate && !payoutDate) throw fail(400, 'invalid_date')
     if (PAYOUT_KINDS.has(kind) && !payoutDate) throw fail(400, 'invalid_date')
     const amount = req.query.amountUsd ? money(req.query.amountUsd) : null
-    const { rows: [{ n }] } = await pool.query('SELECT count(*)::int n FROM migration_evidence WHERE request_id=$1 AND object_key IS NOT NULL', [r.id])
-    if (n >= 30) throw fail(409, 'too_many_files')
+    const checkFileCount = async q => {
+      const { rows: [{ n }] } = await q.query('SELECT count(*)::int n FROM migration_evidence WHERE request_id=$1 AND object_key IS NOT NULL', [r.id])
+      if (n >= 30) throw fail(409, 'too_many_files')
+    }
+    await checkFileCount(pool)
     const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase()
     const file = validateEvidenceFile(req.body, contentType)
     const key = `migration/${r.id}/${crypto.randomUUID()}.${file.ext}`
     await storage.put(key, file.bytes, contentType)
-    const { rows: [e] } = await pool.query(`INSERT INTO migration_evidence (request_id, kind, payout_date, amount_usd, object_key, content_type, size_bytes, sha256)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`, [r.id, kind, payoutDate, amount, key, contentType, file.size, file.sha256])
-    await event(pool, r.id, `user:${req.user.user_id}`, 'evidence_uploaded', { evidenceId: e.id, kind, sizeBytes: file.size, sha256: file.sha256 })
+    let e
+    try {
+      e = await withEditableRequest(pool, r.id, req.user.user_id, async client => {
+        await checkFileCount(client)
+        const { rows: [row] } = await client.query(`INSERT INTO migration_evidence (request_id, kind, payout_date, amount_usd, object_key, content_type, size_bytes, sha256)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`, [r.id, kind, payoutDate, amount, key, contentType, file.size, file.sha256])
+        await event(client, r.id, `user:${req.user.user_id}`, 'evidence_uploaded', { evidenceId: row.id, kind, sizeBytes: file.size, sha256: file.sha256 })
+        return row
+      })
+    } catch (error) {
+      /* the file was stored but not recorded: no row would ever purge it */
+      await storage.remove(key).catch(() => {})
+      throw error
+    }
     res.status(201).json({ evidence: publicEvidence(e) })
   }))
 
   router.delete('/migration/requests/:id/evidence/:evidenceId', requireAuth, wrap(async (req, res) => {
-    const r = await ownRequest(pool, req.params.id, req.user.user_id)
-    if (r.status !== 'draft') throw fail(409, 'request_not_editable')
-    if (!uuid.test(req.params.evidenceId)) throw fail(404, 'evidence_not_found')
-    const { rows: [e] } = await pool.query('SELECT * FROM migration_evidence WHERE id=$1 AND request_id=$2 AND deleted_at IS NULL', [req.params.evidenceId, r.id])
-    if (!e) throw fail(404, 'evidence_not_found')
-    if (e.object_key) await storage.remove(e.object_key)
-    await pool.query('UPDATE migration_evidence SET deleted_at=now(), object_key=NULL WHERE id=$1', [e.id])
-    await event(pool, r.id, `user:${req.user.user_id}`, 'evidence_removed', { evidenceId: e.id })
+    await withEditableRequest(pool, req.params.id, req.user.user_id, async (client, r) => {
+      if (!uuid.test(req.params.evidenceId)) throw fail(404, 'evidence_not_found')
+      const { rows: [e] } = await client.query('SELECT * FROM migration_evidence WHERE id=$1 AND request_id=$2 AND deleted_at IS NULL', [req.params.evidenceId, r.id])
+      if (!e) throw fail(404, 'evidence_not_found')
+      await client.query('UPDATE migration_evidence SET deleted_at=now(), object_key=NULL WHERE id=$1', [e.id])
+      await event(client, r.id, `user:${req.user.user_id}`, 'evidence_removed', { evidenceId: e.id })
+      /* last, so a storage failure keeps the evidence */
+      if (e.object_key) await storage.remove(e.object_key)
+    })
     res.json({ ok: true })
   }))
 

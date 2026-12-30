@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The "Charts by Vela" text beside the Openfund mark is removed from every chart, by owner decision ([record](docs/integrations/VELA_UPGRADE.md#attribution-rule)). Vela stays credited on the website home page, the README and the shipped notices.
+- Migration requests: evidence changes and the submission of a request are processed strictly one after the other, and a refused upload leaves no file in storage.
+- The heading of the Persian Markets page no longer repeats the word "markets".
 - README refresh for v0.18.0: release text, project overview, feature list, status and 35 captures of the production deployment, with new Markets, Governance and Openfund indicators rows.
 
 ## v0.18.0 — 2026-12-30

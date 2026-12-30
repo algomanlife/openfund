@@ -42230,13 +42230,6 @@
       "locations": [
         {
           "component": "apps/web-react/src/cms/seed/marketsContent.ts",
-          "line": 16,
-          "page": "global",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/cms/seed/marketsContent.ts",
           "line": 35,
           "page": "global",
           "route": "/:locale/*",
@@ -127621,7 +127614,7 @@
     {
       "key": "react.f825d2bfd61c8bf5",
       "namespace": "react",
-      "area": "Website",
+      "area": "Global Content",
       "owner": "Content editor",
       "fa": "Openfund",
       "en": "Markets",
@@ -127629,6 +127622,13 @@
       "publication": "Published-only; browser reload; bundled fallback on failure",
       "validation": "requires-render-path-verification",
       "locations": [
+        {
+          "component": "apps/web-react/src/cms/seed/marketsContent.ts",
+          "line": 16,
+          "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
           "line": 83,
