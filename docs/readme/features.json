@@ -47,9 +47,9 @@
       "href": "docs/trading/INDICATORS.md",
       "items": [
         "Vela charts with the official Pine addon",
-        "Open Algo V5, Price Action Concepts, Smart Money Concepts",
+        "Open Algo V5, Price Action Concepts and Smart Money Concepts, refreshed: order blocks at their true prices and named by timeframe, volatility-scaled targets, one palette for light and dark (ADR 0094)",
         "Original Pine sources run in a worker",
-        "Indicator signals and alerts from closed candles only, with a switch per alert kind",
+        "Indicator signals and alerts from closed candles only, raised once, with a switch per alert kind",
         "Drawings and settings kept separately for Prop, Perpetual and Open Chart and for each wallet; unsent work survives a server outage and a reload"
       ]
     },
@@ -167,6 +167,8 @@
         "Animated Revenue Model page: five revenue sources, each marked live or planned, with original drawings and a scenario calculator",
         "Terms of Use and Privacy Policy in every locale; no KYC: the wallet owner is the account owner",
         "Eight locales (Persian and Arabic right-to-left), light and dark themes",
+        "A tab title for every page in eight languages; the terminal and Open Chart show the open symbol with its live price (ADR 0093)",
+        "Markets page and landing table mark a market that can no longer be traded",
         "Server-written titles, descriptions, schema and link-preview banners for every page; real 404 pages in the solar-system theme",
         "Support reference lookup: read the submission and replies without a wallet; authenticated wallet inbox keeps replies",
         "One catalog-derived Rulebook configurations block with unique contents and keyboard-focus targets",
