@@ -145,6 +145,8 @@ export default function StatusPage() {
     const lastCheck = monitored.map(x => x.checkedAt).filter((v): v is string => !!v).sort().at(-1) ?? null
     return { uptime: measured ? Math.round((good / measured) * 1000) / 1000 : null, up: monitored.filter(x => x.state === 'up').length, total: monitored.length, lastCheck }
   }, [all, range])
+  /* "all services" only when each one was measured and is up */
+  const headline = status?.overall === 'up' && summary.up < summary.total ? c.overallMeasured : overall
 
   const match = (x: Row) => {
     if (group !== 'all' && x.group !== group) return false
@@ -341,8 +343,8 @@ export default function StatusPage() {
     : status && !(now - Date.parse(status.generatedAt) < 2 * REFRESH_MS) ? c.outdated : null
   return <InformationShell page="status" description={t(c.description)}>
     <Hero locale={locale} page="status" title={t(c.title)} accent={t(c.accent)} intro={t(c.intro)}>
-      {status && overall && <p className="of-status-overall" data-state={status.overall} role="status">
-        {auto && !notice && <span className="of-status-dot is-live" aria-hidden="true" />}<b>{t(overall)}</b>
+      {status && headline && <p className="of-status-overall" data-state={status.overall} role="status">
+        {auto && !notice && <span className="of-status-dot is-live" aria-hidden="true" />}<b>{t(headline)}</b>
         {notice && <span>{t(notice)}</span>}
         <span className="of-status-updated">{f(c.updated, { t: time(status.generatedAt) })}</span>
       </p>}

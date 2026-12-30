@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Static React bilingual calls and flat bilingual records; not an assertion of total content coverage",
   "summary": {
-    "uniqueRecords": 6072,
-    "mappedCalls": 2647,
-    "exceptions": 79,
+    "uniqueRecords": 6081,
+    "mappedCalls": 2650,
+    "exceptions": 78,
     "validationFindings": 0,
-    "reviewedExclusions": 60
+    "reviewedExclusions": 59
   },
   "editorial": {
     "locales": [
@@ -1196,7 +1196,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 95,
+          "line": 97,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -1503,14 +1503,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 153,
+          "line": 155,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 192,
+          "line": 194,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -1931,21 +1931,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 94,
+          "line": 96,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 103,
+          "line": 105,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 112,
+          "line": 114,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -1985,7 +1985,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 196,
+          "line": 198,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -2059,7 +2059,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 175,
+          "line": 176,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -2426,7 +2426,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 222,
+          "line": 224,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3074,14 +3074,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3215,7 +3215,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 123,
+          "line": 125,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3482,7 +3482,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3542,21 +3542,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 177,
+          "line": 179,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3617,7 +3617,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 62,
+          "line": 64,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -3725,7 +3725,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 192,
+          "line": 194,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3805,7 +3805,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 141,
+          "line": 143,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -3872,7 +3872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 33,
+          "line": 34,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -3986,42 +3986,42 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 105,
+          "line": 106,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -4215,7 +4215,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 218,
+          "line": 220,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -4435,7 +4435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -4495,7 +4495,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 132,
+          "line": 134,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -4535,7 +4535,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 38,
+          "line": 39,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -5082,7 +5082,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 212,
+          "line": 214,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -5620,7 +5620,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -5856,7 +5856,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -6438,7 +6438,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 139,
+          "line": 140,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "pick-pipeline"
@@ -6818,7 +6818,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 145,
+          "line": 147,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -7165,7 +7165,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 171,
+          "line": 173,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -7500,7 +7500,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 196,
+          "line": 198,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -7640,7 +7640,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 47,
+          "line": 48,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7880,7 +7880,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 74,
+          "line": 81,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -7991,6 +7991,26 @@
           "line": 200,
           "page": "company",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.0ccc7939456d2437",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "باز کردن لانگ",
+      "en": "open long",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/products/productPages.ts",
+          "line": 65,
+          "page": "products",
+          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         }
       ]
@@ -8128,35 +8148,8 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 165,
           "page": "status",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.0d1b0cca644d55e8",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مركز ابزارها را باز کن",
-      "en": "Open the Tools Center",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 127,
-          "page": "learn",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 67,
-          "page": "learn",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -8396,7 +8389,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 194,
+          "line": 196,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -8543,7 +8536,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 103,
+          "line": 105,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -8960,7 +8953,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 201,
+          "line": 203,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -9108,7 +9101,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 159,
+          "line": 161,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -9288,7 +9281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 209,
+          "line": 211,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -9415,7 +9408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 39,
+          "line": 40,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -9643,33 +9636,6 @@
       ]
     },
     {
-      "key": "react.100b207b68f17821",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مركز ابزارها",
-      "en": "Tools Center",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 131,
-          "page": "tools",
-          "route": "/:locale/tools",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 160,
-          "page": "tools",
-          "route": "/:locale/tools",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.10287a9bc678ff97",
       "namespace": "react",
       "area": "Website",
@@ -9689,7 +9655,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 60,
+          "line": 62,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -10351,7 +10317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 189,
+          "line": 191,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -10531,7 +10497,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 146,
+          "line": 147,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -10945,7 +10911,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 46,
+          "line": 48,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -11256,7 +11222,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 134,
+          "line": 136,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -11276,7 +11242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 27,
+          "line": 28,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -11436,7 +11402,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 154,
+          "line": 156,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -11763,7 +11729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 84,
+          "line": 85,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12078,7 +12044,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 92,
+          "line": 93,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12178,7 +12144,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 12,
+          "line": 13,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -12306,21 +12272,21 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -12420,7 +12386,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 79,
+          "line": 81,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -12640,7 +12606,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 69,
+          "line": 70,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13384,7 +13350,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 88,
+          "line": 89,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13584,7 +13550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 24,
+          "line": 25,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -13924,7 +13890,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 92,
+          "line": 94,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -14024,7 +13990,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 55,
+          "line": 56,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -14124,7 +14090,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 41,
+          "line": 43,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -14291,7 +14257,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 251,
+          "line": 253,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -14351,7 +14317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 136,
+          "line": 138,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -14779,7 +14745,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 134,
+          "line": 136,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -15139,7 +15105,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 105,
+          "line": 112,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -15186,7 +15152,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 124,
+          "line": 126,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -15327,7 +15293,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 37,
+          "line": 39,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -15401,7 +15367,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 247,
+          "line": 249,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -15495,28 +15461,28 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 78,
+          "line": 80,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 99,
+          "line": 101,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 108,
+          "line": 110,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 117,
+          "line": 119,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -15696,7 +15662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 87,
+          "line": 89,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -15923,7 +15889,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 226,
+          "line": 228,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -16171,7 +16137,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 201,
+          "line": 203,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -16218,7 +16184,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 33,
+          "line": 35,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -16440,7 +16406,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 160,
+          "line": 162,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -16460,7 +16426,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 195,
+          "line": 197,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -16867,7 +16833,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 110,
+          "line": 111,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17027,7 +16993,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17327,7 +17293,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 84,
+          "line": 86,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -17595,7 +17561,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 131,
+          "line": 132,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -17776,7 +17742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 153,
+          "line": 155,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -17883,7 +17849,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 127,
+          "line": 129,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -18103,7 +18069,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 147,
+          "line": 148,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18243,7 +18209,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 56,
+          "line": 57,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18323,7 +18289,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 99,
+          "line": 100,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18810,7 +18776,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18830,7 +18796,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 37,
+          "line": 38,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -18930,7 +18896,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 65,
+          "line": 72,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -19204,7 +19170,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -19324,7 +19290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 43,
+          "line": 50,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -20064,7 +20030,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 110,
+          "line": 112,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -20244,14 +20210,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 162,
+          "line": 164,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 236,
+          "line": 238,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -20687,7 +20653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 132,
+          "line": 134,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -20794,7 +20760,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 56,
+          "line": 58,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -21115,7 +21081,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 58,
+          "line": 59,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21196,6 +21162,26 @@
         {
           "component": "apps/web-react/src/features/tools/messages.ts",
           "line": 13,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.26ca76a14ef3f761",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازگشت به مرکز ابزارها",
+      "en": "Back to the Tools Center",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
+          "line": 134,
           "page": "tools",
           "route": "/:locale/tools",
           "method": "bilingual-record"
@@ -21469,7 +21455,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -21769,7 +21755,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 258,
+          "line": 260,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -22189,7 +22175,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 120,
+          "line": 122,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -22556,7 +22542,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 21,
+          "line": 28,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -22756,7 +22742,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 126,
+          "line": 128,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -22870,14 +22856,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -23185,7 +23171,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23585,7 +23571,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 40,
+          "line": 42,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -23752,7 +23738,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 171,
+          "line": 172,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -23860,7 +23846,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 152,
+          "line": 154,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -23981,7 +23967,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 152,
+          "line": 154,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -24021,7 +24007,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 45,
+          "line": 52,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -24322,7 +24308,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 70,
+          "line": 72,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -24544,7 +24530,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 152,
+          "line": 154,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -24671,7 +24657,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 152,
+          "line": 153,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -26012,7 +25998,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 65,
+          "line": 66,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -26234,7 +26220,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 26,
+          "line": 27,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27451,7 +27437,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 167,
+          "line": 169,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -27806,7 +27792,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 87,
+          "line": 94,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -27896,6 +27882,26 @@
           "line": 117,
           "page": "governance",
           "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.32c5d85364c917d7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرکز آموزش، مکانیکِ پشت هر عددی که این ابزارها می‌سازند را توضیح می‌دهد و واژه‌نامه هر اصطلاح را بدون زبان تخصصی تعریف می‌کند.",
+      "en": "The Learning Center explains the mechanics behind every number these tools produce, and the glossary defines each term without jargon.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/Tools.tsx",
+          "line": 69,
+          "page": "tools",
+          "route": "/:locale/tools",
           "method": "bilingual-record"
         }
       ]
@@ -28367,7 +28373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 107,
+          "line": 114,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -28643,14 +28649,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 149,
+          "line": 151,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 170,
+          "line": 172,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -29013,7 +29019,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 42,
+          "line": 44,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -29214,7 +29220,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 16,
+          "line": 17,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -29748,7 +29754,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 97,
+          "line": 99,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -30028,7 +30034,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 228,
+          "line": 230,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -30235,7 +30241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 82,
+          "line": 84,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -31578,26 +31584,6 @@
       ]
     },
     {
-      "key": "react.3a216e954c9ca62d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مركز آموزش اوپن‌فاند: پنج مسیر یادگیری از مکانیک معاملات آنی تا شفافیت درون‌زنجیره‌ای، واژه‌نامهٔ ۴۰ اصطلاح و درس‌هایی که به محاسبه‌گرها وصل می‌شوند.",
-      "en": "The Openfund Learning Center: five learning paths from perpetual futures mechanics to on-chain transparency, a 40-term glossary and lessons that link to the calculators.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/learn/Learn.tsx",
-          "line": 84,
-          "page": "learn",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.3a22cd031d74d241",
       "namespace": "react",
       "area": "Website",
@@ -31690,7 +31676,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 70,
+          "line": 77,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -31770,7 +31756,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 76,
+          "line": 78,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -31992,7 +31978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 210,
+          "line": 212,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -32092,21 +32078,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -32415,7 +32401,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 29,
+          "line": 31,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -32582,7 +32568,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 128,
+          "line": 129,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32656,7 +32642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 141,
+          "line": 142,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32676,7 +32662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 82,
+          "line": 84,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -32785,7 +32771,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 124,
+          "line": 125,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -32899,7 +32885,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 82,
+          "line": 84,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -33313,7 +33299,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 77,
+          "line": 78,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33373,7 +33359,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 59,
+          "line": 60,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33473,7 +33459,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 165,
+          "line": 166,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -33747,7 +33733,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 109,
+          "line": 111,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -33767,14 +33753,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 113,
+          "line": 115,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 166,
+          "line": 168,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -33934,28 +33920,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 175,
+          "line": 177,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 183,
+          "line": 185,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -34122,7 +34108,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 260,
+          "line": 262,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -34322,7 +34308,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 63,
+          "line": 64,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34403,7 +34389,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 127,
+          "line": 128,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -34857,7 +34843,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 149,
+          "line": 150,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -35526,7 +35512,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 248,
+          "line": 250,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -36694,7 +36680,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -36734,7 +36720,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 85,
+          "line": 86,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37295,7 +37281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 174,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37335,7 +37321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 73,
+          "line": 74,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -37375,7 +37361,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 162,
+          "line": 164,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -37656,7 +37642,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 225,
+          "line": 227,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -38351,7 +38337,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 50,
+          "line": 57,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38371,7 +38357,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 214,
+          "line": 216,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -38411,21 +38397,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 220,
+          "line": 222,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -38814,7 +38800,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 117,
+          "line": 118,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -38834,7 +38820,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 94,
+          "line": 96,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -38921,7 +38907,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 171,
+          "line": 173,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -39141,21 +39127,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -39355,7 +39341,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 106,
+          "line": 108,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -39969,7 +39955,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 218,
+          "line": 220,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -40256,7 +40242,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 66,
+          "line": 68,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -41266,7 +41252,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 204,
+          "line": 206,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -41413,14 +41399,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -41721,14 +41707,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 180,
+          "line": 182,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 230,
+          "line": 232,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -42224,7 +42210,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 151,
+          "line": 153,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -42265,14 +42251,14 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 24,
+          "line": 26,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 165,
+          "line": 167,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -42286,7 +42272,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 108,
+          "line": 109,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -42337,6 +42323,26 @@
           "page": "global",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.4ef47630f2088efe",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "ترمینال پرپچوال",
+      "en": "Perpetual Terminal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
+          "line": 451,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
         }
       ]
     },
@@ -42567,7 +42573,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 172,
+          "line": 174,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -42975,7 +42981,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 115,
+          "line": 116,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -44221,7 +44227,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 215,
+          "line": 217,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -44328,21 +44334,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 98,
+          "line": 100,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 107,
+          "line": 109,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 116,
+          "line": 118,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -44569,7 +44575,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 47,
+          "line": 49,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -45104,7 +45110,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 91,
+          "line": 93,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -45124,7 +45130,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 145,
+          "line": 146,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -45438,35 +45444,35 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 65,
+          "line": 67,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 81,
+          "line": 83,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 96,
+          "line": 98,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 105,
+          "line": 107,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 115,
+          "line": 117,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -45680,7 +45686,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 165,
+          "line": 167,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -45940,7 +45946,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 67,
+          "line": 68,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -46120,7 +46126,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -46420,7 +46426,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 252,
+          "line": 254,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -47038,7 +47044,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 128,
+          "line": 130,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -47997,7 +48003,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 49,
+          "line": 56,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48391,7 +48397,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 115,
+          "line": 117,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -48411,7 +48417,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 28,
+          "line": 30,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -48560,7 +48566,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 51,
+          "line": 52,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -48740,7 +48746,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 79,
+          "line": 81,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -48914,7 +48920,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 31,
+          "line": 33,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -49154,7 +49160,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 162,
+          "line": 164,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -49308,7 +49314,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 197,
+          "line": 199,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -49456,6 +49462,26 @@
       ]
     },
     {
+      "key": "react.5c9ae1d255444dde",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "هیچ دورهٔ شورا فعال نیست. شورایی تشکیل نشده و هیچ کرسی پر نمایش داده نمی‌شود.",
+      "en": "No council term is active. No council has been seated, so no seat is shown as filled.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/Governance.tsx",
+          "line": 20,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.5c9ae995d7dd3d01",
       "namespace": "react",
       "area": "Global Content",
@@ -49568,7 +49594,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 172,
+          "line": 173,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -50109,14 +50135,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 217,
+          "line": 219,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 235,
+          "line": 237,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -50731,7 +50757,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 14,
+          "line": 15,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -51559,7 +51585,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 128,
+          "line": 130,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -51867,7 +51893,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 61,
+          "line": 63,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -52548,7 +52574,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 160,
+          "line": 161,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -52668,7 +52694,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 223,
+          "line": 225,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -52908,7 +52934,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53235,7 +53261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 226,
+          "line": 228,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -53524,7 +53550,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 103,
+          "line": 104,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -53798,7 +53824,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 221,
+          "line": 223,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -54039,7 +54065,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 109,
+          "line": 111,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -54299,7 +54325,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 202,
+          "line": 204,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -54827,7 +54853,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 20,
+          "line": 21,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -54901,7 +54927,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 174,
+          "line": 176,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -54921,7 +54947,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 68,
+          "line": 69,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55121,14 +55147,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 131,
+          "line": 133,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 199,
+          "line": 201,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -55188,7 +55214,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 29,
+          "line": 30,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55208,7 +55234,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 81,
+          "line": 82,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -55989,7 +56015,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 129,
+          "line": 131,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -56906,7 +56932,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 74,
+          "line": 76,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -56946,7 +56972,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57086,7 +57112,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 36,
+          "line": 37,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57354,7 +57380,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 94,
+          "line": 101,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -57508,7 +57534,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 19,
+          "line": 21,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -57792,7 +57818,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 176,
+          "line": 177,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -58581,14 +58607,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 169,
+          "line": 171,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 178,
+          "line": 180,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -58708,7 +58734,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 132,
+          "line": 133,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -59196,7 +59222,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 153,
+          "line": 154,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60006,33 +60032,6 @@
       ]
     },
     {
-      "key": "react.71d5a9c09ee406d6",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "بازگشت به مركز آموزش",
-      "en": "Back to the Learning Center",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/learn/LessonPage.tsx",
-          "line": 48,
-          "page": "learn",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/learn/PathPage.tsx",
-          "line": 18,
-          "page": "learn",
-          "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.71db8dbb82cdacd1",
       "namespace": "react",
       "area": "Website",
@@ -60072,7 +60071,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 129,
+          "line": 131,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -60252,14 +60251,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 120,
+          "line": 122,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 244,
+          "line": 246,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -60459,7 +60458,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 200,
+          "line": 202,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -60660,7 +60659,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 82,
+          "line": 83,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -60800,9 +60799,36 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 145,
+          "line": 146,
           "page": "markets",
           "route": "/:locale/markets",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.7439c1a06e17b5c2",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرکز ابزارها را باز کن",
+      "en": "Open the Tools Center",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/learn/LessonPage.tsx",
+          "line": 127,
+          "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/learn/PathPage.tsx",
+          "line": 67,
+          "page": "learn",
+          "route": "/:locale/*",
           "method": "bilingual-record"
         }
       ]
@@ -60934,7 +60960,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 57,
+          "line": 59,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -61029,7 +61055,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 80,
+          "line": 82,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -61169,7 +61195,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -61992,14 +62018,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -62287,7 +62313,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 58,
+          "line": 60,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -62421,7 +62447,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 120,
+          "line": 127,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -62595,7 +62621,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 59,
+          "line": 61,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -62723,7 +62749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 253,
+          "line": 255,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -63343,7 +63369,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 20,
+          "line": 27,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63851,7 +63877,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 21,
+          "line": 28,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -63991,7 +64017,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -64265,7 +64291,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 157,
+          "line": 159,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -64612,7 +64638,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 71,
+          "line": 78,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -64806,7 +64832,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 191,
+          "line": 193,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -64846,7 +64872,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 60,
+          "line": 67,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65168,7 +65194,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65235,7 +65261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 169,
+          "line": 170,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "bilingual-record"
@@ -65255,7 +65281,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
-          "line": 455,
+          "line": 456,
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
@@ -65455,7 +65481,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 148,
+          "line": 149,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -65535,7 +65561,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66029,7 +66055,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 151,
+          "line": 152,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -66089,14 +66115,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 71,
+          "line": 78,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 38,
+          "line": 40,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -66310,21 +66336,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 176,
+          "line": 178,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 183,
+          "line": 185,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -66347,26 +66373,6 @@
           "line": 109,
           "page": "company",
           "route": "/:locale/*",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
-      "key": "react.7f1a2c316cf4d33d",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "مركز آموزش، مکانیکِ پشت هر عددی که این ابزارها می‌سازند را توضیح می‌دهد و واژه‌نامه هر اصطلاح را بدون زبان تخصصی تعریف می‌کند.",
-      "en": "The Learning Center explains the mechanics behind every number these tools produce, and the glossary defines each term without jargon.",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tools/Tools.tsx",
-          "line": 69,
-          "page": "tools",
-          "route": "/:locale/tools",
           "method": "bilingual-record"
         }
       ]
@@ -66571,7 +66577,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 124,
+          "line": 126,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -66611,7 +66617,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 80,
+          "line": 82,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -66818,7 +66824,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 74,
+          "line": 75,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -67419,21 +67425,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -67615,7 +67621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 190,
+          "line": 192,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -68367,7 +68373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 73,
+          "line": 75,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -68387,7 +68393,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 144,
+          "line": 146,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -68407,7 +68413,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 83,
+          "line": 85,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -68647,7 +68653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 173,
+          "line": 174,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -68694,7 +68700,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 204,
+          "line": 206,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -68854,7 +68860,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 188,
+          "line": 190,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -69014,7 +69020,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 76,
+          "line": 77,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69254,7 +69260,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 135,
+          "line": 136,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69456,6 +69462,33 @@
       ]
     },
     {
+      "key": "react.86385ded924d610b",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرکز ابزارها",
+      "en": "Tools Center",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
+          "line": 131,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
+          "line": 160,
+          "page": "tools",
+          "route": "/:locale/tools",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.86411bdc90bdea2c",
       "namespace": "react",
       "area": "Website",
@@ -69468,7 +69501,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 43,
+          "line": 44,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69588,7 +69621,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 177,
+          "line": 178,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -69748,7 +69781,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 122,
+          "line": 123,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70135,7 +70168,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 251,
+          "line": 253,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -70195,7 +70228,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 17,
+          "line": 18,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70375,7 +70408,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 119,
+          "line": 120,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70502,7 +70535,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 122,
+          "line": 124,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -70622,7 +70655,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 95,
+          "line": 96,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -70910,14 +70943,14 @@
         },
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 56,
+          "line": 63,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 63,
+          "line": 65,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -71144,7 +71177,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 30,
+          "line": 31,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -71365,7 +71398,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 20,
+          "line": 22,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -71425,7 +71458,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 53,
+          "line": 54,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72130,7 +72163,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 23,
+          "line": 24,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72272,7 +72305,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 18,
+          "line": 19,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72680,14 +72713,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 21,
+          "line": 22,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 89,
+          "line": 90,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -72867,7 +72900,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 44,
+          "line": 46,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -72928,7 +72961,7 @@
         },
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 145,
+          "line": 146,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "bilingual-record"
@@ -73170,14 +73203,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -73237,7 +73270,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 49,
+          "line": 50,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -73391,7 +73424,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 81,
+          "line": 83,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -73725,7 +73758,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 213,
+          "line": 215,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -73865,7 +73898,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 219,
+          "line": 221,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -74627,7 +74660,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 25,
+          "line": 26,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -74841,7 +74874,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 21,
+          "line": 28,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -75222,14 +75255,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 180,
+          "line": 182,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 218,
+          "line": 220,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -76104,7 +76137,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 109,
+          "line": 111,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -76304,14 +76337,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 150,
+          "line": 152,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 191,
+          "line": 193,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -76418,7 +76451,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 121,
+          "line": 123,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -76478,7 +76511,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 71,
+          "line": 72,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -76952,14 +76985,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 52,
+          "line": 54,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 54,
+          "line": 56,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -77295,7 +77328,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 188,
+          "line": 190,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -77542,7 +77575,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 87,
+          "line": 88,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77809,7 +77842,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 119,
+          "line": 126,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77889,7 +77922,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 177,
+          "line": 178,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -77929,7 +77962,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 248,
+          "line": 250,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -78269,7 +78302,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 50,
+          "line": 51,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78349,7 +78382,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 34,
+          "line": 36,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -78577,7 +78610,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 162,
+          "line": 163,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -78918,7 +78951,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 32,
+          "line": 34,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -79152,7 +79185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 161,
+          "line": 162,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79367,6 +79400,26 @@
       ]
     },
     {
+      "key": "react.988c6ebc1bdd2ecc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "انتخاب‌شده با رأی گروه‌ها",
+      "en": "Elected by constituency vote",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/Governance.tsx",
+          "line": 23,
+          "page": "governance",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.988c96d350fa7ab9",
       "namespace": "react",
       "area": "Global Content",
@@ -79440,7 +79493,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 25,
+          "line": 27,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -79801,7 +79854,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 86,
+          "line": 87,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -79941,7 +79994,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 83,
+          "line": 84,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80469,14 +80522,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 167,
+          "line": 169,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -80496,7 +80549,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 114,
+          "line": 121,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -80997,14 +81050,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 172,
+          "line": 174,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 174,
+          "line": 176,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -81284,7 +81337,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 130,
+          "line": 131,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -81840,7 +81893,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 111,
+          "line": 112,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82221,21 +82274,21 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 131,
+          "line": 133,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 199,
+          "line": 201,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 255,
+          "line": 257,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -82382,7 +82435,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 255,
+          "line": 257,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -82651,7 +82704,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82851,7 +82904,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 69,
+          "line": 76,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -82891,7 +82944,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 79,
+          "line": 80,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83019,6 +83072,26 @@
       ]
     },
     {
+      "key": "react.9fa4bef77e88bfc7",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "مرکز آموزش اوپن‌فاند: پنج مسیر یادگیری از مکانیک معاملات آنی تا شفافیت درون‌زنجیره‌ای، واژه‌نامهٔ ۴۰ اصطلاح و درس‌هایی که به محاسبه‌گرها وصل می‌شوند.",
+      "en": "The Openfund Learning Center: five learning paths from perpetual futures mechanics to on-chain transparency, a 40-term glossary and lessons that link to the calculators.",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/learn/Learn.tsx",
+          "line": 84,
+          "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.9fa8c8a31b99390b",
       "namespace": "react",
       "area": "Website",
@@ -83051,14 +83124,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 181,
+          "line": 183,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 231,
+          "line": 233,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -83118,7 +83191,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 36,
+          "line": 38,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -83533,7 +83606,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 116,
+          "line": 117,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -83573,7 +83646,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 91,
+          "line": 93,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -83960,6 +84033,13 @@
           "method": "bilingual-record"
         },
         {
+          "component": "apps/web-react/src/features/economy/LiveMarketAccess.tsx",
+          "line": 108,
+          "page": "economy",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
+        },
+        {
           "component": "apps/web-react/src/features/partners/Coach.tsx",
           "line": 110,
           "page": "partners",
@@ -83968,21 +84048,21 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 237,
+          "line": 239,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -84057,7 +84137,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 106,
+          "line": 113,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -84804,7 +84884,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 221,
+          "line": 223,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -84824,14 +84904,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -85312,7 +85392,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 168,
+          "line": 170,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -85926,7 +86006,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -86060,7 +86140,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 174,
+          "line": 175,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86350,14 +86430,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 140,
+          "line": 141,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86517,7 +86597,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 38,
+          "line": 45,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86557,7 +86637,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 134,
+          "line": 135,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -86938,7 +87018,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 64,
+          "line": 66,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -87153,7 +87233,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 78,
+          "line": 79,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87193,14 +87273,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 22,
+          "line": 23,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 90,
+          "line": 91,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -87628,7 +87708,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 202,
+          "line": 204,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -88445,7 +88525,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 64,
+          "line": 65,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -88526,7 +88606,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 114,
+          "line": 116,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -89676,7 +89756,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 21,
+          "line": 28,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89811,14 +89891,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 113,
+          "line": 114,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 126,
+          "line": 127,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -89880,7 +89960,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 65,
+          "line": 67,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -90014,21 +90094,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 126,
+          "line": 128,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 194,
+          "line": 196,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 250,
+          "line": 252,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -90422,7 +90502,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 45,
+          "line": 47,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -90985,7 +91065,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 260,
+          "line": 262,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -91105,7 +91185,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 155,
+          "line": 157,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -91312,28 +91392,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 168,
+          "line": 170,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 183,
+          "line": 185,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 237,
+          "line": 239,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -91624,7 +91704,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 256,
+          "line": 258,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -92278,7 +92358,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 84,
+          "line": 91,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92785,7 +92865,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 170,
+          "line": 171,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92805,7 +92885,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 163,
+          "line": 164,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "pick-pipeline"
@@ -92912,7 +92992,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 168,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -92973,7 +93053,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 159,
+          "line": 160,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93293,7 +93373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 93,
+          "line": 100,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -93513,7 +93593,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 200,
+          "line": 202,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -93573,7 +93653,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 43,
+          "line": 45,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -94028,7 +94108,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 100,
+          "line": 102,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -94277,6 +94357,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathD.ts",
           "line": 194,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.b5e753e5b3398517",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "منصوب‌شده توسط مدیریت شرکت — نه انتخاب‌شده توسط جامعه",
+      "en": "Appointed by company management — not community-elected",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/governance/Governance.tsx",
+          "line": 22,
+          "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -94704,7 +94804,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 48,
+          "line": 50,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -94819,7 +94919,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 112,
+          "line": 114,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -94959,7 +95059,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 150,
+          "line": 151,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95488,7 +95588,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 118,
+          "line": 119,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95608,7 +95708,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 175,
+          "line": 177,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -95648,7 +95748,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 41,
+          "line": 42,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -95783,7 +95883,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 26,
+          "line": 28,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -95830,7 +95930,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -96184,7 +96284,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 19,
+          "line": 20,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -96244,13 +96344,6 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 100,
-          "page": "products",
-          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/products/productPages.ts",
           "line": 102,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
@@ -96265,7 +96358,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 220,
+          "line": 106,
+          "page": "products",
+          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/products/productPages.ts",
+          "line": 222,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -97797,7 +97897,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 51,
+          "line": 53,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -97851,14 +97951,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 151,
+          "line": 153,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 189,
+          "line": 191,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -97878,7 +97978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 66,
+          "line": 67,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -97952,7 +98052,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 190,
+          "line": 192,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -98072,7 +98172,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 91,
+          "line": 93,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -98340,7 +98440,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 175,
+          "line": 176,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98808,7 +98908,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 13,
+          "line": 14,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -98848,7 +98948,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 177,
+          "line": 178,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "bilingual-record"
@@ -99128,7 +99228,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 46,
+          "line": 53,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -99769,7 +99869,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 146,
+          "line": 148,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -99856,7 +99956,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 164,
+          "line": 165,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100137,7 +100237,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 20,
+          "line": 27,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100217,7 +100317,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 100,
+          "line": 102,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -100484,7 +100584,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 121,
+          "line": 122,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100731,7 +100831,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 75,
+          "line": 77,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -100751,7 +100851,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 133,
+          "line": 134,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100827,7 +100927,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 57,
+          "line": 58,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100902,7 +101002,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 43,
+          "line": 50,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -100993,6 +101093,26 @@
           "page": "terminal",
           "route": "/:locale/:product/*",
           "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
+      "key": "react.c3e46cea1eac0160",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "غیرقابل معامله",
+      "en": "Not tradable",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/markets/Markets.tsx",
+          "line": 146,
+          "page": "markets",
+          "route": "/:locale/markets",
+          "method": "bilingual-record"
         }
       ]
     },
@@ -101376,7 +101496,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 88,
+          "line": 90,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -101523,7 +101643,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 44,
+          "line": 45,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -102779,7 +102899,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 185,
+          "line": 187,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -102919,7 +103039,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 52,
+          "line": 53,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -103341,21 +103461,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 181,
+          "line": 183,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 219,
+          "line": 221,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 231,
+          "line": 233,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -103435,7 +103555,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 22,
+          "line": 24,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -103912,7 +104032,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 80,
+          "line": 87,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104207,7 +104327,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 62,
+          "line": 63,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104374,7 +104494,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 142,
+          "line": 144,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -104414,7 +104534,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 11,
+          "line": 12,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -104456,6 +104576,26 @@
           "component": "apps/web-react/src/cms/seed/learning/pathB.ts",
           "line": 92,
           "page": "global",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
+      "key": "react.cc071b1e2eda5c44",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "همهٔ سرویس‌های اندازه‌گیری‌شده فعال هستند",
+      "en": "All measured services are operational",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/status/content.ts",
+          "line": 11,
+          "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         }
@@ -105010,7 +105150,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 20,
+          "line": 27,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -106152,7 +106292,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -106172,7 +106312,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 106,
+          "line": 108,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -106406,7 +106546,7 @@
         },
         {
           "component": "apps/web-react/src/features/markets/Markets.tsx",
-          "line": 145,
+          "line": 146,
           "page": "markets",
           "route": "/:locale/markets",
           "method": "bilingual-record"
@@ -107256,7 +107396,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 49,
+          "line": 51,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -107531,7 +107671,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 163,
+          "line": 164,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -107886,6 +108026,26 @@
       ]
     },
     {
+      "key": "react.d226a9ce36d101ce",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "دیدگاه ما",
+      "en": "Our point of view",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/products/productPages.ts",
+          "line": 66,
+          "page": "products",
+          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d227aded6a0b4fe1",
       "namespace": "react",
       "area": "Website",
@@ -108032,7 +108192,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 48,
+          "line": 49,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108092,7 +108252,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 102,
+          "line": 103,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -108459,7 +108619,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 171,
+          "line": 173,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -108479,7 +108639,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 104,
+          "line": 106,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -108973,14 +109133,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 81,
+          "line": 83,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 114,
+          "line": 116,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -109094,7 +109254,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 123,
+          "line": 125,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -109421,7 +109581,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 60,
+          "line": 61,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -109608,7 +109768,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 147,
+          "line": 149,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -110386,7 +110546,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 167,
+          "line": 168,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110420,7 +110580,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 123,
+          "line": 124,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -110474,7 +110634,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 96,
+          "line": 103,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111465,7 +111625,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 32,
+          "line": 33,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -111665,6 +111825,33 @@
       ]
     },
     {
+      "key": "react.d8d90bba2daf61fc",
+      "namespace": "react",
+      "area": "Website",
+      "owner": "Content editor",
+      "fa": "بازگشت به مرکز آموزش",
+      "en": "Back to the Learning Center",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "requires-render-path-verification",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/learn/LessonPage.tsx",
+          "line": 48,
+          "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/learn/PathPage.tsx",
+          "line": 18,
+          "page": "learn",
+          "route": "/:locale/*",
+          "method": "bilingual-record"
+        }
+      ]
+    },
+    {
       "key": "react.d907b025ca058559",
       "namespace": "react",
       "area": "Website",
@@ -111724,7 +111911,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 133,
+          "line": 135,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -111811,7 +111998,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 122,
+          "line": 124,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -111951,14 +112138,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 40,
+          "line": 41,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 91,
+          "line": 92,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112058,7 +112245,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 46,
+          "line": 47,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112399,7 +112586,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 75,
+          "line": 82,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112439,7 +112626,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 71,
+          "line": 73,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -112700,7 +112887,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 93,
+          "line": 94,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -112940,7 +113127,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 247,
+          "line": 249,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -113067,7 +113254,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 27,
+          "line": 29,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -113347,7 +113534,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 21,
+          "line": 23,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -113628,7 +113815,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 100,
+          "line": 101,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -113668,7 +113855,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 258,
+          "line": 260,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -113728,14 +113915,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -113957,21 +114144,21 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 92,
+          "line": 94,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 101,
+          "line": 103,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 110,
+          "line": 112,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -113985,7 +114172,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 114,
+          "line": 115,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -114339,14 +114526,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 96,
+          "line": 98,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 105,
+          "line": 107,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -114646,14 +114833,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 53,
+          "line": 55,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 55,
+          "line": 57,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -114699,6 +114886,13 @@
           "page": "open-chart",
           "route": "/:locale/*",
           "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/open-chart/TerminalOpenChart.tsx",
+          "line": 12,
+          "page": "open-chart",
+          "route": "/:locale/*",
+          "method": "pick-pipeline"
         },
         {
           "component": "apps/web-react/src/titles/pageNames.ts",
@@ -114769,7 +114963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 42,
+          "line": 43,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115029,7 +115223,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 95,
+          "line": 102,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115116,7 +115310,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 221,
+          "line": 223,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -115263,7 +115457,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 79,
+          "line": 81,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -115430,7 +115624,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 142,
+          "line": 143,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115530,7 +115724,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 80,
+          "line": 81,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -115617,7 +115811,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 121,
+          "line": 123,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -115697,7 +115891,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 50,
+          "line": 52,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -115918,7 +116112,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 23,
+          "line": 25,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -116272,13 +116466,6 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
-          "page": "products",
-          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-          "method": "bilingual-record"
-        },
-        {
-          "component": "apps/web-react/src/features/products/productPages.ts",
           "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
@@ -116286,7 +116473,14 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 166,
+          "line": 115,
+          "page": "products",
+          "route": "/:locale/bots; /:locale/charts; /:locale/trade",
+          "method": "bilingual-record"
+        },
+        {
+          "component": "apps/web-react/src/features/products/productPages.ts",
+          "line": 168,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -116386,7 +116580,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 153,
+          "line": 155,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -116446,7 +116640,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 169,
+          "line": 170,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -116794,26 +116988,6 @@
       ]
     },
     {
-      "key": "react.e3055813a58ecf0b",
-      "namespace": "react",
-      "area": "Website",
-      "owner": "Content editor",
-      "fa": "بازگشت به مركز ابزارها",
-      "en": "Back to the Tools Center",
-      "editing": "Directus ui_messages / translations",
-      "publication": "Published-only; browser reload; bundled fallback on failure",
-      "validation": "requires-render-path-verification",
-      "locations": [
-        {
-          "component": "apps/web-react/src/features/tools/ToolPage.tsx",
-          "line": 134,
-          "page": "tools",
-          "route": "/:locale/tools",
-          "method": "bilingual-record"
-        }
-      ]
-    },
-    {
       "key": "react.e30b6e166ed2eb38",
       "namespace": "react",
       "area": "Website",
@@ -117067,7 +117241,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 61,
+          "line": 62,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117087,7 +117261,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 195,
+          "line": 197,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -117127,7 +117301,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 59,
+          "line": 66,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117147,7 +117321,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 81,
+          "line": 88,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117247,7 +117421,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 31,
+          "line": 32,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117428,7 +117602,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 168,
+          "line": 169,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -117535,7 +117709,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 127,
+          "line": 129,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -117575,7 +117749,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -117882,7 +118056,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 221,
+          "line": 223,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -118362,7 +118536,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 125,
+          "line": 126,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -118482,7 +118656,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 97,
+          "line": 99,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -118662,7 +118836,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 256,
+          "line": 258,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -118789,7 +118963,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 150,
+          "line": 152,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -118929,7 +119103,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 109,
+          "line": 110,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -119116,7 +119290,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 107,
+          "line": 108,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -119303,7 +119477,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 95,
+          "line": 97,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -119410,7 +119584,7 @@
         },
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 166,
+          "line": 167,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -120066,7 +120240,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 30,
+          "line": 32,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -120369,7 +120543,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 158,
+          "line": 160,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -120549,7 +120723,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 163,
+          "line": 165,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -120890,7 +121064,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 70,
+          "line": 71,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -121732,7 +121906,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 34,
+          "line": 35,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122019,7 +122193,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 28,
+          "line": 29,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122286,7 +122460,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 112,
+          "line": 113,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122413,21 +122587,21 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 81,
+          "line": 83,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 152,
+          "line": 154,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 220,
+          "line": 222,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -122467,7 +122641,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 158,
+          "line": 160,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -122574,7 +122748,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 101,
+          "line": 102,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122641,7 +122815,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 252,
+          "line": 254,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -122756,7 +122930,7 @@
         },
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 82,
+          "line": 89,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -122777,7 +122951,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 183,
+          "line": 185,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -123228,7 +123402,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 106,
+          "line": 107,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123248,7 +123422,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 120,
+          "line": 121,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123488,7 +123662,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 39,
+          "line": 41,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -123555,7 +123729,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 35,
+          "line": 36,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123642,7 +123816,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 98,
+          "line": 99,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -123802,7 +123976,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 97,
+          "line": 98,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -124189,7 +124363,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 153,
+          "line": 155,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -124209,7 +124383,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 197,
+          "line": 199,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -124269,7 +124443,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 94,
+          "line": 95,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -124851,7 +125025,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 136,
+          "line": 137,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -124911,7 +125085,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 82,
+          "line": 84,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -124971,7 +125145,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 96,
+          "line": 97,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -125874,14 +126048,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 150,
+          "line": 152,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 163,
+          "line": 165,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -125975,7 +126149,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 72,
+          "line": 73,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -126342,7 +126516,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 89,
+          "line": 91,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -126549,7 +126723,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 238,
+          "line": 240,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -126769,14 +126943,14 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 182,
+          "line": 184,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 232,
+          "line": 234,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -126978,6 +127152,26 @@
       ]
     },
     {
+      "key": "react.f6c440ad60d829f7",
+      "namespace": "react",
+      "area": "Trading Terminal",
+      "owner": "Content editor",
+      "fa": "ترمینال پراپ",
+      "en": "Prop Terminal",
+      "editing": "Directus ui_messages / translations",
+      "publication": "Published-only; browser reload; bundled fallback on failure",
+      "validation": "mapped",
+      "locations": [
+        {
+          "component": "apps/web-react/src/features/terminal/TradingPages.tsx",
+          "line": 451,
+          "page": "terminal",
+          "route": "/:locale/:product/*",
+          "method": "pick-pipeline"
+        }
+      ]
+    },
+    {
       "key": "react.f6d9433eb3f6acf0",
       "namespace": "react",
       "area": "Website",
@@ -127130,7 +127324,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 15,
+          "line": 16,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -127784,7 +127978,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 136,
+          "line": 138,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -127951,7 +128145,7 @@
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 220,
+          "line": 222,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -128171,7 +128365,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 133,
+          "line": 135,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -128291,7 +128485,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 86,
+          "line": 88,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -128418,7 +128612,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 87,
+          "line": 89,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -129422,7 +129616,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 154,
+          "line": 155,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -129631,7 +129825,7 @@
         },
         {
           "component": "apps/web-react/src/features/information/content.ts",
-          "line": 35,
+          "line": 37,
           "page": "information",
           "route": "/:locale/:page",
           "method": "bilingual-record"
@@ -129759,7 +129953,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 101,
+          "line": 103,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -130179,7 +130373,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 75,
+          "line": 76,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -130860,7 +131054,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 176,
+          "line": 177,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -131437,7 +131631,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/governance/Governance.tsx",
-          "line": 113,
+          "line": 120,
           "page": "governance",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -131725,21 +131919,21 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 93,
+          "line": 95,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -131919,7 +132113,7 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/status/content.ts",
-          "line": 54,
+          "line": 55,
           "page": "status",
           "route": "/:locale/*",
           "method": "bilingual-record"
@@ -131939,28 +132133,28 @@
       "locations": [
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 102,
+          "line": 104,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 111,
+          "line": 113,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 164,
+          "line": 166,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
         },
         {
           "component": "apps/web-react/src/features/products/productPages.ts",
-          "line": 173,
+          "line": 175,
           "page": "products",
           "route": "/:locale/bots; /:locale/charts; /:locale/trade",
           "method": "bilingual-record"
@@ -132243,7 +132437,7 @@
     },
     {
       "component": "apps/web-react/src/features/markets/Markets.tsx",
-      "line": 176,
+      "line": 177,
       "page": "markets",
       "route": "/:locale/markets",
       "reason": "literal-jsx-review",
@@ -132344,14 +132538,6 @@
       "route": "/:locale/bots; /:locale/charts; /:locale/trade",
       "reason": "literal-jsx-review",
       "text": "/ OPENFUND"
-    },
-    {
-      "component": "apps/web-react/src/features/products/ProductLanding.tsx",
-      "line": 165,
-      "page": "products",
-      "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-      "reason": "literal-jsx-review",
-      "text": "/ OUR POINT OF VIEW"
     },
     {
       "component": "apps/web-react/src/features/purchase/CheckoutPage.tsx",
@@ -132931,14 +133117,6 @@
       "route": "/:locale/bots; /:locale/charts; /:locale/trade",
       "reason": "aria-hidden-not-rendered-copy",
       "text": "BTC · CHoCH"
-    },
-    {
-      "component": "apps/web-react/src/features/products/ProductLanding.tsx",
-      "line": 50,
-      "page": "products",
-      "route": "/:locale/bots; /:locale/charts; /:locale/trade",
-      "reason": "aria-hidden-not-rendered-copy",
-      "text": "open long"
     },
     {
       "component": "apps/web-react/src/features/products/ProductLanding.tsx",

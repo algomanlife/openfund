@@ -13,6 +13,8 @@ export const text = (en: string, fa: string): Localized => localizeRecords(inter
 export const tx = (locale: AppLocale, value: Localized | { fa?: string; en?: string } | null | undefined) => pickRecord(locale, value)
 export const number = (value: number, locale: Locale, options?: Intl.NumberFormatOptions) =>
   new Intl.NumberFormat(intlLocale(locale), options).format(value)
+/** Two-digit section number ("01") in the digits of the page language. */
+export const sectionNumber = (value: number, locale: Locale) => number(value, locale, { minimumIntegerDigits: 2 })
 /** Public website pages — one authoritative navigation definition (menu order included). */
 export type InfoPage = 'news' | 'rulebook' | 'transparency' | 'revenue-model' | 'live-market-access' | 'ambassador' | 'coach' | 'markets' | 'challenges' | 'home' | 'faq' | 'referral' | 'tools' | 'learn' | 'whitepaper' | 'governance' | 'council-nft' | 'checkout' | 'campaign' | 'about' | 'contact' | 'apps' | 'certificate-verification' | 'roadmap' | 'developers' | 'tournament' | 'migrate' | 'search' | 'trading-objectives' | 'labs' | 'bug-bounty' | 'airdrop' | 'open-bot' | 'openchart' | 'bots' | 'charts' | 'trade' | 'smart-contracts' | 'status' | 'terms' | 'privacy'
 export const labels = {

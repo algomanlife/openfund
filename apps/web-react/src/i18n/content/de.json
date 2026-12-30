@@ -6013,5 +6013,16 @@
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "Regel des Rats: Nur eine Wallet mit dem bekannt gegebenen Rats-NFT kann abstimmen. Die automatische Wallet-Prüfung beginnt mit der Bekanntgabe der Sammlung.",
   "The pass that opens the council.": "Der Pass, der die Türen des Rats öffnet.",
   "Position size increased": "Positionsgröße erhöht",
-  "Position size reduced": "Positionsgröße verringert"
+  "Position size reduced": "Positionsgröße verringert",
+  "Not tradable": "Nicht handelbar",
+  "open long": "Long eröffnen",
+  "Our point of view": "Unser Standpunkt",
+  "All measured services are operational": "Alle gemessenen Dienste sind in Betrieb",
+  "COUNCIL": "RAT",
+  "VOTING": "ABSTIMMUNG",
+  "PROPOSALS": "VORSCHLÄGE",
+  "DECISIONS": "ENTSCHEIDUNGEN",
+  "ROADMAP": "ROADMAP",
+  "DOCUMENTS": "DOKUMENTE",
+  "Starting at": "Ab"
 }

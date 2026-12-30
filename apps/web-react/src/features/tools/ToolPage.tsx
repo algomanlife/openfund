@@ -128,10 +128,10 @@ export default function ToolPage() {
   const { library } = useSiteLibrary()
   const tool = toolBySlug(library, slug)
 
-  if (!tool) return <InformationShell page="tools" description={text('Tools Center', 'مركز ابزارها')[locale]}>
+  if (!tool) return <InformationShell page="tools" description={text('Tools Center', 'مرکز ابزارها')[locale]}>
     <Hero locale={locale} page="tools" title={text('Tool not found', 'ابزار پیدا نشد')[locale]} accent={text('', '')[locale]} intro={text('This calculator does not exist.', 'این محاسبه‌گر وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Back to the Tools Center', 'بازگشت به مركز ابزارها')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Back to the Tools Center', 'بازگشت به مرکز ابزارها')[locale]}</Link>
     </div></div>
   </InformationShell>
 
@@ -157,7 +157,7 @@ export default function ToolPage() {
 
     <div className="container tool-page">
       <nav className="tool-breadcrumb" aria-label={text('Tools', 'ابزارها')[locale]}>
-        <Link to={`/${locale}/tools`}>{text('Tools Center', 'مركز ابزارها')[locale]}</Link>
+        <Link to={`/${locale}/tools`}>{text('Tools Center', 'مرکز ابزارها')[locale]}</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{tool.name[locale]}</span>
       </nav>

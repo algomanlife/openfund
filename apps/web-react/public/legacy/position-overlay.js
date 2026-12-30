@@ -51,13 +51,15 @@
     }
     return [...out.values()];
   }
-  /* UTC start of the candle containing `time` */
-  function bucket(time, barMs) { return Math.floor(Number(time) / barMs) * barMs; }
+  /* UTC start of the candle containing `time`. A bar is its length in ms or, for
+     candles of uneven length (months) or their own start (weeks), { ms, start(time) } */
+  function bucket(time, bar) { return typeof bar === 'object' ? bar.start(Number(time)) : bucketMs(time, bar); }
+  function bucketMs(time, barMs) { return Math.floor(Number(time) / barMs) * barMs; }
   /* one marker per candle and side; individual fills are kept */
-  function executionGroups(fills, barMs) {
+  function executionGroups(fills, bar) {
     const groups = new Map();
     for (const f of fills) {
-      const b = bucket(f.time, barMs), key = b + '|' + f.side;
+      const b = bucket(f.time, bar), key = b + '|' + f.side;
       const g = groups.get(key) || { key, bucket: b, side: f.side, fills: [] };
       g.fills.push(f); groups.set(key, g);
     }
@@ -76,9 +78,10 @@
     return group.side === 'long' ? Math.min(...prices) : Math.max(...prices);
   }
   /* zone span: from the entry candle to `ahead` bars past the latest candle */
-  function span(openedAt, now, barMs, ahead) {
-    const opened = Number(openedAt), lastBar = bucket(now, barMs);
-    const start = Number.isFinite(opened) && opened > 0 ? bucket(opened, barMs) : lastBar - 60 * barMs;
+  function span(openedAt, now, bar, ahead) {
+    const barMs = typeof bar === 'object' ? bar.ms : bar;
+    const opened = Number(openedAt), lastBar = bucket(now, bar);
+    const start = Number.isFinite(opened) && opened > 0 ? bucket(opened, bar) : lastBar - 60 * barMs;
     return { start, end: Math.max(lastBar, start) + (ahead == null ? 12 : ahead) * barMs };
   }
   /* ---------- SL / TP drag: what may be submitted ----------

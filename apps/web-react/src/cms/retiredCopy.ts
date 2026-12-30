@@ -750,7 +750,11 @@ export const RETIRED_COPY: ReadonlyMap<string, string> = new Map([
   ],
   [
     "Les chiffres qui apparaissent dans les réponses sont les conditions de référence publiées des challenges. L'achat de challenges est ouvert ; les paiements des comptes financés ne sont pas activés dans cette version — lorsque quelque chose n'est pas encore décidé, la réponse le dit.",
-    "Les chiffres qui apparaissent dans les réponses sont les conditions de référence publiées des challenges. la disponibilité de chaque offre est vérifiée à la commande ; les paiements des comptes financés ne sont pas activés dans cette version — lorsque quelque chose n'est pas encore décidé, la réponse le dit."
+    "Les chiffres qui apparaissent dans les réponses sont les conditions de référence publiées des challenges. La disponibilité de chaque offre est vérifiée à la commande ; les paiements des comptes financés ne sont pas activés dans cette version — lorsque quelque chose n'est pas encore décidé, la réponse le dit."
+  ],
+  [
+    "Les chiffres qui apparaissent dans les réponses sont les conditions de référence publiées des challenges. la disponibilité de chaque offre est vérifiée à la commande ; les paiements des comptes financés ne sont pas activés dans cette version — lorsque quelque chose n'est pas encore décidé, la réponse le dit.",
+    "Les chiffres qui apparaissent dans les réponses sont les conditions de référence publiées des challenges. La disponibilité de chaque offre est vérifiée à la commande ; les paiements des comptes financés ne sont pas activés dans cette version — lorsque quelque chose n'est pas encore décidé, la réponse le dit."
   ],
   [
     "Contexte Openfund : une checklist est la plus utile là où le compte a des limites strictes. Sur la démo simulée Prop Trading, une perte journalière est mesurée par rapport au plus élevé entre le solde ou les capitaux propres de début de journée et se réinitialise à 00:00 UTC+3, et toucher une limite constitue une violation — écrire la taille et le stop avant l'ordre est donc la manière d'empêcher une seule décision d'atteindre cette ligne. Une checklist et un journal sont un processus, pas un raccourci : l'achat de challenges est ouvert, mais les paiements des comptes financés ne sont pas activés dans cette version, et rien ici n'est un conseil en investissement ni une promesse que la discipline produit un bénéfice ou permet de réussir une évaluation.",

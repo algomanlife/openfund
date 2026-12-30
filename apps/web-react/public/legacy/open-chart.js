@@ -64,7 +64,8 @@
 
   let model = { tabs: [{ id: 1, ...DEFAULT_TAB }], active: 1 };
   let controller = null;
-  let mountedId = null;
+  let mountedId = null, mounted = '';
+  const chartOf = tab => tab.symbol + '|' + tab.timeframe;
 
   const tabState = id => { const d = W.getDoc('tab-' + id); return d && typeof d.state === 'string' ? d.state : null; };
   /* the guest snapshot the parent page keeps across the sign-in remount */
@@ -144,7 +145,7 @@
     const cell = document.createElement('div');
     cell.className = 'oc-chart-cell';
     host.append(cell);
-    mountedId = tab.id;
+    mountedId = tab.id; mounted = chartOf(tab);
     const id = tab.id;
     controller = C.mount(cell, {
       symbol: tab.symbol,
@@ -173,6 +174,7 @@
         const symbol = bare(next && next.symbol), timeframe = String(next && next.timeframe);
         if (SYMBOL_RE.test(symbol)) t.symbol = symbol;
         if (TF_RE.test(timeframe)) t.timeframe = timeframe;
+        mounted = chartOf(t);
         saveTabs();
         renderTabs();
       });
@@ -307,7 +309,8 @@
     model = next;
     renderTabs();
     const tab = model.tabs.find(t => t.id === model.active);
-    if (tab && mountedId !== tab.id) { snapshotTab(); mount(tab); }
+    /* the same tab may now hold another market or timeframe */
+    if (tab && (mountedId !== tab.id || mounted !== chartOf(tab))) { snapshotTab(); mount(tab); }
   });
 
   renderStatus();

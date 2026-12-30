@@ -37,3 +37,5 @@ html[data-theme=light] .dd-code pre{background:#f4f8f6;color:#13221b;border-colo
   .dd-index a{min-height:44px;display:flex;align-items:center}
 }
 @media (hover:none),(pointer:coarse){.dd-copy{min-height:44px}}
+/* narrow screens: the button has its own row, so scrolled code never runs under it */
+@media (max-width:899.98px){.dd-code pre{padding-top:60px;padding-inline-end:16px}}

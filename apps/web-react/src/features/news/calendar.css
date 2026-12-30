@@ -113,7 +113,7 @@ html[data-theme="light"] .calendar-refresh { color: #fff; background: #09100c; b
 html[data-theme="light"] .calendar-filters input::-webkit-calendar-picker-indicator { filter: none; }
 
 /* Website page */
-.news-page { min-width: 0; }
+.news-page { min-width: 0; padding-block: clamp(28px, 5vw, 56px); }
 .news-page .news-host { min-height: 480px; height: min(75vh, 900px); }
 .news-page .news-state { padding-block: 8px; color: var(--muted); }
 .news-page .calendar-scroll { min-width: 0; background: var(--surface); }

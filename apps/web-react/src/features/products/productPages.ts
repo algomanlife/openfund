@@ -62,6 +62,8 @@ export const productCopy = {
   conceptual: text('Conceptual view', 'نمای مفهومی'),
   alert: text('Alert', 'هشدار'),
   rule: text('Rule', 'قانون'),
+  openLong: text('open long', 'باز کردن لانگ'),
+  view: text('Our point of view', 'دیدگاه ما'),
   order: text('Order', 'سفارش'),
 }
 

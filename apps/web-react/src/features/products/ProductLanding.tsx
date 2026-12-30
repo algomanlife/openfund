@@ -47,7 +47,7 @@ function BotArt({ t }: { t: (v: Localized) => string }) {
     </svg>
     <ul className="pl-log">
       <li><b>{t(productCopy.alert)}</b><span dir="ltr">BTC · CHoCH</span><em dir="ltr">12:04:09</em></li>
-      <li><b>{t(productCopy.rule)}</b><span dir="ltr">open long</span><em dir="ltr">12:04:09</em></li>
+      <li><b>{t(productCopy.rule)}</b><span>{t(productCopy.openLong)}</span><em dir="ltr">12:04:09</em></li>
       <li><b>{t(productCopy.order)}</b><span dir="ltr">Hyperliquid</span><em dir="ltr">12:04:10</em></li>
     </ul>
   </div>
@@ -162,7 +162,7 @@ export default function ProductLanding({ page: id }: { page: ProductPageId }) {
       </div>
     </section>
 
-    <section className="intro-band container"><p>{t(page.band[0])}<br /><strong>{t(page.band[1])}</strong></p><span dir="ltr">{page.brand.toUpperCase()} / OUR POINT OF VIEW</span></section>
+    <section className="intro-band container"><p>{t(page.band[0])}<br /><strong>{t(page.band[1])}</strong></p><span><bdi dir="ltr">{page.brand.toUpperCase()}</bdi> / {t(productCopy.view)}</span></section>
 
     <section className="container pl-section" id="editions" aria-labelledby="pl-picker-title">
       <div className="section-heading">

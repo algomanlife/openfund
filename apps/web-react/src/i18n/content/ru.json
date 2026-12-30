@@ -5697,5 +5697,22 @@
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "Правило совета: голосовать может только кошелёк с объявленным NFT совета. Автоматическая проверка кошелька начнётся после объявления коллекции.",
   "The pass that opens the council.": "Пропуск, который открывает двери совета.",
   "Position size increased": "Размер позиции увеличен",
-  "Position size reduced": "Размер позиции уменьшен"
+  "Position size reduced": "Размер позиции уменьшен",
+  "Not tradable": "Не торгуется",
+  "open long": "открыть лонг",
+  "Our point of view": "Наш взгляд",
+  "All measured services are operational": "Все измеряемые сервисы работают",
+  "Buy": "Купить",
+  "Register": "Регистрация",
+  "Rules": "Правила",
+  "Request": "Запрос",
+  "Review": "Проверка",
+  "from": "от",
+  "COUNCIL": "СОВЕТ",
+  "VOTING": "ГОЛОСОВАНИЕ",
+  "PROPOSALS": "ПРЕДЛОЖЕНИЯ",
+  "DECISIONS": "РЕШЕНИЯ",
+  "ROADMAP": "ДОРОЖНАЯ КАРТА",
+  "DOCUMENTS": "ДОКУМЕНТЫ",
+  "Starting at": "От"
 }

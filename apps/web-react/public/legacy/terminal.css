@@ -698,7 +698,7 @@ html[data-theme="light"] .submit:hover{background:#096b44}
 }
 /* light theme: the darker brand green keeps WCAG AA contrast on white */
 html[data-theme="light"] .of-oracle-badge { color: #17734f; }
-@media (max-height:1000px){.lev-scale{display:none}} /* the ticket must fit without scrolling on laptop heights */
+@media (max-height:1000px){.lev-scale{display:none}.lev-ruler{padding-bottom:12px}} /* the ticket must fit without scrolling on laptop heights */
 /* short screens: the plain slider replaces the painted ruler so the whole ticket fits */
-@media (max-height:800px){.lev-track,.lev-marker{display:none}.lev-ruler{margin:2px 0 0}.lev-ruler input[type=range]{position:static;display:block;inline-size:100%;block-size:16px;opacity:1;-webkit-appearance:auto;appearance:auto;accent-color:var(--lev-tone)}
+@media (max-height:800px){.lev-track,.lev-marker{display:none}.lev-ruler{margin:2px 0 0;padding-bottom:0}.lev-ruler input[type=range]{position:static;display:block;inline-size:100%;block-size:16px;opacity:1;-webkit-appearance:auto;appearance:auto;accent-color:var(--lev-tone)}
   .lev-ruler input[type=range]::-webkit-slider-thumb{-webkit-appearance:auto;block-size:auto}}

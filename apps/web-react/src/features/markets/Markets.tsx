@@ -8,7 +8,7 @@ import { useGainsMarkets, priceFor } from './useGainsMarkets'
 import { fetchCmsPageMeta, type CmsPageMeta } from '../../cms/client'
 import {
   CATEGORY_ORDER, CATEGORY_LABELS, filterMarkets, formatPrice, groupCounts,
-  isStale, type CategoryKey,
+  isStale, isTradable, type CategoryKey,
 } from './marketsData'
 import './markets.css'
 import DirArrow from '../../ui/DirArrow'
@@ -133,6 +133,7 @@ export default function Markets() {
           {shown.map(m => {
             const p = priceFor(prices, m.symbol)
             const stale = p ? isStale(p) : false
+            const tradable = isTradable(m)
             const freshTick = p ? Date.now() - (p.tickAt || 0) < 1800 : false
             return (
               <li key={m.symbol}>
@@ -141,13 +142,13 @@ export default function Markets() {
                   <span className="mk-card-head">
                     <MarketIcon base={m.base} group={m.group} size={26} />
                     <span dir="ltr" className="mk-symbol"><b>{m.base}</b>{m.quote ? <small>/{m.quote}</small> : null}</span>
-                    <span className={`mk-status ${!m.isOpen ? 'closed' : stale ? 'old' : ''}`}>
-                      {!m.isOpen ? text('Closed', 'بسته')[locale] : stale ? text('Stale', 'قدیمی')[locale] : text('Open', 'باز')[locale]}
+                    <span className={`mk-status ${!m.isOpen || !tradable ? 'closed' : stale ? 'old' : ''}`}>
+                      {!tradable ? text('Not tradable', 'غیرقابل معامله')[locale] : !m.isOpen ? text('Closed', 'بسته')[locale] : stale ? text('Stale', 'قدیمی')[locale] : text('Open', 'باز')[locale]}
                     </span>
                   </span>
                   <span className="mk-card-row">
                     <span className="mk-cat">{CATEGORY_LABELS[(m.group || '') as CategoryKey]?.[locale] || m.group || '—'}</span>
-                    {m.maxLeverage != null && <span className="numeric mk-lev" dir="ltr">{number(Number(m.maxLeverage) || 0, locale)}×</span>}
+                    {m.maxLeverage != null && <span className="numeric mk-lev" dir="ltr">{tradable ? `${number(Number(m.maxLeverage) || 0, locale)}×` : '—'}</span>}
                   </span>
                   <span className={`mk-card-row`}>
                     <span className={`numeric price-cell mk-price${p ? '' : ' none'}`}>{p ? formatPrice(p.mark, m.pricePrecision) : '—'}</span>

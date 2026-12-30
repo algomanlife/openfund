@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale, useUiLocale } from '../information/InformationShell'
 import CouncilChamber from './CouncilChamber'
-import { text, number } from '../information/content'
+import { text, number, sectionNumber } from '../information/content'
 import { useOpenfundSession } from '../../session/useOpenfundSession'
 import { fetchCmsGovernance, type CmsGovernanceContent } from '../../cms/client'
 import { useGovernance, type CouncilData, type DecisionsData, type OverviewData, type ProposalList } from './api'
@@ -14,6 +14,13 @@ import ProposalVote from './ProposalVote'
 import { formatDate, categoryLabel } from './governanceModel'
 import EconomyNav from '../economy/EconomyNav'
 import './governance.css'
+
+/* the backend's own sentence is English only: the page says it from the council data */
+const councilNote = (council: CouncilData) => !council.term
+  ? text('No council term is active. No council has been seated, so no seat is shown as filled.', 'هیچ دورهٔ شورا فعال نیست. شورایی تشکیل نشده و هیچ کرسی پر نمایش داده نمی‌شود.')
+  : council.term.appointmentMethod === 'appointed'
+    ? text('Appointed by company management — not community-elected', 'منصوب‌شده توسط مدیریت شرکت — نه انتخاب‌شده توسط جامعه')
+    : text('Elected by constituency vote', 'انتخاب‌شده با رأی گروه‌ها')
 import DirArrow from '../../ui/DirArrow'
 
 const SECTIONS = [
@@ -56,7 +63,7 @@ export default function Governance() {
       <nav className="gv-toc" aria-label={text('On this page', 'در این صفحه')[locale]}>{SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label[locale]}</a>)}</nav>
 
       <section id="overview" className="gv-section" aria-labelledby="gv-h-overview">
-        <span className="eyebrow">01 / {text('HYBRID GOVERNANCE', 'حاکمیت ترکیبی')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(1, locale)} / {text('HYBRID GOVERNANCE', 'حاکمیت ترکیبی')[locale]}</span>
         <h2 id="gv-h-overview">{text('Two authorities. One clear boundary.', 'دو اختیار. یک مرز روشن.')[locale]}</h2>
         <ArchitectureDiagram locale={locale} />
         <AuthorityComparison locale={locale} />
@@ -66,7 +73,7 @@ export default function Governance() {
       </section>
 
       <section id="council" className="gv-section" aria-labelledby="gv-h-council">
-        <span className="eyebrow">02 / {text('COUNCIL', 'شورا')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(2, locale)} / {text('COUNCIL', 'شورا')[locale]}</span>
         <h2 id="gv-h-council">{text('Ten seats, five constituencies.', 'ده کرسی، پنج گروه.')[locale]}</h2>
         <aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{text('Only Council NFT holders can enter the council. There is one council pass per seat, plus passes for observers, and only a wallet that holds a council pass can vote. The sale has not opened yet.', 'فقط دارندگان NFT شورا می‌توانند وارد شورا شوند. برای هر کرسی یک مجوز شورا وجود دارد و مجوزهایی هم برای ناظران است؛ فقط کیف پولی که مجوز شورا را دارد می‌تواند رأی بدهد. فروش هنوز باز نشده است.')[locale]} <Link className="text-link" to={`/${ui}/council-nft`}>{text('Council NFT', 'NFT شورا')[locale]} <DirArrow kind="forward" /></Link></p></aside>
         <StateBox state={council.state} locale={locale} empty="" onRetry={council.reload}>{c => <CouncilGrid data={c} locale={locale} />}</StateBox>
@@ -77,7 +84,7 @@ export default function Governance() {
       </section>
 
       <section id="proposals" className="gv-section" aria-labelledby="gv-h-proposals">
-        <span className="eyebrow">03 / {text('PROPOSALS', 'پیشنهادها')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(3, locale)} / {text('PROPOSALS', 'پیشنهادها')[locale]}</span>
         <h2 id="gv-h-proposals">{text('Openfund Proposals (OFP)', 'پیشنهادهای اوپن‌فاند (OFP)')[locale]}</h2>
         <label className="gv-filter">{text('Status', 'وضعیت')[locale]}{' '}
           <select className="uk-select" value={filter} onChange={e => setFilter(e.target.value)}>
@@ -90,7 +97,7 @@ export default function Governance() {
       </section>
 
       <section id="voting" className="gv-section" aria-labelledby="gv-h-voting">
-        <span className="eyebrow">04 / {text('VOTING', 'رأی‌گیری')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(4, locale)} / {text('VOTING', 'رأی‌گیری')[locale]}</span>
         <h2 id="gv-h-voting">{text('Council voting', 'رأی‌گیری شورا')[locale]}</h2>
         <p>{text('Only seated council members can vote. Everyone else sees the same information, read-only.', 'فقط اعضای شورا می‌توانند رأی دهند. دیگران همین اطلاعات را فقط‌خواندنی می‌بینند.')[locale]}</p>
         <StateBox state={overview.state} locale={locale} empty={text('No council vote is open.', 'رأی‌گیری بازی وجود ندارد.')[locale]} isEmpty={d => d.openVotes.length === 0} onRetry={overview.reload}>
@@ -102,7 +109,7 @@ export default function Governance() {
       </section>
 
       <section id="decisions" className="gv-section" aria-labelledby="gv-h-decisions">
-        <span className="eyebrow">05 / {text('DECISIONS', 'تصمیم‌ها')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(5, locale)} / {text('DECISIONS', 'تصمیم‌ها')[locale]}</span>
         <h2 id="gv-h-decisions">{text('Recorded decisions', 'تصمیم‌های ثبت‌شده')[locale]}</h2>
         <StateBox state={decisions.state} locale={locale} empty={text('No decision has been recorded yet.', 'هنوز تصمیمی ثبت نشده است.')[locale]} isEmpty={d => d.decisions.length === 0 && d.blocked.length === 0} onRetry={decisions.reload}>
           {d => <DecisionList data={d} locale={locale} href={href} />}
@@ -110,16 +117,16 @@ export default function Governance() {
       </section>
 
       <section id="roadmap" className="gv-section" aria-labelledby="gv-h-roadmap">
-        <span className="eyebrow">06 / {text('ROADMAP', 'نقشهٔ راه')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(6, locale)} / {text('ROADMAP', 'نقشهٔ راه')[locale]}</span>
         <h2 id="gv-h-roadmap">{text('Governance milestones', 'نقاط عطف حاکمیت')[locale]}</h2>
         <Roadmap items={milestones} locale={locale} />
       </section>
 
       <section id="documents" className="gv-section" aria-labelledby="gv-h-docs">
-        <span className="eyebrow">07 / {text('DOCUMENTS', 'مستندات')[locale]}</span>
+        <span className="eyebrow">{sectionNumber(7, locale)} / {text('DOCUMENTS', 'مستندات')[locale]}</span>
         <h2 id="gv-h-docs">{text('Policies and procedures', 'سیاست‌ها و روندها')[locale]}</h2>
         <DocLinks locale={locale} />
-        {overview.state.status === 'ready' && <p className="uk-text-meta gv-note">{overview.state.data.initialCouncilNote} · {number(overview.state.data.council.seatedCount, locale)}/{number(10, locale)}</p>}
+        {overview.state.status === 'ready' && <p className="uk-text-meta gv-note">{councilNote(overview.state.data.council)[locale]} · {number(overview.state.data.council.seatedCount, locale)}/{number(10, locale)}</p>}
       </section>
     </div>
   </InformationShell>

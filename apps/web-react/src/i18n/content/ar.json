@@ -5697,5 +5697,22 @@
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "قاعدة المجلس: لا تصوّت إلا محفظة تحمل NFT المجلس المعلن. يبدأ التحقق التلقائي من المحفظة عند الإعلان عن المجموعة.",
   "The pass that opens the council.": "التصريح الذي يفتح باب المجلس.",
   "Position size increased": "زيادة حجم المركز",
-  "Position size reduced": "تقليص حجم المركز"
+  "Position size reduced": "تقليص حجم المركز",
+  "Not tradable": "غير قابل للتداول",
+  "open long": "فتح صفقة شراء",
+  "Our point of view": "وجهة نظرنا",
+  "All measured services are operational": "جميع الخدمات المقاسة تعمل",
+  "Buy": "شراء",
+  "Register": "تسجيل",
+  "Rules": "القواعد",
+  "Request": "طلب",
+  "Review": "مراجعة",
+  "from": "من",
+  "COUNCIL": "المجلس",
+  "VOTING": "التصويت",
+  "PROPOSALS": "المقترحات",
+  "DECISIONS": "القرارات",
+  "ROADMAP": "خارطة الطريق",
+  "DOCUMENTS": "الوثائق",
+  "Starting at": "ابتداءً من"
 }

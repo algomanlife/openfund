@@ -365,3 +365,6 @@ html:is([lang=ru],[lang=zh-CN]) .information-page .info-hero h1,.info-main[lang=
 .capability-status{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:inherit;gap:6px 10px;margin:14px 0 0;font-size:max(var(--ds-text-min),.875rem);color:var(--ds-text-muted)}
 .capability-status-label{display:inline-block;padding:2px 10px;border:1px solid var(--ds-line);border-radius:var(--ds-radius-pill);background:var(--ds-surface);color:var(--ds-warning);font-weight:700;white-space:nowrap}
 .capability-status[data-state="arbitrum-sepolia"] .capability-status-label,.capability-status[data-state="informational"] .capability-status-label{color:var(--ds-info)}
+/* the label and its note follow the hero: centred, or at the start next to a picture */
+.information-page .info-hero .capability-status{justify-content:center}
+@media (min-width:1024px){.information-page .info-hero.has-visual .capability-status{justify-content:flex-start}}

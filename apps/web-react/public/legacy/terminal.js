@@ -69,7 +69,7 @@ const I18N = {
     'dd.foot': 'بازارها و قیمت‌ها از Open Oracle · بازارهای بسته فقط قابل مشاهده‌اند',
     'cat.crypto': 'رمزارز', 'cat.forex': 'فارکس', 'cat.stocks': 'سهام', 'cat.indices': 'شاخص', 'cat.commodity': 'کالا',
     'book.tab': 'اوردربوک', 'book.tradesTab': 'تریدها', 'book.communityTab': 'اخبار جامعه',
-    'book.grouping': 'گروینگ', 'book.compact': 'فشرده', 'book.simulated': 'شبیه‌سازی‌شده',
+    'book.grouping': 'گروه‌بندی قیمت', 'book.compact': 'فشرده', 'book.simulated': 'شبیه‌سازی‌شده',
     'book.price': 'قیمت', 'book.size': 'اندازه', 'book.total': 'جمع', 'book.time': 'زمان',
     'book.note': 'دفتر سفارش مجازی Open Oracle — نقدینگی شبیه‌سازی‌شده بر پایهٔ مخزن؛ سفارش ثابتی در دفتر نیست.',
     'book.spread': 'اسپرد',
@@ -100,6 +100,7 @@ const I18N = {
     'sz.qtyLabel': 'اندازه نماد', 'sz.lotsLabel': 'لاتیج', 'pos.entry': 'نقطه ورود',
     'ctab.funding': 'فاندینگ', 'ctab.details': 'جزئیات', 'fund.loading': 'در حال بارگذاری دادهٔ بازار…', 'fund.unavailable': 'دادهٔ بازار در دسترس نیست.', 'fund.retry': 'تلاش دوباره', 'fund.long': 'لانگ', 'fund.short': 'شورت', 'fund.borrowing': 'نرخ قرض', 'fund.perHour': 'در ساعت', 'fund.perYear': 'سالانه', 'fund.oi': 'موقعیت‌های باز', 'fund.skew': 'عدم توازن', 'fund.longs': 'لانگ‌ها', 'fund.shorts': 'شورت‌ها', 'fund.range': 'بازهٔ زمانی', 'fund.interval': 'فاصلهٔ نمونه', 'fund.series': 'سمت', 'fund.annualized': 'سالانه‌شده', 'fund.r1d': '۱ روز', 'fund.r1w': '۱ هفته', 'fund.r1m': '۱ ماه', 'fund.r3m': '۳ ماه', 'fund.availableFrom': 'داده از این تاریخ موجود است:', 'fund.noSamples': 'هنوز نمونه‌ای ثبت نشده است؛ تاریخچه با نخستین نمونهٔ ساعتی آغاز می‌شود.', 'fund.source': 'دادهٔ بازار از Open Oracle', 'fund.sampled': 'تاریخچه هر ساعت توسط اوپن‌فاند نمونه‌برداری می‌شود', 'fund.chart': 'نمودار نرخ فاندینگ', 'det.spec': 'مشخصات بازار در Open Oracle', 'det.limits': 'محدودیت‌های حساب اوپن‌فاند شما', 'det.market': 'بازار', 'det.status': 'وضعیت', 'det.open': 'باز', 'det.closed': 'بسته', 'det.minLev': 'کمترین اهرم', 'det.maxLev': 'بیشترین اهرم', 'det.minCollateral': 'کمترین وثیقه', 'det.minPosition': 'کمترین اندازهٔ پوزیشن', 'det.openFee': 'کارمزد باز کردن', 'det.closeFee': 'کارمزد بستن', 'det.spread': 'اسپرد', 'det.collaterals': 'وثیقه‌های پذیرفته', 'det.margin': 'حالت مارجین', 'det.isolated': 'ایزوله', 'det.cross': 'کراس', 'det.propMax': 'سقف اهرم سیاست پراپ', 'det.effective': 'بیشترین اهرم مجاز', 'det.ofSpread': 'اسپرد اوپن‌فاند', 'det.ofSlippage': 'لغزش قیمت (اسلیپیج)', 'det.ofStops': 'حد ضرر و حد سود', 'det.ofStopsValue': 'اجرا دقیقاً در سطح شما', 'det.guarantee': 'تضمین اجرا در همهٔ حساب‌های اوپن‌فاند، حتی هنگام انتشار اخبار.', 'det.planNote': 'پلن چلنج شما می‌تواند سقف پایین‌تری داشته باشد؛ همیشه سخت‌گیرانه‌ترین محدودیت اعمال می‌شود.', 'det.perpNote': 'حساب‌های پرپچوال از محدودیت‌های بازار اعلام‌شده در Open Oracle پیروی می‌کنند.', 'fav.strip': 'علاقه‌مندی‌ها', 'fav.empty': 'با ☆ نمادها را به علاقه‌مندی‌ها اضافه کنید',
     'ctab.chart': 'نمودار', 'ctab.news': 'اخبار و اطلاعات',
+    'fav.add': 'افزودن به فهرست پیگیری', 'fav.remove': 'حذف از فهرست پیگیری',
     'mtab.label': 'تب‌های نمودار', 'mtab.new': 'تب نمودار جدید', 'mtab.close': 'بستن',
     'of.sl': 'استاپ‌لاس <em>USD · اختیاری</em>', 'of.tp': 'تیک‌پرافیت <em>USD · اختیاری</em>',
     'rk.entry': 'نقطه ورود تخمینی', 'rk.oracle': 'قیمت اندیس', 'rk.liq': 'لیکوییدیشن تخمینی',
@@ -145,7 +146,6 @@ const I18N = {
     'tag.pending': 'در انتظار',
     'res.filled': 'انجام‌شده', 'res.cancelled': 'لغو‌شده', 'res.closed-profit': 'بسته با سود', 'res.closed-loss': 'بسته با زیان',
     'res.stop-loss': 'استاپ‌لاس', 'res.take-profit': 'تیک‌پرافیت', 'res.market-close': 'بستن مارکت', 'res.liquidation': 'لیکویید شد',
-    'res.filled': 'فیل شد', 'res.cancelled': 'کنسل شد',
     'empty.positions': 'موقعیت بازی وجود ندارد. از پنل سفارش یکی باز کن یا سناریوی دمو را بارگذاری کن.',
     'empty.orders': 'سفارش بازی وجود ندارد.',
     'empty.history': 'هنوز تاریخچهٔ سفارشی وجود ندارد.',
@@ -228,6 +228,7 @@ const EN = {
   'sz.qtyLabel': 'Quantity', 'sz.lotsLabel': 'Lotage', 'pos.entry': 'Entry Price',
   'ctab.funding': 'Funding', 'ctab.details': 'Details', 'fund.loading': 'Loading market data…', 'fund.unavailable': 'Market data is unavailable.', 'fund.retry': 'Try again', 'fund.long': 'Long', 'fund.short': 'Short', 'fund.borrowing': 'Borrowing', 'fund.perHour': 'per hour', 'fund.perYear': 'per year', 'fund.oi': 'Open interest', 'fund.skew': 'Skew', 'fund.longs': 'Longs', 'fund.shorts': 'Shorts', 'fund.range': 'Range', 'fund.interval': 'Interval', 'fund.series': 'Side', 'fund.annualized': 'Annualized', 'fund.r1d': '1D', 'fund.r1w': '1W', 'fund.r1m': '1M', 'fund.r3m': '3M', 'fund.availableFrom': 'Data available from', 'fund.noSamples': 'No samples yet: the history starts with the first hourly sample.', 'fund.source': 'Market data from Open Oracle', 'fund.sampled': 'history sampled hourly by Openfund', 'fund.chart': 'Funding rate chart', 'det.spec': 'Open Oracle market specification', 'det.limits': 'Your Openfund account limits', 'det.market': 'Market', 'det.status': 'Status', 'det.open': 'Open', 'det.closed': 'Closed', 'det.minLev': 'Minimum leverage', 'det.maxLev': 'Maximum leverage', 'det.minCollateral': 'Minimum collateral', 'det.minPosition': 'Minimum position size', 'det.openFee': 'Opening fee', 'det.closeFee': 'Closing fee', 'det.spread': 'Spread', 'det.collaterals': 'Accepted collateral', 'det.margin': 'Margin mode', 'det.isolated': 'Isolated', 'det.cross': 'Cross', 'det.propMax': 'Prop policy leverage cap', 'det.effective': 'Maximum allowed leverage', 'det.ofSpread': 'Openfund spread', 'det.ofSlippage': 'Slippage', 'det.ofStops': 'Stop-loss and take-profit', 'det.ofStopsValue': 'Filled at your level', 'det.guarantee': 'Execution guarantee on every Openfund account, also during news.', 'det.planNote': 'Your challenge plan can set a lower limit; the strictest limit always applies.', 'det.perpNote': 'Perpetual accounts follow the market limits published by Open Oracle.', 'fav.strip': 'Favorites', 'fav.empty': 'Star a market (☆) to pin it here',
   'ctab.chart': 'Chart', 'ctab.news': 'News & info',
+  'fav.add': 'Add to watchlist', 'fav.remove': 'Remove from watchlist',
   'mtab.label': 'Chart tabs', 'mtab.new': 'New chart tab', 'mtab.close': 'Close',
   'of.sl': 'Stop Loss <em>USD · optional</em>', 'of.tp': 'Take Profit <em>USD · optional</em>',
   'rk.entry': 'Est. Entry Price', 'rk.oracle': 'Index price', 'rk.liq': 'Est. liquidation',
@@ -576,10 +577,10 @@ function mktTabsAdd(){
 }
 function mktTabsClose(i){
   if (mktTabs.list.length < 2) return;
+  const wasActive = i === mktTabs.active;
   mktTabs.list.splice(i, 1);
   if (mktTabs.active >= mktTabs.list.length) mktTabs.active = mktTabs.list.length - 1;
   else if (i < mktTabs.active) mktTabs.active--;
-  const wasActive = i === mktTabs.active || i === mktTabs.active + 1;
   mktTabsSave(); mktTabsRender();
   if (wasActive) mktTabsApply(mktTabs.list[mktTabs.active]);
 }
@@ -599,7 +600,7 @@ function mktTabsInit(){
   mktTabs.list = saved.length ? saved.map(x => ({ symbol: x.symbol, tf: x.tf })) : [{ symbol: S.marketId, tf: String(S.tf) }];
   mktTabs.active = Math.min(Math.max(0, Number(doc?.active) || 0), mktTabs.list.length - 1);
   /* the terminal opens on its requested market: that tab becomes active */
-  const at = mktTabs.list.findIndex(x => x.symbol === S.marketId);
+  const at = mktTabs.list[mktTabs.active].symbol === S.marketId ? mktTabs.active : mktTabs.list.findIndex(x => x.symbol === S.marketId);
   if (at >= 0) mktTabs.active = at; else mktTabs.list[mktTabs.active].symbol = S.marketId;
   mktTabsRender();
 }
@@ -809,7 +810,7 @@ function paintDropdown(rebuild){
     const p = board.getMark(li.dataset.id);
     if (!p) continue;
     const cell = li.querySelector('[data-cell="price"]');
-    const d = Number((board.getMeta(li.dataset.id) || {}).pricePrecision || 2);
+    const d = Number((board.getMeta(li.dataset.id) || {}).pricePrecision ?? 2);
     const txt = fmt.price(p, d);
     if (cell.textContent !== txt){
       cell.classList.remove('flash-up', 'flash-down');
@@ -962,7 +963,9 @@ function updateStarBtn(){
   const b = $('cur-star');
   b.textContent = S.favorites.has(S.marketId) ? '★' : '☆';
   b.classList.toggle('on', S.favorites.has(S.marketId));
-  b.title = S.favorites.has(S.marketId) ? 'Remove from watchlist' : 'Add to watchlist';
+  b.title = S.favorites.has(S.marketId) ? t('fav.remove') : t('fav.add');
+  b.setAttribute('aria-label', b.title);
+  b.setAttribute('aria-pressed', String(S.favorites.has(S.marketId)));
 }
 $('cur-star').addEventListener('click', () => toggleFavorite(S.marketId));
 
@@ -2046,7 +2049,7 @@ function velaPositionsSync(){
   syncingPositionDrawings = true;
   try {
   /* the box spans from the position's open time to "now" */
-  const t = Math.floor(Date.now() / 60000) * 60000;
+  const t = Math.floor(serverNow() / 60000) * 60000;
   const want = new Map();  /* positionId → overlay model (positionOverlayModel) */
   for (const p of st.positions){
     if (p.market !== S.marketId) continue;          /* symbol isolation */
@@ -2126,11 +2129,16 @@ function velaPositionsSync(){
 }
 /* ---------- candle mapping (chart timeframe → bucket) ---------- */
 function chartTimeframe(){ return String(vc?.chart?.market?.timeframe ?? S.tf); }
-function chartBarMs(){
-  return ({ '1': 1, '5': 5, '15': 15, '30': 30, '60': 60, '240': 240, 'D': 1440, '1D': 1440, '1m': 1, '5m': 5, '15m': 15, '30m': 30, '1h': 60, '4h': 240, '1d': 1440 }[chartTimeframe()] || 1) * 60000;
+/* the same candles the chart data is built from, so any typed timeframe,
+   weeks and months included, has overlays on its own candles */
+function chartBar(){
+  const tf = chartTimeframe();
+  try { return window.OpenfundGains.candleSpec(tf); }
+  catch(e){ return { interval: '1m', ms: 60000, start: time => Math.floor(Number(time) / 60000) * 60000 }; }
 }
+const serverNow = () => window.OpenfundServerClock?.now() ?? Date.now();
 /* UTC bucket start of the candle containing `time` (Gains candles are UTC-aligned) */
-function positionSpan(openedAt, now){ return window.OpenfundPositionOverlay.span(openedAt, now, chartBarMs(), 12); }
+function positionSpan(openedAt, now){ return window.OpenfundPositionOverlay.span(openedAt, now, chartBar(), 12); }
 
 /* ---------- entry boundary: "نقطه ورود" at the authoritative entry ----------
    One locked horizontal segment per open position on this market, from the
@@ -2179,19 +2187,19 @@ function syncEntryBoundaries(dr, st, now){
 const execMarkers = new Map();     /* `${bucket}|${side}` → { id, sig } */
 const candleRanges = new Map();    /* `${symbol}|${tf}|${bucket}` → {high, low} | 'pending' | null */
 let liveBar = null;
-function candleRange(bucket, barMs){
+function candleRange(bucket, bar){
   if (liveBar && Number(liveBar.time) === bucket) return { high: Number(liveBar.high), low: Number(liveBar.low) };
   const key = `${S.marketId}|${chartTimeframe()}|${bucket}`;
   const hit = candleRanges.get(key);
   if (hit === 'pending') return undefined;
   if (hit !== undefined) return hit;
-  const interval = G?.TF_MAP?.[chartTimeframe()];
-  if (!interval || !G.fetchCandles) { candleRanges.set(key, null); return null; }
+  if (!G?.fetchCandles) { candleRanges.set(key, null); return null; }
   candleRanges.set(key, 'pending');
   const market = S.marketId;
-  G.fetchCandles(market, interval, bucket, bucket + barMs - 1).then(bars => {
-    const bar = bars.find(b => b.time === bucket) || bars.find(b => b.time <= bucket && bucket < b.time + barMs) || null;
-    candleRanges.set(key, bar ? { high: bar.high, low: bar.low } : null);
+  /* a candle the API does not serve itself is the range of its parts */
+  G.fetchCandles(market, bar.interval, bucket, bar.start(bucket + bar.ms) - 1).then(parts => {
+    const own = parts.filter(b => bar.start(b.time) === bucket);
+    candleRanges.set(key, own.length ? { high: Math.max(...own.map(b => b.high)), low: Math.min(...own.map(b => b.low)) } : null);
   }).catch(() => candleRanges.set(key, null)).finally(() => { if (S.marketId === market) velaPositionsSync(); });
   return undefined;
 }
@@ -2205,8 +2213,8 @@ function syncExecutionMarkers(dr, st){
     syncExecutionMarks(new Map());
     return;
   }
-  const barMs = chartBarMs();
-  const groups = PO.executionGroups(PO.executionFills([...(st.positions || []), ...(st.history || [])], S.marketId), barMs);
+  const bar = chartBar();
+  const groups = PO.executionGroups(PO.executionFills([...(st.positions || []), ...(st.history || [])], S.marketId), bar);
   const present = new Set((dr.all ? dr.all() : []).map(d => d.id));
   for (const [key, m] of [...execMarkers]){
     if (!groups.has(key) || !present.has(m.id)){ if (present.has(m.id)) try { dr.remove(m.id) } catch(err){}; execMarkers.delete(key); }
@@ -2214,7 +2222,7 @@ function syncExecutionMarkers(dr, st){
   const light = document.documentElement.dataset.theme === 'light';
   const buy = light ? '#12965D' : '#82E7BD', sell = light ? '#C0453E' : '#E89483';
   for (const [key, g] of groups){
-    const range = candleRange(g.bucket, barMs);
+    const range = candleRange(g.bucket, bar);
     if (range === undefined) continue;                 /* candle still loading */
     const long = g.side === 'long';
     const price = PO.markerPrice(g, range), label = g.label;

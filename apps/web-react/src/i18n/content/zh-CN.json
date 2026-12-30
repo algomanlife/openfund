@@ -5697,5 +5697,22 @@
   "Council rule: only a wallet that holds the announced Council NFT can vote. The automatic wallet check starts when the collection is announced.": "理事会规则：只有持有已公布的理事会 NFT 的钱包才能投票。钱包自动核验将在系列公布后启用。",
   "The pass that opens the council.": "开启理事会大门的通行证。",
   "Position size increased": "仓位增加",
-  "Position size reduced": "仓位减少"
+  "Position size reduced": "仓位减少",
+  "Not tradable": "不可交易",
+  "open long": "开多",
+  "Our point of view": "我们的观点",
+  "All measured services are operational": "所有已测量的服务运行正常",
+  "Buy": "购买",
+  "Register": "注册",
+  "Rules": "规则",
+  "Request": "申请",
+  "Review": "审核",
+  "from": "起价",
+  "COUNCIL": "理事会",
+  "VOTING": "投票",
+  "PROPOSALS": "提案",
+  "DECISIONS": "决定",
+  "ROADMAP": "路线图",
+  "DOCUMENTS": "文件",
+  "Starting at": "起价"
 }

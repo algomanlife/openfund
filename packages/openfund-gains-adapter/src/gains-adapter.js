@@ -77,6 +77,14 @@ function bucket(time, spec){
   return day - ((date.getUTCDay() + 6) % 7) * 86400000;
 }
 
+/* The candles of a chart timeframe, for overlays drawn on them: `ms` is the
+   length (the longest one for a month), `start(time)` the candle's own start
+   and `interval` what the candle API serves for it. */
+function candleSpec(timeframe){
+  const spec = resolution(timeframe);
+  return { interval: spec.interval, ms: spec.ms || (spec.calendar === 'week' ? 7 : 31) * 86400000, start: time => bucket(Number(time), spec) };
+}
+
 function aggregate(bars, spec){
   const out = [];
   for (const bar of bars){
@@ -199,7 +207,7 @@ function dashSymbol(symbol){ return symbol.replace('/', '-'); }
 async function fetchCandles(symbol, interval, fromMs, toMs){
   const data = await get('/markets/' + encodeURIComponent(dashSymbol(symbol)) +
     '/candles?interval=' + encodeURIComponent(interval) +
-    '&from=' + Math.floor(fromMs) + '&to=' + Math.floor(toMs == null ? Date.now() : toMs));
+    '&from=' + Math.floor(fromMs) + '&to=' + Math.floor(toMs == null ? serverClock.now() : toMs));
   const byTime = new Map(); // Last valid correction wins, regardless of input order.
   for (const c of data){
     const time = Number(c.time), open = Number(c.open), high = Number(c.high),
@@ -221,7 +229,7 @@ async function fetchCandles(symbol, interval, fromMs, toMs){
 
 /* 24h stats derived from real 1h candles (no volume/OI — not provided) */
 async function stats24h(symbol){
-  const now = Date.now();
+  const now = serverClock.now();
   const bars = await fetchCandles(symbol, '1h', now - 25 * 3600000, now);
   if (!bars.length) return null;
   let high = -Infinity, low = Infinity;
@@ -416,7 +424,7 @@ function createVelaProvider(){
       const spec = resolution(timeframe);
       const interval = spec.interval;
       const tfMs = spec.ms || (spec.calendar === 'week' ? 7 : 31) * 86400000;
-      const to = range && range.to != null ? range.to : Date.now();
+      const to = range && range.to != null ? range.to : serverClock.now();
       /* default window: ~500 bars (bounded; Gains serves recent history) */
       const from = range && range.from != null ? range.from : to - (range?.limit || 500) * tfMs;
       const bars = await fetchCandles(ticker, interval, bucket(from, spec), to);
@@ -474,9 +482,9 @@ function createVelaProvider(){
       let bucketStart = 0, open = null, high = -Infinity, low = Infinity, volume;
       const onPrice = p => {
         if (p.market !== ticker || p.stale) return;
-        const now = Date.now();
         const price = p.mark;
-        const start = bucket(now, spec);
+        /* server time: a wrong visitor clock must not open a candle of its own */
+        const start = bucket(serverClock.now(), spec);
         if (start !== bucketStart){
           const tail = tails.get(ticker + ':' + timeframe);
           bucketStart = start;
@@ -507,7 +515,7 @@ function createVelaProvider(){
 global.OpenfundGains = {
   API, WS, TF_MAP, TF_MS,
   rest: get, marketList, priceSnapshot,
-  fetchCandles, stats24h,
+  fetchCandles, stats24h, candleSpec,
   subscribePrices, subscribeStatus, priceSource, ORACLE,
   createVelaProvider, openInterestUsd
 };

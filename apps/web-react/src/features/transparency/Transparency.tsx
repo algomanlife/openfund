@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
-import { labels, text as t, type Localized, type Locale } from '../information/content'
+import { labels, text as t, sectionNumber, type Localized, type Locale } from '../information/content'
 import EconomyNav from '../economy/EconomyNav'
 import { Bars, Kpi, Source, StateBlock, Status, backendText, day, int, pct, usd, when, useRemote } from '../economy/ui'
 import type { TransparencyReport, TreasuryView } from '../economy/types'
@@ -83,7 +83,7 @@ function Treasury({ tv, locale }: { tv: TreasuryView; locale: Locale }) {
 function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
   const s = r.sales, c = r.challenges, p = r.payouts, pos = r.position
   return <>
-    <Reveal className="econ-section" id="sales"><div className="section-top"><div><span className="eyebrow">01 / {t('SALES & REVENUE', 'فروش و درآمد')[locale]}</span><h2>{t('Confirmed sales only.', 'فقط فروش‌های تأییدشده.')[locale]}</h2></div><p>{t('Generated', 'تولید')[locale]} {when(r.generatedAt, locale)}</p></div>
+    <Reveal className="econ-section" id="sales"><div className="section-top"><div><span className="eyebrow">{sectionNumber(1, locale)} / {t('SALES & REVENUE', 'فروش و درآمد')[locale]}</span><h2>{t('Confirmed sales only.', 'فقط فروش‌های تأییدشده.')[locale]}</h2></div><p>{t('Generated', 'تولید')[locale]} {when(r.generatedAt, locale)}</p></div>
       <div className="econ-grid">
         <Kpi label={t('Challenges sold', 'چلنج‌های فروخته‌شده')[locale]} value={<Count v={s.challengesSold} locale={locale} />} note={`${int(s.uniqueCustomers, locale)} ${t('unique customers', 'مشتری یکتا')[locale]}`} />
         <Kpi label={t('Gross revenue', 'درآمد ناخالص')[locale]} value={<Money v={s.grossRevenueUsd} locale={locale} />} note={`${t('Average order', 'میانگین خرید')[locale]} ${usd(s.averageOrderUsd, locale)}`} />
@@ -102,7 +102,7 @@ function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
       <Source locale={locale}>{s.source}</Source>
     </Reveal>
 
-    <Reveal className="econ-section" id="challenges"><div className="section-top"><div><span className="eyebrow">02 / {t('CHALLENGE STATISTICS', 'آمار چلنج‌ها')[locale]}</span><h2>{t('Outcomes from the evaluation engine.', 'نتایج از موتور ارزیابی.')[locale]}</h2></div><Link className="text-link" to={`/${locale}/rulebook`}>{labels.rulebook[locale]} <DirArrow kind="external" /></Link></div>
+    <Reveal className="econ-section" id="challenges"><div className="section-top"><div><span className="eyebrow">{sectionNumber(2, locale)} / {t('CHALLENGE STATISTICS', 'آمار چلنج‌ها')[locale]}</span><h2>{t('Outcomes from the evaluation engine.', 'نتایج از موتور ارزیابی.')[locale]}</h2></div><Link className="text-link" to={`/${locale}/rulebook`}>{labels.rulebook[locale]} <DirArrow kind="external" /></Link></div>
       <div className="econ-grid">
         <Kpi label={t('Accounts created', 'حساب‌های ایجادشده')[locale]} value={<Count v={c.accountsCreated} locale={locale} />} note={`${int(c.active, locale)} ${t('active', 'فعال')[locale]}`} />
         <Kpi label={t('Final evaluations passed', 'ارزیابی‌های نهایی قبول‌شده')[locale]} value={<Count v={c.finalEvaluationsPassed} locale={locale} />} note={`${t('Failed', 'مردود')[locale]} ${int(c.failed, locale)} · ${t('Expired', 'منقضی')[locale]} ${int(c.expired, locale)}`} />
@@ -117,7 +117,7 @@ function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
       <p className="econ-source">{backendText(locale, c.rateDefinitions)}</p><Source locale={locale}>{c.source}</Source>
     </Reveal>
 
-    <Reveal className="econ-section" id="payouts"><div className="section-top"><div><span className="eyebrow">03 / {t('TRADER PAYOUTS', 'پرداخت به معامله‌گران')[locale]}</span><h2>{t('Approved is not paid.', 'تأییدشده یعنی هنوز پرداخت نشده.')[locale]}</h2></div></div>
+    <Reveal className="econ-section" id="payouts"><div className="section-top"><div><span className="eyebrow">{sectionNumber(3, locale)} / {t('TRADER PAYOUTS', 'پرداخت به معامله‌گران')[locale]}</span><h2>{t('Approved is not paid.', 'تأییدشده یعنی هنوز پرداخت نشده.')[locale]}</h2></div></div>
       {/* the payout pipeline, left to right in reading order: a request is
           reviewed, approved, then paid; only the last step is money sent */}
       <ol className="tp-pipeline">
@@ -141,7 +141,7 @@ function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
       <p className="econ-source">{t('Paid totals include historical operator records. Explorer links show finalized transfers.', 'جمع پرداخت‌ها شامل سوابق قدیمی ثبت‌شده توسط اپراتورهاست. پیوندهای کاوشگر انتقال‌های نهایی‌شده را نشان می‌دهند.')[locale]}</p>
     </Reveal>
 
-    <Reveal className="econ-section" id="treasury"><div className="section-top"><div><span className="eyebrow">04 / {t('OPENFUND TREASURY', 'خزانهٔ اوپن‌فاند')[locale]}</span><h2>{t('Read from the chain, not typed in.', 'خوانده‌شده از زنجیره، نه واردشده با دست.')[locale]}</h2></div></div>
+    <Reveal className="econ-section" id="treasury"><div className="section-top"><div><span className="eyebrow">{sectionNumber(4, locale)} / {t('OPENFUND TREASURY', 'خزانهٔ اوپن‌فاند')[locale]}</span><h2>{t('Read from the chain, not typed in.', 'خوانده‌شده از زنجیره، نه واردشده با دست.')[locale]}</h2></div></div>
       {r.allocations && <div className="econ-grid">
         <Kpi label={t('Treasury allocation', 'تخصیص خزانه')[locale]} value={<Money v={r.allocations.treasuryUsd} locale={locale} />} />
         <Kpi label={t('Operations allocation', 'تخصیص عملیاتی')[locale]} value={<Money v={r.allocations.operationsUsd} locale={locale} />} />
@@ -156,7 +156,7 @@ function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
       </div><p className="econ-source">{backendText(locale, r.flows.outflows.definition)}</p></div>
     </Reveal>
 
-    <Reveal className="econ-section" id="position"><div className="section-top"><div><span className="eyebrow">05 / {t('FINANCIAL POSITION', 'وضعیت مالی')[locale]}</span><h2>{t('Three numbers, never merged.', 'سه عدد، هرگز ادغام‌نشده.')[locale]}</h2></div>{pos.status === 'verified' ? <Status kind="ok">{t('Verified inputs', 'ورودی‌های تأییدشده')[locale]}</Status> : <Status kind="warn">{t('Unknown / Not verified', 'نامعلوم / تأییدنشده')[locale]}</Status>}</div>
+    <Reveal className="econ-section" id="position"><div className="section-top"><div><span className="eyebrow">{sectionNumber(5, locale)} / {t('FINANCIAL POSITION', 'وضعیت مالی')[locale]}</span><h2>{t('Three numbers, never merged.', 'سه عدد، هرگز ادغام‌نشده.')[locale]}</h2></div>{pos.status === 'verified' ? <Status kind="ok">{t('Verified inputs', 'ورودی‌های تأییدشده')[locale]}</Status> : <Status kind="warn">{t('Unknown / Not verified', 'نامعلوم / تأییدنشده')[locale]}</Status>}</div>
       {/* the three numbers as the equation they are, never merged into one */}
       <div className="tp-equation">
         <Kpi label={t('Gross Treasury Balance', 'موجودی ناخالص خزانه')[locale]} value={<Money v={pos.grossTreasuryUsd} locale={locale} />} />
@@ -176,7 +176,7 @@ function Report({ r, locale }: { r: TransparencyReport; locale: Locale }) {
       </div>
     </Reveal>
 
-    <Reveal className="econ-section" id="expenses"><div className="section-top"><div><span className="eyebrow">06 / {t('COMPANY EXPENSES', 'هزینه‌های شرکت')[locale]}</span><h2>{t('Invoices, not estimates.', 'فاکتور، نه برآورد.')[locale]}</h2></div><p>{int(r.expenses.awaitingVerification, locale)} {t('records awaiting verification', 'رکورد در انتظار تأیید')[locale]}</p></div>
+    <Reveal className="econ-section" id="expenses"><div className="section-top"><div><span className="eyebrow">{sectionNumber(6, locale)} / {t('COMPANY EXPENSES', 'هزینه‌های شرکت')[locale]}</span><h2>{t('Invoices, not estimates.', 'فاکتور، نه برآورد.')[locale]}</h2></div><p>{int(r.expenses.awaitingVerification, locale)} {t('records awaiting verification', 'رکورد در انتظار تأیید')[locale]}</p></div>
       <div className="econ-grid">{r.expenses.categories.map(cat => <Kpi key={cat.category} label={(CATEGORY[cat.category]?.[locale] ?? cat.category)} value={<Money v={cat.totalUsd} locale={locale} />} note={`${int(cat.records, locale)} ${t('verified records', 'رکورد تأییدشده')[locale]}`} />)}</div>
       <div className="econ-grid">
         <Kpi label={t('Paid', 'پرداخت‌شده')[locale]} value={<Money v={r.expenses.paidUsd} locale={locale} />} />
@@ -239,7 +239,7 @@ export default function Transparency() {
       <SectionNav label={t('Report sections', 'بخش‌های گزارش')[locale]} items={SECTIONS.map((x, i) => ({ id: x.id, n: String(i + 1).padStart(2, '0'), label: x.label[locale] }))} />
       <aside className="uk-alert uk-alert-primary info-notice"><span className="tiny-mark" aria-hidden="true">◇</span><p>{t('Every figure below is computed by the backend from operational records (confirmed payments, the evaluation engine, withdrawal reviews, on-chain treasury reads and verified invoices) and refreshed at most every five minutes. Missing inputs are shown as Unknown, never estimated. Customer identities are never published.', 'همهٔ اعداد زیر را بک‌اند از سوابق عملیاتی (پرداخت‌های تأییدشده، موتور ارزیابی، بررسی برداشت‌ها، خوانش آن‌چین خزانه و فاکتورهای تأییدشده) محاسبه می‌کند و حداکثر هر پنج دقیقه تازه می‌شوند. ورودی ناموجود «نامعلوم» نمایش داده می‌شود و هرگز برآورد نمی‌شود. هویت مشتریان منتشر نمی‌شود.')[locale]}</p></aside>
       {report ? <Report r={report} locale={locale} /> : <StateBlock state={state} locale={locale} />}
-      <Reveal className="econ-section" id="infrastructure"><div className="section-top"><div><span className="eyebrow">07 / {t('TRADING INFRASTRUCTURE', 'زیرساخت معاملاتی')[locale]}</span><h2>{t('Four layers. Clear responsibilities.', 'چهار لایه. مسئولیت‌های روشن.')[locale]}</h2></div></div><div className="infrastructure-grid">{infrastructure.map(layer => <article className="model-card" key={layer.code}><span className="eyebrow" dir="ltr">{layer.code}</span><h3>{layer.title[locale]}</h3><span className="pill status-current">{labels.current[locale]}</span><p>{layer.body[locale]}</p></article>)}</div></Reveal>
+      <Reveal className="econ-section" id="infrastructure"><div className="section-top"><div><span className="eyebrow">{sectionNumber(7, locale)} / {t('TRADING INFRASTRUCTURE', 'زیرساخت معاملاتی')[locale]}</span><h2>{t('Four layers. Clear responsibilities.', 'چهار لایه. مسئولیت‌های روشن.')[locale]}</h2></div></div><div className="infrastructure-grid">{infrastructure.map(layer => <article className="model-card" key={layer.code}><span className="eyebrow" dir="ltr">{layer.code}</span><h3>{layer.title[locale]}</h3><span className="pill status-current">{labels.current[locale]}</span><p>{layer.body[locale]}</p></article>)}</div></Reveal>
       <div className="info-end"><img src={`${import.meta.env.BASE_URL}assets/mark-mint.svg`} width="38" height="42" alt="" /><p>{t('Clarity is a practice, not a claim.', 'شفافیت را باید ساخت و نشان داد.')[locale]}</p><Link className="uk-button uk-button-primary button" to={`/${locale}/revenue-model`}>{labels['revenue-model'][locale]} <DirArrow kind="external" /></Link></div>
     </div>
   </InformationShell>
