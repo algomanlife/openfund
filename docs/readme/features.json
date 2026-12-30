@@ -49,6 +49,7 @@
         "Vela charts with the official Pine addon",
         "Open Algo V5, Price Action Concepts, Smart Money Concepts",
         "Original Pine sources run in a worker",
+        "Indicator signals and alerts from closed candles only, with a switch per alert kind",
         "Drawings and settings kept separately for Prop, Perpetual and Open Chart and for each wallet; unsent work survives a server outage and a reload"
       ]
     },

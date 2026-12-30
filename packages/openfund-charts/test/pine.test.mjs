@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { PineEngine } from '../../../apps/web-react/node_modules/@luxalgo/vela-pinets/dist/index.js';
 import { Indicator } from '../../../apps/web-react/node_modules/pinets/dist/pinets.min.es.js';
-import { createCatalog, createLibraryResolver, localizeOpenAlgo } from '../src/pine-sources.mjs';
+import { createCatalog, createLibraryResolver, checkOpenAlgoImports } from '../src/pine-sources.mjs';
 import { installPineCompatibility } from '../src/pine-compatibility.mjs';
 import { preserveUnknownVolume } from '../src/pine-data.mjs';
 
@@ -36,12 +36,11 @@ test('catalog contains exactly three source indicators in the required order', (
   assert(catalog.every(x => x.enabled === false && x.language === 'pine'));
 });
 
-test('localization changes only the two import IDs and rejects source drift', () => {
-  const localized = localizeOpenAlgo(original);
-  assert.equal(localized.replace('openfund/Overlayslibrary/1', 'ayvaliktrading/EyopsTelegram/1')
-    .replace('openfund/sdk/1', 'ayvaliktrading/JoinUsEyopsTelegram/1'), original);
-  assert(!localized.includes('ayvaliktrading/'));
-  assert.throws(() => localizeOpenAlgo(original.replace(' as LAF', ' as other')), /dependency changed/);
+test('Open Algo runs its committed source unchanged and rejects unregistered imports', () => {
+  assert.equal(catalog[0].script, original);
+  assert.throws(() => checkOpenAlgoImports(original.replace(' as LAF', ' as other')), /dependency changed/);
+  assert.throws(() => checkOpenAlgoImports(original.replace('import openfund/sdk/1 as kernels', '')), /dependency changed/);
+  assert.throws(() => checkOpenAlgoImports(`${original}\nimport someone/else/1 as extra`), /Unregistered/);
   assert.throws(() => resolver('untrusted/library/1'), /Unknown local Pine library/);
   assert.throws(() => createLibraryResolver({})('openfund/sdk/1'), /Missing local Pine library/);
 });
@@ -58,22 +57,13 @@ test('the sole used library symbol has its exact local signature and tuple resul
   }
 });
 
-test('local import resolution preserves every input and all calculated model output', async () => {
-  const oldResolver = path => libraries[path.replace('ayvaliktrading/EyopsTelegram/1', 'openfund/Overlayslibrary/1')
-    .replace('ayvaliktrading/JoinUsEyopsTelegram/1', 'openfund/sdk/1')];
-  const oldEngine = new PineEngine({ importResolver: oldResolver }), engine = new PineEngine({ importResolver: resolver });
-  const before = await oldEngine.prepare(original, 'same'), after = await engine.prepare(catalog[0].script, 'same');
-  assert.deepEqual(after.inputs, before.inputs);
-  assert.equal(after.inputs.length, 76);
-  // Runtime drawing IDs use a process-wide counter; compare every value/style/coordinate.
-  const comparable = model => JSON.parse(JSON.stringify(model, (key, value) => key === 'id' ? undefined : value));
-  assert.deepEqual(comparable(await execute(engine, after)), comparable(await execute(oldEngine, before)));
+test('a script that imports an unknown library is refused', async () => {
   await assert.rejects(new PineEngine({ importResolver: resolver }).prepare('//@version=5\nindicator("Bad")\nimport other/lib/1 as bad\nplot(bad.foo(close))', 'bad'), /Unknown local Pine library/);
 });
 
-test('all original scripts produce model geometry and preserve their input counts', async () => {
+test('all catalog scripts produce model geometry and expose their reviewed input counts', async () => {
   installPineCompatibility(Indicator);
-  const counts = [76, 49, 52];
+  const counts = [80, 54, 57];
   for (const [index, entry] of catalog.entries()) {
     const engine = preserveUnknownVolume(new PineEngine({ importResolver: resolver }));
     const prepared = await engine.prepare(entry.script, `indicator-${index}`);

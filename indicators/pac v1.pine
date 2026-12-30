@@ -2,9 +2,10 @@
 // Copyright 2026 Openfund. Owned by Openfund and published as open source
 // (ADR 0066); see indicators/LICENSE.
 //@version=5
-indicator("Price Action Concepts Open source
- 🎴", "Price Action Concepts Open source
- 🎴"
+// Structure, order blocks and sweeps are recorded on closed bars only.
+// Alerts are raised on the first update of the next bar, when the closed bar
+// can no longer change. Behaviour notes: indicators/README.md.
+indicator("Price Action Concepts [Openfund]", "Price Action Concepts"
   , overlay = true
   , max_labels_count = 500
   , max_lines_count = 500
@@ -16,32 +17,27 @@ indicator("Price Action Concepts Open source
 color TRANSP_CSS = #ffffff00
 
 //Tooltips
-string MODE_TOOLTIP          = 'Allows to display historical Structure or only the recent ones'
-string STYLE_TOOLTIP         = 'Indicator color theme'
-string COLOR_CANDLES_TOOLTIP = 'Display additional candles with a color reflecting the current trend detected by structure'
+string MODE_TOOLTIP          = 'Historical keeps every structure drawing; Present keeps only the latest one'
+string COLOR_CANDLES_TOOLTIP = 'Colour bars by internal structure. The second colour marks bars after a CHoCH, until the next BOS'
 string SHOW_INTERNAL         = 'Display internal market structure'
-string CONFLUENCE_FILTER     = 'Filter non significant internal structure breakouts'
-string SHOW_SWING            = 'Display swing market Structure'
+string SHOW_SWING            = 'Display swing market structure'
 string SHOW_SWING_POINTS     = 'Display swing point as labels on the chart'
 string SHOW_SWHL_POINTS      = 'Highlight most recent strong and weak high/low points on the chart'
-string INTERNAL_OB           = 'Display internal order blocks on the chart\n\nNumber of internal order blocks to display on the chart'
-string SWING_OB              = 'Display swing order blocks on the chart\n\nNumber of internal swing blocks to display on the chart'
-string FILTER_OB             = 'Method used to filter out volatile order blocks \n\nIt is recommended to use the cumulative mean range method when a low amount of data is available'
-string SHOW_EQHL             = 'Display equal highs and equal lows on the chart'
-string EQHL_BARS             = 'Number of bars used to confirm equal highs and equal lows'
-string EQHL_THRESHOLD        = 'Sensitivity threshold in a range (0, 1) used for the detection of equal highs & lows\n\nLower values will return fewer but more pertinent results'
-string SHOW_FVG              = 'Display fair values gaps on the chart'
-string AUTO_FVG              = 'Filter out non significant fair value gaps'
-string FVG_TF                = 'Fair value gaps timeframe'
-string EXTEND_FVG            = 'Determine how many bars to extend the Fair Value Gap boxes on chart'
-string PED_ZONES             = 'Display premium, discount, and equilibrium zones on chart'
+string SHOW_EQHL             = 'Display equal highs and equal lows. The number sets the bars used to confirm a swing: higher values find fewer, stricter pairs'
+
+// A bar is closed when the runtime says so, or when a newer bar exists. The
+// second test keeps events if the computer's clock runs behind the feed.
+bool closedBar = barstate.isconfirmed or bar_index < last_bar_index
+// Length of a chart bar in milliseconds. (time - time[1]) spans the whole
+// market closure on the first bar after a weekend.
+int barLength = timeframe.in_seconds() * 1000
 
 //-----------------------------------------------------------------------------{
 //Settings
 //-----------------------------------------------------------------------------{
 //General
 //----------------------------------------{
-mode = input.string("Historical", "Market Concepts Mode", options = ["Historical", "Present"], group = "Internal Structure")
+mode = input.string("Historical", "Structure History", options = ["Historical", "Present"], group = "Internal Structure", tooltip = MODE_TOOLTIP)
 style = 'Colored'
 
 //----------------------------------------}
@@ -56,23 +52,27 @@ show_ibull = input.string('All', 'Structure Type'
   , inline = 'ibull'
   , group = 'Internal Structure')
 
-swing_ibull_css = input(#089981, ''
+swing_ibull_css = input(#12965d, ''
   , inline = 'ibull'
   , group = 'Internal Structure')
 
 //Bear Structure
 show_ibear = show_ibull
 
-swing_ibear_css = input(#f23645, ''
+swing_ibear_css = input(#c0453e, ''
   , inline = 'ibull'
   , group = 'Internal Structure')
 bool structureScannerOn = input.bool(true, "Structure Scanner", inline = "ttt", group = "Internal Structure")
-scannerTimeframe = input.timeframe("D", "", group = "Internal Structure", inline = "ttt")
-var int internalBOS = 1
-var int swingBOS = 1
+scannerTimeframe = input.timeframe("D", "", tooltip = "Structure of the last completed bar of this timeframe", group = "Internal Structure", inline = "ttt")
+// Breaks in a row in one direction: +1/-1 is a CHoCH, further values count the
+// BOS after it. 0: no break yet.
+var int internalBOS = 0
+var int swingBOS = 0
+var bool internalTurn = false
+var bool swingTurn = false
 
 
-show_trend = input(false, 'Color Candles'
+show_trend = input(false, 'Colour Bars'
   , group = 'Internal Structure'
   , tooltip = COLOR_CANDLES_TOOLTIP, inline = "testest")
 
@@ -95,7 +95,7 @@ show_bull = input.string('All', 'Structure Type'
   , inline = 'bull'
   , group = 'Swing Structure')
 
-swing_bull_css = input(#089981, ''
+swing_bull_css = input(#12965d, ''
   , inline = 'bull'
   , group = 'Swing Structure')
 
@@ -104,14 +104,14 @@ swing_bull_css = input(#089981, ''
 //Bear Structure
 show_bear = show_bull
 
-swing_bear_css = input(#f23645, ''
+swing_bear_css = input(#c0453e, ''
   , inline = 'bull'
   , group = 'Swing Structure')
 
 swing_structure_size = 'Small'
 
 //Swings
-show_swings = input(false, 'Show Swings Points'
+show_swings = input(false, 'Show Swing Points'
   , inline = 'swings'
   , group = 'Swing Structure'
   , tooltip = SHOW_SWING_POINTS)
@@ -128,32 +128,24 @@ show_hl_swings = input(false, 'Show Strong/Weak High/Low'
 showEntryZones = input(false, "Show Entry Zones", group = "Swing Structure", tooltip = "Show Fibonacci Entry Zones")
 
 
-showInvalidated = false
-OBsEnabled = true
-orderBlockVolumetricInfo = true
-obEndMethod = input.string("Wick", "Mitigation Method", options = ["Wick", "Close"],  group = "Volumetric Orderblocks", display = display.none)
-combineOBs = true
-maxATRMult = 10.
-swingLength = input.int(10, 'Construction Length', minval = 3, tooltip="Swing length is used when finding order block formations. Smaller values will result in finding smaller order blocks.",group = "Volumetric Orderblocks", display = display.none, inline = "obColor")
+G_OB = "Order Blocks"
+bullishOrderBlocks = input.int(5, "Zones per Side", minval = 1, maxval = 20, group = G_OB, tooltip = "Most recent unbroken blocks shown for each timeframe and side.")
+swingLength = input.int(10, "Swing Length", minval = 3, tooltip = "Smaller values find more and smaller blocks.", group = G_OB, display = display.none, inline = "obColor")
+bullOrderBlockColor = input(#12965d, "", inline = "obColor", group = G_OB, display = display.none)
+bearOrderBlockColor = input(#c0453e, "", inline = "obColor", group = G_OB, display = display.none)
+obEndMethod = input.string("Wick", "Broken By", options = ["Wick", "Close"], group = G_OB, display = display.none, tooltip = "Wick: a high or low beyond the block breaks it. Close: a close beyond it, on the block's own timeframe.")
 
-bullOrderBlockColor = input(#22a08a, '', inline = 'obColor', group = 'Volumetric Orderblocks', display = display.none)
-bearOrderBlockColor = input(#f23847, '', inline = 'obColor', group = 'Volumetric Orderblocks', display = display.none)
-transp = 80
-
-bullishOrderBlocks = input.int(5, "Zone Count", group = "Volumetric Orderblocks")
-bearishOrderBlocks = bullishOrderBlocks
-
-timeframe1Enabled = input.bool(true, "Timeframe 1", inline ="7", group = "Volumetric Orderblocks")
-timeframe1 = input.timeframe("240", "", inline = "7", group = "Volumetric Orderblocks")
-timeframe2Enabled = input.bool(true, "Timeframe 2", inline ="8", group = "Volumetric Orderblocks")
-timeframe2 = input.timeframe("15", "", inline = "8", group = "Volumetric Orderblocks")
-timeframe3Enabled = input.bool(true, "Timeframe 3", inline ="9", group = "Volumetric Orderblocks")
-timeframe3 = input.timeframe("1", "", inline = "9", group = "Volumetric Orderblocks")
-
+TF_TOOLTIP = "A timeframe below the chart cannot be shown on it: the chart timeframe is used instead, once."
+timeframe1Enabled = input.bool(true, "Timeframe 1", inline = "7", group = G_OB)
+timeframe1 = input.timeframe("240", "", inline = "7", group = G_OB, tooltip = TF_TOOLTIP)
+timeframe2Enabled = input.bool(true, "Timeframe 2", inline = "8", group = G_OB)
+timeframe2 = input.timeframe("15", "", inline = "8", group = G_OB, tooltip = TF_TOOLTIP)
+timeframe3Enabled = input.bool(true, "Timeframe 3", inline = "9", group = G_OB)
+timeframe3 = input.timeframe("1", "", inline = "9", group = G_OB, tooltip = TF_TOOLTIP)
 
 show_sd = showEntryZones
 premium_css = swing_bear_css
-eq_css = #b2b5be
+eq_css = #7d8a82
 discount_css = swing_bull_css
 //----------------------------------------}
 //Order Blocks
@@ -168,8 +160,8 @@ len12345    = input.int(3, '', options = [1, 2, 3, 4, 5], group = 'Liquidity Con
 opt    = 'Only Wicks'
 len12345 := len12345 * 2
 
-colBl  = input.color(#0044ff, "", inline = "Sweeps", group = "Liquidity Concepts")
-colBr  = input.color(#ff2b00, "", inline = "Sweeps", group = "Liquidity Concepts")
+colBl  = input.color(#12965d, "", inline = "Sweeps", group = "Liquidity Concepts")
+colBr  = input.color(#c0453e, "", inline = "Sweeps", group = "Liquidity Concepts")
 colBl2 = colBl
 colBr2 = colBr
 
@@ -244,65 +236,56 @@ lnDot(y, c) => line.new(n, y, n+3, y, color=c, style=line.style_dotted)
 ph = ta.pivothigh(len12345, len12345)
 pl = ta.pivotlow (len12345, len12345)
 
-if ph.n()
+if ph.n() and closedBar
     aPivH.unshift(piv.new(ph, n -len12345, false, false, false, false))
 
-if pl.n()
+if pl.n() and closedBar
     aPivL.unshift(piv.new(pl, n -len12345, false, false, false, false))
 bool bullcandle = false
 bool bearcandle = false
 
-for i = aPivH.size() -1 to 0
-    get = aPivH.get(i)
-    if not get.mit
-        if not get.brk
-            if close > get.prc
-                if not oW
-                    get.brk := true
-                else
+if closedBar and aPivH.size() > 0
+    for i = aPivH.size() -1 to 0
+        get = aPivH.get(i)
+        if not get.mit
+            if not get.brk
+                if close > get.prc
+                    if not oW
+                        get.brk := true
+                    else
+                        get.mit := true
+                if not oO and not get.wic
+                    if high > get.prc and close < get.prc
+                        bearcandle := true
+                        get.wic := true
+            else
+                if close < get.prc
                     get.mit := true
-            if not oO and not get.wic
-                if high > get.prc and close < get.prc
-                    bearcandle := true
-                    
-                    
-                    get.wic := true
-        else
-            if close < get.prc
-                get.mit := true
-            if not oW and low < get.prc and close > get.prc
-                
-                
-                get.tak := true
-
-    if n - get.bix > 2000 or get.mit or get.tak
-        aPivH.remove(i).lin.delete()
-for i = aPivL.size() -1 to 0
-    get = aPivL.get(i)
-    if not get.mit
-        if not get.brk
-            if close < get.prc
-                if not oW
-                    get.brk := true
-                else
+                if not oW and low < get.prc and close > get.prc
+                    get.tak := true
+        if n - get.bix > 2000 or get.mit or get.tak
+            aPivH.remove(i).lin.delete()
+if closedBar and aPivL.size() > 0
+    for i = aPivL.size() -1 to 0
+        get = aPivL.get(i)
+        if not get.mit
+            if not get.brk
+                if close < get.prc
+                    if not oW
+                        get.brk := true
+                    else
+                        get.mit := true
+                if not oO and not get.wic
+                    if low < get.prc and close > get.prc
+                        bullcandle := true
+                        get.wic := true
+            else
+                if close > get.prc
                     get.mit := true
-            if not oO and not get.wic
-                if low < get.prc and close > get.prc
-                    bullcandle := true
-                    
-                    
-                    get.wic := true
-        else
-            if close > get.prc
-                get.mit := true
-            if not oW and high > get.prc and close < get.prc
-                
-                
-                
-                get.tak := true
-
-    if n - get.bix > 2000 or get.mit or get.tak
-        aPivL.remove(i).lin.delete()
+                if not oW and high > get.prc and close < get.prc
+                    get.tak := true
+        if n - get.bix > 2000 or get.mit or get.tak
+            aPivL.remove(i).lin.delete()
 
 
 plotcandle(math.max(close, open), high, math.max(close, open), high, "", color(na), color(na), bordercolor = bearcandle and activateliquidity ? colBr3 : color(na), editable = false)
@@ -321,10 +304,9 @@ if extend
 
 activateLiq = input.bool(false, "Trendline Liquidity", inline = "a", group = "Liquidity Concepts")
 len123   = input.int  (3        , ""        ,  inline = "a", group = "Liquidity Concepts", options = [1, 2, 3, 4, 5])
-cup   = input.color(#0044ff, ""              , "" ,                              inline = "a", group = "Liquidity Concepts")
-cdn   = input.color(#ff2b00, ""              , "" ,                              inline = "a", group = "Liquidity Concepts")
+cup   = input.color(#12965d, ""              , "" ,                              inline = "a", group = "Liquidity Concepts")
+cdn   = input.color(#c0453e, ""              , "" ,                              inline = "a", group = "Liquidity Concepts")
 space = len123 + 1
-shs   = false
 
 len123 := len123 * 2
 phhh = ta.pivothigh(high, len123, len123)
@@ -371,11 +353,11 @@ color    active  = na
 bool plup = false
 bool pldn = false
 
-if phhh and activateLiq
+if phhh and activateLiq and closedBar
     bool   remove = false
     var bool valid = false
 
-    upbin.unshift(store.new(b.h[len12345], b.n[len12345]))
+    upbin.unshift(store.new(b.h[len123], b.n[len123]))
     if upbin.size() > 1
         current = upbin.get(0)
         before  = upbin.get(1)
@@ -433,7 +415,7 @@ if phhh and activateLiq
                     broken := false
 
 
-if d.upln.size() > 1
+if d.upln.size() > 1 and closedBar
 
     btm = d.upln.get(0)
     top = d.upln.get(1)
@@ -457,11 +439,11 @@ if d.upln.size() > 1
  
 
 
-if plll and activateLiq
+if plll and activateLiq and closedBar
     bool    remove = false
     var bool valid = false
 
-    dnbin.unshift(store.new(b.l[len12345], b.n[len12345]))
+    dnbin.unshift(store.new(b.l[len123], b.n[len123]))
     if dnbin.size() > 1
         current = dnbin.get(0)
         before  = dnbin.get(1)
@@ -519,7 +501,7 @@ if plll and activateLiq
                     dnbin.clear()
                     broken := false
 
-if d.dnln.size() > 1
+if d.dnln.size() > 1 and closedBar
 
     btm = d.dnln.get(0)
     top = d.dnln.get(1)
@@ -541,9 +523,6 @@ if d.dnln.size() > 1
         line.set_x2(btm, b.n)
         line.set_y2(btm, line.get_y2(btm) + sldn)
 
-plotshape(pldn and shs ? b.h[1] : na, "Breaking Down", shape.triangledown, location = location.abovebar, color = cdn  , offset = -1, size = size.tiny)
-plotshape(plup and shs ? b.l[1] : na, "Breaking Up"  , shape.triangleup  , location = location.belowbar, color = cup, offset = -1, size = size.tiny)
-
 show_eq = input(false, 'Equal Highs/Lows'
   , group = 'Price Action Concepts'
   , tooltip = SHOW_EQHL, inline = "test")
@@ -551,62 +530,45 @@ show_eq = input(false, 'Equal Highs/Lows'
 eq_len = input.int(3, ''
   , options = [1, 2, 3, 4, 5]
   , group = 'Price Action Concepts'
-  , tooltip = EQHL_BARS, inline = "test")
+  , inline = "test")
 
-eq_threshold = 0.1*(6-eq_len)
-if eq_len == 5
-    eq_threshold == 0.05
+eq_threshold = eq_len == 5 ? 0.05 : 0.1*(6-eq_len)
 
 eq_size = 'Tiny'
 
-bool ontrendline = input.bool(true, "Auto-Trendlines", group = "Price Action Concepts", inline = "133")
-atr10 = ta.atr(200)/2
+bool ontrendline = input.bool(true, "Auto Trendlines", group = "Price Action Concepts", inline = "133", tooltip = "Bands through the latest and the third latest swing. Higher numbers use wider swings.")
 int autotrendlinesens = input.int(3, "", [1, 2, 3, 4, 5], group = "Price Action Concepts", inline = "133")
-length11111 = 5*autotrendlinesens+5
-length111112 = 5*autotrendlinesens+5
-astart = 2
-aend = 0
-bstart = 2
-bend = 0
-csrcsrcsrc = false
-srcsrcsrc = close
+trendBand = ta.atr(200) / 2
+int trendSwing = 5 * autotrendlinesens + 5
+trendHigh = ta.pivothigh(high, trendSwing, trendSwing)
+trendLow = ta.pivotlow(low, trendSwing, trendSwing)
+bool newTrendHigh = not na(trendHigh) and closedBar
+bool newTrendLow = not na(trendLow) and closedBar
+highX1 = ta.valuewhen(newTrendHigh, n - trendSwing, 2)
+highY1 = ta.valuewhen(newTrendHigh, trendHigh, 2)
+highX2 = ta.valuewhen(newTrendHigh, n - trendSwing, 0)
+highY2 = ta.valuewhen(newTrendHigh, trendHigh, 0)
+lowX1 = ta.valuewhen(newTrendLow, n - trendSwing, 2)
+lowY1 = ta.valuewhen(newTrendLow, trendLow, 2)
+lowX2 = ta.valuewhen(newTrendLow, n - trendSwing, 0)
+lowY2 = ta.valuewhen(newTrendLow, trendLow, 0)
 
+// Drawn on the last bar only: earlier copies were never visible.
+trendlineBand(int xa, float ya, int xb, float yb, float width, color css) =>
+    var line inner = na
+    var line outer = na
+    var linefill body = na
+    linefill.delete(body)
+    line.delete(inner)
+    line.delete(outer)
+    if ontrendline and barstate.islast and not na(xa)
+        inner := line.new(xa, ya, xb, yb, extend = extend.right, color = color.new(css, 30))
+        outer := line.new(xa, ya + width, xb, yb + width, extend = extend.right, color = color.new(css, 70))
+        body := linefill.new(inner, outer, color.new(css, 88))
 
+trendlineBand(highX1, highY1, highX2, highY2, trendBand, #c0453e)
+trendlineBand(lowX1, lowY1, lowX2, lowY2, -trendBand, #12965d)
 
-//Conditions
-upupup = ta.pivothigh(csrcsrcsrc ? srcsrcsrc : high, length11111, length11111)
-dndndn = ta.pivotlow(csrcsrcsrc ? srcsrcsrc : low, length111112, length111112)
-
-
-a1 = ta.valuewhen(not na(upupup), n, astart)
-b1 = ta.valuewhen(not na(dndndn), n, bstart)
-a2 = ta.valuewhen(not na(upupup), n, aend)
-b2 = ta.valuewhen(not na(dndndn), n, bend)
-
-//Colors
-color111 = #a53e48
-color222 = #5b8d5e
-
-
-//Plots
-if ontrendline
-    line upupupper1 = line.new(n[n - a1 + length11111], upupup[n - a1]+atr10, n[n - a2 + length11111], upupup[n - a2]+atr10, extend=extend.right, color=color.new(color111, 10),width=1)
-    line lower1 = line.new(n[n - b1 + length111112], dndndn[n - b1], n[n - b2 + length111112], dndndn[n - b2], extend=extend.right, color=color.new(color222, 10), width=1)
-    line upupupper2 = line.new(n[n - a1 + length11111], upupup[n - a1], n[n - a2 + length11111], upupup[n - a2], extend=extend.right, color=color.new(color111, 10), width=1)
-    line lower2 = line.new(n[n - b1 + length111112], dndndn[n - b1]-atr10, n[n - b2 + length111112], dndndn[n - b2]-atr10, extend=extend.right, color=color.new(color222, 10), width=1)
-    linefill t = linefill.new(upupupper1, upupupper2, color.new(color111, 75))
-    linefill y = linefill.new(lower1, lower2, color.new(color222, 75))
-    line.delete(upupupper1[1])
-    line.delete(lower1[1])
-    line.delete(upupupper2[1])
-    line.delete(lower2[1])
-
-
-
-
-//----------------------------------------}
-//Fair Value Gaps
-//----------------------------------------{
 //----------------------------------------}
 //Previous day/week high/low
 //----------------------------------------{
@@ -616,44 +578,44 @@ if ontrendline
 //Daily
 show_pdhl = input(false, 'Daily'
   , inline = 'daily'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 pdhl_style = input.string('⎯⎯⎯', ''
   , options = ['⎯⎯⎯', '----', '····']
   , inline = 'daily'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
-pdhl_css = input(#2157f3, ''
+pdhl_css = input(#3b82c4, ''
   , inline = 'daily'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 //Weekly
 show_pwhl = input(false, 'Weekly'
   , inline = 'weekly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 pwhl_style = input.string('⎯⎯⎯', ''
   , options = ['⎯⎯⎯', '----', '····']
   , inline = 'weekly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
-pwhl_css = input(#2157f3, ''
+pwhl_css = input(#3b82c4, ''
   , inline = 'weekly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 //Monthly
 show_pmhl = input(false, 'Monthly'
   , inline = 'monthly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 pmhl_style = input.string('⎯⎯⎯', ''
   , options = ['⎯⎯⎯', '----', '····']
   , inline = 'monthly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
-pmhl_css = input(#2157f3, ''
+pmhl_css = input(#3b82c4, ''
   , inline = 'monthly'
-  , group = 'Highs & Lows MTF')
+  , group = 'Previous Period Levels')
 
 //----------------------------------------}
 //Premium/Discount zones
@@ -665,16 +627,11 @@ pmhl_css = input(#2157f3, ''
 //n = bar_index
 
 
-cmean_range = ta.cum(high - low) / n
-
 //HL Output function
 // Previous completed period's high/low. Requested with lookahead_on, so the
 // [1] offset is required: [high, low] returns the still-forming period's
 // FINAL extremes on historical bars and its running extremes in real time.
 hl() => [high[1], low[1]]
-
-//Get ohlc values function
-get_ohlc()=> [close[1], open[1], high, low, high[2], low[2]]
 
 //Display Structure function
 display_Structure(x, y, txt, css, dashed, down, lbl_size)=>
@@ -718,11 +675,11 @@ get_line_style(style) =>
 // h/l: the previous COMPLETED period's high/low, known when the period opens,
 // so the levels do not change while the current period develops (historically
 // or live).
-phl(h, l, tf, css)=>
+phl(h, l, tf, css, lineStyle)=>
     var line high_line = line.new(na,na,na,na
       , xloc = xloc.bar_time
       , color = css
-      , style = get_line_style(pdhl_style))
+      , style = get_line_style(lineStyle))
 
     var label high_lbl = label.new(na,na
       , xloc = xloc.bar_time
@@ -735,7 +692,7 @@ phl(h, l, tf, css)=>
     var line low_line = line.new(na,na,na,na
       , xloc = xloc.bar_time
       , color = css
-      , style = get_line_style(pdhl_style))
+      , style = get_line_style(lineStyle))
 
     var label low_lbl = label.new(na,na
       , xloc = xloc.bar_time
@@ -771,7 +728,7 @@ phl(h, l, tf, css)=>
     ly = l
 
     if barstate.islast
-        ext = time + (time - time[1])*20
+        ext = time + barLength * 20
 
         //High
         line.set_xy1(high_line, hx, hy)
@@ -817,26 +774,27 @@ bull_ibos_alert   = false
 bear_ichoch_alert = false
 bear_ibos_alert   = false
 
-bull_iob_break = false
-bear_iob_break = false
-
-bull_ob_break = false
-bear_ob_break = false
+bull_ob_new    = false
+bear_ob_new    = false
+bull_ob_retest = false
+bear_ob_retest = false
+bull_ob_break  = false
+bear_ob_break  = false
 
 eqh_alert = false
 eql_alert = false
 
 //Structure colors
-var bull_css = style == 'Monochrome' ? #b2b5be
+var bull_css = style == 'Monochrome' ? #7d8a82
   : swing_bull_css
 
-var bear_css = style == 'Monochrome' ? #b2b5be
+var bear_css = style == 'Monochrome' ? #7d8a82
   : swing_bear_css
 
-var ibull_css = style == 'Monochrome' ? #b2b5be
+var ibull_css = style == 'Monochrome' ? #7d8a82
   : swing_ibull_css
 
-var ibear_css = style == 'Monochrome' ? #b2b5be
+var ibear_css = style == 'Monochrome' ? #7d8a82
   : swing_ibear_css
 
 //Labels size
@@ -874,7 +832,7 @@ var label extend_top_lbl = label.new(na, na
   , style = label.style_label_down
   , size = size.tiny)
 
-if top
+if top != 0 and closedBar
     top_cross := true
     txt_top := top > top_y ? 'HH' : 'LH'
 
@@ -900,7 +858,7 @@ if top
     trail_up := top
     trail_up_x := n - length
 
-if itop
+if itop != 0 and closedBar
     itop_cross := true
 
     itop_y := itop
@@ -930,7 +888,7 @@ var label extend_btm_lbl = label.new(na, na
   , style = label.style_label_up
   , size = size.tiny)
 
-if btm
+if btm != 0 and closedBar
     btm_cross := true
     txt_btm := btm < btm_y ? 'LL' : 'HL'
     
@@ -955,7 +913,7 @@ if btm
     trail_dn := btm
     trail_dn_x := n-length
 
-if ibtm
+if ibtm != 0 and closedBar
     ibtm_cross := true
 
     ibtm_y := ibtm
@@ -977,19 +935,6 @@ if barstate.islast and show_hl_swings
     
 
 //-----------------------------------------------------------------------------}
-//Order Blocks Arrays
-//-----------------------------------------------------------------------------{
-var iob_top = array.new_float(0)
-var iob_btm = array.new_float(0)
-var iob_left = array.new_int(0)
-var iob_type = array.new_int(0)
-
-var ob_top = array.new_float(0)
-var ob_btm = array.new_float(0)
-var ob_left = array.new_int(0)
-var ob_type = array.new_int(0)
-
-//-----------------------------------------------------------------------------}
 //Pivot High BOS/CHoCH
 //-----------------------------------------------------------------------------{
 //Filtering
@@ -1001,8 +946,8 @@ if ifilter_confluence
 //Detect internal bullish Structure
 swingtrend = 1
 
-if ta.crossover(close, itop_y) and itop_cross and top_y != itop_y and bull_concordant
-    bool choch = na
+if ta.crossover(close, itop_y) and itop_cross and top_y != itop_y and bull_concordant and closedBar
+    bool choch = false
     
     if itrend < 0
         choch := true
@@ -1013,10 +958,8 @@ if ta.crossover(close, itop_y) and itop_cross and top_y != itop_y and bull_conco
         candlecolor := 1
     
     txt = choch ? 'CHoCH' : 'BOS'
-    if choch
-        internalBOS := 1
-    else
-        internalBOS += 1
+    internalBOS := choch ? 1 : math.max(internalBOS, 0) + 1
+    internalTurn := choch
 
     if show_internals
         if show_ibull == 'All' or (show_ibull == 'BOS' and not choch) or (show_ibull == 'CHoCH' and choch)
@@ -1027,8 +970,8 @@ if ta.crossover(close, itop_y) and itop_cross and top_y != itop_y and bull_conco
     
 
 //Detect bullish Structure
-if ta.crossover(close, top_y) and top_cross
-    bool choch = na
+if ta.crossover(close, top_y) and top_cross and closedBar
+    bool choch = false
     
     if trend < 0
         choch := true
@@ -1037,10 +980,8 @@ if ta.crossover(close, top_y) and top_cross
         bull_bos_alert := true
 
     txt = choch ? 'CHoCH' : 'BOS'
-    if choch
-        swingBOS := 1
-    else
-        swingBOS += 1
+    swingBOS := choch ? 1 : math.max(swingBOS, 0) + 1
+    swingTurn := choch
     if show_Structure
         if show_bull == 'All' or (show_bull == 'BOS' and not choch) or (show_bull == 'CHoCH' and choch)
             display_Structure(top_x, top_y, txt, bull_css, false, true, swing_structure_lbl_size)
@@ -1061,7 +1002,7 @@ if ifilter_confluence
     bear_concordant := high - math.max(close, open) < math.min(close, open - low)
 
 //Detect internal bearish Structure
-if ta.crossunder(close, ibtm_y) and ibtm_cross and btm_y != ibtm_y and bear_concordant
+if ta.crossunder(close, ibtm_y) and ibtm_cross and btm_y != ibtm_y and bear_concordant and closedBar
     bool choch = false
     
     if itrend > 0
@@ -1073,10 +1014,8 @@ if ta.crossunder(close, ibtm_y) and ibtm_cross and btm_y != ibtm_y and bear_conc
         candlecolor := -1
     
     txt = choch ? 'CHoCH' : 'BOS'
-    if choch
-        internalBOS := -1
-    else
-        internalBOS -= 1
+    internalBOS := choch ? -1 : math.min(internalBOS, 0) - 1
+    internalTurn := choch
     if show_internals
         if show_ibear == 'All' or (show_ibear == 'BOS' and not choch) or (show_ibear == 'CHoCH' and choch)
             display_Structure(ibtm_x, ibtm_y, txt, ibear_css, true, false, internal_structure_lbl_size)
@@ -1088,8 +1027,8 @@ if ta.crossunder(close, ibtm_y) and ibtm_cross and btm_y != ibtm_y and bear_conc
    
 
 //Detect bearish Structure
-if ta.crossunder(close, btm_y) and btm_cross
-    bool choch = na
+if ta.crossunder(close, btm_y) and btm_cross and closedBar
+    bool choch = false
     
     if trend > 0
         choch := true
@@ -1099,10 +1038,8 @@ if ta.crossunder(close, btm_y) and btm_cross
         
 
     txt = choch ? 'CHoCH' : 'BOS'
-    if choch
-        swingBOS := -1
-    else
-        swingBOS -=1
+    swingBOS := choch ? -1 : math.min(swingBOS, 0) - 1
+    swingTurn := choch
     if show_Structure
         if show_bear == 'All' or (show_bear == 'BOS' and not choch) or (show_bear == 'CHoCH' and choch)
             display_Structure(btm_x, btm_y, txt, bear_css, false, false, swing_structure_lbl_size)
@@ -1116,517 +1053,241 @@ if ta.crossunder(close, btm_y) and btm_cross
 //-----------------------------------------------------------------------------}
 //Order Blocks
 //-----------------------------------------------------------------------------{
-//Set order blocks
-
-const bool DEBUG = false
-const int maxBoxesCount = 500
-const float overlapThresholdPercentage = 0
-const int maxDistanceToLastBar = 1750 // Affects Running Time
-const int maxOrderBlocks = 30
-
-
-
-textColor = color.white
-extendZonesBy = DEBUG ? input.int(15, "Extend Zones", group = "Style", minval = 1, maxval = 30, inline = "ExtendZones") : 15
-extendZonesDynamic = DEBUG ? input.bool(true, "Dynamic", group = "Style", inline = "ExtendZones") : true
-combinedText = DEBUG ? input.bool(false, "Combined Text", group = "Style", inline = "CombinedColor") : false
-volumeBarsPlace = DEBUG ? input.string("Left", "Show Volume Bars At", options = ["Left", "Right"], group = "Style", inline = "volumebars") : "Left"
-mirrorVolumeBars = DEBUG ? input.bool(true, "Mirror Volume Bars", group = "Style", inline = "volumebars") : true
-
-volumeBarsLeftSide = (volumeBarsPlace == "Left")
-extendZonesByTime = extendZonesBy * timeframe.in_seconds(timeframe.period) * 1000
-
-atrt  = ta.atr(10)
-
-type orderBlockInfo
+// A block is the candle with the lowest low (bullish) or highest high (bearish)
+// between a swing point and the close that breaks it.
+type orderBlock
     float top
     float bottom
-    float obVolume
-    string obType
-    int startTime
-    float bbVolume
-    float obLowVolume
-    float obHighVolume
-    bool breaker
-    int breakTime
-    string timeframeStr
-    bool disabled = false
-    string combinedTimeframesStr = na
-    bool combined = false
-
-type orderBlock
-    orderBlockInfo info
-    bool isRendered = false
-
-    box orderBox = na
-    box breakerBox = na
-
-    line orderBoxLineTop = na
-    line orderBoxLineBottom = na
-    line breakerBoxLineTop = na
-    line breakerBoxLineBottom = na
-    //
-    box orderBoxText = na
-    box orderBoxPositive = na
-    box orderBoxNegative = na
-
-    line orderSeperator = na
-    line orderTextSeperator = na
-
-createOrderBlock (orderBlockInfo orderBlockInfoF) =>
-    orderBlock newOrderBlock = orderBlock.new(orderBlockInfoF)
-    newOrderBlock
-
-safeDeleteOrderBlock (orderBlock orderBlockF) =>
-    orderBlockF.isRendered := false
-
-    box.delete(orderBlockF.orderBox)
-    box.delete(orderBlockF.breakerBox)
-    box.delete(orderBlockF.orderBoxText)
-    box.delete(orderBlockF.orderBoxPositive)
-    box.delete(orderBlockF.orderBoxNegative)
-
-    line.delete(orderBlockF.orderBoxLineTop)
-    line.delete(orderBlockF.orderBoxLineBottom)
-    line.delete(orderBlockF.breakerBoxLineTop)
-    line.delete(orderBlockF.breakerBoxLineBottom)
-    line.delete(orderBlockF.orderSeperator)
-    line.delete(orderBlockF.orderTextSeperator)
-
-type timeframeInfo
-    int index = na
-    string timeframeStr = na
-    bool isEnabled = false
-
-    orderBlockInfo[] bullishOrderBlocksList = na
-    orderBlockInfo[] bearishOrderBlocksList = na
-
-newTimeframeInfo (index, timeframeStr, isEnabled) =>
-    newTFInfo = timeframeInfo.new()
-    newTFInfo.index := index
-    newTFInfo.isEnabled := isEnabled
-    newTFInfo.timeframeStr := timeframeStr
-
-    newTFInfo
-
-type obSwing
-    int x = na
-    float y = na
-    float swingVolume = na
-    bool crossed = false
-
-// ____ TYPES END ____
-
-var timeframeInfo[] timeframeInfos = array.from(newTimeframeInfo(1, timeframe1, timeframe1Enabled), newTimeframeInfo(2, timeframe2, timeframe2Enabled), newTimeframeInfo(3, timeframe3, timeframe3Enabled))
-var bullishOrderBlocksList = array.new<orderBlockInfo>(0)
-var bearishOrderBlocksList = array.new<orderBlockInfo>(0)
-
-var allOrderBlocksList = array.new<orderBlock>(0)
-
-moveLine(_line, _x, _y, _x2) =>
-    line.set_xy1(_line, _x,  _y)
-    line.set_xy2(_line, _x2, _y)
-
-moveBox (_box, _topLeftX, _topLeftY, _bottomRightX, _bottomRightY) =>
-    box.set_lefttop(_box, _topLeftX, _topLeftY)
-    box.set_rightbottom(_box, _bottomRightX, _bottomRightY)
-
-isTimeframeLower (timeframe1F, timeframe2F) =>
-    timeframe.in_seconds(timeframe1F) < timeframe.in_seconds(timeframe2F)
-
-
-tfe (timeframe1F, timeframe2F) =>
-    timeframe.in_seconds(timeframe1F) <= timeframe.in_seconds(timeframe2F)
-
-getMinTimeframe (timeframe1F, timeframe2F) =>
-    if isTimeframeLower(timeframe1F, timeframe2F)
-        timeframe1F
-    else
-        timeframe2F
-
-getMaxTimeframe (timeframe1F, timeframe2F) =>
-    if isTimeframeLower(timeframe1F, timeframe2F)
-        timeframe2F
-    else
-        timeframe1F
-
-formatTimeframeString (formatTimeframe) =>
-    timeframeF = formatTimeframe == "" ? timeframe.period : formatTimeframe
-    
-    if str.contains(timeframeF, "D") or str.contains(timeframeF, "W") or str.contains(timeframeF, "S") or str.contains(timeframeF, "M")
-        timeframeF
-    else
-        seconds = timeframe.in_seconds(timeframeF)
-        if seconds >= 3600
-            hourCount = int(seconds / 3600)
-            str.tostring(hourCount) + " Hour" + (hourCount > 1 ? "s" : "")
-        else
-            timeframeF + " Min"
-
-betterCross(s1, s2) =>
-    string ret = na
-    if s1 >= s2 and s1[1] < s2
-        ret := "Bull"
-    if s1 < s2 and s1[1] >= s2
-        ret := "Bear"
-    ret
-
-colorWithTransparency (colorF, transparencyX) =>
-    color.new(colorF, color.t(colorF) * transparencyX)
-
-createOBBox (boxColor, transparencyX = 1.0, xlocType = xloc.bar_time) =>
-    box.new(na, na, na, na, text_size = size.normal, xloc = xlocType, extend = extend.none, bgcolor = color.new(boxColor, transparencyX), text_color = textColor, text_halign = text.align_center, border_color = #00000000)
-
-renderOrderBlock (orderBlock ob) =>
-    orderBlockInfo info = ob.info
-    ob.isRendered := true
-    orderColor = ob.info.obType == "Bull" ? bullOrderBlockColor : bearOrderBlockColor
-
-    if OBsEnabled and (not false or not (false and info.breaker)) and not (not showInvalidated and info.breaker) and ob.info.disabled == false
-        ob.orderBox := createOBBox(orderColor, transp)
-        box.set_extend(ob.orderBox, extend.right)
-        if ob.info.combined
-            ob.orderBox.set_bgcolor(color.new(orderColor, transp))
-        ob.orderBoxText := createOBBox(orderColor)
-        if orderBlockVolumetricInfo
-            ob.orderBoxPositive := createOBBox(bullOrderBlockColor, 30)
-            ob.orderBoxNegative := createOBBox(bearOrderBlockColor, 30)
-            ob.orderSeperator := line.new(na,na,na,na,xloc.bar_time,extend.none,orderColor,line.style_dashed,1)
-            //ob.orderTextSeperator := line.new(na,na, na,na,xloc.bar_index,extend.none,orderColor,line.style_solid,1)
-            
-
-        zoneSize = extendZonesDynamic ? na(info.breakTime) ? extendZonesByTime : (info.breakTime - info.startTime) : extendZonesByTime
-        if na(info.breakTime)
-            zoneSize := (time + 1) - info.startTime
-
-        startX = volumeBarsLeftSide ? info.startTime : info.startTime + zoneSize - zoneSize / 3
-        maxEndX = info.startTime + zoneSize
-
-        moveBox(ob.orderBox, info.startTime, info.top, info.startTime + zoneSize, info.bottom)
-        moveBox(ob.orderBoxText, volumeBarsLeftSide ? maxEndX : info.startTime, info.top, volumeBarsLeftSide ? info.startTime + zoneSize : startX, info.bottom)
-
-        percentage = int((math.min(info.obHighVolume, info.obLowVolume) / math.max(info.obHighVolume, info.obLowVolume)) * 100.0)
-        OBText = (na(ob.info.combinedTimeframesStr) ? formatTimeframeString(ob.info.timeframeStr) : ob.info.combinedTimeframesStr) + " OB"
-        box.set_text(ob.orderBoxText, (orderBlockVolumetricInfo ? str.tostring(ob.info.obVolume, format.volume) + " (" + str.tostring(percentage) + "%)" : "") + " " + formatTimeframeString(info.timeframeStr))
-        box.set_text_halign(ob.orderBoxText, text.align_left)
-        box.set_text_size(ob.orderBoxText, size.small)
-        box.set_text_color(ob.orderBoxText, ob.info.obType == "Bull" ? bullOrderBlockColor : bearOrderBlockColor)
-        
-        if orderBlockVolumetricInfo
-            showHighLowBoxText = false
-
-            curEndXHigh = int(math.ceil((info.obHighVolume / info.obVolume) * (maxEndX - startX) + startX))
-            curEndXLow = int(math.ceil((info.obLowVolume / info.obVolume) * (maxEndX - startX) + startX))
-
-            moveBox(ob.orderBoxPositive, mirrorVolumeBars ? startX : curEndXLow, info.top, mirrorVolumeBars ? curEndXHigh : maxEndX, (info.bottom + info.top) / 2)
-            box.set_text(ob.orderBoxPositive, showHighLowBoxText ? str.tostring(info.obHighVolume, format.volume) : "")
-    
-            moveBox(ob.orderBoxNegative, mirrorVolumeBars ? startX : curEndXHigh, info.bottom, mirrorVolumeBars ? curEndXLow : maxEndX, (info.bottom + info.top) / 2)
-            box.set_text(ob.orderBoxNegative, showHighLowBoxText ? str.tostring(info.obLowVolume, format.volume) : "")
-
-            moveLine(ob.orderSeperator, volumeBarsLeftSide ? startX : maxEndX, (info.bottom + info.top) / 2, volumeBarsLeftSide ? maxEndX : startX)
-
-            //line.set_xy1(ob.orderTextSeperator, barstate.isconfirmed ? bar_index+1 : bar_index+1, info.top)
-            //line.set_xy2(ob.orderTextSeperator, barstate.isconfirmed ? bar_index+1 : bar_index+1, info.bottom)
-            //line.set_color(ob.orderTextSeperator, orderColor)
-            
-
-findOBSwings(len) =>
-    var swingType = 0
-    var obSwing top = obSwing.new(na, na)
-    var obSwing bottom = obSwing.new(na, na)
-    
-    upper = ta.highest(len)
-    lower = ta.lowest(len)
-
-    swingType := high[len] > upper ? 0 : low[len] < lower ? 1 : swingType
-
-    if swingType == 0 and swingType[1] != 0
-        top := obSwing.new(bar_index[len], high[len], volume[len])
-    
-    if swingType == 1 and swingType[1] != 1
-        bottom := obSwing.new(bar_index[len], low[len], volume[len])
-
-    [top, bottom]
-
-findOrderBlocks () =>
-    if bar_index > last_bar_index - maxDistanceToLastBar
-        [top, btm] = findOBSwings(swingLength)
-        useBody = false
-        max = useBody ? math.max(close, open) : high
-        min = useBody ? math.min(close, open) : low
-
-        // Bullish Order Block
-        bullishBreaked = 0
-
-        if bullishOrderBlocksList.size() > 0
-            for i = bullishOrderBlocksList.size() - 1 to 0
-                currentOB = bullishOrderBlocksList.get(i)
-            
-                if not currentOB.breaker
-                    if (obEndMethod == "Wick" ? low : math.min(open, close)) < currentOB.bottom
-                        currentOB.breaker := true
-                        currentOB.breakTime := time
-                        currentOB.bbVolume := volume
-                else
-                    if high > currentOB.top
-                        bullishOrderBlocksList.remove(i)
-                    else if i < bullishOrderBlocks and top.y < currentOB.top and top.y > currentOB.bottom
-                        bullishBreaked := 1
-
-        if close > top.y and not top.crossed
-            top.crossed := true
-
-            boxBtm = max[1]
-            boxTop = min[1]
-            boxLoc = time[1]
-
-            for i = 1 to (bar_index - top.x) - 1
-                boxBtm := math.min(min[i], boxBtm)
-                boxTop := boxBtm == min[i] ? max[i] : boxTop
-                boxLoc := boxBtm == min[i] ? time[i] : boxLoc
-
-            newOrderBlockInfo = orderBlockInfo.new(boxTop, boxBtm, volume + volume[1] + volume[2], "Bull", boxLoc)
-            newOrderBlockInfo.obLowVolume := volume[2]
-            newOrderBlockInfo.obHighVolume := volume + volume[1]
-            
-            obSize = math.abs(newOrderBlockInfo.top - newOrderBlockInfo.bottom)
-            if obSize <= atrt * maxATRMult
-                bullishOrderBlocksList.unshift(newOrderBlockInfo)
-                if bullishOrderBlocksList.size() > maxOrderBlocks
-                    bullishOrderBlocksList.pop()
-
-        // Bearish Order Block
-        
-        bearishBreaked = 0
-
-        if bearishOrderBlocksList.size() > 0
-            for i = bearishOrderBlocksList.size() - 1 to 0
-                currentOB = bearishOrderBlocksList.get(i)
-
-                if not currentOB.breaker
-                    if (obEndMethod == "Wick" ? high : math.max(open, close)) > currentOB.top
-                        currentOB.breaker := true
-                        currentOB.breakTime := time
-                        currentOB.bbVolume := volume
-                else
-                    if low < currentOB.bottom
-                        bearishOrderBlocksList.remove(i)
-                    else if i < bearishOrderBlocks and btm.y > currentOB.bottom and btm.y < currentOB.top
-                        bearishBreaked := 1
-
-        if close < btm.y and not btm.crossed
-            btm.crossed := true
-
-            boxBtm = min[1]
-            boxTop = max[1]
-            boxLoc = time[1]
-
-            for i = 1 to (bar_index - btm.x) - 1
-                boxTop := math.max(max[i], boxTop)
-                boxBtm := boxTop == max[i] ? min[i] : boxBtm
-                boxLoc := boxTop == max[i] ? time[i] : boxLoc
-
-            newOrderBlockInfo = orderBlockInfo.new(boxTop, boxBtm, volume + volume[1] + volume[2], "Bear", boxLoc)
-            newOrderBlockInfo.obLowVolume := volume + volume[1]
-            newOrderBlockInfo.obHighVolume := volume[2]
-
-            obSize = math.abs(newOrderBlockInfo.top - newOrderBlockInfo.bottom)
-            if obSize <= atrt * maxATRMult
-                bearishOrderBlocksList.unshift(newOrderBlockInfo)
-                if bearishOrderBlocksList.size() > maxOrderBlocks
-                    bearishOrderBlocksList.pop()
-    true
-
-areaOfOB (orderBlockInfo OBInfoF) =>
-    float XA1 = OBInfoF.startTime
-    float XA2 = na(OBInfoF.breakTime) ? time + 1 : OBInfoF.breakTime
-    float YA1 = OBInfoF.top
-    float YA2 = OBInfoF.bottom
-    float edge1 = math.sqrt((XA2 - XA1) * (XA2 - XA1) + (YA2 - YA2) * (YA2 - YA2))
-    float edge2 = math.sqrt((XA2 - XA2) * (XA2 - XA2) + (YA2 - YA1) * (YA2 - YA1))
-    float totalArea = edge1 * edge2
-    totalArea
-
-
-isOBValid (orderBlockInfo OBInfo) =>
-    valid = true
-    if OBInfo.disabled
-        valid := false
-    valid
-
-
-doOBsTouch (orderBlockInfo OBInfo1, orderBlockInfo OBInfo2) =>
-    float XA1 = OBInfo1.startTime
-    float XA2 = na(OBInfo1.breakTime) ? time + 1 : OBInfo1.breakTime
-    float YA1 = OBInfo1.top
-    float YA2 = OBInfo1.bottom
-
-    float XB1 = OBInfo2.startTime
-    float XB2 = na(OBInfo2.breakTime) ? time + 1 : OBInfo2.breakTime
-    float YB1 = OBInfo2.top
-    float YB2 = OBInfo2.bottom
-    float intersectionArea = math.max(0, math.min(XA2, XB2) - math.max(XA1, XB1)) * math.max(0, math.min(YA1, YB1) - math.max(YA2, YB2))
-    float unionArea = areaOfOB(OBInfo1) + areaOfOB(OBInfo2) - intersectionArea
-    
-    float overlapPercentage = (intersectionArea / unionArea) * 100.0
-
-    if overlapPercentage > overlapThresholdPercentage
-        true
-    else
-        false
-
-combineOBsFunc () =>
-    if allOrderBlocksList.size() > 0
-        lastCombinations = 999
-        while lastCombinations > 0
-            lastCombinations := 0
-            for i = 0 to allOrderBlocksList.size() - 1
-                curOB1 = allOrderBlocksList.get(i)
-                for j = 0 to allOrderBlocksList.size() - 1
-                    curOB2 = allOrderBlocksList.get(j)
-                    if i == j
-                        continue
-                    if not isOBValid(curOB1.info) or not isOBValid(curOB2.info)
-                        continue
-                    if curOB1.info.obType != curOB2.info.obType
-                        continue
-                    if doOBsTouch(curOB1.info, curOB2.info)
-                        if curOB1.info.bottom < curOB2.info.top and curOB1.info.top > curOB2.info.top
-                            curOB2.info.top := curOB1.info.bottom
-                            lastCombinations := lastCombinations + 1
-                        if curOB1.info.top >= curOB2.info.top and curOB1.info.bottom <= curOB2.info.bottom
-                            curOB2.info.disabled := true
-                            lastCombinations := lastCombinations + 1
-
-
-reqSeq (timeframeStr) =>
-    [bullishOrderBlocksListF, bearishOrderBlocksListF] = request.security(syminfo.tickerid, timeframeStr, [bullishOrderBlocksList, bearishOrderBlocksList])
-    [bullishOrderBlocksListF, bearishOrderBlocksListF]
-
-getTFData (timeframeInfo timeframeInfoF, timeframeStr) =>
-    if not isTimeframeLower(timeframeInfoF.timeframeStr, timeframe.period) and timeframeInfoF.isEnabled
-        [bullishOrderBlocksListF, bearishOrderBlocksListF] = reqSeq(timeframeStr)
-        [bullishOrderBlocksListF, bearishOrderBlocksListF]
-    else
-        [na, na]
-
-handleTimeframeInfo (timeframeInfo timeframeInfoF, bullishOrderBlocksListF, bearishOrderBlocksListF) =>
-    if not isTimeframeLower(timeframeInfoF.timeframeStr, timeframe.period) and timeframeInfoF.isEnabled
-        timeframeInfoF.bullishOrderBlocksList := bullishOrderBlocksListF
-        timeframeInfoF.bearishOrderBlocksList := bearishOrderBlocksListF
-
-
-// The state-changing part of handleOrderBlocksFinal, without the drawings.
-trimTimeframeOrderBlocks () =>
-    for i = 0 to timeframeInfos.size() - 1
-        curTimeframe = timeframeInfos.get(i)
-        if na(curTimeframe)
-            continue
-        if not curTimeframe.isEnabled
-            continue
-        if na(curTimeframe.bullishOrderBlocksList)
-            continue
-        if curTimeframe.bullishOrderBlocksList.size() > 0
-            while curTimeframe.bullishOrderBlocksList.size() > bullishOrderBlocks
-                curTimeframe.bullishOrderBlocksList.pop()
-            for j = 0 to math.min(curTimeframe.bullishOrderBlocksList.size() - 1, bullishOrderBlocks - 1)
-                stamped = curTimeframe.bullishOrderBlocksList.get(j)
-                stamped.timeframeStr := curTimeframe.timeframeStr
-        if not na(curTimeframe.bearishOrderBlocksList) and curTimeframe.bearishOrderBlocksList.size() > 0
-            while curTimeframe.bearishOrderBlocksList.size() > bearishOrderBlocks
-                curTimeframe.bearishOrderBlocksList.pop()
-            for j = 0 to math.min(curTimeframe.bearishOrderBlocksList.size() - 1, bearishOrderBlocks - 1)
-                stamped = curTimeframe.bearishOrderBlocksList.get(j)
-                stamped.timeframeStr := curTimeframe.timeframeStr
-
-handleOrderBlocksFinal () =>
-    if DEBUG
-        log.info("Bullish OB Count " + str.tostring(bullishOrderBlocksList.size()))
-        log.info("Bearish OB Count " + str.tostring(bearishOrderBlocksList.size()))
-    
-    if allOrderBlocksList.size () > 0
-        for i = 0 to allOrderBlocksList.size() - 1
-            safeDeleteOrderBlock(allOrderBlocksList.get(i))
-    allOrderBlocksList.clear()
-
-    for i = 0 to timeframeInfos.size() - 1
-        curTimeframe = timeframeInfos.get(i)
-        if na(curTimeframe)
-            continue
-        if not curTimeframe.isEnabled
-            continue
-        if na(curTimeframe.bullishOrderBlocksList)
-            continue
-        if curTimeframe.bullishOrderBlocksList.size() > 0
-            while curTimeframe.bullishOrderBlocksList.size() > bullishOrderBlocks
-                curTimeframe.bullishOrderBlocksList.pop()
-            for j = 0 to math.min(curTimeframe.bullishOrderBlocksList.size() - 1, bullishOrderBlocks - 1)
-                bool overlapped = false
-                orderBlockInfoF = curTimeframe.bullishOrderBlocksList.get(j)
-                orderBlockInfoF.timeframeStr := curTimeframe.timeframeStr
-                if allOrderBlocksList.size() > 0
-                    for t = 0 to allOrderBlocksList.size()-1
-                        if doOBsTouch(orderBlockInfoF, allOrderBlocksList.get(t).info)
-                            overlapped := true
-                    
-                if overlapped == false
-                    allOrderBlocksList.unshift(createOrderBlock(orderBlockInfo.copy(orderBlockInfoF)))
-
-        if not na(curTimeframe.bearishOrderBlocksList) and curTimeframe.bearishOrderBlocksList.size() > 0
-            while curTimeframe.bearishOrderBlocksList.size() > bearishOrderBlocks
-                curTimeframe.bearishOrderBlocksList.pop()
-            for j = 0 to math.min(curTimeframe.bearishOrderBlocksList.size() - 1, bearishOrderBlocks - 1)
-                orderBlockInfoF = curTimeframe.bearishOrderBlocksList.get(j)
-                orderBlockInfoF.timeframeStr := curTimeframe.timeframeStr
-                bool overlapped = false
-                if allOrderBlocksList.size() > 0
-                    for t = 0 to allOrderBlocksList.size()-1
-                        bt1 = orderBlockInfoF.bottom
-                        tp1 = orderBlockInfoF.top
-                        bt2 = allOrderBlocksList.get(t).info.bottom
-                        tp2 = allOrderBlocksList.get(t).info.top
-                        if tp2 >= tp1 and bt2 <= bt1
-                            overlapped := true
-                if overlapped == false
-                    allOrderBlocksList.unshift(createOrderBlock(orderBlockInfo.copy(orderBlockInfoF)))
-
-    if combineOBs
-        combineOBsFunc()
-
-    if allOrderBlocksList.size() > 0
-        for i = 0 to allOrderBlocksList.size() - 1
-            curOB = allOrderBlocksList.get(i)
-            if isOBValid(curOB.info)
-                renderOrderBlock(curOB)
-
-findOrderBlocks()
-
-currentTF = timeframe.period
-
-[bullishOrderBlocksListTimeframe1, bearishOrderBlocksListTimeframe1] = getTFData(timeframeInfos.get(0), timeframe1)
-
-[bullishOrderBlocksListTimeframe2, bearishOrderBlocksListTimeframe2] = getTFData(timeframeInfos.get(1), "15")
-[bullishOrderBlocksListTimeframe3, bearishOrderBlocksListTimeframe3] = getTFData(timeframeInfos.get(2), "1")
-
-if barstate.isconfirmed
-    if tfe(currentTF, timeframe1)
-        handleTimeframeInfo(timeframeInfos.get(0), bullishOrderBlocksListTimeframe1, bearishOrderBlocksListTimeframe1)
-    if tfe(currentTF, "15")
-        handleTimeframeInfo(timeframeInfos.get(1), bullishOrderBlocksListTimeframe2, bearishOrderBlocksListTimeframe2)
-    if tfe(currentTF, "1")
-
-        handleTimeframeInfo(timeframeInfos.get(2), bullishOrderBlocksListTimeframe3, bearishOrderBlocksListTimeframe3)
-    // handleOrderBlocksFinal deletes every order-block drawing and rebuilds it,
-    // so only the last confirmed bar's drawings are ever visible. Its list
-    // trimming and timeframe stamping, however, mutate the stored blocks (which
-    // the requests share), so that part runs on every confirmed bar; the
-    // rebuild runs on the last confirmed historical bar and on every confirmed
-    // real-time bar.
-    if barstate.islastconfirmedhistory or barstate.islast or barstate.isrealtime
-        handleOrderBlocksFinal()
-    else
-        trimTimeframeOrderBlocks()
+    int   startTime
+    int   side           // +1 bullish, -1 bearish
+    float vol            // na when the feed has no volume
+    float balance        // smaller side of the volume around the break, in %
+    bool  left = false   // price has traded clear of the block since it formed
+    bool  retested = false
+
+// Latest block of each side on the timeframe this runs on.
+latestBlocks(int len) =>
+    var int leg = -1
+    var float topY = na
+    var int topX = na
+    var bool topDone = true
+    var float btmY = na
+    var int btmX = na
+    var bool btmDone = true
+    var float bullTop = na
+    var float bullBtm = na
+    var int bullStart = na
+    var int bullId = na
+    var float bullVol = na
+    var float bullBal = na
+    var float bearTop = na
+    var float bearBtm = na
+    var int bearStart = na
+    var int bearId = na
+    var float bearVol = na
+    var float bearBal = na
+    float upper = ta.highest(len)
+    float lower = ta.lowest(len)
+    float maxSize = ta.atr(10) * 10
+    int before = leg
+    leg := high[len] > upper ? 0 : low[len] < lower ? 1 : leg
+    if leg == 0 and before != 0
+        topY := high[len]
+        topX := bar_index - len
+        topDone := false
+    if leg == 1 and before != 1
+        btmY := low[len]
+        btmX := bar_index - len
+        btmDone := false
+    float volNow = volume + volume[1]
+    float volAll = volNow + volume[2]
+    float bal = math.min(volNow, volume[2]) / math.max(volNow, volume[2]) * 100
+    if not topDone and close > topY
+        topDone := true
+        int pick = 1
+        for i = 1 to math.max(1, bar_index - topX - 1)
+            if low[i] <= low[pick]
+                pick := i
+        if high[pick] - low[pick] <= maxSize and low >= low[pick]
+            bullTop := high[pick]
+            bullBtm := low[pick]
+            bullStart := time[pick]
+            bullId := time
+            bullVol := volAll
+            bullBal := bal
+    if not btmDone and close < btmY
+        btmDone := true
+        int pick = 1
+        for i = 1 to math.max(1, bar_index - btmX - 1)
+            if high[i] >= high[pick]
+                pick := i
+        if high[pick] - low[pick] <= maxSize and high <= high[pick]
+            bearTop := high[pick]
+            bearBtm := low[pick]
+            bearStart := time[pick]
+            bearId := time
+            bearVol := volAll
+            bearBal := bal
+    [bullTop, bullBtm, bullStart, bullId, bullVol, bullBal, bearTop, bearBtm, bearStart, bearId, bearVol, bearBal]
+
+// The same values one bar earlier. Requested with lookahead_on this is the last
+// COMPLETED bar of a higher timeframe, in history and live alike.
+completedBlocks(int len) =>
+    [a, b, c, d, e, f, g, h, i, j, k, m] = latestBlocks(len)
+    [a[1], b[1], c[1], d[1], e[1], f[1], g[1], h[1], i[1], j[1], k[1], m[1], close[1], time[1]]
+
+shortTimeframe(string tf) =>
+    int secs = timeframe.in_seconds(tf)
+    secs % 604800 == 0 and secs < 2419200 ? str.tostring(secs / 604800) + "W" : secs >= 2419200 ? "1M" : secs % 86400 == 0 ? str.tostring(secs / 86400) + "D" : secs % 3600 == 0 ? str.tostring(secs / 3600) + "H" : secs % 60 == 0 ? str.tostring(secs / 60) + "m" : str.tostring(secs) + "s"
+
+// Rows below the chart timeframe fall back to it; a repeated row is dropped.
+int chartSecs = timeframe.in_seconds()
+int secs1 = math.max(chartSecs, timeframe.in_seconds(timeframe1))
+int secs2 = math.max(chartSecs, timeframe.in_seconds(timeframe2))
+int secs3 = math.max(chartSecs, timeframe.in_seconds(timeframe3))
+bool use1 = timeframe1Enabled
+bool use2 = timeframe2Enabled and not (use1 and secs2 == secs1)
+bool use3 = timeframe3Enabled and not (use1 and secs3 == secs1) and not (use2 and secs3 == secs2)
+string request1 = use1 and secs1 > chartSecs ? timeframe1 : timeframe.period
+string request2 = use2 and secs2 > chartSecs ? timeframe2 : timeframe.period
+string request3 = use3 and secs3 > chartSecs ? timeframe3 : timeframe.period
+
+[aT, aB, aS, aI, aV, aP, bT, bB, bS, bI, bV, bP] = latestBlocks(swingLength)
+[a1T, a1B, a1S, a1I, a1V, a1P, b1T, b1B, b1S, b1I, b1V, b1P, c1, t1] = request.security(syminfo.tickerid, request1, completedBlocks(swingLength), lookahead = barmerge.lookahead_on)
+[a2T, a2B, a2S, a2I, a2V, a2P, b2T, b2B, b2S, b2I, b2V, b2P, c2, t2] = request.security(syminfo.tickerid, request2, completedBlocks(swingLength), lookahead = barmerge.lookahead_on)
+[a3T, a3B, a3S, a3I, a3V, a3P, b3T, b3B, b3S, b3I, b3V, b3P, c3, t3] = request.security(syminfo.tickerid, request3, completedBlocks(swingLength), lookahead = barmerge.lookahead_on)
+
+const int KEPT_BLOCKS = 40
+var orderBlock[] blocks1 = array.new<orderBlock>()
+var orderBlock[] blocks2 = array.new<orderBlock>()
+var orderBlock[] blocks3 = array.new<orderBlock>()
+
+// Update one timeframe's blocks with a closed chart bar. blockClose is that
+// timeframe's own close, na while its bar is still forming.
+// Returns [new bullish, new bearish, bullish retest, bearish retest, bullish broken, bearish broken].
+updateBlocks(orderBlock[] blocks, float blockClose, float uT, float uB, int uS, int uI, float uV, float uP, float dT, float dB, int dS, int dI, float dV, float dP) =>
+    var int lastBull = na
+    var int lastBear = na
+    bool newBull = false
+    bool newBear = false
+    bool retestBull = false
+    bool retestBear = false
+    bool brokeBull = false
+    bool brokeBear = false
+    int index = blocks.size()
+    while index > 0
+        index -= 1
+        block = blocks.get(index)
+        bool bull = block.side == 1
+        bool broken = false
+        if obEndMethod == "Wick"
+            broken := bull ? low < block.bottom : high > block.top
+        else if not na(blockClose)
+            broken := bull ? blockClose < block.bottom : blockClose > block.top
+        if broken
+            blocks.remove(index)
+            if bull
+                brokeBull := true
+            else
+                brokeBear := true
+        else if not block.left
+            block.left := bull ? low > block.top : high < block.bottom
+        else if not block.retested and (bull ? low <= block.top : high >= block.bottom)
+            block.retested := true
+            if bull
+                retestBull := true
+            else
+                retestBear := true
+    if not na(uI) and (na(lastBull) or uI != lastBull)
+        lastBull := uI
+        newBull := true
+        blocks.unshift(orderBlock.new(uT, uB, uS, 1, uV, uP))
+    if not na(dI) and (na(lastBear) or dI != lastBear)
+        lastBear := dI
+        newBear := true
+        blocks.unshift(orderBlock.new(dT, dB, dS, -1, dV, dP))
+    while blocks.size() > KEPT_BLOCKS
+        blocks.pop()
+    [newBull, newBear, retestBull, retestBear, brokeBull, brokeBear]
+
+pickF(bool local, float a, float b) => local ? a : b
+pickI(bool local, int a, int b) => local ? a : b
+
+if closedBar and use1
+    bool own = secs1 == chartSecs
+    [e1, e2, e3, e4, e5, e6] = updateBlocks(blocks1, own ? close : t1 != t1[1] ? c1 : na, pickF(own, aT, a1T), pickF(own, aB, a1B), pickI(own, aS, a1S), pickI(own, aI, a1I), pickF(own, aV, a1V), pickF(own, aP, a1P), pickF(own, bT, b1T), pickF(own, bB, b1B), pickI(own, bS, b1S), pickI(own, bI, b1I), pickF(own, bV, b1V), pickF(own, bP, b1P))
+    bull_ob_new := e1
+    bear_ob_new := e2
+    bull_ob_retest := e3
+    bear_ob_retest := e4
+    bull_ob_break := e5
+    bear_ob_break := e6
+if closedBar and use2
+    bool own = secs2 == chartSecs
+    [e1, e2, e3, e4, e5, e6] = updateBlocks(blocks2, own ? close : t2 != t2[1] ? c2 : na, pickF(own, aT, a2T), pickF(own, aB, a2B), pickI(own, aS, a2S), pickI(own, aI, a2I), pickF(own, aV, a2V), pickF(own, aP, a2P), pickF(own, bT, b2T), pickF(own, bB, b2B), pickI(own, bS, b2S), pickI(own, bI, b2I), pickF(own, bV, b2V), pickF(own, bP, b2P))
+    bull_ob_new := bull_ob_new or e1
+    bear_ob_new := bear_ob_new or e2
+    bull_ob_retest := bull_ob_retest or e3
+    bear_ob_retest := bear_ob_retest or e4
+    bull_ob_break := bull_ob_break or e5
+    bear_ob_break := bear_ob_break or e6
+if closedBar and use3
+    bool own = secs3 == chartSecs
+    [e1, e2, e3, e4, e5, e6] = updateBlocks(blocks3, own ? close : t3 != t3[1] ? c3 : na, pickF(own, aT, a3T), pickF(own, aB, a3B), pickI(own, aS, a3S), pickI(own, aI, a3I), pickF(own, aV, a3V), pickF(own, aP, a3P), pickF(own, bT, b3T), pickF(own, bB, b3B), pickI(own, bS, b3S), pickI(own, bI, b3I), pickF(own, bV, b3V), pickF(own, bP, b3P))
+    bull_ob_new := bull_ob_new or e1
+    bear_ob_new := bear_ob_new or e2
+    bull_ob_retest := bull_ob_retest or e3
+    bear_ob_retest := bear_ob_retest or e4
+    bull_ob_break := bull_ob_break or e5
+    bear_ob_break := bear_ob_break or e6
+
+// Drawings. A block is hidden only when an already drawn block of the same side
+// covers at least half of the smaller one; blocks are always drawn at their
+// true prices. Higher timeframes are drawn first.
+var box[] blockBoxes = array.new<box>()
+
+drawBlocks(orderBlock[] blocks, string tf, float[] tops, float[] bottoms, int[] sides) =>
+    int bulls = 0
+    int bears = 0
+    for block in blocks
+        bool bull = block.side == 1
+        if (bull ? bulls : bears) < bullishOrderBlocks
+            if bull
+                bulls += 1
+            else
+                bears += 1
+            bool covered = false
+            if tops.size() > 0
+                for i = 0 to tops.size() - 1
+                    float shared = math.min(tops.get(i), block.top) - math.max(bottoms.get(i), block.bottom)
+                    float smaller = math.min(tops.get(i) - bottoms.get(i), block.top - block.bottom)
+                    if sides.get(i) == block.side and shared > 0 and shared >= smaller * 0.5
+                        covered := true
+            if not covered
+                tops.push(block.top)
+                bottoms.push(block.bottom)
+                sides.push(block.side)
+                color css = bull ? bullOrderBlockColor : bearOrderBlockColor
+                string info = na(block.vol) or na(block.balance) ? "" : " · " + str.tostring(block.vol, format.volume) + " (" + str.tostring(block.balance, "#") + "%)"
+                blockBoxes.push(box.new(block.startTime, block.top, math.max(time, block.startTime + barLength), block.bottom, xloc = xloc.bar_time, extend = extend.right, bgcolor = color.new(css, 84), border_color = color.new(css, 55), text = tf + " OB" + info, text_size = size.small, text_color = css, text_halign = text.align_right))
+
+if barstate.islast
+    for old in blockBoxes
+        box.delete(old)
+    blockBoxes.clear()
+    float[] tops = array.new_float()
+    float[] bottoms = array.new_float()
+    int[] sides = array.new_int()
+    // Largest timeframe first.
+    int largest = math.max(use1 ? secs1 : 0, use2 ? secs2 : 0, use3 ? secs3 : 0)
+    int smallest = math.min(use1 ? secs1 : largest, use2 ? secs2 : largest, use3 ? secs3 : largest)
+    for step = 0 to 2
+        if use1 and step == (secs1 == largest ? 0 : secs1 == smallest ? 2 : 1)
+            drawBlocks(blocks1, shortTimeframe(secs1 == chartSecs ? timeframe.period : timeframe1), tops, bottoms, sides)
+        if use2 and step == (secs2 == largest ? 0 : secs2 == smallest ? 2 : 1)
+            drawBlocks(blocks2, shortTimeframe(secs2 == chartSecs ? timeframe.period : timeframe2), tops, bottoms, sides)
+        if use3 and step == (secs3 == largest ? 0 : secs3 == smallest ? 2 : 1)
+            drawBlocks(blocks3, shortTimeframe(secs3 == chartSecs ? timeframe.period : timeframe3), tops, bottoms, sides)
 
 //-----------------------------------------------------------------------------}
 //Price Action Concepts
@@ -1641,7 +1302,7 @@ if show_eq
     eq_top = ta.pivothigh(eq_len, eq_len)
     eq_btm = ta.pivotlow(eq_len, eq_len)
 
-    if eq_top
+    if eq_top and closedBar
         max = math.max(eq_top, eq_prev_top)
         min = math.min(eq_top, eq_prev_top)
         
@@ -1665,7 +1326,7 @@ if show_eq
         eq_prev_top := eq_top
         eq_top_x := n-eq_len
 
-    if eq_btm
+    if eq_btm and closedBar
         max = math.max(eq_btm, eq_prev_btm)
         min = math.min(eq_btm, eq_prev_btm)
         
@@ -1690,22 +1351,6 @@ if show_eq
         eq_btm_x := n-eq_len
 
 //-----------------------------------------------------------------------------}
-//Fair Value Gaps
-//-----------------------------------------------------------------------------{
-var bullish_fvg_max = array.new_box(0)
-var bullish_fvg_min = array.new_box(0)
-
-var bearish_fvg_max = array.new_box(0)
-var bearish_fvg_min = array.new_box(0)
-
-float bullish_fvg_avg = na
-float bearish_fvg_avg = na
-
-bullish_fvg_cnd = false
-bearish_fvg_cnd = false
-
-
-//-----------------------------------------------------------------------------}
 //Previous day/week high/lows
 //-----------------------------------------------------------------------------{
 //Daily high/low
@@ -1723,21 +1368,21 @@ bearish_fvg_cnd = false
 
 //Display Daily
 if show_pdhl
-    phl(pdh, pdl, 'D', pdhl_css)
+    phl(pdh, pdl, 'D', pdhl_css, pdhl_style)
 
 //Display Weekly
 if show_pwhl
-    phl(pwh, pwl, 'W', pwhl_css)
+    phl(pwh, pwl, 'W', pwhl_css, pwhl_style)
     
 //Display Monthly
 if show_pmhl
-    phl(pmh, pml, 'M', pmhl_css)
+    phl(pmh, pml, 'M', pmhl_css, pmhl_style)
 
 //-----------------------------------------------------------------------------}
 //Premium/Discount/Equilibrium zones
 //-----------------------------------------------------------------------------{
 var premium = box.new(na, na, na, na
-  , bgcolor = color.new(premium_css, 80)
+  , bgcolor = color.new(premium_css, 85)
   , border_color = na)
 
 var premium_lbl = label.new(na, na
@@ -1748,7 +1393,7 @@ var premium_lbl = label.new(na, na
   , size = size.small)
 
 var eq = box.new(na, na, na, na
-  , bgcolor = color.rgb(120, 123, 134, 80)
+  , bgcolor = color.new(#7d8a82, 85)
   , border_color = na)
 
 var eq_lbl = label.new(na, na
@@ -1759,7 +1404,7 @@ var eq_lbl = label.new(na, na
   , size = size.small)
 
 var discount = box.new(na, na, na, na
-  , bgcolor = color.new(discount_css, 80)
+  , bgcolor = color.new(discount_css, 85)
   , border_color = na)
 
 var discount_lbl = label.new(na, na
@@ -1771,8 +1416,8 @@ var discount_lbl = label.new(na, na
 
 
 var e = box.new(na, na, na, na
-  , bgcolor = color.rgb(120, 123, 134, 80)
-  , border_color = color.rgb(120, 123, 134))
+  , bgcolor = color.new(#7d8a82, 85)
+  , border_color = #7d8a82)
 
 var e_lbl = label.new(na, na
   , text = 'Entry Zone'
@@ -1785,7 +1430,7 @@ var e_lbl = label.new(na, na
 //Show Premium/Discount Areas
 
 
-var l = line.new(na, na, na, na, color=color.rgb(120, 123, 134), style=line.style_dashed, width=1)
+var l = line.new(na, na, na, na, color=#7d8a82, style=line.style_dashed, width=1)
 fib1 = 0.618
 fib2 = 0.786
 fib3 = (fib1+fib2)/2
@@ -1836,79 +1481,72 @@ if show_trend
     if style == 'Colored'
         trend_css := candlecolor == 1 ? bull_css : candlecolor == 0 ? purplecolor : bear_css
     else if style == 'Monochrome'
-        trend_css := itrend == 1 ? #b2b5be : #5d606b
+        trend_css := itrend == 1 ? #7d8a82 : #5d606b
 
 barcolor(trend_css)
 //-----------------------------------------------------------------------------}
 //Alerts
 //-----------------------------------------------------------------------------{
-//Internal Structure
-alertcondition(bull_ibos_alert, 'Internal Bullish BOS', 'Internal Bullish BOS formed')
-alertcondition(bull_ichoch_alert, 'Internal Bullish CHoCH', 'Internal Bullish CHoCH formed')
+G_ALERTS = "Alerts"
+alertSwing = input.bool(true, "Swing Structure", group = G_ALERTS)
+alertInternal = input.bool(false, "Internal Structure", group = G_ALERTS, tooltip = "Internal breaks are frequent: expect many alerts on low timeframes.")
+alertBlocks = input.bool(true, "Order Blocks", group = G_ALERTS, tooltip = "New, retested and broken blocks of the enabled timeframes.")
+alertLiquidity = input.bool(true, "Liquidity Sweeps", group = G_ALERTS, tooltip = "Needs Liquidity Sweeps.")
+alertEqual = input.bool(true, "Equal Highs/Lows", group = G_ALERTS, tooltip = "Needs Equal Highs/Lows.")
 
-alertcondition(bear_ibos_alert, 'Internal Bearish BOS', 'Internal Bearish BOS formed')
-alertcondition(bear_ichoch_alert, 'Internal Bearish CHoCH', 'Internal Bearish CHoCH formed')
+// [1]: the event belongs to the bar that has just closed. Use "Once Per Bar"
+// where the platform asks for a frequency.
+// Keep the [1] in this function: PineTS evaluates it to false when it is
+// combined with another condition directly in an alertcondition argument.
+raised(bool enabled, bool happened) => enabled and happened[1]
 
-//Swing Structure
-alertcondition(bull_bos_alert, 'Bullish BOS', 'Internal Bullish BOS formed')
-alertcondition(bull_choch_alert, 'Bullish CHoCH', 'Internal Bullish CHoCH formed')
+alertcondition(raised(alertSwing, bull_bos_alert), "Swing BOS Up", "Swing structure: a bar closed above the last swing high (trend continues up).")
+alertcondition(raised(alertSwing, bull_choch_alert), "Swing CHoCH Up", "Swing structure: a bar closed above the last swing high (trend turned up).")
+alertcondition(raised(alertSwing, bear_bos_alert), "Swing BOS Down", "Swing structure: a bar closed below the last swing low (trend continues down).")
+alertcondition(raised(alertSwing, bear_choch_alert), "Swing CHoCH Down", "Swing structure: a bar closed below the last swing low (trend turned down).")
 
-alertcondition(bear_bos_alert, 'Bearish BOS', 'Bearish BOS formed')
-alertcondition(bear_choch_alert, 'Bearish CHoCH', 'Bearish CHoCH formed')
+alertcondition(raised(alertInternal, bull_ibos_alert), "Internal BOS Up", "Internal structure: a bar closed above the last internal high (trend continues up).")
+alertcondition(raised(alertInternal, bull_ichoch_alert), "Internal CHoCH Up", "Internal structure: a bar closed above the last internal high (trend turned up).")
+alertcondition(raised(alertInternal, bear_ibos_alert), "Internal BOS Down", "Internal structure: a bar closed below the last internal low (trend continues down).")
+alertcondition(raised(alertInternal, bear_ichoch_alert), "Internal CHoCH Down", "Internal structure: a bar closed below the last internal low (trend turned down).")
 
-//order Blocks
-alertcondition(bull_iob_break, 'Bullish Internal OB Breakout', 'Price broke bullish internal OB')
-alertcondition(bear_iob_break, 'Bearish Internal OB Breakout', 'Price broke bearish internal OB')
+alertcondition(raised(alertBlocks, bull_ob_new), "New Bullish Order Block", "A bullish order block formed on an enabled timeframe.")
+alertcondition(raised(alertBlocks, bear_ob_new), "New Bearish Order Block", "A bearish order block formed on an enabled timeframe.")
+alertcondition(raised(alertBlocks, bull_ob_retest), "Bullish Order Block Retest", "Price returned to a bullish order block for the first time.")
+alertcondition(raised(alertBlocks, bear_ob_retest), "Bearish Order Block Retest", "Price returned to a bearish order block for the first time.")
+alertcondition(raised(alertBlocks, bull_ob_break), "Bullish Order Block Broken", "Price broke below a bullish order block.")
+alertcondition(raised(alertBlocks, bear_ob_break), "Bearish Order Block Broken", "Price broke above a bearish order block.")
 
-alertcondition(bull_ob_break, 'Bullish Swing OB Breakout', 'Price broke bullish swing OB')
-alertcondition(bear_ob_break, 'Bearish Swing OB Breakout', 'Price broke bearish swing OB')
-
-//Price Action Concepts
-alertcondition(eqh_alert, 'Equal Highs', 'Equal highs detected')
-alertcondition(eql_alert, 'Equal Lows', 'Equal lows detected')
-
-//FVG
-alertcondition(bullish_fvg_cnd, 'Bullish FVG', 'Bullish FVG formed')
-alertcondition(bearish_fvg_cnd, 'Bearish FVG', 'Bearish FVG formed')
+alertcondition(raised(alertLiquidity and activateliquidity, bearcandle), "Highs Swept", "A wick took the liquidity above a swing high and the bar closed back below it.")
+alertcondition(raised(alertLiquidity and activateliquidity, bullcandle), "Lows Swept", "A wick took the liquidity below a swing low and the bar closed back above it.")
+alertcondition(raised(alertEqual, eqh_alert), "Equal Highs", "Two swing highs formed at the same level.")
+alertcondition(raised(alertEqual, eql_alert), "Equal Lows", "Two swing lows formed at the same level.")
 
 //-----------------------------------------------------------------------------}
-var tb = table.new(position.top_right, 5, 5, bgcolor = #1e222d  , border_color = #373a46  , border_width = 1  , frame_color = #373a46  , frame_width = 1)
+//Structure Scanner
+//-----------------------------------------------------------------------------{
+// One tuple request serves both rows. [1] with lookahead_on reads the last
+// completed bar, so a row never changes back while the scanned bar forms. A
+// disabled scanner requests the chart's own series.
+bool scannerHigher = timeframe.in_seconds(scannerTimeframe) > timeframe.in_seconds()
+[swingScan, swingScanTurn, internalScan, internalScanTurn] = request.security(syminfo.tickerid, structureScannerOn and scannerHigher ? scannerTimeframe : timeframe.period, [swingBOS[1], swingTurn[1], internalBOS[1], internalTurn[1]], lookahead = barmerge.lookahead_on)
 
+scanText(int count, bool turn) =>
+    count == 0 or na(count) ? "No break yet" : (count > 0 ? "▲ " : "▼ ") + (turn ? "CHoCH" : "BOS")
 
+scanColor(int count) => count > 0 ? #12965d : count < 0 ? #c0453e : #7d8a82
 
-dashboardGreenText =#42bda8
-squeezegreent = #0a907a
-dashboardRedText = #ee787d
-squeezeredt = #ed3544
-
-dashboardGreenBackground = #284444
-squeezegreenbg = #1a3a3e
-dashboardRedBackground = #49343e
-squeezeredbg = #482632
-
-// One tuple request serves both scanner rows; a disabled scanner requests
-// the chart's own series instead of a secondary timeframe.
-[swingBOS1, internalBOS1] = request.security(syminfo.ticker, structureScannerOn ? scannerTimeframe : timeframe.period, [swingBOS, internalBOS])
-
-string swingText = swingBOS1 == 1 or swingBOS1 == -1 ? "CHoCH" : "BOS (" + str.tostring(math.abs(swingBOS1)-1) + ")"
-string internalText = internalBOS1 == 1 or internalBOS1 == -1 ? "CHoCH" : "BOS (" + str.tostring(math.abs(internalBOS1)-1) + ")"
-
-swingTextColor = swingBOS1 > 0 ? dashboardGreenText : dashboardRedText
-swingBackground = swingBOS1 > 0 ? squeezegreenbg : squeezeredbg
-
-iTextColor = internalBOS1 > 0 ? dashboardGreenText : dashboardRedText
-iBackground = internalBOS1 > 0 ? squeezegreenbg : squeezeredbg
-
-if structureScannerOn
-    if barstate.islast
-        tb.cell(0, 0, "Structure Scanner (" + formatTimeframeString(scannerTimeframe) + ')', text_size = size.small, text_color = #9399a2)
-        tb.cell(0, 1, internalText, text_color = iTextColor, bgcolor = iBackground, text_size = size.small)
-        tb.cell(0, 2,swingText, text_color = swingTextColor, bgcolor = swingBackground, text_size = size.small)
-        
-
+var tb = table.new(position.top_right, 2, 3, bgcolor = color.new(#7d8a82, 90), border_color = color.new(#7d8a82, 75), border_width = 1, frame_color = color.new(#7d8a82, 75), frame_width = 1)
+if structureScannerOn and barstate.islast
+    int internalNow = scannerHigher ? internalScan : internalBOS
+    int swingNow = scannerHigher ? swingScan : swingBOS
+    tb.cell(0, 0, "Structure", text_size = size.small, text_color = #7d8a82, text_halign = text.align_left)
+    tb.cell(1, 0, shortTimeframe(scannerHigher ? scannerTimeframe : timeframe.period), text_size = size.small, text_color = #7d8a82)
+    tb.cell(0, 1, "Internal", text_size = size.small, text_color = #7d8a82, text_halign = text.align_left)
+    tb.cell(1, 1, scanText(internalNow, scannerHigher ? internalScanTurn : internalTurn), text_size = size.small, text_color = scanColor(internalNow))
+    tb.cell(0, 2, "Swing", text_size = size.small, text_color = #7d8a82, text_halign = text.align_left)
+    tb.cell(1, 2, scanText(swingNow, scannerHigher ? swingScanTurn : swingTurn), text_size = size.small, text_color = scanColor(swingNow))
 
 if barstate.isfirst
-    var table errorBox = table.new(position.bottom_right, 1, 1, bgcolor = color.new(#363a45, 100))
-    table.cell(errorBox,  0,  0,  "SDK © Algoman.life",   text_color = color.gray, text_halign = text.align_center, text_size = size.normal)
-
-
+    var table mark = table.new(position.bottom_right, 1, 1)
+    table.cell(mark, 0, 0, "© Openfund", text_color = #7d8a82, text_size = size.small)

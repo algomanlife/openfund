@@ -4,6 +4,7 @@ These documents record specific branches, dates and environments. Their test cou
 
 | Review | Scope |
 | --- | --- |
+| [Indicator refresh](indicator-refresh/README.md) | 2026-12-30 faults, before/after captures, vanished-signal and direction-accuracy measurements of the three Openfund indicators |
 | [Archive](_archive/README.md) | Superseded release snapshots (v0.4.1, v0.6.5, release 0.6.5/0.6.6) and the former README galleries, kept as history |
 | [Gains Perpetual integration readiness](gains-integration/READINESS.md) | 2026-11-20 gap analysis, Gains ToS and compliance assessment, threat model, test evidence, blockers with owners; read-only integration ready for review, live trading not authorized |
 | [Responsive launch matrix](responsive-matrix/DELIVERY.md) | 2026-11-20 widths × locales × themes matrix over the built app; overflow, clipped controls, drawer side, console and axe; root-cause fixes with before/after captures |

@@ -363,6 +363,7 @@ decision: [ADR 0017](../decisions/0017-hybrid-governance.md).
 - Secondary requests: Open Algo 5 → 0, PAC 7 → 3.
 - Lookahead corrections in PAC previous-period levels and SMC higher-timeframe gaps.
 - PAC Trendline Liquidity crash fixed.
+- December 2026 refresh ([ADR 0094](../decisions/0094-indicator-refresh.md), [report](../reviews/indicator-refresh/README.md)): order blocks match the timeframe in their label, alerts are raised once for closed candles with a switch per kind, targets scale with ATR, and the former brand is gone. Direction accuracy was measured and did not improve; no signal type has a demonstrated edge. Not run in TradingView.
 
 [Report](../reviews/pine-optimization/README.md), [ADR 0048](../decisions/0048-pine-indicator-optimization-and-provenance.md). Openfund owns the indicators and publishes them as open source ([ADR 0066](../decisions/0066-indicator-ownership.md)). The ordered catalog, settings persistence, interval/symbol/menu repairs and permitted branding changes have local regression coverage. Genuine volume-dependent outputs, full optional-setting/reference conformance and deployed acceptance remain open. [Architecture](../trading/PINE_SCRIPT.md) · [Evidence](../reviews/vela-pine/DELIVERY.md).
 

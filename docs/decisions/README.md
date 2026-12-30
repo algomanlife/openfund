@@ -100,3 +100,4 @@ Read newer decisions alongside historical ones; current implementation and expli
 - [0091 — Revenue sources and their order](0091-revenue-sources-and-order.md)
 - [0092 — Council NFT as the pass to the council](0092-council-nft.md)
 - [0093 — One page-title system](0093-page-title-system.md)
+- [0094 — Indicators report closed candles, under one Openfund name](0094-indicator-refresh.md)

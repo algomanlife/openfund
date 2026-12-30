@@ -3,7 +3,10 @@
 // (ADR 0066); see indicators/LICENSE.
 
 //@version=5
-indicator('Smart Money Concepts [Openfund]', 'Openfund - Smart Money Concepts', overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
+// Structure, blocks, equal levels and gaps are recorded on closed bars only.
+// Alerts are raised on the first update of the next bar, when the closed bar
+// can no longer change. Behaviour notes: indicators/README.md.
+indicator('Smart Money Concepts [Openfund]', 'Smart Money Concepts', overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
 //---------------------------------------------------------------------------------------------------------------------}
 //CONSTANTS & STRINGS & INPUTS
 //---------------------------------------------------------------------------------------------------------------------{
@@ -13,12 +16,12 @@ BEARISH_LEG                     = 0
 BULLISH                         = +1
 BEARISH                         = -1
 
-GREEN                           = #089981
-RED                             = #F23645
-BLUE                            = #2157f3
-GRAY                            = #878b94
-MONO_BULLISH                    = #b2b5be
-MONO_BEARISH                    = #5d606b
+GREEN                           = #12965d
+RED                             = #c0453e
+BLUE                            = #3b82c4
+GRAY                            = #7d8a82
+MONO_BULLISH                    = #8d9691
+MONO_BEARISH                    = #6b736e
 
 HISTORICAL                      = 'Historical'
 PRESENT                         = 'Present'
@@ -45,38 +48,39 @@ DASHED                          = '----'
 DOTTED                          = '····'
 
 SMART_GROUP                     = 'Smart Money Concepts'
-INTERNAL_GROUP                  = 'Real Time Internal Structure'
-SWING_GROUP                     = 'Real Time Swing Structure'
+INTERNAL_GROUP                  = 'Internal Structure'
+SWING_GROUP                     = 'Swing Structure'
 BLOCKS_GROUP                    = 'Order Blocks'
-EQUAL_GROUP                     = 'EQH/EQL'
+EQUAL_GROUP                     = 'Equal Highs/Lows'
 GAPS_GROUP                      = 'Fair Value Gaps'
-LEVELS_GROUP                    = 'Highs & Lows MTF'
+LEVELS_GROUP                    = 'Previous Period Levels'
 ZONES_GROUP                     = 'Premium & Discount Zones'
+ALERTS_GROUP                    = 'Alerts'
 
-modeTooltip                     = 'Allows to display historical Structure or only the recent ones'
+modeTooltip                     = 'Historical keeps every structure drawing; Present keeps only the latest one'
 styleTooltip                    = 'Indicator color theme'
-showTrendTooltip                = 'Display additional candles with a color reflecting the current trend detected by structure'
+showTrendTooltip                = 'Colour candles by the current internal structure trend'
 showInternalsTooltip            = 'Display internal market structure'
-internalFilterConfluenceTooltip = 'Filter non significant internal structure breakouts'
-showStructureTooltip            = 'Display swing market Structure'
-showSwingsTooltip               = 'Display swing point as labels on the chart'
+internalFilterConfluenceTooltip = 'Ignore internal breaks whose candle wicks point against the break'
+showStructureTooltip            = 'Display swing market structure'
+showSwingsTooltip               = 'Label swing points HH, HL, LH and LL. The number is the swing length in bars'
 showHighLowSwingsTooltip        = 'Highlight most recent strong and weak high/low points on the chart'
-showInternalOrderBlocksTooltip  = 'Display internal order blocks on the chart\n\nNumber of internal order blocks to display on the chart'
-showSwingOrderBlocksTooltip     = 'Display swing order blocks on the chart\n\nNumber of internal swing blocks to display on the chart'
-orderBlockFilterTooltip         = 'Method used to filter out volatile order blocks \n\nIt is recommended to use the cumulative mean range method when a low amount of data is available'
-orderBlockMitigationTooltip     = 'Select what values to use for order block mitigation'
+showInternalOrderBlocksTooltip  = 'Display the most recent unbroken internal order blocks, up to this number'
+showSwingOrderBlocksTooltip     = 'Display the most recent unbroken swing order blocks, up to this number'
+orderBlockFilterTooltip         = 'Volatility measure used to skip candles too large to mark a block. Use Cumulative Mean Range when little history is loaded'
+orderBlockMitigationTooltip     = 'Price that breaks a block: the bar close, or its high/low'
 showEqualHighsLowsTooltip       = 'Display equal highs and equal lows on the chart'
 equalHighsLowsLengthTooltip     = 'Number of bars used to confirm equal highs and equal lows'
 equalHighsLowsThresholdTooltip  = 'Sensitivity threshold in a range (0, 1) used for the detection of equal highs & lows\n\nLower values will return fewer but more pertinent results'
-showFairValueGapsTooltip        = 'Display fair values gaps on the chart'
-fairValueGapsThresholdTooltip   = 'Filter out non significant fair value gaps'
-fairValueGapsTimeframeTooltip   = 'Fair value gaps timeframe'
-fairValueGapsExtendTooltip      = 'Determine how many bars to extend the Fair Value Gap boxes on chart'
+showFairValueGapsTooltip        = 'Display fair value gaps on the chart'
+fairValueGapsThresholdTooltip   = 'Skip gaps made by a smaller than usual candle'
+fairValueGapsTimeframeTooltip   = 'Fair value gap timeframe. Empty uses the chart timeframe; a timeframe below the chart is treated as the chart timeframe'
+fairValueGapsExtendTooltip      = 'Bars to extend each gap to the right'
 showPremiumDiscountZonesTooltip = 'Display premium, discount, and equilibrium zones on chart'
 
 modeInput                       = input.string( HISTORICAL, 'Mode',                     group = SMART_GROUP,    tooltip = modeTooltip, options = [HISTORICAL, PRESENT])
 styleInput                      = input.string( COLORED,    'Style',                    group = SMART_GROUP,    tooltip = styleTooltip,options = [COLORED, MONOCHROME])
-showTrendInput                  = input(        false,      'Color Candles',            group = SMART_GROUP,    tooltip = showTrendTooltip)
+showTrendInput                  = input(        false,      'Colour Candles',            group = SMART_GROUP,    tooltip = showTrendTooltip)
 
 showInternalsInput              = input(        true,       'Show Internal Structure',  group = INTERNAL_GROUP, tooltip = showInternalsTooltip)
 showInternalBullInput           = input.string( ALL,        'Bullish Structure',        group = INTERNAL_GROUP, inline = 'ibull', options = [ALL,BOS,CHOCH])
@@ -92,7 +96,7 @@ swingBullColorInput             = input(        GREEN,      '',                 
 showSwingBearInput              = input.string( ALL,        'Bearish Structure',        group = SWING_GROUP,    inline = 'bear',    options = [ALL,BOS,CHOCH])
 swingBearColorInput             = input(        RED,        '',                         group = SWING_GROUP,    inline = 'bear')
 swingStructureSize              = input.string( SMALL,      'Swing Label Size',         group = SWING_GROUP,    options = [TINY,SMALL,NORMAL])
-showSwingsInput                 = input(        false,      'Show Swings Points',       group = SWING_GROUP,    tooltip = showSwingsTooltip,inline = 'swings')
+showSwingsInput                 = input(        false,      'Show Swing Points',       group = SWING_GROUP,    tooltip = showSwingsTooltip,inline = 'swings')
 swingsLengthInput               = input.int(    50,         '',                         group = SWING_GROUP,    minval = 10,                inline = 'swings')
 showHighLowSwingsInput          = input(        true,       'Show Strong/Weak High/Low',group = SWING_GROUP,    tooltip = showHighLowSwingsTooltip)
 
@@ -102,10 +106,10 @@ showSwingOrderBlocksInput       = input(        false,      'Swing Order Blocks'
 swingOrderBlocksSizeInput       = input.int(    5,          '',                         group = BLOCKS_GROUP,   minval = 1, maxval = 20,                    inline = 'ob') 
 orderBlockFilterInput           = input.string( 'Atr',      'Order Block Filter',       group = BLOCKS_GROUP,   tooltip = orderBlockFilterTooltip,          options = [ATR, RANGE])
 orderBlockMitigationInput       = input.string( HIGHLOW,    'Order Block Mitigation',   group = BLOCKS_GROUP,   tooltip = orderBlockMitigationTooltip,      options = [CLOSE,HIGHLOW])
-internalBullishOrderBlockColor  = input.color(color.new(#3179f5, 80), 'Internal Bullish OB',    group = BLOCKS_GROUP)
-internalBearishOrderBlockColor  = input.color(color.new(#f77c80, 80), 'Internal Bearish OB',    group = BLOCKS_GROUP)
-swingBullishOrderBlockColor     = input.color(color.new(#1848cc, 80), 'Bullish OB',             group = BLOCKS_GROUP)
-swingBearishOrderBlockColor     = input.color(color.new(#b22833, 80), 'Bearish OB',             group = BLOCKS_GROUP)
+internalBullishOrderBlockColor  = input.color(color.new(#12965d, 84), 'Internal Bullish OB',    group = BLOCKS_GROUP)
+internalBearishOrderBlockColor  = input.color(color.new(#c0453e, 84), 'Internal Bearish OB',    group = BLOCKS_GROUP)
+swingBullishOrderBlockColor     = input.color(color.new(#12965d, 74), 'Swing Bullish OB',            group = BLOCKS_GROUP)
+swingBearishOrderBlockColor     = input.color(color.new(#c0453e, 74), 'Swing Bearish OB',            group = BLOCKS_GROUP)
 
 showEqualHighsLowsInput         = input(        true,       'Equal High/Low',           group = EQUAL_GROUP,    tooltip = showEqualHighsLowsTooltip)
 equalHighsLowsLengthInput       = input.int(    3,          'Bars Confirmation',        group = EQUAL_GROUP,    tooltip = equalHighsLowsLengthTooltip,      minval = 1)
@@ -115,8 +119,8 @@ equalHighsLowsSizeInput         = input.string( TINY,       'Label Size',       
 showFairValueGapsInput          = input(        false,      'Fair Value Gaps',          group = GAPS_GROUP,     tooltip = showFairValueGapsTooltip)
 fairValueGapsThresholdInput     = input(        true,       'Auto Threshold',           group = GAPS_GROUP,     tooltip = fairValueGapsThresholdTooltip)
 fairValueGapsTimeframeInput     = input.timeframe('',       'Timeframe',                group = GAPS_GROUP,     tooltip = fairValueGapsTimeframeTooltip)
-fairValueGapsBullColorInput     = input.color(color.new(#00ff68, 70), 'Bullish FVG' , group = GAPS_GROUP)
-fairValueGapsBearColorInput     = input.color(color.new(#ff0008, 70), 'Bearish FVG' , group = GAPS_GROUP)
+fairValueGapsBullColorInput     = input.color(color.new(#12965d, 72), 'Bullish FVG' , group = GAPS_GROUP)
+fairValueGapsBearColorInput     = input.color(color.new(#c0453e, 72), 'Bearish FVG' , group = GAPS_GROUP)
 fairValueGapsExtendInput        = input.int(    1,          'Extend FVG',               group = GAPS_GROUP,     tooltip = fairValueGapsExtendTooltip,       minval = 0)
 
 showDailyLevelsInput            = input(        false,      'Daily',    group = LEVELS_GROUP,   inline = 'daily')
@@ -133,6 +137,12 @@ showPremiumDiscountZonesInput   = input(        false,      'Premium/Discount Zo
 premiumZoneColorInput           = input.color(  RED,        'Premium Zone',             group = ZONES_GROUP)
 equilibriumZoneColorInput       = input.color(  GRAY,       'Equilibrium Zone',         group = ZONES_GROUP)
 discountZoneColorInput          = input.color(  GREEN,      'Discount Zone',            group = ZONES_GROUP)
+
+alertSwingInput                 = input.bool(   true,       'Swing Structure',          group = ALERTS_GROUP)
+alertInternalInput              = input.bool(   false,      'Internal Structure',       group = ALERTS_GROUP, tooltip = 'Internal breaks are frequent: expect many alerts on low timeframes')
+alertBlocksInput                = input.bool(   true,       'Order Blocks',             group = ALERTS_GROUP, tooltip = 'New, retested and broken blocks of the kinds shown on the chart')
+alertEqualInput                 = input.bool(   false,      'Equal Highs/Lows',         group = ALERTS_GROUP)
+alertGapsInput                  = input.bool(   false,      'Fair Value Gaps',          group = ALERTS_GROUP)
 
 //---------------------------------------------------------------------------------------------------------------------}
 //DATA STRUCTURES & VARIABLES
@@ -154,6 +164,10 @@ discountZoneColorInput          = input.color(  GREEN,      'Discount Zone',    
 // @field equalLows                 equal high low custom alert
 // @field bullishFairValueGap       fair value gap custom alert
 // @field bearishFairValueGap       fair value gap custom alert
+// @field bullishBlockCreated       a bullish order block was stored
+// @field bearishBlockCreated       a bearish order block was stored
+// @field bullishBlockRetest        price returned to a bullish order block for the first time
+// @field bearishBlockRetest        price returned to a bearish order block for the first time
 type alerts
     bool internalBullishBOS         = false
     bool internalBearishBOS         = false
@@ -171,6 +185,10 @@ type alerts
     bool equalLows                  = false
     bool bullishFairValueGap        = false
     bool bearishFairValueGap        = false
+    bool bullishBlockCreated        = false
+    bool bearishBlockCreated        = false
+    bool bullishBlockRetest         = false
+    bool bearishBlockRetest         = false
 
 // @type                            UDT representing last swing extremes (top & bottom)
 // @field top                       last top swing price
@@ -191,14 +209,12 @@ type trailingExtremes
 // @field top                       top price
 // @field bottom                    bottom price
 // @field bias                      bias (BULLISH or BEARISH)
-// @field topBox                    top box
-// @field bottomBox                 bottom box
+// @field body                      box drawn for the gap
 type fairValueGap
     float top
     float bottom
     int bias
-    box topBox
-    box bottomBox
+    box body
 
 // @type                            UDT representing trend bias
 // @field bias                      BULLISH or BEARISH
@@ -230,11 +246,15 @@ type pivot
 // @field barLow                    bar low
 // @field barTime                   bar time
 // @field bias                      BULLISH or BEARISH
+// @field left                      price has closed outside the block since it formed
+// @field retested                  price has returned to the block
 type orderBlock
     float barHigh
     float barLow
-    int barTime    
+    int barTime
     int bias
+    bool left       = false
+    bool retested   = false
 
 // @variable                        current swing pivot high    
 var pivot swingHigh                 = pivot.new(na,na,false)
@@ -290,10 +310,12 @@ var fairValueGapBearishColor        = styleInput == MONOCHROME ? color.new(MONO_
 var premiumZoneColor                = styleInput == MONOCHROME ? MONO_BEARISH : premiumZoneColorInput
 // @variable                        color for discount zone
 var discountZoneColor               = styleInput == MONOCHROME ? MONO_BULLISH : discountZoneColorInput 
-// @variable                        bar index on current script iteration
-varip int currentBarIndex           = bar_index
-// @variable                        bar index on last script iteration
-varip int lastBarIndex              = bar_index
+// @variable                        true once the bar can no longer change. A newer bar also proves it,
+//                                  which keeps events if the computer's clock runs behind the feed
+bool closedBar                      = barstate.isconfirmed or bar_index < last_bar_index
+// @variable                        length of a chart bar in milliseconds. (time - time[1]) is not usable:
+//                                  it spans the whole market closure on the first bar after a weekend
+int barLength                       = timeframe.in_seconds() * 1000
 // @variable                        alerts in current bar
 alerts currentAlerts                = alerts.new()
 // @variable                        time at start of chart
@@ -303,10 +325,10 @@ var initialTime                     = time
 if barstate.isfirst
     if showSwingOrderBlocksInput
         for index = 1 to swingOrderBlocksSizeInput
-            swingOrderBlocksBoxes.push(box.new(na,na,na,na,xloc = xloc.bar_time,extend = extend.right))
+            swingOrderBlocksBoxes.push(box.new(na,na,na,na,xloc = xloc.bar_time,extend = extend.right,text_size = size.small,text_halign = text.align_right))
     if showInternalOrderBlocksInput
         for index = 1 to internalOrderBlocksSizeInput
-            internalOrderBlocksBoxes.push(box.new(na,na,na,na,xloc = xloc.bar_time,extend = extend.right))
+            internalOrderBlocksBoxes.push(box.new(na,na,na,na,xloc = xloc.bar_time,extend = extend.right,text_size = size.small,text_halign = text.align_right))
 
 // @variable                        source to use in bearish order blocks mitigation
 bearishOrderBlockMitigationSource   = orderBlockMitigationInput == CLOSE ? close : high
@@ -315,7 +337,7 @@ bullishOrderBlockMitigationSource   = orderBlockMitigationInput == CLOSE ? close
 // @variable                        default volatility measure
 atrMeasure                          = ta.atr(200)
 // @variable                        parsed volatility measure by user settings
-volatilityMeasure                   = orderBlockFilterInput == ATR ? atrMeasure : ta.cum(ta.tr)/bar_index
+volatilityMeasure                   = orderBlockFilterInput == ATR ? atrMeasure : ta.cum(ta.tr(true))/(bar_index + 1)
 // @variable                        true if current bar is a high volatility bar
 highVolatilityBar                   = (high - low) >= (2 * volatilityMeasure)
 // @variable                        parsed high
@@ -413,7 +435,7 @@ getCurrentStructure(int size,bool equalHighLow = false, bool internal = false) =
     pivotLow                = startOfBullishLeg(currentLeg)
     pivotHigh               = startOfBearishLeg(currentLeg)
 
-    if newPivot
+    if newPivot and closedBar
         if pivotLow
             pivot p_ivot    = equalHighLow ? equalLow : internal ? internalLow : swingLow    
 
@@ -482,9 +504,14 @@ drawStructure(pivot p_ivot, string tag, color structureColor, string lineStyle, 
 deleteOrderBlocks(bool internal = false) =>
     array<orderBlock> orderBlocks = internal ? internalOrderBlocks : swingOrderBlocks
 
-    for [index,eachOrderBlock] in orderBlocks
+    // Newest index last: removing an element while walking forward skips the
+    // next one, which left broken blocks on the chart.
+    int index = orderBlocks.size()
+    while index > 0
+        index -= 1
+        eachOrderBlock = orderBlocks.get(index)
         bool crossedOderBlock = false
-        
+
         if bearishOrderBlockMitigationSource > eachOrderBlock.barHigh and eachOrderBlock.bias == BEARISH
             crossedOderBlock := true
             if internal
@@ -497,8 +524,16 @@ deleteOrderBlocks(bool internal = false) =>
                 currentAlerts.internalBullishOrderBlock := true
             else
                 currentAlerts.swingBullishOrderBlock    := true
-        if crossedOderBlock                    
-            orderBlocks.remove(index)            
+        if crossedOderBlock
+            orderBlocks.remove(index)
+        else if not eachOrderBlock.left
+            eachOrderBlock.left := eachOrderBlock.bias == BULLISH ? low > eachOrderBlock.barHigh : high < eachOrderBlock.barLow
+        else if not eachOrderBlock.retested and (eachOrderBlock.bias == BULLISH ? low <= eachOrderBlock.barHigh : high >= eachOrderBlock.barLow)
+            eachOrderBlock.retested := true
+            if eachOrderBlock.bias == BULLISH
+                currentAlerts.bullishBlockRetest := true
+            else
+                currentAlerts.bearishBlockRetest := true
 
 // @function            fetch and store order blocks
 // @param p_ivot        base pivot point
@@ -518,7 +553,14 @@ storeOrdeBlock(pivot p_ivot,bool internal = false,int bias) =>
             a_rray      := parsedLows.slice(p_ivot.barIndex,bar_index)
             parsedIndex := p_ivot.barIndex + a_rray.indexof(a_rray.min())                        
 
-        orderBlock o_rderBlock          = orderBlock.new(parsedHighs.get(parsedIndex), parsedLows.get(parsedIndex), times.get(parsedIndex),bias)
+        // The parsed series swaps high and low on volatile bars so that they are
+        // not picked. If every bar of the leg is volatile one is picked anyway:
+        // read the raw prices, or the block is stored upside down.
+        orderBlock o_rderBlock          = orderBlock.new(highs.get(parsedIndex), lows.get(parsedIndex), times.get(parsedIndex),bias)
+        if bias == BULLISH
+            currentAlerts.bullishBlockCreated := true
+        else
+            currentAlerts.bearishBlockCreated := true
         array<orderBlock> orderBlocks   = internal ? internalOrderBlocks : swingOrderBlocks
         
         if orderBlocks.size() >= 100
@@ -532,6 +574,14 @@ drawOrderBlocks(bool internal = false) =>
     array<orderBlock> orderBlocks = internal ? internalOrderBlocks : swingOrderBlocks
     orderBlocksSize = orderBlocks.size()
 
+    // Clear first: with fewer blocks than boxes, the spare boxes kept showing
+    // blocks that were already broken.
+    // Boxes are na inside a higher-timeframe request, where nothing is drawn.
+    for eachBox in (internal ? internalOrderBlocksBoxes : swingOrderBlocksBoxes)
+        if not na(eachBox)
+            eachBox.set_lefttop(na, na)
+            eachBox.set_rightbottom(na, na)
+
     if orderBlocksSize > 0        
         maxOrderBlocks                      = internal ? internalOrderBlocksSizeInput : swingOrderBlocksSizeInput
         array<orderBlock> parsedOrdeBlocks  = orderBlocks.slice(0, math.min(maxOrderBlocks,orderBlocksSize))
@@ -541,10 +591,13 @@ drawOrderBlocks(bool internal = false) =>
             orderBlockColor = styleInput == MONOCHROME ? (eachOrderBlock.bias == BEARISH ? color.new(MONO_BEARISH,80) : color.new(MONO_BULLISH,80)) : internal ? (eachOrderBlock.bias == BEARISH ? internalBearishOrderBlockColor : internalBullishOrderBlockColor) : (eachOrderBlock.bias == BEARISH ? swingBearishOrderBlockColor : swingBullishOrderBlockColor)
 
             box b_ox        = b_oxes.get(index)
-            b_ox.set_top_left_point(    chart.point.new(eachOrderBlock.barTime,na,eachOrderBlock.barHigh))
-            b_ox.set_bottom_right_point(chart.point.new(last_bar_time,na,eachOrderBlock.barLow))        
-            b_ox.set_border_color(      internal ? na : orderBlockColor)
-            b_ox.set_bgcolor(           orderBlockColor)
+            if not na(b_ox)
+                b_ox.set_top_left_point(    chart.point.new(eachOrderBlock.barTime,na,eachOrderBlock.barHigh))
+                b_ox.set_bottom_right_point(chart.point.new(last_bar_time,na,eachOrderBlock.barLow))        
+                b_ox.set_border_color(      internal ? na : orderBlockColor)
+                b_ox.set_bgcolor(           orderBlockColor)
+                b_ox.set_text(              internal ? 'iOB' : 'OB')
+                b_ox.set_text_color(        color.new(orderBlockColor, 0))
 
 // @function            detect and draw structures, also detect and store order blocks
 // @param internal      true for internal structures or order blocks
@@ -566,7 +619,7 @@ displayStructure(bool internal = false) =>
     extraCondition  = internal ? internalHigh.currentLevel != swingHigh.currentLevel and bullishBar : true
     bullishColor    = styleInput == MONOCHROME ? MONO_BULLISH : internal ? internalBullColorInput : swingBullColorInput
 
-    if ta.crossover(close,p_ivot.currentLevel) and not p_ivot.crossed and extraCondition
+    if ta.crossover(close,p_ivot.currentLevel) and not p_ivot.crossed and extraCondition and closedBar
         string tag = t_rend.bias == BEARISH ? CHOCH : BOS
 
         if internal
@@ -591,7 +644,7 @@ displayStructure(bool internal = false) =>
     extraCondition  := internal ? internalLow.currentLevel != swingLow.currentLevel and bearishBar : true
     bearishColor    = styleInput == MONOCHROME ? MONO_BEARISH : internal ? internalBearColorInput : swingBearColorInput
 
-    if ta.crossunder(close,p_ivot.currentLevel) and not p_ivot.crossed and extraCondition
+    if ta.crossunder(close,p_ivot.currentLevel) and not p_ivot.crossed and extraCondition and closedBar
         string tag = t_rend.bias == BULLISH ? CHOCH : BOS
 
         if internal
@@ -612,47 +665,58 @@ displayStructure(bool internal = false) =>
         if (internal and showInternalOrderBlocksInput) or (not internal and showSwingOrderBlocksInput)
             storeOrdeBlock(p_ivot,internal,BEARISH)
 
-// @function            draw one fair value gap box (each fair value gap has two boxes)
+// @function            draw one fair value gap box 
 // @param leftTime      left time coordinate
 // @param rightTime     right time coordinate
 // @param topPrice      top price level
 // @param bottomPrice   bottom price level
 // @param boxColor      box color
 // @returns             box ID
-fairValueGapBox(leftTime,rightTime,topPrice,bottomPrice,boxColor) => box.new(chart.point.new(leftTime,na,topPrice),chart.point.new(rightTime + fairValueGapsExtendInput * (time-time[1]),na,bottomPrice), xloc=xloc.bar_time, border_color = boxColor, bgcolor = boxColor)
+fairValueGapBox(leftTime,rightTime,topPrice,bottomPrice,boxColor) => box.new(chart.point.new(leftTime,na,topPrice),chart.point.new(rightTime + fairValueGapsExtendInput * barLength,na,bottomPrice), xloc=xloc.bar_time, border_color = color(na), bgcolor = boxColor)
 
 // @function            delete fair value gaps
 // @returns             fairValueGap ID
 deleteFairValueGaps() =>
-    for [index,eachFairValueGap] in fairValueGaps
+    int index = fairValueGaps.size()
+    while index > 0
+        index -= 1
+        eachFairValueGap = fairValueGaps.get(index)
         if (low < eachFairValueGap.bottom and eachFairValueGap.bias == BULLISH) or (high > eachFairValueGap.top and eachFairValueGap.bias == BEARISH)
-            eachFairValueGap.topBox.delete()
-            eachFairValueGap.bottomBox.delete()
+            eachFairValueGap.body.delete()
             fairValueGaps.remove(index)
     
 // @function            draw fair value gaps
 // @returns             fairValueGap ID
 drawFairValueGaps() => 
-    // lookahead_off: each value belongs to the last COMPLETED bar of the gap
-    // timeframe. With lookahead_on, high[0]/low[0] of a higher timeframe were
-    // that bar's final values, unknown when its first chart bar printed, so a
-    // historical gap was confirmed with future data. On the chart's own
-    // timeframe (the default '') both modes return identical values.
-    [lastClose, lastOpen, lastTime, currentHigh, currentLow, currentTime, last2High, last2Low] = request.security(syminfo.tickerid, fairValueGapsTimeframeInput, [close[1], open[1], time[1], high[0], low[0], time[0], high[2], low[2]], lookahead = barmerge.lookahead_off)
+    // The chart's own timeframe reads its own bars. A higher timeframe reads its
+    // last COMPLETED bars: with lookahead_on every value needs an offset of at
+    // least [1]. An offset of [0] is the forming bar, whose values differ
+    // between history and live updates.
+    bool chartGaps      = timeframe.in_seconds(fairValueGapsTimeframeInput) <= timeframe.in_seconds()
+    string gapTimeframe = chartGaps ? timeframe.period : fairValueGapsTimeframeInput
+    [htfClose, htfOpen, htfLastTime, htfHigh, htfLow, htfTime, htfHigh2, htfLow2] = request.security(syminfo.tickerid, gapTimeframe, [close[2], open[2], time[2], high[1], low[1], time[1], high[3], low[3]], lookahead = barmerge.lookahead_on)
+    float lastClose     = chartGaps ? close[1] : htfClose
+    float lastOpen      = chartGaps ? open[1] : htfOpen
+    int lastTime        = chartGaps ? time[1] : htfLastTime
+    float currentHigh   = chartGaps ? high : htfHigh
+    float currentLow    = chartGaps ? low : htfLow
+    int currentTime     = chartGaps ? time : htfTime
+    float last2High     = chartGaps ? high[2] : htfHigh2
+    float last2Low      = chartGaps ? low[2] : htfLow2
 
-    barDeltaPercent     = (lastClose - lastOpen) / (lastOpen * 100)
-    newTimeframe        = timeframe.change(fairValueGapsTimeframeInput)
-    threshold           = fairValueGapsThresholdInput ? ta.cum(math.abs(newTimeframe ? barDeltaPercent : 0)) / bar_index * 2 : 0
+    barDeltaPercent     = (lastClose - lastOpen) / lastOpen * 100
+    newTimeframe        = chartGaps or timeframe.change(gapTimeframe)
+    threshold           = fairValueGapsThresholdInput ? ta.cum(newTimeframe ? math.abs(nz(barDeltaPercent)) : 0) / math.max(1, ta.cum(newTimeframe ? 1 : 0)) * 2 : 0
 
-    bullishFairValueGap = currentLow > last2High and lastClose > last2High and barDeltaPercent > threshold and newTimeframe
-    bearishFairValueGap = currentHigh < last2Low and lastClose < last2Low and -barDeltaPercent > threshold and newTimeframe
+    bullishFairValueGap = currentLow > last2High and lastClose > last2High and barDeltaPercent > threshold and newTimeframe and closedBar
+    bearishFairValueGap = currentHigh < last2Low and lastClose < last2Low and -barDeltaPercent > threshold and newTimeframe and closedBar
 
     if bullishFairValueGap
         currentAlerts.bullishFairValueGap := true
-        fairValueGaps.unshift(fairValueGap.new(currentLow,last2High,BULLISH,fairValueGapBox(lastTime,currentTime,currentLow,math.avg(currentLow,last2High),fairValueGapBullishColor),fairValueGapBox(lastTime,currentTime,math.avg(currentLow,last2High),last2High,fairValueGapBullishColor)))
+        fairValueGaps.unshift(fairValueGap.new(currentLow,last2High,BULLISH,fairValueGapBox(lastTime,currentTime,currentLow,last2High,fairValueGapBullishColor)))
     if bearishFairValueGap
         currentAlerts.bearishFairValueGap := true
-        fairValueGaps.unshift(fairValueGap.new(currentHigh,last2Low,BEARISH,fairValueGapBox(lastTime,currentTime,currentHigh,math.avg(currentHigh,last2Low),fairValueGapBearishColor),fairValueGapBox(lastTime,currentTime,math.avg(currentHigh,last2Low),last2Low,fairValueGapBearishColor)))
+        fairValueGaps.unshift(fairValueGap.new(last2Low,currentHigh,BEARISH,fairValueGapBox(lastTime,currentTime,last2Low,currentHigh,fairValueGapBearishColor)))
 
 // @function            get line style from string
 // @param style         line style
@@ -698,12 +762,12 @@ drawLevels(string timeframe, bool sameTimeframe, string style, color levelColor)
     var label bottomLabel   = label.new(na, na, xloc = xloc.bar_time, text = str.format('P{0}L',timeframe), color=color(na), textcolor = levelColor, size = size.small, style = label.style_label_left)
 
     topLine.set_first_point(    chart.point.new(parsedTopTime,na,parsedTop))
-    topLine.set_second_point(   chart.point.new(last_bar_time + 20 * (time-time[1]),na,parsedTop))   
-    topLabel.set_point(         chart.point.new(last_bar_time + 20 * (time-time[1]),na,parsedTop))
+    topLine.set_second_point(   chart.point.new(last_bar_time + 20 * barLength,na,parsedTop))   
+    topLabel.set_point(         chart.point.new(last_bar_time + 20 * barLength,na,parsedTop))
 
     bottomLine.set_first_point( chart.point.new(parsedBottomTime,na,parsedBottom))    
-    bottomLine.set_second_point(chart.point.new(last_bar_time + 20 * (time-time[1]),na,parsedBottom))
-    bottomLabel.set_point(      chart.point.new(last_bar_time + 20 * (time-time[1]),na,parsedBottom))
+    bottomLine.set_second_point(chart.point.new(last_bar_time + 20 * barLength,na,parsedBottom))
+    bottomLabel.set_point(      chart.point.new(last_bar_time + 20 * barLength,na,parsedBottom))
 
 // @function            true if chart timeframe is higher than provided timeframe
 // @param timeframe     timeframe to check
@@ -726,7 +790,7 @@ drawHighLowSwings() =>
     var label topLabel      = label.new(na, na, color=color(na), textcolor = swingBearishColor, xloc = xloc.bar_time, style = label.style_label_down, size = size.tiny)
     var label bottomLabel   = label.new(na, na, color=color(na), textcolor = swingBullishColor, xloc = xloc.bar_time, style = label.style_label_up, size = size.tiny)
 
-    rightTimeBar            = last_bar_time + 20 * (time - time[1])
+    rightTimeBar            = last_bar_time + 20 * barLength
 
     topLine.set_first_point(    chart.point.new(trailing.lastTopTime, na, trailing.top))
     topLine.set_second_point(   chart.point.new(rightTimeBar, na, trailing.top))
@@ -770,7 +834,7 @@ drawPremiumDiscountZones() =>
 //MUTABLE VARIABLES & EXECUTION
 //---------------------------------------------------------------------------------------------------------------------{
 parsedOpen  = showTrendInput ? open : na
-candleColor = internalTrend.bias == BULLISH ? swingBullishColor : swingBearishColor
+candleColor = internalTrend.bias == BULLISH ? swingBullishColor : internalTrend.bias == BEARISH ? swingBearishColor : color(na)
 plotcandle(parsedOpen,high,low,close,color = candleColor, wickcolor = candleColor, bordercolor = candleColor)
 
 if showHighLowSwingsInput or showPremiumDiscountZonesInput
@@ -782,7 +846,7 @@ if showHighLowSwingsInput or showPremiumDiscountZonesInput
     if showPremiumDiscountZonesInput
         drawPremiumDiscountZones()
 
-if showFairValueGapsInput
+if showFairValueGapsInput and closedBar
     deleteFairValueGaps()
 
 getCurrentStructure(swingsLengthInput,false)
@@ -797,10 +861,10 @@ if showInternalsInput or showInternalOrderBlocksInput or showTrendInput
 if showStructureInput or showSwingOrderBlocksInput or showHighLowSwingsInput
     displayStructure()
 
-if showInternalOrderBlocksInput
+if showInternalOrderBlocksInput and closedBar
     deleteOrderBlocks(true)
 
-if showSwingOrderBlocksInput
+if showSwingOrderBlocksInput and closedBar
     deleteOrderBlocks()
 
 if showFairValueGapsInput
@@ -813,11 +877,7 @@ if barstate.islastconfirmedhistory or barstate.islast
     if showSwingOrderBlocksInput        
         drawOrderBlocks()
 
-lastBarIndex    := currentBarIndex
-currentBarIndex := bar_index
-newBar          = currentBarIndex != lastBarIndex
-
-if barstate.islastconfirmedhistory or (barstate.isrealtime and newBar)
+if barstate.islastconfirmedhistory or barstate.islast
     if showDailyLevelsInput and not higherTimeframe('D')
         drawLevels('D',timeframe.isdaily,dailyLevelsStyleInput,dailyLevelsColorInput)
 
@@ -830,25 +890,31 @@ if barstate.islastconfirmedhistory or (barstate.isrealtime and newBar)
 //---------------------------------------------------------------------------------------------------------------------}
 //ALERTS
 //---------------------------------------------------------------------------------------------------------------------{
-alertcondition(currentAlerts.internalBullishBOS,        'Internal Bullish BOS',         'Internal Bullish BOS formed')
-alertcondition(currentAlerts.internalBullishCHoCH,      'Internal Bullish CHoCH',       'Internal Bullish CHoCH formed')
-alertcondition(currentAlerts.internalBearishBOS,        'Internal Bearish BOS',         'Internal Bearish BOS formed')
-alertcondition(currentAlerts.internalBearishCHoCH,      'Internal Bearish CHoCH',       'Internal Bearish CHoCH formed')
+// [1]: the event belongs to the bar that has just closed. Use 'Once Per Bar'
+// where the platform asks for a frequency.
+// Keep the [1] in this function: PineTS evaluates it to false when it is
+// combined with another condition directly in an alertcondition argument.
+raised(bool enabled, bool happened) => enabled and happened[1]
 
-alertcondition(currentAlerts.swingBullishBOS,           'Bullish BOS',                  'Internal Bullish BOS formed')
-alertcondition(currentAlerts.swingBullishCHoCH,         'Bullish CHoCH',                'Internal Bullish CHoCH formed')
-alertcondition(currentAlerts.swingBearishBOS,           'Bearish BOS',                  'Bearish BOS formed')
-alertcondition(currentAlerts.swingBearishCHoCH,         'Bearish CHoCH',                'Bearish CHoCH formed')
+alertcondition(raised(alertSwingInput, currentAlerts.swingBullishBOS),           'Swing BOS Up',             'Swing structure: a bar closed above the last swing high (trend continues up).')
+alertcondition(raised(alertSwingInput, currentAlerts.swingBullishCHoCH),         'Swing CHoCH Up',           'Swing structure: a bar closed above the last swing high (trend turned up).')
+alertcondition(raised(alertSwingInput, currentAlerts.swingBearishBOS),           'Swing BOS Down',           'Swing structure: a bar closed below the last swing low (trend continues down).')
+alertcondition(raised(alertSwingInput, currentAlerts.swingBearishCHoCH),         'Swing CHoCH Down',         'Swing structure: a bar closed below the last swing low (trend turned down).')
 
-alertcondition(currentAlerts.internalBullishOrderBlock, 'Bullish Internal OB Breakout', 'Price broke bullish internal OB')
-alertcondition(currentAlerts.internalBearishOrderBlock, 'Bearish Internal OB Breakout', 'Price broke bearish internal OB')
-alertcondition(currentAlerts.swingBullishOrderBlock,    'Bullish Swing OB Breakout',    'Price broke bullish swing OB')
-alertcondition(currentAlerts.swingBearishOrderBlock,    'Bearish Swing OB Breakout',    'Price broke bearish swing OB')
+alertcondition(raised(alertInternalInput, currentAlerts.internalBullishBOS),     'Internal BOS Up',          'Internal structure: a bar closed above the last internal high (trend continues up).')
+alertcondition(raised(alertInternalInput, currentAlerts.internalBullishCHoCH),   'Internal CHoCH Up',        'Internal structure: a bar closed above the last internal high (trend turned up).')
+alertcondition(raised(alertInternalInput, currentAlerts.internalBearishBOS),     'Internal BOS Down',        'Internal structure: a bar closed below the last internal low (trend continues down).')
+alertcondition(raised(alertInternalInput, currentAlerts.internalBearishCHoCH),   'Internal CHoCH Down',      'Internal structure: a bar closed below the last internal low (trend turned down).')
 
-alertcondition(currentAlerts.equalHighs,                'Equal Highs',                  'Equal highs detected')
-alertcondition(currentAlerts.equalLows,                 'Equal Lows',                   'Equal lows detected')
+alertcondition(raised(alertBlocksInput, currentAlerts.bullishBlockCreated),      'New Bullish Order Block',  'A bullish order block formed after a structure break.')
+alertcondition(raised(alertBlocksInput, currentAlerts.bearishBlockCreated),      'New Bearish Order Block',  'A bearish order block formed after a structure break.')
+alertcondition(raised(alertBlocksInput, currentAlerts.bullishBlockRetest),       'Bullish Order Block Retest', 'Price returned to a bullish order block for the first time.')
+alertcondition(raised(alertBlocksInput, currentAlerts.bearishBlockRetest),       'Bearish Order Block Retest', 'Price returned to a bearish order block for the first time.')
+alertcondition(raised(alertBlocksInput, currentAlerts.internalBullishOrderBlock or currentAlerts.swingBullishOrderBlock), 'Bullish Order Block Broken', 'Price broke below a bullish order block.')
+alertcondition(raised(alertBlocksInput, currentAlerts.internalBearishOrderBlock or currentAlerts.swingBearishOrderBlock), 'Bearish Order Block Broken', 'Price broke above a bearish order block.')
 
-alertcondition(currentAlerts.bullishFairValueGap,       'Bullish FVG',                  'Bullish FVG formed')
-alertcondition(currentAlerts.bearishFairValueGap,       'Bearish FVG',                  'Bearish FVG formed')
+alertcondition(raised(alertEqualInput, currentAlerts.equalHighs),                'Equal Highs',              'Two swing highs formed at the same level.')
+alertcondition(raised(alertEqualInput, currentAlerts.equalLows),                 'Equal Lows',               'Two swing lows formed at the same level.')
 
-//---------------------------------------------------------------------------------------------------------------------}
+alertcondition(raised(alertGapsInput, currentAlerts.bullishFairValueGap),        'Bullish Fair Value Gap',   'A bullish fair value gap formed.')
+alertcondition(raised(alertGapsInput, currentAlerts.bearishFairValueGap),        'Bearish Fair Value Gap',   'A bearish fair value gap formed.')

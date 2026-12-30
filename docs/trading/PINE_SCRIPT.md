@@ -19,12 +19,12 @@ flowchart LR
 
 ## Dependency resolution
 
-[pine-sources.mjs](../../packages/openfund-charts/src/pine-sources.mjs) transforms only the two exact Open Algo import declarations, and lists retired inputs that the bridge strips from saved workspaces:
+[pine-sources.mjs](../../packages/openfund-charts/src/pine-sources.mjs) checks that Open Algo declares exactly its two registered imports, and lists retired inputs that the bridge strips from saved workspaces:
 
-| Original ID | Local resolver ID | Supplied source | Referenced API |
-| --- | --- | --- | --- |
-| `ayvaliktrading/EyopsTelegram/1` | `openfund/Overlayslibrary/1` | `Overlayslibrary.pine` | `LAF.getSmartTrail(10, 4, 8)` |
-| `ayvaliktrading/JoinUsEyopsTelegram/1` | `openfund/sdk/1` | `sdk.pine` | `kernels` is unused |
+| Import ID | Supplied source | Referenced API |
+| --- | --- | --- |
+| `openfund/Overlayslibrary/1` | `Overlayslibrary.pine` | `LAF.getSmartTrail(10, 4, 8)` |
+| `openfund/sdk/1` | `sdk.pine` | `kernels` is unused |
 
 The allowlist embeds both original library sources. It rejects unregistered/missing IDs. PineTS links declarations through its own library resolver and compiler; no relative-import syntax or textual inlining of function bodies is invented. The kernel library's demonstration plots do not become a selectable study. The selected linker includes referenced declarations rather than executing library examples as independent indicators.
 
@@ -49,9 +49,15 @@ Return types below describe the original Pine expressions; only `getSmartTrail` 
 | SDK / `periodic` | `series float _src, simple int _lookback, simple int _period, simple int startAtBar` | float weighted series; same historical loop |
 | SDK / `locallyPeriodic` | `series float _src, simple int _lookback, simple int _period, simple int startAtBar` | float weighted series; same historical loop |
 
-Smart Trail receives `(10,4,8)` unchanged. It returns a smoothed trail, a smoothed 78.6% level and `long`/`short` state. Open Algo discards the middle tuple member in its existing assignment. Historical warm-up, `na` handling and source defaults are unchanged. The previous external-library contents are not supplied, so tests compare original import IDs resolved to the supplied libraries against the localized IDs; they do not claim a comparison against remote library implementations.
+Smart Trail receives `(10,4,8)` unchanged. It returns a smoothed trail, a smoothed 78.6% level and `long`/`short` state. Open Algo discards the middle tuple member in its existing assignment. Historical warm-up, `na` handling and source defaults are unchanged. The scripts used other import names until December 2026; the contents of those remote libraries were never supplied, so no comparison against them is claimed.
+
+## Closed candles and alerts
+
+`barstate.isconfirmed` in PineTS compares the candle's close time with the computer's clock, and alerts fire only on the last, live candle. The scripts therefore record events when `barstate.isconfirmed or bar_index < last_bar_index` and raise them one candle later through `raised(enabled, event)`. Writing `enabled and event[1]` inside `alertcondition()` silently evaluates to false in PineTS 0.13.2. See [ADR 0094](../decisions/0094-indicator-refresh.md).
 
 ## PAC compatibility correction
+
+The shipped script no longer contains the nested call described here, so the patch does not apply to it. It stays for earlier copies pasted into the Pine editor.
 
 The pinned runtime's request-slicing optimization truncates the secondary program before PAC's nested `getTFData -> reqSeq -> request.security` invocation. With actual secondary candles, the requested expression is absent from the secondary parameter store, causing `Cannot read properties of undefined`.
 
@@ -69,7 +75,7 @@ The provider fetches genuine base candles for additional intraday multiples and 
 | --- | --- |
 | Pine v5, functions/methods, tuples, series/history | All three original scripts execute; differential Open Algo and Smart Trail output tests |
 | `var`, `varip`, arrays, UDTs | Exercised by original scripts and browser live execution; universal semantic parity is not claimed |
-| Inputs, defaults, groups/options, edits | 76/49/52 schemas; existing Vela settings and persistence; retired Open Algo dashboard keys are stripped on load |
+| Inputs, defaults, groups/options, edits | 80/54/57 schemas; existing Vela settings and persistence; retired Open Algo dashboard keys are stripped on load |
 | Plots, fills, candles/colors, lines, labels, boxes, tables | Original script scenes render through official adapters; optional combinations need broader acceptance |
 | Overlay/subpane | Official engine/renderer contract retained; supplied studies are overlays |
 | `request.security`, `security_lower_tf` | Provider-backed; PAC requires full secondary execution; available history and supported resolutions constrain results. `lookahead_on` returns a forming higher-timeframe bar's final values on history (verified), so only `[1]`-offset expressions use it |
@@ -87,6 +93,8 @@ The provider fetches genuine base candles for additional intraday multiples and 
 | PAC previous day/week/month `hl()` | `[high, low]`, `lookahead_on`: forming period's final (history) or running (live) extremes, recovered as "previous" with `valuewhen(..., 1)` | `[high[1], low[1]]`, `lookahead_on`: last completed period; anchored at the chart bar that set it |
 | PAC order blocks `reqSeq` | `lookahead_off` | Unchanged |
 | PAC structure scanner | Two `lookahead_off` requests | One tuple request; chart series when disabled |
+| PAC order blocks (December 2026) | `lookahead_off` | `[1]`-offset values with `lookahead_on`: last completed candle |
+| SMC fair value gaps (December 2026) | `lookahead_off` | Last completed candle |
 | SMC fair value gaps | `lookahead_on` with `high[0]`/`low[0]` | `lookahead_off`: last completed candle; unchanged on the chart timeframe |
 | SMC daily/weekly/monthly levels | `[high[1], low[1], time[1], time]`, `lookahead_on` | Unchanged: correct idiom, values verified against aggregation |
 | Pivots (`ta.pivothigh/low`) in all three | Confirmed `n` bars late and drawn back at the pivot bar | Unchanged: a documented, intended structural delay, not future data |
