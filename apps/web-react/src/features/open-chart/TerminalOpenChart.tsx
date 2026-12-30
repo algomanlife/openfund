@@ -1,4 +1,5 @@
 import { useTerminal } from '../terminal/TerminalContext'
+import { pick } from '../../i18n/locales'
 import OpenChartWorkspace from './OpenChartWorkspace'
 
 /* Open Chart inside the terminal (/:locale/<product>/openchart, owner
@@ -7,5 +8,8 @@ import OpenChartWorkspace from './OpenChartWorkspace'
    trading workspace with Quick Trade. */
 export default function TerminalOpenChart() {
   const { locale } = useTerminal()
-  return <OpenChartWorkspace locale={locale} className="oc-in-terminal" />
+  return <>
+    <h1 className="sr-only">{pick(locale, 'اوپن چارت', 'Open Chart')}</h1>
+    <OpenChartWorkspace locale={locale} className="oc-in-terminal" />
+  </>
 }

@@ -82,6 +82,22 @@ export function usablePrice(p: PricePoint | undefined): p is PricePoint {
   return !!p && Number.isFinite(p.mark) && p.mark > 0 && Number.isFinite(p.updatedAt)
 }
 
-export function isStale(p: PricePoint, now = Date.now()): boolean {
+/** The venue retires a market by setting its maximum leverage below 1×: nothing can be opened on it. */
+export function isTradable(m: GainsMarket): boolean {
+  return m.maxLeverage == null || !(Number(m.maxLeverage) < 1)
+}
+
+/** The server's time where the price adapter knows it; a visitor's clock is often wrong. */
+export function marketNow(): number {
+  const clock = typeof window === 'undefined' ? undefined : (window as Window & { OpenfundServerClock?: { now(): number } }).OpenfundServerClock
+  return clock ? clock.now() : Date.now()
+}
+
+/** A snapshot row may be older than what the stream already delivered. */
+export function isNewer(next: number, held: PricePoint | undefined): boolean {
+  return !held || next >= held.updatedAt
+}
+
+export function isStale(p: PricePoint, now = marketNow()): boolean {
   return now - p.updatedAt > 90_000
 }

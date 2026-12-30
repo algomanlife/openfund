@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
-import { labels, text as t, type Localized, type Locale } from '../information/content'
+import { labels, text as t, sectionNumber, type Localized, type Locale } from '../information/content'
 import { apiFetch, useOpenfundSession } from '../../session/useOpenfundSession'
 import EconomyNav from './EconomyNav'
 import { Field, Kpi, StateBlock, Status, errorCopy, usd, when, useRemote } from './ui'
@@ -101,15 +101,15 @@ export default function LiveMarketAccess() {
       <EconomyNav locale={locale} current="live-market-access" />
     </Hero>
     <div className="container">
-      <section className="econ-section" id="capacity"><div className="section-top"><div><span className="eyebrow">01 / {t('CAPITAL AVAILABILITY', 'ظرفیت سرمایه')[locale]}</span><h2>{t('The program opens only on verified free capital.', 'برنامه فقط با سرمایهٔ آزاد تأییدشده باز می‌شود.')[locale]}</h2></div></div>
+      <section className="econ-section" id="capacity"><div className="section-top"><div><span className="eyebrow">{sectionNumber(1, locale)} / {t('CAPITAL AVAILABILITY', 'ظرفیت سرمایه')[locale]}</span><h2>{t('The program opens only on verified free capital.', 'برنامه فقط با سرمایهٔ آزاد تأییدشده باز می‌شود.')[locale]}</h2></div></div>
         {status.status === 'ready' ? (() => { const c = status.data.capacity; const [title, body] = capacityCopy(c, locale); return <div className="econ-grid three">
           <Kpi label={t('Program capacity', 'ظرفیت برنامه')[locale]} value={title} tone={c.state === 'capacity_available' ? 'good' : 'warn'} note={body} />
           <Kpi label={t('Threshold (available allocatable capital)', 'آستانه (سرمایهٔ آزاد قابل تخصیص)')[locale]} value={usd(c.thresholdUsd, locale, 0)} note={c.availableUsd ? `${t('Verified available', 'سرمایهٔ آزاد تأییدشده')[locale]} ${usd(c.availableUsd, locale)}` : t('Not the gross wallet balance.', 'موجودی ناخالص کیف پول ملاک نیست.')[locale]} />
-          <Kpi label={t('Execution / settlement adapter', 'آداپتر اجرا / تسویه')[locale]} value={`${status.data.executionAdapter} / ${status.data.settlementAdapter}`} note={status.data.executionAdapter === 'none' ? t('Live execution is disabled on this deployment.', 'اجرای واقعی در این استقرار غیرفعال است.')[locale] : status.data.executionAdapter === 'sandbox' ? t('Non-monetary sandbox — no real orders.', 'سندباکس غیرپولی — بدون سفارش واقعی.')[locale] : undefined} />
+          <Kpi label={t('Execution / settlement adapter', 'آداپتر اجرا / تسویه')[locale]} value={[...new Set([status.data.executionAdapter, status.data.settlementAdapter])].map(a => a === 'none' ? t('None', 'ندارد')[locale] : a).join(' / ')} note={status.data.executionAdapter === 'none' ? t('Live execution is disabled on this deployment.', 'اجرای واقعی در این استقرار غیرفعال است.')[locale] : status.data.executionAdapter === 'sandbox' ? t('Non-monetary sandbox — no real orders.', 'سندباکس غیرپولی — بدون سفارش واقعی.')[locale] : undefined} />
         </div> })() : <StateBlock state={status} locale={locale} />}
         <p className="econ-source">{t('Capital = treasury − (rewards owed + commissions + coach/trader shares + expenses + liabilities) − (operational + risk reserves) − capital already allocated, including open-trade margin.', 'سرمایه = خزانه − (پاداش بدهکار + کمیسیون + سهم کوچ/معامله‌گر + هزینه + بدهی) − (ذخایر عملیاتی + ریسک) − سرمایهٔ قبلاً تخصیص‌یافته شامل مارجین معاملات باز.')[locale]} <Link className="text-link" to={`/${locale}/transparency`}>{labels.transparency[locale]} <DirArrow kind="external" /></Link></p>
       </section>
-      <section className="econ-section" id="eligibility"><div className="section-top"><div><span className="eyebrow">02 / {t('ELIGIBILITY', 'شرایط ورود')[locale]}</span><h2>{t('Earned on record, not claimed.', 'اثبات‌شده در سوابق، نه ادعا.')[locale]}</h2></div></div>
+      <section className="econ-section" id="eligibility"><div className="section-top"><div><span className="eyebrow">{sectionNumber(2, locale)} / {t('ELIGIBILITY', 'شرایط ورود')[locale]}</span><h2>{t('Earned on record, not claimed.', 'اثبات‌شده در سوابق، نه ادعا.')[locale]}</h2></div></div>
         <div className="econ-grid three">
           <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('First account', 'حساب اول')[locale]}</h3><Checks locale={locale} checks={['first_account_purchased', 'first_account_evaluation_passed', 'first_account_funded', 'first_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
           <div className="uk-card uk-card-default uk-card-body econ-panel"><h3>{t('Second account', 'حساب دوم')[locale]}</h3><Checks locale={locale} checks={['second_account_double_size', 'second_account_evaluation_passed', 'second_account_paid_withdrawals'].map(key => ({ key, ok: false }))} /></div>
@@ -117,7 +117,7 @@ export default function LiveMarketAccess() {
         </div>
         <div style={{ marginTop: 16 }}><TraderPanel locale={locale} /></div>
       </section>
-      <section className="econ-section" id="workflow"><div className="section-top"><div><span className="eyebrow">03 / {t('LIVE TRADING WORKFLOW', 'جریان معاملات واقعی')[locale]}</span><h2>{t('Every order passes the same gates.', 'هر سفارش از همان دروازه‌ها عبور می‌کند.')[locale]}</h2></div></div>
+      <section className="econ-section" id="workflow"><div className="section-top"><div><span className="eyebrow">{sectionNumber(3, locale)} / {t('LIVE TRADING WORKFLOW', 'جریان معاملات واقعی')[locale]}</span><h2>{t('Every order passes the same gates.', 'هر سفارش از همان دروازه‌ها عبور می‌کند.')[locale]}</h2></div></div>
         <div className="econ-flow" role="list">{[
           [t('Order', 'سفارش'), t('The trader submits from the Openfund terminal with an idempotency key.', 'معامله‌گر با کلید یکتای تکرار از ترمینال اوپن‌فاند سفارش می‌دهد.')],
           [t('Pre-trade checks', 'بررسی پیش از معامله'), t('Approval, allocation status, leverage, exposure and worst-case loss against drawdown budgets.', 'تأیید، وضعیت تخصیص، اهرم، ریسک باز و بدترین زیان در برابر بودجهٔ افت.')],
@@ -129,11 +129,11 @@ export default function LiveMarketAccess() {
           [t('Losses', 'زیان'), t('No profit share. Allocation equity drops and the circuit breaker halts trading on a drawdown breach.', 'بدون سهم سود. ارزش تخصیص کاهش می‌یابد و قطع‌کنندهٔ مدار با نقض افت، معامله را متوقف می‌کند.')],
         ].map(([a, b], i) => <div role="listitem" key={i}><strong>{a[locale]}</strong>{b[locale]}</div>)}</div>
       </section>
-      <section className="econ-section" id="profit"><div className="section-top"><div><span className="eyebrow">04 / {t('PROFIT DISTRIBUTION', 'توزیع سود')[locale]}</span><h2>{t('Coach 10%. Tier chosen by management.', 'سهم کوچ ۱۰٪؛ رده با تصمیم مدیریت.')[locale]}</h2></div><Status kind="warn">{t('Candidate tiers — not final policy', 'رده‌های پیشنهادی — سیاست نهایی نیست')[locale]}</Status></div>
+      <section className="econ-section" id="profit"><div className="section-top"><div><span className="eyebrow">{sectionNumber(4, locale)} / {t('PROFIT DISTRIBUTION', 'توزیع سود')[locale]}</span><h2>{t('Coach 10%. Tier chosen by management.', 'سهم کوچ ۱۰٪؛ رده با تصمیم مدیریت.')[locale]}</h2></div><Status kind="warn">{t('Candidate tiers — not final policy', 'رده‌های پیشنهادی — سیاست نهایی نیست')[locale]}</Status></div>
         <div className="info-table-wrap"><table className="uk-table uk-table-divider uk-table-small"><thead><tr><th scope="col">{t('Tier', 'رده')[locale]}</th><th scope="col">{t('Trader', 'معامله‌گر')[locale]}</th><th scope="col">{t('Coach', 'کوچ')[locale]}</th><th scope="col">Openfund</th></tr></thead><tbody>{[['Standard', 70, 10, 20], ['Advanced', 80, 10, 10], ['Elite', 85, 10, 5]].map(r => <tr key={r[0]}>{r.map((v, i) => <td key={i}>{typeof v === 'number' ? `${v}%` : v}</td>)}</tr>)}</tbody></table></div>
         <p className="econ-source">{t('No tier applies by default: approval is refused until an administrator selects one explicitly. Shares always total 100%. Unrealized PnL is never paid.', 'هیچ رده‌ای پیش‌فرض نیست: تا مدیر صریحاً یکی را انتخاب نکند، تأیید انجام نمی‌شود. مجموع سهم‌ها همیشه ۱۰۰٪ است. سود تحقق‌نیافته هرگز پرداخت نمی‌شود.')[locale]}</p>
       </section>
-      <section className="econ-section" id="risk"><div className="section-top"><div><span className="eyebrow">05 / {t('RISK CONTROLS', 'کنترل ریسک')[locale]}</span><h2>{t('A 5% limit is not a 5% loss cap.', 'حد ۵٪ یعنی سقف زیان ۵٪ نیست.')[locale]}</h2></div></div>
+      <section className="econ-section" id="risk"><div className="section-top"><div><span className="eyebrow">{sectionNumber(5, locale)} / {t('RISK CONTROLS', 'کنترل ریسک')[locale]}</span><h2>{t('A 5% limit is not a 5% loss cap.', 'حد ۵٪ یعنی سقف زیان ۵٪ نیست.')[locale]}</h2></div></div>
         <div className="econ-grid">
           {[[t('Drawdown budgets', 'بودجهٔ افت'), t('Daily and maximum drawdown default to the funded account policy and can only be tightened.', 'افت روزانه و حداکثر از سیاست حساب فاندد می‌آیند و فقط سخت‌تر می‌شوند.')],
             [t('Worst-case loss', 'بدترین زیان'), t('An isolated position can lose its whole collateral (gaps, liquidation, slippage). Orders are admitted only if total collateral at risk fits the remaining budget.', 'پوزیشن ایزوله می‌تواند کل وثیقه را از دست بدهد (گپ، لیکوئید، لغزش). سفارش فقط وقتی پذیرفته می‌شود که کل وثیقهٔ در معرض ریسک در بودجهٔ باقی‌مانده جا شود.')],

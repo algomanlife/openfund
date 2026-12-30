@@ -70,7 +70,7 @@ function PathCard({ path, locale, index }: { path: LearningPathContent; locale: 
     <div className="learn-path-meta">
       <span className="pill">{LEVEL_LABELS[path.level][locale]}</span>
       <span>{number(path.lessons.length, locale)} {text('lessons', 'درس')[locale]}</span>
-      <span dir="ltr">{number(minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
+      <span dir="auto">{number(minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
     </div>
   </Link>
 }
@@ -83,7 +83,7 @@ export default function Learn() {
 
   return <InformationShell page="learn" description={text(
     'The Openfund Learning Center: five learning paths from perpetual futures mechanics to on-chain transparency, a 40-term glossary and lessons that link to the calculators.',
-    'مركز آموزش اوپن‌فاند: پنج مسیر یادگیری از مکانیک معاملات آنی تا شفافیت درون‌زنجیره‌ای، واژه‌نامهٔ ۴۰ اصطلاح و درس‌هایی که به محاسبه‌گرها وصل می‌شوند.')[locale]}>
+    'مرکز آموزش اوپن‌فاند: پنج مسیر یادگیری از مکانیک معاملات آنی تا شفافیت درون‌زنجیره‌ای، واژه‌نامهٔ ۴۰ اصطلاح و درس‌هایی که به محاسبه‌گرها وصل می‌شوند.')[locale]}>
     <Hero locale={locale} page="learn"
       title={text('Understand the market,', 'بازار را بفهم،')[locale]}
       accent={text('then trade it', 'بعد معامله کن')[locale]}
@@ -94,7 +94,7 @@ export default function Learn() {
         <span className="pill">{text('Educational, not advice', 'آموزشی، نه توصیه')[locale]}</span>
         <span>{number(library.paths.length, locale)} {text('paths', 'مسیر')[locale]}</span>
         <span>{number(totalLessons, locale)} {text('lessons', 'درس')[locale]}</span>
-        <span dir="ltr">{number(totalMinutes, locale)} {text('min', 'دقیقه')[locale]}</span>
+        <span dir="auto">{number(totalMinutes, locale)} {text('min', 'دقیقه')[locale]}</span>
       </div>
     </Hero>
 

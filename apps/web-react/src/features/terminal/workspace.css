@@ -221,7 +221,7 @@ input[type="range"] { display: block; height: 18px; margin: 2px 0; }
 .submit.long { background: var(--mint); border-color: var(--mint); }
 .submit.short { background: var(--neg); border-color: var(--neg); }
 html[data-theme="light"] .submit:is(.long,.short) { color: #fff; }
-.submit:disabled { opacity: .4; }
+.submit:is(.long, .short):disabled, html[data-theme="light"] .submit:is(.long, .short):disabled { opacity: 1; background: var(--surface-2); border-color: var(--line-strong); color: var(--body); }
 .status-bar { direction: ltr; height: 24px; min-width: 0; padding: 0 10px; gap: 14px; font-size: 11.5px; overflow: hidden; }
 .sb-right { margin: 0 0 0 auto; }
 .status-bar .sb-sep { display: none; }

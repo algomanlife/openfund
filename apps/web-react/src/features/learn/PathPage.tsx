@@ -15,7 +15,7 @@ export default function PathPage() {
   if (!path) return <InformationShell page="learn" description={text('Learning path', 'مسیر یادگیری')[locale]}>
     <Hero locale={locale} page="learn" title={text('Path not found', 'مسیر پیدا نشد')[locale]} accent={''} intro={text('This learning path does not exist.', 'این مسیر یادگیری وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مرکز آموزش')[locale]}</Link>
     </div></div>
   </InformationShell>
 
@@ -28,7 +28,7 @@ export default function PathPage() {
       intro={path.summary[locale]}>
       <div className="info-hero-meta">
         <span>{number(path.lessons.length, locale)} {text('lessons', 'درس')[locale]}</span>
-        <span dir="ltr">{number(minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
+        <span dir="auto">{number(minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
         {first && <span>{text('starts with', 'شروع با')[locale]} {first.title[locale]}</span>}
       </div>
       {first && <div className="hero-actions">
@@ -54,7 +54,7 @@ export default function PathPage() {
                 <b>{lesson.title[locale]}</b>
                 <small>{lesson.summary[locale]}</small>
               </span>
-              <span className="path-lesson-min" dir="ltr">{number(lesson.minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
+              <span className="path-lesson-min" dir="auto">{number(lesson.minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
               <DirArrow kind="forward-down" className="path-lesson-arrow" />
             </Link>
           </li>)}
@@ -64,7 +64,7 @@ export default function PathPage() {
       <div className="info-end">
         <p>{text('Every path ends where the tools begin.', 'هر مسیر همان‌جا تمام می‌شود که ابزارها شروع می‌شوند.')[locale]}</p>
         <div className="hero-actions">
-          <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Open the Tools Center', 'مركز ابزارها را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
+          <Link className="uk-button uk-button-primary button" to={`/${locale}/tools`}>{text('Open the Tools Center', 'مرکز ابزارها را باز کن')[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/learn`}>{text('All paths', 'همهٔ مسیرها')[locale]} <DirArrow kind="external" /></Link>
         </div>
       </div>

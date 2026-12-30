@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { labels, text as t, type Locale } from '../information/content'
+import { labels, text as t, sectionNumber, type Locale } from '../information/content'
 import { Reveal } from '../transparency/motion'
 import { apiFetch, useOpenfundSession } from '../../session/useOpenfundSession'
 import { Field, Kpi, StateBlock, Status, errorCopy, int, usd, when, useRemote } from '../economy/ui'
@@ -100,7 +100,7 @@ export function CoachProgram({ locale }: { locale: Locale }) {
   return <>
       <div className="pt-head"><h2 className="econ-program-title">{labels.coach[locale]}</h2><p className="rm-lead">{intro[locale]}</p></div>
 
-      <section className="econ-section" id="coach-role"><div className="section-top"><div><span className="eyebrow">01 / {t('THE ROLE', 'نقش')[locale]}</span><h2>{t('Independent from ambassadors.', 'مستقل از سفیران.')[locale]}</h2></div></div>
+      <section className="econ-section" id="coach-role"><div className="section-top"><div><span className="eyebrow">{sectionNumber(1, locale)} / {t('THE ROLE', 'نقش')[locale]}</span><h2>{t('Independent from ambassadors.', 'مستقل از سفیران.')[locale]}</h2></div></div>
         <Reveal as="div" className="pt-policy">
           <div className="pt-try"><h3>{t('From realized profit to the coach share', 'از سود تحقق‌یافته تا سهم کوچ')[locale]}</h3>
             <div className="pt-fall">{FALL.map((row, i) => <div key={row.label.en} data-kind={row.kind} style={{ ['--i' as string]: i, ['--at' as string]: `${row.at}%`, ['--w' as string]: `${row.width}%` }}>{row.label[locale]}</div>)}</div>
@@ -113,7 +113,7 @@ export function CoachProgram({ locale }: { locale: Locale }) {
         </Reveal>
         <p className="econ-source">{t('Distributable profit = verified realized PnL − trading fees − execution costs. No share is paid on simulated accounts or unrealized PnL. Coaches see only the traders linked to them.', 'سود قابل‌توزیع = سود تحقق‌یافتهٔ تأییدشده − کارمزد معامله − هزینهٔ اجرا. از حساب شبیه‌سازی‌شده یا سود تحقق‌نیافته سهمی پرداخت نمی‌شود. کوچ فقط معامله‌گران مرتبط با خودش را می‌بیند.')[locale]}</p>
       </section>
-      <section className="econ-section" id="coach-apply"><div className="section-top"><div><span className="eyebrow">02 / {t('COACH APPLICATION', 'درخواست کوچ')[locale]}</span><h2>{data?.coach ? t('Your coach dashboard.', 'داشبورد کوچ تو.')[locale] : t('Show your track record.', 'سابقه‌ات را نشان بده.')[locale]}</h2></div></div>
+      <section className="econ-section" id="coach-apply"><div className="section-top"><div><span className="eyebrow">{sectionNumber(2, locale)} / {t('COACH APPLICATION', 'درخواست کوچ')[locale]}</span><h2>{data?.coach ? t('Your coach dashboard.', 'داشبورد کوچ تو.')[locale] : t('Show your track record.', 'سابقه‌ات را نشان بده.')[locale]}</h2></div></div>
         {me && me.status !== 'ready' && <StateBlock state={me} locale={locale} />}
         {data?.coach ? <CoachDashboard locale={locale} /> : <>
           <ApplicationStatus app={app} locale={locale} />
@@ -134,7 +134,7 @@ export function CoachProgram({ locale }: { locale: Locale }) {
           </ApplicationForm>}
         </>}
       </section>
-      <section className="econ-section" id="coach-trader"><div className="section-top"><div><span className="eyebrow">03 / {t('FOR TRADERS', 'برای معامله‌گران')[locale]}</span><h2>{t('Link your coach.', 'به کوچت متصل شو.')[locale]}</h2></div></div>
+      <section className="econ-section" id="coach-trader"><div className="section-top"><div><span className="eyebrow">{sectionNumber(3, locale)} / {t('FOR TRADERS', 'برای معامله‌گران')[locale]}</span><h2>{t('Link your coach.', 'به کوچت متصل شو.')[locale]}</h2></div></div>
         <p className="econ-msg">{t('A verified coach relationship is one of the conditions for Live Market Access. Your coach sees your eligibility progress, never your private journal.', 'ارتباط با کوچ تأییدشده یکی از شرایط اتصال به بازار است. کوچ پیشرفت احراز شرایط تو را می‌بیند، نه ژورنال خصوصی‌ات را.')[locale]}</p>
         <TraderLink locale={locale} />
       </section>

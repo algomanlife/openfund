@@ -10,7 +10,7 @@
  * script runtime, leaving it reloads the page (cancelled on re-mount), so
  * the terminal always boots against a clean adapter singleton. */
 import { useEffect, useRef, useState } from 'react'
-import { isValidMarket, usablePrice, type GainsMarket, type PricePoint } from './marketsData'
+import { isNewer, isValidMarket, usablePrice, type GainsMarket, type PricePoint } from './marketsData'
 
 type GainsApi = {
   marketList: (force?: boolean) => Promise<Map<string, GainsMarket>>
@@ -91,8 +91,9 @@ export function useGainsMarkets(): MarketsState {
           clearTimeout(watchdog)
           const valid = [...list.values()].filter(isValidMarket)
           setMarkets(valid); setLoaded(true)
+          /* a catalogue that arrives after the watchdog clears its error */
           /* an empty catalog is a failed read, not a market list */
-          if (!valid.length) setFailed(true)
+          setFailed(!valid.length)
         })
         .catch(() => { if (active) setFailed(true) })
       void G.priceSnapshot()
@@ -101,7 +102,9 @@ export function useGainsMarkets(): MarketsState {
           for (const p of snapshot) {
             const mark = Number(p.mark)
             if (!Number.isFinite(mark) || mark <= 0) continue
-            buffer.current.set(p.market, { mark, index: Number(p.index) || null, updatedAt: Number(p.updatedAt) || Date.now(), direction: 0 })
+            const updatedAt = Number(p.updatedAt) || Date.now()
+            if (!isNewer(updatedAt, buffer.current.get(p.market))) continue
+            buffer.current.set(p.market, { mark, index: Number(p.index) || null, updatedAt, direction: 0 })
           }
           lastUpdateRef.current = Date.now()
           scheduleFlush()

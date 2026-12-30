@@ -105,7 +105,7 @@ export const missesFor = (locale: string) => [...(misses.get(locale) || [])]
 const NEUTRAL_EXTRA = /^(?:openfund|penfund|[\w.-]+\.trade|UTC[+-]\d{1,2}|\d\d:\d\d(?::\d\d)?\s+UTC[+-]\d{1,2}|\d{4}-\d\d-\d\dT\S+|Windows|macOS|Linux|TradingView|GitHub|Render|Liara|Bitpin|Reown|DePay|S&P|Au|\/?USD|[A-Z]|App Store — iOS|Google Play — Android|[\d.,]+[a-zA-Z]{0,2}(?:\s+[\d.,]+[a-zA-Z]{0,2})*|Enter|Esc|Tab|Shift|Alt|Ctrl|Cmd|⌘[A-Z])$/
 export const isLanguageNeutral = (text: string) => {
   const core = text.replace(/[↗↘↙↖→←↑↓·•|]+/g, ' ') /* arrow-glyphs: allow (normalizer) */
-    .replace(/\s+/g, ' ').trim()
+    .replace(/\s+/g, ' ').trim().replace(/^\/ | \/$/g, '') /* "OPENFUND /" before a translated part */
   /* the brand wordmark is a name and is never translated */
   const neutral = (part: string) => part === BRAND_WORDMARK || LANGUAGE_NEUTRAL.test(part) || NEUTRAL_EXTRA.test(part)
   return neutral(core) || core.split(' / ').every(neutral)
@@ -136,7 +136,11 @@ function alreadyTranslated(locale: Added, text: string) {
 
 /** English source → text for an added locale; misses are reported and shown in English. */
 export function translateSource(locale: Added, english: string, _hint = ''): string {
-  if (!english || isLanguageNeutral(english)) return english
+  if (!english) return english
+  /* a word with its own entry is not a ticker, however it is written (COUNCIL, FAQ) */
+  const own = DICTIONARIES[locale][english] ?? CONTENT[locale]?.[english]
+  if (own !== undefined) return own
+  if (isLanguageNeutral(english)) return english
   if (locale === 'ru' && /[А-Яа-яЁё]/.test(english) && !/[A-Za-z][a-z]{2,}(?:\s+[A-Za-z][a-z]{2,})+/.test(english)) return english
   /* already this locale's text (and not also an English source with its own entry) */
   if (lookup(locale, english) === undefined && alreadyTranslated(locale, english)) return english

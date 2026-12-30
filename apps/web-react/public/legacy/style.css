@@ -172,7 +172,7 @@ html[data-theme=light] :is(.text-link,.pill,.intro-band p,.section-top h2>span,.
 html[data-theme=light] :is(.hero-account-meta>span,.card-account-label,.hero-account-meta strong>span,.account-bottom,.account-bottom>span:last-child,.note-icon,.product-caption,.intro-band>span,.flow-node,.flow-candles,.flow-brand>span,.flow-caption,.flow-caption>span,.principle-grid article>span,.stage-fact,.phase-track,.card-foot,.control-heading,.control-heading h3,.builder-facts,.builder-facts b,.price-summary>span,.sample-note,.step,.step-demo-caption,.step-demo-icon,.team-sample,.activity-counter span,.activity-counter small,.platform-grid small,.feature-note,.account-presets button>span,.account-presets small){color:var(--muted)}
 html[data-theme=light] :is(.market-toolbar,.market-tools,th,td,.account-bottom,.builder-controls,.card-foot,.steps article,.rules-list,details,#selection-summary,#selection-summary>div,.challenge-columns dl>div){border-color:var(--line)}
 html[data-theme=light] :is(td,.market-views,.search,.data-status,.market-symbol small,.market-empty,.market-footer,.market-footer a,.market-disclaimer,.chart-top,.chart-content,.team-dialog-close){color:var(--body)}
-html[data-theme=light] :is(.positive,.pair-status,.chart-values){color:var(--mint)}
+html[data-theme=light] :is(.positive,.pair-status:not(.old),.chart-values){color:var(--mint)}
 html[data-theme=light] :is(.negative,.data-status.error){color:#b33f35}
 html[data-theme=light] .model-pill{color:var(--body)}
 html[data-theme=light] .model-pill.fill{background:var(--mint);color:#fff}
@@ -188,7 +188,7 @@ html[data-theme=light] .mk-card:hover{background:#fafafa;border-color:var(--mint
 html[data-theme=light] :is(.feature-card,.model-card)::before{display:none}
 html[data-theme=light] :is(.mk-symbol b,.mk-price){color:var(--white)}
 html[data-theme=light] :is(.mk-stream,.mk-toolbar .market-tabs small,.mk-clear,.mk-symbol small,.mk-status,.mk-cat,.mk-lev,.mk-price.none,.mk-empty,.mk-source,.mk-source a,.mk-loading){color:var(--muted)}
-html[data-theme=light] :is(.mk-status.closed,.mk-status.old){color:#756341}
+html[data-theme=light] :is(.mk-status.closed,.mk-status.old,.pair-status.old){color:#756341}
 html[data-theme=light] .mk-stream.error{color:#b33f35}
 /* Legacy fixed-white labels must follow semantic text tokens, including hover. */
 html[data-theme=light] :is(.desktop-btn,.desktop-btn .dl b,.activity-counter strong,.oss-copy b,.legal h3){color:var(--white);border-color:var(--line)}

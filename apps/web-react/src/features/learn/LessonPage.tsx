@@ -45,7 +45,7 @@ export default function LessonPage() {
   if (!context) return <InformationShell page="learn" description={text('Lesson', 'درس')[locale]}>
     <Hero locale={locale} page="learn" title={text('Lesson not found', 'درس پیدا نشد')[locale]} accent={''} intro={text('This lesson does not exist.', 'این درس وجود ندارد.')[locale]} />
     <div className="container"><div className="info-end">
-      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مركز آموزش')[locale]}</Link>
+      <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{text('Back to the Learning Center', 'بازگشت به مرکز آموزش')[locale]}</Link>
     </div></div>
   </InformationShell>
 
@@ -61,7 +61,7 @@ export default function LessonPage() {
       intro={lesson.summary[locale]}>
       <div className="info-hero-meta">
         <span><Link to={`/${locale}/learn/paths/${path.slug}`}>{path.title[locale]}</Link></span>
-        <span dir="ltr">{number(lesson.minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
+        <span dir="auto">{number(lesson.minutes, locale)} {text('min', 'دقیقه')[locale]}</span>
         <span>{number(toc.length, locale)} {text('sections', 'بخش')[locale]}</span>
       </div>
     </Hero>
@@ -124,7 +124,7 @@ export default function LessonPage() {
               </Link>
             : <Link className="lesson-pager-next" to={`/${locale}/tools`}>
                 <small>{text('Path complete', 'مسیر تمام شد')[locale]}</small>
-                <b>{text('Open the Tools Center', 'مركز ابزارها را باز کن')[locale]}</b>
+                <b>{text('Open the Tools Center', 'مرکز ابزارها را باز کن')[locale]}</b>
               </Link>}
         </nav>
       </div>

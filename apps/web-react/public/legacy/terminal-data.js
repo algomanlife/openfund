@@ -137,7 +137,7 @@ class TradingProvider{
       upnl += pnl; margin += p.margin;
     }
     return {
-      balance: st.balance, equity: st.balance + upnl, available: Math.max(0, st.balance - margin),
+      balance: st.balance, equity: st.balance + margin + upnl, available: Math.max(0, st.balance), /* the balance no longer holds the margin of open positions */
       marginUsed: margin, upnl, positionCount: st.positions.length, orderCount: st.orders.length
     };
   }
@@ -177,12 +177,13 @@ class TradingProvider{
     const entry = req.type === 'market' ? mark : req.price;
     const size = (req.collateral * req.leverage) / entry;
     if (req.type === 'market'){
-      this._open(req.market, req.side, size, entry, req.leverage, req.collateral, req.sl, req.tp);
-      return { ok: true, kind: 'position', id: this.state.positions[this.state.positions.length - 1].id };
+      const pos = this._open(req.market, req.side, size, entry, req.leverage, req.collateral, req.sl, req.tp);
+      if (!pos) return { ok: false, errors: [L('واریزه از موجودی قابل استفاده بیشتر است.', 'Collateral exceeds available balance.')] };
+      return { ok: true, kind: 'position', id: pos.id };
     }
     const order = {
       id: this.state.nextId++, market: req.market, type: req.type, side: req.side,
-      size, trigger: req.price, leverage, collateral: req.collateral, sl: req.sl, tp: req.tp,
+      size, trigger: req.price, leverage: req.leverage, collateral: req.collateral, sl: req.sl, tp: req.tp,
       status: 'pending', createdAt: Date.now()
     };
     this.state.orders.push(order);
@@ -194,7 +195,7 @@ class TradingProvider{
   _open(market, side, size, entry, leverage, collateral, sl, tp){
     const fee = collateral * leverage * FEE_RATE;
     const margin = collateral;
-    if (margin > this.state.balance) return null;
+    if (margin + fee > this.state.balance) return null;
     this.state.balance -= margin + fee;
     const pos = {
       id: this.state.nextId++, market, side, size, entry, leverage, margin,
@@ -271,8 +272,11 @@ class TradingProvider{
         st.orders = st.orders.filter(x => x.id !== o.id);
         const entry = o.trigger;
         const size = (o.collateral * o.leverage) / entry;
-        this._open(o.market, o.side, size, entry, o.leverage, o.collateral, o.sl, o.tp);
-        o.status = 'filled';
+        if (this._open(o.market, o.side, size, entry, o.leverage, o.collateral, o.sl, o.tp)) { o.status = 'filled'; continue; }
+        /* the balance no longer covers it: the order ends, and says so */
+        o.status = 'cancelled';
+        st.history.push({ id: o.id, market: o.market, type: o.type, side: o.side, size: o.size, price: o.trigger, result: 'cancelled', time: Date.now() });
+        this._notify(L(`سفارش #${o.id} لغو شد.`, `Order #${o.id} cancelled.`));
       }
     }
     for (const p of st.positions.slice()){

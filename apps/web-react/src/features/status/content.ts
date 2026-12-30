@@ -8,6 +8,7 @@ export const c = {
   intro: text('The live state of every Openfund product, website, API, server and data service, with uptime and incidents. Openfund checks each one every minute and the Backstage service checks the website from outside.',
     'وضعیت زندهٔ همهٔ محصولات، وب‌سایت، API، سرورها و سرویس‌های دادهٔ اوپن‌فاند، همراه با آپ‌تایم و حادثه‌ها. اوپن‌فاند هر کدام را هر دقیقه بررسی می‌کند و سرویس Backstage وب‌سایت را از بیرون بررسی می‌کند.'),
   description: text('Live status, uptime and incidents of every Openfund service, checked every minute.', 'وضعیت زنده، آپ‌تایم و حادثه‌های همهٔ سرویس‌های اوپن‌فاند، با بررسی در هر دقیقه.'),
+  overallMeasured: text('All measured services are operational', 'همهٔ سرویس‌های اندازه‌گیری‌شده فعال هستند'),
   overallUp: text('All services are operational', 'همهٔ سرویس‌ها فعال هستند'),
   overallDegraded: text('Some services are degraded', 'برخی سرویس‌ها با اختلال کار می‌کنند'),
   overallDown: text('Some services are down', 'برخی سرویس‌ها از دسترس خارج هستند'),

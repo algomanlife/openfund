@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import './economy.css'
 import { labels, type Locale } from '../information/content'
 
 export const ECONOMY_PAGES = ['governance', 'council-nft', 'ambassador', 'transparency', 'revenue-model', 'live-market-access'] as const

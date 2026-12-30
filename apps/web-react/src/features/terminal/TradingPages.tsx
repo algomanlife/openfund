@@ -448,6 +448,7 @@ export function SharedTradingTerminal() {
   }, [cms, product, locale]);
   return (
     <>
+      <h1 className="sr-only">{product === "prop" ? pick(locale, "ترمینال پراپ", "Prop Terminal") : pick(locale, "ترمینال پرپچوال", "Perpetual Terminal")}</h1>
       <iframe
         key={`${product}:${chartUser || "guest"}`}
         ref={frame}

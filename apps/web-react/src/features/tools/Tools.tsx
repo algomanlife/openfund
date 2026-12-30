@@ -68,7 +68,7 @@ export default function Tools() {
         <h2>{text('Before you use them', 'پیش از استفاده')[locale]}</h2>
         <p>{text(
           'The Learning Center explains the mechanics behind every number these tools produce, and the glossary defines each term without jargon.',
-          'مركز آموزش، مکانیکِ پشت هر عددی که این ابزارها می‌سازند را توضیح می‌دهد و واژه‌نامه هر اصطلاح را بدون زبان تخصصی تعریف می‌کند.')[locale]}</p>
+          'مرکز آموزش، مکانیکِ پشت هر عددی که این ابزارها می‌سازند را توضیح می‌دهد و واژه‌نامه هر اصطلاح را بدون زبان تخصصی تعریف می‌کند.')[locale]}</p>
         <div className="hero-actions">
           <Link className="uk-button uk-button-primary button" to={`/${locale}/learn`}>{labels.learn[locale]} <DirArrow kind="forward-down" /></Link>
           <Link className="text-link" to={`/${locale}/learn/glossary`}>{text('Open the glossary', 'واژه‌نامه را باز کن')[locale]} <DirArrow kind="external" /></Link>

@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InformationShell, { Hero, useInformationLocale } from '../information/InformationShell'
-import { labels, text as t, type Locale } from '../information/content'
+import { labels, text as t, sectionNumber, type Locale } from '../information/content'
 import { Bars, Field, Kpi, StateBlock, Status, int, usd, when, useRemote } from '../economy/ui'
 import { ApplicationForm, ApplicationStatus, usePartners } from './shared'
 import { CoachProgram } from './Coach'
@@ -103,7 +103,7 @@ export function AmbassadorProgram({ locale }: { locale: Locale }) {
         <ol className="pt-journey">{JOURNEY.map((step, i) => <li key={step.icon} style={{ ['--i' as string]: i }}><i><Icon name={step.icon} /></i><strong>{step.title[locale]}</strong><p>{step.body[locale]}</p></li>)}</ol>
       </Reveal>
 
-      <section className="econ-section" id="ambassador-eligibility"><div className="section-top"><div><span className="eyebrow">01 / {t('ELIGIBILITY', 'شرایط')[locale]}</span><h2>{t('Real audience, reviewed by people.', 'مخاطب واقعی، بررسی‌شده توسط انسان.')[locale]}</h2></div><Status kind="info">{t('Applying is not approval', 'ثبت درخواست به معنای پذیرش نیست')[locale]}</Status></div>
+      <section className="econ-section" id="ambassador-eligibility"><div className="section-top"><div><span className="eyebrow">{sectionNumber(1, locale)} / {t('ELIGIBILITY', 'شرایط')[locale]}</span><h2>{t('Real audience, reviewed by people.', 'مخاطب واقعی، بررسی‌شده توسط انسان.')[locale]}</h2></div><Status kind="info">{t('Applying is not approval', 'ثبت درخواست به معنای پذیرش نیست')[locale]}</Status></div>
         <ul className="pt-conditions">{[
           t('At least 50,000 followers on Instagram OR YouTube (one platform is enough)', 'حداقل ۵۰٬۰۰۰ دنبال‌کننده در اینستاگرام یا یوتیوب (یک پلتفرم کافی است)'),
           t('Genuine activity on a second platform', 'فعالیت واقعی در پلتفرم دوم'),
@@ -113,7 +113,7 @@ export function AmbassadorProgram({ locale }: { locale: Locale }) {
         ].map((x, i) => <li key={i}>{i ? <Icon name={CONDITIONS[i]!} /> : <b aria-hidden="true"><bdi>{int(50000, locale)}</bdi></b>}{x[locale]}</li>)}</ul>
         <p className="econ-source">{t('Follower counts you enter are recorded as claims. Only counts confirmed by an Openfund reviewer with evidence are treated as verified.', 'تعداد دنبال‌کنندگانی که وارد می‌کنی به‌عنوان ادعا ثبت می‌شود؛ فقط اعدادی که بازبین اوپن‌فاند با مدرک تأیید کند «تأییدشده» محسوب می‌شوند.')[locale]}</p>
       </section>
-      <section className="econ-section" id="ambassador-policy"><div className="section-top"><div><span className="eyebrow">02 / {t('REFERRAL POLICY', 'سیاست معرفی')[locale]}</span><h2>{t('10% of the first purchase.', '۱۰٪ اولین خرید.')[locale]}</h2></div></div>
+      <section className="econ-section" id="ambassador-policy"><div className="section-top"><div><span className="eyebrow">{sectionNumber(2, locale)} / {t('REFERRAL POLICY', 'سیاست معرفی')[locale]}</span><h2>{t('10% of the first purchase.', '۱۰٪ اولین خرید.')[locale]}</h2></div></div>
         <div className="pt-policy"><TryCommission locale={locale} />
           <dl className="rm-facts">
             <div><dt>{t('Commission', 'کمیسیون')[locale]}</dt><dd>{t('10% of the confirmed net purchase amount after discounts', '۱۰٪ مبلغ خالص تأییدشدهٔ خرید پس از تخفیف')[locale]}</dd></div>
@@ -122,7 +122,7 @@ export function AmbassadorProgram({ locale }: { locale: Locale }) {
           </dl></div>
         <p className="econ-source">{t('Duplicate callbacks or reprocessing never create a second commission. Refunds and chargebacks append an auditable reversal; history is never deleted. Commission transfer to your wallet is recorded separately.', 'Callback تکراری یا پردازش دوباره هرگز کمیسیون دوم ایجاد نمی‌کند. بازپرداخت و برگشت وجه، ردیف اصلاحی قابل حسابرسی اضافه می‌کند و تاریخچه حذف نمی‌شود. انتقال کمیسیون به کیف پول تو جداگانه ثبت می‌شود.')[locale]}</p>
       </section>
-      <section className="econ-section" id="ambassador-apply"><div className="section-top"><div><span className="eyebrow">03 / {t('APPLICATION', 'درخواست')[locale]}</span><h2>{data?.ambassador ? t('Your ambassador dashboard.', 'داشبورد سفیر تو.')[locale] : t('Apply to the program.', 'برای برنامه درخواست بده.')[locale]}</h2></div></div>
+      <section className="econ-section" id="ambassador-apply"><div className="section-top"><div><span className="eyebrow">{sectionNumber(3, locale)} / {t('APPLICATION', 'درخواست')[locale]}</span><h2>{data?.ambassador ? t('Your ambassador dashboard.', 'داشبورد سفیر تو.')[locale] : t('Apply to the program.', 'برای برنامه درخواست بده.')[locale]}</h2></div></div>
         {me && me.status !== 'ready' && <StateBlock state={me} locale={locale} />}
         {data?.ambassador ? <AmbassadorDashboard locale={locale} /> : <>
           <ApplicationStatus app={app} locale={locale} />

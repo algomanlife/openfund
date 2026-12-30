@@ -604,7 +604,7 @@ function CheckoutSession({ embedded, created }: { embedded: boolean, created: { 
                       <ModelBanner rules={p.rules} />
                       <b>{planName(p)}</b>
                       {p.available === false && <small className="of-co-unavailable">{t('فعلاً در دسترس نیست', 'Not available yet')}</small>}
-                      <small dir="ltr">{t('از', 'from')} {money(Math.min(...p.accountSizesUsd.map(s => Number(p.priceUsd[String(s)])).filter(Number.isFinite)))}</small>
+                      <small dir="auto">{t('از', 'from')} <bdi dir="ltr">{money(Math.min(...p.accountSizesUsd.map(s => Number(p.priceUsd[String(s)])).filter(Number.isFinite)))}</bdi></small>
                     </label>
                   ))}
                 </fieldset>
