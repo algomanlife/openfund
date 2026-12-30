@@ -7,7 +7,7 @@ import { MarketIcon, FEATURED_BASES } from './MarketIcon'
 import { useGainsMarkets, priceFor } from './useGainsMarkets'
 import { fetchCmsPageMeta, type CmsPageMeta } from '../../cms/client'
 import {
-  CATEGORY_ORDER, CATEGORY_LABELS, filterMarkets, formatPrice, groupCounts,
+  CATEGORY_ORDER, CATEGORY_LABELS, filterMarkets, formatPrice, groupCounts, heroAccent,
   isStale, isTradable, type CategoryKey,
 } from './marketsData'
 import './markets.css'
@@ -80,7 +80,7 @@ export default function Markets() {
       )[locale]}>
     <Hero locale={locale} page="markets"
       title={meta?.title[locale] || text('Explore Openfund', 'بازارهای جهانی')[locale]}
-      accent={meta?.subtitle[locale] || text('Markets', 'Openfund')[locale]}
+      accent={heroAccent(meta?.title[locale], meta?.subtitle[locale]) || text('Markets', 'Openfund')[locale]}
       intro={meta?.description[locale] || text(
         'Every asset class the Openfund trading ecosystem tracks, priced live by Open Oracle — Openfund’s own price aggregation and discovery. Pick a market and take it straight into the terminal.',
         'همهٔ کلاس‌های دارایی که اکوسیستم معاملاتی اوپن‌فاند پوشش می‌دهد، با قیمت زندهٔ Open Oracle؛ سامانهٔ اختصاصی اوپن‌فاند برای تجمیع و کشف قیمت. بازار را انتخاب کن و مستقیم به ترمینال ببر.'

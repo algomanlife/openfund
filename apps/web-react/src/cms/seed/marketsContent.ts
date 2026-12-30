@@ -13,7 +13,7 @@ export interface MarketsSeed {
 }
 
 export const marketsSeed: MarketsSeed = {
-  title: text('Markets', 'بازارها'),
+  title: text('Markets', 'Openfund'),
   subtitle: text('Explore Openfund', 'بازارهای جهانی'),
   description: text(
     'Every asset class the Openfund trading ecosystem tracks, priced live by Open Oracle — Openfund’s own price aggregation and discovery. Pick a market and take it straight into the terminal.',

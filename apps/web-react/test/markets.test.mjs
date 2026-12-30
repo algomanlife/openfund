@@ -11,7 +11,7 @@ function load(path) {
   new Function('require', 'module', 'exports', outputFiles[0].text)(require, module, module.exports)
   return module.exports
 }
-const { normalizeQuery, filterMarkets, groupCounts, formatPrice, usablePrice, isStale, isValidMarket, CATEGORY_ORDER, CATEGORY_LABELS } = load('../src/features/markets/marketsData.ts')
+const { normalizeQuery, filterMarkets, groupCounts, formatPrice, usablePrice, isStale, isValidMarket, CATEGORY_ORDER, CATEGORY_LABELS, heroAccent } = load('../src/features/markets/marketsData.ts')
 
 const markets = [
   { symbol: 'BTC/USD', base: 'BTC', quote: 'USD', group: 'crypto', pricePrecision: 2, maxLeverage: 200, isOpen: true },
@@ -70,4 +70,12 @@ test('market validation rejects malformed entries from the source envelope', () 
   assert.equal(isValidMarket({ symbol: '', base: 'X' }), false)
   assert.equal(isValidMarket({ base: 'X' }), false)
   assert.equal(isValidMarket(null), false)
+})
+
+test('the Persian hero does not repeat the word of its title; editor text is kept', () => {
+  assert.equal(heroAccent('بازارهای جهانی', 'بازارها'), 'Openfund')
+  assert.equal(heroAccent('Explore Openfund', 'Markets'), 'Markets')
+  assert.equal(heroAccent('بازارهای جهانی', 'با قیمت زنده'), 'با قیمت زنده')
+  assert.equal(heroAccent('بازارهای زنده', 'بازارها'), 'بازارها')
+  assert.equal(heroAccent(undefined, undefined), undefined)
 })

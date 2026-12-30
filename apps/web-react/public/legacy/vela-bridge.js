@@ -138,15 +138,6 @@ function mount(container, opts){
     /* kept across re-mounts: a destroyed workspace takes its mount (and the mark) away */
     const brand = document.getElementById('chart-brand') || global.__ofChartBrand;
     global.__ofChartBrand = brand;
-    /* Vela's NOTICE: a visible attribution, the name with a link, on every screen
-       with a chart. It replaces the built-in mark (switched off below). */
-    if (brand && !brand.querySelector('.vela-credit')) {
-      const credit = document.createElement('a');
-      credit.className = 'vela-credit';
-      credit.href = 'https://velacharts.dev'; credit.target = '_blank'; credit.rel = 'noopener noreferrer';
-      credit.textContent = 'Charts by Vela';
-      (brand.querySelector('.brand-rest') || brand.lastChild).after(credit);
-    }
     const host = el.querySelector('.vela-watermark')?.parentElement;
     if (!brand || !host || brand.parentElement === host) return;
     brand.classList.add('in-plot');
@@ -223,9 +214,8 @@ function mount(container, opts){
       right: ['actions', 'alerts', 'panels', 'screenshot']
     }
   });
-  /* The built-in V attribution mark is replaced by Openfund branding; the
-     upstream NOTICE is honoured with the visible "Charts by Vela" link beside
-     the chart mark (.vela-credit, placeBrand above). */
+  /* The built-in V attribution mark is off and the chart carries only Openfund
+     branding: owner decision, docs/integrations/VELA_UPGRADE.md "Attribution rule". */
   const attributionOff = () => {
     try { ws.chart && ws.chart.renderer.set('attribution', false); return true; } catch(e){ return false; }
   };

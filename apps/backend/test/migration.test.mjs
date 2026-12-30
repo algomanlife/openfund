@@ -289,6 +289,33 @@ test('#554 a withdrawal waits for a decision in progress and never overwrites it
   assert.deepEqual([after.status, after.files_purge_after], ['approved', null])
 })
 
+test('evidence and a submission never interleave: a waiting change is refused once the request is submitted', async () => {
+  const { rows: [u] } = await pool.query('INSERT INTO openfund_users (wallet_address, wallet_chain) VALUES ($1, 42161) RETURNING id', ['0x' + crypto.randomBytes(20).toString('hex')])
+  const { id } = (await call('POST', '/migration/requests', { user: u.id, body: { firmId: firms[1].id, claimedMaxSizeUsd: 25000, fullName: 'Order Example', email: 'order@example.test' } })).data.request
+  const path = `/migration/requests/${id}/evidence`
+  const file = (await call('POST', `${path}/upload?kind=funded_account`, { user: u.id, raw: png, type: 'image/png' })).data.evidence
+  const stored = objects.size
+  const holder = await pool.connect()
+  try {
+    await holder.query('BEGIN')
+    await holder.query('SELECT 1 FROM migration_requests WHERE id=$1 FOR UPDATE', [id])
+    const waiting = Promise.all([
+      call('DELETE', `${path}/${file.id}`, { user: u.id }),
+      call('POST', path, { user: u.id, body: { kind: 'payout_certificate', url: 'https://firm.example/c', payoutDate: daysAgo(5) } }),
+      call('POST', `${path}/upload?kind=recording`, { user: u.id, raw: png, type: 'image/png' })
+    ])
+    await new Promise(resolve => setTimeout(resolve, 250))
+    await holder.query(`UPDATE migration_requests SET status='submitted', submitted_at=now() WHERE id=$1`, [id])
+    await holder.query('COMMIT')
+    assert.deepEqual((await waiting).map(r => [r.status, r.data.error]), Array(3).fill([409, 'request_not_editable']))
+  } finally { await holder.query('ROLLBACK').catch(() => {}); holder.release() }
+  const { rows } = await pool.query('SELECT id, deleted_at, object_key IS NOT NULL AS stored FROM migration_evidence WHERE request_id=$1', [id])
+  assert.deepEqual(rows, [{ id: file.id, deleted_at: null, stored: true }])
+  assert.equal(objects.size, stored, 'the submitted file is kept and the refused upload leaves nothing behind')
+  const actions = (await pool.query('SELECT action FROM migration_events WHERE request_id=$1 ORDER BY id', [id])).rows.map(r => r.action)
+  assert.deepEqual(actions, ['created', 'evidence_uploaded'])
+})
+
 test('the checklist counts one payout per date and amount', () => {
   const s = { minPayouts: 3, windowMonths: 12 }
   const e = (kind, d, a) => ({ kind, payout_date: d == null ? null : daysAgo(d), amount_usd: a ?? null, deleted_at: null })

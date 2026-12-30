@@ -101,3 +101,10 @@ export function isNewer(next: number, held: PricePoint | undefined): boolean {
 export function isStale(p: PricePoint, now = marketNow()): boolean {
   return now - p.updatedAt > 90_000
 }
+
+/** The hero's second line. Directus rows seeded from the first Persian default
+ *  repeat the word "markets" of the title; that exact pair shows the
+ *  current default. Any other published value is kept. */
+export function heroAccent(title: string | undefined, subtitle: string | undefined): string | undefined {
+  return title === 'بازارهای جهانی' && subtitle === 'بازارها' ? 'Openfund' : subtitle
+}

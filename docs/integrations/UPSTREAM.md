@@ -11,7 +11,7 @@ Openfund preserves selected upstream sources and their attribution. Vela is inte
 - Upstream HEAD observed during setup: `57d011ab796c541cbb9e1282722ad6cd521c8f55`
 - License files: `vendor/vela/LICENSE`, `vendor/vela/NOTICE`
 - Openfund integration path: `packages/openfund-charts`
-- Status: Vela workspace integrated through the Openfund bridge; the built-in mark is replaced by a visible "Charts by Vela" link on every chart screen, as the NOTICE allows; do not remove it.
+- Status: Vela workspace integrated through the Openfund bridge; the chart carries only the Openfund mark by [owner decision](VELA_UPGRADE.md#attribution-rule); Vela is credited on the website home page and shipped notices.
 
 ## Gains Network SDK
 

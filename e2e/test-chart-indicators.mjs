@@ -27,11 +27,11 @@ const waitIndicators = async child => {
 const checkBranding = async frame => {
   assert.equal(await frame.locator('.vela-ip-badge').filter({ hasText: /^vela$/i }).count(), 0);
   assert.equal(await frame.locator('.vela-bb-credit:visible,.vela-attribution:visible').count(), 0);
-  /* vendor/vela/NOTICE: a visible link that names Vela, on the chart itself */
-  const credit = frame.locator('.chart-brand .vela-credit');
-  await credit.waitFor({ state: 'visible' });
-  assert.match(await credit.innerText(), /Vela/);
-  assert.equal(await credit.getAttribute('href'), 'https://velacharts.dev');
+  // Owner decision (docs/integrations/VELA_UPGRADE.md): the chart mark names Openfund only.
+  const mark = frame.locator('.chart-brand');
+  await mark.waitFor({ state: 'visible' });
+  assert.doesNotMatch(await mark.textContent(), /vela/i);
+  assert.equal(await frame.locator('.vela-credit').count(), 0);
   // The terminal status-bar Vela label was removed at the owner's direction.
   assert.equal(await frame.locator('.chart-notice').count(), 0);
 };
